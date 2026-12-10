@@ -1,0 +1,28 @@
+{
+	"FileVersion": 3,
+	"EngineAssociation": "5.4",
+	"Category": "Games",
+	"Description": "White Hat, Black Tricks — Harbor State College prologue starter kit. Unbuilt source; open in Unreal Engine 5.4 or later to generate project files and compile.",
+	"Modules": [
+		{
+			"Name": "CollegeHacker",
+			"Type": "Runtime",
+			"LoadingPhase": "Default",
+			"AdditionalDependencies": [
+				"Engine",
+				"CoreUObject"
+			]
+		}
+	],
+	"Plugins": [
+		{
+			"Name": "EnhancedInput",
+			"Enabled": true
+		},
+		{
+			"Name": "ModelingToolsEditorMode",
+			"Enabled": true,
+			"TargetAllowedModes": [ "Editor" ]
+		}
+	]
+}

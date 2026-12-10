@@ -1,0 +1,187 @@
+{
+  "backend": {
+    "busiest": "Cafe Row",
+    "busiest_avg": 4.07,
+    "clue": {
+      "host": "registrar.harbor.campus",
+      "nights": 20,
+      "ssids": [
+        "FreeCafeWifi_TotallyLegit"
+      ],
+      "sync_nights_without_dropout": 0,
+      "time": "23:41"
+    },
+    "dropouts": 20,
+    "lab": {
+      "busiest": "Cafe Row",
+      "dean_avg": 0.71,
+      "faulty_rows": 20,
+      "score": 1.0,
+      "tool": "harbornet_transit_log_parser"
+    },
+    "latest_bus_row_minute": 1424,
+    "nights": 28
+  },
+  "branches": [
+    "bag_steps:mara_witness",
+    "bag_steps:pile_on",
+    "bag_steps:punch_up",
+    "bag_steps:punch_up_lose",
+    "bag_steps:punch_up_win",
+    "bag_steps:walk_away",
+    "bench:people_watch",
+    "bench:race_jogger",
+    "bench:race_lose",
+    "bench:race_win",
+    "bench:sign_chalk",
+    "cafe_shift:ask_bus",
+    "cafe_shift:donor_prank",
+    "cafe_shift:linger",
+    "cafe_shift:mara_absent",
+    "cafe_shift:mara_boundary_up",
+    "cafe_shift:mara_here",
+    "cafe_shift:muffin",
+    "cafe_shift:read_poster",
+    "cafe_shift:tip_jar",
+    "drift:banner_doodle",
+    "drift:glance_bus",
+    "drift:nod",
+    "drift:vault",
+    "first_fall:clean_no_witness",
+    "first_fall:leap",
+    "first_fall:practice_vault",
+    "first_fall:secondary_takes_fall",
+    "first_fall:slip_and_hang",
+    "first_fall:stairs",
+    "last_bus:board",
+    "last_bus:bus_at_curb",
+    "last_bus:ride_alone",
+    "last_bus:ride_with_mara",
+    "last_bus:wait",
+    "last_bus:wait_for_last_bus",
+    "last_bus:wait_next_bus",
+    "last_bus:walk_home",
+    "last_bus:watch_ping",
+    "opening:roll_out",
+    "opening:skim_notes",
+    "opening:warm_up",
+    "pc_lab:already_passed",
+    "pc_lab:careful_attempt",
+    "pc_lab:close",
+    "pc_lab:headline_only",
+    "pc_lab:lab_fail",
+    "pc_lab:lab_pass",
+    "pc_lab:leave_lab",
+    "pc_lab:reread",
+    "pc_lab:use_hint",
+    "transit:back_to_lab",
+    "transit:clue_found",
+    "transit:keep_quiet",
+    "transit:locked",
+    "transit:no_clue",
+    "transit:report_carefully",
+    "transit:run_tool",
+    "transit:tell_mara"
+  ],
+  "mutation": [],
+  "notes": [],
+  "seed": 0,
+  "soft": false,
+  "spine": [
+    {
+      "at": 522,
+      "at_hhmm": "08:42",
+      "scene": "opening",
+      "where": "bench"
+    },
+    {
+      "at": 532,
+      "at_hhmm": "08:52",
+      "scene": "drift_01",
+      "where": "bench"
+    },
+    {
+      "at": 535,
+      "at_hhmm": "08:55",
+      "scene": "pc_lab",
+      "where": "apartment"
+    },
+    {
+      "at": 730,
+      "at_hhmm": "12:10",
+      "scene": "bench",
+      "where": "bench"
+    },
+    {
+      "at": 740,
+      "at_hhmm": "12:20",
+      "scene": "drift_02",
+      "where": "bench"
+    },
+    {
+      "at": 969,
+      "at_hhmm": "16:09",
+      "scene": "first_fall",
+      "where": "landing"
+    },
+    {
+      "at": 979,
+      "at_hhmm": "16:19",
+      "scene": "drift_03",
+      "where": "bench"
+    },
+    {
+      "at": 1068,
+      "at_hhmm": "17:48",
+      "scene": "bag_steps",
+      "where": "cafe"
+    },
+    {
+      "at": 1078,
+      "at_hhmm": "17:58",
+      "scene": "drift_04",
+      "where": "bench"
+    },
+    {
+      "at": 1232,
+      "at_hhmm": "20:32",
+      "scene": "transit",
+      "where": "apartment"
+    },
+    {
+      "at": 1242,
+      "at_hhmm": "20:42",
+      "scene": "drift_05",
+      "where": "bench"
+    },
+    {
+      "at": 1368,
+      "at_hhmm": "22:48",
+      "scene": "cafe_shift",
+      "where": "cafe"
+    },
+    {
+      "at": 1411,
+      "at_hhmm": "23:31",
+      "scene": "last_bus",
+      "where": "bus_stop"
+    }
+  ],
+  "tags": {
+    "athletic": 30,
+    "clue_found": false,
+    "day1": false,
+    "lab_passed": false,
+    "location": "bench",
+    "log_seed": 2000,
+    "npcs_present": [],
+    "prankster": 80,
+    "registrar_pings": true,
+    "reputation": "punch_up",
+    "rushes_tool": false,
+    "start_clock": 522,
+    "studious": 45,
+    "time_of_day": "morning"
+  },
+  "trace": true
+}

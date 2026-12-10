@@ -1,0 +1,160 @@
+{
+  "description": "v7 close-up bench, 2 rounds x cast 2/6 x hero/no-hero (sleep 45s first; skip with --no-wait)",
+  "original": "gamer_grok_tools/v7_bench.sh",
+  "done_marker": "V7BENCH_DONE",
+  "defaults": {
+    "xvfb": true,
+    "lavapipe": true,
+    "rendering_driver": "vulkan",
+    "scene": "res://scenes/main.tscn",
+    "resolution": "1280x720"
+  },
+  "steps": [
+    {
+      "type": "sleep",
+      "id": "warmup",
+      "seconds": 45
+    },
+    {
+      "type": "godot_run",
+      "id": "r1_2_nohero",
+      "announce": "BENCH r1 cast=2 nohero start {time} load {loadavg}",
+      "timeout": 1200,
+      "game_args": [
+        "--bench_close",
+        "--cast=2",
+        "--quality=medium",
+        "--no-hero"
+      ],
+      "log": "{log_dir}/bc_r1_2_nohero.log",
+      "filter": "BENCH_CLOSE",
+      "markers": [
+        "BENCH_CLOSE"
+      ],
+      "require_marker": true
+    },
+    {
+      "type": "godot_run",
+      "id": "r1_2_hero",
+      "announce": "BENCH r1 cast=2 hero start {time} load {loadavg}",
+      "timeout": 1200,
+      "game_args": [
+        "--bench_close",
+        "--cast=2",
+        "--quality=medium"
+      ],
+      "log": "{log_dir}/bc_r1_2_hero.log",
+      "filter": "BENCH_CLOSE",
+      "markers": [
+        "BENCH_CLOSE"
+      ],
+      "require_marker": true
+    },
+    {
+      "type": "godot_run",
+      "id": "r1_6_nohero",
+      "announce": "BENCH r1 cast=6 nohero start {time} load {loadavg}",
+      "timeout": 1200,
+      "game_args": [
+        "--bench_close",
+        "--cast=6",
+        "--quality=medium",
+        "--no-hero"
+      ],
+      "log": "{log_dir}/bc_r1_6_nohero.log",
+      "filter": "BENCH_CLOSE",
+      "markers": [
+        "BENCH_CLOSE"
+      ],
+      "require_marker": true
+    },
+    {
+      "type": "godot_run",
+      "id": "r1_6_hero",
+      "announce": "BENCH r1 cast=6 hero start {time} load {loadavg}",
+      "timeout": 1200,
+      "game_args": [
+        "--bench_close",
+        "--cast=6",
+        "--quality=medium"
+      ],
+      "log": "{log_dir}/bc_r1_6_hero.log",
+      "filter": "BENCH_CLOSE",
+      "markers": [
+        "BENCH_CLOSE"
+      ],
+      "require_marker": true
+    },
+    {
+      "type": "godot_run",
+      "id": "r2_2_nohero",
+      "announce": "BENCH r2 cast=2 nohero start {time} load {loadavg}",
+      "timeout": 1200,
+      "game_args": [
+        "--bench_close",
+        "--cast=2",
+        "--quality=medium",
+        "--no-hero"
+      ],
+      "log": "{log_dir}/bc_r2_2_nohero.log",
+      "filter": "BENCH_CLOSE",
+      "markers": [
+        "BENCH_CLOSE"
+      ],
+      "require_marker": true
+    },
+    {
+      "type": "godot_run",
+      "id": "r2_2_hero",
+      "announce": "BENCH r2 cast=2 hero start {time} load {loadavg}",
+      "timeout": 1200,
+      "game_args": [
+        "--bench_close",
+        "--cast=2",
+        "--quality=medium"
+      ],
+      "log": "{log_dir}/bc_r2_2_hero.log",
+      "filter": "BENCH_CLOSE",
+      "markers": [
+        "BENCH_CLOSE"
+      ],
+      "require_marker": true
+    },
+    {
+      "type": "godot_run",
+      "id": "r2_6_nohero",
+      "announce": "BENCH r2 cast=6 nohero start {time} load {loadavg}",
+      "timeout": 1200,
+      "game_args": [
+        "--bench_close",
+        "--cast=6",
+        "--quality=medium",
+        "--no-hero"
+      ],
+      "log": "{log_dir}/bc_r2_6_nohero.log",
+      "filter": "BENCH_CLOSE",
+      "markers": [
+        "BENCH_CLOSE"
+      ],
+      "require_marker": true
+    },
+    {
+      "type": "godot_run",
+      "id": "r2_6_hero",
+      "announce": "BENCH r2 cast=6 hero start {time} load {loadavg}",
+      "timeout": 1200,
+      "game_args": [
+        "--bench_close",
+        "--cast=6",
+        "--quality=medium"
+      ],
+      "log": "{log_dir}/bc_r2_6_hero.log",
+      "filter": "BENCH_CLOSE",
+      "markers": [
+        "BENCH_CLOSE"
+      ],
+      "require_marker": true
+    }
+  ],
+  "name": "v7_bench"
+}

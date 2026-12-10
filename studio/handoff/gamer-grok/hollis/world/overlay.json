@@ -1,0 +1,209 @@
+{
+  "format": "wbt-world-overlay/1",
+  "note": "Places use the exact spot names + [x,z] from godot_slice/scripts/town_data.gd SPOTS; area = DISTRICTS zone key. Objects are smart objects (agentic_npc world.schema 'objects').",
+  "places": [
+    {
+      "id": "home_b",
+      "label": "Hollis's house on Larkspur Heights",
+      "pos": [
+        -86.0,
+        -82.0
+      ],
+      "affords": [
+        "bed",
+        "kitchen",
+        "books",
+        "chores",
+        "shelter"
+      ],
+      "indoor": true,
+      "private": true,
+      "area": "heights"
+    },
+    {
+      "id": "pier_end",
+      "label": "the end of the pier",
+      "pos": [
+        -150.0,
+        146.0
+      ],
+      "affords": [
+        "outdoors",
+        "hangout"
+      ],
+      "area": "waterfront"
+    },
+    {
+      "id": "ferry_slip",
+      "label": "the ferry slip",
+      "pos": [
+        -152.0,
+        140.0
+      ],
+      "affords": [
+        "outdoors",
+        "hangout"
+      ],
+      "area": "waterfront"
+    },
+    {
+      "id": "boardwalk_bench",
+      "label": "the boardwalk bench",
+      "pos": [
+        -80.0,
+        72.0
+      ],
+      "affords": [
+        "seat",
+        "outdoors",
+        "hangout"
+      ],
+      "area": "waterfront"
+    },
+    {
+      "id": "kayak_hut",
+      "label": "the kayak hut",
+      "pos": [
+        -40.0,
+        66.0
+      ],
+      "affords": [
+        "hangout",
+        "shelter"
+      ],
+      "hours": [
+        "09:00",
+        "19:00"
+      ],
+      "area": "waterfront"
+    },
+    {
+      "id": "fish_bar",
+      "label": "Gull & Galley fish bar",
+      "pos": [
+        -120.0,
+        65.5
+      ],
+      "affords": [
+        "food_counter",
+        "hangout",
+        "seat",
+        "shelter"
+      ],
+      "hours": [
+        "10:00",
+        "22:00"
+      ],
+      "indoor": true,
+      "area": "waterfront"
+    }
+  ],
+  "objects": [
+    {
+      "id": "tide_clock",
+      "place": "pier_end",
+      "label": "the Tide Clock",
+      "engine_object": "tide_clock",
+      "capacity": 1,
+      "hours": [
+        "05:30",
+        "22:00"
+      ],
+      "uses_per_day": 6,
+      "advertises": [
+        {
+          "affordance": "tide_clock_service"
+        }
+      ]
+    },
+    {
+      "id": "kayak_desk",
+      "place": "kayak_hut",
+      "label": "the kayak rental desk",
+      "engine_object": "kayak_desk",
+      "capacity": 2,
+      "hours": [
+        "09:00",
+        "19:00"
+      ],
+      "advertises": [
+        {
+          "affordance": "kayak_rental"
+        }
+      ]
+    },
+    {
+      "id": "tea_urn",
+      "place": "kayak_hut",
+      "label": "the hut's tea urn and biscuit tin",
+      "kind": "counter",
+      "engine_object": "tea_urn",
+      "capacity": 2,
+      "hours": [
+        "09:00",
+        "19:00"
+      ],
+      "uses_per_day": 12,
+      "advertises": [
+        {
+          "affordance": "food_counter"
+        }
+      ]
+    },
+    {
+      "id": "seawall_bench",
+      "place": "boardwalk_bench",
+      "label": "the seawall bench",
+      "kind": "bench",
+      "engine_object": "seawall_bench",
+      "capacity": 2,
+      "advertises": [
+        {
+          "affordance": "seat",
+          "needs": {
+            "comfort": 0.3
+          },
+          "mult": {
+            "comfort": 1.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "ferry_board",
+      "place": "ferry_slip",
+      "label": "the ferry timetable board",
+      "kind": "timetable",
+      "engine_object": "ferry_board",
+      "capacity": 3,
+      "hours": [
+        "06:00",
+        "23:00"
+      ],
+      "advertises": [
+        {
+          "affordance": "ferry_view",
+          "mult": {
+            "fun": 1.3
+          }
+        }
+      ]
+    },
+    {
+      "id": "keeper_bed",
+      "place": "home_b",
+      "label": "the keeper's narrow bed",
+      "kind": "bed",
+      "engine_object": "keeper_bed",
+      "capacity": 1,
+      "advertises": [
+        {
+          "affordance": "bed",
+          "mult": {
+            "energy": 1.15
+          }
+        }
+      ]
+    }
+  ]
+}

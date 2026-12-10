@@ -1,0 +1,362 @@
+{
+  "schema": "world_build/export_manifest/2",
+  "world": "harbor_mini",
+  "snapshot": "demo_final",
+  "heads": {
+    "r0_0": 28,
+    "r1_0": 24,
+    "r2_0": 17,
+    "r0_1": 11,
+    "r1_1": 14,
+    "r2_1": 9
+  },
+  "ops_hashes": {
+    "r0_0": "60afbc31620bf37354b63fb5a29efc766aa9ab6f3dd6543b54c21406e7600675",
+    "r1_0": "1e041d6d70793d26681fbac43e8ac88e8d59e84d28770564049165599dbd445b",
+    "r2_0": "e41d54055de799240964cfe90f48d1d738681dddac5a318d6adf30f43c07f150",
+    "r0_1": "0487a9c81def92b82f7555e3c019b95fa1cdb74de8b2098efd7c7d286ba4da56",
+    "r1_1": "d4d122cf602fe793a07536519924c6cc92de313bf4bb6e48e6db5f45e3c3887a",
+    "r2_1": "b5831b8cbcf785cf1f1f527afadbb1345bc835d5ecda90bd01ea2aa294eb91f1"
+  },
+  "counts": {
+    "entities": 53,
+    "zones": 27,
+    "paths": 10,
+    "npcs": 11
+  },
+  "npc_total": 17,
+  "format": [
+    "chunks"
+  ],
+  "multimesh_threshold": 4,
+  "chunks": [
+    {
+      "region": "r0_0",
+      "scene": "world_build/chunks/r0_0.tscn",
+      "manifest": "world_build/chunks/r0_0.manifest.json",
+      "ops_hash": "60afbc31620bf37354b63fb5a29efc766aa9ab6f3dd6543b54c21406e7600675",
+      "head_seq": 28,
+      "bounds": [
+        0.0,
+        0.0,
+        40.0,
+        40.0
+      ],
+      "multimeshes": [],
+      "tscn": {
+        "ext_resources": 8,
+        "sub_resources": 23,
+        "nodes": 49
+      }
+    },
+    {
+      "region": "r0_1",
+      "scene": "world_build/chunks/r0_1.tscn",
+      "manifest": "world_build/chunks/r0_1.manifest.json",
+      "ops_hash": "0487a9c81def92b82f7555e3c019b95fa1cdb74de8b2098efd7c7d286ba4da56",
+      "head_seq": 11,
+      "bounds": [
+        0.0,
+        40.0,
+        40.0,
+        80.0
+      ],
+      "multimeshes": [],
+      "tscn": {
+        "ext_resources": 3,
+        "sub_resources": 16,
+        "nodes": 22
+      }
+    },
+    {
+      "region": "r1_0",
+      "scene": "world_build/chunks/r1_0.tscn",
+      "manifest": "world_build/chunks/r1_0.manifest.json",
+      "ops_hash": "1e041d6d70793d26681fbac43e8ac88e8d59e84d28770564049165599dbd445b",
+      "head_seq": 24,
+      "bounds": [
+        40.0,
+        0.0,
+        80.0,
+        40.0
+      ],
+      "multimeshes": [],
+      "tscn": {
+        "ext_resources": 4,
+        "sub_resources": 27,
+        "nodes": 41
+      }
+    },
+    {
+      "region": "r1_1",
+      "scene": "world_build/chunks/r1_1.tscn",
+      "manifest": "world_build/chunks/r1_1.manifest.json",
+      "ops_hash": "d4d122cf602fe793a07536519924c6cc92de313bf4bb6e48e6db5f45e3c3887a",
+      "head_seq": 14,
+      "bounds": [
+        40.0,
+        40.0,
+        80.0,
+        80.0
+      ],
+      "multimeshes": [],
+      "tscn": {
+        "ext_resources": 3,
+        "sub_resources": 19,
+        "nodes": 25
+      }
+    },
+    {
+      "region": "r2_0",
+      "scene": "world_build/chunks/r2_0.tscn",
+      "manifest": "world_build/chunks/r2_0.manifest.json",
+      "ops_hash": "e41d54055de799240964cfe90f48d1d738681dddac5a318d6adf30f43c07f150",
+      "head_seq": 17,
+      "bounds": [
+        80.0,
+        0.0,
+        120.0,
+        40.0
+      ],
+      "multimeshes": [
+        {
+          "node": "mm_builtin_tree",
+          "asset": "builtin:tree",
+          "count": 4,
+          "entity_ids": [
+            "e-r2_0-8",
+            "e-r2_0-9",
+            "e-r2_0-10",
+            "e-r2_0-11"
+          ],
+          "class": "tree"
+        }
+      ],
+      "tscn": {
+        "ext_resources": 2,
+        "sub_resources": 22,
+        "nodes": 26
+      }
+    },
+    {
+      "region": "r2_1",
+      "scene": "world_build/chunks/r2_1.tscn",
+      "manifest": "world_build/chunks/r2_1.manifest.json",
+      "ops_hash": "b5831b8cbcf785cf1f1f527afadbb1345bc835d5ecda90bd01ea2aa294eb91f1",
+      "head_seq": 9,
+      "bounds": [
+        80.0,
+        40.0,
+        120.0,
+        80.0
+      ],
+      "multimeshes": [],
+      "tscn": {
+        "ext_resources": 2,
+        "sub_resources": 16,
+        "nodes": 19
+      }
+    }
+  ],
+  "combined": null,
+  "assets": [
+    {
+      "path": "builtin:shop",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    },
+    {
+      "path": "builtin:table",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    },
+    {
+      "path": "props/cafe/cafe_cup_saucer.glb",
+      "license": "Ours (project)",
+      "source": "## Props (Dec 4, evening): Mara's cafe set and the dorm rig corner",
+      "kind": "original",
+      "allowed": true,
+      "placeholder": false
+    },
+    {
+      "path": "props/cafe/cafe_sugar_jar.glb",
+      "license": "Ours (project)",
+      "source": "## Props (Dec 4, evening): Mara's cafe set and the dorm rig corner",
+      "kind": "original",
+      "allowed": true,
+      "placeholder": false
+    },
+    {
+      "path": "props/cafe/cafe_togo_cup.glb",
+      "license": "Ours (project)",
+      "source": "## Props (Dec 4, evening): Mara's cafe set and the dorm rig corner",
+      "kind": "original",
+      "allowed": true,
+      "placeholder": false
+    },
+    {
+      "path": "props/cafe/cafe_napkin_holder.glb",
+      "license": "Ours (project)",
+      "source": "## Props (Dec 4, evening): Mara's cafe set and the dorm rig corner",
+      "kind": "original",
+      "allowed": true,
+      "placeholder": false
+    },
+    {
+      "path": "props/cafe/cafe_menu_card.glb",
+      "license": "Ours (project)",
+      "source": "## Props (Dec 4, evening): Mara's cafe set and the dorm rig corner",
+      "kind": "original",
+      "allowed": true,
+      "placeholder": false
+    },
+    {
+      "path": "props/cafe/cafe_tip_jar.glb",
+      "license": "Ours (project)",
+      "source": "## Props (Dec 4, evening): Mara's cafe set and the dorm rig corner",
+      "kind": "original",
+      "allowed": true,
+      "placeholder": false
+    },
+    {
+      "path": "builtin:lamp",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    },
+    {
+      "path": "builtin:bench",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    },
+    {
+      "path": "builtin:planter",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    },
+    {
+      "path": "builtin:tree",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    },
+    {
+      "path": "builtin:bus_shelter",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    },
+    {
+      "path": "builtin:container",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    },
+    {
+      "path": "builtin:crate",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    },
+    {
+      "path": "props/gull/gull.glb",
+      "license": "CC0",
+      "source": "## Dec 5, 2026, second batch (Graphy 2)",
+      "kind": "cc0",
+      "allowed": true,
+      "placeholder": false
+    },
+    {
+      "path": "builtin:building",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    },
+    {
+      "path": "builtin:ledge",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    },
+    {
+      "path": "builtin:rail",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    },
+    {
+      "path": "props/hobby/practice_amp.glb",
+      "license": "Ours (project)",
+      "source": "- `props/hobby/` (two guitar cases, a STORMFRONT practice amp, a stack of five work caps, a knight figurine, three model-kit boxes, a built Starhawk on a stand): our own Blender models (`src/props/hob",
+      "kind": "original",
+      "allowed": true,
+      "placeholder": false
+    },
+    {
+      "path": "props/hobby/guitar_case_electric.glb",
+      "license": "Ours (project)",
+      "source": "- `props/hobby/` (two guitar cases, a STORMFRONT practice amp, a stack of five work caps, a knight figurine, three model-kit boxes, a built Starhawk on a stand): our own Blender models (`src/props/hob",
+      "kind": "original",
+      "allowed": true,
+      "placeholder": false
+    }
+  ],
+  "assets_copied": [
+    "props/cafe/cafe_cup_saucer.glb",
+    "props/cafe/cafe_menu_card.glb",
+    "props/cafe/cafe_napkin_holder.glb",
+    "props/cafe/cafe_sugar_jar.glb",
+    "props/cafe/cafe_tip_jar.glb",
+    "props/cafe/cafe_togo_cup.glb",
+    "props/gull/gull.glb",
+    "props/hobby/guitar_case_electric.glb",
+    "props/hobby/practice_amp.glb"
+  ],
+  "assets_missing": [],
+  "asset_res_prefix": "res://world_build/assets/",
+  "license_issues": [],
+  "files": [
+    "world_build/world_build_chunk.gd",
+    "world_build/world_build_multimesh.gd",
+    "world_build/chunks/r0_0.tscn",
+    "world_build/chunks/r0_0.manifest.json",
+    "world_build/chunks/r0_1.tscn",
+    "world_build/chunks/r0_1.manifest.json",
+    "world_build/chunks/r1_0.tscn",
+    "world_build/chunks/r1_0.manifest.json",
+    "world_build/chunks/r1_1.tscn",
+    "world_build/chunks/r1_1.manifest.json",
+    "world_build/chunks/r2_0.tscn",
+    "world_build/chunks/r2_0.manifest.json",
+    "world_build/chunks/r2_1.tscn",
+    "world_build/chunks/r2_1.manifest.json"
+  ]
+}

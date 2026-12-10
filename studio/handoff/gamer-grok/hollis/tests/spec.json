@@ -1,0 +1,189 @@
+{
+  "format": "wbt-character-spec/1",
+  "seeds": [
+    1,
+    7,
+    42
+  ],
+  "days": 7,
+  "start": "D1 06:00",
+  "modes": [
+    "core",
+    "full"
+  ],
+  "determinism": true,
+  "routine": [
+    {
+      "id": "sleeps_at_home",
+      "place": "home_b",
+      "from": "23:00",
+      "to": "05:30",
+      "min_fraction": 0.9
+    },
+    {
+      "id": "morning_clock",
+      "place": "pier_end",
+      "from": "07:30",
+      "to": "11:00",
+      "days": [
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri"
+      ],
+      "min_fraction": 0.6,
+      "max_late_minutes": 60
+    },
+    {
+      "id": "weekend_ferry",
+      "place": "ferry_slip",
+      "from": "07:30",
+      "to": "11:00",
+      "days": [
+        "sat",
+        "sun"
+      ],
+      "min_fraction": 0.6,
+      "max_late_minutes": 60
+    },
+    {
+      "id": "kayak_desk_afternoon",
+      "place": "kayak_hut",
+      "from": "13:30",
+      "to": "17:00",
+      "min_fraction": 0.6
+    },
+    {
+      "id": "evening_clock",
+      "place": "pier_end",
+      "from": "17:50",
+      "to": "18:50",
+      "min_fraction": 0.5
+    },
+    {
+      "id": "fish_bar_evening",
+      "place": "fish_bar",
+      "from": "19:10",
+      "to": "20:20",
+      "min_fraction": 0.4
+    },
+    {
+      "id": "quiet_hours_at_home",
+      "place": "home_b",
+      "from": "20:50",
+      "to": "22:20",
+      "min_fraction": 0.6
+    },
+    {
+      "id": "lunch_on_the_seawall",
+      "place": "boardwalk_bench",
+      "from": "12:10",
+      "to": "12:50",
+      "min_fraction": 0.6
+    }
+  ],
+  "forbidden": [
+    {
+      "place": "kayak_hut",
+      "from": "19:30",
+      "to": "08:30"
+    },
+    {
+      "place": "pier_end",
+      "from": "23:00",
+      "to": "05:00"
+    }
+  ],
+  "must_visit": [
+    "pier_end",
+    "home_b"
+  ],
+  "needs": {
+    "critical_fraction": 0.12,
+    "rules": {
+      "duty": {
+        "floor": 0.1,
+        "mean_min": 0.4,
+        "restored_each_day": true
+      },
+      "energy": {
+        "restored_each_day": true
+      },
+      "hunger": {
+        "restored_each_day": true
+      }
+    }
+  },
+  "smart_objects": {
+    "must_use": [
+      "tide_clock",
+      "kayak_desk",
+      "seawall_bench",
+      "keeper_bed",
+      "tea_urn"
+    ],
+    "min_uses_per_day": {
+      "tide_clock": 1
+    },
+    "respect_hours": true,
+    "respect_capacity": true,
+    "respect_uses_per_day": true,
+    "check_effects": true,
+    "max_blocked": 0,
+    "min_uses_weekdays": {
+      "tide_clock": 2
+    }
+  },
+  "bridge": {
+    "independence": true,
+    "probes": [
+      {
+        "id": "keeper_on_the_pier",
+        "at": "D1 08:10",
+        "go_to": "pier_end",
+        "expect": {
+          "nearby_has": "Hollis",
+          "npc": {
+            "place": "pier_end",
+            "object": "tide_clock"
+          }
+        }
+      },
+      {
+        "id": "kayak_hut_afternoon",
+        "at": "D1 14:00",
+        "go_to": "kayak_hut",
+        "expect": {
+          "nearby_has": "Hollis"
+        }
+      },
+      {
+        "id": "asleep_at_home",
+        "at": "D1 23:50",
+        "go_to": "home_b",
+        "expect": {
+          "nearby_has": "Hollis",
+          "npc": {
+            "place": "home_b",
+            "doing": "sleep"
+          }
+        }
+      },
+      {
+        "id": "not_at_kayak_hut_at_night",
+        "at": "D2 21:00",
+        "go_to": "kayak_hut",
+        "expect": {
+          "nearby_lacks": "Hollis"
+        }
+      }
+    ]
+  },
+  "godot": {
+    "parity": true,
+    "seeds": [
+      7
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "description": "v8 movie: school day / dive gate unlock, transcode to mp4",
+  "original": "gamer_grok_tools/v8_movie.sh",
+  "done_marker": "MOVIE_DONE",
+  "steps": [
+    {
+      "type": "mkdir",
+      "id": "workdir",
+      "path": "{renders}/work"
+    },
+    {
+      "xvfb": true,
+      "lavapipe": true,
+      "rendering_driver": "vulkan",
+      "scene": "res://scenes/main.tscn",
+      "resolution": "1280x720",
+      "type": "godot_run",
+      "id": "record",
+      "announce": "movie start {time} load {loadavg}",
+      "timeout": 2400,
+      "write_movie": "{renders}/work/v8.avi",
+      "fixed_fps": 30,
+      "window_resolution": "1280x720",
+      "game_args": [
+        "--movie_v8",
+        "--quality=medium"
+      ],
+      "filter": "SCRIPT ERROR|at: res",
+      "head": 10
+    },
+    {
+      "type": "ffmpeg",
+      "id": "transcode",
+      "input": "{renders}/work/v8.avi",
+      "output": "{renders}/v8_school_day_dive_gate_unlock.mp4",
+      "crf": 20,
+      "delete_input": true
+    },
+    {
+      "type": "ls",
+      "id": "list_mp4",
+      "path": "{renders}/v8_school_day_dive_gate_unlock.mp4"
+    }
+  ],
+  "name": "v8_movie"
+}

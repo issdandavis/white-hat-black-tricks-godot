@@ -1,0 +1,8 @@
+; Test harness ONLY for the staged agentic NPC addon (parity + driver smoke tests).
+; Do not copy this file into godot_slice; copy addons/agentic_npc and data/npcs, data/npc_worlds, data/npc_catalog.json instead (see HANDOFF.md).
+config_version=5
+
+[application]
+
+config/name="agentic_npc_godot (staging tests)"
+config/features=PackedStringArray("4.7")

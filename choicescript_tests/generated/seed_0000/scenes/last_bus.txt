@@ -1,0 +1,82 @@
+*comment beat last_bus (planned for 23:31 at bus_stop)
+*set clock +6
+*if (clock < 1411)
+  *set clock 1411
+*set location "bus_stop"
+*gosub_scene lib presence
+[b]${clock_txt} · ${tod} · the Cafe Row last-bus stop[/b]
+[i]The Cafe Row last-bus stop: the sign says 23:45. The dean says the bus runs empty.[/i]
+[[T ev=beat|beat=last_bus|clock=${clock}|loc=${location}|mara=${mara_area}|attendant=${attendant_area}|jogger=${jogger_area}|neighbor=${neighbor_area}|lab=${lab_passed}|tool=${tool_used}|clue=${clue_found}|athletic=${athletic}|scripted=${scripted}]]
+*gosub_scene lib invariants
+*label stop_menu
+*gosub_scene lib presence
+It is ${clock_txt}.
+*if (bus_here)
+  [[T ev=branch|id=last_bus:bus_at_curb]]
+  A bus idles at the curb, windows glowing like a sleepy aquarium.
+*else
+  No bus right now.
+*if (mara_area = location)
+  Mara says: "${mara_line}"
+  *set shown_mara true
+  [[T ev=talk|npc=mara|clock=${clock}|loc=${location}|spot=${mara_spot}|line=${mara_line}]]
+  *gosub_scene lib invariants
+*if (neighbor_area = location)
+  Theo (upstairs neighbor) says: "${neighbor_line}"
+  *set shown_neighbor true
+  [[T ev=talk|npc=neighbor|clock=${clock}|loc=${location}|spot=${neighbor_spot}|line=${neighbor_line}]]
+  *gosub_scene lib invariants
+*choice
+  *if (bus_here) #Board the bus.
+    [[T ev=branch|id=last_bus:board]]
+    *set rode_last_bus true
+    *set boarded_clock clock
+    *set boarded_bus_here bus_here
+    [[T ev=board|clock=${clock}|bus=${bus_here}|mara=${mara_area}]]
+    *gosub_scene lib invariants
+    *set mara_at_board mara_area
+    *if ((((mara_area = location) or (mara_area = "on_bus"))) and (clock >= 1422))
+      [[T ev=branch|id=last_bus:ride_with_mara]]
+      *set mara_rode true
+      [[T ev=ride|mara=${mara_area}|clock=${clock}]]
+      *if (not(mara_boundary))
+        *set mara_bond +3
+      Mara drops onto the seat next to you. 'Count us,' she says. You count one, two, a driver, and a whole lot of people nobody counted.
+    *else
+      [[T ev=branch|id=last_bus:ride_alone]]
+      You ride the last bus with a few strangers and your own thoughts. The bus is not empty.
+    [[T ev=end|how=bus|clock=${clock}|lab=${lab_passed}|clue=${clue_found}|first_fall=${first_fall}|rep=${punch_up_rep}|bond=${mara_bond}]]
+    *gosub_scene lib invariants
+    *ending
+  *if (((((clue_available) and (tool_used)) and (not(witness_ping))) and (clock >= 1405)) and (clock < 1422)) #Wait for the 23:41 ping on your phone.
+    [[T ev=branch|id=last_bus:watch_ping]]
+    *if (clock < 1421)
+      *set clock 1421
+    *gosub_scene lib presence
+    *set witness_ping true
+    Your phone buzzes: registrar.harbor.campus, sync-ping, FreeCafeWifi_TotallyLegit. Right on time. Right on the wrong network.
+    *goto stop_menu
+  *if ((clock < 1422) and (clock >= 1380)) #Wait for the last bus to pull in (23:42).
+    [[T ev=branch|id=last_bus:wait_for_last_bus]]
+    *set clock 1422
+    *gosub_scene lib presence
+    Headlights swing across the neon. Right on time, which the dean will not enjoy hearing.
+    *goto stop_menu
+  *if ((next_bus > clock) and (next_bus <= (clock + 45))) #Wait for the next bus.
+    [[T ev=branch|id=last_bus:wait_next_bus]]
+    *set clock next_bus
+    *gosub_scene lib presence
+    You watch the street until headlights show up.
+    *goto stop_menu
+  *if (clock < 1439) #Wait five minutes.
+    [[T ev=branch|id=last_bus:wait]]
+    *set clock +5
+    *gosub_scene lib presence
+    *goto stop_menu
+  #Walk home.
+    [[T ev=branch|id=last_bus:walk_home]]
+    You walk back under the neon. The last bus rumbles off or doesn't; either way, you have a story and a stack of evidence.
+    [[T ev=end|how=walk|clock=${clock}|lab=${lab_passed}|clue=${clue_found}|first_fall=${first_fall}|rep=${punch_up_rep}|bond=${mara_bond}]]
+    *gosub_scene lib invariants
+    *ending
+*ending

@@ -1,0 +1,53 @@
+{
+  "description": "Theo stills: flag off, theo3d, theo3d with HERO_NO_HAIR_SHADOW=1",
+  "original": "gamer_grok_tools/theo_shots.sh",
+  "done_marker": "THEO_DONE",
+  "defaults": {
+    "xvfb": true,
+    "lavapipe": true,
+    "rendering_driver": "vulkan",
+    "scene": "res://scenes/main.tscn",
+    "resolution": "1280x720",
+    "type": "godot_run",
+    "timeout": 900,
+    "filter": "THEO_3D|saved|SCRIPT|ERROR: [^5]"
+  },
+  "steps": [
+    {
+      "id": "flag_off",
+      "announce": "A flag off {time}",
+      "game_args": [
+        "--shots_theo",
+        "--quality=medium",
+        "--shots_base=149",
+        "--tag=_flagoff"
+      ]
+    },
+    {
+      "id": "theo3d",
+      "announce": "B flag on {time}",
+      "game_args": [
+        "--shots_theo",
+        "--quality=medium",
+        "--theo3d",
+        "--shots_base=155",
+        "--tag=_theo3d"
+      ]
+    },
+    {
+      "id": "nohairshadow",
+      "announce": "C flag on, hair shadow off {time}",
+      "env": {
+        "HERO_NO_HAIR_SHADOW": "1"
+      },
+      "game_args": [
+        "--shots_theo",
+        "--quality=medium",
+        "--theo3d",
+        "--shots_base=161",
+        "--tag=_nohairshadow"
+      ]
+    }
+  ],
+  "name": "theo_shots"
+}

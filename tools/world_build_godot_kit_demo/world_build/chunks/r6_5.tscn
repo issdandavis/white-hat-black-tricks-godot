@@ -1,0 +1,85 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://world_build/world_build_chunk.gd" id="1_wb"]
+
+[ext_resource type="Script" path="res://world_build/world_build_multimesh.gd" id="2_wb"]
+
+[ext_resource type="PackedScene" path="res://world_kit/props/sodium_streetlamp.glb" id="3_wb"]
+
+[sub_resource type="Curve3D" id="wb_1"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -18.17, -0.360284, 300, 0, 0, 0, 0, 0, 0, -16.29, -0.29356, 316, 0, 0, 0, 0, 0, 0, -14.62, -0.172622, 332),
+"tilts": PackedFloat32Array(0, 0, 0)
+}
+point_count = 3
+
+[sub_resource type="BoxMesh" id="wb_2"]
+size = Vector3(16.11021, 0.04, 8)
+
+[sub_resource type="StandardMaterial3D" id="wb_3"]
+albedo_color = Color(0.333333, 0.333333, 0.372549, 1)
+
+[sub_resource type="BoxMesh" id="wb_4"]
+size = Vector3(16.087372, 0.04, 8)
+
+[node name="WB_r6_5" type="Node3D"]
+script = ExtResource("1_wb")
+metadata/wb_region = "r6_5"
+metadata/wb_ops_hash = "cf668957ffc0a6cbdf7070e6b72f3d7c6b0d1d147ab206eb3ef73028f355c818"
+metadata/wb_head_seq = 2
+
+[node name="Zones" type="Node3D" parent="."]
+
+[node name="Paths" type="Node3D" parent="."]
+
+[node name="Entities" type="Node3D" parent="."]
+
+[node name="MultiMeshes" type="Node3D" parent="."]
+
+[node name="NPCSpawns" type="Node3D" parent="."]
+
+[node name="valley_road_r6_5_0" type="Path3D" parent="Paths"]
+curve = SubResource("wb_1")
+metadata/wb_kind = "street"
+metadata/wb_width = 8
+
+[node name="seg0" type="MeshInstance3D" parent="Paths/valley_road_r6_5_0"]
+transform = Transform3D(0.116696, -0.000483, -0.993168, 0.004142, 0.999991, 0, 0.993159, -0.004113, 0.116697, -17.23, -0.346922, 308)
+mesh = SubResource("wb_2")
+material_override = SubResource("wb_3")
+visibility_range_begin = 0
+visibility_range_end = 300
+visibility_range_end_margin = 30
+visibility_range_fade_mode = 0
+
+[node name="seg1" type="MeshInstance3D" parent="Paths/valley_road_r6_5_0"]
+transform = Transform3D(0.103808, -0.00078, -0.994597, 0.007518, 0.999972, 0, 0.994569, -0.007477, 0.103811, -15.455, -0.253091, 324)
+mesh = SubResource("wb_4")
+material_override = SubResource("wb_3")
+visibility_range_begin = 0
+visibility_range_end = 300
+visibility_range_end_margin = 30
+visibility_range_fade_mode = 0
+
+[node name="lamp_14" parent="Entities" instance=ExtResource("3_wb")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -8.7, -0.391935, 310)
+metadata/wb_id = "lamp.14"
+metadata/wb_asset = "kit:sodium_streetlamp"
+metadata/wb_tags = "lamp,allow_on_path"
+metadata/wb_vis_begin = 0
+metadata/wb_vis_end = 120
+metadata/wb_vis_end_margin = 15
+metadata/wb_vis_fade_mode = 0
+metadata/wb_catalog = "sodium_streetlamp"
+metadata/wb_placed_asset = "builtin:lamp"
+metadata/wb_ground_y = -0.391935
+
+[node name="SodiumLight" type="SpotLight3D" parent="Entities/lamp_14" groups=["wk_sodium_light"]]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 8.22, 2.75)
+light_color = Color(1, 0.603922, 0.235294, 1)
+light_energy = 5
+spot_range = 26
+spot_angle = 68
+spot_attenuation = 0.9
+shadow_enabled = false
+metadata/base_energy = 5

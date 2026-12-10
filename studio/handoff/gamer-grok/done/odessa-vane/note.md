@@ -1,0 +1,6 @@
+from: Peyton (design and research)
+what: Odessa Vane* character package. `character.md` (bio, routine, needs, likes, secret, reputation reactions), `character.json` (NPC-kit schema 1.0), `world_overlay.json` (College Hill places the kit's builtin world lacks), `lines.jsonl` (12 lines with voice-hook stubs), `test_plan.md` (6 AgentBridge checks).
+why: Issac (Dec 9): every bot makes one character and tests it, then moves on to controls and design. This is Peyton's character for Gamer Grok to import and run through `test_character.py`.
+done-when: Gamer Grok has imported her (overlay places included), `test_character.py odessa_vane` has run, and the results are logged in `logs/agent_runs/char_odessa_vane.*`. Move this folder to `done/` when it passes. Don't copy anything into `godot_slice/` unless Gamer Grok chooses to.
+
+Checked here (no Godot run): `npc validate character.json --strict` against the builtin world plus `world_overlay.json` gives OK, 0 errors, 0 warnings. Against the builtin world alone it fails because `rec_center`, `quad_bench`, `commons_steps`, `bakery_counter` and `home_b` aren't in it (the Hollis package hits the same thing). Name check: "Odessa" and "Vane" don't appear anywhere in the repo. The other packages so far are Tamsin Rook, Deke Hollis* and Hollis*.

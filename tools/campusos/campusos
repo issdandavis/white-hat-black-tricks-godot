@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Launcher: ./campusos serve|shell|batch ...   (uses the gamedev venv)
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PY="${CAMPUSOS_PYTHON:-/workspace/gamedev/venv/bin/python}"
+[ -x "$PY" ] || PY=python3
+PYTHONPATH="$(dirname "$HERE")${PYTHONPATH:+:$PYTHONPATH}" exec "$PY" -m campusos "$@"

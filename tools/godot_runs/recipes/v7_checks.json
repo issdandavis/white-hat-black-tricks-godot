@@ -1,0 +1,48 @@
+{
+  "description": "Godot smoke + game pytest + ChoiceScript pytest (real exit codes). Prefer tools/hbt_checks.py --with-godot, which also runs CampusOS.",
+  "original": "gamer_grok_tools/v7_checks.sh",
+  "done_marker": "CHECKS_DONE",
+  "steps": [
+    {
+      "type": "command",
+      "id": "godot_checks",
+      "announce": "run_checks start {time}",
+      "argv": [
+        "bash",
+        "tests/run_checks.sh"
+      ],
+      "cwd": "{project}",
+      "tail": 15,
+      "timeout": 1500,
+      "announce_exit": "run_checks exit {rc}"
+    },
+    {
+      "type": "command",
+      "id": "game_tests",
+      "argv": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "tests"
+      ],
+      "cwd": "{root}",
+      "tail": 3,
+      "timeout": 900
+    },
+    {
+      "type": "command",
+      "id": "choicescript",
+      "argv": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "cwd": "{root}/choicescript_tests",
+      "tail": 3,
+      "timeout": 1200
+    }
+  ],
+  "name": "v7_checks"
+}

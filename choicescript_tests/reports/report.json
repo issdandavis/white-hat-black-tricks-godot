@@ -1,0 +1,985 @@
+{
+ "result": "PASS",
+ "seeds": 20,
+ "runs_each": 5,
+ "violations": {},
+ "known_issues": {
+  "INTRO_MARA_OFF_SCHEDULE": "Mara is at the couch from 17:39 to 21:27 in the cutscene; schedule puts her at: ['cafe']"
+ },
+ "conformance": [
+  {
+   "name": "Mara: schedule sorted and starts at midnight",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "Mara: every spot exists in the world and maps to an area",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "Mara: nobody is scheduled inside Jules's apartment",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "Mara: hidden spots (edges, on the bus) are exactly the offscreen/on-bus areas",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "Dot: schedule sorted and starts at midnight",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "Dot: every spot exists in the world and maps to an area",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "Dot: nobody is scheduled inside Jules's apartment",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "Dot: hidden spots (edges, on the bus) are exactly the offscreen/on-bus areas",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "Rex: schedule sorted and starts at midnight",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "Rex: every spot exists in the world and maps to an area",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "Rex: nobody is scheduled inside Jules's apartment",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "Rex: hidden spots (edges, on the bus) are exactly the offscreen/on-bus areas",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "Theo: schedule sorted and starts at midnight",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "Theo: every spot exists in the world and maps to an area",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "Theo: nobody is scheduled inside Jules's apartment",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "Theo: hidden spots (edges, on the bus) are exactly the offscreen/on-bus areas",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "NPC schedules never read the player's position (no 'player' in npc.gd target code)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "slice last bus leaves the stop at 23:45",
+   "passed": true,
+   "detail": "arrives 23:42, leaves 23:45"
+  },
+  {
+   "name": "bus-stop sign says 'last bus 23:45'",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "Mara reaches the bus stop before the last bus",
+   "passed": true,
+   "detail": "at 23:15"
+  },
+  {
+   "name": "Mara is at the stop while the last bus is there (so she can board)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "Mara boards the last bus: her on_bus entry starts when it leaves",
+   "passed": true,
+   "detail": "on_bus at 23:45, bus leaves 23:45"
+  },
+  {
+   "name": "Moving Day: upstairs neighbor is on the landing when the cutscene shows him",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "name": "lab gate: tool is locked before the lab is passed",
+   "passed": true,
+   "detail": "This tool is still locked. Finish the last-bus lab on your P"
+  },
+  {
+   "name": "lab gate: run_tool refuses while locked",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "lab gate: the starter code does not pass",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "lab gate: the dean's headline alone does not pass",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "lab gate: failed tries leave the tool locked",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "lab gate: the careful solution passes and unlocks the tool",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "lab gate: tool is usable after the lab is passed",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "transit tool runs after the lab and reports the registrar clue",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "lab gate: a tool listed without a passing receipt stays locked",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "transit logs are deterministic per seed",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "registrar sync-ping (23:41) lands before the last bus arrives",
+   "passed": true,
+   "detail": "ping 23:41, bus arrives 23:42"
+  }
+ ],
+ "coverage": {
+  "tags": {
+   "time_of_day": {
+    "afternoon": 7,
+    "evening": 6,
+    "morning": 2,
+    "small_hours": 5
+   },
+   "location(start)": {
+    "apartment": 2,
+    "arcade": 5,
+    "bench": 4,
+    "bus_stop": 1,
+    "cafe": 1,
+    "laundromat": 5,
+    "noodle_bar": 2
+   },
+   "npcs_present(start)": {
+    "(nobody)": 13,
+    "attendant": 4,
+    "neighbor": 3
+   },
+   "athletic": {
+    "high(>=60)": 8,
+    "low(<60)": 12
+   },
+   "studious": {
+    "high(>=60)": 7,
+    "low(<60)": 13
+   },
+   "prankster": {
+    "high(>=60)": 10,
+    "low(<60)": 10
+   },
+   "reputation": {
+    "neutral": 10,
+    "punch_up": 5,
+    "troublemaker": 5
+   },
+   "lab_passed": {
+    "False": 16,
+    "True": 4
+   },
+   "clue_found": {
+    "False": 20
+   },
+   "registrar_pings": {
+    "False": 5,
+    "True": 15
+   },
+   "day1": {
+    "False": 11,
+    "True": 9
+   },
+   "rushes_tool": {
+    "False": 16,
+    "True": 4
+   }
+  },
+  "branches": {
+   "possible": 69,
+   "hit": 68,
+   "never_hit": [
+    "bench:race_lose"
+   ]
+  },
+  "outcomes": {
+   "clue_found=false": 87,
+   "clue_found=true": 13,
+   "ended by bus": 41,
+   "ended by walk": 59,
+   "first_fall=jules_slip": 19,
+   "first_fall=none": 71,
+   "first_fall=secondary": 10,
+   "lab_passed=false": 51,
+   "lab_passed=true": 49
+  },
+  "cs_lines": {
+   "lines": 17715,
+   "hit": 13207,
+   "pct": 74.6,
+   "bug_lines_hit": 0
+  }
+ },
+ "mutation_suite": null,
+ "per_seed": [
+  {
+   "seed": 0,
+   "quick": true,
+   "random": true,
+   "tags": {
+    "time_of_day": "morning",
+    "athletic": 30,
+    "studious": 45,
+    "prankster": 80,
+    "reputation": "punch_up",
+    "lab_passed": false,
+    "clue_found": false,
+    "registrar_pings": true,
+    "day1": false,
+    "rushes_tool": false,
+    "log_seed": 2000,
+    "start_clock": 522,
+    "location": "bench",
+    "npcs_present": []
+   },
+   "spine": [
+    "opening",
+    "drift_01",
+    "pc_lab",
+    "bench",
+    "drift_02",
+    "first_fall",
+    "drift_03",
+    "bag_steps",
+    "drift_04",
+    "transit",
+    "drift_05",
+    "cafe_shift",
+    "last_bus"
+   ],
+   "violations": [],
+   "saved": "generated/seed_0000"
+  },
+  {
+   "seed": 1,
+   "quick": true,
+   "random": true,
+   "tags": {
+    "time_of_day": "afternoon",
+    "athletic": 15,
+    "studious": 45,
+    "prankster": 90,
+    "reputation": "neutral",
+    "lab_passed": false,
+    "clue_found": false,
+    "registrar_pings": true,
+    "day1": true,
+    "rushes_tool": false,
+    "log_seed": 2001,
+    "start_clock": 930,
+    "location": "arcade",
+    "npcs_present": []
+   },
+   "spine": [
+    "opening",
+    "drift_01",
+    "moving_day",
+    "drift_02",
+    "bag_steps",
+    "drift_03",
+    "bench",
+    "drift_04",
+    "pc_lab",
+    "cafe_shift",
+    "last_bus"
+   ],
+   "violations": [],
+   "saved": "generated/seed_0001"
+  },
+  {
+   "seed": 2,
+   "quick": true,
+   "random": true,
+   "tags": {
+    "time_of_day": "afternoon",
+    "athletic": 15,
+    "studious": 90,
+    "prankster": 30,
+    "reputation": "punch_up",
+    "lab_passed": false,
+    "clue_found": false,
+    "registrar_pings": true,
+    "day1": true,
+    "rushes_tool": false,
+    "log_seed": 2002,
+    "start_clock": 975,
+    "location": "bench",
+    "npcs_present": []
+   },
+   "spine": [
+    "opening",
+    "drift_01",
+    "moving_day",
+    "drift_02",
+    "first_fall",
+    "drift_03",
+    "bench",
+    "drift_04",
+    "pc_lab",
+    "drift_05",
+    "laundromat",
+    "drift_06",
+    "transit",
+    "drift_07",
+    "cafe_shift",
+    "last_bus"
+   ],
+   "violations": [],
+   "saved": "generated/seed_0002"
+  },
+  {
+   "seed": 3,
+   "quick": true,
+   "random": true,
+   "tags": {
+    "time_of_day": "small_hours",
+    "athletic": 55,
+    "studious": 45,
+    "prankster": 55,
+    "reputation": "neutral",
+    "lab_passed": true,
+    "clue_found": false,
+    "registrar_pings": false,
+    "day1": false,
+    "rushes_tool": true,
+    "log_seed": 2003,
+    "start_clock": 112,
+    "location": "arcade",
+    "npcs_present": []
+   },
+   "spine": [
+    "opening",
+    "drift_01",
+    "bench",
+    "drift_02",
+    "first_fall",
+    "drift_03",
+    "bag_steps",
+    "laundromat",
+    "last_bus"
+   ],
+   "violations": []
+  },
+  {
+   "seed": 4,
+   "quick": true,
+   "random": true,
+   "tags": {
+    "time_of_day": "small_hours",
+    "athletic": 65,
+    "studious": 55,
+    "prankster": 65,
+    "reputation": "troublemaker",
+    "lab_passed": true,
+    "clue_found": false,
+    "registrar_pings": true,
+    "day1": false,
+    "rushes_tool": true,
+    "log_seed": 2004,
+    "start_clock": 302,
+    "location": "cafe",
+    "npcs_present": []
+   },
+   "spine": [
+    "opening",
+    "drift_01",
+    "cafe_shift",
+    "drift_02",
+    "pc_lab",
+    "bag_steps",
+    "drift_03",
+    "transit",
+    "last_bus"
+   ],
+   "violations": []
+  },
+  {
+   "seed": 5,
+   "quick": true,
+   "random": true,
+   "tags": {
+    "time_of_day": "afternoon",
+    "athletic": 55,
+    "studious": 55,
+    "prankster": 45,
+    "reputation": "neutral",
+    "lab_passed": false,
+    "clue_found": false,
+    "registrar_pings": true,
+    "day1": true,
+    "rushes_tool": false,
+    "log_seed": 2005,
+    "start_clock": 809,
+    "location": "bus_stop",
+    "npcs_present": []
+   },
+   "spine": [
+    "opening",
+    "drift_01",
+    "moving_day",
+    "drift_02",
+    "cafe_shift",
+    "pc_lab",
+    "drift_03",
+    "first_fall",
+    "last_bus"
+   ],
+   "violations": []
+  },
+  {
+   "seed": 6,
+   "quick": true,
+   "random": true,
+   "tags": {
+    "time_of_day": "evening",
+    "athletic": 80,
+    "studious": 30,
+    "prankster": 65,
+    "reputation": "neutral",
+    "lab_passed": false,
+    "clue_found": false,
+    "registrar_pings": true,
+    "day1": false,
+    "rushes_tool": false,
+    "log_seed": 2006,
+    "start_clock": 1041,
+    "location": "apartment",
+    "npcs_present": []
+   },
+   "spine": [
+    "opening",
+    "drift_01",
+    "cafe_shift",
+    "drift_02",
+    "bench",
+    "bag_steps",
+    "drift_03",
+    "first_fall",
+    "last_bus"
+   ],
+   "violations": []
+  },
+  {
+   "seed": 7,
+   "quick": true,
+   "random": true,
+   "tags": {
+    "time_of_day": "morning",
+    "athletic": 15,
+    "studious": 45,
+    "prankster": 55,
+    "reputation": "punch_up",
+    "lab_passed": false,
+    "clue_found": false,
+    "registrar_pings": false,
+    "day1": false,
+    "rushes_tool": false,
+    "log_seed": 2007,
+    "start_clock": 491,
+    "location": "laundromat",
+    "npcs_present": [
+     "attendant"
+    ]
+   },
+   "spine": [
+    "opening",
+    "drift_01",
+    "first_fall",
+    "pc_lab",
+    "drift_02",
+    "cafe_shift",
+    "drift_03",
+    "bag_steps",
+    "last_bus"
+   ],
+   "violations": []
+  },
+  {
+   "seed": 8,
+   "quick": true,
+   "random": true,
+   "tags": {
+    "time_of_day": "evening",
+    "athletic": 30,
+    "studious": 30,
+    "prankster": 15,
+    "reputation": "neutral",
+    "lab_passed": false,
+    "clue_found": false,
+    "registrar_pings": true,
+    "day1": true,
+    "rushes_tool": false,
+    "log_seed": 2008,
+    "start_clock": 1112,
+    "location": "laundromat",
+    "npcs_present": [
+     "attendant"
+    ]
+   },
+   "spine": [
+    "opening",
+    "drift_01",
+    "moving_day",
+    "drift_02",
+    "bench",
+    "drift_03",
+    "pc_lab",
+    "first_fall",
+    "last_bus"
+   ],
+   "violations": []
+  },
+  {
+   "seed": 9,
+   "quick": true,
+   "random": true,
+   "tags": {
+    "time_of_day": "evening",
+    "athletic": 45,
+    "studious": 65,
+    "prankster": 90,
+    "reputation": "troublemaker",
+    "lab_passed": false,
+    "clue_found": false,
+    "registrar_pings": false,
+    "day1": false,
+    "rushes_tool": true,
+    "log_seed": 2009,
+    "start_clock": 1197,
+    "location": "arcade",
+    "npcs_present": []
+   },
+   "spine": [
+    "opening",
+    "drift_01",
+    "bag_steps",
+    "laundromat",
+    "drift_02",
+    "transit",
+    "drift_03",
+    "pc_lab",
+    "cafe_shift",
+    "drift_04",
+    "first_fall",
+    "last_bus"
+   ],
+   "violations": []
+  },
+  {
+   "seed": 10,
+   "quick": true,
+   "random": true,
+   "tags": {
+    "time_of_day": "small_hours",
+    "athletic": 15,
+    "studious": 55,
+    "prankster": 80,
+    "reputation": "neutral",
+    "lab_passed": true,
+    "clue_found": false,
+    "registrar_pings": true,
+    "day1": false,
+    "rushes_tool": false,
+    "log_seed": 2010,
+    "start_clock": 2,
+    "location": "noodle_bar",
+    "npcs_present": []
+   },
+   "spine": [
+    "opening",
+    "drift_01",
+    "cafe_shift",
+    "laundromat",
+    "bench",
+    "drift_02",
+    "first_fall",
+    "pc_lab",
+    "last_bus"
+   ],
+   "violations": []
+  },
+  {
+   "seed": 11,
+   "quick": true,
+   "random": true,
+   "tags": {
+    "time_of_day": "evening",
+    "athletic": 65,
+    "studious": 15,
+    "prankster": 30,
+    "reputation": "troublemaker",
+    "lab_passed": false,
+    "clue_found": false,
+    "registrar_pings": true,
+    "day1": false,
+    "rushes_tool": false,
+    "log_seed": 2011,
+    "start_clock": 1121,
+    "location": "laundromat",
+    "npcs_present": [
+     "attendant"
+    ]
+   },
+   "spine": [
+    "opening",
+    "drift_01",
+    "bag_steps",
+    "drift_02",
+    "bench",
+    "drift_03",
+    "laundromat",
+    "drift_04",
+    "cafe_shift",
+    "drift_05",
+    "pc_lab",
+    "first_fall",
+    "drift_06",
+    "transit",
+    "last_bus"
+   ],
+   "violations": []
+  },
+  {
+   "seed": 12,
+   "quick": true,
+   "random": true,
+   "tags": {
+    "time_of_day": "small_hours",
+    "athletic": 80,
+    "studious": 65,
+    "prankster": 15,
+    "reputation": "neutral",
+    "lab_passed": false,
+    "clue_found": false,
+    "registrar_pings": true,
+    "day1": false,
+    "rushes_tool": false,
+    "log_seed": 2012,
+    "start_clock": 330,
+    "location": "laundromat",
+    "npcs_present": []
+   },
+   "spine": [
+    "opening",
+    "drift_01",
+    "pc_lab",
+    "drift_02",
+    "transit",
+    "drift_03",
+    "first_fall",
+    "drift_04",
+    "cafe_shift",
+    "last_bus"
+   ],
+   "violations": []
+  },
+  {
+   "seed": 13,
+   "quick": true,
+   "random": true,
+   "tags": {
+    "time_of_day": "afternoon",
+    "athletic": 65,
+    "studious": 55,
+    "prankster": 90,
+    "reputation": "punch_up",
+    "lab_passed": false,
+    "clue_found": false,
+    "registrar_pings": false,
+    "day1": true,
+    "rushes_tool": false,
+    "log_seed": 2013,
+    "start_clock": 947,
+    "location": "arcade",
+    "npcs_present": []
+   },
+   "spine": [
+    "opening",
+    "drift_01",
+    "pc_lab",
+    "drift_02",
+    "moving_day",
+    "drift_03",
+    "laundromat",
+    "transit",
+    "drift_04",
+    "first_fall",
+    "drift_05",
+    "bag_steps",
+    "last_bus"
+   ],
+   "violations": []
+  },
+  {
+   "seed": 14,
+   "quick": true,
+   "random": true,
+   "tags": {
+    "time_of_day": "small_hours",
+    "athletic": 80,
+    "studious": 55,
+    "prankster": 45,
+    "reputation": "troublemaker",
+    "lab_passed": true,
+    "clue_found": false,
+    "registrar_pings": true,
+    "day1": false,
+    "rushes_tool": true,
+    "log_seed": 2014,
+    "start_clock": 189,
+    "location": "apartment",
+    "npcs_present": []
+   },
+   "spine": [
+    "opening",
+    "drift_01",
+    "cafe_shift",
+    "pc_lab",
+    "drift_02",
+    "bag_steps",
+    "drift_03",
+    "bench",
+    "drift_04",
+    "first_fall",
+    "last_bus"
+   ],
+   "violations": []
+  },
+  {
+   "seed": 15,
+   "quick": true,
+   "random": true,
+   "tags": {
+    "time_of_day": "evening",
+    "athletic": 80,
+    "studious": 90,
+    "prankster": 80,
+    "reputation": "troublemaker",
+    "lab_passed": false,
+    "clue_found": false,
+    "registrar_pings": true,
+    "day1": true,
+    "rushes_tool": false,
+    "log_seed": 2015,
+    "start_clock": 1152,
+    "location": "bench",
+    "npcs_present": [
+     "neighbor"
+    ]
+   },
+   "spine": [
+    "opening",
+    "drift_01",
+    "moving_day",
+    "drift_02",
+    "first_fall",
+    "drift_03",
+    "pc_lab",
+    "drift_04",
+    "cafe_shift",
+    "last_bus"
+   ],
+   "violations": []
+  },
+  {
+   "seed": 16,
+   "quick": true,
+   "random": true,
+   "tags": {
+    "time_of_day": "afternoon",
+    "athletic": 30,
+    "studious": 80,
+    "prankster": 80,
+    "reputation": "neutral",
+    "lab_passed": false,
+    "clue_found": false,
+    "registrar_pings": true,
+    "day1": true,
+    "rushes_tool": false,
+    "log_seed": 2016,
+    "start_clock": 812,
+    "location": "noodle_bar",
+    "npcs_present": [
+     "neighbor"
+    ]
+   },
+   "spine": [
+    "opening",
+    "drift_01",
+    "pc_lab",
+    "drift_02",
+    "moving_day",
+    "drift_03",
+    "bag_steps",
+    "transit",
+    "drift_04",
+    "bench",
+    "last_bus"
+   ],
+   "violations": []
+  },
+  {
+   "seed": 17,
+   "quick": true,
+   "random": true,
+   "tags": {
+    "time_of_day": "afternoon",
+    "athletic": 90,
+    "studious": 80,
+    "prankster": 90,
+    "reputation": "punch_up",
+    "lab_passed": false,
+    "clue_found": false,
+    "registrar_pings": true,
+    "day1": true,
+    "rushes_tool": false,
+    "log_seed": 2017,
+    "start_clock": 963,
+    "location": "laundromat",
+    "npcs_present": [
+     "attendant"
+    ]
+   },
+   "spine": [
+    "opening",
+    "drift_01",
+    "laundromat",
+    "drift_02",
+    "moving_day",
+    "drift_03",
+    "bag_steps",
+    "drift_04",
+    "pc_lab",
+    "drift_05",
+    "transit",
+    "drift_06",
+    "cafe_shift",
+    "last_bus"
+   ],
+   "violations": []
+  },
+  {
+   "seed": 18,
+   "quick": true,
+   "random": true,
+   "tags": {
+    "time_of_day": "afternoon",
+    "athletic": 30,
+    "studious": 55,
+    "prankster": 55,
+    "reputation": "neutral",
+    "lab_passed": false,
+    "clue_found": false,
+    "registrar_pings": false,
+    "day1": true,
+    "rushes_tool": false,
+    "log_seed": 2018,
+    "start_clock": 974,
+    "location": "arcade",
+    "npcs_present": []
+   },
+   "spine": [
+    "opening",
+    "drift_01",
+    "moving_day",
+    "drift_02",
+    "pc_lab",
+    "bench",
+    "drift_03",
+    "laundromat",
+    "drift_04",
+    "transit",
+    "drift_05",
+    "cafe_shift",
+    "last_bus"
+   ],
+   "violations": []
+  },
+  {
+   "seed": 19,
+   "quick": true,
+   "random": true,
+   "tags": {
+    "time_of_day": "evening",
+    "athletic": 55,
+    "studious": 65,
+    "prankster": 15,
+    "reputation": "neutral",
+    "lab_passed": false,
+    "clue_found": false,
+    "registrar_pings": true,
+    "day1": false,
+    "rushes_tool": false,
+    "log_seed": 2019,
+    "start_clock": 1184,
+    "location": "bench",
+    "npcs_present": [
+     "neighbor"
+    ]
+   },
+   "spine": [
+    "opening",
+    "drift_01",
+    "bag_steps",
+    "bench",
+    "drift_02",
+    "pc_lab",
+    "first_fall",
+    "last_bus"
+   ],
+   "violations": []
+  }
+ ]
+}

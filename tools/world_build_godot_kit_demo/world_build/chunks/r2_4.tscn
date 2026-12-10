@@ -1,0 +1,89 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://world_build/world_build_chunk.gd" id="1_wb"]
+
+[ext_resource type="Script" path="res://world_build/world_build_multimesh.gd" id="2_wb"]
+
+[ext_resource type="PackedScene" path="res://world_kit/props/fir_b.glb" id="3_wb"]
+
+[ext_resource type="PackedScene" path="res://world_kit/props/alder.glb" id="4_wb"]
+
+[ext_resource type="PackedScene" path="res://world_kit/props/fir_a.glb" id="5_wb"]
+
+[sub_resource type="MultiMesh" id="wb_1"]
+transform_format = 1
+instance_count = 5
+buffer = PackedFloat32Array(-0.720998, 0, 0.571456, -166.088, 0, 0.92, 0, 0.806994, -0.571456, 0, -0.720998, 269.038, -0.909084, 0, 0.720531, -193.893, 0, 1.16, 0, 0.745088, -0.720531, 0, -0.909084, 266.364, 1.021002, 0, -0.435494, -185.293, 0, 1.11, 0, 0.817643, 0.435494, 0, 1.021002, 270.251, -0.708508, 0, 0.677065, -194.511, 0, 0.98, 0, 1.744906, -0.677065, 0, -0.708508, 285.097, -0.701891, 0, 0.948551, -195.411, 0, 1.18, 0, 1.050613, -0.948551, 0, -0.701891, 273.174)
+
+[node name="WB_r2_4" type="Node3D"]
+script = ExtResource("1_wb")
+metadata/wb_region = "r2_4"
+metadata/wb_ops_hash = "082018555f0bc273ba3e5c8ac0a049291f86565ce64a2bc22c38a9afb8d00d1f"
+metadata/wb_head_seq = 8
+
+[node name="Zones" type="Node3D" parent="."]
+
+[node name="Paths" type="Node3D" parent="."]
+
+[node name="Entities" type="Node3D" parent="."]
+
+[node name="MultiMeshes" type="Node3D" parent="."]
+
+[node name="NPCSpawns" type="Node3D" parent="."]
+
+[node name="tree_128" parent="Entities" instance=ExtResource("3_wb")]
+transform = Transform3D(-0.936248, 0, 0.538367, 0, 1.08, 0, -0.538367, 0, -0.936248, -189.693, 0.832818, 271.423)
+metadata/wb_id = "tree.128"
+metadata/wb_asset = "kit:fir_b"
+metadata/wb_tags = "tree"
+metadata/wb_vis_begin = 0
+metadata/wb_vis_end = 220
+metadata/wb_vis_end_margin = 30
+metadata/wb_vis_fade_mode = 0
+metadata/wb_catalog = "fir_b"
+metadata/wb_placed_asset = "builtin:tree"
+metadata/wb_ground_y = 0.832818
+
+[node name="tree_131" parent="Entities" instance=ExtResource("4_wb")]
+transform = Transform3D(1.179854, 0, -0.018535, 0, 1.18, 0, 0.018535, 0, 1.179854, -168.109, 1.417608, 287.214)
+metadata/wb_id = "tree.131"
+metadata/wb_asset = "kit:alder"
+metadata/wb_tags = "tree"
+metadata/wb_vis_begin = 0
+metadata/wb_vis_end = 220
+metadata/wb_vis_end_margin = 30
+metadata/wb_vis_fade_mode = 0
+metadata/wb_catalog = "alder"
+metadata/wb_placed_asset = "builtin:tree"
+metadata/wb_ground_y = 1.417608
+
+[node name="tree_135" parent="Entities" instance=ExtResource("4_wb")]
+transform = Transform3D(0.255957, 0, 0.935621, 0, 0.97, 0, -0.935621, 0, 0.255957, -191.665, 1.798868, 294.392)
+metadata/wb_id = "tree.135"
+metadata/wb_asset = "kit:alder"
+metadata/wb_tags = "tree"
+metadata/wb_vis_begin = 0
+metadata/wb_vis_end = 220
+metadata/wb_vis_end_margin = 30
+metadata/wb_vis_fade_mode = 0
+metadata/wb_catalog = "alder"
+metadata/wb_placed_asset = "builtin:tree"
+metadata/wb_ground_y = 1.798868
+
+[node name="mm_kit_fir_a" type="MultiMeshInstance3D" parent="MultiMeshes"]
+script = ExtResource("2_wb")
+multimesh = SubResource("wb_1")
+instance_xforms = PackedFloat32Array(-0.720998, 0, 0.571456, 0, 0.92, 0, -0.571456, 0, -0.720998, -166.088, 0.806994, 269.038, -0.909084, 0, 0.720531, 0, 1.16, 0, -0.720531, 0, -0.909084, -193.893, 0.745088, 266.364, 1.021002, 0, -0.435494, 0, 1.11, 0, 0.435494, 0, 1.021002, -185.293, 0.817643, 270.251, -0.708508, 0, 0.677065, 0, 0.98, 0, -0.677065, 0, -0.708508, -194.511, 1.744906, 285.097, -0.701891, 0, 0.948551, 0, 1.18, 0, -0.948551, 0, -0.701891, -195.411, 1.050613, 273.174)
+source_scene = ExtResource("5_wb")
+visibility_range_begin = 0
+visibility_range_end = 220
+visibility_range_end_margin = 30
+visibility_range_fade_mode = 0
+metadata/wb_asset = "kit:fir_a"
+metadata/wb_count = 5
+metadata/wb_vis_begin = 0
+metadata/wb_vis_end = 220
+metadata/wb_vis_end_margin = 30
+metadata/wb_vis_fade_mode = 0
+metadata/wb_catalog = "fir_a"
+metadata/wb_placed_asset = "builtin:tree"

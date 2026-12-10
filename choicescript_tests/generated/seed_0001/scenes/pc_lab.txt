@@ -1,0 +1,59 @@
+*comment beat pc_lab (planned for 20:51 at apartment)
+*set clock +6
+*if (clock < 1251)
+  *set clock 1251
+*set location "apartment"
+*gosub_scene lib presence
+[b]${clock_txt} · ${tod} · the apartment above the laundromat[/b]
+[i]Jules's PC at the desk under the sloped ceiling. CampusOS blinks awake.[/i]
+[[T ev=beat|beat=pc_lab|clock=${clock}|loc=${location}|mara=${mara_area}|attendant=${attendant_area}|jogger=${jogger_area}|neighbor=${neighbor_area}|lab=${lab_passed}|tool=${tool_used}|clue=${clue_found}|athletic=${athletic}|scripted=${scripted}]]
+*gosub_scene lib invariants
+*if (lab_passed)
+  [[T ev=branch|id=pc_lab:already_passed]]
+  Your receipt chain glows: the lab is done and the tool is unlocked. Nobody can take that away.
+  *choice
+    #Re-read the dean's headline for fun.
+      [[T ev=branch|id=pc_lab:reread]]
+      The dean says the last bus averages 0.71 riders per stop. You smile like a person holding a clipboard.
+    #Close the lab.
+      [[T ev=branch|id=pc_lab:close]]
+      The screen dims.
+*else
+  *label lab_menu
+  LAB 1: the dean says the last bus averages 0.71 riders per stop. Is the bus really empty? (20 sensor dropouts in the data.)
+  *choice
+    *if (lab_attempts < 3) #Write the careful analysis: fix the dropouts using the driver's clipboard.
+      [[T ev=branch|id=pc_lab:careful_attempt]]
+      *rand roll 1 100
+      *set chance (((studious + 20) + lab_bonus) + (lab_attempts * 15))
+      *if (roll <= chance)
+        [[T ev=branch|id=pc_lab:lab_pass]]
+        *set lab_passed true
+        *set tool_unlocked true
+        *set studious +4
+        The grader lights up: busiest stop is Cafe Row. Score 1.00. TOOL UNLOCKED: harbornet_transit_log_parser.
+        [[T ev=lab|passed=true|attempts=${lab_attempts}|clock=${clock}]]
+      *else
+        [[T ev=branch|id=pc_lab:lab_fail]]
+        *set lab_attempts +1
+        Evidence incomplete. The grader suggests coffee and a second look at the sensor column.
+        [[T ev=lab|passed=false|attempts=${lab_attempts}|clock=${clock}]]
+        *goto lab_menu
+    *hide_reuse #Submit the dean's headline number as the answer.
+      [[T ev=branch|id=pc_lab:headline_only]]
+      Evidence incomplete. The headline averaged the late riders away. Try something that counts them.
+      *goto lab_menu
+    *if ((bus_hint) and (lab_bonus = 0)) #Remember Mara's hint about the driver's clipboard.
+      [[T ev=branch|id=pc_lab:use_hint]]
+      *set lab_bonus 15
+      A clipboard. Of course. Humans write down what machines drop.
+      *goto lab_menu
+    #Leave the PC for later.
+      [[T ev=branch|id=pc_lab:leave_lab]]
+      The cursor blinks like it's patient.
+*set clock +10
+*gosub_scene lib presence
+*set scripted "none"
+*gosub_scene lib invariants
+[[T ev=beat_end|beat=pc_lab|clock=${clock}]]
+*finish

@@ -1,0 +1,2690 @@
+{
+ "format": "agentic_npc.parity/1",
+ "seed": 7,
+ "ticks": 288,
+ "start": "D1 06:00",
+ "world": "harbor_end_slice",
+ "tick_minutes": 10,
+ "npcs": [
+  "ines",
+  "mara",
+  "theo"
+ ],
+ "decisions": [
+  {
+   "tick": 0,
+   "npc": "ines",
+   "goal": "schedule",
+   "reason": "start",
+   "total": 1.0745,
+   "plan": [
+    "sleep@home_a"
+   ]
+  },
+  {
+   "tick": 0,
+   "npc": "mara",
+   "goal": "duty",
+   "reason": "start",
+   "total": 0.3437,
+   "plan": [
+    "work_shift@cafe_counter"
+   ]
+  },
+  {
+   "tick": 0,
+   "npc": "theo",
+   "goal": "schedule",
+   "reason": "start",
+   "total": 0.6279,
+   "plan": [
+    "sleep@apt_3a"
+   ]
+  },
+  {
+   "tick": 3,
+   "npc": "mara",
+   "goal": "schedule",
+   "reason": "schedule_change",
+   "total": 0.6787,
+   "plan": [
+    "work_shift@cafe_counter"
+   ]
+  },
+  {
+   "tick": 7,
+   "npc": "ines",
+   "goal": "duty",
+   "reason": "plan_done",
+   "total": 0.3704,
+   "plan": [
+    "tidy@home_a"
+   ]
+  },
+  {
+   "tick": 11,
+   "npc": "ines",
+   "goal": "hunger",
+   "reason": "plan_done",
+   "total": 0.1951,
+   "plan": [
+    "buy_food@cafe_counter",
+    "eat@cafe_counter"
+   ]
+  },
+  {
+   "tick": 15,
+   "npc": "ines",
+   "goal": "schedule",
+   "reason": "plan_done",
+   "total": 0.8002,
+   "plan": [
+    "work_shift@library_desk"
+   ]
+  },
+  {
+   "tick": 16,
+   "npc": "theo",
+   "goal": "fun",
+   "reason": "plan_done",
+   "total": 0.6314,
+   "plan": [
+    "play_games@apt_3a"
+   ]
+  },
+  {
+   "tick": 18,
+   "npc": "theo",
+   "goal": "social",
+   "reason": "schedule_change",
+   "total": 0.4024,
+   "plan": [
+    "chat@landing"
+   ]
+  },
+  {
+   "tick": 22,
+   "npc": "theo",
+   "goal": "schedule",
+   "reason": "reconsider",
+   "total": 0.4771,
+   "plan": [
+    "play_games@arcade"
+   ]
+  },
+  {
+   "tick": 35,
+   "npc": "theo",
+   "goal": "hunger",
+   "reason": "plan_done",
+   "total": 0.4563,
+   "plan": [
+    "grab_snack@landing",
+    "eat@landing"
+   ]
+  },
+  {
+   "tick": 36,
+   "npc": "mara",
+   "goal": "schedule",
+   "reason": "schedule_change",
+   "total": 1.0342,
+   "plan": [
+    "take_break@cafe_table"
+   ]
+  },
+  {
+   "tick": 39,
+   "npc": "ines",
+   "goal": "fun",
+   "reason": "schedule_change",
+   "total": 0.1783,
+   "plan": [
+    "read@library_desk"
+   ]
+  },
+  {
+   "tick": 39,
+   "npc": "theo",
+   "goal": "social",
+   "reason": "schedule_change",
+   "total": 0.252,
+   "plan": [
+    "chat@landing"
+   ]
+  },
+  {
+   "tick": 41,
+   "npc": "mara",
+   "goal": "schedule",
+   "reason": "schedule_change",
+   "total": 0.7259,
+   "plan": [
+    "work_shift@cafe_counter"
+   ]
+  },
+  {
+   "tick": 42,
+   "npc": "theo",
+   "goal": "comfort",
+   "reason": "plan_done",
+   "total": 0.1077,
+   "plan": [
+    "shelter@apt_3a"
+   ]
+  },
+  {
+   "tick": 45,
+   "npc": "ines",
+   "goal": "schedule",
+   "reason": "plan_done",
+   "total": 0.788,
+   "plan": [
+    "work_shift@library_desk"
+   ]
+  },
+  {
+   "tick": 46,
+   "npc": "theo",
+   "goal": "duty",
+   "reason": "plan_done",
+   "total": 0.1963,
+   "plan": [
+    "read@library_desk"
+   ]
+  },
+  {
+   "tick": 50,
+   "npc": "theo",
+   "goal": "hunger",
+   "reason": "reconsider",
+   "total": 0.2496,
+   "plan": [
+    "grab_snack@landing",
+    "eat@landing"
+   ]
+  },
+  {
+   "tick": 51,
+   "npc": "mara",
+   "goal": "hunger",
+   "reason": "critical:hunger",
+   "total": 0.8336,
+   "plan": [
+    "buy_food@cafe_counter",
+    "eat@cafe_counter"
+   ]
+  },
+  {
+   "tick": 54,
+   "npc": "mara",
+   "goal": "schedule",
+   "reason": "reconsider",
+   "total": 0.7432,
+   "plan": [
+    "work_shift@cafe_counter"
+   ]
+  },
+  {
+   "tick": 54,
+   "npc": "theo",
+   "goal": "energy",
+   "reason": "reconsider",
+   "total": 0.1924,
+   "plan": [
+    "nap@landing"
+   ]
+  },
+  {
+   "tick": 58,
+   "npc": "theo",
+   "goal": "duty",
+   "reason": "plan_done",
+   "total": 0.1303,
+   "plan": [
+    "read@library_desk"
+   ]
+  },
+  {
+   "tick": 60,
+   "npc": "theo",
+   "goal": "schedule",
+   "reason": "schedule_change",
+   "total": 0.4313,
+   "plan": [
+    "people_watch@landing"
+   ]
+  },
+  {
+   "tick": 67,
+   "npc": "theo",
+   "goal": "schedule",
+   "reason": "plan_done",
+   "total": 0.4117,
+   "plan": [
+    "people_watch@landing"
+   ]
+  },
+  {
+   "tick": 69,
+   "npc": "mara",
+   "goal": "schedule",
+   "reason": "schedule_change",
+   "total": 0.7277,
+   "plan": [
+    "take_break@cafe_steps"
+   ]
+  },
+  {
+   "tick": 72,
+   "npc": "ines",
+   "goal": "schedule",
+   "reason": "schedule_change",
+   "total": 0.8336,
+   "plan": [
+    "attend_meeting@civic_steps"
+   ]
+  },
+  {
+   "tick": 72,
+   "npc": "mara",
+   "goal": "schedule",
+   "reason": "schedule_change",
+   "total": 0.8178,
+   "plan": [
+    "work_shift@cafe_counter"
+   ]
+  },
+  {
+   "tick": 73,
+   "npc": "theo",
+   "goal": "schedule",
+   "reason": "plan_done",
+   "total": 0.3549,
+   "plan": [
+    "people_watch@landing"
+   ]
+  },
+  {
+   "tick": 78,
+   "npc": "theo",
+   "goal": "social",
+   "reason": "schedule_change",
+   "total": 0.3781,
+   "plan": [
+    "chat@landing"
+   ]
+  },
+  {
+   "tick": 81,
+   "npc": "theo",
+   "goal": "hunger",
+   "reason": "plan_done",
+   "total": 0.1921,
+   "plan": [
+    "grab_snack@landing",
+    "eat@landing"
+   ]
+  },
+  {
+   "tick": 84,
+   "npc": "ines",
+   "goal": "hunger",
+   "reason": "schedule_change",
+   "total": 0.7749,
+   "plan": [
+    "buy_food@diner_booth",
+    "eat@diner_booth"
+   ]
+  },
+  {
+   "tick": 84,
+   "npc": "theo",
+   "goal": "energy",
+   "reason": "plan_done",
+   "total": 0.1535,
+   "plan": [
+    "nap@landing"
+   ]
+  },
+  {
+   "tick": 85,
+   "npc": "mara",
+   "goal": "hunger",
+   "reason": "critical:hunger",
+   "total": 0.8092,
+   "plan": [
+    "buy_food@cafe_counter",
+    "eat@cafe_counter"
+   ]
+  },
+  {
+   "tick": 88,
+   "npc": "mara",
+   "goal": "schedule",
+   "reason": "reconsider",
+   "total": 0.7098,
+   "plan": [
+    "work_shift@cafe_counter"
+   ]
+  },
+  {
+   "tick": 88,
+   "npc": "theo",
+   "goal": "idle",
+   "reason": "plan_done",
+   "total": 0.0472,
+   "plan": [
+    "idle@landing"
+   ]
+  },
+  {
+   "tick": 89,
+   "npc": "theo",
+   "goal": "hunger",
+   "reason": "plan_done",
+   "total": 0.0806,
+   "plan": [
+    "grab_snack@landing",
+    "eat@landing"
+   ]
+  },
+  {
+   "tick": 90,
+   "npc": "ines",
+   "goal": "energy",
+   "reason": "plan_done",
+   "total": 0.2911,
+   "plan": [
+    "sleep@home_a"
+   ]
+  },
+  {
+   "tick": 92,
+   "npc": "theo",
+   "goal": "energy",
+   "reason": "plan_done",
+   "total": 0.1248,
+   "plan": [
+    "nap@landing"
+   ]
+  },
+  {
+   "tick": 93,
+   "npc": "theo",
+   "goal": "schedule",
+   "reason": "schedule_change",
+   "total": 0.4533,
+   "plan": [
+    "perform@landing"
+   ]
+  },
+  {
+   "tick": 99,
+   "npc": "theo",
+   "goal": "schedule",
+   "reason": "plan_done",
+   "total": 0.4512,
+   "plan": [
+    "perform@landing"
+   ]
+  },
+  {
+   "tick": 104,
+   "npc": "mara",
+   "goal": "schedule",
+   "reason": "schedule_change",
+   "total": 1.1262,
+   "plan": [
+    "wait_for_bus@bus_stop"
+   ]
+  },
+  {
+   "tick": 105,
+   "npc": "theo",
+   "goal": "schedule",
+   "reason": "plan_done",
+   "total": 0.4105,
+   "plan": [
+    "perform@landing"
+   ]
+  },
+  {
+   "tick": 107,
+   "npc": "mara",
+   "goal": "schedule",
+   "reason": "schedule_change",
+   "total": 1.0919,
+   "plan": [
+    "wait_for_bus@on_bus"
+   ]
+  },
+  {
+   "tick": 108,
+   "npc": "mara",
+   "goal": "schedule",
+   "reason": "schedule_change",
+   "total": 1.0259,
+   "plan": [
+    "sleep@mara_home"
+   ]
+  },
+  {
+   "tick": 108,
+   "npc": "theo",
+   "goal": "energy",
+   "reason": "schedule_change",
+   "total": 0.1868,
+   "plan": [
+    "nap@landing"
+   ]
+  },
+  {
+   "tick": 112,
+   "npc": "ines",
+   "goal": "schedule",
+   "reason": "plan_done",
+   "total": 1.0887,
+   "plan": [
+    "sleep@home_a"
+   ]
+  },
+  {
+   "tick": 112,
+   "npc": "theo",
+   "goal": "energy",
+   "reason": "plan_done",
+   "total": 0.0753,
+   "plan": [
+    "nap@landing"
+   ]
+  },
+  {
+   "tick": 114,
+   "npc": "theo",
+   "goal": "schedule",
+   "reason": "schedule_change",
+   "total": 0.6447,
+   "plan": [
+    "sleep@apt_3a"
+   ]
+  },
+  {
+   "tick": 145,
+   "npc": "mara",
+   "goal": "hunger",
+   "reason": "plan_done",
+   "total": 0.7902,
+   "plan": [
+    "buy_food@cafe_counter",
+    "eat@cafe_counter"
+   ]
+  },
+  {
+   "tick": 147,
+   "npc": "mara",
+   "goal": "hunger",
+   "reason": "schedule_change",
+   "total": 0.8806,
+   "plan": [
+    "eat@cafe_counter"
+   ]
+  },
+  {
+   "tick": 150,
+   "npc": "mara",
+   "goal": "schedule",
+   "reason": "reconsider",
+   "total": 0.7612,
+   "plan": [
+    "work_shift@cafe_counter"
+   ]
+  },
+  {
+   "tick": 151,
+   "npc": "ines",
+   "goal": "hunger",
+   "reason": "plan_done",
+   "total": 0.1655,
+   "plan": [
+    "buy_food@cafe_counter",
+    "eat@cafe_counter"
+   ]
+  },
+  {
+   "tick": 155,
+   "npc": "ines",
+   "goal": "duty",
+   "reason": "plan_done",
+   "total": 0.0918,
+   "plan": [
+    "tidy@washers"
+   ]
+  },
+  {
+   "tick": 159,
+   "npc": "ines",
+   "goal": "schedule",
+   "reason": "schedule_change",
+   "total": 0.7567,
+   "plan": [
+    "work_shift@library_desk"
+   ]
+  },
+  {
+   "tick": 160,
+   "npc": "theo",
+   "goal": "hunger",
+   "reason": "plan_done",
+   "total": 0.2629,
+   "plan": [
+    "grab_snack@landing",
+    "eat@landing"
+   ]
+  },
+  {
+   "tick": 162,
+   "npc": "theo",
+   "goal": "schedule",
+   "reason": "critical:duty",
+   "total": 0.4483,
+   "plan": [
+    "play_games@arcade"
+   ]
+  },
+  {
+   "tick": 175,
+   "npc": "theo",
+   "goal": "schedule",
+   "reason": "plan_done",
+   "total": 0.4784,
+   "plan": [
+    "play_games@arcade"
+   ]
+  },
+  {
+   "tick": 180,
+   "npc": "mara",
+   "goal": "schedule",
+   "reason": "schedule_change",
+   "total": 0.9579,
+   "plan": [
+    "take_break@cafe_table"
+   ]
+  },
+  {
+   "tick": 183,
+   "npc": "ines",
+   "goal": "hunger",
+   "reason": "schedule_change",
+   "total": 0.1383,
+   "plan": [
+    "buy_food@diner_booth",
+    "eat@diner_booth"
+   ]
+  },
+  {
+   "tick": 183,
+   "npc": "theo",
+   "goal": "hunger",
+   "reason": "schedule_change",
+   "total": 0.4727,
+   "plan": [
+    "eat@arcade"
+   ]
+  },
+  {
+   "tick": 185,
+   "npc": "mara",
+   "goal": "schedule",
+   "reason": "schedule_change",
+   "total": 0.7427,
+   "plan": [
+    "work_shift@cafe_counter"
+   ]
+  },
+  {
+   "tick": 186,
+   "npc": "theo",
+   "goal": "social",
+   "reason": "reconsider",
+   "total": 0.3943,
+   "plan": [
+    "chat@arcade"
+   ]
+  },
+  {
+   "tick": 187,
+   "npc": "ines",
+   "goal": "fun",
+   "reason": "plan_done",
+   "total": 0.1115,
+   "plan": [
+    "read@library_desk"
+   ]
+  },
+  {
+   "tick": 189,
+   "npc": "ines",
+   "goal": "schedule",
+   "reason": "schedule_change",
+   "total": 0.7695,
+   "plan": [
+    "work_shift@library_desk"
+   ]
+  },
+  {
+   "tick": 189,
+   "npc": "theo",
+   "goal": "duty",
+   "reason": "reconsider",
+   "total": 0.2427,
+   "plan": [
+    "read@library_desk"
+   ]
+  },
+  {
+   "tick": 195,
+   "npc": "mara",
+   "goal": "hunger",
+   "reason": "critical:hunger",
+   "total": 0.7955,
+   "plan": [
+    "buy_food@cafe_counter",
+    "eat@cafe_counter"
+   ]
+  },
+  {
+   "tick": 198,
+   "npc": "mara",
+   "goal": "schedule",
+   "reason": "reconsider",
+   "total": 0.6933,
+   "plan": [
+    "work_shift@cafe_counter"
+   ]
+  },
+  {
+   "tick": 199,
+   "npc": "theo",
+   "goal": "duty",
+   "reason": "plan_done",
+   "total": 0.259,
+   "plan": [
+    "read@library_desk"
+   ]
+  },
+  {
+   "tick": 204,
+   "npc": "theo",
+   "goal": "schedule",
+   "reason": "schedule_change",
+   "total": 0.38,
+   "plan": [
+    "people_watch@landing"
+   ]
+  },
+  {
+   "tick": 211,
+   "npc": "theo",
+   "goal": "schedule",
+   "reason": "plan_done",
+   "total": 0.4974,
+   "plan": [
+    "people_watch@landing"
+   ]
+  },
+  {
+   "tick": 213,
+   "npc": "mara",
+   "goal": "schedule",
+   "reason": "schedule_change",
+   "total": 0.7835,
+   "plan": [
+    "take_break@cafe_steps"
+   ]
+  },
+  {
+   "tick": 216,
+   "npc": "ines",
+   "goal": "energy",
+   "reason": "schedule_change",
+   "total": 0.1643,
+   "plan": [
+    "sleep@home_a"
+   ]
+  },
+  {
+   "tick": 216,
+   "npc": "mara",
+   "goal": "schedule",
+   "reason": "schedule_change",
+   "total": 0.763,
+   "plan": [
+    "work_shift@cafe_counter"
+   ]
+  },
+  {
+   "tick": 217,
+   "npc": "theo",
+   "goal": "schedule",
+   "reason": "plan_done",
+   "total": 0.3691,
+   "plan": [
+    "people_watch@landing"
+   ]
+  },
+  {
+   "tick": 222,
+   "npc": "theo",
+   "goal": "social",
+   "reason": "schedule_change",
+   "total": 0.5314,
+   "plan": [
+    "chat@landing"
+   ]
+  },
+  {
+   "tick": 225,
+   "npc": "theo",
+   "goal": "energy",
+   "reason": "reconsider",
+   "total": 0.3416,
+   "plan": [
+    "nap@landing"
+   ]
+  },
+  {
+   "tick": 229,
+   "npc": "theo",
+   "goal": "hunger",
+   "reason": "plan_done",
+   "total": 0.4039,
+   "plan": [
+    "grab_snack@landing",
+    "eat@landing"
+   ]
+  },
+  {
+   "tick": 230,
+   "npc": "mara",
+   "goal": "hunger",
+   "reason": "critical:hunger",
+   "total": 0.8266,
+   "plan": [
+    "buy_food@cafe_counter",
+    "eat@cafe_counter"
+   ]
+  },
+  {
+   "tick": 232,
+   "npc": "ines",
+   "goal": "hunger",
+   "reason": "plan_done",
+   "total": 0.1864,
+   "plan": [
+    "buy_food@noodle_bar",
+    "eat@noodle_bar"
+   ]
+  },
+  {
+   "tick": 233,
+   "npc": "mara",
+   "goal": "schedule",
+   "reason": "reconsider",
+   "total": 0.7476,
+   "plan": [
+    "work_shift@cafe_counter"
+   ]
+  },
+  {
+   "tick": 233,
+   "npc": "theo",
+   "goal": "energy",
+   "reason": "plan_done",
+   "total": 0.1916,
+   "plan": [
+    "nap@landing"
+   ]
+  },
+  {
+   "tick": 236,
+   "npc": "ines",
+   "goal": "fun",
+   "reason": "plan_done",
+   "total": 0.1018,
+   "plan": [
+    "read@home_a"
+   ]
+  },
+  {
+   "tick": 237,
+   "npc": "theo",
+   "goal": "schedule",
+   "reason": "plan_done",
+   "total": 0.4303,
+   "plan": [
+    "perform@landing"
+   ]
+  },
+  {
+   "tick": 240,
+   "npc": "ines",
+   "goal": "duty",
+   "reason": "plan_done",
+   "total": 0.0417,
+   "plan": [
+    "tidy@home_a"
+   ]
+  },
+  {
+   "tick": 242,
+   "npc": "ines",
+   "goal": "idle",
+   "reason": "plan_done",
+   "total": 0.0633,
+   "plan": [
+    "idle@home_a"
+   ]
+  },
+  {
+   "tick": 243,
+   "npc": "ines",
+   "goal": "schedule",
+   "reason": "plan_done",
+   "total": 1.052,
+   "plan": [
+    "sleep@home_a"
+   ]
+  },
+  {
+   "tick": 243,
+   "npc": "theo",
+   "goal": "schedule",
+   "reason": "plan_done",
+   "total": 0.4212,
+   "plan": [
+    "perform@landing"
+   ]
+  },
+  {
+   "tick": 248,
+   "npc": "mara",
+   "goal": "schedule",
+   "reason": "schedule_change",
+   "total": 1.1699,
+   "plan": [
+    "wait_for_bus@bus_stop"
+   ]
+  },
+  {
+   "tick": 249,
+   "npc": "theo",
+   "goal": "schedule",
+   "reason": "plan_done",
+   "total": 0.4118,
+   "plan": [
+    "perform@landing"
+   ]
+  },
+  {
+   "tick": 251,
+   "npc": "mara",
+   "goal": "schedule",
+   "reason": "schedule_change",
+   "total": 1.129,
+   "plan": [
+    "wait_for_bus@on_bus"
+   ]
+  },
+  {
+   "tick": 252,
+   "npc": "mara",
+   "goal": "schedule",
+   "reason": "schedule_change",
+   "total": 1.0618,
+   "plan": [
+    "sleep@mara_home"
+   ]
+  },
+  {
+   "tick": 252,
+   "npc": "theo",
+   "goal": "energy",
+   "reason": "schedule_change",
+   "total": 0.2674,
+   "plan": [
+    "nap@landing"
+   ]
+  },
+  {
+   "tick": 256,
+   "npc": "theo",
+   "goal": "energy",
+   "reason": "plan_done",
+   "total": 0.1652,
+   "plan": [
+    "nap@landing"
+   ]
+  },
+  {
+   "tick": 258,
+   "npc": "theo",
+   "goal": "schedule",
+   "reason": "schedule_change",
+   "total": 0.6282,
+   "plan": [
+    "sleep@apt_3a"
+   ]
+  }
+ ],
+ "intents": [
+  {
+   "tick": 0,
+   "npc": "ines",
+   "intent": {
+    "type": "idle",
+    "marker": "home_a",
+    "action": "sleep"
+   }
+  },
+  {
+   "tick": 0,
+   "npc": "mara",
+   "intent": {
+    "type": "go_to",
+    "marker": "cafe_counter",
+    "place": "cafe_counter"
+   }
+  },
+  {
+   "tick": 0,
+   "npc": "theo",
+   "intent": {
+    "type": "idle",
+    "marker": "landing",
+    "action": "sleep"
+   }
+  },
+  {
+   "tick": 1,
+   "npc": "mara",
+   "intent": {
+    "type": "play",
+    "gesture": "gesture",
+    "marker": "cafe_counter",
+    "action": "work_shift"
+   }
+  },
+  {
+   "tick": 6,
+   "npc": "ines",
+   "intent": {
+    "type": "idle",
+    "marker": "home_a"
+   }
+  },
+  {
+   "tick": 7,
+   "npc": "ines",
+   "intent": {
+    "type": "play",
+    "gesture": "gesture",
+    "marker": "home_a",
+    "action": "tidy"
+   }
+  },
+  {
+   "tick": 10,
+   "npc": "ines",
+   "intent": {
+    "type": "idle",
+    "marker": "home_a"
+   }
+  },
+  {
+   "tick": 11,
+   "npc": "ines",
+   "intent": {
+    "type": "go_to",
+    "marker": "cafe_counter",
+    "place": "cafe_counter"
+   }
+  },
+  {
+   "tick": 12,
+   "npc": "ines",
+   "intent": {
+    "type": "idle",
+    "marker": "cafe_counter"
+   }
+  },
+  {
+   "tick": 13,
+   "npc": "ines",
+   "intent": {
+    "type": "play",
+    "gesture": "sit",
+    "marker": "cafe_counter",
+    "action": "eat"
+   }
+  },
+  {
+   "tick": 14,
+   "npc": "ines",
+   "intent": {
+    "type": "idle",
+    "marker": "cafe_counter"
+   }
+  },
+  {
+   "tick": 15,
+   "npc": "ines",
+   "intent": {
+    "type": "go_to",
+    "marker": "library_desk",
+    "place": "library_desk"
+   }
+  },
+  {
+   "tick": 15,
+   "npc": "theo",
+   "intent": {
+    "type": "idle",
+    "marker": "landing"
+   }
+  },
+  {
+   "tick": 16,
+   "npc": "ines",
+   "intent": {
+    "type": "play",
+    "gesture": "gesture",
+    "marker": "library_desk",
+    "action": "work_shift"
+   }
+  },
+  {
+   "tick": 16,
+   "npc": "theo",
+   "intent": {
+    "type": "play",
+    "gesture": "gesture",
+    "marker": "landing",
+    "action": "play_games"
+   }
+  },
+  {
+   "tick": 18,
+   "npc": "theo",
+   "intent": {
+    "type": "go_to",
+    "marker": "landing",
+    "place": "landing"
+   }
+  },
+  {
+   "tick": 19,
+   "npc": "theo",
+   "intent": {
+    "type": "play",
+    "gesture": "gesture",
+    "marker": "landing",
+    "action": "chat"
+   }
+  },
+  {
+   "tick": 22,
+   "npc": "theo",
+   "intent": {
+    "type": "go_to",
+    "marker": "arcade",
+    "place": "arcade"
+   }
+  },
+  {
+   "tick": 23,
+   "npc": "theo",
+   "intent": {
+    "type": "play",
+    "gesture": "gesture",
+    "marker": "arcade",
+    "action": "play_games"
+   }
+  },
+  {
+   "tick": 34,
+   "npc": "theo",
+   "intent": {
+    "type": "idle",
+    "marker": "arcade"
+   }
+  },
+  {
+   "tick": 35,
+   "npc": "theo",
+   "intent": {
+    "type": "go_to",
+    "marker": "landing",
+    "place": "landing"
+   }
+  },
+  {
+   "tick": 36,
+   "npc": "mara",
+   "intent": {
+    "type": "go_to",
+    "marker": "cafe_table",
+    "place": "cafe_table"
+   }
+  },
+  {
+   "tick": 36,
+   "npc": "theo",
+   "intent": {
+    "type": "idle",
+    "marker": "landing"
+   }
+  },
+  {
+   "tick": 37,
+   "npc": "mara",
+   "intent": {
+    "type": "play",
+    "gesture": "sit",
+    "marker": "cafe_table",
+    "action": "take_break"
+   }
+  },
+  {
+   "tick": 37,
+   "npc": "theo",
+   "intent": {
+    "type": "play",
+    "gesture": "sit",
+    "marker": "landing",
+    "action": "eat"
+   }
+  },
+  {
+   "tick": 39,
+   "npc": "ines",
+   "intent": {
+    "type": "play",
+    "gesture": "sit",
+    "marker": "library_desk",
+    "action": "read"
+   }
+  },
+  {
+   "tick": 39,
+   "npc": "theo",
+   "intent": {
+    "type": "play",
+    "gesture": "gesture",
+    "marker": "landing",
+    "action": "chat"
+   }
+  },
+  {
+   "tick": 41,
+   "npc": "mara",
+   "intent": {
+    "type": "go_to",
+    "marker": "cafe_counter",
+    "place": "cafe_counter"
+   }
+  },
+  {
+   "tick": 41,
+   "npc": "theo",
+   "intent": {
+    "type": "idle",
+    "marker": "landing"
+   }
+  },
+  {
+   "tick": 42,
+   "npc": "mara",
+   "intent": {
+    "type": "play",
+    "gesture": "gesture",
+    "marker": "cafe_counter",
+    "action": "work_shift"
+   }
+  },
+  {
+   "tick": 42,
+   "npc": "theo",
+   "intent": {
+    "type": "go_to",
+    "marker": "landing",
+    "place": "apt_3a"
+   }
+  },
+  {
+   "tick": 43,
+   "npc": "theo",
+   "intent": {
+    "type": "idle",
+    "marker": "landing",
+    "action": "shelter"
+   }
+  },
+  {
+   "tick": 44,
+   "npc": "ines",
+   "intent": {
+    "type": "idle",
+    "marker": "library_desk"
+   }
+  },
+  {
+   "tick": 45,
+   "npc": "ines",
+   "intent": {
+    "type": "play",
+    "gesture": "gesture",
+    "marker": "library_desk",
+    "action": "work_shift"
+   }
+  },
+  {
+   "tick": 45,
+   "npc": "theo",
+   "intent": {
+    "type": "idle",
+    "marker": "landing"
+   }
+  },
+  {
+   "tick": 46,
+   "npc": "theo",
+   "intent": {
+    "type": "go_to",
+    "marker": "library_desk",
+    "place": "library_desk"
+   }
+  },
+  {
+   "tick": 47,
+   "npc": "theo",
+   "intent": {
+    "type": "play",
+    "gesture": "sit",
+    "marker": "library_desk",
+    "action": "read"
+   }
+  },
+  {
+   "tick": 50,
+   "npc": "theo",
+   "intent": {
+    "type": "go_to",
+    "marker": "landing",
+    "place": "landing"
+   }
+  },
+  {
+   "tick": 51,
+   "npc": "mara",
+   "intent": {
+    "type": "idle",
+    "marker": "cafe_counter"
+   }
+  },
+  {
+   "tick": 51,
+   "npc": "theo",
+   "intent": {
+    "type": "idle",
+    "marker": "landing"
+   }
+  },
+  {
+   "tick": 52,
+   "npc": "mara",
+   "intent": {
+    "type": "play",
+    "gesture": "sit",
+    "marker": "cafe_counter",
+    "action": "eat"
+   }
+  },
+  {
+   "tick": 52,
+   "npc": "theo",
+   "intent": {
+    "type": "play",
+    "gesture": "sit",
+    "marker": "landing",
+    "action": "eat"
+   }
+  },
+  {
+   "tick": 54,
+   "npc": "mara",
+   "intent": {
+    "type": "play",
+    "gesture": "gesture",
+    "marker": "cafe_counter",
+    "action": "work_shift"
+   }
+  },
+  {
+   "tick": 54,
+   "npc": "theo",
+   "intent": {
+    "type": "play",
+    "gesture": "sit",
+    "marker": "landing",
+    "action": "nap"
+   }
+  },
+  {
+   "tick": 57,
+   "npc": "theo",
+   "intent": {
+    "type": "idle",
+    "marker": "landing"
+   }
+  },
+  {
+   "tick": 58,
+   "npc": "theo",
+   "intent": {
+    "type": "go_to",
+    "marker": "library_desk",
+    "place": "library_desk"
+   }
+  },
+  {
+   "tick": 59,
+   "npc": "theo",
+   "intent": {
+    "type": "play",
+    "gesture": "sit",
+    "marker": "library_desk",
+    "action": "read"
+   }
+  },
+  {
+   "tick": 60,
+   "npc": "theo",
+   "intent": {
+    "type": "go_to",
+    "marker": "landing",
+    "place": "landing"
+   }
+  },
+  {
+   "tick": 61,
+   "npc": "theo",
+   "intent": {
+    "type": "play",
+    "gesture": "watch",
+    "marker": "landing",
+    "action": "people_watch"
+   }
+  },
+  {
+   "tick": 66,
+   "npc": "theo",
+   "intent": {
+    "type": "idle",
+    "marker": "landing"
+   }
+  },
+  {
+   "tick": 67,
+   "npc": "theo",
+   "intent": {
+    "type": "play",
+    "gesture": "watch",
+    "marker": "landing",
+    "action": "people_watch"
+   }
+  },
+  {
+   "tick": 69,
+   "npc": "mara",
+   "intent": {
+    "type": "go_to",
+    "marker": "cafe_steps",
+    "place": "cafe_steps"
+   }
+  },
+  {
+   "tick": 70,
+   "npc": "mara",
+   "intent": {
+    "type": "play",
+    "gesture": "sit",
+    "marker": "cafe_steps",
+    "action": "take_break"
+   }
+  },
+  {
+   "tick": 72,
+   "npc": "ines",
+   "intent": {
+    "type": "go_to",
+    "marker": "civic_steps",
+    "place": "civic_steps"
+   }
+  },
+  {
+   "tick": 72,
+   "npc": "mara",
+   "intent": {
+    "type": "go_to",
+    "marker": "cafe_counter",
+    "place": "cafe_counter"
+   }
+  },
+  {
+   "tick": 72,
+   "npc": "theo",
+   "intent": {
+    "type": "idle",
+    "marker": "landing"
+   }
+  },
+  {
+   "tick": 73,
+   "npc": "ines",
+   "intent": {
+    "type": "play",
+    "gesture": "watch",
+    "marker": "civic_steps",
+    "action": "attend_meeting"
+   }
+  },
+  {
+   "tick": 73,
+   "npc": "mara",
+   "intent": {
+    "type": "play",
+    "gesture": "gesture",
+    "marker": "cafe_counter",
+    "action": "work_shift"
+   }
+  },
+  {
+   "tick": 73,
+   "npc": "theo",
+   "intent": {
+    "type": "play",
+    "gesture": "watch",
+    "marker": "landing",
+    "action": "people_watch"
+   }
+  },
+  {
+   "tick": 78,
+   "npc": "theo",
+   "intent": {
+    "type": "play",
+    "gesture": "gesture",
+    "marker": "landing",
+    "action": "chat"
+   }
+  },
+  {
+   "tick": 80,
+   "npc": "theo",
+   "intent": {
+    "type": "idle",
+    "marker": "landing"
+   }
+  },
+  {
+   "tick": 82,
+   "npc": "theo",
+   "intent": {
+    "type": "play",
+    "gesture": "sit",
+    "marker": "landing",
+    "action": "eat"
+   }
+  },
+  {
+   "tick": 83,
+   "npc": "theo",
+   "intent": {
+    "type": "idle",
+    "marker": "landing"
+   }
+  },
+  {
+   "tick": 84,
+   "npc": "ines",
+   "intent": {
+    "type": "go_to",
+    "marker": "diner_booth",
+    "place": "diner_booth"
+   }
+  },
+  {
+   "tick": 84,
+   "npc": "theo",
+   "intent": {
+    "type": "play",
+    "gesture": "sit",
+    "marker": "landing",
+    "action": "nap"
+   }
+  },
+  {
+   "tick": 85,
+   "npc": "ines",
+   "intent": {
+    "type": "idle",
+    "marker": "diner_booth"
+   }
+  },
+  {
+   "tick": 85,
+   "npc": "mara",
+   "intent": {
+    "type": "idle",
+    "marker": "cafe_counter"
+   }
+  },
+  {
+   "tick": 86,
+   "npc": "ines",
+   "intent": {
+    "type": "play",
+    "gesture": "sit",
+    "marker": "diner_booth",
+    "action": "eat"
+   }
+  },
+  {
+   "tick": 86,
+   "npc": "mara",
+   "intent": {
+    "type": "play",
+    "gesture": "sit",
+    "marker": "cafe_counter",
+    "action": "eat"
+   }
+  },
+  {
+   "tick": 87,
+   "npc": "theo",
+   "intent": {
+    "type": "idle",
+    "marker": "landing"
+   }
+  },
+  {
+   "tick": 88,
+   "npc": "mara",
+   "intent": {
+    "type": "play",
+    "gesture": "gesture",
+    "marker": "cafe_counter",
+    "action": "work_shift"
+   }
+  },
+  {
+   "tick": 89,
+   "npc": "ines",
+   "intent": {
+    "type": "idle",
+    "marker": "diner_booth"
+   }
+  },
+  {
+   "tick": 90,
+   "npc": "ines",
+   "intent": {
+    "type": "go_to",
+    "marker": "home_a",
+    "place": "home_a"
+   }
+  },
+  {
+   "tick": 90,
+   "npc": "theo",
+   "intent": {
+    "type": "play",
+    "gesture": "sit",
+    "marker": "landing",
+    "action": "eat"
+   }
+  },
+  {
+   "tick": 91,
+   "npc": "ines",
+   "intent": {
+    "type": "idle",
+    "marker": "home_a",
+    "action": "sleep"
+   }
+  },
+  {
+   "tick": 91,
+   "npc": "theo",
+   "intent": {
+    "type": "idle",
+    "marker": "landing"
+   }
+  },
+  {
+   "tick": 92,
+   "npc": "theo",
+   "intent": {
+    "type": "play",
+    "gesture": "sit",
+    "marker": "landing",
+    "action": "nap"
+   }
+  },
+  {
+   "tick": 93,
+   "npc": "theo",
+   "intent": {
+    "type": "play",
+    "gesture": "Dramatic Bow",
+    "marker": "landing",
+    "action": "perform"
+   }
+  },
+  {
+   "tick": 98,
+   "npc": "theo",
+   "intent": {
+    "type": "idle",
+    "marker": "landing"
+   }
+  },
+  {
+   "tick": 99,
+   "npc": "theo",
+   "intent": {
+    "type": "play",
+    "gesture": "Dramatic Bow",
+    "marker": "landing",
+    "action": "perform"
+   }
+  },
+  {
+   "tick": 104,
+   "npc": "mara",
+   "intent": {
+    "type": "go_to",
+    "marker": "bus_stop",
+    "place": "bus_stop"
+   }
+  },
+  {
+   "tick": 104,
+   "npc": "theo",
+   "intent": {
+    "type": "idle",
+    "marker": "landing"
+   }
+  },
+  {
+   "tick": 105,
+   "npc": "mara",
+   "intent": {
+    "type": "play",
+    "gesture": "watch",
+    "marker": "bus_stop",
+    "action": "wait_for_bus"
+   }
+  },
+  {
+   "tick": 105,
+   "npc": "theo",
+   "intent": {
+    "type": "play",
+    "gesture": "Dramatic Bow",
+    "marker": "landing",
+    "action": "perform"
+   }
+  },
+  {
+   "tick": 107,
+   "npc": "mara",
+   "intent": {
+    "type": "go_to",
+    "marker": "on_bus",
+    "place": "on_bus"
+   }
+  },
+  {
+   "tick": 108,
+   "npc": "mara",
+   "intent": {
+    "type": "go_to",
+    "marker": "east_edge",
+    "place": "mara_home"
+   }
+  },
+  {
+   "tick": 108,
+   "npc": "theo",
+   "intent": {
+    "type": "play",
+    "gesture": "sit",
+    "marker": "landing",
+    "action": "nap"
+   }
+  },
+  {
+   "tick": 109,
+   "npc": "mara",
+   "intent": {
+    "type": "idle",
+    "marker": "east_edge",
+    "action": "sleep"
+   }
+  },
+  {
+   "tick": 111,
+   "npc": "ines",
+   "intent": {
+    "type": "idle",
+    "marker": "home_a"
+   }
+  },
+  {
+   "tick": 111,
+   "npc": "theo",
+   "intent": {
+    "type": "idle",
+    "marker": "landing"
+   }
+  },
+  {
+   "tick": 112,
+   "npc": "ines",
+   "intent": {
+    "type": "idle",
+    "marker": "home_a",
+    "action": "sleep"
+   }
+  },
+  {
+   "tick": 112,
+   "npc": "theo",
+   "intent": {
+    "type": "play",
+    "gesture": "sit",
+    "marker": "landing",
+    "action": "nap"
+   }
+  },
+  {
+   "tick": 114,
+   "npc": "theo",
+   "intent": {
+    "type": "go_to",
+    "marker": "landing",
+    "place": "apt_3a"
+   }
+  },
+  {
+   "tick": 115,
+   "npc": "theo",
+   "intent": {
+    "type": "idle",
+    "marker": "landing",
+    "action": "sleep"
+   }
+  },
+  {
+   "tick": 144,
+   "npc": "mara",
+   "intent": {
+    "type": "idle",
+    "marker": "east_edge"
+   }
+  },
+  {
+   "tick": 145,
+   "npc": "mara",
+   "intent": {
+    "type": "go_to",
+    "marker": "cafe_counter",
+    "place": "cafe_counter"
+   }
+  },
+  {
+   "tick": 146,
+   "npc": "mara",
+   "intent": {
+    "type": "idle",
+    "marker": "cafe_counter"
+   }
+  },
+  {
+   "tick": 147,
+   "npc": "mara",
+   "intent": {
+    "type": "play",
+    "gesture": "sit",
+    "marker": "cafe_counter",
+    "action": "eat"
+   }
+  },
+  {
+   "tick": 150,
+   "npc": "ines",
+   "intent": {
+    "type": "idle",
+    "marker": "home_a"
+   }
+  },
+  {
+   "tick": 150,
+   "npc": "mara",
+   "intent": {
+    "type": "play",
+    "gesture": "gesture",
+    "marker": "cafe_counter",
+    "action": "work_shift"
+   }
+  },
+  {
+   "tick": 151,
+   "npc": "ines",
+   "intent": {
+    "type": "go_to",
+    "marker": "cafe_counter",
+    "place": "cafe_counter"
+   }
+  },
+  {
+   "tick": 152,
+   "npc": "ines",
+   "intent": {
+    "type": "idle",
+    "marker": "cafe_counter"
+   }
+  },
+  {
+   "tick": 153,
+   "npc": "ines",
+   "intent": {
+    "type": "play",
+    "gesture": "sit",
+    "marker": "cafe_counter",
+    "action": "eat"
+   }
+  },
+  {
+   "tick": 154,
+   "npc": "ines",
+   "intent": {
+    "type": "idle",
+    "marker": "cafe_counter"
+   }
+  },
+  {
+   "tick": 155,
+   "npc": "ines",
+   "intent": {
+    "type": "go_to",
+    "marker": "washers",
+    "place": "washers"
+   }
+  },
+  {
+   "tick": 156,
+   "npc": "ines",
+   "intent": {
+    "type": "play",
+    "gesture": "gesture",
+    "marker": "washers",
+    "action": "tidy"
+   }
+  },
+  {
+   "tick": 159,
+   "npc": "ines",
+   "intent": {
+    "type": "go_to",
+    "marker": "library_desk",
+    "place": "library_desk"
+   }
+  },
+  {
+   "tick": 159,
+   "npc": "theo",
+   "intent": {
+    "type": "idle",
+    "marker": "landing"
+   }
+  },
+  {
+   "tick": 160,
+   "npc": "ines",
+   "intent": {
+    "type": "play",
+    "gesture": "gesture",
+    "marker": "library_desk",
+    "action": "work_shift"
+   }
+  },
+  {
+   "tick": 160,
+   "npc": "theo",
+   "intent": {
+    "type": "go_to",
+    "marker": "landing",
+    "place": "landing"
+   }
+  },
+  {
+   "tick": 161,
+   "npc": "theo",
+   "intent": {
+    "type": "idle",
+    "marker": "landing"
+   }
+  },
+  {
+   "tick": 162,
+   "npc": "theo",
+   "intent": {
+    "type": "go_to",
+    "marker": "arcade",
+    "place": "arcade"
+   }
+  },
+  {
+   "tick": 163,
+   "npc": "theo",
+   "intent": {
+    "type": "play",
+    "gesture": "gesture",
+    "marker": "arcade",
+    "action": "play_games"
+   }
+  },
+  {
+   "tick": 174,
+   "npc": "theo",
+   "intent": {
+    "type": "idle",
+    "marker": "arcade"
+   }
+  },
+  {
+   "tick": 175,
+   "npc": "theo",
+   "intent": {
+    "type": "play",
+    "gesture": "gesture",
+    "marker": "arcade",
+    "action": "play_games"
+   }
+  },
+  {
+   "tick": 180,
+   "npc": "mara",
+   "intent": {
+    "type": "go_to",
+    "marker": "cafe_table",
+    "place": "cafe_table"
+   }
+  },
+  {
+   "tick": 181,
+   "npc": "mara",
+   "intent": {
+    "type": "play",
+    "gesture": "sit",
+    "marker": "cafe_table",
+    "action": "take_break"
+   }
+  },
+  {
+   "tick": 183,
+   "npc": "ines",
+   "intent": {
+    "type": "go_to",
+    "marker": "diner_booth",
+    "place": "diner_booth"
+   }
+  },
+  {
+   "tick": 183,
+   "npc": "theo",
+   "intent": {
+    "type": "play",
+    "gesture": "sit",
+    "marker": "arcade",
+    "action": "eat"
+   }
+  },
+  {
+   "tick": 184,
+   "npc": "ines",
+   "intent": {
+    "type": "idle",
+    "marker": "diner_booth"
+   }
+  },
+  {
+   "tick": 185,
+   "npc": "ines",
+   "intent": {
+    "type": "play",
+    "gesture": "sit",
+    "marker": "diner_booth",
+    "action": "eat"
+   }
+  },
+  {
+   "tick": 185,
+   "npc": "mara",
+   "intent": {
+    "type": "go_to",
+    "marker": "cafe_counter",
+    "place": "cafe_counter"
+   }
+  },
+  {
+   "tick": 186,
+   "npc": "ines",
+   "intent": {
+    "type": "idle",
+    "marker": "diner_booth"
+   }
+  },
+  {
+   "tick": 186,
+   "npc": "mara",
+   "intent": {
+    "type": "play",
+    "gesture": "gesture",
+    "marker": "cafe_counter",
+    "action": "work_shift"
+   }
+  },
+  {
+   "tick": 186,
+   "npc": "theo",
+   "intent": {
+    "type": "play",
+    "gesture": "gesture",
+    "marker": "arcade",
+    "action": "chat"
+   }
+  },
+  {
+   "tick": 187,
+   "npc": "ines",
+   "intent": {
+    "type": "go_to",
+    "marker": "library_desk",
+    "place": "library_desk"
+   }
+  },
+  {
+   "tick": 188,
+   "npc": "ines",
+   "intent": {
+    "type": "play",
+    "gesture": "sit",
+    "marker": "library_desk",
+    "action": "read"
+   }
+  },
+  {
+   "tick": 189,
+   "npc": "ines",
+   "intent": {
+    "type": "play",
+    "gesture": "gesture",
+    "marker": "library_desk",
+    "action": "work_shift"
+   }
+  },
+  {
+   "tick": 189,
+   "npc": "theo",
+   "intent": {
+    "type": "go_to",
+    "marker": "library_desk",
+    "place": "library_desk"
+   }
+  },
+  {
+   "tick": 190,
+   "npc": "theo",
+   "intent": {
+    "type": "play",
+    "gesture": "sit",
+    "marker": "library_desk",
+    "action": "read"
+   }
+  },
+  {
+   "tick": 195,
+   "npc": "mara",
+   "intent": {
+    "type": "idle",
+    "marker": "cafe_counter"
+   }
+  },
+  {
+   "tick": 196,
+   "npc": "mara",
+   "intent": {
+    "type": "play",
+    "gesture": "sit",
+    "marker": "cafe_counter",
+    "action": "eat"
+   }
+  },
+  {
+   "tick": 198,
+   "npc": "mara",
+   "intent": {
+    "type": "play",
+    "gesture": "gesture",
+    "marker": "cafe_counter",
+    "action": "work_shift"
+   }
+  },
+  {
+   "tick": 198,
+   "npc": "theo",
+   "intent": {
+    "type": "idle",
+    "marker": "library_desk"
+   }
+  },
+  {
+   "tick": 199,
+   "npc": "theo",
+   "intent": {
+    "type": "play",
+    "gesture": "sit",
+    "marker": "library_desk",
+    "action": "read"
+   }
+  },
+  {
+   "tick": 204,
+   "npc": "theo",
+   "intent": {
+    "type": "go_to",
+    "marker": "landing",
+    "place": "landing"
+   }
+  },
+  {
+   "tick": 205,
+   "npc": "theo",
+   "intent": {
+    "type": "play",
+    "gesture": "watch",
+    "marker": "landing",
+    "action": "people_watch"
+   }
+  },
+  {
+   "tick": 210,
+   "npc": "theo",
+   "intent": {
+    "type": "idle",
+    "marker": "landing"
+   }
+  },
+  {
+   "tick": 211,
+   "npc": "theo",
+   "intent": {
+    "type": "play",
+    "gesture": "watch",
+    "marker": "landing",
+    "action": "people_watch"
+   }
+  },
+  {
+   "tick": 213,
+   "npc": "mara",
+   "intent": {
+    "type": "go_to",
+    "marker": "cafe_steps",
+    "place": "cafe_steps"
+   }
+  },
+  {
+   "tick": 214,
+   "npc": "mara",
+   "intent": {
+    "type": "play",
+    "gesture": "sit",
+    "marker": "cafe_steps",
+    "action": "take_break"
+   }
+  },
+  {
+   "tick": 216,
+   "npc": "ines",
+   "intent": {
+    "type": "go_to",
+    "marker": "home_a",
+    "place": "home_a"
+   }
+  },
+  {
+   "tick": 216,
+   "npc": "mara",
+   "intent": {
+    "type": "go_to",
+    "marker": "cafe_counter",
+    "place": "cafe_counter"
+   }
+  },
+  {
+   "tick": 216,
+   "npc": "theo",
+   "intent": {
+    "type": "idle",
+    "marker": "landing"
+   }
+  },
+  {
+   "tick": 217,
+   "npc": "ines",
+   "intent": {
+    "type": "idle",
+    "marker": "home_a",
+    "action": "sleep"
+   }
+  },
+  {
+   "tick": 217,
+   "npc": "mara",
+   "intent": {
+    "type": "play",
+    "gesture": "gesture",
+    "marker": "cafe_counter",
+    "action": "work_shift"
+   }
+  },
+  {
+   "tick": 217,
+   "npc": "theo",
+   "intent": {
+    "type": "play",
+    "gesture": "watch",
+    "marker": "landing",
+    "action": "people_watch"
+   }
+  },
+  {
+   "tick": 222,
+   "npc": "theo",
+   "intent": {
+    "type": "play",
+    "gesture": "gesture",
+    "marker": "landing",
+    "action": "chat"
+   }
+  },
+  {
+   "tick": 225,
+   "npc": "theo",
+   "intent": {
+    "type": "play",
+    "gesture": "sit",
+    "marker": "landing",
+    "action": "nap"
+   }
+  },
+  {
+   "tick": 228,
+   "npc": "theo",
+   "intent": {
+    "type": "idle",
+    "marker": "landing"
+   }
+  },
+  {
+   "tick": 230,
+   "npc": "mara",
+   "intent": {
+    "type": "idle",
+    "marker": "cafe_counter"
+   }
+  },
+  {
+   "tick": 230,
+   "npc": "theo",
+   "intent": {
+    "type": "play",
+    "gesture": "sit",
+    "marker": "landing",
+    "action": "eat"
+   }
+  },
+  {
+   "tick": 231,
+   "npc": "ines",
+   "intent": {
+    "type": "idle",
+    "marker": "home_a"
+   }
+  },
+  {
+   "tick": 231,
+   "npc": "mara",
+   "intent": {
+    "type": "play",
+    "gesture": "sit",
+    "marker": "cafe_counter",
+    "action": "eat"
+   }
+  },
+  {
+   "tick": 232,
+   "npc": "ines",
+   "intent": {
+    "type": "go_to",
+    "marker": "noodle_bar",
+    "place": "noodle_bar"
+   }
+  },
+  {
+   "tick": 232,
+   "npc": "theo",
+   "intent": {
+    "type": "idle",
+    "marker": "landing"
+   }
+  },
+  {
+   "tick": 233,
+   "npc": "ines",
+   "intent": {
+    "type": "idle",
+    "marker": "noodle_bar"
+   }
+  },
+  {
+   "tick": 233,
+   "npc": "mara",
+   "intent": {
+    "type": "play",
+    "gesture": "gesture",
+    "marker": "cafe_counter",
+    "action": "work_shift"
+   }
+  },
+  {
+   "tick": 233,
+   "npc": "theo",
+   "intent": {
+    "type": "play",
+    "gesture": "sit",
+    "marker": "landing",
+    "action": "nap"
+   }
+  },
+  {
+   "tick": 234,
+   "npc": "ines",
+   "intent": {
+    "type": "play",
+    "gesture": "sit",
+    "marker": "noodle_bar",
+    "action": "eat"
+   }
+  },
+  {
+   "tick": 235,
+   "npc": "ines",
+   "intent": {
+    "type": "idle",
+    "marker": "noodle_bar"
+   }
+  },
+  {
+   "tick": 236,
+   "npc": "ines",
+   "intent": {
+    "type": "go_to",
+    "marker": "home_a",
+    "place": "home_a"
+   }
+  },
+  {
+   "tick": 236,
+   "npc": "theo",
+   "intent": {
+    "type": "idle",
+    "marker": "landing"
+   }
+  },
+  {
+   "tick": 237,
+   "npc": "ines",
+   "intent": {
+    "type": "play",
+    "gesture": "sit",
+    "marker": "home_a",
+    "action": "read"
+   }
+  },
+  {
+   "tick": 237,
+   "npc": "theo",
+   "intent": {
+    "type": "play",
+    "gesture": "Dramatic Bow",
+    "marker": "landing",
+    "action": "perform"
+   }
+  },
+  {
+   "tick": 239,
+   "npc": "ines",
+   "intent": {
+    "type": "idle",
+    "marker": "home_a"
+   }
+  },
+  {
+   "tick": 240,
+   "npc": "ines",
+   "intent": {
+    "type": "play",
+    "gesture": "gesture",
+    "marker": "home_a",
+    "action": "tidy"
+   }
+  },
+  {
+   "tick": 241,
+   "npc": "ines",
+   "intent": {
+    "type": "idle",
+    "marker": "home_a"
+   }
+  },
+  {
+   "tick": 242,
+   "npc": "theo",
+   "intent": {
+    "type": "idle",
+    "marker": "landing"
+   }
+  },
+  {
+   "tick": 243,
+   "npc": "ines",
+   "intent": {
+    "type": "idle",
+    "marker": "home_a",
+    "action": "sleep"
+   }
+  },
+  {
+   "tick": 243,
+   "npc": "theo",
+   "intent": {
+    "type": "play",
+    "gesture": "Dramatic Bow",
+    "marker": "landing",
+    "action": "perform"
+   }
+  },
+  {
+   "tick": 248,
+   "npc": "mara",
+   "intent": {
+    "type": "go_to",
+    "marker": "bus_stop",
+    "place": "bus_stop"
+   }
+  },
+  {
+   "tick": 248,
+   "npc": "theo",
+   "intent": {
+    "type": "idle",
+    "marker": "landing"
+   }
+  },
+  {
+   "tick": 249,
+   "npc": "mara",
+   "intent": {
+    "type": "play",
+    "gesture": "watch",
+    "marker": "bus_stop",
+    "action": "wait_for_bus"
+   }
+  },
+  {
+   "tick": 249,
+   "npc": "theo",
+   "intent": {
+    "type": "play",
+    "gesture": "Dramatic Bow",
+    "marker": "landing",
+    "action": "perform"
+   }
+  },
+  {
+   "tick": 251,
+   "npc": "mara",
+   "intent": {
+    "type": "go_to",
+    "marker": "on_bus",
+    "place": "on_bus"
+   }
+  },
+  {
+   "tick": 252,
+   "npc": "mara",
+   "intent": {
+    "type": "go_to",
+    "marker": "east_edge",
+    "place": "mara_home"
+   }
+  },
+  {
+   "tick": 252,
+   "npc": "theo",
+   "intent": {
+    "type": "play",
+    "gesture": "sit",
+    "marker": "landing",
+    "action": "nap"
+   }
+  },
+  {
+   "tick": 253,
+   "npc": "mara",
+   "intent": {
+    "type": "idle",
+    "marker": "east_edge",
+    "action": "sleep"
+   }
+  },
+  {
+   "tick": 255,
+   "npc": "theo",
+   "intent": {
+    "type": "idle",
+    "marker": "landing"
+   }
+  },
+  {
+   "tick": 256,
+   "npc": "theo",
+   "intent": {
+    "type": "play",
+    "gesture": "sit",
+    "marker": "landing",
+    "action": "nap"
+   }
+  },
+  {
+   "tick": 258,
+   "npc": "theo",
+   "intent": {
+    "type": "go_to",
+    "marker": "landing",
+    "place": "apt_3a"
+   }
+  },
+  {
+   "tick": 259,
+   "npc": "theo",
+   "intent": {
+    "type": "idle",
+    "marker": "landing",
+    "action": "sleep"
+   }
+  }
+ ],
+ "final": {
+  "ines": {
+   "location": "home_a",
+   "needs": {
+    "energy": 1.0,
+    "hunger": 0.6953,
+    "social": 0.8507,
+    "fun": 0.8307,
+    "duty": 0.869,
+    "comfort": 1.0
+   }
+  },
+  "mara": {
+   "location": "mara_home",
+   "needs": {
+    "energy": 1.0,
+    "hunger": 0.1535,
+    "social": 0.7007,
+    "fun": 0.6563,
+    "duty": 0.8507,
+    "comfort": 0.3883
+   }
+  },
+  "theo": {
+   "location": "apt_3a",
+   "needs": {
+    "energy": 1.0,
+    "hunger": 0.5013,
+    "social": 0.8413,
+    "fun": 0.8413,
+    "duty": 0.0,
+    "comfort": 0.8517
+   }
+  }
+ }
+}

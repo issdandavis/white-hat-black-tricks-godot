@@ -1,0 +1,56 @@
+*comment beat transit (planned for 21:55 at apartment)
+*set clock +6
+*if (clock < 1315)
+  *set clock 1315
+*set location "apartment"
+*gosub_scene lib presence
+[b]${clock_txt} · ${tod} · the apartment above the laundromat[/b]
+[i]A new icon on the CampusOS desktop, if you've earned it.[/i]
+[[T ev=beat|beat=transit|clock=${clock}|loc=${location}|mara=${mara_area}|attendant=${attendant_area}|jogger=${jogger_area}|neighbor=${neighbor_area}|lab=${lab_passed}|tool=${tool_used}|clue=${clue_found}|athletic=${athletic}|scripted=${scripted}]]
+*gosub_scene lib invariants
+*if (not(lab_passed))
+  [[T ev=branch|id=transit:locked]]
+  This tool is still locked. Finish the last-bus lab on your PC first, prove the bus isn't empty, and it unlocks.
+*choice
+  *selectable_if (lab_passed) #Run harbornet_transit_log_parser.
+    [[T ev=branch|id=transit:run_tool]]
+    *set tool_used true
+    [[T ev=tool|lab=${lab_passed}|clock=${clock}]]
+    *set clock +8
+    *gosub_scene lib presence
+    TRANSIT LOG PARSER (28 nights of last-bus logs). Busiest stop: Cafe Row at 4.18 riders a night.
+    *if (clue_available)
+      [[T ev=branch|id=transit:clue_found]]
+      *set clue_found true
+      ODD PATTERN: on all 21 dropout nights, registrar.harbor.campus sent a sync-ping at 23:41, and a Wi-Fi name 'FreeCafeWifi_TotallyLegit' showed up with it.
+    *if (not(clue_available))
+      [[T ev=branch|id=transit:no_clue]]
+      Honest boring logs: nothing odd here. The registrar mystery stays a question mark.
+    [[T ev=clue|found=${clue_found}|clock=${clock}]]
+    *gosub_scene lib invariants
+    *if (clue_found)
+      *choice
+        #Tell Mara what you found.
+          [[T ev=branch|id=transit:tell_mara]]
+          *set clue_action "tell_mara"
+          *if (not(mara_boundary))
+            *set mara_bond +1
+          She goes quiet, then: 'So someone's job runs while my bus fills.' Proof beats rumor.
+        #Take it to someone who can fix it, with the evidence and a polite email.
+          [[T ev=branch|id=transit:report_carefully]]
+          *set clue_action "report"
+          *set punch_up_rep +5
+          You stay on the sandbox, you name no one, you hand over the pattern. Punching up, with a receipt.
+        #Keep it to yourself for now.
+          [[T ev=branch|id=transit:keep_quiet]]
+          *set clue_action "quiet"
+          Some mysteries need another night of logs.
+        *selectable_if (1 = 2) #Post a classmate's name on the campus forum. (Jules does not do this.)
+          *bug INV:UNREACHABLE the disabled option was chosen
+  #Go back to the lab and do it properly.
+    [[T ev=branch|id=transit:back_to_lab]]
+    Good call. Receipts first, tools second.
+*set scripted "none"
+*gosub_scene lib invariants
+[[T ev=beat_end|beat=transit|clock=${clock}]]
+*finish

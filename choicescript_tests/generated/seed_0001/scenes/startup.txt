@@ -1,0 +1,97 @@
+*title White Hat, Black Tricks: logic tester (seed 1)
+*author Harbor State Test Lab (fictional; sandbox only)
+*scene_list
+  startup
+  opening
+  drift_01
+  moving_day
+  drift_02
+  bag_steps
+  drift_03
+  bench
+  drift_04
+  pc_lab
+  cafe_shift
+  last_bus
+
+*comment seed=1 mutation=none
+*comment tags={"athletic": 15, "clue_found": false, "day1": true, "lab_passed": false, "location": "arcade", "log_seed": 2001, "npcs_present": [], "prankster": 90, "registrar_pings": true, "reputation": "neutral", "rushes_tool": false, "start_clock": 930, "studious": 45, "time_of_day": "afternoon"}
+*create implicit_control_flow true
+*create clock 930
+*create prev_clock 930
+*create hh 0
+*create mm 0
+*create athletic 15
+*create studious 45
+*create prankster 90
+*create punch_up_rep 50
+*create punch_down_count 0
+*create mara_bond 0
+*create lab_attempts 0
+*create lab_bonus 0
+*create boarded_clock 0
+*create athletic_at_fall 0
+*create chance 0
+*create roll 0
+*create pick 0
+*create inv_soft 0
+*create next_bus 0
+*create rem 0
+*create nb_mm 0
+*create nb_hh 0
+*create first_year_standing 0
+*create bond_at_boundary 0
+*create staff_respect 0
+*create walk_aways 0
+*create location "arcade"
+*create tod "morning"
+*create clock_txt "00:00"
+*create hh_txt "00"
+*create mm_txt "00"
+*create scripted "none"
+*create nb_txt "0:00"
+*create first_fall "none"
+*create first_fall_who ""
+*create fall_witness_area ""
+*create couch_choice "none"
+*create mara_at_board ""
+*create last_target_tier "none"
+*create punch_target "none"
+*create clue_action "none"
+*create mara_spot ""
+*create mara_area ""
+*create mara_line ""
+*create exp_mara ""
+*create attendant_spot ""
+*create attendant_area ""
+*create attendant_line ""
+*create exp_attendant ""
+*create jogger_spot ""
+*create jogger_area ""
+*create jogger_line ""
+*create exp_jogger ""
+*create neighbor_spot ""
+*create neighbor_area ""
+*create neighbor_line ""
+*create exp_neighbor ""
+*create bus_here false
+*create lab_passed false
+*create tool_unlocked false
+*create tool_used false
+*create clue_found false
+*create clue_available true
+*create bus_hint false
+*create rode_last_bus false
+*create boarded_bus_here false
+*create witness_ping false
+*create mara_rode false
+*create mara_boundary false
+*create pile_on_done false
+*create shown_mara false
+*create shown_attendant false
+*create shown_jogger false
+*create shown_neighbor false
+
+[b]White Hat, Black Tricks[/b]: Harbor State logic tester. Everything here is fictional and sandboxed.
+A seeded day on the block: neon, a free green couch, a last bus that someone swears runs empty.
+*finish

@@ -1,0 +1,486 @@
+# White Hat, Black Tricks: Design Doc
+
+*An Unreal Engine 5 design for a Bully-style college RPG in which real coding, class grades, and who you punch become the campaign. It covers a compact, fully enterable college town Jules can actually live in, a four-quarter first year that opens into multi-year work and home life, unhurried time with people, the last-bus essay, the Act I to Act II beat sheet, systems, a sandboxed AI defender, and a first vertical slice.*
+
+This file is an export of the design-doc Page as of 3 December 2026, Pacific Time.
+
+Page: https://cursor.com/canvas/store-ee4f8ab6-bacf-453c-a849-b030b1c204d0/55cac1c7-9983-4e3a-8176-90db27dc41ea
+
+## Pitch and pillars
+
+- **Working title:** White Hat, Black Tricks
+- **Alternatives:** Harbor State, or Punches Up
+- **Setting:** Harbor State College and its town, a fictional public campus in the first year it offers four-year degrees and opens its dorms, with enterable shops, workplaces, and homes
+- **Protagonist:** Jules, a former black-hat kid who has turned white hat and still keeps a few black-hat tricks for fun, all of them fictional and sandboxed
+- **Engine:** Unreal Engine 5, decided
+- **Status:** Design only, as of 3 Dec 2026, Pacific Time. This is not a build and not a licensed partnership.
+
+Hook: a compact, fully enterable college town Jules can actually live in, where the classes teach real code, the fights are about who you punch, the jokes stay sharp, and there is time to sit still with the people who matter.
+
+> What would Jules do on a Saturday three years after he moved to town?
+>
+> — Pitch test
+
+That Saturday should be fun whether he is enrolled, graduated, or withdrawn.
+
+- Schooling is the difficulty curve. Classes are real mini-games with real grades, and an in-game degree is the campaign spine, not a real credential.
+- Time on the PC is not a waste. Actual Python, a teaching shell, and networking ideas, run in a sandbox, unlock in-game tools and real skills.
+- Morality is who you target. A good bully punches up, for example throwing hands with the person who ties people up, and punching down has a cost.
+- The campus and town are a place you inhabit. Shops, jobs, and homes are real interiors. Regulars live Sims-like days, remember how you treat them, keep their own routines, and never follow or seek you out. Hanging out is already part of the education, and the clock leaves time to be a person.
+- You cannot stop them all. Act II is triage: get the ones who will really hurt people, with an AI defender that learns only from sandboxed, fictional attacks.
+
+**Sandbox only:** Every hacking or network scene stays on made-up Harbor State systems. The game never includes working real-world exploit code, never points at a real target, and never teaches a live attack. What you learn is general programming and defensive reasoning. Black-hat flavor is fictional, comedic, or clearly contained in the sandbox.
+
+## Why Unreal Engine 5
+
+This game is a third-person, compact town and campus in the spirit of Rockstar's Bully, dense enough that shops, workplaces, and homes are real interiors, with believable locomotion, parkour and climbing, physics-backed brawls and pranks, and townspeople who live full days and nights. That town has to stream as one place. Unreal Engine 5 is the fit because those problems already have first-party systems: World Partition for the campus, Motion Matching and Control Rig for movement, Chaos for physical comedy, and a look-dev path for a stylized, readable art direction. The engine is also free to start, which matters for a solo developer with little upfront money. The first playable slice should be built on Unreal Engine 5.8, which is the latest full release. Unreal Engine 5.9 is only a preview. In a 9 November 2026 preview announcement, Epic said it had been accumulating changes for an eventual 5.9 release the following year, which is 2027. Cite the 5.8 documentation, not the 5.9 docs. Unreal Engine 5 needs a dedicated GPU. Epic's 5.8 hardware guidance recommends 32 GB of RAM and 8 GB or more of video memory, and its Linux development notes warn that the Vulkan renderer on Linux is not friendly to low amounts of VRAM. The Grok Bot computer has no GPU, so UE5 work happens on Issac's own PC. The Python labs, the CampusOS sandbox, and the defender can be built on the bot computer.
+
+Under Epic's standard terms for a game that ships Unreal Engine code to players, development itself does not require paid engine seats. A 5% royalty applies to that product's worldwide gross revenue after the first $1 million USD of lifetime gross revenue; the first $1 million stays royalty-exempt. In a calendar quarter where the product earns less than $10,000 USD, no royalty is owed for that quarter. Revenue from sales on the Epic Games Store is excluded from the royalty calculation. Games launched on or after 1 January 2025 that qualify for Launch Everywhere with Epic (shipping on the Epic Games Store before or at the same time as other stores on corresponding platforms) can take a reduced 3.5% rate across platforms, including consoles, for as long as they keep qualifying. Submit Epic's Release Form before shipping or collecting revenue, then report and pay any royalties quarterly, due 45 days after the quarter closes. These terms can change; Epic's EULA change log was updated as recently as 30 October 2026. Re-read the current license before you ship, starting at https://www.unrealengine.com/en-US/license, https://www.unrealengine.com/eula/unreal, https://www.unrealengine.com/en-US/release, and https://www.unrealengine.com/en-US/faq.
+
+## Setting and tone
+
+The game is set in the first year Harbor State offers four-year degrees and opens its dorms. The spirit is closer to the 2006 film Accepted, a comedy about inventing a college, than to a storied private campus, but the town should feel grounded. Bellevue College, a real public college in Washington, opened in 1966, joined the state community-college system as Bellevue Community College, had its first applied bachelor's degree, in radiation and imaging sciences, approved by the state in 2006, officially became Bellevue College and began offering applied bachelor's degrees in 2009, and later added a residence hall. Harbor State is not Bellevue, and it compresses that kind of change into a single first year for drama.
+
+You learn the history from a joke you can see. The dean unveils a polished university sign while the bus driver, the town, and half the faculty still call the stop the community college. In Jules's first week, Mara says to get off where the old video store used to be; two years later he gives a freshman the same directions. Each lot should keep a short storefront history (business, opened, closed), and locals should name the oldest one they knew. The cue is The Indie Stone's 31 December 2012 post Happy New Year (and map stuff), which uses a local Zippee Market instead of a generic corner store to give the world personality: https://projectzomboid.com/blog/news/2012/12/happynewyear/
+
+The look can stay stylized and a little cartoon, in the way Conker's Bad Fur Day looks friendly until the jokes start landing. Harbor State's humor should be sharp, adult, and unapologetic, not sanded down, while the drama stays grounded enough that a quiet night on a couch or a long bus ride still matters. Life is Strange is the reference for that campus and small-town atmosphere, and for choice-driven mystery and environmental beats you can actually stand still in.
+
+## Touchstones and tone DNA
+
+These games are inspirations for world, tone, and pacing, not crossovers, licenses, or sequels.
+
+| Touchstone | What we take | What we leave |
+| --- | --- | --- |
+| Project Zomboid, pre-outbreak, plus The Sims | A dense, fully enterable town: stores, neighborhoods, workplaces, and homes. Years to go to school, get a job, work, live, and keep a real furnished place, with better UE5 graphics. Townspeople run continuous day-and-night lives: shifts, needs, commutes, hangouts, and sleep. | The outbreak itself, and treating time-skip tools as the point of the simulation. |
+| The Darkness (2007), the couch moment | Unhurried domestic time. In Starbreeze's game, Jackie Estacado can sit with Jenny Romano and watch To Kill a Mockingbird. Lingering on the couch earns the Romantic achievement, 'Real guys stick around for their ladies.' Sources disagree on the exact unlock: older guides say Jenny's kiss, and FRVR's 12 November 2026 interview says watching the whole film, so this document only claims that lingering on the couch earns it. Lead designer Jens Andersson said leaving is up to the player and was made hard on purpose, because you have to push Jenny off. Harbor State should let the player decide when a good evening is over: a show on the couch, a diner booth, the late bus with Mara, an evening in the apartment. The game never rushes Jules out, and those hours make later stakes hurt more. | The supernature and the crime story. We borrow the quiet, not the shooting. |
+| Life is Strange (2015), plus True Colors (2021) and Double Exposure (2024) | Grounded campus and small-town atmosphere, expressive character drama, choice-driven mystery, and quiet places you can stand and look. | Any claim that this is a Life is Strange game, and any official crossover. |
+| Conker's Bad Fur Day (2001) | Sharp tonal contrast: a stylized, cartoonish outside that hides irreverent, unapologetic, biting adult-college humor and parody. Keep it funny and pointed, not sanitized. | Being crude for its own sake, or letting the jokes undercut every quiet moment. |
+| Leisure Suit Larry: Magna Cum Laude (2004) | Unapologetic college-campus comedy, awkward social banter, branching dialogue, and quirky reflex or rhythm campus mini-games sitting beside the serious classes. High Voltage's game is set at fictional Walnut Log Community College, which is a useful cousin to Harbor State's first-year university glow. | Turning Harbor State into a seduction or dating-show game. We take the comedy and the social toys, not that campaign loop. |
+| Dog's Life (2003) | Tactile, playful, grounded small-town exploration and a strong sense of place. A campus dog, or other small sensory details in the streets, can carry some of that charm. | A sequel or successor to that game. There is no Dog's Life sequel. Frontier's history page does not mention one. It calls Dog's Life Frontier's own new IP, released on PlayStation 2 on 29 October 2003 and published by Sony Computer Entertainment Europe: https://www.frontier.co.uk/games/history |
+| Watch Dogs 2 (2016) and Watch Dogs: Legion (2020) | From Watch Dogs 2: the lighter tone, a phone that hacks a city's people and infrastructure, and story missions with no fixed order. From Watch Dogs: Legion: Census, which gives every Londoner a life, a schedule, and relationships, keeps full characters only in a bubble around the player with everyone else stored as data, and has mission guards ignore their schedules so nobody goes home mid-fight. See Ubisoft's The Tools That Built London (https://news.ubisoft.com/en-us/article/4po3S9Pwp1YcgBmGPmQxAh/watch-dogs-legion-the-tools-that-built-london) and the GDC 2021 talk Census: The Systemic Backbone Behind Play As Anyone in Watch Dogs: Legion. | Profiling bystanders. PC Gamer called Watch Dogs 2's cash-skimming profiler a double standard (https://www.pcgamer.com/watch-dogs-2-feels-slick-enjoyable-but-terribly-hollow), and Legion's Deep Profiler shows any NPC's hourly schedule (https://videogameschronicle.com/review/watch-dogs-legion). In Harbor State, profiling a bystander counts as punching down, and full profiles only work on punch-up targets. |
+
+## Comparisons and competitors
+
+Agefield High: Rock the School, by Refugium Games, is a Bully-style school game. It launched on Steam on 12 August 2026, on PlayStation 5 on 25 September 2026, and on Xbox on 2 October 2026. It is a competitor, not a touchstone or a license, and its reviews are worth studying.
+
+## Verified systems and UE5 adaptations
+
+The notes below are the verified design and engineering mechanisms those games actually used, and the exact Unreal Engine 5 hooks Harbor State should copy. Claims come from developer interviews, official manuals, technical notes, and studio documentation consulted on 3 December 2026, Pacific Time. Official system names are used only when a source uses them. Community shorthand is labeled as such. Nothing here is a license to ship copyrighted films, trademarks, or real-world exploits.
+
+The Page uses a control to switch games. All nine entries are below.
+
+### Bully (2006) and the Bully 2 prototype
+
+**Verified mechanism**
+
+Rockstar Vancouver's Bully is a compact open world. Jimmy starts on the school grounds, then unlocks Bullworth Town, Old Bullworth Vale, and later districts such as New Coventry and Blue Skies Industrial Park. About sixty named students sit in five school cliques (bullies, nerds, preppies, greasers, and jocks), plus townies. Classes are self-contained mini-games; finishing a course unlocks a lasting perk, such as new fighting moves from Gym or a better chance of talking a prefect down after English. Designer Tyler McCulloch, who worked at Rockstar Vancouver through shipment, says he designed the social reputation system and scripted mini-games, NPC navigation, and ambient NPC interaction. Former Rockstar New England staff told Blake Hester at Game Informer that a later Bully 2 prototype aimed for a smaller, denser map than GTA IV, with every visible building enterable, and for NPCs who would remember specific acts. As one anonymous developer put it, they wanted actions to mean more than 'a 20-foot radius and the five-second memories' of whoever stood nearby, so that 'if you pulled a prank on your neighbor, they'd remember it.' Those remarks describe a prototype goal, not a shipped sequel. As of 3 December 2026 there is still no official Bully 2 release.
+
+**How Harbor State adapts it in UE5**
+
+Harbor State stays on a Bully-scale walkable campus and town, not a GTA-sized map, and uses World Partition cells plus Data Layers instead of hand-placed district loads. Faction standing stays a group reputation ledger (punch up or down, who saw it). Class mini-games still grant permanent open-world verbs. Per-NPC memory, already in Habits, follows the Bully 2 goal rather than a five-second radius: compact SaveGame records, no stalking, and no claim that Rockstar shipped that system.
+
+*In-text sources:* Cole; McCulloch; Hester. Full citations are in Works Cited.
+
+### Project Zomboid
+
+**Verified mechanism**
+
+In an official October 2012 interview, programmer Chris 'Lemmy' Simpson said map streaming removed loading screens and cut memory use by keeping only a local slice of the map loaded, instead of entire old-style cells. Because NPCs could no longer 'know' the whole world, the team added a 'meta-game' that tracks virtual survivor groups across the unloaded map as they move between buildings, loot, and survive for weeks or months, then turns nearby encounters into more interesting meetings. Official 2012 development notes also described a skill redesign in which books and willing NPCs would give a substantial bonus to learning speed, because leveling by repetition alone would take too long to be practical. The studio's own posts use 'moodles' for the status and emotional states that shape play. Container loot is defined by room and container type in the shipped game; exact spawn timing has changed across builds, so this document does not freeze a single loot formula.
+
+**How Harbor State adapts it in UE5**
+
+The pre-outbreak fantasy is the dense, enterable town, not the infection. In UE5, World Partition's distance-streamed grid cells do the job of Zomboid chunks: one persistent level, cells load and unload around a streaming source. Enterable shops, workplaces, and homes are ordinary actors in those cells, with save-persistent interior state (furniture, job props, a rented room). A lightweight meta layer, not a full body sim, tracks townspeople who are off-screen: shift, location, mood, and inventory flags, then spawns a real pawn when Jules's cell arrives, the way Simpson's meta-game kept the world solid when only a fraction of the map was in memory. Skill books and practice can use honest XP multipliers for Harbor State's classes, without copying Zomboid's combat skills. Moodles, if used, should stay simple (tired, stressed, hungry) and never become a second game.
+
+*In-text sources:* Simpson, 'The Coding of the Living Dead'; The Indie Stone, Mondoid reposts. Full citations are in Works Cited.
+
+### The Sims
+
+**Verified mechanism**
+
+A 31 May 2001 technical note by Kenneth D. Forbus and Will Wright, written around the Edith object editor, is the clearest primary description of the original architecture. The world is a set of objects. Each object holds local data, a procedure that implements a behavior, a check for whether that behavior is possible, and 'a set of advertisements that describe its properties in terms of what need(s) of a Sim it will satisfy.' Uncontrolled Sims choose, from all possible object behaviors, the one that maximizes current happiness; the chosen procedure then runs in the Sim's thread. Advertisements attenuate with distance unless set to none, can be flagged for who may use them, and can be queued ('Allow Consecutive'). Motive dimensions include energy, comfort, hunger, hygiene, bladder, room, social, fun, and mood, and personality can scale an ad's appeal. Simulation constants control how those parameters change over time.
+
+**How Harbor State adapts it in UE5**
+
+Epic's Smart Objects are the right UE5 hook, but they are not a drop-in copy of Maxis advertisements. Official UE 5.8 documentation says Smart Objects are level-placed activities used through a reservation system: FindSmartObjects, Claim, approach a Slot, Use, then Release. They 'do not contain execution logic'; they hand the interactor the data it needs. With World Partition, a streamed Smart Object actor disappears unless it is in a loaded SmartObject Persistent Collection, which keeps a runtime instance in the simulation. Harbor State should store Maxis-style utility ads (need, min/max score, attenuation, who may use this) on Smart Object Definitions or a small data asset, let StateTree and Mass agents score nearby ads, pick among the top options rather than always the single best, and let fixed-clock classes, work shifts, and buses override that utility queue. An NPC only picks between places already on its own schedule, so routines vary without breaking. Jules is never an advertiser, so no NPC walks to him. The no-stalking rule still forbids a 'seek Jules' advertisement.
+
+*In-text sources:* Forbus and Wright, pp. 1 and 5; Epic Games, 'Smart Objects in Unreal Engine - Overview,' Unreal Engine 5.8 Documentation. Full citations are in Works Cited.
+
+### The Darkness (2007)
+
+**Verified mechanism**
+
+In a 12 November 2026 interview, lead designer Jens Andersson told Lewis White that the diegetic films were almost 'a pet project' of art director Jens Matthies, who pushed to use an archive of existing footage so the team would not have to produce hours of television themselves. They compressed and scripted several features onto an Xbox 360 dual-layer DVD of about 8.5 GB, and Andersson said 'all the work with legal' made the feature harder. The point was to 'make the world feel alive': people have TVs, watch TV, and fall asleep to TV. The Jenny couch scene, on Jackie's birthday, is 'totally up to the player.' Andersson said they 'make it hard for the player to leave' (you have to push Jenny off the couch) and give a reason to stay, because the movie is playing. The design goal was to bind the player to Jenny before the story turns, not to show off a film on a disc.
+
+**How Harbor State adapts it in UE5**
+
+Harbor State should copy that framing, not the crime plot and not a licensed feature film unless a real license exists. Lingerable hangouts (Mara's late bus, a diner booth, a couch in Jules's place) stay in first-person-of-place, diegetic screens can play original or clearly licensed shorts, leaving is a deliberate act rather than an auto-skip, and the game never yanks the camera away. That contrast, quiet then consequence, is what later stakes depend on.
+
+*In-text sources:* White, interview with Jens Andersson, 12 Nov. 2026. Full citations are in Works Cited.
+
+### Life is Strange (2015)
+
+**Verified mechanism**
+
+Co-directors Michel Koch and Raoul Barbet, speaking to Mike Diver in January 2016, described a five-episode structure. Episode one was a slow, almost TV-pilot entry point: a 'cocoon' of bedroom and campus that later episodes would make players miss. The game tracks choices and consequences across the season, and the directors said they treated characters in 'shades of gray,' used environmental clues and inspectable details (Koch notes hints planted in a lecture and in photographs), and would not make a difficult subject 'too game-y.' Max's rewind is a narrative mechanic in that game; this document does not treat rewind as a Harbor State system. This research did not find an official Dontnod name for 'Look / Sit / Reflect' nodes. The shipped game does include optional sit interactions (benches, a swing) with score and inner monologue, but that phrasing is player shorthand, not a verified engine term.
+
+**How Harbor State adapts it in UE5**
+
+Harbor State should keep Dontnod's verified tools: inspectable objects that carry character and mystery, a choice-and-consequence flag set in the SaveGame that later scenes actually reference (as the last-bus hearing already does), quarterly pacing that lets Fall stay a slower cocoon, and optional sit or look prompts that play a short cue and monologue without a fabricated system name. Do not ship a rewind. Quiet environmental beats are enough.
+
+*In-text sources:* Diver, interview with Koch and Barbet, 22 Jan. 2016. Full citations are in Works Cited.
+
+### Conker's Bad Fur Day (2001)
+
+**Verified mechanism**
+
+A contemporary GameSpot hands-on by Ben Stahl describes Rare's input design in plain terms: 'The game has large pads that are context sensitive—if you press the B button when Conker is standing on a pad, he'll perform whatever action is appropriate in that scenario.' Examples include pulling out Alka-Seltzer for a hangover or a slingshot for a fight. The campaign is built as spoof chapters of familiar films and genres (Stahl describes a Matrix lobby beat and a Terminator homage), and Stahl notes in-engine cutscenes with a wide range of facial expressions on a bright, cartoon world that hides adult satire.
+
+**How Harbor State adapts it in UE5**
+
+Harbor State's Context Sensitive equivalent is a World Partition-friendly prompt at Smart Object slots and parkour edges: one interact, the verb changes with the slot (sit, vault, order, plug into a campus PC). Keep the Conker contrast in writing and animation—readable cartoon acting, unapologetic college satire, genre-parody set pieces—without turning every quiet hangout into a joke.
+
+*In-text sources:* Stahl, 'Conker's Bad Fur Day Hands-On,' GameSpot, first published 25 Jan. 2001; the 17 May 2006 byline is a later site date. Full citations are in Works Cited.
+
+### Leisure Suit Larry: Magna Cum Laude (2004)
+
+**Verified mechanism**
+
+Design director Tom Smith's official designer diary (12 January 2004) is the primary source. High Voltage first prototyped a Sims-like build, then threw it out because 'The Sims is fun, but it's not Larry'; they wanted jokes at the center of play, not cutscenes between unfunny tasks. A Mad Libs and PaRappa-inspired rhythm prototype 'stank.' The version they kept lets the player 'guide a little icon through a linear progression of other icons—some good, some bad,' with three written options per line, substitutions only at natural speech pauses, and obstacles in the dead time. The rest of the game is wandering a campus hub and playing a variety of short minigames. This document does not use unofficial nicknames for that icon; Smith's diary does not name it beyond 'a little icon.'
+
+**How Harbor State adapts it in UE5**
+
+Harbor State should keep the verified structure: branching conversation as a real mini-game, not a silent dialogue tree, plus quirky reflex or rhythm campus games beside graded classes. Write lines so any legal path still makes sense. Do not adapt the dating-show or seduction campaign. Comedy stays in the talk and the toys, while Python, composition, and the last-bus hearing stay serious when they need to be.
+
+*In-text sources:* Smith, 'Leisure Suit Larry: Magna Cum Laude Designer Diary #1.' Full citations are in Works Cited.
+
+### Dog's Life (2003)
+
+**Verified mechanism**
+
+Alfred Hermida's BBC review, published as the game launched, describes Smellovision as a first-person mode with muted colors in which smells stand out as bright colors, plus self-contained missions and mini-games across zones from a quiet farm to a busy city. In a 2005 Gamasutra interview, David Braben called it a 'smell-o-vision' mode that color-coded scents. There is no Dog's Life sequel. Frontier's history page does not mention one; it calls Dog's Life Frontier's own new IP, released on PlayStation 2 on 29 October 2003 and published by Sony Computer Entertainment Europe.
+
+**How Harbor State adapts it in UE5**
+
+Jules's hacker overlay is a Smellovision analog, not a copy: a toggleable, stylized layer that visualizes fictional HarborNet signals, social heat, and inspectable clues already in the world. It stays sandboxed, never scans a real network, and should make the compact town more readable, the way scents made Frontier's small zones feel thicker. Micro-quests can live in streets and shops without turning the campaign into fetch chores.
+
+*In-text sources:* Hermida; Duffy, interview with Braben; Frontier Developments, Games History. Full citations are in Works Cited.
+
+### Grand Theft Auto IV and V
+
+**Verified mechanism**
+
+The official PlayStation 3 Grand Theft Auto IV manual tells the player to 'Log on and surf the Net at any of the tw@ internet cafes around Liberty City,' and the same manual treats the mobile phone as an essential in-world object and lists activities such as darts, bowling, and pool in the city's bars and nightlife. This document cites that official text for cafes, the phone, and listed pastimes. A finer-grained single-player friendship meter and call schedule is widely reported in community wikis, but it is not spelled out in the manual pages consulted for this pass, so it is not treated here as a verified Rockstar specification. Grand Theft Auto V's official materials, already cited in this document, place a fictional web on laptops and phones; this pass does not add unverified portal brand details beyond what those manuals support.
+
+**How Harbor State adapts it in UE5**
+
+Harbor State's in-game PCs and phones stay diegetic, like tw@ cafes and the IV phone: HarborNet and a fictional campus web that can trigger missions, mail, and research for the last-bus essay, never a real site. Friend hangouts stay closer to GTA's activity list (lunch, a diner, the late bus, a show on the couch) than to a phone that summons people across the map. Schedules belong to the NPC, not to a 'call Jules' loop, which keeps the no-stalking guardrail.
+
+*In-text sources:* Rockstar Games, Grand Theft Auto IV PlayStation 3 instruction manual. Full citations are in Works Cited.
+
+## Art, movement, and the campus
+
+The look should be stylized and readable, slightly cartoon, so a punch-up brawl can stay a bit slapstick without going photoreal-grim. Characters and UI carry the expression; the campus is dense and specific, not a film still.
+
+Toon or cel shading should start as custom materials (snapped lighting, a ramp, a controlled rim) and, if needed, a post-process outline. Unreal Engine 5.8 added an experimental Substrate Toon Shader that is worth a look-dev test, but the MVP should not depend on an experimental feature. Keep a custom-material fallback that ships if the Toon Shader is still experimental or is a poor fit.
+
+Nanite is a good default for static campus meshes (brick, trim, set dressing) so the quad can stay dense without a huge LOD-authoring burden. It is not automatic for every asset. Outlines, some foliage, unusual materials, and certain animated or world-position-offset meshes may need ordinary LODs. Treat that as a per-asset check, not a blanket ban on Nanite for a stylized game.
+
+Lumen is tempting because the school day really does change the light, and World Partition Data Layers can already hold day and night or exam-week variations. The trade-off is that soft, realistic indirect light can wash out flat cel bands. Put a look-dev gate in the slice: Lumen or Lumen Lite on the campus versus baked or simpler stylized lighting, and allow characters to use a different shading path than the buildings. Virtual Shadow Maps are optional for this look; sharpness is less important than a clean read of faces and silhouettes.
+
+Movement is third-person, with a slightly pulled follow camera in the Bully tradition. Fighting, parkour, and climbing are first-class verbs, not extras. Motion Matching, production-ready in UE5 since 5.4, should drive walk, run, starts, stops, turns, vaults, and climbs across quads, stairs, railings, and wet pavement. Choosers can filter the database by context: late for class, carrying coffee, crouched in the lab. Control Rig and IK handle feet on stairs and slopes, hands on a cafe counter or keyboard, and contact in a shove. Animation data is a real budget risk for a solo build; start with a small authored or marketplace locomotion set and grow the database later, rather than assuming a mocap shoot on day one.
+
+Chaos covers knockbacks, sliding trays, chairs, and a light ragdoll or get-up. Keep the tone cartoony. The same physical props should work as pranks and as fight clutter, not as a grim sim.
+
+Harbor State is a compact, walkable campus and town in the Bully tradition, built as one persistent World Partitioned place, not a nest of hand-placed streaming volumes. Compact does not mean hollow. Like a pre-outbreak Project Zomboid map at a smaller scale, shops, workplaces, neighborhood streets, and homes should be enterable interiors, not locked facades. Jules starts in a dorm and should be able, over time, to rent or keep a real place, furnish it, and come home to it. One File Per Actor keeps iteration sane. Data Layers carry day and night, term time versus break, exam-week density, and the shift in security presence from Act I to Act II. HLODs cover distant blocks. The last bus route, the new university sign, and the old community-college stop live in that same world. Townspeople run continuous Sims-like schedules in StateTree and Smart Objects: shifts, needs, commutes, hangouts, and sleep, across day and night. They do not break those routines to chase Jules, which is the hard rule of the Habits system below. A campus dog, or other small tactile details in the streets, can borrow Dog's Life's sense of place without becoming a sequel to that game.
+
+## Time and pacing
+
+The fantasy is not skipping time. It is having years in a town that is actually there. Think of Project Zomboid before the outbreak: real streets, enterable stores, neighborhoods, workplaces, and homes, where Jules can go to school, get a job, work, live, and keep a real place, only with Unreal Engine 5's look. The Sims supplies the other half. Every resident runs a continuous day-and-night life, with shifts, needs, commutes, hangouts, and routines that do not pause when Jules is elsewhere. If he is late to the diner, Mara may already be mid-shift. If he sits still, the town keeps living around him.
+
+Signed-up classes still use a fixed-clock rule. If Jules books a writing workshop from 10 to 11, he leaves at 11 whether the player spends five real minutes or forty. Wrestling with a paragraph does not make him miss lunch with Mara. A longer configurable day is optional, so a Saturday of wandering can stretch. Neither of those is the headline. The other clock rule is the opposite of a skip: unhurried domestic time, in the spirit of sitting on the couch in The Darkness. Lead designer Jens Andersson said leaving the couch is up to the player and was made hard on purpose, because you have to push Jenny off: https://frvr.com/blog/news/we-knew-it-would-be-special-why-the-darkness-devs-squeezed-multiple-feature-length-movies-into-a-single-8gb-game/. Let the player decide when a good evening is over. The game never rushes Jules off a couch, out of a diner booth, or off the late bus. Lingering is allowed, and it is how later stakes start to hurt.
+
+In Unreal, a World Subsystem owns game time. StateTree and Smart Objects run town-wide schedules against that clock, including interiors that stay enterable after hours. A class slot ends on its in-game time. A lingerable hangout has no forced end, or only an end the other person chooses when their own routine says they need to sleep, close, or catch their bus.
+
+## The academic year
+
+Jules's first year runs in four quarters. This is the academic calendar the Act I beats play across, not a replacement for them. The four quarters are only the start. In later years the same town should still be there: Jules can stay enrolled, take a job, rent or keep a real home, furnish it, and live a life that is bigger than a single academic calendar.
+
+| Quarter | What changes for Jules |
+| --- | --- |
+| Fall: Find your footing | Try classes before choosing them. Learn the bus route, find office hours, meet people, and discover which teacher makes a subject click. Keep afternoons open. |
+| Winter: Choose your people | Pick electives and a study group. Your writing professor might also coach the rival trivia team. Knowing her outside class changes how it feels to challenge her in class. |
+| Spring: Put a skill to use | A campus dispute gives each elective a different way in. The optional cyber mystery gets harder for players who follow it. Everyone else still has a full academic and social story. |
+| Summer: Show what you learned | Present a portfolio, stage a public debate, or finish a project people in town can use. Staying enrolled keeps the main academic ending open. Withdrawing closes that route while your friends, skills, and work remain yours. He can still come home and find a friend asleep on the old green couch, under the Harbor Community College stamp. |
+
+## Act I to Act II beat sheet
+
+The first act is Jules's school year, paced by the four quarters above: move in, get oriented, go to class, decide who you are in a fight, and write the scripts that later become tools. The first playable slice opens on moving day, then keeps the Fall beats for the first lab and Mara, and the bag on the railing. The second act starts when the incident is too serious for a student prank, and a low-grade, made-up campus cyber-response crew knocks on the annex door. Players who skip the optional cyber mystery still get a full academic and social year.
+
+1. **Moving day, the laundromat building. This is the first playable slice's opening scene.**
+    - Goal: get Jules's first apartment, above the laundromat, and decide how the first evening goes.
+    - The university is throwing out an ugly green couch stamped Property of Harbor Community College, free if he can get it upstairs. It jams on the landing. The jam is scripted, with physics only for the wobble. Mara sits on one end, and the upstairs neighbor brings out two sodas. Keep wrestling the couch, or sit and meet him.
+    - Later: a year later a friend can crash on that couch after a breakup. If Jules withdraws, he can still come home and find his friend asleep under the old stamp.
+
+2. **Orientation week, admin hall and quad.**
+    - Goal: get a student ID, a dorm key, and a first login on a campus PC.
+    - Introduces: the World Partitioned campus map, the class schedule, and a locked tutorial on the sandboxed PC.
+    - Morality hook: back a lost first-year during orientation hazing, look away, or join in.
+
+3. **First lab and the coffee regular, lecture hall and Student Union cafe.**
+    - Goal: pass the first Python lab and meet Mara at the coffee counter.
+    - Introduces: a class mini-game, plus the Habits system at the scripted tier.
+    - Morality hook: be decent, dismissive, or pushy with service staff. This is a morality seed that is not a fight.
+
+4. **The bag on the railing, student union steps.**
+    - Goal: answer a public humiliation in progress.
+    - Introduces: melee and social confrontation, Chaos knockback, and the first faction standing.
+    - Morality hook: stop the senior who has tied someone's bag (or hands) to a railing, walk past, or pile on.
+
+5. **The locked lab, systems classroom.**
+    - Goal: recover 'deleted' coursework on the teaching shell's fake filesystem.
+    - Introduces: Shell and Systems, the virtual disk, and the first 'black-hat trick' that is really just a permitted lab tool.
+    - Morality hook: peek at other students' fictional grades, or help the classmate whose project was wiped.
+
+6. **The wifi prank, lecture hall and a fictional server closet.**
+    - Goal: trace a spoofed HarborNet prank and say who it really belongs to.
+    - Introduces: Networking puzzles and fictional packet traces.
+    - Morality hook: expose the struggling scholarship kid who ran the script, or the faculty kid who put them up to it.
+
+7. **Midterm week, classrooms and the PC lab.**
+    - Goal: survive midterms; grades start gating tools and electives.
+    - Introduces: time pressure, assists, and the grade-scaling rules in anger.
+    - Morality hook: a tutor ring offers an easy A. Take it, refuse, or break the ring.
+
+8. **The bake-sale ledger, student org office or the cafe back room.**
+    - Goal: close a messy club book and notice what does not add up.
+    - Introduces: the accounting mini-game, work-study pay, and a favor.
+    - Morality hook: the treasurer is skimming a disability-fund bake sale. Confront them, report them, or take a cut.
+
+9. **The one who ties people up, gym and a fictional house off the quad.**
+    - Goal: deal with a known abuser whose 'prank' is physically restraining people.
+    - Introduces: Gym movement paying off in a set-piece, plus the good-bully fantasy at full volume.
+    - Morality hook: fight them, film and report them, or become worse than they are.
+
+10. **Finals and the degree track, exam halls and the PC lab.**
+    - Goal: land a term GPA that keeps you enrolled, and bind the scripts you wrote to real in-game tools.
+    - Introduces: the degree rule as a campaign flag, and the payoff that time on the PC was not a waste.
+    - Morality hook: share study tools with a rival, hoard them, or sell them to the tutor ring.
+
+11. **The registrar incident, library after hours and a fictional network closet. This ends Act I.**
+    - Goal: stop a serious attack on fictional student records: a doxxing threat and a ransom of the sandbox registrar.
+    - Introduces: using class skills plus the PC under pressure, and a first quiet look at the AI defender scoring sandboxed inputs.
+    - Morality hook: leak embarrassing-but-harmless dirt on a scared kid, or go after the organizer who will actually hurt people.
+
+12. **Recruitment, a shabby office in the old engineering annex. Act II opens.**
+    - Goal: meet the made-up, low-grade campus cyber-response unit, a crew of disgruntled techies, alumni, and a tired adjunct.
+    - Introduces: the unit as a faction, a home base, and the campaign's theme line.
+    - Morality hook: they recruit you because of how you punched up, or despite how you did not.
+
+13. **First unit mission, the fictional campus backbone and the journalist's dorm floor.**
+    - Goal: stop a targeted harassment campaign against a student journalist. You will not catch every troll.
+    - Introduces: the AI-defense loop as a live gameplay system: the defender flags likely next moves, and difficulty starts to track your habits.
+    - Morality hook: choose the high-harm target, not the easy ones. You cannot stop them all, but you can get the ones who will really hurt people.
+
+14. **END**
+
+> You can't stop them all, but you can get the ones who will really hurt people.
+>
+> — Theme line, Act II
+
+## The last-bus essay
+
+The first essay worth protecting is a single question: should Harbor State cut the last bus? The dean says it runs empty. Mara says that is how the cafe closers get home.
+
+Jules can investigate more than one way: ride the bus himself, interview the driver, or use the Python elective to examine the ridership figures. At the hearing, a professor asks who his count left out. The scene should use the interview he actually did or the data gap he actually found, not a generic speech. He can argue to keep the route, change it, or replace it. The grade comes from how well the evidence supports the claim, and he gets a chance to revise.
+
+> Hanging out was already part of the education.
+>
+> — Core principle, last-bus essay
+
+A player who forgets the assignment and rides home with Mara because they like her can still hear the detail that changes the essay. That ride is a lingerable moment, not a cutscene with a skip prompt. Fall afternoons stay open so the ride is possible, and the fixed-clock rule means a long sitting with the draft does not cost lunch.
+
+For a solo developer with little money, the writing side can draw on Ohio State's openly licensed lesson on the components of an argument, and the data side on Software Carpentry's Plotting and Programming in Python lesson on conditionals. Software Carpentry's instructional material is under Creative Commons Attribution 4.0; example programs are under the MIT license. Adaptation is allowed with attribution, a license link, and a note of changes, and without suggesting The Carpentries endorse the game. Their names and logos are trademarks and are not a partnership. Until any official arrangement exists, in-game exercises stay original or openly licensed with credit.
+
+## Class mini-games and grade scaling
+
+Classes are the difficulty curve, not flavor text. Each one is a mini-game you can fail, retake within the mode rules, and convert into an open-world verb. The in-game degree is a campaign completion flag, not an accredited credential. Beside the serious labs, the campus can also host quirky reflex or rhythm mini-games and branching social banter, in the spirit of Magna Cum Laude's campus comedy, without making those the academic grade.
+
+The Page uses a control to switch classes. All six entries are below.
+
+### Intro to Python
+
+- **Core loop:** In the classroom and later at any campus PC, you solve short, autograded problems in a teaching subset of Python 3: variables, control flow, functions, lists, and file I/O against a fake filesystem. A typical lab is a brief prompt, a code editor, a run button, and a hidden test set. Success is a green suite, not a cinematic hack.
+- **How it is graded:** Correctness on hidden tests (most of the weight), style and time-to-submit as a smaller share, and a short in-person or take-home practical. A lab can be retried up to the mode limit. Copying another student's solution, if caught by the course's own checks, is a zero for that lab.
+- **Open-world unlock:** Scripts you write can be saved to your fake home directory and bound as in-game tools: a log parser, a checklist, a campus-map filter, a shortcut on the in-game phone. The same elective can examine fictional ridership figures in the last-bus essay and show who a count left out. The habits transfer to real Python; the tools only work inside HarborNet.
+- **How it scales:** Normal gives syntax hints and example snippets. New Game+ tightens the clock and hides hints behind office-hours tokens. Hardcore is docs and course notes only, with stricter hidden tests and fewer retries.
+
+### Shell and Systems
+
+- **Core loop:** A teaching shell over a virtual Unix-like filesystem. You navigate directories, search and edit fictional files, write small pipelines, and recover 'lost' course work. Commands are a curated set (for example `ls`, `cat`, `grep`, `chmod` as fiction). There is no real host shell and no path off the fake volume.
+- **How it is graded:** Task completion, a short practical exam (recover a broken project on a fresh image), and a midterm of written plus hands-on items. Reckless commands that would wreck a classmate's fictional files can cost honesty points even if the task is marked done.
+- **Open-world unlock:** Faster movement through in-game computers, a recoverable 'snapshot' of your own fake FS, and mission shortcuts that are really just scripts you already wrote in lab.
+- **How it scales:** Higher modes shrink the allowed command set until you earn it back, shorten exam time, and add distractor files to the virtual disk.
+
+### Networking
+
+- **Core loop:** Packet-story puzzles on a fictional campus network, HarborNet. You inspect made-up headers, trace a route between fake hosts (for example registrar.harbor.campus), and reason about ports, trust, and misconfiguration. Every host, packet, and protocol name is invented. The lesson is how networks are structured, not how to attack a real one.
+- **How it is graded:** Lab traces, a practical where you find why a fictional service is unreachable, and an exam that mixes diagrams with a sandbox scenario. Grading rewards a correct diagnosis and a defensive fix, not a flashy breach.
+- **Open-world unlock:** A HarborNet map for missions, the ability to read fictional logs the AI defender later scores, and Act II tools that highlight high-harm targets on the sandbox net.
+- **How it scales:** Normal labels the useful fields. New Game+ and Hardcore use noisier traces, shorter windows, and fewer labels, matching how the defender later raises live difficulty.
+
+### Discrete Math and Proofs
+
+- **Core loop:** Short proof and logic puzzles in a teaching style inspired by tools such as Lean: fill a gap, pick a lemma, or show a small claim. The game may later link out to official Lean learning materials if a license or partnership is in place. Until then, every exercise is original and self-contained.
+- **How it is graded:** A proof is right, partial, or incomplete. Partial credit is for a valid lemma even if the last step is missing. Timed quizzes and a written final sit beside take-home problem sets.
+- **Open-world unlock:** Clearer mission briefing logic (preconditions, invariants), and a 'check my reasoning' assist on investigation boards. It is a thinking tool, not a combat buff.
+- **How it scales:** Higher modes remove scaffolding, require a tighter proof, and cut time on quizzes.
+
+### Accounting and Bookkeeping
+
+- **Core loop:** Work-study and club-treasurer puzzles: categorize transactions, reconcile a ledger, and spot a mismatch in a fictional QuickBooks-style book. The UI teaches ordinary bookkeeping ideas. It must not use QuickBooks marks, data, or branding unless a real license exists later.
+- **How it is graded:** A balanced, honest ledger passes. A cooked ledger that still 'balances' can pass a naive check and fail an audit, which is the pedagogical point. Midterm plus a practical close-the-books exam.
+- **Open-world unlock:** Work-study pay and cafe or club discounts, a favor from a student org, and a way to notice financial abuse (a treasurer skimming a bake sale) as an open-world hook.
+- **How it scales:** Higher modes add messier source documents, tighter close deadlines, and a harsher audit.
+
+### Gym and Composition
+
+- **Core loop:** Two non-CS tracks share this slot in the MVP plan. Gym is short movement and timing courses that teach the same third-person verbs you use in a brawl: footwork, a shove, a clean get-up. Composition is a writing and argument mini-game: outline, evidence, tone, and a chance to revise. The flagship essay is whether Harbor State should cut the last bus. You can take one track as a required elective; both can exist in a full build.
+- **How it is graded:** Gym grades effort, form, and a practical. Composition grades how well evidence supports the claim, not word count, and a revision can raise the mark. Neither is a dump stat: they gate physical confidence and some social options.
+- **Open-world unlock:** Gym improves melee timing and reduces getting tied up or knocked down by the Act I bully set-piece. Composition unlocks better petitions, journalism tips, a cleaner incident report, and the last-bus hearing.
+- **How it scales:** Higher modes tighten timing windows, raise the writing rubric, and reduce assists (ghosted footwork, outline templates).
+Hardcore is chosen at the start of a new game, not unlocked later. New Game+ is offered after a clear and raises the same bars. You can always play Normal first.
+
+| Mode | Pass and time | Assists | Degree rule |
+| --- | --- | --- | --- |
+| Normal | 70% (C-) to pass a class. Midterms have a 60% floor with a light curve. Standard clock, 3 lab retries. | Hints, syntax assist, and optional slow-mo in movement puzzles. | Stay enrolled at 2.0 term GPA. In-game degree at 2.5 cumulative after required credits. Honors at 3.5. |
+| New Game+ | 80% (B-) to pass, less curve. About 20% less time, 2 retries. | Hints cost office-hours tokens you earn, not an open tab. | Stay enrolled at 2.3. Degree at 3.0. Honors at 3.7. |
+| Hardcore | 83% (B) to pass, no curve. Tight clock, 1 retry, then one makeup-exam slot. | No hints. In-game man pages and the notes you actually collected. | Stay enrolled at 2.5. Degree at 3.0 with no failed required course. Honors at 3.8. One academic probation, then you are out. |
+
+Summer adds a second enrollment choice on top of these GPA rules. Staying enrolled keeps the main academic ending open. Withdrawing closes that route, but Jules's friends, skills, and work remain his.
+
+## The in-game PC
+
+The PC is a diegetic computer in the dorm, the lab, and a few union machines, rendered in Unreal as a seat prompt, a Control Rig sit or lean pose, and a Common UI (or in-world widget) screen. The tradition of using a computer inside the world, rather than a pause menu, is already there in Grand Theft Auto IV's internet cafes and in Grand Theft Auto V, where laptops and smartphones open a fictional web. Harbor State's machines are teaching tools, not a satire browser. What runs on the screen is not Unreal's editor Python, and it is not a real OS. It is a teaching environment with a fake filesystem and a fictional network, HarborNet, whose hosts never resolve on the public internet.
+
+The recommended integration is an out-of-process CampusOS service that the game launches and talks to over a local named pipe or localhost socket. The interpreter lives in that process, ideally inside a WASM sandbox with no host filesystem and no real network, or in a tightly jailed teaching runtime. Unreal sends keystrokes and editor state, and receives terminal output plus structured events: lab passed, tool unlocked, defender alert, grade written. If the service crashes, the game stays up and can restart the jail. Do not embed CPython in the Unreal process. An in-process WASM runtime with no filesystem or network rights is an acceptable MVP fallback if a second process is too heavy, but the same isolation rules apply.
+
+Player scripts are stored only in the fake volume and in the Unreal SaveGame snapshot of that volume. A script can be bound as a gameplay tool (a Gameplay Ability, a widget, a mission action) only after the course's own tests pass. That is the loop: time you spend learning real syntax becomes a shortcut in the world, and still cannot touch a real machine.
+
+## Morality and reputation
+
+There is no single good-evil bar. Standing is about who you target, who sees it, and whether you punch up or down. Profiling a bystander counts as punching down, and full profiles only work on punch-up targets. Punching up means taking on people with power who are hurting others. Punching down means targeting people with less power: first-years, isolated students, service staff, anyone already cornered.
+
+| Faction | If you punch up | If you punch down |
+| --- | --- | --- |
+| Service staff and townies | Quiet help, discounts, later Act II tips. | Cold service, closed doors, withdrawals in Habits. |
+| First-years and vulnerable students | Allies, witnesses, people who will vouch for you. | Fear, fewer witnesses, a worse name when you need one. |
+| Prestige cliques | Respect from some, a feud with the rest, better set-pieces. | Invitation into the cruel version of the clique. |
+| Faculty and TAs | The benefit of the doubt on close grades, office-hours access. | Watch lists, harder academic honesty checks. |
+| Campus security and admin | They take your incident reports seriously. | You become the incident. |
+| The curiosity club | They trust you with sandbox tools and warnings. | They either boot you or pull you toward the ugly jobs. |
+| The Act II unit | Recruitment on better terms, more discretion. | They still may need your skills, and they will not pretend to like it. |
+
+Public cruelty and private kindness do not cancel. Regulars and factions remember both. A player who is sweet at the counter and cruel on the quad will not get the informant payoff in Act II.
+
+## Habits and Relationships
+
+The loop is in the spirit of Grand Theft Auto IV's friend hangouts: you keep coming back to the same people at the same spots, and the relationship changes what they will do for you. Interviews about a playable Bully 2 prototype describe a related aim: individual townspeople who remembered what you had done to them. Harbor State is not that game, and as of 3 December 2026 this document could not verify an official sequel announcement. The other half is a Sims-like town that keeps living when Jules is not in the room, plus unhurried hangouts in the spirit of The Darkness couch scene: watching a show, sitting in a diner, riding the late bus with Mara, or staying in the apartment. The game never rushes those moments, and lingering is what makes later stakes land. The guardrail remains strict. NPCs keep their own daily routines, schedules, and personal boundaries. They never follow, stalk, or seek out Jules outside that routine. They can set a boundary or withdraw if he is cruel or pushy. The game should not even offer a 'follow them off shift' action.
+
+Working example: Mara at the Student Union coffee counter, Tuesday through Saturday, including close. If Jules comes back during her shift, she may remember his order. She will not leave the counter to find him, will not walk him home, and will not appear at his dorm. If her own routine already includes the last bus after close, he can ride that same bus because he showed up, not because she came looking. If he leans over the counter, insults her, or keeps talking after she says she is busy, she can refuse service and stay withdrawn for a stretch of in-game time, still working her shift, just not for him.
+
+A qualifying visit is one real interaction during that person's scheduled hours at their place: an order, a conversation, a short help-task, or time spent lingering with them without being rushed. You get at most one qualifying visit per shift, so the meter cannot be clicked through in a single morning. StateTree and Smart Objects own the whole day and night (arrive, work, commute, hang out, sleep). As in The Sims (Forbus and Wright, 2001), objects advertise which needs they meet and the NPC's current needs weight each one, but an NPC only picks between places already on its own schedule. Routines vary; they do not break. Mara eats on the cafe steps on warm nights and in the laundromat when it rains. Jules is never an advertiser, so no NPC walks to him. Adaptive behavior is allowed to change dialogue, offers, and refusals inside those windows. It is never allowed to change where the person is allowed to be, or to add a 'seek the player' goal. NPCs enter Jules's home only after he gives them a spare key.
+
+| Tier | Threshold | What they do | Payoff |
+| --- | --- | --- | --- |
+| Scripted | 0 to 2 qualifying visits. | Authored lines, a fixed schedule, almost no memory beyond 'I have seen you.' | You learn their hours and their place. |
+| Familiar | 3 to 7 visits, and at least two different interaction types. | They remember a name, a usual order, and your tone. Lines are still authored, with variation. | A small discount, light rumors, a first favor. |
+| Adaptive | 8 or more visits, rapport at or above a floor, and no active boundary break. | A small learned policy over a memory vector shapes greetings, topics, favors, and refusals. The routine does not move. | Better tips, mission hooks, and an Act II informant path, or a lasting withdrawal if you blow it. |
+
+What they learn, when they learn anything, is narrow: tone (kind, teasing, curt, cruel), favors asked and repaid, kindness or cruelty in public versus at the counter, shared topics you return to, and whether you respected a boundary. Memory lives in the Unreal SaveGame as a compact per-NPC record: a rapport scalar, a small tone vector, topic tags, a favor ledger, a boundary state (open, caution, withdrawn), the last few interaction summaries, and an authored schedule id that the AI cannot edit. Each regular also keeps two or three pinned firsts (first meeting, first purchase) that never roll off, so a cashier can still remember move-in week three years later. Updates use a logged, replayable rule, the same kind of inspectable LMS step as the defender, with a checkpointed deterministic RNG so a relationship can be replayed. Cruelty or pushiness can freeze progress, drop a tier, or move the person to withdrawn while they stay at their post.
+
+This system is how the morality ledger becomes local and human. Punching up in the quad and treating staff decently is how informants appear later. Punching down in front of a regular, or being pushy after a boundary, costs the very tips Act II wants to pay out. A 'good bully' who is ugly to Mara is not a good bully here. It is also how hanging out becomes part of the education: lunch after workshop, a diner booth you were not pushed out of, or a last-bus ride that was never marked as homework, can still change the essay, and can make a later fight or loss land harder because you actually sat still with that person.
+
+## The AI-defense loop
+
+The defender is a gameplay system and a small, inspectable model, in the same spirit as the linear skill vectors and logged LMS updates in Inkmarches. It can later grow toward weight-level agentic security work, but the shipped MVP stays simple, logged, and replayable. It never trains on a real network or a real exploit.
+
+Attack sources are the player's own runs inside HarborNet, plus, later and only with opt-in, sanitized community submissions. Community input is optional, rate-limited, stripped of URLs, IPs, and payloads, human-reviewed, and stored as feature vectors, not as working attack code. It can be revoked. There are no real targets.
+
+Feature extraction keeps abstracts only: command-family histograms, timing, which fictional service class was touched, success or fail, and an authored harm-proxy label. No raw shellcode, no real CVE, no copy-pasteable exploit.
+
+$$
+w ← w + (μ · e · x) / (ε + ‖x‖²) \quad (1)
+$$
+
+This is normalized LMS. The weight vector w is updated from a feature vector x. The model's prediction is ŷ = wᵀx. The error is e = y − ŷ, where y is the target label for that run. The step size μ is a positive constant strictly between 0 and 2. The term ε is a small positive constant that keeps the denominator off zero. The term ‖x‖² is the squared Euclidean norm of x. Plain LMS, including a rule of the form w ← w + (η/n)(y − ŷ)x, only converges when the step η is less than 2/λmax of the feature correlation matrix, where λmax is that matrix's largest eigenvalue, and that bound shifts whenever a feature is rescaled. An η/n step all but stops learning late in a long save.
+
+The first defender is a linear policy or a similarly small learned model, updated with the normalized LMS rule (1), a checkpointed deterministic RNG, and a full update log in the SaveGame so a run can be replayed. Evaluation is on a held-out attack set the player never sees. An update ships to live difficulty only if held-out recall on the high-harm class does not drop, and then only if it also clears a precision floor. Missing a high-harm attack is the costly error, and a precision-only gate can approve a model that misses more of them. Gating on F2 is an acceptable alternative to the two-step recall-then-precision check. Updates that fail the gate go to quarantine.
+
+In Unreal, the defender should live in the same CampusOS service as the interpreter, or in a sibling local process, so default training never has to leave the machine. A World Subsystem reads the last approved difficulty modifiers and applies them as Gameplay Tags or data assets: hotter traces, shorter windows, more decoys, and later missions that punish the patterns you actually repeat. In Spring, an optional campus cyber mystery can use this loop and gets harder for players who follow it. Everyone else still has a full academic and social story; the defender is not the only campaign. Safeguards sit around the whole loop: fictional systems only, no real exploits, content review, rate limits, no unsanitized phone-home, and a clear player-facing toggle for any optional community sharing.
+
+## Expansion and monetization
+
+This is a solo-developer plan with little upfront money, so the first ship should be a complete, honest game, not a partnership pitch. The first educational tie-ins should be open-licensed materials that can be adapted with credit, starting with Ohio State's argument lesson and Software Carpentry's Python lesson, as described in the last-bus essay. Planned later tie-ins with Khan Academy, Lean, LeetCode, and QuickBooks remain aspirational only. None of those partnerships exist. Outreach and a license would be required before any of those names, marks, or official exercises appear in a build. Until then, every exercise is original or used under a license that allows it, with attribution, and the game may point players, in plain language, at those organizations' own official free resources without implying a deal.
+
+Monetization should stay light and later. Ship a paid or 'pay what you can' game when the slice is actually fun. Optional sponsors and cosmetics come after there is an audience. Sponsors must never sell a better grade, a shorter exam, or a morality wipe; academic integrity inside the fiction has to match the educational claim outside it. Epic's royalty terms above only start to matter if this specific product clears $1 million USD in lifetime gross revenue, which is a good problem and not an MVP blocker. A MegaGrant, if ever applied for, would be extra, not a plan.
+
+## MVP scope and open questions
+
+The first vertical slice is one small block of Harbor State in Unreal Engine 5.8, playable end to end, not a trailer of systems. That block is the laundromat building with Jules's apartment, plus Mara's cafe. It should prove moving day as the opening, one Python lab on Jules's PC that unlocks one tool, one punch-up, the last-bus essay, and lingering with someone without being rushed.
+
+- The laundromat building with Jules's apartment, plus Mara's cafe, as ordinary loaded levels. World Partition and day and night Data Layers wait until after the slice.
+- Moving day as the opening scene, including the ugly green couch stamped Property of Harbor Community College, the jam on the landing, Mara, and the upstairs neighbor.
+- Third-person locomotion on a small Motion Matching database, Control Rig for sitting and for the couch wobble, and Chaos knockback in one fight. Parkour and climbing wait until after the slice.
+- A look-dev pass for toon or cel shading with a custom-material fallback, and a documented Lumen on versus off comparison. The humor in the slice should already have a sharp edge, not a sanitized one.
+- The fixed-clock workshop rule, so a long sitting with an essay still leaves time for lunch with Mara. Unhurried lingerable hangouts (the jammed landing, a couch, or the late bus) that the game does not skip for the player. The player decides when a good evening is over.
+- One Intro to Python lab on Jules's in-world PC that unlocks one tool, backed by the out-of-process (or in-process WASM) sandbox, a fake filesystem, and no real network.
+- The last-bus essay: ride it, interview the driver, or examine fictional ridership in Python; a hearing that references the evidence actually found; a chance to revise.
+- One punch-up: the bag-on-the-railing confrontation, with a punch-up, walk-away, and pile-on resolution.
+- Mara the coffee regular through the Familiar tier, including lunch after workshop and a last-bus ride that is already on her schedule. Adaptive can be stubbed. Townspeople in this block keep schedules and the no-stalking guardrail.
+- After the slice, add parkour and climbing, World Partition, day and night Data Layers, a tiny fictional HarborNet diagnosis puzzle, and a logged linear defender toy that scores scripted sandbox traces and writes a replayable log. No community submissions, no Act II, and no degree track in the first slice.
+
+Open questions, now that the engine is decided:
+
+- First platform: Windows PC only for the slice, with consoles later, or a hard PC-and-EGS plan from the start because of Launch Everywhere terms?
+- Do we adopt the experimental 5.8 Toon Shader in look-dev, or commit the MVP to custom materials and post-process only?
+- How large a teaching subset of Python and of the shell is enough to feel real without turning the jail into a general-purpose computer?
+- After the slice, how large can the next enterable town block be for a solo build without turning shops and homes back into locked facades?
+- How sharp should the Conker-like adult humor go while the look stays cartoon and the quiet hangouts still matter?
+- Does Adaptive NPC behavior ship in a first full game, or stay a post-slice research goal?
+- What is the Act II unit actually called, and how much of the private defender research should the fiction be allowed to echo?
+
+## Sources
+
+Reference games, manuals, and official pages cited for feel, pedagogy, or license terms. A formal Works Cited list for the systems research follows this section. None of these is a crossover, a license, or a partnership. The Project Zomboid takeaway is a dense, enterable, pre-outbreak town you can live in for years, paired with Sims-like day-and-night lives for residents, not a time-skip tool. Starbreeze's The Darkness (2007) lets Jackie Estacado sit with Jenny Romano and watch To Kill a Mockingbird; lingering is optional and unhurried. There is no Dog's Life sequel. Frontier's history page does not mention one; it calls Dog's Life Frontier's own new IP, released on PlayStation 2 on 29 October 2003 and published by Sony Computer Entertainment Europe. Grand Theft Auto IV's manual documents internet cafes; Grand Theft Auto V's manual documents laptops and smartphones for its fictional web. A Game Informer feature on a Bully 2 prototype describes developers wanting individual townspeople to remember what you had done to them; as of 3 December 2026 this document could not verify an official sequel announcement. Bellevue College's published history and Universal's Accepted are inspirations for tone and setting, not depictions of those places or stories.
+
+
+## Works Cited
+
+MLA 9 style as closely as this Page kit allows. Titles of short works are in quotation marks; italics are not available in body text, so journal, newspaper, and book titles appear in roman type. Access date for all web sources is 3 December 2026, Pacific Time.
+
+- Cole, Sean. "Bully was chaotic from the day I started": Inside the making of Rockstar's 'GTA in boarding school.' GamesRadar+, 30 Dec. 2025, www.gamesradar.com/games/bully-was-chaotic-from-the-day-i-started-until-the-day-it-shipped-inside-the-making-of-rockstars-gta-in-boarding-school/. Originally published in Retro Gamer, no. 277. Accessed 3 Dec. 2026.
+- Diver, Mike. "A Completely Spoilers-Filled Interview with the Makers of 'Life Is Strange.'" Vice, 22 Jan. 2016, www.vice.com/en/article/a-completely-spoilers-filled-interview-with-the-makers-of-life-is-strange/. Accessed 3 Dec. 2026.
+- Dragert, Christopher. "Census: The Systemic Backbone Behind Play As Anyone in Watch Dogs: Legion." Game Developers Conference, 22 July 2021, www.gdcvault.com/play/1027360/Census-The-Systemic-Backbone-Behind. Accessed 3 Dec. 2026.
+- Duffy, Jill. "Interview - From Outsider To Elite: In Conversation With David Braben." Game Developer, 17 Oct. 2005, www.gamedeveloper.com/business/interview---from-i-outsider-i-to-i-elite-i-in-conversation-with-david-braben. Accessed 3 Dec. 2026.
+- Epic Games. "Hardware and Software Specifications for Unreal Engine." Unreal Engine 5.8 Documentation, dev.epicgames.com/documentation/en-us/unreal-engine/hardware-and-software-specifications-for-unreal-engine?application_version=5.8. Accessed 3 Dec. 2026.
+- Epic Games. "Linux Development Quickstart for Unreal Engine." Unreal Engine 5.8 Documentation, dev.epicgames.com/documentation/en-us/unreal-engine/linux-development-quickstart-for-unreal-engine?application_version=5.8. Accessed 3 Dec. 2026.
+- Epic Games. "Smart Objects in Unreal Engine - Overview." Unreal Engine 5.8 Documentation, dev.epicgames.com/documentation/en-us/unreal-engine/smart-objects-in-unreal-engine---overview?application_version=5.8. Accessed 3 Dec. 2026.
+- Epic Games. "World Partition in Unreal Engine." Unreal Engine 5.8 Documentation, dev.epicgames.com/documentation/en-us/unreal-engine/world-partition-in-unreal-engine?application_version=5.8. Accessed 3 Dec. 2026.
+- Flak. "[Preview 2] Unreal Engine 5.9 Preview." Epic Developer Community Forums, 9 Nov. 2026, forums.unrealengine.com/t/preview-2-unreal-engine-5-9-preview/2852840. Accessed 3 Dec. 2026.
+- Forbus, Kenneth D., and Will Wright. "Some Notes on Programming Objects in The Sims." 31 May 2001. Northwestern University Qualitative Reasoning Group, qrg.northwestern.edu/papers/Files/Programming_Objects_in_The_Sims.pdf. Accessed 3 Dec. 2026.
+- Frontier Developments. "Games History." www.frontier.co.uk/games/history. Accessed 3 Dec. 2026.
+- Hermida, Alfred. "Dog's Life Pedigree Shines." BBC News, 14 Nov. 2003, news.bbc.co.uk/2/hi/technology/3264509.stm. Accessed 3 Dec. 2026.
+- Hester, Blake. "The Version of Bully 2 You'll Never Get to Play." Game Informer, 7 Jan. 2022, www.gameinformer.com/2022/01/07/the-version-of-bully-2-youll-never-get-to-play. Accessed 3 Dec. 2026.
+- The Indie Stone. "Happy New Year (and map stuff)." Project Zomboid, 31 Dec. 2012, projectzomboid.com/blog/news/2012/12/happynewyear/. Accessed 3 Dec. 2026.
+- The Indie Stone. "Mondoid Reposts." Project Zomboid Forums, 2012, theindiestone.com/forums/topic/3-mondoid-reposts/. Accessed 3 Dec. 2026.
+- McCulloch, Tyler. "Bully." Personal portfolio, jtylermc.ca/projects/bully.html. Accessed 3 Dec. 2026.
+- Perp Games. "Agefield High: Rock the School Console Release Dates Confirmed!" 10 Sep. 2026, perpgames.com/2026/09/10/agefield-high-rock-the-school-console-release-dates-confirmed/. Accessed 3 Dec. 2026.
+- PC Gamer. "Watch Dogs 2 Feels Slick, Enjoyable, but Terribly Hollow." www.pcgamer.com/watch-dogs-2-feels-slick-enjoyable-but-terribly-hollow. Accessed 3 Dec. 2026.
+- Refugium Games. Agefield High: Rock the School. Steam, 12 Aug. 2026, store.steampowered.com/app/3562580/Agefield_High_Rock_the_School/. Accessed 3 Dec. 2026.
+- Rockstar Games. Grand Theft Auto IV Instruction Manual (PlayStation 3). media-rockstargames-com.akamaized.net/rockstargames-newsite/img/manuals/en_uk/GTAIV_PS3_MANUAL_CRED18_ENG.pdf. Accessed 3 Dec. 2026.
+- Simpson, Chris. "The Coding of the Living Dead." Project Zomboid, Oct. 2012, projectzomboid.com/blog/news/2012/10/the-coding-of-the-living-dead/. Accessed 3 Dec. 2026.
+- Smith, Tom. "Leisure Suit Larry: Magna Cum Laude Designer Diary #1." GameSpot, 12 Jan. 2004, www.gamespot.com/articles/leisure-suit-larry-magna-cum-laude-designer-diary-1/1100-6086364/. Accessed 3 Dec. 2026.
+- Stahl, Ben. "Conker's Bad Fur Day Hands-On." GameSpot, 25 Jan. 2001, www.gamespot.com/articles/conkers-bad-fur-day-hands-on/1100-2678136/. The 17 May 2006 byline on the page is a later site date. Accessed 3 Dec. 2026.
+- Ubisoft. "Watch Dogs Legion: The Tools That Built London." Ubisoft News, news.ubisoft.com/en-us/article/4po3S9Pwp1YcgBmGPmQxAh/watch-dogs-legion-the-tools-that-built-london. Accessed 3 Dec. 2026.
+- Video Games Chronicle. "Watch Dogs: Legion Review." videogameschronicle.com/review/watch-dogs-legion. Accessed 3 Dec. 2026.
+- White, Lewis. "We Knew It Would Be Special": Why The Darkness Devs Squeezed Multiple Feature-Length Movies into a Single 8GB Game. FRVR, 12 Nov. 2026, frvr.com/blog/news/we-knew-it-would-be-special-why-the-darkness-devs-squeezed-multiple-feature-length-movies-into-a-single-8gb-game/. Accessed 3 Dec. 2026.

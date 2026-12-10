@@ -1,0 +1,91 @@
+{
+  "description": "Wait for shots_mara_v1 SHOTS_DONE, bench A/B, then Web+Windows export",
+  "original": "gamer_grok_tools/bench_exports.sh",
+  "done_marker": "EXPORTS_DONE",
+  "defaults": {
+    "xvfb": true,
+    "lavapipe": true,
+    "rendering_driver": "vulkan",
+    "scene": "res://scenes/main.tscn",
+    "resolution": "1280x720"
+  },
+  "steps": [
+    {
+      "type": "wait_for",
+      "id": "wait_shots",
+      "file": "{log_dir}/shots_mara_v1.log",
+      "pattern": "SHOTS_DONE",
+      "interval": 10,
+      "timeout": 7200
+    },
+    {
+      "type": "godot_run",
+      "id": "bench_nohero",
+      "announce": "MODE [--no-hero] start {time} load: {loadavg}",
+      "timeout": 1200,
+      "game_args": [
+        "--bench",
+        "--quality=medium",
+        "--no-hero"
+      ],
+      "log": "{log_dir}/bench_run.log",
+      "filter": "BENCH",
+      "markers": [
+        "BENCH"
+      ],
+      "require_marker": true,
+      "announce_exit": "exit {rc} end {time} load: {loadavg}"
+    },
+    {
+      "type": "godot_run",
+      "id": "bench_hero",
+      "announce": "MODE [] start {time} load: {loadavg}",
+      "timeout": 1200,
+      "game_args": [
+        "--bench",
+        "--quality=medium"
+      ],
+      "log": "{log_dir}/bench_run.log",
+      "filter": "BENCH",
+      "markers": [
+        "BENCH"
+      ],
+      "require_marker": true,
+      "announce_exit": "exit {rc} end {time} load: {loadavg}"
+    },
+    {
+      "type": "echo",
+      "id": "bench_done",
+      "message": "BENCH_DONE {time}"
+    },
+    {
+      "type": "godot_export",
+      "id": "web",
+      "announce": "web export {time}",
+      "preset": "Web",
+      "out": "{web_export}/index.html",
+      "log": "{log_dir}/export_web.log",
+      "timeout": 1800,
+      "announce_exit": "web exit {rc}"
+    },
+    {
+      "type": "godot_export",
+      "id": "windows",
+      "announce": "windows export {time}",
+      "preset": "Windows",
+      "out": "{win_export}/WhiteHatBlackTricks.exe",
+      "log": "{log_dir}/export_win.log",
+      "timeout": 1800,
+      "announce_exit": "win exit {rc}"
+    },
+    {
+      "type": "ls",
+      "id": "list",
+      "paths": [
+        "{web_export}",
+        "{win_export}"
+      ]
+    }
+  ],
+  "name": "bench_exports"
+}

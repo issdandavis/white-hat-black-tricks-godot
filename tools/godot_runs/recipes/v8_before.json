@@ -1,0 +1,25 @@
+{
+  "description": "v8 campus 'before' stills",
+  "original": "gamer_grok_tools/v8_before.sh",
+  "done_marker": "BEFORE_DONE",
+  "steps": [
+    {
+      "xvfb": true,
+      "lavapipe": true,
+      "rendering_driver": "vulkan",
+      "scene": "res://scenes/main.tscn",
+      "resolution": "1280x720",
+      "type": "godot_run",
+      "id": "shots",
+      "timeout": 900,
+      "game_args": [
+        "--shots_campus",
+        "--before",
+        "--shots_base=174",
+        "--quality=medium"
+      ],
+      "filter": "saved|SCRIPT|ERROR: [^53]"
+    }
+  ],
+  "name": "v8_before"
+}

@@ -1,0 +1,36 @@
+{
+  "description": "interior stills: before (no props) then after",
+  "original": "gamer_grok_tools/int_shots.sh",
+  "done_marker": "INT_DONE",
+  "defaults": {
+    "xvfb": true,
+    "lavapipe": true,
+    "rendering_driver": "vulkan",
+    "scene": "res://scenes/main.tscn",
+    "resolution": "1280x720",
+    "type": "godot_run",
+    "timeout": 900,
+    "filter": "saved|SCRIPT|ERROR: [^53]"
+  },
+  "steps": [
+    {
+      "id": "before",
+      "game_args": [
+        "--shots_interiors",
+        "--quality=medium",
+        "--no-props",
+        "--before",
+        "--shots_base=168"
+      ]
+    },
+    {
+      "id": "after",
+      "game_args": [
+        "--shots_interiors",
+        "--quality=medium",
+        "--shots_base=171"
+      ]
+    }
+  ],
+  "name": "int_shots"
+}

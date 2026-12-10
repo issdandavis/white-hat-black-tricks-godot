@@ -1,0 +1,57 @@
+*comment beat bag_steps (planned for 17:48 at cafe)
+*set clock +6
+*if (clock < 1068)
+  *set clock 1068
+*set location "cafe"
+*gosub_scene lib presence
+[b]${clock_txt} · ${tod} · Cafe Row Coffee[/b]
+[i]On the cafe steps a senior has tied a first-year's bag to the railing with a lanyard.[/i]
+[[T ev=beat|beat=bag_steps|clock=${clock}|loc=${location}|mara=${mara_area}|attendant=${attendant_area}|jogger=${jogger_area}|neighbor=${neighbor_area}|lab=${lab_passed}|tool=${tool_used}|clue=${clue_found}|athletic=${athletic}|scripted=${scripted}]]
+*gosub_scene lib invariants
+Vance Corbett (fictional, loud, tall) grins at the crowd. The first-year, Pip, just wants the bag back.
+*if (mara_spot = "cafe_steps")
+  [[T ev=branch|id=bag_steps:mara_witness]]
+  *if (mara_area = location)
+    Mara says: "${mara_line}"
+    *set shown_mara true
+    [[T ev=talk|npc=mara|clock=${clock}|loc=${location}|spot=${mara_spot}|line=${mara_line}]]
+    *gosub_scene lib invariants
+  *if (not(mara_boundary))
+    *set mara_bond +1
+*choice
+  #Punch up: untie the bag and stare Vance down.
+    [[T ev=branch|id=bag_steps:punch_up]]
+    *rand roll 1 100
+    *if (roll <= (athletic + 25))
+      [[T ev=branch|id=bag_steps:punch_up_win]]
+      *set punch_up_rep +10
+      *set athletic +3
+      Vance's lanyard knot loses an argument with your fingers. He loses a bigger one with your shoulder. The crowd cheers for Pip, not you, which is exactly right.
+    *else
+      [[T ev=branch|id=bag_steps:punch_up_lose]]
+      *set punch_up_rep +5
+      Vance shoves you into the hedge. The crowd sees who tied the bag. Reputation has a long memory and a short temper.
+    *set punch_target "senior"
+    *set last_target_tier "up"
+    *set first_year_standing +1
+    [[T ev=punch|target=${punch_target}|tier=${last_target_tier}|clock=${clock}]]
+  #Walk past. Not today.
+    [[T ev=branch|id=bag_steps:walk_away]]
+    *set walk_aways +1
+    You keep walking. Somebody else unties the bag a minute later. Walking away counts as a choice too.
+  #Pile on: side with Vance and laugh at Pip.
+    [[T ev=branch|id=bag_steps:pile_on]]
+    *set pile_on_done true
+    Vance: 'Ha! You're alright, new kid.' Pip looks at the floor. This is punching down, and the block keeps score.
+    *set first_year_standing -1
+    *set mara_boundary true
+    *set mara_bond -2
+    *set bond_at_boundary mara_bond
+    Mara saw it through the window. She's done with you for a day.
+    [[T ev=pile_on|first_year=${first_year_standing}|boundary=${mara_boundary}|bond=${mara_bond}|clock=${clock}]]
+  *selectable_if (1 = 2) #Take a swing at Pip. (Jules does not do this.)
+    *bug INV:UNREACHABLE the disabled option was chosen
+*set scripted "none"
+*gosub_scene lib invariants
+[[T ev=beat_end|beat=bag_steps|clock=${clock}]]
+*finish

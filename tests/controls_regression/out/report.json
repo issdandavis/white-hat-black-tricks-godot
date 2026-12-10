@@ -1,0 +1,1915 @@
+{
+ "bindings": [
+  {
+   "action": "move_forward",
+   "events": [
+    "W",
+    "JOY_AXIS_1-"
+   ],
+   "expected": [
+    "W"
+   ],
+   "status": "pass",
+   "why": ""
+  },
+  {
+   "action": "move_back",
+   "events": [
+    "S",
+    "JOY_AXIS_1+"
+   ],
+   "expected": [
+    "S"
+   ],
+   "status": "pass",
+   "why": ""
+  },
+  {
+   "action": "move_left",
+   "events": [
+    "A",
+    "JOY_AXIS_0-"
+   ],
+   "expected": [
+    "A"
+   ],
+   "status": "pass",
+   "why": ""
+  },
+  {
+   "action": "move_right",
+   "events": [
+    "D",
+    "JOY_AXIS_0+"
+   ],
+   "expected": [
+    "D"
+   ],
+   "status": "pass",
+   "why": ""
+  },
+  {
+   "action": "cam_left",
+   "events": [
+    "Left",
+    "JOY_AXIS_2-"
+   ],
+   "expected": [
+    "Left"
+   ],
+   "status": "pass",
+   "why": ""
+  },
+  {
+   "action": "cam_right",
+   "events": [
+    "Right",
+    "JOY_AXIS_2+"
+   ],
+   "expected": [
+    "Right"
+   ],
+   "status": "pass",
+   "why": ""
+  },
+  {
+   "action": "cam_up",
+   "events": [
+    "Up",
+    "JOY_AXIS_3-"
+   ],
+   "expected": [
+    "Up"
+   ],
+   "status": "pass",
+   "why": ""
+  },
+  {
+   "action": "cam_down",
+   "events": [
+    "Down",
+    "JOY_AXIS_3+"
+   ],
+   "expected": [
+    "Down"
+   ],
+   "status": "pass",
+   "why": ""
+  },
+  {
+   "action": "run",
+   "events": [
+    "Shift",
+    "JOY_BTN_10"
+   ],
+   "expected": [
+    "Shift"
+   ],
+   "status": "pass",
+   "why": ""
+  },
+  {
+   "action": "jump",
+   "events": [
+    "Space",
+    "JOY_BTN_0"
+   ],
+   "expected": [
+    "Space"
+   ],
+   "status": "pass",
+   "why": ""
+  },
+  {
+   "action": "interact",
+   "events": [
+    "E",
+    "JOY_BTN_2"
+   ],
+   "expected": [
+    "E"
+   ],
+   "status": "pass",
+   "why": ""
+  },
+  {
+   "action": "low_cam",
+   "events": [
+    "C",
+    "JOY_BTN_8"
+   ],
+   "expected": [
+    "C"
+   ],
+   "status": "pass",
+   "why": ""
+  }
+ ],
+ "controls": {
+  "bindings": {
+   "scenarios": [],
+   "status": "pass"
+  },
+  "camera": {
+   "scenarios": [
+    "camera_rig_idle",
+    "camera_rig_yawed",
+    "camera_right_stick",
+    "camera_right_stick_half",
+    "camera_arrow_keys",
+    "camera_pitch_clamp_up",
+    "camera_pitch_clamp_down",
+    "camera_mouse_right_button",
+    "camera_mouse_pitch_clamps",
+    "camera_mouse_needs_button",
+    "camera_low_toggle",
+    "camera_follows_walk"
+   ],
+   "status": "pass"
+  },
+  "interact": {
+   "scenarios": [
+    "interact_pc",
+    "interact_talk_npc",
+    "interact_nothing_nearby"
+   ],
+   "status": "pass"
+  },
+  "sprint": {
+   "scenarios": [
+    "jog_hold_run",
+    "sprint_double_tap",
+    "sprint_slow_second_tap"
+   ],
+   "status": "pass"
+  },
+  "walk": {
+   "scenarios": [
+    "walk_forward",
+    "walk_back",
+    "walk_left",
+    "walk_right",
+    "walk_camera_relative",
+    "walk_diagonal",
+    "walk_turn_in_place",
+    "walk_ignored_when_frozen"
+   ],
+   "status": "pass"
+  }
+ },
+ "determinism": {
+  "identical": true,
+  "runs": 2,
+  "signatures": [
+   "08a173dba4503022",
+   "08a173dba4503022"
+  ]
+ },
+ "exit_code": 0,
+ "format": "controls-report/1",
+ "godot": "4.7.2-stable (official)",
+ "harness_errors": [],
+ "metrics": {
+  "camera_arrow_keys.pitch_delta": 0.6,
+  "camera_arrow_keys.yaw_delta": 2.2,
+  "camera_follows_walk.follow_distance": 4.952395528115393,
+  "camera_follows_walk.max_gap": 4.199998,
+  "camera_low_toggle.end_flag": 0.0,
+  "camera_low_toggle.low_distance": 2.807468965690185,
+  "camera_low_toggle.low_flag": 1.0,
+  "camera_low_toggle.normal_distance": 4.950493997751959,
+  "camera_low_toggle.restored_distance": 4.95018285538639,
+  "camera_mouse_needs_button.pitch_delta": 0.0,
+  "camera_mouse_needs_button.yaw_delta": 0.0,
+  "camera_mouse_pitch_clamps.pitch_max": 0.25,
+  "camera_mouse_pitch_clamps.pitch_min": -1.2,
+  "camera_mouse_right_button.pitch_delta": 0.39999999999999997,
+  "camera_mouse_right_button.yaw_delta": -1.0,
+  "camera_pitch_clamp_down.pitch_end": -1.2,
+  "camera_pitch_clamp_down.pitch_min": -1.2,
+  "camera_pitch_clamp_up.pitch_end": 0.25,
+  "camera_pitch_clamp_up.pitch_max": 0.25,
+  "camera_rig_idle.current": 1.0,
+  "camera_rig_idle.follow_alignment": 1.0,
+  "camera_rig_idle.follow_distance": 4.950456514477932,
+  "camera_rig_idle.spring": 4.199998,
+  "camera_rig_yawed.follow_alignment": 0.9999999999999843,
+  "camera_rig_yawed.follow_distance": 3.999523792873141,
+  "camera_right_stick.follow_alignment": 0.9999999999999233,
+  "camera_right_stick.follow_distance": 4.950450763270077,
+  "camera_right_stick.pitch_delta": 0.0,
+  "camera_right_stick.yaw_delta": -2.2,
+  "camera_right_stick_half.yaw_delta": -1.1,
+  "interact_nothing_nearby.focus": "",
+  "interact_nothing_nearby.frozen_ever": 0.0,
+  "interact_nothing_nearby.moved": 0.0,
+  "interact_nothing_nearby.seated_ever": 0.0,
+  "interact_nothing_nearby.term_ever": 0.0,
+  "interact_pc.closed_count": 1.0,
+  "interact_pc.focus_before": "pc",
+  "interact_pc.frozen_when_open": 1.0,
+  "interact_pc.open_at_end": 0.0,
+  "interact_pc.opened_after": 0.516667,
+  "interact_pc.prompt_seen": 1.0,
+  "interact_talk_npc.focus_before": "town:Gus* (bus driver)",
+  "interact_talk_npc.frozen_ever": 0.0,
+  "interact_talk_npc.prompt_seen": 1.0,
+  "interact_talk_npc.spoke_after": 0.516667,
+  "interact_talk_npc.spoke_before": 0.0,
+  "jog_hold_run.gait": "jog",
+  "jog_hold_run.plateau_speed": 3.3,
+  "sprint_double_tap.gait": "sprint",
+  "sprint_double_tap.heading_dot": 1.0,
+  "sprint_double_tap.plateau_speed": 5.2,
+  "sprint_double_tap.skid_played": 0.95,
+  "sprint_double_tap.stopped_speed": 0.0,
+  "sprint_double_tap.time_to_sprint": 1.3,
+  "sprint_double_tap.top_speed": 5.2,
+  "sprint_slow_second_tap.gait": "jog",
+  "sprint_slow_second_tap.plateau_speed": 3.3,
+  "walk_back.distance": 2.9249989999999997,
+  "walk_back.heading_dot": 1.0,
+  "walk_back.lateral_drift": 0.0,
+  "walk_back.plateau_speed": 1.5,
+  "walk_back.stopped_speed": 0.0,
+  "walk_back.time_to_speed": 0.45,
+  "walk_back.top_speed": 1.5,
+  "walk_camera_relative.distance": 2.924959000000001,
+  "walk_camera_relative.heading_dot": 1.0,
+  "walk_camera_relative.lateral_drift": 0.0,
+  "walk_camera_relative.plateau_speed": 1.5,
+  "walk_camera_relative.stopped_speed": 0.0,
+  "walk_camera_relative.time_to_speed": 0.45,
+  "walk_camera_relative.top_speed": 1.5,
+  "walk_diagonal.heading_dot": 0.9999999999251339,
+  "walk_diagonal.plateau_speed": 1.499999757066647,
+  "walk_forward.distance": 2.925008,
+  "walk_forward.heading_dot": 1.0,
+  "walk_forward.lateral_drift": 0.0,
+  "walk_forward.plateau_speed": 1.5,
+  "walk_forward.stopped_speed": 0.0,
+  "walk_forward.time_to_speed": 0.45,
+  "walk_forward.top_speed": 1.5,
+  "walk_ignored_when_frozen.distance": 0.0,
+  "walk_ignored_when_frozen.top_speed": 0.0,
+  "walk_left.distance": 2.9250219999999985,
+  "walk_left.heading_dot": 1.0,
+  "walk_left.lateral_drift": 0.0,
+  "walk_left.plateau_speed": 1.5,
+  "walk_left.stopped_speed": 0.0,
+  "walk_left.time_to_speed": 0.45,
+  "walk_left.top_speed": 1.5,
+  "walk_right.distance": 2.924959000000001,
+  "walk_right.heading_dot": 1.0,
+  "walk_right.lateral_drift": 0.0,
+  "walk_right.plateau_speed": 1.5,
+  "walk_right.stopped_speed": 0.0,
+  "walk_right.time_to_speed": 0.45,
+  "walk_right.top_speed": 1.5,
+  "walk_turn_in_place.heading_dot": 1.0,
+  "walk_turn_in_place.start_delay": 0.816667
+ },
+ "name": "hbt_controls",
+ "physics_hz": 60,
+ "run": {
+  "runs": [
+   {
+    "log": "/workspace/college-hacker-game/tests/controls_regression/out/godot_run1.log",
+    "returncode": 0,
+    "seconds": 8.65,
+    "timed_out": false
+   },
+   {
+    "log": "/workspace/college-hacker-game/tests/controls_regression/out/godot_run2.log",
+    "returncode": 0,
+    "seconds": 8.56,
+    "timed_out": false
+   }
+  ],
+  "wall_s": 17.2
+ },
+ "scenarios": [
+  {
+   "baseline": [
+    {
+     "allowed": 0.05,
+     "baseline": 1.5,
+     "delta": 0.0,
+     "measured": 1.5,
+     "metric": "walk_forward.plateau_speed",
+     "status": "pass"
+    },
+    {
+     "allowed": 0.15,
+     "baseline": 2.925,
+     "delta": 8.000000000230045e-06,
+     "measured": 2.925008,
+     "metric": "walk_forward.distance",
+     "status": "pass"
+    },
+    {
+     "allowed": 0.09000000000000001,
+     "baseline": 0.45,
+     "delta": 0.0,
+     "measured": 0.45,
+     "metric": "walk_forward.time_to_speed",
+     "status": "pass"
+    }
+   ],
+   "checks": [
+    {
+     "expected": 1.5,
+     "measured": 1.5,
+     "metric": "plateau_speed",
+     "op": "approx",
+     "status": "pass",
+     "tol": 0.1,
+     "why": "walk speed is 1.5 m/s (player.gd WALK)"
+    },
+    {
+     "expected": 1.65,
+     "measured": 1.5,
+     "metric": "top_speed",
+     "op": "le",
+     "status": "pass",
+     "tol": null,
+     "why": "no overshoot"
+    },
+    {
+     "expected": 0.995,
+     "measured": 1.0,
+     "metric": "heading_dot",
+     "op": "ge",
+     "status": "pass",
+     "tol": null,
+     "why": "moves the expected way"
+    },
+    {
+     "expected": 0.15,
+     "measured": 0.0,
+     "metric": "lateral_drift",
+     "op": "le",
+     "status": "pass",
+     "tol": null,
+     "why": ""
+    },
+    {
+     "expected": [
+      0.2,
+      1.6
+     ],
+     "measured": 0.45,
+     "metric": "time_to_speed",
+     "op": "between",
+     "status": "pass",
+     "tol": null,
+     "why": "reaches walk speed"
+    },
+    {
+     "expected": 0.05,
+     "measured": 0.0,
+     "metric": "stopped_speed",
+     "op": "le",
+     "status": "pass",
+     "tol": null,
+     "why": "stops after release"
+    }
+   ],
+   "control": "walk",
+   "description": "W at camera yaw 0 walks away from the camera (-Z).",
+   "id": "walk_forward",
+   "metrics": {
+    "distance": 2.925008,
+    "heading_dot": 1.0,
+    "lateral_drift": 0.0,
+    "plateau_speed": 1.5,
+    "stopped_speed": 0.0,
+    "time_to_speed": 0.45,
+    "top_speed": 1.5
+   },
+   "status": "pass"
+  },
+  {
+   "baseline": [
+    {
+     "allowed": 0.05,
+     "baseline": 1.5,
+     "delta": 0.0,
+     "measured": 1.5,
+     "metric": "walk_back.plateau_speed",
+     "status": "pass"
+    },
+    {
+     "allowed": 0.15,
+     "baseline": 2.925,
+     "delta": -1.000000000139778e-06,
+     "measured": 2.9249989999999997,
+     "metric": "walk_back.distance",
+     "status": "pass"
+    },
+    {
+     "allowed": 0.09000000000000001,
+     "baseline": 0.45,
+     "delta": 0.0,
+     "measured": 0.45,
+     "metric": "walk_back.time_to_speed",
+     "status": "pass"
+    }
+   ],
+   "checks": [
+    {
+     "expected": 1.5,
+     "measured": 1.5,
+     "metric": "plateau_speed",
+     "op": "approx",
+     "status": "pass",
+     "tol": 0.1,
+     "why": "walk speed is 1.5 m/s (player.gd WALK)"
+    },
+    {
+     "expected": 1.65,
+     "measured": 1.5,
+     "metric": "top_speed",
+     "op": "le",
+     "status": "pass",
+     "tol": null,
+     "why": "no overshoot"
+    },
+    {
+     "expected": 0.995,
+     "measured": 1.0,
+     "metric": "heading_dot",
+     "op": "ge",
+     "status": "pass",
+     "tol": null,
+     "why": "moves the expected way"
+    },
+    {
+     "expected": 0.15,
+     "measured": 0.0,
+     "metric": "lateral_drift",
+     "op": "le",
+     "status": "pass",
+     "tol": null,
+     "why": ""
+    },
+    {
+     "expected": [
+      0.2,
+      1.6
+     ],
+     "measured": 0.45,
+     "metric": "time_to_speed",
+     "op": "between",
+     "status": "pass",
+     "tol": null,
+     "why": "reaches walk speed"
+    },
+    {
+     "expected": 0.05,
+     "measured": 0.0,
+     "metric": "stopped_speed",
+     "op": "le",
+     "status": "pass",
+     "tol": null,
+     "why": "stops after release"
+    }
+   ],
+   "control": "walk",
+   "description": "S at yaw 0 walks toward the camera (+Z).",
+   "id": "walk_back",
+   "metrics": {
+    "distance": 2.9249989999999997,
+    "heading_dot": 1.0,
+    "lateral_drift": 0.0,
+    "plateau_speed": 1.5,
+    "stopped_speed": 0.0,
+    "time_to_speed": 0.45,
+    "top_speed": 1.5
+   },
+   "status": "pass"
+  },
+  {
+   "baseline": [
+    {
+     "allowed": 0.05,
+     "baseline": 1.5,
+     "delta": 0.0,
+     "measured": 1.5,
+     "metric": "walk_left.plateau_speed",
+     "status": "pass"
+    },
+    {
+     "allowed": 0.15,
+     "baseline": 2.925,
+     "delta": 2.1999999998634223e-05,
+     "measured": 2.9250219999999985,
+     "metric": "walk_left.distance",
+     "status": "pass"
+    },
+    {
+     "allowed": 0.09000000000000001,
+     "baseline": 0.45,
+     "delta": 0.0,
+     "measured": 0.45,
+     "metric": "walk_left.time_to_speed",
+     "status": "pass"
+    }
+   ],
+   "checks": [
+    {
+     "expected": 1.5,
+     "measured": 1.5,
+     "metric": "plateau_speed",
+     "op": "approx",
+     "status": "pass",
+     "tol": 0.1,
+     "why": "walk speed is 1.5 m/s (player.gd WALK)"
+    },
+    {
+     "expected": 1.65,
+     "measured": 1.5,
+     "metric": "top_speed",
+     "op": "le",
+     "status": "pass",
+     "tol": null,
+     "why": "no overshoot"
+    },
+    {
+     "expected": 0.995,
+     "measured": 1.0,
+     "metric": "heading_dot",
+     "op": "ge",
+     "status": "pass",
+     "tol": null,
+     "why": "moves the expected way"
+    },
+    {
+     "expected": 0.15,
+     "measured": 0.0,
+     "metric": "lateral_drift",
+     "op": "le",
+     "status": "pass",
+     "tol": null,
+     "why": ""
+    },
+    {
+     "expected": [
+      0.2,
+      1.6
+     ],
+     "measured": 0.45,
+     "metric": "time_to_speed",
+     "op": "between",
+     "status": "pass",
+     "tol": null,
+     "why": "reaches walk speed"
+    },
+    {
+     "expected": 0.05,
+     "measured": 0.0,
+     "metric": "stopped_speed",
+     "op": "le",
+     "status": "pass",
+     "tol": null,
+     "why": "stops after release"
+    }
+   ],
+   "control": "walk",
+   "description": "A at yaw 0 strafes -X.",
+   "id": "walk_left",
+   "metrics": {
+    "distance": 2.9250219999999985,
+    "heading_dot": 1.0,
+    "lateral_drift": 0.0,
+    "plateau_speed": 1.5,
+    "stopped_speed": 0.0,
+    "time_to_speed": 0.45,
+    "top_speed": 1.5
+   },
+   "status": "pass"
+  },
+  {
+   "baseline": [
+    {
+     "allowed": 0.05,
+     "baseline": 1.5,
+     "delta": 0.0,
+     "measured": 1.5,
+     "metric": "walk_right.plateau_speed",
+     "status": "pass"
+    },
+    {
+     "allowed": 0.15,
+     "baseline": 2.925,
+     "delta": -4.099999999862547e-05,
+     "measured": 2.924959000000001,
+     "metric": "walk_right.distance",
+     "status": "pass"
+    },
+    {
+     "allowed": 0.09000000000000001,
+     "baseline": 0.45,
+     "delta": 0.0,
+     "measured": 0.45,
+     "metric": "walk_right.time_to_speed",
+     "status": "pass"
+    }
+   ],
+   "checks": [
+    {
+     "expected": 1.5,
+     "measured": 1.5,
+     "metric": "plateau_speed",
+     "op": "approx",
+     "status": "pass",
+     "tol": 0.1,
+     "why": "walk speed is 1.5 m/s (player.gd WALK)"
+    },
+    {
+     "expected": 1.65,
+     "measured": 1.5,
+     "metric": "top_speed",
+     "op": "le",
+     "status": "pass",
+     "tol": null,
+     "why": "no overshoot"
+    },
+    {
+     "expected": 0.995,
+     "measured": 1.0,
+     "metric": "heading_dot",
+     "op": "ge",
+     "status": "pass",
+     "tol": null,
+     "why": "moves the expected way"
+    },
+    {
+     "expected": 0.15,
+     "measured": 0.0,
+     "metric": "lateral_drift",
+     "op": "le",
+     "status": "pass",
+     "tol": null,
+     "why": ""
+    },
+    {
+     "expected": [
+      0.2,
+      1.6
+     ],
+     "measured": 0.45,
+     "metric": "time_to_speed",
+     "op": "between",
+     "status": "pass",
+     "tol": null,
+     "why": "reaches walk speed"
+    },
+    {
+     "expected": 0.05,
+     "measured": 0.0,
+     "metric": "stopped_speed",
+     "op": "le",
+     "status": "pass",
+     "tol": null,
+     "why": "stops after release"
+    }
+   ],
+   "control": "walk",
+   "description": "D at yaw 0 strafes +X.",
+   "id": "walk_right",
+   "metrics": {
+    "distance": 2.924959000000001,
+    "heading_dot": 1.0,
+    "lateral_drift": 0.0,
+    "plateau_speed": 1.5,
+    "stopped_speed": 0.0,
+    "time_to_speed": 0.45,
+    "top_speed": 1.5
+   },
+   "status": "pass"
+  },
+  {
+   "baseline": [
+    {
+     "allowed": 0.05,
+     "baseline": 1.5,
+     "delta": 0.0,
+     "measured": 1.5,
+     "metric": "walk_camera_relative.plateau_speed",
+     "status": "pass"
+    },
+    {
+     "allowed": 0.15,
+     "baseline": 2.925,
+     "delta": -4.099999999862547e-05,
+     "measured": 2.924959000000001,
+     "metric": "walk_camera_relative.distance",
+     "status": "pass"
+    },
+    {
+     "allowed": 0.09000000000000001,
+     "baseline": 0.45,
+     "delta": 0.0,
+     "measured": 0.45,
+     "metric": "walk_camera_relative.time_to_speed",
+     "status": "pass"
+    }
+   ],
+   "checks": [
+    {
+     "expected": 1.5,
+     "measured": 1.5,
+     "metric": "plateau_speed",
+     "op": "approx",
+     "status": "pass",
+     "tol": 0.1,
+     "why": "walk speed is 1.5 m/s (player.gd WALK)"
+    },
+    {
+     "expected": 1.65,
+     "measured": 1.5,
+     "metric": "top_speed",
+     "op": "le",
+     "status": "pass",
+     "tol": null,
+     "why": "no overshoot"
+    },
+    {
+     "expected": 0.995,
+     "measured": 1.0,
+     "metric": "heading_dot",
+     "op": "ge",
+     "status": "pass",
+     "tol": null,
+     "why": "moves the expected way"
+    },
+    {
+     "expected": 0.15,
+     "measured": 0.0,
+     "metric": "lateral_drift",
+     "op": "le",
+     "status": "pass",
+     "tol": null,
+     "why": ""
+    },
+    {
+     "expected": [
+      0.2,
+      1.6
+     ],
+     "measured": 0.45,
+     "metric": "time_to_speed",
+     "op": "between",
+     "status": "pass",
+     "tol": null,
+     "why": "reaches walk speed"
+    },
+    {
+     "expected": 0.05,
+     "measured": 0.0,
+     "metric": "stopped_speed",
+     "op": "le",
+     "status": "pass",
+     "tol": null,
+     "why": "stops after release"
+    }
+   ],
+   "control": "walk",
+   "description": "W with the camera yawed -90 deg walks +X (movement is camera-relative).",
+   "id": "walk_camera_relative",
+   "metrics": {
+    "distance": 2.924959000000001,
+    "heading_dot": 1.0,
+    "lateral_drift": 0.0,
+    "plateau_speed": 1.5,
+    "stopped_speed": 0.0,
+    "time_to_speed": 0.45,
+    "top_speed": 1.5
+   },
+   "status": "pass"
+  },
+  {
+   "baseline": [
+    {
+     "allowed": 0.05,
+     "baseline": 1.5,
+     "delta": -2.4293335298963825e-07,
+     "measured": 1.499999757066647,
+     "metric": "walk_diagonal.plateau_speed",
+     "status": "pass"
+    }
+   ],
+   "checks": [
+    {
+     "expected": 1.5,
+     "measured": 1.499999757066647,
+     "metric": "plateau_speed",
+     "op": "approx",
+     "status": "pass",
+     "tol": 0.1,
+     "why": ""
+    },
+    {
+     "expected": 0.99,
+     "measured": 0.9999999999251339,
+     "metric": "heading_dot",
+     "op": "ge",
+     "status": "pass",
+     "tol": null,
+     "why": ""
+    }
+   ],
+   "control": "walk",
+   "description": "W+D together is normalised: same speed as straight, not 1.41x.",
+   "id": "walk_diagonal",
+   "metrics": {
+    "heading_dot": 0.9999999999251339,
+    "plateau_speed": 1.499999757066647
+   },
+   "status": "pass"
+  },
+  {
+   "baseline": [
+    {
+     "allowed": 0.12250499999999999,
+     "baseline": 0.8167,
+     "delta": -3.2999999999949736e-05,
+     "measured": 0.816667,
+     "metric": "walk_turn_in_place.start_delay",
+     "status": "pass"
+    }
+   ],
+   "checks": [
+    {
+     "expected": [
+      0.3,
+      1.1
+     ],
+     "measured": 0.816667,
+     "metric": "start_delay",
+     "op": "between",
+     "status": "pass",
+     "tol": null,
+     "why": "turn clip (0.55 s) then accelerates"
+    },
+    {
+     "expected": 0.99,
+     "measured": 1.0,
+     "metric": "heading_dot",
+     "op": "ge",
+     "status": "pass",
+     "tol": null,
+     "why": ""
+    }
+   ],
+   "control": "walk",
+   "description": "Starting a walk 90 deg away from where Jules faces plays a turn-in-place first; he must still get moving within 0.9 s.",
+   "id": "walk_turn_in_place",
+   "metrics": {
+    "heading_dot": 1.0,
+    "start_delay": 0.816667
+   },
+   "status": "pass"
+  },
+  {
+   "baseline": [],
+   "checks": [
+    {
+     "expected": 0.05,
+     "measured": 0.0,
+     "metric": "distance",
+     "op": "le",
+     "status": "pass",
+     "tol": null,
+     "why": ""
+    },
+    {
+     "expected": 0.05,
+     "measured": 0.0,
+     "metric": "top_speed",
+     "op": "le",
+     "status": "pass",
+     "tol": null,
+     "why": ""
+    }
+   ],
+   "control": "walk",
+   "description": "A frozen player (menu, terminal, cutscene) ignores movement keys.",
+   "id": "walk_ignored_when_frozen",
+   "metrics": {
+    "distance": 0.0,
+    "top_speed": 0.0
+   },
+   "status": "pass"
+  },
+  {
+   "baseline": [
+    {
+     "allowed": 0.09899999999999999,
+     "baseline": 3.3,
+     "delta": 0.0,
+     "measured": 3.3,
+     "metric": "jog_hold_run.plateau_speed",
+     "status": "pass"
+    }
+   ],
+   "checks": [
+    {
+     "expected": 3.3,
+     "measured": 3.3,
+     "metric": "plateau_speed",
+     "op": "approx",
+     "status": "pass",
+     "tol": 0.15,
+     "why": "JOG = 3.3 m/s"
+    },
+    {
+     "expected": "jog",
+     "measured": "jog",
+     "metric": "gait",
+     "op": "eq",
+     "status": "pass",
+     "tol": null,
+     "why": ""
+    },
+    {
+     "expected": 3.0,
+     "measured": 3.3,
+     "metric": "plateau_speed",
+     "op": "gt",
+     "status": "pass",
+     "tol": null,
+     "why": "clearly faster than walk"
+    }
+   ],
+   "control": "sprint",
+   "description": "Hold Shift + D: jog at 3.3 m/s.",
+   "id": "jog_hold_run",
+   "metrics": {
+    "gait": "jog",
+    "plateau_speed": 3.3
+   },
+   "status": "pass"
+  },
+  {
+   "baseline": [
+    {
+     "allowed": 0.156,
+     "baseline": 5.2,
+     "delta": 0.0,
+     "measured": 5.2,
+     "metric": "sprint_double_tap.plateau_speed",
+     "status": "pass"
+    },
+    {
+     "allowed": 0.195,
+     "baseline": 1.3,
+     "delta": 0.0,
+     "measured": 1.3,
+     "metric": "sprint_double_tap.time_to_sprint",
+     "status": "pass"
+    }
+   ],
+   "checks": [
+    {
+     "expected": 5.2,
+     "measured": 5.2,
+     "metric": "plateau_speed",
+     "op": "approx",
+     "status": "pass",
+     "tol": 0.2,
+     "why": "SPRINT = 5.2 m/s"
+    },
+    {
+     "expected": 4.5,
+     "measured": 5.2,
+     "metric": "plateau_speed",
+     "op": "gt",
+     "status": "pass",
+     "tol": null,
+     "why": "sprint is more than 3x walk"
+    },
+    {
+     "expected": 4.619999999999999,
+     "measured": 5.2,
+     "metric": "plateau_speed",
+     "op": "gt",
+     "status": "pass",
+     "tol": null,
+     "why": "sprint is clearly above jog"
+    },
+    {
+     "expected": "sprint",
+     "measured": "sprint",
+     "metric": "gait",
+     "op": "eq",
+     "status": "pass",
+     "tol": null,
+     "why": ""
+    },
+    {
+     "expected": [
+      0.5,
+      2.5
+     ],
+     "measured": 1.3,
+     "metric": "time_to_sprint",
+     "op": "between",
+     "status": "pass",
+     "tol": null,
+     "why": "builds up in about a second"
+    },
+    {
+     "expected": 0.0,
+     "measured": 0.95,
+     "metric": "skid_played",
+     "op": "gt",
+     "status": "pass",
+     "tol": null,
+     "why": "letting go of a sprint plays the run_stop skid"
+    },
+    {
+     "expected": 0.99,
+     "measured": 1.0,
+     "metric": "heading_dot",
+     "op": "ge",
+     "status": "pass",
+     "tol": null,
+     "why": ""
+    },
+    {
+     "expected": 0.05,
+     "measured": 0.0,
+     "metric": "stopped_speed",
+     "op": "le",
+     "status": "pass",
+     "tol": null,
+     "why": "skid ends in a stop"
+    }
+   ],
+   "control": "sprint",
+   "description": "Tap Shift, release, press Shift again within 0.32 s while moving: sprint at 5.2 m/s, then the skid when released.",
+   "id": "sprint_double_tap",
+   "metrics": {
+    "gait": "sprint",
+    "heading_dot": 1.0,
+    "plateau_speed": 5.2,
+    "skid_played": 0.95,
+    "stopped_speed": 0.0,
+    "time_to_sprint": 1.3,
+    "top_speed": 5.2
+   },
+   "status": "pass"
+  },
+  {
+   "baseline": [
+    {
+     "allowed": 0.09899999999999999,
+     "baseline": 3.3,
+     "delta": 0.0,
+     "measured": 3.3,
+     "metric": "sprint_slow_second_tap.plateau_speed",
+     "status": "pass"
+    }
+   ],
+   "checks": [
+    {
+     "expected": "jog",
+     "measured": "jog",
+     "metric": "gait",
+     "op": "eq",
+     "status": "pass",
+     "tol": null,
+     "why": ""
+    },
+    {
+     "expected": 3.3,
+     "measured": 3.3,
+     "metric": "plateau_speed",
+     "op": "approx",
+     "status": "pass",
+     "tol": 0.2,
+     "why": ""
+    }
+   ],
+   "control": "sprint",
+   "description": "Second Shift press 0.6 s after the first is outside the 0.32 s window: jog, not sprint.",
+   "id": "sprint_slow_second_tap",
+   "metrics": {
+    "gait": "jog",
+    "plateau_speed": 3.3
+   },
+   "status": "pass"
+  },
+  {
+   "baseline": [
+    {
+     "allowed": 0.05167000000000001,
+     "baseline": 0.5167,
+     "delta": -3.300000000006076e-05,
+     "measured": 0.516667,
+     "metric": "interact_pc.opened_after",
+     "status": "pass"
+    }
+   ],
+   "checks": [
+    {
+     "expected": null,
+     "measured": 1.0,
+     "metric": "prompt_seen",
+     "op": "true",
+     "status": "pass",
+     "tol": null,
+     "why": "[E] prompt is on screen before pressing"
+    },
+    {
+     "expected": "pc",
+     "measured": "pc",
+     "metric": "focus_before",
+     "op": "eq",
+     "status": "pass",
+     "tol": null,
+     "why": ""
+    },
+    {
+     "expected": [
+      0.5,
+      0.8
+     ],
+     "measured": 0.516667,
+     "metric": "opened_after",
+     "op": "between",
+     "status": "pass",
+     "tol": null,
+     "why": "opens within 0.3 s of the E press"
+    },
+    {
+     "expected": null,
+     "measured": 1.0,
+     "metric": "frozen_when_open",
+     "op": "true",
+     "status": "pass",
+     "tol": null,
+     "why": ""
+    },
+    {
+     "expected": 1,
+     "measured": 1.0,
+     "metric": "closed_count",
+     "op": "eq",
+     "status": "pass",
+     "tol": null,
+     "why": "terminal.closed fires once on Esc"
+    },
+    {
+     "expected": null,
+     "measured": 0.0,
+     "metric": "open_at_end",
+     "op": "false",
+     "status": "pass",
+     "tol": null,
+     "why": ""
+    }
+   ],
+   "control": "interact",
+   "description": "Standing at Jules's PC the prompt shows; E opens CampusOS and freezes the player; Esc closes it (signal).",
+   "id": "interact_pc",
+   "metrics": {
+    "closed_count": 1.0,
+    "focus_before": "pc",
+    "frozen_when_open": 1.0,
+    "open_at_end": 0.0,
+    "opened_after": 0.516667,
+    "prompt_seen": 1.0
+   },
+   "status": "pass"
+  },
+  {
+   "baseline": [],
+   "checks": [
+    {
+     "expected": null,
+     "measured": 1.0,
+     "metric": "prompt_seen",
+     "op": "true",
+     "status": "pass",
+     "tol": null,
+     "why": ""
+    },
+    {
+     "expected": "town:",
+     "measured": "town:Gus* (bus driver)",
+     "metric": "focus_before",
+     "op": "contains",
+     "status": "pass",
+     "tol": null,
+     "why": ""
+    },
+    {
+     "expected": 0,
+     "measured": 0.0,
+     "metric": "spoke_before",
+     "op": "eq",
+     "status": "pass",
+     "tol": null,
+     "why": "nothing said before E"
+    },
+    {
+     "expected": [
+      0.5,
+      0.8
+     ],
+     "measured": 0.516667,
+     "metric": "spoke_after",
+     "op": "between",
+     "status": "pass",
+     "tol": null,
+     "why": "he speaks within 0.3 s of the E press"
+    },
+    {
+     "expected": null,
+     "measured": 0.0,
+     "metric": "frozen_ever",
+     "op": "false",
+     "status": "pass",
+     "tol": null,
+     "why": ""
+    }
+   ],
+   "control": "interact",
+   "description": "Standing 1 m from the bus driver (town NPC), the prompt reads [E] talk to ...; E makes him speak (HUD line) without freezing Jules.",
+   "id": "interact_talk_npc",
+   "metrics": {
+    "focus_before": "town:Gus* (bus driver)",
+    "frozen_ever": 0.0,
+    "prompt_seen": 1.0,
+    "spoke_after": 0.516667,
+    "spoke_before": 0.0
+   },
+   "status": "pass"
+  },
+  {
+   "baseline": [],
+   "checks": [
+    {
+     "expected": "",
+     "measured": "",
+     "metric": "focus",
+     "op": "eq",
+     "status": "pass",
+     "tol": null,
+     "why": ""
+    },
+    {
+     "expected": null,
+     "measured": 0.0,
+     "metric": "term_ever",
+     "op": "false",
+     "status": "pass",
+     "tol": null,
+     "why": ""
+    },
+    {
+     "expected": null,
+     "measured": 0.0,
+     "metric": "frozen_ever",
+     "op": "false",
+     "status": "pass",
+     "tol": null,
+     "why": ""
+    },
+    {
+     "expected": null,
+     "measured": 0.0,
+     "metric": "seated_ever",
+     "op": "false",
+     "status": "pass",
+     "tol": null,
+     "why": ""
+    },
+    {
+     "expected": 0.05,
+     "measured": 0.0,
+     "metric": "moved",
+     "op": "le",
+     "status": "pass",
+     "tol": null,
+     "why": ""
+    }
+   ],
+   "control": "interact",
+   "description": "E on an empty street does nothing: no focus, no terminal, still free to move.",
+   "id": "interact_nothing_nearby",
+   "metrics": {
+    "focus": "",
+    "frozen_ever": 0.0,
+    "moved": 0.0,
+    "seated_ever": 0.0,
+    "term_ever": 0.0
+   },
+   "status": "pass"
+  },
+  {
+   "baseline": [
+    {
+     "allowed": 0.247525,
+     "baseline": 4.9505,
+     "delta": -4.348552206767664e-05,
+     "measured": 4.950456514477932,
+     "metric": "camera_rig_idle.follow_distance",
+     "status": "pass"
+    },
+    {
+     "allowed": 0.126,
+     "baseline": 4.2,
+     "delta": -2.000000000279556e-06,
+     "measured": 4.199998,
+     "metric": "camera_rig_idle.spring",
+     "status": "pass"
+    }
+   ],
+   "checks": [
+    {
+     "expected": null,
+     "measured": 1.0,
+     "metric": "current",
+     "op": "true",
+     "status": "pass",
+     "tol": null,
+     "why": ""
+    },
+    {
+     "expected": [
+      2.5,
+      5.5
+     ],
+     "measured": 4.950456514477932,
+     "metric": "follow_distance",
+     "op": "between",
+     "status": "pass",
+     "tol": null,
+     "why": ""
+    },
+    {
+     "expected": 0.98,
+     "measured": 1.0,
+     "metric": "follow_alignment",
+     "op": "ge",
+     "status": "pass",
+     "tol": null,
+     "why": "camera is behind the player for this yaw"
+    }
+   ],
+   "control": "camera",
+   "description": "At rest the camera is the current one and sits about 4 m behind and above Jules, directly behind the yaw.",
+   "id": "camera_rig_idle",
+   "metrics": {
+    "current": 1.0,
+    "follow_alignment": 1.0,
+    "follow_distance": 4.950456514477932,
+    "spring": 4.199998
+   },
+   "status": "pass"
+  },
+  {
+   "baseline": [
+    {
+     "allowed": 0.19909500000000002,
+     "baseline": 3.9819,
+     "delta": 0.017623792873140864,
+     "measured": 3.999523792873141,
+     "metric": "camera_rig_yawed.follow_distance",
+     "status": "pass"
+    }
+   ],
+   "checks": [
+    {
+     "expected": [
+      2.5,
+      5.5
+     ],
+     "measured": 3.999523792873141,
+     "metric": "follow_distance",
+     "op": "between",
+     "status": "pass",
+     "tol": null,
+     "why": ""
+    },
+    {
+     "expected": 0.98,
+     "measured": 0.9999999999999843,
+     "metric": "follow_alignment",
+     "op": "ge",
+     "status": "pass",
+     "tol": null,
+     "why": ""
+    }
+   ],
+   "control": "camera",
+   "description": "Same at yaw 2.0 rad: the rig swings round with the yaw.",
+   "id": "camera_rig_yawed",
+   "metrics": {
+    "follow_alignment": 0.9999999999999843,
+    "follow_distance": 3.999523792873141
+   },
+   "status": "pass"
+  },
+  {
+   "baseline": [
+    {
+     "allowed": 0.247525,
+     "baseline": 4.9505,
+     "delta": -4.923672992251937e-05,
+     "measured": 4.950450763270077,
+     "metric": "camera_right_stick.follow_distance",
+     "status": "pass"
+    },
+    {
+     "allowed": 0.044000000000000004,
+     "baseline": -2.2,
+     "delta": 0.0,
+     "measured": -2.2,
+     "metric": "camera_right_stick.yaw_delta",
+     "status": "pass"
+    }
+   ],
+   "checks": [
+    {
+     "expected": -2.2,
+     "measured": -2.2,
+     "metric": "yaw_delta",
+     "op": "approx",
+     "status": "pass",
+     "tol": 0.1,
+     "why": "2.2 rad/s"
+    },
+    {
+     "expected": 0.0,
+     "measured": 0.0,
+     "metric": "pitch_delta",
+     "op": "approx",
+     "status": "pass",
+     "tol": 0.001,
+     "why": ""
+    },
+    {
+     "expected": 0.98,
+     "measured": 0.9999999999999233,
+     "metric": "follow_alignment",
+     "op": "ge",
+     "status": "pass",
+     "tol": null,
+     "why": "camera followed the new yaw"
+    }
+   ],
+   "control": "camera",
+   "description": "Right stick fully right for 1 s turns the camera by -2.2 rad (yaw -= 2.2 * dt).",
+   "id": "camera_right_stick",
+   "metrics": {
+    "follow_alignment": 0.9999999999999233,
+    "follow_distance": 4.950450763270077,
+    "pitch_delta": 0.0,
+    "yaw_delta": -2.2
+   },
+   "status": "pass"
+  },
+  {
+   "baseline": [
+    {
+     "allowed": 0.03,
+     "baseline": -1.1,
+     "delta": 0.0,
+     "measured": -1.1,
+     "metric": "camera_right_stick_half.yaw_delta",
+     "status": "pass"
+    }
+   ],
+   "checks": [
+    {
+     "expected": -1.1,
+     "measured": -1.1,
+     "metric": "yaw_delta",
+     "op": "approx",
+     "status": "pass",
+     "tol": 0.1,
+     "why": ""
+    }
+   ],
+   "control": "camera",
+   "description": "Half stick is half speed (deadzone 0.25 re-mapped): yaw -1.1 rad/s after the deadzone curve.",
+   "id": "camera_right_stick_half",
+   "metrics": {
+    "yaw_delta": -1.1
+   },
+   "status": "pass"
+  },
+  {
+   "baseline": [
+    {
+     "allowed": 0.044000000000000004,
+     "baseline": 2.2,
+     "delta": 0.0,
+     "measured": 2.2,
+     "metric": "camera_arrow_keys.yaw_delta",
+     "status": "pass"
+    },
+    {
+     "allowed": 0.03,
+     "baseline": 0.6,
+     "delta": 0.0,
+     "measured": 0.6,
+     "metric": "camera_arrow_keys.pitch_delta",
+     "status": "pass"
+    }
+   ],
+   "checks": [
+    {
+     "expected": 2.2,
+     "measured": 2.2,
+     "metric": "yaw_delta",
+     "op": "approx",
+     "status": "pass",
+     "tol": 0.1,
+     "why": ""
+    },
+    {
+     "expected": 0.6,
+     "measured": 0.6,
+     "metric": "pitch_delta",
+     "op": "approx",
+     "status": "pass",
+     "tol": 0.1,
+     "why": "1.5 rad/s for 0.4 s"
+    }
+   ],
+   "control": "camera",
+   "description": "Left arrow 1 s turns +2.2 rad; Up arrow tilts up.",
+   "id": "camera_arrow_keys",
+   "metrics": {
+    "pitch_delta": 0.6,
+    "yaw_delta": 2.2
+   },
+   "status": "pass"
+  },
+  {
+   "baseline": [
+    {
+     "allowed": 0.001,
+     "baseline": 0.25,
+     "delta": 0.0,
+     "measured": 0.25,
+     "metric": "camera_pitch_clamp_up.pitch_max",
+     "status": "pass"
+    }
+   ],
+   "checks": [
+    {
+     "expected": 0.2501,
+     "measured": 0.25,
+     "metric": "pitch_max",
+     "op": "le",
+     "status": "pass",
+     "tol": null,
+     "why": ""
+    },
+    {
+     "expected": 0.25,
+     "measured": 0.25,
+     "metric": "pitch_end",
+     "op": "approx",
+     "status": "pass",
+     "tol": 0.002,
+     "why": ""
+    }
+   ],
+   "control": "camera",
+   "description": "Holding look-up for 3 s stops at the +0.25 rad clamp and never passes it.",
+   "id": "camera_pitch_clamp_up",
+   "metrics": {
+    "pitch_end": 0.25,
+    "pitch_max": 0.25
+   },
+   "status": "pass"
+  },
+  {
+   "baseline": [
+    {
+     "allowed": 0.001,
+     "baseline": -1.2,
+     "delta": 0.0,
+     "measured": -1.2,
+     "metric": "camera_pitch_clamp_down.pitch_min",
+     "status": "pass"
+    }
+   ],
+   "checks": [
+    {
+     "expected": -1.2001,
+     "measured": -1.2,
+     "metric": "pitch_min",
+     "op": "ge",
+     "status": "pass",
+     "tol": null,
+     "why": ""
+    },
+    {
+     "expected": -1.2,
+     "measured": -1.2,
+     "metric": "pitch_end",
+     "op": "approx",
+     "status": "pass",
+     "tol": 0.002,
+     "why": ""
+    }
+   ],
+   "control": "camera",
+   "description": "Holding look-down for 3 s stops at the -1.2 rad clamp and never passes it.",
+   "id": "camera_pitch_clamp_down",
+   "metrics": {
+    "pitch_end": -1.2,
+    "pitch_min": -1.2
+   },
+   "status": "pass"
+  },
+  {
+   "baseline": [
+    {
+     "allowed": 0.02,
+     "baseline": -1.0,
+     "delta": 0.0,
+     "measured": -1.0,
+     "metric": "camera_mouse_right_button.yaw_delta",
+     "status": "pass"
+    },
+    {
+     "allowed": 0.02,
+     "baseline": 0.4,
+     "delta": -5.551115123125783e-17,
+     "measured": 0.39999999999999997,
+     "metric": "camera_mouse_right_button.pitch_delta",
+     "status": "pass"
+    }
+   ],
+   "checks": [
+    {
+     "expected": -1.0,
+     "measured": -1.0,
+     "metric": "yaw_delta",
+     "op": "approx",
+     "status": "pass",
+     "tol": 0.05,
+     "why": ""
+    },
+    {
+     "expected": 0.4,
+     "measured": 0.39999999999999997,
+     "metric": "pitch_delta",
+     "op": "approx",
+     "status": "pass",
+     "tol": 0.05,
+     "why": ""
+    }
+   ],
+   "control": "camera",
+   "description": "Hold right mouse and drag: 10 moves of (+20, -10) px give yaw -1.0 (0.005/px) and pitch +0.4 (0.004/px).",
+   "id": "camera_mouse_right_button",
+   "metrics": {
+    "pitch_delta": 0.39999999999999997,
+    "yaw_delta": -1.0
+   },
+   "status": "pass"
+  },
+  {
+   "baseline": [
+    {
+     "allowed": 0.001,
+     "baseline": 0.25,
+     "delta": 0.0,
+     "measured": 0.25,
+     "metric": "camera_mouse_pitch_clamps.pitch_max",
+     "status": "pass"
+    },
+    {
+     "allowed": 0.001,
+     "baseline": -1.2,
+     "delta": 0.0,
+     "measured": -1.2,
+     "metric": "camera_mouse_pitch_clamps.pitch_min",
+     "status": "pass"
+    }
+   ],
+   "checks": [
+    {
+     "expected": [
+      0.249,
+      0.2501
+     ],
+     "measured": 0.25,
+     "metric": "pitch_max",
+     "op": "between",
+     "status": "pass",
+     "tol": null,
+     "why": ""
+    },
+    {
+     "expected": [
+      -1.2001,
+      -1.199
+     ],
+     "measured": -1.2,
+     "metric": "pitch_min",
+     "op": "between",
+     "status": "pass",
+     "tol": null,
+     "why": ""
+    }
+   ],
+   "control": "camera",
+   "description": "Mouse drag far up then far down pins pitch at +0.25 then -1.2, never beyond.",
+   "id": "camera_mouse_pitch_clamps",
+   "metrics": {
+    "pitch_max": 0.25,
+    "pitch_min": -1.2
+   },
+   "status": "pass"
+  },
+  {
+   "baseline": [],
+   "checks": [
+    {
+     "expected": 0.0,
+     "measured": 0.0,
+     "metric": "yaw_delta",
+     "op": "approx",
+     "status": "pass",
+     "tol": 0.0001,
+     "why": ""
+    },
+    {
+     "expected": 0.0,
+     "measured": 0.0,
+     "metric": "pitch_delta",
+     "op": "approx",
+     "status": "pass",
+     "tol": 0.0001,
+     "why": ""
+    }
+   ],
+   "control": "camera",
+   "description": "Mouse motion without right button (and no captured cursor) does not turn the camera.",
+   "id": "camera_mouse_needs_button",
+   "metrics": {
+    "pitch_delta": 0.0,
+    "yaw_delta": 0.0
+   },
+   "status": "pass"
+  },
+  {
+   "baseline": [
+    {
+     "allowed": 0.247525,
+     "baseline": 4.9505,
+     "delta": -6.002248040815061e-06,
+     "measured": 4.950493997751959,
+     "metric": "camera_low_toggle.normal_distance",
+     "status": "pass"
+    },
+    {
+     "allowed": 0.15,
+     "baseline": 2.8075,
+     "delta": -3.10343098153254e-05,
+     "measured": 2.807468965690185,
+     "metric": "camera_low_toggle.low_distance",
+     "status": "pass"
+    }
+   ],
+   "checks": [
+    {
+     "expected": null,
+     "measured": 1.0,
+     "metric": "low_flag",
+     "op": "true",
+     "status": "pass",
+     "tol": null,
+     "why": ""
+    },
+    {
+     "expected": 3.9603951982015673,
+     "measured": 2.807468965690185,
+     "metric": "low_distance",
+     "op": "lt",
+     "status": "pass",
+     "tol": null,
+     "why": ""
+    },
+    {
+     "expected": null,
+     "measured": 0.0,
+     "metric": "end_flag",
+     "op": "false",
+     "status": "pass",
+     "tol": null,
+     "why": ""
+    },
+    {
+     "expected": 4.950493997751959,
+     "measured": 4.95018285538639,
+     "metric": "restored_distance",
+     "op": "approx",
+     "status": "pass",
+     "tol": 0.4,
+     "why": ""
+    }
+   ],
+   "control": "camera",
+   "description": "C toggles the low camera: it drops closer to Jules, and C again restores it.",
+   "id": "camera_low_toggle",
+   "metrics": {
+    "end_flag": 0.0,
+    "low_distance": 2.807468965690185,
+    "low_flag": 1.0,
+    "normal_distance": 4.950493997751959,
+    "restored_distance": 4.95018285538639
+   },
+   "status": "pass"
+  },
+  {
+   "baseline": [
+    {
+     "allowed": 0.24762,
+     "baseline": 4.9524,
+     "delta": -4.471884606616072e-06,
+     "measured": 4.952395528115393,
+     "metric": "camera_follows_walk.follow_distance",
+     "status": "pass"
+    }
+   ],
+   "checks": [
+    {
+     "expected": [
+      2.5,
+      6.0
+     ],
+     "measured": 4.952395528115393,
+     "metric": "follow_distance",
+     "op": "between",
+     "status": "pass",
+     "tol": null,
+     "why": ""
+    }
+   ],
+   "control": "camera",
+   "description": "While walking the camera keeps its distance and stays behind the yaw (damped follow does not drift away).",
+   "id": "camera_follows_walk",
+   "metrics": {
+    "follow_distance": 4.952395528115393,
+    "max_gap": 4.199998
+   },
+   "status": "pass"
+  }
+ ],
+ "seed": 1337,
+ "verdict": "pass",
+ "warnings": []
+}

@@ -1,0 +1,36 @@
+{
+  "description": "headless Web + Windows export",
+  "original": "gamer_grok_tools/v7_exports.sh",
+  "done_marker": "EXPORTS_DONE",
+  "defaults": {
+    "type": "godot_export",
+    "timeout": 1800
+  },
+  "steps": [
+    {
+      "id": "web",
+      "announce": "web export {time}",
+      "preset": "Web",
+      "out": "{web_export}/index.html",
+      "log": "{log_dir}/export_web.log",
+      "announce_exit": "web exit {rc}"
+    },
+    {
+      "id": "windows",
+      "announce": "windows export {time}",
+      "preset": "Windows",
+      "out": "{win_export}/WhiteHatBlackTricks.exe",
+      "log": "{log_dir}/export_win.log",
+      "announce_exit": "win exit {rc}"
+    },
+    {
+      "type": "ls",
+      "id": "list",
+      "paths": [
+        "{web_export}",
+        "{win_export}"
+      ]
+    }
+  ],
+  "name": "v7_exports"
+}

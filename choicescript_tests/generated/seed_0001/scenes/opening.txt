@@ -1,0 +1,48 @@
+*comment opening: the start state is whatever the tags say
+*gosub_scene lib presence
+[b]${clock_txt} · ${tod} · the arcade[/b]
+[i]Neon hums, the sign says UNIVERSITY, the bus driver still says community college.[/i]
+[[T ev=beat|beat=opening|clock=${clock}|loc=${location}|mara=${mara_area}|attendant=${attendant_area}|jogger=${jogger_area}|neighbor=${neighbor_area}|lab=${lab_passed}|tool=${tool_used}|clue=${clue_found}|athletic=${athletic}|scripted=${scripted}]]
+*gosub_scene lib invariants
+[[T ev=start|tod=${tod}|athletic=${athletic}|studious=${studious}|prankster=${prankster}|rep=${punch_up_rep}|lab=${lab_passed}|clue=${clue_found}]]
+*if (mara_area = location)
+  Mara says: "${mara_line}"
+  *set shown_mara true
+  [[T ev=talk|npc=mara|clock=${clock}|loc=${location}|spot=${mara_spot}|line=${mara_line}]]
+  *gosub_scene lib invariants
+*if (attendant_area = location)
+  Dot (laundry attendant) says: "${attendant_line}"
+  *set shown_attendant true
+  [[T ev=talk|npc=attendant|clock=${clock}|loc=${location}|spot=${attendant_spot}|line=${attendant_line}]]
+  *gosub_scene lib invariants
+*if (jogger_area = location)
+  Rex (jogger) says: "${jogger_line}"
+  *set shown_jogger true
+  [[T ev=talk|npc=jogger|clock=${clock}|loc=${location}|spot=${jogger_spot}|line=${jogger_line}]]
+  *gosub_scene lib invariants
+*if (neighbor_area = location)
+  Theo (upstairs neighbor) says: "${neighbor_line}"
+  *set shown_neighbor true
+  [[T ev=talk|npc=neighbor|clock=${clock}|loc=${location}|spot=${neighbor_spot}|line=${neighbor_line}]]
+  *gosub_scene lib invariants
+*if (lab_passed)
+  Your receipt chain from the last-bus lab glows quietly on your PC at home. You earned that.
+*else
+  Your PC at home still has a lab waiting: the dean says the last bus runs empty. Does it?
+*choice
+  #Roll out and see where the day goes.
+    [[T ev=branch|id=opening:roll_out]]
+    Day on the block starts now. No chasing, no being chased: everybody has somewhere to be.
+  *if (athletic >= 60) #Warm up with a few parkour vaults first.
+    [[T ev=branch|id=opening:warm_up]]
+    *set athletic +3
+    You vault a planter, a bike rack, and your own bad attitude.
+  *if (studious >= 60) #Skim your notes with a coffee-stained highlighter.
+    [[T ev=branch|id=opening:skim_notes]]
+    *set studious +3
+    Margins full of arrows. The arrows point at the last bus.
+*gosub_scene lib presence
+*set scripted "none"
+*gosub_scene lib invariants
+[[T ev=beat_end|beat=opening|clock=${clock}]]
+*finish

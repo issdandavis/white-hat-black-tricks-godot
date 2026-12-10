@@ -1,0 +1,86 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://world_build/world_build_chunk.gd" id="1_wb"]
+
+[ext_resource type="Script" path="res://world_build/world_build_multimesh.gd" id="2_wb"]
+
+[ext_resource type="PackedScene" path="res://world_kit/props/fir_b.glb" id="3_wb"]
+
+[ext_resource type="PackedScene" path="res://world_kit/props/alder.glb" id="4_wb"]
+
+[ext_resource type="PackedScene" path="res://world_kit/props/fir_a.glb" id="5_wb"]
+
+[sub_resource type="MultiMesh" id="wb_1"]
+transform_format = 1
+instance_count = 3
+buffer = PackedFloat32Array(-0.191252, 0, -1.062931, -174.356, 0, 1.08, 0, 0.233756, 1.062931, 0, -0.191252, 213.686, 0.946411, 0, -0.520294, -171.249, 0, 1.08, 0, 0.076789, 0.520294, 0, 0.946411, 191.71, -0.859088, 0, -0.492004, -193.319, 0, 0.99, 0, 0.39823, 0.492004, 0, -0.859088, 200.758)
+
+[sub_resource type="MultiMesh" id="wb_2"]
+transform_format = 1
+instance_count = 4
+buffer = PackedFloat32Array(0.732637, 0, -0.937733, -166.768, 0, 1.19, 0, 0.076697, 0.937733, 0, 0.732637, 210.093, -0.815558, 0, -0.272882, -171.791, 0, 0.86, 0, 0.142745, 0.272882, 0, -0.815558, 198.677, -0.282401, 0, -0.844008, -187.694, 0, 0.89, 0, 0.441338, 0.844008, 0, -0.282401, 204.225, -1.15364, 0, 0.291916, -195.176, 0, 1.19, 0, 0.451372, -0.291916, 0, -1.15364, 193.847)
+
+[node name="WB_r2_2" type="Node3D"]
+script = ExtResource("1_wb")
+metadata/wb_region = "r2_2"
+metadata/wb_ops_hash = "449254bacde3e6687f1b6d0db750281e7a4a2260fdc2e1027166b7b1c372b2b4"
+metadata/wb_head_seq = 8
+
+[node name="Zones" type="Node3D" parent="."]
+
+[node name="Paths" type="Node3D" parent="."]
+
+[node name="Entities" type="Node3D" parent="."]
+
+[node name="MultiMeshes" type="Node3D" parent="."]
+
+[node name="NPCSpawns" type="Node3D" parent="."]
+
+[node name="tree_113" parent="Entities" instance=ExtResource("3_wb")]
+transform = Transform3D(0.581916, 0, 0.849867, 0, 1.03, 0, -0.849867, 0, 0.581916, -187.798, 0.450606, 187.88)
+metadata/wb_id = "tree.113"
+metadata/wb_asset = "kit:fir_b"
+metadata/wb_tags = "tree"
+metadata/wb_vis_begin = 0
+metadata/wb_vis_end = 220
+metadata/wb_vis_end_margin = 30
+metadata/wb_vis_fade_mode = 0
+metadata/wb_catalog = "fir_b"
+metadata/wb_placed_asset = "builtin:tree"
+metadata/wb_ground_y = 0.450606
+
+[node name="mm_kit_alder" type="MultiMeshInstance3D" parent="MultiMeshes"]
+script = ExtResource("2_wb")
+multimesh = SubResource("wb_1")
+instance_xforms = PackedFloat32Array(-0.191252, 0, -1.062931, 0, 1.08, 0, 1.062931, 0, -0.191252, -174.356, 0.233756, 213.686, 0.946411, 0, -0.520294, 0, 1.08, 0, 0.520294, 0, 0.946411, -171.249, 0.076789, 191.71, -0.859088, 0, -0.492004, 0, 0.99, 0, 0.492004, 0, -0.859088, -193.319, 0.39823, 200.758)
+source_scene = ExtResource("4_wb")
+visibility_range_begin = 0
+visibility_range_end = 220
+visibility_range_end_margin = 30
+visibility_range_fade_mode = 0
+metadata/wb_asset = "kit:alder"
+metadata/wb_count = 3
+metadata/wb_vis_begin = 0
+metadata/wb_vis_end = 220
+metadata/wb_vis_end_margin = 30
+metadata/wb_vis_fade_mode = 0
+metadata/wb_catalog = "alder"
+metadata/wb_placed_asset = "builtin:tree"
+
+[node name="mm_kit_fir_a" type="MultiMeshInstance3D" parent="MultiMeshes"]
+script = ExtResource("2_wb")
+multimesh = SubResource("wb_2")
+instance_xforms = PackedFloat32Array(0.732637, 0, -0.937733, 0, 1.19, 0, 0.937733, 0, 0.732637, -166.768, 0.076697, 210.093, -0.815558, 0, -0.272882, 0, 0.86, 0, 0.272882, 0, -0.815558, -171.791, 0.142745, 198.677, -0.282401, 0, -0.844008, 0, 0.89, 0, 0.844008, 0, -0.282401, -187.694, 0.441338, 204.225, -1.15364, 0, 0.291916, 0, 1.19, 0, -0.291916, 0, -1.15364, -195.176, 0.451372, 193.847)
+source_scene = ExtResource("5_wb")
+visibility_range_begin = 0
+visibility_range_end = 220
+visibility_range_end_margin = 30
+visibility_range_fade_mode = 0
+metadata/wb_asset = "kit:fir_a"
+metadata/wb_count = 4
+metadata/wb_vis_begin = 0
+metadata/wb_vis_end = 220
+metadata/wb_vis_end_margin = 30
+metadata/wb_vis_fade_mode = 0
+metadata/wb_catalog = "fir_a"
+metadata/wb_placed_asset = "builtin:tree"

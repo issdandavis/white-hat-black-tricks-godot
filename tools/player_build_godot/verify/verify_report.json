@@ -1,0 +1,226 @@
+{
+  "godot": "/workspace/gamedev/bin/godot",
+  "started": "2026-12-09 20:04:48 PST",
+  "steps": {
+    "import": {
+      "rc": 0
+    },
+    "verify_scene": {
+      "rc": 0,
+      "seconds": 25.1,
+      "checks": 83,
+      "fail_count": 0,
+      "failures": [],
+      "info": {
+        "blocked_candidate": {
+          "pos": [
+            2.0,
+            0.0,
+            -6.0
+          ],
+          "reason": "overlaps ramp p0004",
+          "rot_y": 0.0,
+          "valid": false
+        },
+        "key_b_users": [],
+        "kit_mounted": true,
+        "props": [
+          "fir_a(kit)",
+          "alder(kit)",
+          "sodium_streetlamp(kit)",
+          "boulder_a(kit)",
+          "trailhead_sign(kit)",
+          "footbridge(kit)",
+          "boulder_b(kit)",
+          "campus_banner_post(kit)",
+          "fern_cluster(kit)",
+          "fir_b(kit)",
+          "industrial_utility_shed(kit)",
+          "ridge_lantern_cairn(kit)",
+          "wetland_boardwalk_reeds(kit)",
+          "bench(primitive)",
+          "crate(primitive)"
+        ],
+        "ramp_walk": {
+          "end": [
+            2.0,
+            4.00051927566528,
+            -9.06475734710693
+          ],
+          "top": 4.00208187103271
+        },
+        "shot_hud_state": {
+          "active": true,
+          "build_id": "verify-20261210040453",
+          "candidate": {
+            "pos": [
+              2.0,
+              0.0,
+              -6.0
+            ],
+            "reason": "overlaps ramp p0004",
+            "rot_y": 0.0,
+            "valid": false
+          },
+          "category": "structures",
+          "grid_origin_y": 0.0,
+          "kit": true,
+          "last_error": "",
+          "pieces": 12,
+          "save_path": "user://live_builds/verify.json",
+          "selected": "ramp",
+          "snap": "grid",
+          "toggle_rebinds": {
+            "marker": "N"
+          },
+          "undo_depth": 12,
+          "user_rot": 0.0
+        }
+      }
+    },
+    "world_build_roundtrip": {
+      "init": 0,
+      "dry_run": 12,
+      "import": {
+        "rc": 0,
+        "placed": 12,
+        "regions": {
+          "r0_0": {
+            "head_seq": 11,
+            "placed": 11,
+            "removed": 0
+          },
+          "r1_0": {
+            "head_seq": 1,
+            "placed": 1,
+            "removed": 0
+          }
+        }
+      },
+      "reimport": {
+        "rc": 0,
+        "unchanged": 12,
+        "to_place": 0,
+        "to_remove": 0
+      },
+      "validate": {
+        "rc": 0,
+        "errors": 0,
+        "warnings": 0
+      },
+      "export": {
+        "rc": 0,
+        "chunks": [
+          {
+            "bounds": [
+              -20.0,
+              -24.0,
+              4.0,
+              0.0
+            ],
+            "head_seq": 11,
+            "manifest": "world_build/chunks/r0_0.manifest.json",
+            "multimeshes": [],
+            "ops_hash": "d9ec25bbd28f021c5966f53779a20ad50a5f641b620d9b429a04e8fdcfa505a1",
+            "region": "r0_0",
+            "scene": "world_build/chunks/r0_0.tscn",
+            "tscn": {
+              "ext_resources": 4,
+              "nodes": 53,
+              "sub_resources": 16
+            }
+          },
+          {
+            "bounds": [
+              -20.0,
+              0.0,
+              4.0,
+              24.0
+            ],
+            "head_seq": 0,
+            "manifest": "world_build/chunks/r0_1.manifest.json",
+            "multimeshes": [],
+            "ops_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+            "region": "r0_1",
+            "scene": "world_build/chunks/r0_1.tscn",
+            "tscn": {
+              "ext_resources": 2,
+              "nodes": 6,
+              "sub_resources": 0
+            }
+          },
+          {
+            "bounds": [
+              4.0,
+              -24.0,
+              28.0,
+              0.0
+            ],
+            "head_seq": 1,
+            "manifest": "world_build/chunks/r1_0.manifest.json",
+            "multimeshes": [],
+            "ops_hash": "c706d9cf3953c33d24a7f517ae025eab2b09d80ac3a42120391b5410843df82b",
+            "region": "r1_0",
+            "scene": "world_build/chunks/r1_0.tscn",
+            "tscn": {
+              "ext_resources": 2,
+              "nodes": 14,
+              "sub_resources": 5
+            }
+          },
+          {
+            "bounds": [
+              4.0,
+              0.0,
+              28.0,
+              24.0
+            ],
+            "head_seq": 0,
+            "manifest": "world_build/chunks/r1_1.manifest.json",
+            "multimeshes": [],
+            "ops_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+            "region": "r1_1",
+            "scene": "world_build/chunks/r1_1.tscn",
+            "tscn": {
+              "ext_resources": 2,
+              "nodes": 6,
+              "sub_resources": 0
+            }
+          }
+        ],
+        "license_issues": []
+      },
+      "ok": true
+    },
+    "chunks_scene": {
+      "rc": 0,
+      "seconds": 1.2,
+      "checks": 22,
+      "fail_count": 0,
+      "failures": [],
+      "info": {
+        "chunks": 4,
+        "matched": 12,
+        "pieces": 12,
+        "structure_bodies": 10,
+        "worst_pos_err": 0.0
+      }
+    },
+    "screenshots": {
+      "rc": 0,
+      "seconds": 40.8,
+      "files": [
+        "/workspace/college-hacker-game/tools/player_build_godot/verify/shots/verify_ghost_hud.png",
+        "/workspace/college-hacker-game/tools/player_build_godot/verify/shots/verify_built_structure.png"
+      ],
+      "ghost_valid": true,
+      "toast": "[SYSTEM] Structure materialized \u2014 12 pieces saved",
+      "placed": 12
+    }
+  },
+  "errors": [],
+  "warnings": [],
+  "kit_unchanged": true,
+  "ok": true,
+  "finished": "2026-12-09 20:06:01 PST"
+}

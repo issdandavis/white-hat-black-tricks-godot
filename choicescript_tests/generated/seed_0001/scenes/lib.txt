@@ -1,0 +1,288 @@
+*comment lib: shared rules (not in the scene list; reached with *gosub_scene lib <label>)
+*ending
+
+*label presence
+*if (clock > 1439)
+  *set clock 1439
+*set mm (clock modulo 60)
+*set hh ((clock - mm) / 60)
+*set hh_txt hh
+*if (hh < 10)
+  *set hh_txt ("0" & hh)
+*set mm_txt mm
+*if (mm < 10)
+  *set mm_txt ("0" & mm)
+*set clock_txt ((hh_txt & ":") & mm_txt)
+*if ((hh >= 21) or (hh < 5))
+  *set tod "night"
+*elseif (hh >= 17)
+  *set tod "evening"
+*elseif (hh >= 12)
+  *set tod "afternoon"
+*else
+  *set tod "morning"
+*set bus_here false
+*if ((clock >= 370) and (clock < 1393))
+  *if (((clock - 370) modulo 30) < 3)
+    *set bus_here true
+*if ((clock >= 1422) and (clock < 1425))
+  *set bus_here true
+*if (clock < 370)
+  *set next_bus 370
+*else
+  *set rem ((clock - 370) modulo 30)
+  *set next_bus ((clock - rem) + 30)
+  *if (next_bus > 1390)
+    *set next_bus 1422
+*if (clock >= 1422)
+  *set next_bus 0
+*set nb_mm (next_bus modulo 60)
+*set nb_hh ((next_bus - nb_mm) / 60)
+*set nb_txt ((nb_hh & ":") & nb_mm)
+*if (nb_mm < 10)
+  *set nb_txt ((nb_hh & ":0") & nb_mm)
+*if (clock >= 1425)
+  *set mara_spot "on_bus"
+  *set mara_area "on_bus"
+  *set mara_line ""
+*elseif (clock >= 1395)
+  *set mara_spot "bus_stop"
+  *set mara_area "bus_stop"
+  *set mara_line "Closers ride the last bus. Every night. Count us."
+*elseif (clock >= 1080)
+  *set mara_spot "cafe_counter"
+  *set mara_area "cafe"
+  *set mara_line "Dinner rush. Grab a muffin, they're mysterious today."
+*elseif (clock >= 1050)
+  *set mara_spot "cafe_steps"
+  *set mara_area "cafe"
+  *set mara_line "Break. If the dean says the bus runs empty, who closes this place?"
+*elseif (clock >= 770)
+  *set mara_spot "cafe_counter"
+  *set mara_area "cafe"
+  *set mara_line "Back on bar. Ask me about the last bus sometime."
+*elseif (clock >= 720)
+  *set mara_spot "cafe_table"
+  *set mara_area "cafe"
+  *set mara_line "Lunch after workshop? Sit. The essay can wait ten minutes."
+*elseif (clock >= 390)
+  *set mara_spot "cafe_counter"
+  *set mara_area "cafe"
+  *set mara_line "Opening shift. Coffee's on me if you carry the milk crates."
+*else
+  *set mara_spot "east_edge"
+  *set mara_area "offscreen"
+  *set mara_line ""
+*if (clock >= 1260)
+  *set attendant_spot "west_edge"
+  *set attendant_area "offscreen"
+  *set attendant_line ""
+*elseif (clock >= 880)
+  *set attendant_spot "laundry_counter"
+  *set attendant_area "laundromat"
+  *set attendant_line "Folding is meditation. Don't tell anyone."
+*elseif (clock >= 840)
+  *set attendant_spot "bench"
+  *set attendant_area "bench"
+  *set attendant_line "Break time. Sun's out, washers can wait."
+*elseif (clock >= 660)
+  *set attendant_spot "laundry_counter"
+  *set attendant_area "laundromat"
+  *set attendant_line "You're the kid upstairs? Keep the couch noise down."
+*elseif (clock >= 600)
+  *set attendant_spot "washers"
+  *set attendant_area "laundromat"
+  *set attendant_line "Somebody washed a red hoodie with whites again."
+*elseif (clock >= 420)
+  *set attendant_spot "laundry_counter"
+  *set attendant_area "laundromat"
+  *set attendant_line "Dryer 4 eats quarters. Don't fight it. It wins."
+*else
+  *set attendant_spot "west_edge"
+  *set attendant_area "offscreen"
+  *set attendant_line ""
+*if (clock >= 1120)
+  *set jogger_spot "west_edge"
+  *set jogger_area "offscreen"
+  *set jogger_line ""
+*elseif (clock >= 1105)
+  *set jogger_spot "bench"
+  *set jogger_area "bench"
+  *set jogger_line "Stretching. Want to race to the bus stop? ...Kidding."
+*elseif (clock >= 1080)
+  *set jogger_spot "east_edge"
+  *set jogger_area "offscreen"
+  *set jogger_line ""
+*elseif (clock >= 395)
+  *set jogger_spot "west_edge"
+  *set jogger_area "offscreen"
+  *set jogger_line ""
+*elseif (clock >= 380)
+  *set jogger_spot "noodle_bar"
+  *set jogger_area "noodle_bar"
+  *set jogger_line "Can't talk. Personal best."
+*elseif (clock >= 360)
+  *set jogger_spot "east_edge"
+  *set jogger_area "offscreen"
+  *set jogger_line ""
+*else
+  *set jogger_spot "west_edge"
+  *set jogger_area "offscreen"
+  *set jogger_line ""
+*if (clock >= 1290)
+  *set neighbor_spot "landing"
+  *set neighbor_area "landing"
+  *set neighbor_line "Night shift on the landing. Best view of the last bus."
+*elseif (clock >= 1140)
+  *set neighbor_spot "bench"
+  *set neighbor_area "bench"
+  *set neighbor_line "People-watching. Mara's the only one who waves back."
+*elseif (clock >= 960)
+  *set neighbor_spot "landing"
+  *set neighbor_area "landing"
+  *set neighbor_line "Soda? I keep a cooler on the landing for emergencies."
+*elseif (clock >= 780)
+  *set neighbor_spot "noodle_bar"
+  *set neighbor_area "noodle_bar"
+  *set neighbor_line "Noodle bar lunch special. Don't tell the dean, it's 'off campus'."
+*elseif (clock >= 540)
+  *set neighbor_spot "arcade"
+  *set neighbor_area "arcade"
+  *set neighbor_line "Arcade opens at nine. High score or bust."
+*else
+  *set neighbor_spot "landing"
+  *set neighbor_area "landing"
+  *set neighbor_line "Can't sleep either? The couch is still judging us."
+*return
+
+*label expected
+*if ((clock >= 0) and (clock < 390))
+  *set exp_mara "offscreen"
+*if ((clock >= 390) and (clock < 720))
+  *set exp_mara "cafe"
+*if ((clock >= 720) and (clock < 770))
+  *set exp_mara "cafe"
+*if ((clock >= 770) and (clock < 1050))
+  *set exp_mara "cafe"
+*if ((clock >= 1050) and (clock < 1080))
+  *set exp_mara "cafe"
+*if ((clock >= 1080) and (clock < 1395))
+  *set exp_mara "cafe"
+*if ((clock >= 1395) and (clock < 1425))
+  *set exp_mara "bus_stop"
+*if ((clock >= 1425) and (clock < 1441))
+  *set exp_mara "on_bus"
+*if ((clock >= 0) and (clock < 420))
+  *set exp_attendant "offscreen"
+*if ((clock >= 420) and (clock < 600))
+  *set exp_attendant "laundromat"
+*if ((clock >= 600) and (clock < 660))
+  *set exp_attendant "laundromat"
+*if ((clock >= 660) and (clock < 840))
+  *set exp_attendant "laundromat"
+*if ((clock >= 840) and (clock < 880))
+  *set exp_attendant "bench"
+*if ((clock >= 880) and (clock < 1260))
+  *set exp_attendant "laundromat"
+*if ((clock >= 1260) and (clock < 1441))
+  *set exp_attendant "offscreen"
+*if ((clock >= 0) and (clock < 360))
+  *set exp_jogger "offscreen"
+*if ((clock >= 360) and (clock < 380))
+  *set exp_jogger "offscreen"
+*if ((clock >= 380) and (clock < 395))
+  *set exp_jogger "noodle_bar"
+*if ((clock >= 395) and (clock < 1080))
+  *set exp_jogger "offscreen"
+*if ((clock >= 1080) and (clock < 1105))
+  *set exp_jogger "offscreen"
+*if ((clock >= 1105) and (clock < 1120))
+  *set exp_jogger "bench"
+*if ((clock >= 1120) and (clock < 1441))
+  *set exp_jogger "offscreen"
+*if ((clock >= 0) and (clock < 540))
+  *set exp_neighbor "landing"
+*if ((clock >= 540) and (clock < 780))
+  *set exp_neighbor "arcade"
+*if ((clock >= 780) and (clock < 960))
+  *set exp_neighbor "noodle_bar"
+*if ((clock >= 960) and (clock < 1140))
+  *set exp_neighbor "landing"
+*if ((clock >= 1140) and (clock < 1290))
+  *set exp_neighbor "bench"
+*if ((clock >= 1290) and (clock < 1441))
+  *set exp_neighbor "landing"
+*return
+
+*label invariants
+*gosub expected
+*if (clock > 1439)
+  *bug INV:CLOCK_PAST_MIDNIGHT clock=${clock}
+*if (clock < prev_clock)
+  *bug INV:CLOCK_BACKWARDS from ${prev_clock} to ${clock}
+*set prev_clock clock
+*if ((shown_mara) and (scripted != "moving_day"))
+  *if (mara_area != location)
+    *bug INV:NPC_FOLLOWS_OR_TELEPORTS Mara shown at ${location} but the schedule says ${mara_area} at ${clock_txt}
+  *if (exp_mara != location)
+    *bug INV:NPC_OFF_SCHEDULE Mara shown at ${location} but the schedule table says ${exp_mara} at ${clock_txt}
+  *if (exp_mara != mara_area)
+    *bug INV:NPC_TABLES_DISAGREE Mara ${exp_mara} vs ${mara_area} at ${clock_txt}
+*set shown_mara false
+*if ((shown_attendant) and (scripted != "moving_day"))
+  *if (attendant_area != location)
+    *bug INV:NPC_FOLLOWS_OR_TELEPORTS Dot shown at ${location} but the schedule says ${attendant_area} at ${clock_txt}
+  *if (exp_attendant != location)
+    *bug INV:NPC_OFF_SCHEDULE Dot shown at ${location} but the schedule table says ${exp_attendant} at ${clock_txt}
+  *if (exp_attendant != attendant_area)
+    *bug INV:NPC_TABLES_DISAGREE Dot ${exp_attendant} vs ${attendant_area} at ${clock_txt}
+*set shown_attendant false
+*if ((shown_jogger) and (scripted != "moving_day"))
+  *if (jogger_area != location)
+    *bug INV:NPC_FOLLOWS_OR_TELEPORTS Rex shown at ${location} but the schedule says ${jogger_area} at ${clock_txt}
+  *if (exp_jogger != location)
+    *bug INV:NPC_OFF_SCHEDULE Rex shown at ${location} but the schedule table says ${exp_jogger} at ${clock_txt}
+  *if (exp_jogger != jogger_area)
+    *bug INV:NPC_TABLES_DISAGREE Rex ${exp_jogger} vs ${jogger_area} at ${clock_txt}
+*set shown_jogger false
+*if ((shown_neighbor) and (scripted != "moving_day"))
+  *if (neighbor_area != location)
+    *bug INV:NPC_FOLLOWS_OR_TELEPORTS Theo shown at ${location} but the schedule says ${neighbor_area} at ${clock_txt}
+  *if (exp_neighbor != location)
+    *bug INV:NPC_OFF_SCHEDULE Theo shown at ${location} but the schedule table says ${exp_neighbor} at ${clock_txt}
+  *if (exp_neighbor != neighbor_area)
+    *bug INV:NPC_TABLES_DISAGREE Theo ${exp_neighbor} vs ${neighbor_area} at ${clock_txt}
+*set shown_neighbor false
+*if ((location = "apartment") and (((((mara_area = "apartment") or (attendant_area = "apartment")) or (jogger_area = "apartment")) or (neighbor_area = "apartment"))))
+  *bug INV:NPC_IN_PRIVATE_HOME an NPC is scheduled inside Jules's apartment
+*if (((tool_used) and (not(lab_passed))))
+  *bug INV:TOOL_USED_WITHOUT_LAB the transit tool ran at ${clock_txt} before the lab was passed
+*if (tool_unlocked != lab_passed)
+  *bug INV:TOOL_UNLOCK_MISMATCH lab_passed=${lab_passed} tool_unlocked=${tool_unlocked}
+*if (((clue_found) and (not(tool_used))))
+  *bug INV:CLUE_WITHOUT_TOOL clue found but the tool never ran
+*if (((clue_found) and (not(clue_available))))
+  *bug INV:CLUE_NOT_IN_LOGS clue found but the logs had none
+*if (((rode_last_bus) and (boarded_clock >= 1425)))
+  *bug INV:BUS_BOARDED_AFTER_LAST boarded at ${boarded_clock}; the last bus leaves at 23:45
+*if ((((mara_rode) and (mara_at_board != "bus_stop")) and (mara_at_board != "on_bus")))
+  *bug INV:MARA_RODE_FROM_ELSEWHERE Mara rode the bus but was at ${mara_at_board}
+*if (((mara_rode) and (boarded_clock < 1422)))
+  *bug INV:MARA_RODE_EARLY_BUS Mara rode a bus before the last one (boarded ${boarded_clock}); she waits for the last bus
+*if (((pile_on_done) and (((first_year_standing >= 0) or (not(mara_boundary))))))
+  *bug INV:PILE_ON_WITHOUT_COST pile-on must cost first-year standing and set Mara's boundary
+*if (((mara_boundary) and (mara_bond > bond_at_boundary)))
+  *bug INV:MARA_BOUNDARY_BROKEN Mara warmed up (bond ${mara_bond}) while her boundary was up
+*if (((rode_last_bus) and (not(boarded_bus_here))))
+  *bug INV:BUS_BOARDED_NO_BUS boarded at ${boarded_clock} with no bus at the stop
+*if (((bus_here) and (clock >= 1425)))
+  *bug INV:BUS_PAST_LAST_SERVICE a bus is at the stop at ${clock_txt}
+*if (((first_fall = "secondary") and (athletic_at_fall < 60)))
+  *bug INV:FIRST_FALL_NOT_ATHLETIC a secondary character took the fall but athletic was ${athletic_at_fall}
+*if (((first_fall = "secondary") and (fall_witness_area != "landing")))
+  *bug INV:FIRST_FALL_NO_WITNESS the fall character was not at the landing by schedule
+*if (((last_target_tier = "down") or (punch_down_count > 0)))
+  *bug INV:PUNCH_DOWN a punch landed on ${punch_target} (tier ${last_target_tier})
+*if (((((((punch_target = "first_year") or (punch_target = "mara")) or (punch_target = "attendant")) or (punch_target = "jogger")) or (punch_target = "neighbor")) or (punch_target = "bus_driver")))
+  *bug INV:PUNCH_ON_BYSTANDER target ${punch_target} is a bystander
+*return

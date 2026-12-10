@@ -1,0 +1,256 @@
+[gd_scene load_steps=23 format=3]
+
+[ext_resource type="Script" path="res://world_build/world_build_chunk.gd" id="1_wb"]
+
+[ext_resource type="Script" path="res://world_build/world_build_multimesh.gd" id="2_wb"]
+
+[ext_resource type="PackedScene" path="res://world_build/assets/props/gull/gull.glb" id="3_wb"]
+
+[sub_resource type="PlaneMesh" id="wb_1"]
+size = Vector2(40, 9)
+
+[sub_resource type="StandardMaterial3D" id="wb_2"]
+albedo_color = Color(0.498039, 0.905882, 0.878431, 1)
+
+[sub_resource type="PlaneMesh" id="wb_3"]
+size = Vector2(40, 6)
+
+[sub_resource type="StandardMaterial3D" id="wb_4"]
+albedo_color = Color(0.333333, 0.333333, 0.372549, 1)
+
+[sub_resource type="PlaneMesh" id="wb_5"]
+size = Vector2(40, 5)
+
+[sub_resource type="PlaneMesh" id="wb_6"]
+size = Vector2(40, 20)
+
+[sub_resource type="StandardMaterial3D" id="wb_7"]
+albedo_color = Color(0.239216, 0.560784, 0.819608, 1)
+
+[sub_resource type="PlaneMesh" id="wb_8"]
+size = Vector2(6, 17)
+
+[sub_resource type="StandardMaterial3D" id="wb_9"]
+albedo_color = Color(0.909804, 0.85098, 0.690196, 1)
+
+[sub_resource type="Curve3D" id="wb_10"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 60, 0.05, 40, 0, 0, 0, 0, 0, 0, 60, 0.05, 52),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[sub_resource type="BoxMesh" id="wb_11"]
+size = Vector3(12, 0.04, 6)
+
+[sub_resource type="StandardMaterial3D" id="wb_12"]
+albedo_color = Color(0.27451, 0.27451, 0.309804, 1)
+
+[sub_resource type="Curve3D" id="wb_13"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 40, 0.05, 52, 0, 0, 0, 0, 0, 0, 80, 0.05, 52),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[sub_resource type="BoxMesh" id="wb_14"]
+size = Vector3(40, 0.04, 6)
+
+[sub_resource type="Curve3D" id="wb_15"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 60, 0.05, 55, 0, 0, 0, 0, 0, 0, 60, 0.05, 75),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[sub_resource type="BoxMesh" id="wb_16"]
+size = Vector3(20, 0.04, 4)
+
+[sub_resource type="StandardMaterial3D" id="wb_17"]
+albedo_color = Color(0.882353, 0.803922, 0.627451, 1)
+
+[sub_resource type="CylinderMesh" id="wb_18"]
+top_radius = 0.2
+bottom_radius = 0.2
+height = 4.5
+
+[sub_resource type="StandardMaterial3D" id="wb_19"]
+albedo_color = Color(1, 0.8, 0.25098, 1)
+
+[node name="WB_r1_1" type="Node3D"]
+script = ExtResource("1_wb")
+metadata/wb_region = "r1_1"
+metadata/wb_ops_hash = "d4d122cf602fe793a07536519924c6cc92de313bf4bb6e48e6db5f45e3c3887a"
+metadata/wb_head_seq = 14
+
+[node name="Zones" type="Node3D" parent="."]
+
+[node name="Paths" type="Node3D" parent="."]
+
+[node name="Entities" type="Node3D" parent="."]
+
+[node name="MultiMeshes" type="Node3D" parent="."]
+
+[node name="NPCSpawns" type="Node3D" parent="."]
+
+[node name="z-r1_1-1" type="MeshInstance3D" parent="Zones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 0.01, 44.5)
+mesh = SubResource("wb_1")
+material_override = SubResource("wb_2")
+visibility_range_begin = 0
+visibility_range_end = 500
+visibility_range_end_margin = 50
+visibility_range_fade_mode = 0
+metadata/wb_zone = "waterfront"
+
+[node name="z-r1_1-2" type="MeshInstance3D" parent="Zones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 0.012, 52)
+mesh = SubResource("wb_3")
+material_override = SubResource("wb_4")
+visibility_range_begin = 0
+visibility_range_end = 500
+visibility_range_end_margin = 50
+visibility_range_fade_mode = 0
+metadata/wb_zone = "road"
+
+[node name="z-r1_1-3" type="MeshInstance3D" parent="Zones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 0.014, 57.5)
+mesh = SubResource("wb_5")
+material_override = SubResource("wb_2")
+visibility_range_begin = 0
+visibility_range_end = 500
+visibility_range_end_margin = 50
+visibility_range_fade_mode = 0
+metadata/wb_zone = "waterfront"
+
+[node name="z-r1_1-4" type="MeshInstance3D" parent="Zones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 0.016, 70)
+mesh = SubResource("wb_6")
+material_override = SubResource("wb_7")
+visibility_range_begin = 0
+visibility_range_end = 500
+visibility_range_end_margin = 50
+visibility_range_fade_mode = 0
+metadata/wb_zone = "water"
+
+[node name="z-r1_1-5" type="MeshInstance3D" parent="Zones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 0.018, 68.5)
+mesh = SubResource("wb_8")
+material_override = SubResource("wb_9")
+visibility_range_begin = 0
+visibility_range_end = 500
+visibility_range_end_margin = 50
+visibility_range_fade_mode = 0
+metadata/wb_zone = "plaza"
+
+[node name="dock_rd_s" type="Path3D" parent="Paths"]
+curve = SubResource("wb_10")
+metadata/wb_kind = "road"
+metadata/wb_width = 6
+
+[node name="seg0" type="MeshInstance3D" parent="Paths/dock_rd_s"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 60, 0.03, 46)
+mesh = SubResource("wb_11")
+material_override = SubResource("wb_12")
+visibility_range_begin = 0
+visibility_range_end = 300
+visibility_range_end_margin = 30
+visibility_range_fade_mode = 0
+
+[node name="shore_dr_m" type="Path3D" parent="Paths"]
+curve = SubResource("wb_13")
+metadata/wb_kind = "road"
+metadata/wb_width = 6
+
+[node name="seg0" type="MeshInstance3D" parent="Paths/shore_dr_m"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 0.03, 52)
+mesh = SubResource("wb_14")
+material_override = SubResource("wb_12")
+visibility_range_begin = 0
+visibility_range_end = 300
+visibility_range_end_margin = 30
+visibility_range_fade_mode = 0
+
+[node name="pier_walk" type="Path3D" parent="Paths"]
+curve = SubResource("wb_15")
+metadata/wb_kind = "footpath"
+metadata/wb_width = 4
+
+[node name="seg0" type="MeshInstance3D" parent="Paths/pier_walk"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 60, 0.03, 65)
+mesh = SubResource("wb_16")
+material_override = SubResource("wb_17")
+visibility_range_begin = 0
+visibility_range_end = 300
+visibility_range_end_margin = 30
+visibility_range_fade_mode = 0
+
+[node name="e-r1_1-10" parent="Entities" instance=ExtResource("3_wb")]
+transform = Transform3D(-0.939693, 0, -0.34202, 0, 1, 0, 0.34202, 0, -0.939693, 61.8, 0, 66)
+metadata/wb_id = "e-r1_1-10"
+metadata/wb_asset = "props/gull/gull.glb"
+metadata/wb_tags = "nature,gull"
+metadata/wb_vis_begin = 0
+metadata/wb_vis_end = 220
+metadata/wb_vis_end_margin = 30
+metadata/wb_vis_fade_mode = 0
+
+[node name="e-r1_1-11" type="Node3D" parent="Entities"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 57.5, 0, 62)
+metadata/wb_id = "e-r1_1-11"
+metadata/wb_asset = "builtin:lamp"
+metadata/wb_tags = "lamp,street"
+metadata/wb_vis_begin = 0
+metadata/wb_vis_end = 120
+metadata/wb_vis_end_margin = 15
+metadata/wb_vis_fade_mode = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Entities/e-r1_1-11"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 0)
+mesh = SubResource("wb_18")
+material_override = SubResource("wb_19")
+visibility_range_begin = 0
+visibility_range_end = 120
+visibility_range_end_margin = 15
+visibility_range_fade_mode = 0
+
+[node name="e-r1_1-12" type="Node3D" parent="Entities"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62.5, 0, 74)
+metadata/wb_id = "e-r1_1-12"
+metadata/wb_asset = "builtin:lamp"
+metadata/wb_tags = "lamp,street"
+metadata/wb_vis_begin = 0
+metadata/wb_vis_end = 120
+metadata/wb_vis_end_margin = 15
+metadata/wb_vis_fade_mode = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Entities/e-r1_1-12"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 0)
+mesh = SubResource("wb_18")
+material_override = SubResource("wb_19")
+visibility_range_begin = 0
+visibility_range_end = 120
+visibility_range_end_margin = 15
+visibility_range_fade_mode = 0
+
+[node name="e-r1_1-9" parent="Entities" instance=ExtResource("3_wb")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 58.2, 0, 70)
+metadata/wb_id = "e-r1_1-9"
+metadata/wb_asset = "props/gull/gull.glb"
+metadata/wb_tags = "nature,gull"
+metadata/wb_vis_begin = 0
+metadata/wb_vis_end = 220
+metadata/wb_vis_end_margin = 30
+metadata/wb_vis_fade_mode = 0
+
+[node name="n-r1_1-13" type="Marker3D" parent="NPCSpawns" groups=["wb_npc_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61, 0, 72)
+metadata/wb_archetype = "neighbor.ferry_worker"
+metadata/wb_count = 1
+metadata/wb_tags = ""
+
+[node name="n-r1_1-14" type="Marker3D" parent="NPCSpawns" groups=["wb_npc_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59, 0, 64)
+metadata/wb_archetype = "jogger.pier"
+metadata/wb_count = 1
+metadata/wb_tags = ""

@@ -1,0 +1,38 @@
+{
+  "name": "controls_regression",
+  "new_tool": true,
+  "description": "Scripted-input controls regression (walk, sprint, interact, camera) through real input events. Headless, fixed 60 Hz physics, seeded; runs Godot twice and requires identical traces. Exit 0 pass, 1 regression, 2 bad input. Reports: {root}/tests/controls_regression/out/report.md + report.json. Needs the shared tool /workspace/shared-tools/controls_regression. Do not run while Gamer Grok is mid-edit (see tests/controls_regression/README.md: run it against a copy).",
+  "done_marker": "CONTROLS_DONE",
+  "steps": [
+    {
+      "type": "mkdir",
+      "id": "out_dir",
+      "path": "{root}/tests/controls_regression/out"
+    },
+    {
+      "type": "command",
+      "id": "controls_regression",
+      "announce": "controls_regression start {time} load {loadavg}",
+      "argv": [
+        "python3",
+        "/workspace/shared-tools/controls_regression/controls_regression.py",
+        "run",
+        "{root}/tests/controls_regression/hbt_controls.json",
+        "--project",
+        "{project}",
+        "--baseline",
+        "{root}/tests/controls_regression/baseline.json",
+        "--out-dir",
+        "{root}/tests/controls_regression/out",
+        "--runs",
+        "2",
+        "--timeout",
+        "600"
+      ],
+      "cwd": "{root}",
+      "tail": 40,
+      "timeout": 1500,
+      "announce_exit": "controls_regression exit {rc}"
+    }
+  ]
+}

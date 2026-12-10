@@ -1,0 +1,40 @@
+{
+  "description": "v7 stills: before (no props) then after",
+  "original": "gamer_grok_tools/v7_shots.sh",
+  "done_marker": "V7SHOTS_DONE",
+  "defaults": {
+    "xvfb": true,
+    "lavapipe": true,
+    "rendering_driver": "vulkan",
+    "scene": "res://scenes/main.tscn",
+    "resolution": "1280x720",
+    "type": "godot_run",
+    "timeout": 1500,
+    "filter": "saved|SCRIPT|ERROR: [^5]"
+  },
+  "steps": [
+    {
+      "id": "before",
+      "announce": "before start {time} load {loadavg}",
+      "game_args": [
+        "--shots_v7",
+        "--no-props",
+        "--before",
+        "--shots_base=134",
+        "--quality=medium"
+      ],
+      "head": 20
+    },
+    {
+      "id": "after",
+      "announce": "after start {time}",
+      "game_args": [
+        "--shots_v7",
+        "--shots_base=138",
+        "--quality=medium"
+      ],
+      "head": 30
+    }
+  ],
+  "name": "v7_shots"
+}

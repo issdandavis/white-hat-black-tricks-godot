@@ -1,0 +1,2996 @@
+{
+ "bindings": {
+  "cam_down": [
+   "Down"
+  ],
+  "cam_left": [
+   "Left"
+  ],
+  "cam_right": [
+   "Right"
+  ],
+  "cam_up": [
+   "Up"
+  ],
+  "interact": [
+   "E"
+  ],
+  "jump": [
+   "Space"
+  ],
+  "low_cam": [
+   "C"
+  ],
+  "move_back": [
+   "S"
+  ],
+  "move_forward": [
+   "W"
+  ],
+  "move_left": [
+   "A"
+  ],
+  "move_right": [
+   "D"
+  ],
+  "run": [
+   "Shift"
+  ]
+ },
+ "boot_ticks": 120,
+ "description": "White Hat, Black Tricks: walk, sprint, interact and camera controls through real input events.",
+ "format": "controls-regression/1",
+ "game_args": [
+  "--day1",
+  "--no-cutscene"
+ ],
+ "main_scene": "res://scenes/main.tscn",
+ "name": "hbt_controls",
+ "physics_hz": 60,
+ "probes": {
+  "cam": {
+   "expr": "camera.global_position",
+   "node": "$player"
+  },
+  "cam_current": {
+   "expr": "camera.current",
+   "node": "$player"
+  },
+  "focus": {
+   "expr": "_focus",
+   "node": "."
+  },
+  "frozen": {
+   "expr": "frozen",
+   "node": "$player"
+  },
+  "gait": {
+   "expr": "gait",
+   "node": "$player"
+  },
+  "hint": {
+   "expr": "hud_hint.text",
+   "node": ".",
+   "volatile": true
+  },
+  "low_cam": {
+   "expr": "low_cam",
+   "node": "$player"
+  },
+  "on_floor": {
+   "expr": "is_on_floor()",
+   "node": "$player"
+  },
+  "pitch": {
+   "expr": "pitch",
+   "node": "$player"
+  },
+  "pos": {
+   "expr": "global_position",
+   "node": "$player"
+  },
+  "seated": {
+   "expr": "seated",
+   "node": "$player"
+  },
+  "skid_t": {
+   "expr": "skid_t",
+   "node": "$player"
+  },
+  "spring_len": {
+   "expr": "spring.spring_length",
+   "node": "$player"
+  },
+  "talk": {
+   "expr": "hud_talk.text",
+   "node": "."
+  },
+  "talking": {
+   "expr": "hud_talk.text.length()",
+   "node": "."
+  },
+  "term_open": {
+   "expr": "terminal.is_open",
+   "node": "."
+  },
+  "vel": {
+   "expr": "velocity",
+   "node": "$player"
+  },
+  "yaw": {
+   "expr": "yaw",
+   "node": "$player"
+  }
+ },
+ "scenarios": [
+  {
+   "control": "walk",
+   "duration": 2.8,
+   "duration_ticks": 168,
+   "id": "walk_forward",
+   "pre_ticks": 3,
+   "setup": [
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "frozen",
+     "value": false
+    },
+    {
+     "args": [
+      ""
+     ],
+     "method": "set_gait",
+     "node": "$player",
+     "op": "call"
+    },
+    {
+     "args": [
+      {
+       "v3": [
+        -30.0,
+        0.1,
+        -1.5
+       ]
+      }
+     ],
+     "method": "stand_up",
+     "node": "$player",
+     "op": "call"
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "velocity",
+     "value": {
+      "v3": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "yaw",
+     "value": 0.0
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "pitch",
+     "value": -0.35
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "model.rotation",
+     "value": {
+      "v3": [
+       0,
+       3.141592653589793,
+       0
+      ]
+     }
+    }
+   ],
+   "timeline": [
+    {
+     "key": "W",
+     "op": "key",
+     "pressed": true,
+     "tick": 12
+    },
+    {
+     "key": "W",
+     "op": "key",
+     "pressed": false,
+     "tick": 132
+    }
+   ]
+  },
+  {
+   "control": "walk",
+   "duration": 2.8,
+   "duration_ticks": 168,
+   "id": "walk_back",
+   "pre_ticks": 3,
+   "setup": [
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "frozen",
+     "value": false
+    },
+    {
+     "args": [
+      ""
+     ],
+     "method": "set_gait",
+     "node": "$player",
+     "op": "call"
+    },
+    {
+     "args": [
+      {
+       "v3": [
+        -30.0,
+        0.1,
+        -1.5
+       ]
+      }
+     ],
+     "method": "stand_up",
+     "node": "$player",
+     "op": "call"
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "velocity",
+     "value": {
+      "v3": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "yaw",
+     "value": 0.0
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "pitch",
+     "value": -0.35
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "model.rotation",
+     "value": {
+      "v3": [
+       0,
+       0.0,
+       0
+      ]
+     }
+    }
+   ],
+   "timeline": [
+    {
+     "key": "S",
+     "op": "key",
+     "pressed": true,
+     "tick": 12
+    },
+    {
+     "key": "S",
+     "op": "key",
+     "pressed": false,
+     "tick": 132
+    }
+   ]
+  },
+  {
+   "control": "walk",
+   "duration": 2.8,
+   "duration_ticks": 168,
+   "id": "walk_left",
+   "pre_ticks": 3,
+   "setup": [
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "frozen",
+     "value": false
+    },
+    {
+     "args": [
+      ""
+     ],
+     "method": "set_gait",
+     "node": "$player",
+     "op": "call"
+    },
+    {
+     "args": [
+      {
+       "v3": [
+        -30.0,
+        0.1,
+        -1.5
+       ]
+      }
+     ],
+     "method": "stand_up",
+     "node": "$player",
+     "op": "call"
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "velocity",
+     "value": {
+      "v3": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "yaw",
+     "value": 0.0
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "pitch",
+     "value": -0.35
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "model.rotation",
+     "value": {
+      "v3": [
+       0,
+       -1.5707963267948966,
+       0
+      ]
+     }
+    }
+   ],
+   "timeline": [
+    {
+     "key": "A",
+     "op": "key",
+     "pressed": true,
+     "tick": 12
+    },
+    {
+     "key": "A",
+     "op": "key",
+     "pressed": false,
+     "tick": 132
+    }
+   ]
+  },
+  {
+   "control": "walk",
+   "duration": 2.8,
+   "duration_ticks": 168,
+   "id": "walk_right",
+   "pre_ticks": 3,
+   "setup": [
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "frozen",
+     "value": false
+    },
+    {
+     "args": [
+      ""
+     ],
+     "method": "set_gait",
+     "node": "$player",
+     "op": "call"
+    },
+    {
+     "args": [
+      {
+       "v3": [
+        -30.0,
+        0.1,
+        -1.5
+       ]
+      }
+     ],
+     "method": "stand_up",
+     "node": "$player",
+     "op": "call"
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "velocity",
+     "value": {
+      "v3": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "yaw",
+     "value": 0.0
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "pitch",
+     "value": -0.35
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "model.rotation",
+     "value": {
+      "v3": [
+       0,
+       1.5707963267948966,
+       0
+      ]
+     }
+    }
+   ],
+   "timeline": [
+    {
+     "key": "D",
+     "op": "key",
+     "pressed": true,
+     "tick": 12
+    },
+    {
+     "key": "D",
+     "op": "key",
+     "pressed": false,
+     "tick": 132
+    }
+   ]
+  },
+  {
+   "control": "walk",
+   "duration": 2.8,
+   "duration_ticks": 168,
+   "id": "walk_camera_relative",
+   "pre_ticks": 3,
+   "setup": [
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "frozen",
+     "value": false
+    },
+    {
+     "args": [
+      ""
+     ],
+     "method": "set_gait",
+     "node": "$player",
+     "op": "call"
+    },
+    {
+     "args": [
+      {
+       "v3": [
+        -30.0,
+        0.1,
+        -1.5
+       ]
+      }
+     ],
+     "method": "stand_up",
+     "node": "$player",
+     "op": "call"
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "velocity",
+     "value": {
+      "v3": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "yaw",
+     "value": -1.5707963267948966
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "pitch",
+     "value": -0.35
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "model.rotation",
+     "value": {
+      "v3": [
+       0,
+       1.5707963267948966,
+       0
+      ]
+     }
+    }
+   ],
+   "timeline": [
+    {
+     "key": "W",
+     "op": "key",
+     "pressed": true,
+     "tick": 12
+    },
+    {
+     "key": "W",
+     "op": "key",
+     "pressed": false,
+     "tick": 132
+    }
+   ]
+  },
+  {
+   "control": "walk",
+   "duration": 2.8,
+   "duration_ticks": 168,
+   "id": "walk_diagonal",
+   "pre_ticks": 3,
+   "setup": [
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "frozen",
+     "value": false
+    },
+    {
+     "args": [
+      ""
+     ],
+     "method": "set_gait",
+     "node": "$player",
+     "op": "call"
+    },
+    {
+     "args": [
+      {
+       "v3": [
+        -30.0,
+        0.1,
+        -1.5
+       ]
+      }
+     ],
+     "method": "stand_up",
+     "node": "$player",
+     "op": "call"
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "velocity",
+     "value": {
+      "v3": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "yaw",
+     "value": 0.0
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "pitch",
+     "value": -0.35
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "model.rotation",
+     "value": {
+      "v3": [
+       0,
+       2.356194490192345,
+       0
+      ]
+     }
+    }
+   ],
+   "timeline": [
+    {
+     "key": "W",
+     "op": "key",
+     "pressed": true,
+     "tick": 12
+    },
+    {
+     "key": "D",
+     "op": "key",
+     "pressed": true,
+     "tick": 12
+    },
+    {
+     "key": "W",
+     "op": "key",
+     "pressed": false,
+     "tick": 132
+    },
+    {
+     "key": "D",
+     "op": "key",
+     "pressed": false,
+     "tick": 132
+    }
+   ]
+  },
+  {
+   "control": "walk",
+   "duration": 2.5,
+   "duration_ticks": 150,
+   "id": "walk_turn_in_place",
+   "pre_ticks": 3,
+   "setup": [
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "frozen",
+     "value": false
+    },
+    {
+     "args": [
+      ""
+     ],
+     "method": "set_gait",
+     "node": "$player",
+     "op": "call"
+    },
+    {
+     "args": [
+      {
+       "v3": [
+        -30.0,
+        0.1,
+        -1.5
+       ]
+      }
+     ],
+     "method": "stand_up",
+     "node": "$player",
+     "op": "call"
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "velocity",
+     "value": {
+      "v3": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "yaw",
+     "value": 0.0
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "pitch",
+     "value": -0.35
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "model.rotation",
+     "value": {
+      "v3": [
+       0,
+       0.0,
+       0
+      ]
+     }
+    }
+   ],
+   "timeline": [
+    {
+     "key": "D",
+     "op": "key",
+     "pressed": true,
+     "tick": 12
+    },
+    {
+     "key": "D",
+     "op": "key",
+     "pressed": false,
+     "tick": 132
+    }
+   ]
+  },
+  {
+   "control": "walk",
+   "duration": 1.5,
+   "duration_ticks": 90,
+   "id": "walk_ignored_when_frozen",
+   "pre_ticks": 3,
+   "setup": [
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "frozen",
+     "value": false
+    },
+    {
+     "args": [
+      ""
+     ],
+     "method": "set_gait",
+     "node": "$player",
+     "op": "call"
+    },
+    {
+     "args": [
+      {
+       "v3": [
+        -30.0,
+        0.1,
+        -1.5
+       ]
+      }
+     ],
+     "method": "stand_up",
+     "node": "$player",
+     "op": "call"
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "velocity",
+     "value": {
+      "v3": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "yaw",
+     "value": 0.0
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "pitch",
+     "value": -0.35
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "model.rotation",
+     "value": {
+      "v3": [
+       0,
+       1.5707963267948966,
+       0
+      ]
+     }
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "frozen",
+     "value": true
+    }
+   ],
+   "teardown": [
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "frozen",
+     "value": false
+    }
+   ],
+   "timeline": [
+    {
+     "key": "D",
+     "op": "key",
+     "pressed": true,
+     "tick": 12
+    },
+    {
+     "key": "D",
+     "op": "key",
+     "pressed": false,
+     "tick": 72
+    }
+   ]
+  },
+  {
+   "control": "sprint",
+   "duration": 3.0,
+   "duration_ticks": 180,
+   "id": "jog_hold_run",
+   "pre_ticks": 3,
+   "setup": [
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "frozen",
+     "value": false
+    },
+    {
+     "args": [
+      ""
+     ],
+     "method": "set_gait",
+     "node": "$player",
+     "op": "call"
+    },
+    {
+     "args": [
+      {
+       "v3": [
+        -30.0,
+        0.1,
+        -1.5
+       ]
+      }
+     ],
+     "method": "stand_up",
+     "node": "$player",
+     "op": "call"
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "velocity",
+     "value": {
+      "v3": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "yaw",
+     "value": 0.0
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "pitch",
+     "value": -0.35
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "model.rotation",
+     "value": {
+      "v3": [
+       0,
+       1.5707963267948966,
+       0
+      ]
+     }
+    }
+   ],
+   "timeline": [
+    {
+     "key": "Shift",
+     "op": "key",
+     "pressed": true,
+     "tick": 12
+    },
+    {
+     "key": "D",
+     "op": "key",
+     "pressed": true,
+     "tick": 12
+    },
+    {
+     "key": "D",
+     "op": "key",
+     "pressed": false,
+     "tick": 132
+    },
+    {
+     "key": "Shift",
+     "op": "key",
+     "pressed": false,
+     "tick": 132
+    }
+   ]
+  },
+  {
+   "control": "sprint",
+   "duration": 5.0,
+   "duration_ticks": 300,
+   "id": "sprint_double_tap",
+   "pre_ticks": 3,
+   "setup": [
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "frozen",
+     "value": false
+    },
+    {
+     "args": [
+      ""
+     ],
+     "method": "set_gait",
+     "node": "$player",
+     "op": "call"
+    },
+    {
+     "args": [
+      {
+       "v3": [
+        -30.0,
+        0.1,
+        -1.5
+       ]
+      }
+     ],
+     "method": "stand_up",
+     "node": "$player",
+     "op": "call"
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "velocity",
+     "value": {
+      "v3": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "yaw",
+     "value": 0.0
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "pitch",
+     "value": -0.35
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "model.rotation",
+     "value": {
+      "v3": [
+       0,
+       1.5707963267948966,
+       0
+      ]
+     }
+    }
+   ],
+   "timeline": [
+    {
+     "key": "Shift",
+     "op": "key",
+     "pressed": true,
+     "tick": 12
+    },
+    {
+     "key": "Shift",
+     "op": "key",
+     "pressed": false,
+     "tick": 18
+    },
+    {
+     "key": "Shift",
+     "op": "key",
+     "pressed": true,
+     "tick": 24
+    },
+    {
+     "key": "D",
+     "op": "key",
+     "pressed": true,
+     "tick": 24
+    },
+    {
+     "key": "D",
+     "op": "key",
+     "pressed": false,
+     "tick": 180
+    },
+    {
+     "key": "Shift",
+     "op": "key",
+     "pressed": false,
+     "tick": 180
+    }
+   ]
+  },
+  {
+   "control": "sprint",
+   "duration": 3.0,
+   "duration_ticks": 180,
+   "id": "sprint_slow_second_tap",
+   "pre_ticks": 3,
+   "setup": [
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "frozen",
+     "value": false
+    },
+    {
+     "args": [
+      ""
+     ],
+     "method": "set_gait",
+     "node": "$player",
+     "op": "call"
+    },
+    {
+     "args": [
+      {
+       "v3": [
+        -30.0,
+        0.1,
+        -1.5
+       ]
+      }
+     ],
+     "method": "stand_up",
+     "node": "$player",
+     "op": "call"
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "velocity",
+     "value": {
+      "v3": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "yaw",
+     "value": 0.0
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "pitch",
+     "value": -0.35
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "model.rotation",
+     "value": {
+      "v3": [
+       0,
+       1.5707963267948966,
+       0
+      ]
+     }
+    }
+   ],
+   "timeline": [
+    {
+     "key": "Shift",
+     "op": "key",
+     "pressed": true,
+     "tick": 12
+    },
+    {
+     "key": "Shift",
+     "op": "key",
+     "pressed": false,
+     "tick": 18
+    },
+    {
+     "key": "Shift",
+     "op": "key",
+     "pressed": true,
+     "tick": 54
+    },
+    {
+     "key": "D",
+     "op": "key",
+     "pressed": true,
+     "tick": 54
+    },
+    {
+     "key": "D",
+     "op": "key",
+     "pressed": false,
+     "tick": 150
+    },
+    {
+     "key": "Shift",
+     "op": "key",
+     "pressed": false,
+     "tick": 150
+    }
+   ]
+  },
+  {
+   "control": "interact",
+   "duration": 2.5,
+   "duration_ticks": 150,
+   "id": "interact_pc",
+   "pre_ticks": 3,
+   "setup": [
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "frozen",
+     "value": false
+    },
+    {
+     "args": [
+      ""
+     ],
+     "method": "set_gait",
+     "node": "$player",
+     "op": "call"
+    },
+    {
+     "args": [
+      {
+       "v3": [
+        -4.6,
+        3.6,
+        -11.7
+       ]
+      }
+     ],
+     "method": "stand_up",
+     "node": "$player",
+     "op": "call"
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "velocity",
+     "value": {
+      "v3": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   ],
+   "teardown": [
+    {
+     "method": "close",
+     "node": "$terminal",
+     "op": "call"
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "frozen",
+     "value": false
+    }
+   ],
+   "timeline": [
+    {
+     "key": "E",
+     "op": "key",
+     "pressed": true,
+     "tick": 30
+    },
+    {
+     "key": "E",
+     "op": "key",
+     "pressed": false,
+     "tick": 36
+    },
+    {
+     "key": "Escape",
+     "op": "key",
+     "pressed": true,
+     "tick": 90
+    },
+    {
+     "key": "Escape",
+     "op": "key",
+     "pressed": false,
+     "tick": 96
+    }
+   ]
+  },
+  {
+   "control": "interact",
+   "duration": 1.5,
+   "duration_ticks": 90,
+   "id": "interact_talk_npc",
+   "pre_ticks": 3,
+   "setup": [
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "frozen",
+     "value": false
+    },
+    {
+     "args": [
+      ""
+     ],
+     "method": "set_gait",
+     "node": "$player",
+     "op": "call"
+    },
+    {
+     "args": [
+      {
+       "add": {
+        "v3": [
+         1.0,
+         0.1,
+         0.0
+        ]
+       },
+       "from": {
+        "expr": "town_npcs[2].global_position",
+        "node": "."
+       }
+      }
+     ],
+     "method": "stand_up",
+     "node": "$player",
+     "op": "call"
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "velocity",
+     "value": {
+      "v3": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   ],
+   "timeline": [
+    {
+     "key": "E",
+     "op": "key",
+     "pressed": true,
+     "tick": 30
+    },
+    {
+     "key": "E",
+     "op": "key",
+     "pressed": false,
+     "tick": 36
+    }
+   ]
+  },
+  {
+   "control": "interact",
+   "duration": 1.5,
+   "duration_ticks": 90,
+   "id": "interact_nothing_nearby",
+   "pre_ticks": 3,
+   "setup": [
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "frozen",
+     "value": false
+    },
+    {
+     "args": [
+      ""
+     ],
+     "method": "set_gait",
+     "node": "$player",
+     "op": "call"
+    },
+    {
+     "args": [
+      {
+       "v3": [
+        -30.0,
+        0.1,
+        -1.5
+       ]
+      }
+     ],
+     "method": "stand_up",
+     "node": "$player",
+     "op": "call"
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "velocity",
+     "value": {
+      "v3": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "yaw",
+     "value": 0.0
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "pitch",
+     "value": -0.35
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "model.rotation",
+     "value": {
+      "v3": [
+       0,
+       0.0,
+       0
+      ]
+     }
+    }
+   ],
+   "timeline": [
+    {
+     "key": "E",
+     "op": "key",
+     "pressed": true,
+     "tick": 18
+    },
+    {
+     "key": "E",
+     "op": "key",
+     "pressed": false,
+     "tick": 24
+    }
+   ]
+  },
+  {
+   "control": "camera",
+   "duration": 1.5,
+   "duration_ticks": 90,
+   "id": "camera_rig_idle",
+   "pre_ticks": 3,
+   "setup": [
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "frozen",
+     "value": false
+    },
+    {
+     "args": [
+      ""
+     ],
+     "method": "set_gait",
+     "node": "$player",
+     "op": "call"
+    },
+    {
+     "args": [
+      {
+       "v3": [
+        -30.0,
+        0.1,
+        -1.5
+       ]
+      }
+     ],
+     "method": "stand_up",
+     "node": "$player",
+     "op": "call"
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "velocity",
+     "value": {
+      "v3": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "yaw",
+     "value": 0.0
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "pitch",
+     "value": -0.35
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "model.rotation",
+     "value": {
+      "v3": [
+       0,
+       0.0,
+       0
+      ]
+     }
+    }
+   ],
+   "timeline": []
+  },
+  {
+   "control": "camera",
+   "duration": 1.5,
+   "duration_ticks": 90,
+   "id": "camera_rig_yawed",
+   "pre_ticks": 3,
+   "setup": [
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "frozen",
+     "value": false
+    },
+    {
+     "args": [
+      ""
+     ],
+     "method": "set_gait",
+     "node": "$player",
+     "op": "call"
+    },
+    {
+     "args": [
+      {
+       "v3": [
+        -30.0,
+        0.1,
+        -1.5
+       ]
+      }
+     ],
+     "method": "stand_up",
+     "node": "$player",
+     "op": "call"
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "velocity",
+     "value": {
+      "v3": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "yaw",
+     "value": 2.0
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "pitch",
+     "value": -0.35
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "model.rotation",
+     "value": {
+      "v3": [
+       0,
+       0.0,
+       0
+      ]
+     }
+    }
+   ],
+   "timeline": []
+  },
+  {
+   "control": "camera",
+   "duration": 2.0,
+   "duration_ticks": 120,
+   "id": "camera_right_stick",
+   "pre_ticks": 3,
+   "setup": [
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "frozen",
+     "value": false
+    },
+    {
+     "args": [
+      ""
+     ],
+     "method": "set_gait",
+     "node": "$player",
+     "op": "call"
+    },
+    {
+     "args": [
+      {
+       "v3": [
+        -30.0,
+        0.1,
+        -1.5
+       ]
+      }
+     ],
+     "method": "stand_up",
+     "node": "$player",
+     "op": "call"
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "velocity",
+     "value": {
+      "v3": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "yaw",
+     "value": 0.0
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "pitch",
+     "value": -0.35
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "model.rotation",
+     "value": {
+      "v3": [
+       0,
+       0.0,
+       0
+      ]
+     }
+    }
+   ],
+   "timeline": [
+    {
+     "axis": "right_x",
+     "op": "joy_axis",
+     "tick": 12,
+     "value": 1.0
+    },
+    {
+     "axis": "right_x",
+     "op": "joy_axis",
+     "tick": 72,
+     "value": 0.0
+    }
+   ]
+  },
+  {
+   "control": "camera",
+   "duration": 2.0,
+   "duration_ticks": 120,
+   "id": "camera_right_stick_half",
+   "pre_ticks": 3,
+   "setup": [
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "frozen",
+     "value": false
+    },
+    {
+     "args": [
+      ""
+     ],
+     "method": "set_gait",
+     "node": "$player",
+     "op": "call"
+    },
+    {
+     "args": [
+      {
+       "v3": [
+        -30.0,
+        0.1,
+        -1.5
+       ]
+      }
+     ],
+     "method": "stand_up",
+     "node": "$player",
+     "op": "call"
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "velocity",
+     "value": {
+      "v3": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "yaw",
+     "value": 0.0
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "pitch",
+     "value": -0.35
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "model.rotation",
+     "value": {
+      "v3": [
+       0,
+       0.0,
+       0
+      ]
+     }
+    }
+   ],
+   "timeline": [
+    {
+     "axis": "right_x",
+     "op": "joy_axis",
+     "tick": 12,
+     "value": 0.625
+    },
+    {
+     "axis": "right_x",
+     "op": "joy_axis",
+     "tick": 72,
+     "value": 0.0
+    }
+   ]
+  },
+  {
+   "control": "camera",
+   "duration": 3.0,
+   "duration_ticks": 180,
+   "id": "camera_arrow_keys",
+   "pre_ticks": 3,
+   "setup": [
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "frozen",
+     "value": false
+    },
+    {
+     "args": [
+      ""
+     ],
+     "method": "set_gait",
+     "node": "$player",
+     "op": "call"
+    },
+    {
+     "args": [
+      {
+       "v3": [
+        -30.0,
+        0.1,
+        -1.5
+       ]
+      }
+     ],
+     "method": "stand_up",
+     "node": "$player",
+     "op": "call"
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "velocity",
+     "value": {
+      "v3": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "yaw",
+     "value": 0.0
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "pitch",
+     "value": -0.35
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "model.rotation",
+     "value": {
+      "v3": [
+       0,
+       0.0,
+       0
+      ]
+     }
+    }
+   ],
+   "timeline": [
+    {
+     "key": "Left",
+     "op": "key",
+     "pressed": true,
+     "tick": 12
+    },
+    {
+     "key": "Left",
+     "op": "key",
+     "pressed": false,
+     "tick": 72
+    },
+    {
+     "key": "Up",
+     "op": "key",
+     "pressed": true,
+     "tick": 90
+    },
+    {
+     "key": "Up",
+     "op": "key",
+     "pressed": false,
+     "tick": 114
+    }
+   ]
+  },
+  {
+   "control": "camera",
+   "duration": 3.5,
+   "duration_ticks": 210,
+   "id": "camera_pitch_clamp_up",
+   "pre_ticks": 3,
+   "setup": [
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "frozen",
+     "value": false
+    },
+    {
+     "args": [
+      ""
+     ],
+     "method": "set_gait",
+     "node": "$player",
+     "op": "call"
+    },
+    {
+     "args": [
+      {
+       "v3": [
+        -30.0,
+        0.1,
+        -1.5
+       ]
+      }
+     ],
+     "method": "stand_up",
+     "node": "$player",
+     "op": "call"
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "velocity",
+     "value": {
+      "v3": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "yaw",
+     "value": 0.0
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "pitch",
+     "value": -0.35
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "model.rotation",
+     "value": {
+      "v3": [
+       0,
+       0.0,
+       0
+      ]
+     }
+    }
+   ],
+   "timeline": [
+    {
+     "key": "Up",
+     "op": "key",
+     "pressed": true,
+     "tick": 12
+    },
+    {
+     "key": "Up",
+     "op": "key",
+     "pressed": false,
+     "tick": 192
+    }
+   ]
+  },
+  {
+   "control": "camera",
+   "duration": 3.5,
+   "duration_ticks": 210,
+   "id": "camera_pitch_clamp_down",
+   "pre_ticks": 3,
+   "setup": [
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "frozen",
+     "value": false
+    },
+    {
+     "args": [
+      ""
+     ],
+     "method": "set_gait",
+     "node": "$player",
+     "op": "call"
+    },
+    {
+     "args": [
+      {
+       "v3": [
+        -30.0,
+        0.1,
+        -1.5
+       ]
+      }
+     ],
+     "method": "stand_up",
+     "node": "$player",
+     "op": "call"
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "velocity",
+     "value": {
+      "v3": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "yaw",
+     "value": 0.0
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "pitch",
+     "value": -0.35
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "model.rotation",
+     "value": {
+      "v3": [
+       0,
+       0.0,
+       0
+      ]
+     }
+    }
+   ],
+   "timeline": [
+    {
+     "key": "Down",
+     "op": "key",
+     "pressed": true,
+     "tick": 12
+    },
+    {
+     "key": "Down",
+     "op": "key",
+     "pressed": false,
+     "tick": 192
+    }
+   ]
+  },
+  {
+   "control": "camera",
+   "duration": 2.0,
+   "duration_ticks": 120,
+   "id": "camera_mouse_right_button",
+   "pre_ticks": 3,
+   "setup": [
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "frozen",
+     "value": false
+    },
+    {
+     "args": [
+      ""
+     ],
+     "method": "set_gait",
+     "node": "$player",
+     "op": "call"
+    },
+    {
+     "args": [
+      {
+       "v3": [
+        -30.0,
+        0.1,
+        -1.5
+       ]
+      }
+     ],
+     "method": "stand_up",
+     "node": "$player",
+     "op": "call"
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "velocity",
+     "value": {
+      "v3": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "yaw",
+     "value": 0.0
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "pitch",
+     "value": -0.35
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "model.rotation",
+     "value": {
+      "v3": [
+       0,
+       0.0,
+       0
+      ]
+     }
+    }
+   ],
+   "timeline": [
+    {
+     "button": "right",
+     "op": "mouse_button",
+     "pressed": true,
+     "tick": 30
+    },
+    {
+     "dx": 20,
+     "dy": -10,
+     "op": "mouse_motion",
+     "tick": 36
+    },
+    {
+     "dx": 20,
+     "dy": -10,
+     "op": "mouse_motion",
+     "tick": 39
+    },
+    {
+     "dx": 20,
+     "dy": -10,
+     "op": "mouse_motion",
+     "tick": 42
+    },
+    {
+     "dx": 20,
+     "dy": -10,
+     "op": "mouse_motion",
+     "tick": 45
+    },
+    {
+     "dx": 20,
+     "dy": -10,
+     "op": "mouse_motion",
+     "tick": 48
+    },
+    {
+     "dx": 20,
+     "dy": -10,
+     "op": "mouse_motion",
+     "tick": 51
+    },
+    {
+     "dx": 20,
+     "dy": -10,
+     "op": "mouse_motion",
+     "tick": 54
+    },
+    {
+     "dx": 20,
+     "dy": -10,
+     "op": "mouse_motion",
+     "tick": 57
+    },
+    {
+     "dx": 20,
+     "dy": -10,
+     "op": "mouse_motion",
+     "tick": 60
+    },
+    {
+     "dx": 20,
+     "dy": -10,
+     "op": "mouse_motion",
+     "tick": 63
+    },
+    {
+     "button": "right",
+     "op": "mouse_button",
+     "pressed": false,
+     "tick": 84
+    }
+   ]
+  },
+  {
+   "control": "camera",
+   "duration": 3.5,
+   "duration_ticks": 210,
+   "id": "camera_mouse_pitch_clamps",
+   "pre_ticks": 3,
+   "setup": [
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "frozen",
+     "value": false
+    },
+    {
+     "args": [
+      ""
+     ],
+     "method": "set_gait",
+     "node": "$player",
+     "op": "call"
+    },
+    {
+     "args": [
+      {
+       "v3": [
+        -30.0,
+        0.1,
+        -1.5
+       ]
+      }
+     ],
+     "method": "stand_up",
+     "node": "$player",
+     "op": "call"
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "velocity",
+     "value": {
+      "v3": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "yaw",
+     "value": 0.0
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "pitch",
+     "value": -0.35
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "model.rotation",
+     "value": {
+      "v3": [
+       0,
+       0.0,
+       0
+      ]
+     }
+    }
+   ],
+   "timeline": [
+    {
+     "button": "right",
+     "op": "mouse_button",
+     "pressed": true,
+     "tick": 30
+    },
+    {
+     "dx": 0,
+     "dy": -40,
+     "op": "mouse_motion",
+     "tick": 36
+    },
+    {
+     "dx": 0,
+     "dy": -40,
+     "op": "mouse_motion",
+     "tick": 38
+    },
+    {
+     "dx": 0,
+     "dy": -40,
+     "op": "mouse_motion",
+     "tick": 40
+    },
+    {
+     "dx": 0,
+     "dy": -40,
+     "op": "mouse_motion",
+     "tick": 42
+    },
+    {
+     "dx": 0,
+     "dy": -40,
+     "op": "mouse_motion",
+     "tick": 44
+    },
+    {
+     "dx": 0,
+     "dy": -40,
+     "op": "mouse_motion",
+     "tick": 46
+    },
+    {
+     "dx": 0,
+     "dy": -40,
+     "op": "mouse_motion",
+     "tick": 48
+    },
+    {
+     "dx": 0,
+     "dy": -40,
+     "op": "mouse_motion",
+     "tick": 50
+    },
+    {
+     "dx": 0,
+     "dy": -40,
+     "op": "mouse_motion",
+     "tick": 52
+    },
+    {
+     "dx": 0,
+     "dy": -40,
+     "op": "mouse_motion",
+     "tick": 54
+    },
+    {
+     "dx": 0,
+     "dy": -40,
+     "op": "mouse_motion",
+     "tick": 56
+    },
+    {
+     "dx": 0,
+     "dy": -40,
+     "op": "mouse_motion",
+     "tick": 58
+    },
+    {
+     "dx": 0,
+     "dy": -40,
+     "op": "mouse_motion",
+     "tick": 60
+    },
+    {
+     "dx": 0,
+     "dy": -40,
+     "op": "mouse_motion",
+     "tick": 62
+    },
+    {
+     "dx": 0,
+     "dy": -40,
+     "op": "mouse_motion",
+     "tick": 64
+    },
+    {
+     "dx": 0,
+     "dy": -40,
+     "op": "mouse_motion",
+     "tick": 66
+    },
+    {
+     "dx": 0,
+     "dy": -40,
+     "op": "mouse_motion",
+     "tick": 68
+    },
+    {
+     "dx": 0,
+     "dy": -40,
+     "op": "mouse_motion",
+     "tick": 70
+    },
+    {
+     "dx": 0,
+     "dy": -40,
+     "op": "mouse_motion",
+     "tick": 72
+    },
+    {
+     "dx": 0,
+     "dy": -40,
+     "op": "mouse_motion",
+     "tick": 74
+    },
+    {
+     "dx": 0,
+     "dy": -40,
+     "op": "mouse_motion",
+     "tick": 76
+    },
+    {
+     "dx": 0,
+     "dy": -40,
+     "op": "mouse_motion",
+     "tick": 78
+    },
+    {
+     "dx": 0,
+     "dy": -40,
+     "op": "mouse_motion",
+     "tick": 80
+    },
+    {
+     "dx": 0,
+     "dy": -40,
+     "op": "mouse_motion",
+     "tick": 82
+    },
+    {
+     "dx": 0,
+     "dy": -40,
+     "op": "mouse_motion",
+     "tick": 84
+    },
+    {
+     "dx": 0,
+     "dy": -40,
+     "op": "mouse_motion",
+     "tick": 86
+    },
+    {
+     "dx": 0,
+     "dy": -40,
+     "op": "mouse_motion",
+     "tick": 88
+    },
+    {
+     "dx": 0,
+     "dy": -40,
+     "op": "mouse_motion",
+     "tick": 90
+    },
+    {
+     "dx": 0,
+     "dy": -40,
+     "op": "mouse_motion",
+     "tick": 92
+    },
+    {
+     "dx": 0,
+     "dy": -40,
+     "op": "mouse_motion",
+     "tick": 94
+    },
+    {
+     "dx": 0,
+     "dy": 60,
+     "op": "mouse_motion",
+     "tick": 108
+    },
+    {
+     "dx": 0,
+     "dy": 60,
+     "op": "mouse_motion",
+     "tick": 110
+    },
+    {
+     "dx": 0,
+     "dy": 60,
+     "op": "mouse_motion",
+     "tick": 112
+    },
+    {
+     "dx": 0,
+     "dy": 60,
+     "op": "mouse_motion",
+     "tick": 114
+    },
+    {
+     "dx": 0,
+     "dy": 60,
+     "op": "mouse_motion",
+     "tick": 116
+    },
+    {
+     "dx": 0,
+     "dy": 60,
+     "op": "mouse_motion",
+     "tick": 118
+    },
+    {
+     "dx": 0,
+     "dy": 60,
+     "op": "mouse_motion",
+     "tick": 120
+    },
+    {
+     "dx": 0,
+     "dy": 60,
+     "op": "mouse_motion",
+     "tick": 122
+    },
+    {
+     "dx": 0,
+     "dy": 60,
+     "op": "mouse_motion",
+     "tick": 124
+    },
+    {
+     "dx": 0,
+     "dy": 60,
+     "op": "mouse_motion",
+     "tick": 126
+    },
+    {
+     "dx": 0,
+     "dy": 60,
+     "op": "mouse_motion",
+     "tick": 128
+    },
+    {
+     "dx": 0,
+     "dy": 60,
+     "op": "mouse_motion",
+     "tick": 130
+    },
+    {
+     "dx": 0,
+     "dy": 60,
+     "op": "mouse_motion",
+     "tick": 132
+    },
+    {
+     "dx": 0,
+     "dy": 60,
+     "op": "mouse_motion",
+     "tick": 134
+    },
+    {
+     "dx": 0,
+     "dy": 60,
+     "op": "mouse_motion",
+     "tick": 136
+    },
+    {
+     "dx": 0,
+     "dy": 60,
+     "op": "mouse_motion",
+     "tick": 138
+    },
+    {
+     "dx": 0,
+     "dy": 60,
+     "op": "mouse_motion",
+     "tick": 140
+    },
+    {
+     "dx": 0,
+     "dy": 60,
+     "op": "mouse_motion",
+     "tick": 142
+    },
+    {
+     "dx": 0,
+     "dy": 60,
+     "op": "mouse_motion",
+     "tick": 144
+    },
+    {
+     "dx": 0,
+     "dy": 60,
+     "op": "mouse_motion",
+     "tick": 146
+    },
+    {
+     "dx": 0,
+     "dy": 60,
+     "op": "mouse_motion",
+     "tick": 148
+    },
+    {
+     "dx": 0,
+     "dy": 60,
+     "op": "mouse_motion",
+     "tick": 150
+    },
+    {
+     "dx": 0,
+     "dy": 60,
+     "op": "mouse_motion",
+     "tick": 152
+    },
+    {
+     "dx": 0,
+     "dy": 60,
+     "op": "mouse_motion",
+     "tick": 154
+    },
+    {
+     "dx": 0,
+     "dy": 60,
+     "op": "mouse_motion",
+     "tick": 156
+    },
+    {
+     "dx": 0,
+     "dy": 60,
+     "op": "mouse_motion",
+     "tick": 158
+    },
+    {
+     "dx": 0,
+     "dy": 60,
+     "op": "mouse_motion",
+     "tick": 160
+    },
+    {
+     "dx": 0,
+     "dy": 60,
+     "op": "mouse_motion",
+     "tick": 162
+    },
+    {
+     "dx": 0,
+     "dy": 60,
+     "op": "mouse_motion",
+     "tick": 164
+    },
+    {
+     "dx": 0,
+     "dy": 60,
+     "op": "mouse_motion",
+     "tick": 166
+    },
+    {
+     "dx": 0,
+     "dy": 60,
+     "op": "mouse_motion",
+     "tick": 168
+    },
+    {
+     "dx": 0,
+     "dy": 60,
+     "op": "mouse_motion",
+     "tick": 170
+    },
+    {
+     "dx": 0,
+     "dy": 60,
+     "op": "mouse_motion",
+     "tick": 172
+    },
+    {
+     "dx": 0,
+     "dy": 60,
+     "op": "mouse_motion",
+     "tick": 174
+    },
+    {
+     "dx": 0,
+     "dy": 60,
+     "op": "mouse_motion",
+     "tick": 176
+    },
+    {
+     "dx": 0,
+     "dy": 60,
+     "op": "mouse_motion",
+     "tick": 178
+    },
+    {
+     "dx": 0,
+     "dy": 60,
+     "op": "mouse_motion",
+     "tick": 180
+    },
+    {
+     "dx": 0,
+     "dy": 60,
+     "op": "mouse_motion",
+     "tick": 182
+    },
+    {
+     "dx": 0,
+     "dy": 60,
+     "op": "mouse_motion",
+     "tick": 184
+    },
+    {
+     "dx": 0,
+     "dy": 60,
+     "op": "mouse_motion",
+     "tick": 186
+    },
+    {
+     "button": "right",
+     "op": "mouse_button",
+     "pressed": false,
+     "tick": 198
+    }
+   ]
+  },
+  {
+   "control": "camera",
+   "duration": 1.5,
+   "duration_ticks": 90,
+   "id": "camera_mouse_needs_button",
+   "pre_ticks": 3,
+   "setup": [
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "frozen",
+     "value": false
+    },
+    {
+     "args": [
+      ""
+     ],
+     "method": "set_gait",
+     "node": "$player",
+     "op": "call"
+    },
+    {
+     "args": [
+      {
+       "v3": [
+        -30.0,
+        0.1,
+        -1.5
+       ]
+      }
+     ],
+     "method": "stand_up",
+     "node": "$player",
+     "op": "call"
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "velocity",
+     "value": {
+      "v3": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "yaw",
+     "value": 0.0
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "pitch",
+     "value": -0.35
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "model.rotation",
+     "value": {
+      "v3": [
+       0,
+       0.0,
+       0
+      ]
+     }
+    }
+   ],
+   "timeline": [
+    {
+     "dx": 50,
+     "dy": -30,
+     "op": "mouse_motion",
+     "tick": 18
+    },
+    {
+     "dx": 50,
+     "dy": -30,
+     "op": "mouse_motion",
+     "tick": 21
+    },
+    {
+     "dx": 50,
+     "dy": -30,
+     "op": "mouse_motion",
+     "tick": 24
+    },
+    {
+     "dx": 50,
+     "dy": -30,
+     "op": "mouse_motion",
+     "tick": 27
+    },
+    {
+     "dx": 50,
+     "dy": -30,
+     "op": "mouse_motion",
+     "tick": 30
+    },
+    {
+     "dx": 50,
+     "dy": -30,
+     "op": "mouse_motion",
+     "tick": 33
+    },
+    {
+     "dx": 50,
+     "dy": -30,
+     "op": "mouse_motion",
+     "tick": 36
+    },
+    {
+     "dx": 50,
+     "dy": -30,
+     "op": "mouse_motion",
+     "tick": 39
+    },
+    {
+     "dx": 50,
+     "dy": -30,
+     "op": "mouse_motion",
+     "tick": 42
+    },
+    {
+     "dx": 50,
+     "dy": -30,
+     "op": "mouse_motion",
+     "tick": 45
+    }
+   ]
+  },
+  {
+   "control": "camera",
+   "duration": 4.0,
+   "duration_ticks": 240,
+   "id": "camera_low_toggle",
+   "pre_ticks": 3,
+   "setup": [
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "frozen",
+     "value": false
+    },
+    {
+     "args": [
+      ""
+     ],
+     "method": "set_gait",
+     "node": "$player",
+     "op": "call"
+    },
+    {
+     "args": [
+      {
+       "v3": [
+        -30.0,
+        0.1,
+        -1.5
+       ]
+      }
+     ],
+     "method": "stand_up",
+     "node": "$player",
+     "op": "call"
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "velocity",
+     "value": {
+      "v3": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "yaw",
+     "value": 0.0
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "pitch",
+     "value": -0.35
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "model.rotation",
+     "value": {
+      "v3": [
+       0,
+       0.0,
+       0
+      ]
+     }
+    }
+   ],
+   "timeline": [
+    {
+     "key": "C",
+     "op": "key",
+     "pressed": true,
+     "tick": 18
+    },
+    {
+     "key": "C",
+     "op": "key",
+     "pressed": false,
+     "tick": 24
+    },
+    {
+     "key": "C",
+     "op": "key",
+     "pressed": true,
+     "tick": 138
+    },
+    {
+     "key": "C",
+     "op": "key",
+     "pressed": false,
+     "tick": 144
+    }
+   ]
+  },
+  {
+   "control": "camera",
+   "duration": 3.0,
+   "duration_ticks": 180,
+   "id": "camera_follows_walk",
+   "pre_ticks": 3,
+   "setup": [
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "frozen",
+     "value": false
+    },
+    {
+     "args": [
+      ""
+     ],
+     "method": "set_gait",
+     "node": "$player",
+     "op": "call"
+    },
+    {
+     "args": [
+      {
+       "v3": [
+        -30.0,
+        0.1,
+        -1.5
+       ]
+      }
+     ],
+     "method": "stand_up",
+     "node": "$player",
+     "op": "call"
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "velocity",
+     "value": {
+      "v3": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "yaw",
+     "value": 0.0
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "pitch",
+     "value": -0.35
+    },
+    {
+     "node": "$player",
+     "op": "set",
+     "prop": "model.rotation",
+     "value": {
+      "v3": [
+       0,
+       1.5707963267948966,
+       0
+      ]
+     }
+    }
+   ],
+   "timeline": [
+    {
+     "key": "D",
+     "op": "key",
+     "pressed": true,
+     "tick": 12
+    },
+    {
+     "key": "D",
+     "op": "key",
+     "pressed": false,
+     "tick": 132
+    }
+   ]
+  }
+ ],
+ "seed": 1337,
+ "signals": [
+  {
+   "id": "terminal_closed",
+   "node": "$terminal",
+   "signal": "closed"
+  }
+ ],
+ "window_size": [
+  1280,
+  720
+ ]
+}

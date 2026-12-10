@@ -1,0 +1,61 @@
+*comment beat bench (planned for 20:24 at bench)
+*set clock +6
+*if (clock < 1224)
+  *set clock 1224
+*set location "bench"
+*gosub_scene lib presence
+[b]${clock_txt} · ${tod} · the bench on the block[/b]
+[i]The bench on the block: the best seat for people-watching in Harbor State.[/i]
+[[T ev=beat|beat=bench|clock=${clock}|loc=${location}|mara=${mara_area}|attendant=${attendant_area}|jogger=${jogger_area}|neighbor=${neighbor_area}|lab=${lab_passed}|tool=${tool_used}|clue=${clue_found}|athletic=${athletic}|scripted=${scripted}]]
+*gosub_scene lib invariants
+*if (mara_area = location)
+  Mara says: "${mara_line}"
+  *set shown_mara true
+  [[T ev=talk|npc=mara|clock=${clock}|loc=${location}|spot=${mara_spot}|line=${mara_line}]]
+  *gosub_scene lib invariants
+*if (attendant_area = location)
+  Dot (laundry attendant) says: "${attendant_line}"
+  *set shown_attendant true
+  [[T ev=talk|npc=attendant|clock=${clock}|loc=${location}|spot=${attendant_spot}|line=${attendant_line}]]
+  *gosub_scene lib invariants
+*if (jogger_area = location)
+  Rex (jogger) says: "${jogger_line}"
+  *set shown_jogger true
+  [[T ev=talk|npc=jogger|clock=${clock}|loc=${location}|spot=${jogger_spot}|line=${jogger_line}]]
+  *gosub_scene lib invariants
+*if (neighbor_area = location)
+  Theo (upstairs neighbor) says: "${neighbor_line}"
+  *set shown_neighbor true
+  [[T ev=talk|npc=neighbor|clock=${clock}|loc=${location}|spot=${neighbor_spot}|line=${neighbor_line}]]
+  *gosub_scene lib invariants
+*choice
+  *if (jogger_area = location) #Race the jogger to the bus stop.
+    [[T ev=branch|id=bench:race_jogger]]
+    *rand roll 1 100
+    *if (roll <= athletic)
+      [[T ev=branch|id=bench:race_win]]
+      *set athletic +3
+      You edge the finish by a shoelace. The jogger concedes and tightens their ponytail.
+    *else
+      [[T ev=branch|id=bench:race_lose]]
+      *set athletic +1
+      Beaten fair and square. Lung capacity is a skill tree.
+    *set clock +10
+    *gosub_scene lib presence
+  #Sit and watch the block.
+    [[T ev=branch|id=bench:people_watch]]
+    *set clock +15
+    *gosub_scene lib presence
+    The block is a theatre: arcade neon, noodle steam, a dryer that sighs. Everyone has a day of their own.
+  *if (prankster >= 55) #Chalk a tiny tag on the Dean's 'University' sign: (it's still the community college).
+    [[T ev=branch|id=bench:sign_chalk]]
+    *set prankster +3
+    *set punch_up_rep +3
+    *set punch_target "dean_sign"
+    *set last_target_tier "up"
+    [[T ev=punch|target=dean_sign|tier=up|clock=${clock}]]
+    It is a very small, very true sticker.
+*set scripted "none"
+*gosub_scene lib invariants
+[[T ev=beat_end|beat=bench|clock=${clock}]]
+*finish

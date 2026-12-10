@@ -1,0 +1,48 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://world_build/world_build_chunk.gd" id="1_wb"]
+
+[ext_resource type="Script" path="res://world_build/world_build_multimesh.gd" id="2_wb"]
+
+[sub_resource type="Curve3D" id="wb_1"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -40.485, -0.035003, 180, 0, 0, 0, 0, 0, 0, -40, -0.039412, 182.1144),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[sub_resource type="BoxMesh" id="wb_2"]
+size = Vector3(2.169316, 0.04, 8)
+
+[sub_resource type="StandardMaterial3D" id="wb_3"]
+albedo_color = Color(0.333333, 0.333333, 0.372549, 1)
+
+[node name="WB_r5_2" type="Node3D"]
+script = ExtResource("1_wb")
+metadata/wb_region = "r5_2"
+metadata/wb_ops_hash = "c9d84eff2fb7812d6c23a46174e2249bc80d0883a18574fffd50de2ac156d66f"
+metadata/wb_head_seq = 1
+
+[node name="Zones" type="Node3D" parent="."]
+
+[node name="Paths" type="Node3D" parent="."]
+
+[node name="Entities" type="Node3D" parent="."]
+
+[node name="MultiMeshes" type="Node3D" parent="."]
+
+[node name="NPCSpawns" type="Node3D" parent="."]
+
+[node name="valley_road_r5_2_0" type="Path3D" parent="Paths"]
+curve = SubResource("wb_1")
+metadata/wb_kind = "street"
+metadata/wb_width = 8
+
+[node name="seg0" type="MeshInstance3D" parent="Paths/valley_road_r5_2_0"]
+transform = Transform3D(0.223573, 0.000454, -0.974687, -0.002032, 0.999998, 0, 0.974685, 0.001981, 0.223573, -40.2425, -0.057207, 181.0572)
+mesh = SubResource("wb_2")
+material_override = SubResource("wb_3")
+visibility_range_begin = 0
+visibility_range_end = 300
+visibility_range_end_margin = 30
+visibility_range_fade_mode = 0

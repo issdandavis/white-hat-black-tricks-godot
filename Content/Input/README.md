@@ -1,0 +1,1 @@
+Create the Enhanced Input assets listed in Config/DefaultInput.ini here (IMC_OnFoot, IMC_CarRide, IMC_PhoneHack, IMC_Cyberspace, IMC_ServerMinigame, IMC_QTE, IA_Move, IA_Look, IA_PhoneInteract, IA_Confirm, IA_Cancel, IA_HackPrimary, IA_HackSecondary, IA_HackBoost, IA_ToggleSunglasses, IA_QTE_X, IA_QTE_Y, IA_QTE_B). Bind them on BP_ProloguePlayerController.

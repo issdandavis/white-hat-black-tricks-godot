@@ -1,0 +1,60 @@
+{
+  "description": "photo stills then bench A/B (--no-hero vs hero)",
+  "original": "gamer_grok_tools/final_pass.sh",
+  "done_marker": "FINAL_DONE",
+  "done_loadavg": true,
+  "defaults": {
+    "xvfb": true,
+    "lavapipe": true,
+    "rendering_driver": "vulkan",
+    "scene": "res://scenes/main.tscn",
+    "resolution": "1280x720",
+    "type": "godot_run"
+  },
+  "steps": [
+    {
+      "id": "photo",
+      "timeout": 1500,
+      "game_args": [
+        "--shots_photo",
+        "--quality=medium"
+      ],
+      "filter": "saved"
+    },
+    {
+      "type": "echo",
+      "id": "shots2",
+      "message": "SHOTS2_DONE {time}"
+    },
+    {
+      "id": "bench_nohero",
+      "announce": "MODE [--no-hero] start {time} load: {loadavg}",
+      "timeout": 1200,
+      "game_args": [
+        "--bench",
+        "--quality=medium",
+        "--no-hero"
+      ],
+      "filter": "BENCH",
+      "markers": [
+        "BENCH"
+      ],
+      "require_marker": true
+    },
+    {
+      "id": "bench_hero",
+      "announce": "MODE [] start {time} load: {loadavg}",
+      "timeout": 1200,
+      "game_args": [
+        "--bench",
+        "--quality=medium"
+      ],
+      "filter": "BENCH",
+      "markers": [
+        "BENCH"
+      ],
+      "require_marker": true
+    }
+  ],
+  "name": "final_pass"
+}

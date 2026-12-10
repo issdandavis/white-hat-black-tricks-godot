@@ -1,0 +1,28 @@
+{
+  "description": "Theo 3D + hobby props stills",
+  "original": "gamer_grok_tools/theo_shots2.sh",
+  "done_marker": "THEO2_DONE",
+  "steps": [
+    {
+      "xvfb": true,
+      "lavapipe": true,
+      "rendering_driver": "vulkan",
+      "scene": "res://scenes/main.tscn",
+      "resolution": "1280x720",
+      "type": "godot_run",
+      "id": "shots",
+      "announce": "start {time}",
+      "timeout": 900,
+      "game_args": [
+        "--shots_theo",
+        "--theo3d",
+        "--hobby",
+        "--shots_base=157",
+        "--tag=_theo3d",
+        "--quality=medium"
+      ],
+      "filter": "THEO_3D|saved|SCRIPT|ERROR: [^53]"
+    }
+  ],
+  "name": "theo_shots2"
+}

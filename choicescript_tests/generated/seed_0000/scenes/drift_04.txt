@@ -1,0 +1,64 @@
+*comment drift_04: wandering between beats
+*set clock +10
+*rand pick 1 6
+*if (pick = 1)
+  *set location "cafe"
+*elseif (pick = 2)
+  *set location "laundromat"
+*elseif (pick = 3)
+  *set location "bench"
+*elseif (pick = 4)
+  *set location "landing"
+*elseif (pick = 5)
+  *set location "noodle_bar"
+*else
+  *set location "arcade"
+*gosub_scene lib presence
+[b]${clock_txt} · ${tod} · wandering the block[/b]
+[[T ev=beat|beat=drift_04|clock=${clock}|loc=${location}|mara=${mara_area}|attendant=${attendant_area}|jogger=${jogger_area}|neighbor=${neighbor_area}|lab=${lab_passed}|tool=${tool_used}|clue=${clue_found}|athletic=${athletic}|scripted=${scripted}]]
+*gosub_scene lib invariants
+*if (mara_area = location)
+  Mara says: "${mara_line}"
+  *set shown_mara true
+  [[T ev=talk|npc=mara|clock=${clock}|loc=${location}|spot=${mara_spot}|line=${mara_line}]]
+  *gosub_scene lib invariants
+*if (attendant_area = location)
+  Dot (laundry attendant) says: "${attendant_line}"
+  *set shown_attendant true
+  [[T ev=talk|npc=attendant|clock=${clock}|loc=${location}|spot=${attendant_spot}|line=${attendant_line}]]
+  *gosub_scene lib invariants
+*if (jogger_area = location)
+  Rex (jogger) says: "${jogger_line}"
+  *set shown_jogger true
+  [[T ev=talk|npc=jogger|clock=${clock}|loc=${location}|spot=${jogger_spot}|line=${jogger_line}]]
+  *gosub_scene lib invariants
+*if (neighbor_area = location)
+  Theo (upstairs neighbor) says: "${neighbor_line}"
+  *set shown_neighbor true
+  [[T ev=talk|npc=neighbor|clock=${clock}|loc=${location}|spot=${neighbor_spot}|line=${neighbor_line}]]
+  *gosub_scene lib invariants
+*choice
+  #Nod at whoever's around and keep moving.
+    [[T ev=branch|id=drift:nod]]
+    *set clock +3
+  *if (athletic >= 60) #Vault something for no reason.
+    [[T ev=branch|id=drift:vault]]
+    *set athletic +2
+    Planter. Bike rack. Mailbox. A new personal best in pointless excellence.
+  *if (prankster >= 65) #Chalk a doodle on the donor banner.
+    [[T ev=branch|id=drift:banner_doodle]]
+    *set prankster +2
+    *set punch_up_rep +2
+    *set punch_target "donor_banner"
+    *set last_target_tier "up"
+    [[T ev=punch|target=donor_banner|tier=up|clock=${clock}]]
+    A small robot with a graduation cap now haunts the banner.
+  *if (bus_here) #Glance at the bus idling at the curb.
+    [[T ev=branch|id=drift:glance_bus]]
+    It rumbles, glowing like a sleepy aquarium on wheels.
+*set clock +2
+*gosub_scene lib presence
+*set scripted "none"
+*gosub_scene lib invariants
+[[T ev=beat_end|beat=drift_04|clock=${clock}]]
+*finish

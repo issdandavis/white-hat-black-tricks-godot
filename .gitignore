@@ -1,0 +1,105 @@
+# Unreal Engine generated files. This starter kit is unbuilt source only.
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+Build/
+FileOpenOrder/
+.vs/
+*.sln
+*.suo
+*.sdf
+*.opensdf
+*.VC.db
+*.VC.opendb
+*.xcodeproj
+*.xcworkspace
+*.log
+*.pdb
+*.obj
+*.lib
+*.exp
+*.dll
+*.exe
+*.ipa
+*.apk
+*.a
+.idea/
+*.DS_Store
+
+# ---------------------------------------------------------------------------
+# Dec 9, 2026: GitHub setup for private repo issdandavis/white-hat-black-tricks-godot
+# ---------------------------------------------------------------------------
+
+# Private data (real parts list with order numbers, room photos, course lessons)
+**/dorm_items.json
+**/room-reference-photos/
+*selfie*
+lessons/
+lore/issac_lore.pdf
+lore/issac_lore.txt
+docs/writing/source/
+
+# Exports & binaries
+windows-export/
+web-export/
+*.exe
+*.pck
+*.wasm
+*.dll
+*.so
+*.dylib
+*.zip
+*.tgz
+*.tar.gz
+*.onnx
+*.bin
+*.wav
+*.mp3
+*.kra
+*.kra~
+*.ora
+*.tif
+*.tiff
+
+# Backups & snapshots
+godot_slice_versions/
+godot_slice.bak*/
+tools/campusos.bak*/
+**/*.bak*
+**/*~
+
+# Engine caches & logs
+**/.godot/
+godot_slice/logs/
+*.log
+
+# Heavy / third-party / render folders
+audio-work/
+art-work/
+renders/
+godot_slice/renders/
+screenshots-*/
+choicescript_tests/vendor/choicescript/
+tools_inbox/
+
+# Standard OS/Python junk
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Symlinks that point outside this repo (/workspace/transfer, /workspace/shared-tools)
+/studio/builds
+/studio/code/shared-tools
+
+# Symlinks pointing at excluded private/heavy folders or outside the repo
+/studio/lessons
+/studio/art
+/studio/audio
+/studio/handoff/gamer-grok/three_views_ref
+/studio/handoff/gamer-grok/controls_regression/shared-tool
+
+# Full-text copies of Issac's copyrighted books ("no part of this book may be reproduced")
+docs/lore/source_notes/

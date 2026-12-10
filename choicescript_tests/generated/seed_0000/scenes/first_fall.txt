@@ -1,0 +1,47 @@
+*comment beat first_fall (planned for 16:09 at landing)
+*set clock +6
+*if (clock < 969)
+  *set clock 969
+*set location "landing"
+*gosub_scene lib presence
+[b]${clock_txt} · ${tod} · the stair landing[/b]
+[i]A two-metre gap from the landing rail to the cafe awning. Somebody's frisbee is up there.[/i]
+[[T ev=beat|beat=first_fall|clock=${clock}|loc=${location}|mara=${mara_area}|attendant=${attendant_area}|jogger=${jogger_area}|neighbor=${neighbor_area}|lab=${lab_passed}|tool=${tool_used}|clue=${clue_found}|athletic=${athletic}|scripted=${scripted}]]
+*gosub_scene lib invariants
+*if (neighbor_area = location)
+  Theo (upstairs neighbor) says: "${neighbor_line}"
+  *set shown_neighbor true
+  [[T ev=talk|npc=neighbor|clock=${clock}|loc=${location}|spot=${neighbor_spot}|line=${neighbor_line}]]
+  *gosub_scene lib invariants
+*choice
+  #Take the leap to the awning.
+    [[T ev=branch|id=first_fall:leap]]
+    *set athletic +4
+    *if (athletic >= 64)
+      *if (neighbor_area = location)
+        [[T ev=branch|id=first_fall:secondary_takes_fall]]
+        *set first_fall "secondary"
+        *set first_fall_who "neighbor"
+        *set athletic_at_fall (athletic - 4)
+        *set fall_witness_area neighbor_area
+        *set shown_neighbor true
+        You clear the gap like it owes you money. The neighbor leans over the rail to cheer, the soda cooler tips, and he takes the fall into a pile of laundry carts. Cartoon thud, zero injuries, ten out of ten.
+        [[T ev=first_fall|who=neighbor|athletic=${athletic_at_fall}|witness=${fall_witness_area}|clock=${clock}]]
+      *else
+        [[T ev=branch|id=first_fall:clean_no_witness]]
+        You clear the gap and nobody sees it. Tragic. The awning applauds with a flap.
+    *else
+      [[T ev=branch|id=first_fall:slip_and_hang]]
+      *set first_fall "jules_slip"
+      Your fingers catch the awning bar and you dangle like laundry. Nobody takes a fall for you today. You climb back up, a little smarter.
+  #Take the stairs like a normal person.
+    [[T ev=branch|id=first_fall:stairs]]
+    Eleven steps, zero drama. The frisbee remains on the awning, a trophy for later.
+  *if (athletic >= 40) #Do a practice vault over the rail on the near side.
+    [[T ev=branch|id=first_fall:practice_vault]]
+    *set athletic +2
+    Rail, hands, feet, landing. You note exactly how it felt.
+*set scripted "none"
+*gosub_scene lib invariants
+[[T ev=beat_end|beat=first_fall|clock=${clock}]]
+*finish

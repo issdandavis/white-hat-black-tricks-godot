@@ -1,0 +1,51 @@
+*comment beat moving_day (planned for 16:49 at landing)
+*set clock +6
+*if (clock < 1009)
+  *set clock 1009
+*set location "landing"
+*gosub_scene lib presence
+[b]${clock_txt} · ${tod} · the stair landing[/b]
+[i]Golden hour. A free green couch, stamped PROPERTY OF HARBOR COMMUNITY COLLEGE, blocks the curb.[/i]
+[[T ev=beat|beat=moving_day|clock=${clock}|loc=${location}|mara=${mara_area}|attendant=${attendant_area}|jogger=${jogger_area}|neighbor=${neighbor_area}|lab=${lab_passed}|tool=${tool_used}|clue=${clue_found}|athletic=${athletic}|scripted=${scripted}]]
+*gosub_scene lib invariants
+*set scripted "moving_day"
+Mara leans out of the cafe door with a latte in each hand. [i](Scripted cameo: the cutscene plants her here for the bet.)[/i]
+MARA: "That couch is NOT making it up those stairs."
+*set shown_mara true
+[[T ev=talk|npc=mara|clock=${clock}|loc=${location}|spot=scripted|line=moving_day cameo]]
+*gosub_scene lib invariants
+*if (neighbor_area = location)
+  Theo (upstairs neighbor) says: "${neighbor_line}"
+  *set shown_neighbor true
+  [[T ev=talk|npc=neighbor|clock=${clock}|loc=${location}|spot=${neighbor_spot}|line=${neighbor_line}]]
+  *gosub_scene lib invariants
+*choice
+  #Wrestle the couch up the stairs yourself.
+    [[T ev=branch|id=moving_day:wrestle]]
+    *set couch_choice "wrestle"
+    *set athletic +8
+    *if (not(mara_boundary))
+      *set mara_bond +1
+    The couch fights back. You win on points, barely, and it ends up jammed on the landing.
+  *if (neighbor_area = location) #Sit on the landing and meet the upstairs neighbor.
+    [[T ev=branch|id=moving_day:meet_neighbor]]
+    *set couch_choice "meet"
+    *if (not(mara_boundary))
+      *set mara_bond +2
+    Two sodas appear from a cooler that has clearly seen things. The couch can wait.
+    *set shown_neighbor true
+    *gosub_scene lib invariants
+  *if (athletic >= 60) #Haul it over the railing, parkour style.
+    [[T ev=branch|id=moving_day:railing_haul]]
+    *set couch_choice "railing"
+    *set athletic +5
+    Vault, swing, shove. The couch lands upstairs. The railing files a complaint.
+  *if (studious >= 60) #Measure the stairwell first.
+    [[T ev=branch|id=moving_day:measure]]
+    *set couch_choice "measured"
+    *set studious +4
+    It does not fit. Mathematically. You will do it anyway.
+*set scripted "none"
+*gosub_scene lib invariants
+[[T ev=beat_end|beat=moving_day|clock=${clock}]]
+*finish

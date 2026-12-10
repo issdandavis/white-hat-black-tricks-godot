@@ -1,0 +1,7617 @@
+{
+ "schema": "world_build/godot/1",
+ "world": "harbor_kit_demo",
+ "region_size": 40.0,
+ "grid": [
+  8,
+  6
+ ],
+ "origin": [
+  -280.0,
+  100.0
+ ],
+ "snapshot": "kit_demo",
+ "heads": {
+  "r0_0": 8,
+  "r1_0": 14,
+  "r2_0": 14,
+  "r3_0": 1,
+  "r4_0": 1,
+  "r5_0": 2,
+  "r6_0": 0,
+  "r7_0": 0,
+  "r0_1": 8,
+  "r1_1": 13,
+  "r2_1": 19,
+  "r3_1": 0,
+  "r4_1": 1,
+  "r5_1": 5,
+  "r6_1": 1,
+  "r7_1": 0,
+  "r0_2": 8,
+  "r1_2": 9,
+  "r2_2": 8,
+  "r3_2": 0,
+  "r4_2": 0,
+  "r5_2": 1,
+  "r6_2": 3,
+  "r7_2": 0,
+  "r0_3": 8,
+  "r1_3": 9,
+  "r2_3": 8,
+  "r3_3": 0,
+  "r4_3": 0,
+  "r5_3": 0,
+  "r6_3": 3,
+  "r7_3": 0,
+  "r0_4": 8,
+  "r1_4": 10,
+  "r2_4": 8,
+  "r3_4": 0,
+  "r4_4": 0,
+  "r5_4": 0,
+  "r6_4": 2,
+  "r7_4": 0,
+  "r0_5": 9,
+  "r1_5": 9,
+  "r2_5": 8,
+  "r3_5": 0,
+  "r4_5": 0,
+  "r5_5": 0,
+  "r6_5": 2,
+  "r7_5": 0
+ },
+ "entities": [
+  {
+   "id": "tree.000",
+   "node_name": "tree_000",
+   "region": "r0_0",
+   "asset": "kit:fir_a",
+   "res_path": "res://world_kit/props/fir_a.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -260.466,
+    1.8850262165410854,
+    122.763
+   ],
+   "rot_y": 94.6,
+   "scale": 0.85,
+   "footprint": [
+    8.8704,
+    8.7568
+   ],
+   "height": 28.208,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_a",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 1.8850262165410854,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.001",
+   "node_name": "tree_001",
+   "region": "r0_0",
+   "asset": "kit:fir_b",
+   "res_path": "res://world_kit/props/fir_b.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -262.513,
+    1.8971779199022656,
+    115.947
+   ],
+   "rot_y": 203.9,
+   "scale": 1.18,
+   "footprint": [
+    7.2404,
+    7.2798
+   ],
+   "height": 19.2053,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_b",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 1.8971779199022656,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.002",
+   "node_name": "tree_002",
+   "region": "r0_0",
+   "asset": "kit:fir_b",
+   "res_path": "res://world_kit/props/fir_b.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -254.095,
+    1.9420676150892326,
+    120.48
+   ],
+   "rot_y": 222.3,
+   "scale": 1.09,
+   "footprint": [
+    7.2404,
+    7.2798
+   ],
+   "height": 19.2053,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_b",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 1.9420676150892326,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.003",
+   "node_name": "tree_003",
+   "region": "r0_0",
+   "asset": "kit:fir_b",
+   "res_path": "res://world_kit/props/fir_b.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -273.826,
+    3.413593294876474,
+    132.386
+   ],
+   "rot_y": 280.8,
+   "scale": 1.16,
+   "footprint": [
+    7.2404,
+    7.2798
+   ],
+   "height": 19.2053,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_b",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 3.413593294876474,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.004",
+   "node_name": "tree_004",
+   "region": "r0_0",
+   "asset": "kit:fir_b",
+   "res_path": "res://world_kit/props/fir_b.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -250.766,
+    1.885916029937892,
+    116.664
+   ],
+   "rot_y": 143.6,
+   "scale": 0.89,
+   "footprint": [
+    7.2404,
+    7.2798
+   ],
+   "height": 19.2053,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_b",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 1.885916029937892,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.005",
+   "node_name": "tree_005",
+   "region": "r0_0",
+   "asset": "kit:fir_b",
+   "res_path": "res://world_kit/props/fir_b.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -255.837,
+    2.070562517563328,
+    106.43
+   ],
+   "rot_y": 24.2,
+   "scale": 0.92,
+   "footprint": [
+    7.2404,
+    7.2798
+   ],
+   "height": 19.2053,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_b",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 2.070562517563328,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.006",
+   "node_name": "tree_006",
+   "region": "r0_0",
+   "asset": "kit:fir_b",
+   "res_path": "res://world_kit/props/fir_b.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -270.469,
+    2.190297509793041,
+    115.042
+   ],
+   "rot_y": 18.9,
+   "scale": 0.85,
+   "footprint": [
+    7.2404,
+    7.2798
+   ],
+   "height": 19.2053,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_b",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 2.190297509793041,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.007",
+   "node_name": "tree_007",
+   "region": "r0_0",
+   "asset": "kit:fir_b",
+   "res_path": "res://world_kit/props/fir_b.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -270.811,
+    2.2828914585861817,
+    107.645
+   ],
+   "rot_y": 130.9,
+   "scale": 0.86,
+   "footprint": [
+    7.2404,
+    7.2798
+   ],
+   "height": 19.2053,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_b",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 2.2828914585861817,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.008",
+   "node_name": "tree_008",
+   "region": "r0_1",
+   "asset": "kit:alder",
+   "res_path": "res://world_kit/props/alder.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -248.396,
+    1.3313954623499562,
+    163.536
+   ],
+   "rot_y": 53.5,
+   "scale": 0.94,
+   "footprint": [
+    9.2618,
+    10.2717
+   ],
+   "height": 14.7909,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "alder",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 1.3313954623499562,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.009",
+   "node_name": "tree_009",
+   "region": "r0_1",
+   "asset": "kit:fir_a",
+   "res_path": "res://world_kit/props/fir_a.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -264.731,
+    4.8050986327001155,
+    155.789
+   ],
+   "rot_y": 44.2,
+   "scale": 1.15,
+   "footprint": [
+    8.8704,
+    8.7568
+   ],
+   "height": 28.208,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_a",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 4.8050986327001155,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.010",
+   "node_name": "tree_010",
+   "region": "r0_1",
+   "asset": "kit:fir_b",
+   "res_path": "res://world_kit/props/fir_b.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -244.714,
+    1.0529153693116022,
+    158.946
+   ],
+   "rot_y": 174.2,
+   "scale": 0.88,
+   "footprint": [
+    7.2404,
+    7.2798
+   ],
+   "height": 19.2053,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_b",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 1.0529153693116022,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.011",
+   "node_name": "tree_011",
+   "region": "r0_1",
+   "asset": "kit:fir_b",
+   "res_path": "res://world_kit/props/fir_b.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -272.332,
+    5.910164999679793,
+    155.122
+   ],
+   "rot_y": 95.3,
+   "scale": 1.14,
+   "footprint": [
+    7.2404,
+    7.2798
+   ],
+   "height": 19.2053,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_b",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 5.910164999679793,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.012",
+   "node_name": "tree_012",
+   "region": "r0_1",
+   "asset": "kit:fir_a",
+   "res_path": "res://world_kit/props/fir_a.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -270.495,
+    4.811715642561293,
+    145.216
+   ],
+   "rot_y": 342.4,
+   "scale": 1.03,
+   "footprint": [
+    8.8704,
+    8.7568
+   ],
+   "height": 28.208,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_a",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 4.811715642561293,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.013",
+   "node_name": "tree_013",
+   "region": "r0_1",
+   "asset": "kit:alder",
+   "res_path": "res://world_kit/props/alder.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -270.955,
+    6.2185559621324416,
+    161.338
+   ],
+   "rot_y": 9.7,
+   "scale": 1.03,
+   "footprint": [
+    9.2618,
+    10.2717
+   ],
+   "height": 14.7909,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "alder",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 6.2185559621324416,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.014",
+   "node_name": "tree_014",
+   "region": "r0_1",
+   "asset": "kit:alder",
+   "res_path": "res://world_kit/props/alder.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -245.166,
+    1.0664035401127059,
+    171.263
+   ],
+   "rot_y": 250.6,
+   "scale": 0.94,
+   "footprint": [
+    9.2618,
+    10.2717
+   ],
+   "height": 14.7909,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "alder",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 1.0664035401127059,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.015",
+   "node_name": "tree_015",
+   "region": "r0_1",
+   "asset": "kit:fir_a",
+   "res_path": "res://world_kit/props/fir_a.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -264.132,
+    3.49320360822626,
+    149.678
+   ],
+   "rot_y": 277.9,
+   "scale": 1.04,
+   "footprint": [
+    8.8704,
+    8.7568
+   ],
+   "height": 28.208,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_a",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 3.49320360822626,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.016",
+   "node_name": "tree_016",
+   "region": "r0_2",
+   "asset": "kit:fir_a",
+   "res_path": "res://world_kit/props/fir_a.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -251.349,
+    6.142437821431379,
+    194.72
+   ],
+   "rot_y": 80.3,
+   "scale": 1.13,
+   "footprint": [
+    8.8704,
+    8.7568
+   ],
+   "height": 28.208,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_a",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 6.142437821431379,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.017",
+   "node_name": "tree_017",
+   "region": "r0_2",
+   "asset": "kit:alder",
+   "res_path": "res://world_kit/props/alder.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -244.967,
+    6.91415920231627,
+    210.931
+   ],
+   "rot_y": 290.2,
+   "scale": 1.14,
+   "footprint": [
+    9.2618,
+    10.2717
+   ],
+   "height": 14.7909,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "alder",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 6.91415920231627,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.018",
+   "node_name": "tree_018",
+   "region": "r0_2",
+   "asset": "kit:fir_a",
+   "res_path": "res://world_kit/props/fir_a.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -252.564,
+    5.820123334533818,
+    191.529
+   ],
+   "rot_y": 186.3,
+   "scale": 0.97,
+   "footprint": [
+    8.8704,
+    8.7568
+   ],
+   "height": 28.208,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_a",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 5.820123334533818,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.019",
+   "node_name": "tree_019",
+   "region": "r0_2",
+   "asset": "kit:fir_a",
+   "res_path": "res://world_kit/props/fir_a.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -274.602,
+    6.5960350200438,
+    185.366
+   ],
+   "rot_y": 100.6,
+   "scale": 0.94,
+   "footprint": [
+    8.8704,
+    8.7568
+   ],
+   "height": 28.208,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_a",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 6.5960350200438,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.020",
+   "node_name": "tree_020",
+   "region": "r0_2",
+   "asset": "kit:alder",
+   "res_path": "res://world_kit/props/alder.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -254.032,
+    7.074088021777648,
+    214.152
+   ],
+   "rot_y": 161.0,
+   "scale": 1.18,
+   "footprint": [
+    9.2618,
+    10.2717
+   ],
+   "height": 14.7909,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "alder",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 7.074088021777648,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.021",
+   "node_name": "tree_021",
+   "region": "r0_2",
+   "asset": "kit:fir_b",
+   "res_path": "res://world_kit/props/fir_b.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -244.871,
+    6.949901771085038,
+    214.105
+   ],
+   "rot_y": 131.3,
+   "scale": 0.93,
+   "footprint": [
+    7.2404,
+    7.2798
+   ],
+   "height": 19.2053,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_b",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 6.949901771085038,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.022",
+   "node_name": "tree_022",
+   "region": "r0_2",
+   "asset": "kit:fir_a",
+   "res_path": "res://world_kit/props/fir_a.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -268.468,
+    6.52142813025381,
+    190.598
+   ],
+   "rot_y": 73.6,
+   "scale": 1.07,
+   "footprint": [
+    8.8704,
+    8.7568
+   ],
+   "height": 28.208,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_a",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 6.52142813025381,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.023",
+   "node_name": "tree_023",
+   "region": "r0_2",
+   "asset": "kit:alder",
+   "res_path": "res://world_kit/props/alder.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -260.636,
+    6.939164269066609,
+    204.742
+   ],
+   "rot_y": 287.9,
+   "scale": 0.88,
+   "footprint": [
+    9.2618,
+    10.2717
+   ],
+   "height": 14.7909,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "alder",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 6.939164269066609,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.024",
+   "node_name": "tree_024",
+   "region": "r0_3",
+   "asset": "kit:fir_a",
+   "res_path": "res://world_kit/props/fir_a.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -255.022,
+    6.386457564134709,
+    252.703
+   ],
+   "rot_y": 281.6,
+   "scale": 1.11,
+   "footprint": [
+    8.8704,
+    8.7568
+   ],
+   "height": 28.208,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_a",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 6.386457564134709,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.025",
+   "node_name": "tree_025",
+   "region": "r0_3",
+   "asset": "kit:fir_b",
+   "res_path": "res://world_kit/props/fir_b.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -260.681,
+    7.292474536692495,
+    230.034
+   ],
+   "rot_y": 284.1,
+   "scale": 0.97,
+   "footprint": [
+    7.2404,
+    7.2798
+   ],
+   "height": 19.2053,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_b",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 7.292474536692495,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.026",
+   "node_name": "tree_026",
+   "region": "r0_3",
+   "asset": "kit:fir_a",
+   "res_path": "res://world_kit/props/fir_a.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -250.674,
+    5.854469640392388,
+    254.621
+   ],
+   "rot_y": 142.5,
+   "scale": 0.99,
+   "footprint": [
+    8.8704,
+    8.7568
+   ],
+   "height": 28.208,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_a",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 5.854469640392388,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.027",
+   "node_name": "tree_027",
+   "region": "r0_3",
+   "asset": "kit:fir_a",
+   "res_path": "res://world_kit/props/fir_a.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -246.149,
+    6.684505096672815,
+    246.969
+   ],
+   "rot_y": 61.2,
+   "scale": 0.89,
+   "footprint": [
+    8.8704,
+    8.7568
+   ],
+   "height": 28.208,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_a",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 6.684505096672815,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.028",
+   "node_name": "tree_028",
+   "region": "r0_3",
+   "asset": "kit:fir_a",
+   "res_path": "res://world_kit/props/fir_a.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -270.814,
+    7.437561271572584,
+    252.55
+   ],
+   "rot_y": 290.3,
+   "scale": 0.9,
+   "footprint": [
+    8.8704,
+    8.7568
+   ],
+   "height": 28.208,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_a",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 7.437561271572584,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.029",
+   "node_name": "tree_029",
+   "region": "r0_3",
+   "asset": "kit:fir_b",
+   "res_path": "res://world_kit/props/fir_b.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -255.125,
+    7.242298784939791,
+    235.363
+   ],
+   "rot_y": 197.5,
+   "scale": 0.9,
+   "footprint": [
+    7.2404,
+    7.2798
+   ],
+   "height": 19.2053,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_b",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 7.242298784939791,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.030",
+   "node_name": "tree_030",
+   "region": "r0_3",
+   "asset": "kit:fir_a",
+   "res_path": "res://world_kit/props/fir_a.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -275.058,
+    7.799148431655141,
+    254.598
+   ],
+   "rot_y": 233.9,
+   "scale": 1.03,
+   "footprint": [
+    8.8704,
+    8.7568
+   ],
+   "height": 28.208,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_a",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 7.799148431655141,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.031",
+   "node_name": "tree_031",
+   "region": "r0_3",
+   "asset": "kit:fir_a",
+   "res_path": "res://world_kit/props/fir_a.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -246.558,
+    7.169640920548588,
+    237.948
+   ],
+   "rot_y": 313.8,
+   "scale": 1.14,
+   "footprint": [
+    8.8704,
+    8.7568
+   ],
+   "height": 28.208,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_a",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 7.169640920548588,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.032",
+   "node_name": "tree_032",
+   "region": "r0_4",
+   "asset": "kit:fir_b",
+   "res_path": "res://world_kit/props/fir_b.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -268.958,
+    7.190106726676639,
+    272.307
+   ],
+   "rot_y": 105.5,
+   "scale": 0.93,
+   "footprint": [
+    7.2404,
+    7.2798
+   ],
+   "height": 19.2053,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_b",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 7.190106726676639,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.033",
+   "node_name": "tree_033",
+   "region": "r0_4",
+   "asset": "kit:fir_a",
+   "res_path": "res://world_kit/props/fir_a.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -257.32,
+    5.4809781899075745,
+    272.54
+   ],
+   "rot_y": 150.8,
+   "scale": 0.9,
+   "footprint": [
+    8.8704,
+    8.7568
+   ],
+   "height": 28.208,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_a",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 5.4809781899075745,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.034",
+   "node_name": "tree_034",
+   "region": "r0_4",
+   "asset": "kit:fir_a",
+   "res_path": "res://world_kit/props/fir_a.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -247.289,
+    4.929673404862221,
+    275.467
+   ],
+   "rot_y": 164.9,
+   "scale": 1.05,
+   "footprint": [
+    8.8704,
+    8.7568
+   ],
+   "height": 28.208,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_a",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 4.929673404862221,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.035",
+   "node_name": "tree_035",
+   "region": "r0_4",
+   "asset": "kit:fir_b",
+   "res_path": "res://world_kit/props/fir_b.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -247.051,
+    4.909426322294792,
+    280.051
+   ],
+   "rot_y": 191.5,
+   "scale": 1.03,
+   "footprint": [
+    7.2404,
+    7.2798
+   ],
+   "height": 19.2053,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_b",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 4.909426322294792,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.036",
+   "node_name": "tree_036",
+   "region": "r0_4",
+   "asset": "kit:alder",
+   "res_path": "res://world_kit/props/alder.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -274.92,
+    6.987933635612144,
+    278.144
+   ],
+   "rot_y": 65.9,
+   "scale": 0.85,
+   "footprint": [
+    9.2618,
+    10.2717
+   ],
+   "height": 14.7909,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "alder",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 6.987933635612144,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.037",
+   "node_name": "tree_037",
+   "region": "r0_4",
+   "asset": "kit:fir_b",
+   "res_path": "res://world_kit/props/fir_b.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -250.726,
+    5.175586976263453,
+    269.843
+   ],
+   "rot_y": 170.5,
+   "scale": 1.1,
+   "footprint": [
+    7.2404,
+    7.2798
+   ],
+   "height": 19.2053,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_b",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 5.175586976263453,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.038",
+   "node_name": "tree_038",
+   "region": "r0_4",
+   "asset": "kit:alder",
+   "res_path": "res://world_kit/props/alder.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -259.431,
+    5.503498015374237,
+    281.719
+   ],
+   "rot_y": 282.3,
+   "scale": 0.89,
+   "footprint": [
+    9.2618,
+    10.2717
+   ],
+   "height": 14.7909,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "alder",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 5.503498015374237,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.039",
+   "node_name": "tree_039",
+   "region": "r0_4",
+   "asset": "kit:fir_b",
+   "res_path": "res://world_kit/props/fir_b.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -266.916,
+    5.910043811524382,
+    288.44
+   ],
+   "rot_y": 182.8,
+   "scale": 1.05,
+   "footprint": [
+    7.2404,
+    7.2798
+   ],
+   "height": 19.2053,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_b",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 5.910043811524382,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.040",
+   "node_name": "tree_040",
+   "region": "r0_5",
+   "asset": "kit:fir_a",
+   "res_path": "res://world_kit/props/fir_a.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -261.759,
+    5.693819537679882,
+    323.488
+   ],
+   "rot_y": 182.0,
+   "scale": 1.03,
+   "footprint": [
+    8.8704,
+    8.7568
+   ],
+   "height": 28.208,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_a",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 5.693819537679882,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.041",
+   "node_name": "tree_041",
+   "region": "r0_5",
+   "asset": "kit:fir_b",
+   "res_path": "res://world_kit/props/fir_b.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -254.025,
+    5.352569361883845,
+    318.523
+   ],
+   "rot_y": 192.0,
+   "scale": 1.02,
+   "footprint": [
+    7.2404,
+    7.2798
+   ],
+   "height": 19.2053,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_b",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 5.352569361883845,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.042",
+   "node_name": "tree_042",
+   "region": "r0_5",
+   "asset": "kit:alder",
+   "res_path": "res://world_kit/props/alder.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -267.453,
+    5.77659467074178,
+    321.845
+   ],
+   "rot_y": 339.6,
+   "scale": 1.14,
+   "footprint": [
+    9.2618,
+    10.2717
+   ],
+   "height": 14.7909,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "alder",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 5.77659467074178,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.043",
+   "node_name": "tree_043",
+   "region": "r0_5",
+   "asset": "kit:fir_a",
+   "res_path": "res://world_kit/props/fir_a.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -271.249,
+    5.15619214022426,
+    308.27
+   ],
+   "rot_y": 159.2,
+   "scale": 0.88,
+   "footprint": [
+    8.8704,
+    8.7568
+   ],
+   "height": 28.208,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_a",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 5.15619214022426,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.044",
+   "node_name": "tree_044",
+   "region": "r0_5",
+   "asset": "kit:fir_a",
+   "res_path": "res://world_kit/props/fir_a.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -268.04,
+    4.889073887143994,
+    306.767
+   ],
+   "rot_y": 241.0,
+   "scale": 1.12,
+   "footprint": [
+    8.8704,
+    8.7568
+   ],
+   "height": 28.208,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_a",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 4.889073887143994,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.045",
+   "node_name": "tree_045",
+   "region": "r0_5",
+   "asset": "kit:fir_b",
+   "res_path": "res://world_kit/props/fir_b.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -247.692,
+    5.085853091916761,
+    309.288
+   ],
+   "rot_y": 257.8,
+   "scale": 1.08,
+   "footprint": [
+    7.2404,
+    7.2798
+   ],
+   "height": 19.2053,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_b",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 5.085853091916761,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.046",
+   "node_name": "tree_046",
+   "region": "r0_5",
+   "asset": "kit:fir_b",
+   "res_path": "res://world_kit/props/fir_b.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -271.068,
+    6.2928407795949965,
+    331.868
+   ],
+   "rot_y": 348.3,
+   "scale": 0.93,
+   "footprint": [
+    7.2404,
+    7.2798
+   ],
+   "height": 19.2053,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_b",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 6.2928407795949965,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.047",
+   "node_name": "tree_047",
+   "region": "r0_5",
+   "asset": "kit:alder",
+   "res_path": "res://world_kit/props/alder.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -245.972,
+    5.127022034452388,
+    316.846
+   ],
+   "rot_y": 175.4,
+   "scale": 1.2,
+   "footprint": [
+    9.2618,
+    10.2717
+   ],
+   "height": 14.7909,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "alder",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 5.127022034452388,
+   "y_offset": 0.0
+  },
+  {
+   "id": "boulder_a.04",
+   "node_name": "boulder_a_04",
+   "region": "r1_0",
+   "asset": "kit:boulder_a",
+   "res_path": "res://world_kit/props/boulder_a.glb",
+   "builtin": "",
+   "shape": "box",
+   "color": "#b07d48",
+   "pos": [
+    -209.469,
+    -0.3503385419347467,
+    137.355
+   ],
+   "rot_y": 111.1,
+   "scale": 1.0,
+   "footprint": [
+    2.5202,
+    1.9802
+   ],
+   "height": 1.1226,
+   "tags": [
+    "prop",
+    "rock"
+   ],
+   "solid": true,
+   "placed_asset": "props/boulder_a.glb",
+   "catalog_id": "boulder_a",
+   "vis": {
+    "begin": 0.0,
+    "end": 150.0,
+    "end_margin": 15.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": -0.3503385419347467,
+   "y_offset": 0.0
+  },
+  {
+   "id": "fern.06",
+   "node_name": "fern_06",
+   "region": "r1_0",
+   "asset": "kit:fern_cluster",
+   "res_path": "res://world_kit/props/fern_cluster.glb",
+   "builtin": "",
+   "shape": "box",
+   "color": "#b07d48",
+   "pos": [
+    -207.452,
+    -0.5214086512136937,
+    130.039
+   ],
+   "rot_y": 240.7,
+   "scale": 1.0,
+   "footprint": [
+    2.1064,
+    2.1657
+   ],
+   "height": 0.8064,
+   "tags": [
+    "foliage"
+   ],
+   "solid": false,
+   "placed_asset": "props/fern_cluster.glb",
+   "catalog_id": "fern_cluster",
+   "vis": {
+    "begin": 0.0,
+    "end": 60.0,
+    "end_margin": 10.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": -0.5214086512136937,
+   "y_offset": 0.0
+  },
+  {
+   "id": "fern.07",
+   "node_name": "fern_07",
+   "region": "r1_0",
+   "asset": "kit:fern_cluster",
+   "res_path": "res://world_kit/props/fern_cluster.glb",
+   "builtin": "",
+   "shape": "box",
+   "color": "#b07d48",
+   "pos": [
+    -220.554,
+    -0.5513758547710665,
+    134.214
+   ],
+   "rot_y": 60.5,
+   "scale": 1.0,
+   "footprint": [
+    2.1064,
+    2.1657
+   ],
+   "height": 0.8064,
+   "tags": [
+    "foliage"
+   ],
+   "solid": false,
+   "placed_asset": "props/fern_cluster.glb",
+   "catalog_id": "fern_cluster",
+   "vis": {
+    "begin": 0.0,
+    "end": 60.0,
+    "end_margin": 10.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": -0.5513758547710665,
+   "y_offset": 0.0
+  },
+  {
+   "id": "fern.08",
+   "node_name": "fern_08",
+   "region": "r1_0",
+   "asset": "kit:fern_cluster",
+   "res_path": "res://world_kit/props/fern_cluster.glb",
+   "builtin": "",
+   "shape": "box",
+   "color": "#b07d48",
+   "pos": [
+    -215.827,
+    -0.6951281301980465,
+    112.063
+   ],
+   "rot_y": 276.6,
+   "scale": 1.0,
+   "footprint": [
+    2.1064,
+    2.1657
+   ],
+   "height": 0.8064,
+   "tags": [
+    "foliage"
+   ],
+   "solid": false,
+   "placed_asset": "props/fern_cluster.glb",
+   "catalog_id": "fern_cluster",
+   "vis": {
+    "begin": 0.0,
+    "end": 60.0,
+    "end_margin": 10.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": -0.6951281301980465,
+   "y_offset": 0.0
+  },
+  {
+   "id": "fern.09",
+   "node_name": "fern_09",
+   "region": "r1_0",
+   "asset": "kit:fern_cluster",
+   "res_path": "res://world_kit/props/fern_cluster.glb",
+   "builtin": "",
+   "shape": "box",
+   "color": "#b07d48",
+   "pos": [
+    -215.215,
+    -0.7620723807065097,
+    122.44
+   ],
+   "rot_y": 140.7,
+   "scale": 1.0,
+   "footprint": [
+    2.1064,
+    2.1657
+   ],
+   "height": 0.8064,
+   "tags": [
+    "foliage"
+   ],
+   "solid": false,
+   "placed_asset": "props/fern_cluster.glb",
+   "catalog_id": "fern_cluster",
+   "vis": {
+    "begin": 0.0,
+    "end": 60.0,
+    "end_margin": 10.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": -0.7620723807065097,
+   "y_offset": 0.0
+  },
+  {
+   "id": "fern.11",
+   "node_name": "fern_11",
+   "region": "r1_0",
+   "asset": "kit:fern_cluster",
+   "res_path": "res://world_kit/props/fern_cluster.glb",
+   "builtin": "",
+   "shape": "box",
+   "color": "#b07d48",
+   "pos": [
+    -212.871,
+    -0.689598652667943,
+    121.579
+   ],
+   "rot_y": 84.0,
+   "scale": 1.0,
+   "footprint": [
+    2.1064,
+    2.1657
+   ],
+   "height": 0.8064,
+   "tags": [
+    "foliage"
+   ],
+   "solid": false,
+   "placed_asset": "props/fern_cluster.glb",
+   "catalog_id": "fern_cluster",
+   "vis": {
+    "begin": 0.0,
+    "end": 60.0,
+    "end_margin": 10.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": -0.689598652667943,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.048",
+   "node_name": "tree_048",
+   "region": "r1_0",
+   "asset": "kit:fir_a",
+   "res_path": "res://world_kit/props/fir_a.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -209.694,
+    -0.7485788344225313,
+    109.505
+   ],
+   "rot_y": 155.3,
+   "scale": 1.03,
+   "footprint": [
+    8.8704,
+    8.7568
+   ],
+   "height": 28.208,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_a",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": -0.7485788344225313,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.049",
+   "node_name": "tree_049",
+   "region": "r1_0",
+   "asset": "kit:fir_b",
+   "res_path": "res://world_kit/props/fir_b.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -224.987,
+    0.03720468142383382,
+    110.568
+   ],
+   "rot_y": 114.7,
+   "scale": 1.1,
+   "footprint": [
+    7.2404,
+    7.2798
+   ],
+   "height": 19.2053,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_b",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 0.03720468142383382,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.050",
+   "node_name": "tree_050",
+   "region": "r1_0",
+   "asset": "kit:alder",
+   "res_path": "res://world_kit/props/alder.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -234.896,
+    0.5173443463567047,
+    121.676
+   ],
+   "rot_y": 158.6,
+   "scale": 0.86,
+   "footprint": [
+    9.2618,
+    10.2717
+   ],
+   "height": 14.7909,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "alder",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 0.5173443463567047,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.051",
+   "node_name": "tree_051",
+   "region": "r1_0",
+   "asset": "kit:alder",
+   "res_path": "res://world_kit/props/alder.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -225.224,
+    -0.06296452690480336,
+    123.842
+   ],
+   "rot_y": 184.4,
+   "scale": 0.87,
+   "footprint": [
+    9.2618,
+    10.2717
+   ],
+   "height": 14.7909,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "alder",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": -0.06296452690480336,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.052",
+   "node_name": "tree_052",
+   "region": "r1_0",
+   "asset": "kit:fir_a",
+   "res_path": "res://world_kit/props/fir_a.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -204.962,
+    -0.4475065835617613,
+    128.939
+   ],
+   "rot_y": 349.8,
+   "scale": 0.89,
+   "footprint": [
+    8.8704,
+    8.7568
+   ],
+   "height": 28.208,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_a",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": -0.4475065835617613,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.053",
+   "node_name": "tree_053",
+   "region": "r1_0",
+   "asset": "kit:fir_a",
+   "res_path": "res://world_kit/props/fir_a.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -227.268,
+    0.16695246966863664,
+    105.727
+   ],
+   "rot_y": 280.4,
+   "scale": 0.94,
+   "footprint": [
+    8.8704,
+    8.7568
+   ],
+   "height": 28.208,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_a",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 0.16695246966863664,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.054",
+   "node_name": "tree_054",
+   "region": "r1_0",
+   "asset": "kit:alder",
+   "res_path": "res://world_kit/props/alder.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -231.484,
+    0.4210733598068863,
+    117.59
+   ],
+   "rot_y": 328.1,
+   "scale": 1.14,
+   "footprint": [
+    9.2618,
+    10.2717
+   ],
+   "height": 14.7909,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "alder",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 0.4210733598068863,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.055",
+   "node_name": "tree_055",
+   "region": "r1_0",
+   "asset": "kit:fir_a",
+   "res_path": "res://world_kit/props/fir_a.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -227.483,
+    0.2813067077986773,
+    109.13
+   ],
+   "rot_y": 330.9,
+   "scale": 1.05,
+   "footprint": [
+    8.8704,
+    8.7568
+   ],
+   "height": 28.208,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_a",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 0.2813067077986773,
+   "y_offset": 0.0
+  },
+  {
+   "id": "boulder_a.01",
+   "node_name": "boulder_a_01",
+   "region": "r1_1",
+   "asset": "kit:boulder_a",
+   "res_path": "res://world_kit/props/boulder_a.glb",
+   "builtin": "",
+   "shape": "box",
+   "color": "#b07d48",
+   "pos": [
+    -212.146,
+    0.3861879605745173,
+    146.557
+   ],
+   "rot_y": 297.7,
+   "scale": 1.0,
+   "footprint": [
+    2.5202,
+    1.9802
+   ],
+   "height": 1.1226,
+   "tags": [
+    "prop",
+    "rock"
+   ],
+   "solid": true,
+   "placed_asset": "props/boulder_a.glb",
+   "catalog_id": "boulder_a",
+   "vis": {
+    "begin": 0.0,
+    "end": 150.0,
+    "end_margin": 15.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 0.3861879605745173,
+   "y_offset": 0.0
+  },
+  {
+   "id": "boulder_a.03",
+   "node_name": "boulder_a_03",
+   "region": "r1_1",
+   "asset": "kit:boulder_a",
+   "res_path": "res://world_kit/props/boulder_a.glb",
+   "builtin": "",
+   "shape": "box",
+   "color": "#b07d48",
+   "pos": [
+    -214.353,
+    0.5829896545910955,
+    159.575
+   ],
+   "rot_y": 104.3,
+   "scale": 1.0,
+   "footprint": [
+    2.5202,
+    1.9802
+   ],
+   "height": 1.1226,
+   "tags": [
+    "prop",
+    "rock"
+   ],
+   "solid": true,
+   "placed_asset": "props/boulder_a.glb",
+   "catalog_id": "boulder_a",
+   "vis": {
+    "begin": 0.0,
+    "end": 150.0,
+    "end_margin": 15.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 0.5829896545910955,
+   "y_offset": 0.0
+  },
+  {
+   "id": "fern.01",
+   "node_name": "fern_01",
+   "region": "r1_1",
+   "asset": "kit:fern_cluster",
+   "res_path": "res://world_kit/props/fern_cluster.glb",
+   "builtin": "",
+   "shape": "box",
+   "color": "#b07d48",
+   "pos": [
+    -219.722,
+    0.22240121356195885,
+    145.573
+   ],
+   "rot_y": 275.2,
+   "scale": 1.0,
+   "footprint": [
+    2.1064,
+    2.1657
+   ],
+   "height": 0.8064,
+   "tags": [
+    "foliage"
+   ],
+   "solid": false,
+   "placed_asset": "props/fern_cluster.glb",
+   "catalog_id": "fern_cluster",
+   "vis": {
+    "begin": 0.0,
+    "end": 60.0,
+    "end_margin": 10.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 0.22240121356195885,
+   "y_offset": 0.0
+  },
+  {
+   "id": "fern.02",
+   "node_name": "fern_02",
+   "region": "r1_1",
+   "asset": "kit:fern_cluster",
+   "res_path": "res://world_kit/props/fern_cluster.glb",
+   "builtin": "",
+   "shape": "box",
+   "color": "#b07d48",
+   "pos": [
+    -205.995,
+    0.3522824839291765,
+    147.062
+   ],
+   "rot_y": 214.0,
+   "scale": 1.0,
+   "footprint": [
+    2.1064,
+    2.1657
+   ],
+   "height": 0.8064,
+   "tags": [
+    "foliage"
+   ],
+   "solid": false,
+   "placed_asset": "props/fern_cluster.glb",
+   "catalog_id": "fern_cluster",
+   "vis": {
+    "begin": 0.0,
+    "end": 60.0,
+    "end_margin": 10.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 0.3522824839291765,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.056",
+   "node_name": "tree_056",
+   "region": "r1_1",
+   "asset": "kit:alder",
+   "res_path": "res://world_kit/props/alder.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -233.717,
+    0.6625147953122088,
+    165.834
+   ],
+   "rot_y": 153.1,
+   "scale": 0.88,
+   "footprint": [
+    9.2618,
+    10.2717
+   ],
+   "height": 14.7909,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "alder",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 0.6625147953122088,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.057",
+   "node_name": "tree_057",
+   "region": "r1_1",
+   "asset": "kit:fir_a",
+   "res_path": "res://world_kit/props/fir_a.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -206.411,
+    0.2894909722197987,
+    164.168
+   ],
+   "rot_y": 288.6,
+   "scale": 0.88,
+   "footprint": [
+    8.8704,
+    8.7568
+   ],
+   "height": 28.208,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_a",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 0.2894909722197987,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.058",
+   "node_name": "tree_058",
+   "region": "r1_1",
+   "asset": "kit:alder",
+   "res_path": "res://world_kit/props/alder.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -208.754,
+    0.2990168700074456,
+    158.567
+   ],
+   "rot_y": 122.1,
+   "scale": 1.04,
+   "footprint": [
+    9.2618,
+    10.2717
+   ],
+   "height": 14.7909,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "alder",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 0.2990168700074456,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.059",
+   "node_name": "tree_059",
+   "region": "r1_1",
+   "asset": "kit:fir_b",
+   "res_path": "res://world_kit/props/fir_b.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -206.773,
+    0.373115353383092,
+    152.804
+   ],
+   "rot_y": 46.5,
+   "scale": 1.03,
+   "footprint": [
+    7.2404,
+    7.2798
+   ],
+   "height": 19.2053,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_b",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 0.373115353383092,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.060",
+   "node_name": "tree_060",
+   "region": "r1_1",
+   "asset": "kit:alder",
+   "res_path": "res://world_kit/props/alder.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -228.108,
+    0.9456609117417152,
+    147.893
+   ],
+   "rot_y": 58.1,
+   "scale": 0.87,
+   "footprint": [
+    9.2618,
+    10.2717
+   ],
+   "height": 14.7909,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "alder",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 0.9456609117417152,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.061",
+   "node_name": "tree_061",
+   "region": "r1_1",
+   "asset": "kit:fir_a",
+   "res_path": "res://world_kit/props/fir_a.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -229.245,
+    0.7950104645116767,
+    154.172
+   ],
+   "rot_y": 109.8,
+   "scale": 1.12,
+   "footprint": [
+    8.8704,
+    8.7568
+   ],
+   "height": 28.208,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_a",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 0.7950104645116767,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.062",
+   "node_name": "tree_062",
+   "region": "r1_1",
+   "asset": "kit:fir_b",
+   "res_path": "res://world_kit/props/fir_b.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -226.511,
+    0.7364291683994395,
+    160.003
+   ],
+   "rot_y": 64.0,
+   "scale": 0.97,
+   "footprint": [
+    7.2404,
+    7.2798
+   ],
+   "height": 19.2053,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_b",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 0.7364291683994395,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.063",
+   "node_name": "tree_063",
+   "region": "r1_1",
+   "asset": "kit:fir_b",
+   "res_path": "res://world_kit/props/fir_b.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -234.937,
+    0.9000645980712711,
+    152.264
+   ],
+   "rot_y": 5.5,
+   "scale": 1.11,
+   "footprint": [
+    7.2404,
+    7.2798
+   ],
+   "height": 19.2053,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_b",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 0.9000645980712711,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.064",
+   "node_name": "tree_064",
+   "region": "r1_2",
+   "asset": "kit:fir_b",
+   "res_path": "res://world_kit/props/fir_b.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -218.417,
+    0.5496586977951168,
+    190.373
+   ],
+   "rot_y": 170.9,
+   "scale": 1.18,
+   "footprint": [
+    7.2404,
+    7.2798
+   ],
+   "height": 19.2053,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_b",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 0.5496586977951168,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.065",
+   "node_name": "tree_065",
+   "region": "r1_2",
+   "asset": "kit:alder",
+   "res_path": "res://world_kit/props/alder.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -232.205,
+    5.911274323776379,
+    209.887
+   ],
+   "rot_y": 155.6,
+   "scale": 1.02,
+   "footprint": [
+    9.2618,
+    10.2717
+   ],
+   "height": 14.7909,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "alder",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 5.911274323776379,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.066",
+   "node_name": "tree_066",
+   "region": "r1_2",
+   "asset": "kit:fir_b",
+   "res_path": "res://world_kit/props/fir_b.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -209.627,
+    0.5010924684120255,
+    196.686
+   ],
+   "rot_y": 182.4,
+   "scale": 1.09,
+   "footprint": [
+    7.2404,
+    7.2798
+   ],
+   "height": 19.2053,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_b",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 0.5010924684120255,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.067",
+   "node_name": "tree_067",
+   "region": "r1_2",
+   "asset": "kit:fir_a",
+   "res_path": "res://world_kit/props/fir_a.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -209.699,
+    0.862746494664016,
+    206.408
+   ],
+   "rot_y": 229.0,
+   "scale": 0.99,
+   "footprint": [
+    8.8704,
+    8.7568
+   ],
+   "height": 28.208,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_a",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 0.862746494664016,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.068",
+   "node_name": "tree_068",
+   "region": "r1_2",
+   "asset": "kit:fir_a",
+   "res_path": "res://world_kit/props/fir_a.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -224.726,
+    0.40699821880411235,
+    186.186
+   ],
+   "rot_y": 46.7,
+   "scale": 0.87,
+   "footprint": [
+    8.8704,
+    8.7568
+   ],
+   "height": 28.208,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_a",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 0.40699821880411235,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.069",
+   "node_name": "tree_069",
+   "region": "r1_2",
+   "asset": "kit:fir_a",
+   "res_path": "res://world_kit/props/fir_a.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -212.532,
+    0.5190967370924184,
+    192.423
+   ],
+   "rot_y": 58.8,
+   "scale": 0.88,
+   "footprint": [
+    8.8704,
+    8.7568
+   ],
+   "height": 28.208,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_a",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 0.5190967370924184,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.070",
+   "node_name": "tree_070",
+   "region": "r1_2",
+   "asset": "kit:fir_b",
+   "res_path": "res://world_kit/props/fir_b.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -209.421,
+    1.011004946889031,
+    211.487
+   ],
+   "rot_y": 241.4,
+   "scale": 0.95,
+   "footprint": [
+    7.2404,
+    7.2798
+   ],
+   "height": 19.2053,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_b",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 1.011004946889031,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.071",
+   "node_name": "tree_071",
+   "region": "r1_2",
+   "asset": "kit:alder",
+   "res_path": "res://world_kit/props/alder.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -227.991,
+    1.8785570199481185,
+    193.585
+   ],
+   "rot_y": 165.4,
+   "scale": 0.91,
+   "footprint": [
+    9.2618,
+    10.2717
+   ],
+   "height": 14.7909,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "alder",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 1.8785570199481185,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.072",
+   "node_name": "tree_072",
+   "region": "r1_3",
+   "asset": "kit:fir_a",
+   "res_path": "res://world_kit/props/fir_a.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -221.679,
+    5.6485576028147335,
+    232.661
+   ],
+   "rot_y": 346.2,
+   "scale": 1.19,
+   "footprint": [
+    8.8704,
+    8.7568
+   ],
+   "height": 28.208,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_a",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 5.6485576028147335,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.073",
+   "node_name": "tree_073",
+   "region": "r1_3",
+   "asset": "kit:fir_a",
+   "res_path": "res://world_kit/props/fir_a.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -218.541,
+    5.3448681757193945,
+    232.078
+   ],
+   "rot_y": 347.6,
+   "scale": 0.96,
+   "footprint": [
+    8.8704,
+    8.7568
+   ],
+   "height": 28.208,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_a",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 5.3448681757193945,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.074",
+   "node_name": "tree_074",
+   "region": "r1_3",
+   "asset": "kit:fir_a",
+   "res_path": "res://world_kit/props/fir_a.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -224.446,
+    5.676026036720341,
+    224.533
+   ],
+   "rot_y": 137.4,
+   "scale": 1.02,
+   "footprint": [
+    8.8704,
+    8.7568
+   ],
+   "height": 28.208,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_a",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 5.676026036720341,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.075",
+   "node_name": "tree_075",
+   "region": "r1_3",
+   "asset": "kit:fir_b",
+   "res_path": "res://world_kit/props/fir_b.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -219.853,
+    5.095932211965707,
+    224.653
+   ],
+   "rot_y": 95.1,
+   "scale": 0.88,
+   "footprint": [
+    7.2404,
+    7.2798
+   ],
+   "height": 19.2053,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_b",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 5.095932211965707,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.076",
+   "node_name": "tree_076",
+   "region": "r1_3",
+   "asset": "kit:fir_a",
+   "res_path": "res://world_kit/props/fir_a.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -234.803,
+    6.691373237291977,
+    233.932
+   ],
+   "rot_y": 83.8,
+   "scale": 1.05,
+   "footprint": [
+    8.8704,
+    8.7568
+   ],
+   "height": 28.208,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_a",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 6.691373237291977,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.077",
+   "node_name": "tree_077",
+   "region": "r1_3",
+   "asset": "kit:fir_b",
+   "res_path": "res://world_kit/props/fir_b.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -219.095,
+    5.301738921981627,
+    247.767
+   ],
+   "rot_y": 236.7,
+   "scale": 1.1,
+   "footprint": [
+    7.2404,
+    7.2798
+   ],
+   "height": 19.2053,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_b",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 5.301738921981627,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.078",
+   "node_name": "tree_078",
+   "region": "r1_3",
+   "asset": "kit:fir_a",
+   "res_path": "res://world_kit/props/fir_a.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -208.248,
+    2.590357105058988,
+    236.575
+   ],
+   "rot_y": 117.4,
+   "scale": 1.19,
+   "footprint": [
+    8.8704,
+    8.7568
+   ],
+   "height": 28.208,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_a",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 2.590357105058988,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.079",
+   "node_name": "tree_079",
+   "region": "r1_3",
+   "asset": "kit:alder",
+   "res_path": "res://world_kit/props/alder.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -230.867,
+    6.005922365930502,
+    246.949
+   ],
+   "rot_y": 231.6,
+   "scale": 0.87,
+   "footprint": [
+    9.2618,
+    10.2717
+   ],
+   "height": 14.7909,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "alder",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 6.005922365930502,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.080",
+   "node_name": "tree_080",
+   "region": "r1_4",
+   "asset": "kit:fir_b",
+   "res_path": "res://world_kit/props/fir_b.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -209.606,
+    2.9567791470874063,
+    292.15
+   ],
+   "rot_y": 225.8,
+   "scale": 1.11,
+   "footprint": [
+    7.2404,
+    7.2798
+   ],
+   "height": 19.2053,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_b",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 2.9567791470874063,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.081",
+   "node_name": "tree_081",
+   "region": "r1_4",
+   "asset": "kit:fir_a",
+   "res_path": "res://world_kit/props/fir_a.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -210.321,
+    3.486787789052247,
+    268.819
+   ],
+   "rot_y": 188.6,
+   "scale": 1.03,
+   "footprint": [
+    8.8704,
+    8.7568
+   ],
+   "height": 28.208,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_a",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 3.486787789052247,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.082",
+   "node_name": "tree_082",
+   "region": "r1_4",
+   "asset": "kit:alder",
+   "res_path": "res://world_kit/props/alder.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -214.007,
+    3.6840885480699512,
+    271.628
+   ],
+   "rot_y": 11.2,
+   "scale": 0.9,
+   "footprint": [
+    9.2618,
+    10.2717
+   ],
+   "height": 14.7909,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "alder",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 3.6840885480699512,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.083",
+   "node_name": "tree_083",
+   "region": "r1_4",
+   "asset": "kit:fir_b",
+   "res_path": "res://world_kit/props/fir_b.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -224.318,
+    4.714686216663708,
+    267.752
+   ],
+   "rot_y": 300.9,
+   "scale": 1.05,
+   "footprint": [
+    7.2404,
+    7.2798
+   ],
+   "height": 19.2053,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_b",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 4.714686216663708,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.084",
+   "node_name": "tree_084",
+   "region": "r1_4",
+   "asset": "kit:fir_b",
+   "res_path": "res://world_kit/props/fir_b.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -235.397,
+    4.869762016616068,
+    289.229
+   ],
+   "rot_y": 269.4,
+   "scale": 1.03,
+   "footprint": [
+    7.2404,
+    7.2798
+   ],
+   "height": 19.2053,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_b",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 4.869762016616068,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.085",
+   "node_name": "tree_085",
+   "region": "r1_4",
+   "asset": "kit:fir_a",
+   "res_path": "res://world_kit/props/fir_a.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -227.682,
+    4.910416047110289,
+    266.808
+   ],
+   "rot_y": 95.6,
+   "scale": 1.11,
+   "footprint": [
+    8.8704,
+    8.7568
+   ],
+   "height": 28.208,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_a",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 4.910416047110289,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.086",
+   "node_name": "tree_086",
+   "region": "r1_4",
+   "asset": "kit:fir_b",
+   "res_path": "res://world_kit/props/fir_b.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -229.138,
+    4.388518868055009,
+    287.435
+   ],
+   "rot_y": 351.3,
+   "scale": 1.02,
+   "footprint": [
+    7.2404,
+    7.2798
+   ],
+   "height": 19.2053,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_b",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 4.388518868055009,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.087",
+   "node_name": "tree_087",
+   "region": "r1_4",
+   "asset": "kit:fir_b",
+   "res_path": "res://world_kit/props/fir_b.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -223.641,
+    4.250024192288194,
+    279.349
+   ],
+   "rot_y": 246.1,
+   "scale": 1.12,
+   "footprint": [
+    7.2404,
+    7.2798
+   ],
+   "height": 19.2053,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_b",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 4.250024192288194,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.088",
+   "node_name": "tree_088",
+   "region": "r1_5",
+   "asset": "kit:fir_a",
+   "res_path": "res://world_kit/props/fir_a.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -216.374,
+    3.6454808875897093,
+    324.426
+   ],
+   "rot_y": 27.9,
+   "scale": 0.9,
+   "footprint": [
+    8.8704,
+    8.7568
+   ],
+   "height": 28.208,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_a",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 3.6454808875897093,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.089",
+   "node_name": "tree_089",
+   "region": "r1_5",
+   "asset": "kit:fir_b",
+   "res_path": "res://world_kit/props/fir_b.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -227.628,
+    4.335211739058003,
+    327.54
+   ],
+   "rot_y": 109.6,
+   "scale": 1.05,
+   "footprint": [
+    7.2404,
+    7.2798
+   ],
+   "height": 19.2053,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_b",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 4.335211739058003,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.090",
+   "node_name": "tree_090",
+   "region": "r1_5",
+   "asset": "kit:alder",
+   "res_path": "res://world_kit/props/alder.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -226.483,
+    3.8428024510606136,
+    320.513
+   ],
+   "rot_y": 167.3,
+   "scale": 1.01,
+   "footprint": [
+    9.2618,
+    10.2717
+   ],
+   "height": 14.7909,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "alder",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 3.8428024510606136,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.091",
+   "node_name": "tree_091",
+   "region": "r1_5",
+   "asset": "kit:fir_a",
+   "res_path": "res://world_kit/props/fir_a.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -231.826,
+    5.074472873562222,
+    332.204
+   ],
+   "rot_y": 71.7,
+   "scale": 1.19,
+   "footprint": [
+    8.8704,
+    8.7568
+   ],
+   "height": 28.208,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_a",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 5.074472873562222,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.092",
+   "node_name": "tree_092",
+   "region": "r1_5",
+   "asset": "kit:alder",
+   "res_path": "res://world_kit/props/alder.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -206.476,
+    2.552544744976231,
+    305.043
+   ],
+   "rot_y": 165.2,
+   "scale": 1.14,
+   "footprint": [
+    9.2618,
+    10.2717
+   ],
+   "height": 14.7909,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "alder",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 2.552544744976231,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.093",
+   "node_name": "tree_093",
+   "region": "r1_5",
+   "asset": "kit:fir_b",
+   "res_path": "res://world_kit/props/fir_b.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -205.489,
+    2.7115014725821283,
+    318.433
+   ],
+   "rot_y": 96.7,
+   "scale": 0.92,
+   "footprint": [
+    7.2404,
+    7.2798
+   ],
+   "height": 19.2053,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_b",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 2.7115014725821283,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.094",
+   "node_name": "tree_094",
+   "region": "r1_5",
+   "asset": "kit:fir_b",
+   "res_path": "res://world_kit/props/fir_b.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -206.187,
+    2.5302645194606157,
+    311.032
+   ],
+   "rot_y": 209.3,
+   "scale": 0.9,
+   "footprint": [
+    7.2404,
+    7.2798
+   ],
+   "height": 19.2053,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_b",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 2.5302645194606157,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.095",
+   "node_name": "tree_095",
+   "region": "r1_5",
+   "asset": "kit:fir_a",
+   "res_path": "res://world_kit/props/fir_a.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -219.254,
+    3.963052182265372,
+    334.035
+   ],
+   "rot_y": 47.7,
+   "scale": 1.14,
+   "footprint": [
+    8.8704,
+    8.7568
+   ],
+   "height": 28.208,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_a",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 3.963052182265372,
+   "y_offset": 0.0
+  },
+  {
+   "id": "creek.footbridge",
+   "node_name": "creek_footbridge",
+   "region": "r2_0",
+   "asset": "kit:footbridge",
+   "res_path": "res://world_kit/props/footbridge.glb",
+   "builtin": "",
+   "shape": "box",
+   "color": "#b07d48",
+   "pos": [
+    -176.6819492034677,
+    -3.386,
+    123.82092570875919
+   ],
+   "rot_y": 289.36820904190597,
+   "scale": 1.0,
+   "footprint": [
+    1.9,
+    12.6019
+   ],
+   "height": 1.6088,
+   "tags": [
+    "prop",
+    "landmark",
+    "abs_y",
+    "allow_on_path"
+   ],
+   "solid": true,
+   "placed_asset": "props/footbridge.glb",
+   "catalog_id": "footbridge",
+   "vis": {
+    "begin": 0.0,
+    "end": 100.0,
+    "end_margin": 15.0,
+    "fade_mode": 0
+   },
+   "no_batch": true,
+   "light": null,
+   "ground_y": -5.2218368658028105,
+   "y_offset": 1.8358368658028104
+  },
+  {
+   "id": "boulder_a.00",
+   "node_name": "boulder_a_00",
+   "region": "r2_0",
+   "asset": "kit:boulder_a",
+   "res_path": "res://world_kit/props/boulder_a.glb",
+   "builtin": "",
+   "shape": "box",
+   "color": "#b07d48",
+   "pos": [
+    -184.135,
+    -0.2617152619586882,
+    135.994
+   ],
+   "rot_y": 192.9,
+   "scale": 1.0,
+   "footprint": [
+    2.5202,
+    1.9802
+   ],
+   "height": 1.1226,
+   "tags": [
+    "prop",
+    "rock"
+   ],
+   "solid": true,
+   "placed_asset": "props/boulder_a.glb",
+   "catalog_id": "boulder_a",
+   "vis": {
+    "begin": 0.0,
+    "end": 150.0,
+    "end_margin": 15.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": -0.2617152619586882,
+   "y_offset": 0.0
+  },
+  {
+   "id": "boulder_b.03",
+   "node_name": "boulder_b_03",
+   "region": "r2_0",
+   "asset": "kit:boulder_b",
+   "res_path": "res://world_kit/props/boulder_b.glb",
+   "builtin": "",
+   "shape": "box",
+   "color": "#b07d48",
+   "pos": [
+    -167.673,
+    -4.508459990501773,
+    137.363
+   ],
+   "rot_y": 150.5,
+   "scale": 1.0,
+   "footprint": [
+    1.3982,
+    1.2732
+   ],
+   "height": 0.6878,
+   "tags": [
+    "prop",
+    "rock"
+   ],
+   "solid": true,
+   "placed_asset": "props/boulder_b.glb",
+   "catalog_id": "boulder_b",
+   "vis": {
+    "begin": 0.0,
+    "end": 150.0,
+    "end_margin": 15.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": -4.508459990501773,
+   "y_offset": 0.0
+  },
+  {
+   "id": "fern.00",
+   "node_name": "fern_00",
+   "region": "r2_0",
+   "asset": "kit:fern_cluster",
+   "res_path": "res://world_kit/props/fern_cluster.glb",
+   "builtin": "",
+   "shape": "box",
+   "color": "#b07d48",
+   "pos": [
+    -183.825,
+    -5.331833238451441,
+    117.18
+   ],
+   "rot_y": 176.0,
+   "scale": 1.0,
+   "footprint": [
+    2.1064,
+    2.1657
+   ],
+   "height": 0.8064,
+   "tags": [
+    "foliage"
+   ],
+   "solid": false,
+   "placed_asset": "props/fern_cluster.glb",
+   "catalog_id": "fern_cluster",
+   "vis": {
+    "begin": 0.0,
+    "end": 60.0,
+    "end_margin": 10.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": -5.331833238451441,
+   "y_offset": 0.0
+  },
+  {
+   "id": "fern.04",
+   "node_name": "fern_04",
+   "region": "r2_0",
+   "asset": "kit:fern_cluster",
+   "res_path": "res://world_kit/props/fern_cluster.glb",
+   "builtin": "",
+   "shape": "box",
+   "color": "#b07d48",
+   "pos": [
+    -188.474,
+    -5.236829927548307,
+    112.158
+   ],
+   "rot_y": 252.5,
+   "scale": 1.0,
+   "footprint": [
+    2.1064,
+    2.1657
+   ],
+   "height": 0.8064,
+   "tags": [
+    "foliage"
+   ],
+   "solid": false,
+   "placed_asset": "props/fern_cluster.glb",
+   "catalog_id": "fern_cluster",
+   "vis": {
+    "begin": 0.0,
+    "end": 60.0,
+    "end_margin": 10.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": -5.236829927548307,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.096",
+   "node_name": "tree_096",
+   "region": "r2_0",
+   "asset": "kit:fir_a",
+   "res_path": "res://world_kit/props/fir_a.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -167.671,
+    -1.262465895518563,
+    119.57
+   ],
+   "rot_y": 8.9,
+   "scale": 0.85,
+   "footprint": [
+    8.8704,
+    8.7568
+   ],
+   "height": 28.208,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_a",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": -1.262465895518563,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.097",
+   "node_name": "tree_097",
+   "region": "r2_0",
+   "asset": "kit:alder",
+   "res_path": "res://world_kit/props/alder.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -186.14,
+    -5.40082893732481,
+    108.862
+   ],
+   "rot_y": 123.8,
+   "scale": 0.96,
+   "footprint": [
+    9.2618,
+    10.2717
+   ],
+   "height": 14.7909,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "alder",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": -5.40082893732481,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.098",
+   "node_name": "tree_098",
+   "region": "r2_0",
+   "asset": "kit:alder",
+   "res_path": "res://world_kit/props/alder.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -173.396,
+    -4.35184534493688,
+    132.449
+   ],
+   "rot_y": 104.3,
+   "scale": 0.98,
+   "footprint": [
+    9.2618,
+    10.2717
+   ],
+   "height": 14.7909,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "alder",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": -4.35184534493688,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.099",
+   "node_name": "tree_099",
+   "region": "r2_0",
+   "asset": "kit:alder",
+   "res_path": "res://world_kit/props/alder.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -182.23,
+    -5.571640035070921,
+    113.03
+   ],
+   "rot_y": 17.4,
+   "scale": 0.89,
+   "footprint": [
+    9.2618,
+    10.2717
+   ],
+   "height": 14.7909,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "alder",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": -5.571640035070921,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.100",
+   "node_name": "tree_100",
+   "region": "r2_0",
+   "asset": "kit:fir_b",
+   "res_path": "res://world_kit/props/fir_b.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -166.497,
+    -0.29634620255461996,
+    112.229
+   ],
+   "rot_y": 95.7,
+   "scale": 1.03,
+   "footprint": [
+    7.2404,
+    7.2798
+   ],
+   "height": 19.2053,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_b",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": -0.29634620255461996,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.101",
+   "node_name": "tree_101",
+   "region": "r2_0",
+   "asset": "kit:fir_b",
+   "res_path": "res://world_kit/props/fir_b.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -189.615,
+    -2.495076452025213,
+    116.074
+   ],
+   "rot_y": 344.2,
+   "scale": 1.16,
+   "footprint": [
+    7.2404,
+    7.2798
+   ],
+   "height": 19.2053,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_b",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": -2.495076452025213,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.102",
+   "node_name": "tree_102",
+   "region": "r2_0",
+   "asset": "kit:alder",
+   "res_path": "res://world_kit/props/alder.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -167.184,
+    -4.853764176993387,
+    133.662
+   ],
+   "rot_y": 197.7,
+   "scale": 1.1,
+   "footprint": [
+    9.2618,
+    10.2717
+   ],
+   "height": 14.7909,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "alder",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": -4.853764176993387,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.103",
+   "node_name": "tree_103",
+   "region": "r2_0",
+   "asset": "kit:fir_b",
+   "res_path": "res://world_kit/props/fir_b.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -183.275,
+    -4.817217755638161,
+    109.687
+   ],
+   "rot_y": 58.2,
+   "scale": 0.92,
+   "footprint": [
+    7.2404,
+    7.2798
+   ],
+   "height": 19.2053,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_b",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": -4.817217755638161,
+   "y_offset": 0.0
+  },
+  {
+   "id": "boulder_a.02",
+   "node_name": "boulder_a_02",
+   "region": "r2_1",
+   "asset": "kit:boulder_a",
+   "res_path": "res://world_kit/props/boulder_a.glb",
+   "builtin": "",
+   "shape": "box",
+   "color": "#b07d48",
+   "pos": [
+    -185.31,
+    0.01505654932949696,
+    162.252
+   ],
+   "rot_y": 207.8,
+   "scale": 1.0,
+   "footprint": [
+    2.5202,
+    1.9802
+   ],
+   "height": 1.1226,
+   "tags": [
+    "prop",
+    "rock"
+   ],
+   "solid": true,
+   "placed_asset": "props/boulder_a.glb",
+   "catalog_id": "boulder_a",
+   "vis": {
+    "begin": 0.0,
+    "end": 150.0,
+    "end_margin": 15.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 0.01505654932949696,
+   "y_offset": 0.0
+  },
+  {
+   "id": "boulder_a.05",
+   "node_name": "boulder_a_05",
+   "region": "r2_1",
+   "asset": "kit:boulder_a",
+   "res_path": "res://world_kit/props/boulder_a.glb",
+   "builtin": "",
+   "shape": "box",
+   "color": "#b07d48",
+   "pos": [
+    -187.602,
+    0.10738028002167255,
+    152.988
+   ],
+   "rot_y": 134.1,
+   "scale": 1.0,
+   "footprint": [
+    2.5202,
+    1.9802
+   ],
+   "height": 1.1226,
+   "tags": [
+    "prop",
+    "rock"
+   ],
+   "solid": true,
+   "placed_asset": "props/boulder_a.glb",
+   "catalog_id": "boulder_a",
+   "vis": {
+    "begin": 0.0,
+    "end": 150.0,
+    "end_margin": 15.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 0.10738028002167255,
+   "y_offset": 0.0
+  },
+  {
+   "id": "boulder_a.06",
+   "node_name": "boulder_a_06",
+   "region": "r2_1",
+   "asset": "kit:boulder_a",
+   "res_path": "res://world_kit/props/boulder_a.glb",
+   "builtin": "",
+   "shape": "box",
+   "color": "#b07d48",
+   "pos": [
+    -182.662,
+    0.05507045114245912,
+    146.649
+   ],
+   "rot_y": 113.1,
+   "scale": 1.0,
+   "footprint": [
+    2.5202,
+    1.9802
+   ],
+   "height": 1.1226,
+   "tags": [
+    "prop",
+    "rock"
+   ],
+   "solid": true,
+   "placed_asset": "props/boulder_a.glb",
+   "catalog_id": "boulder_a",
+   "vis": {
+    "begin": 0.0,
+    "end": 150.0,
+    "end_margin": 15.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 0.05507045114245912,
+   "y_offset": 0.0
+  },
+  {
+   "id": "boulder_b.00",
+   "node_name": "boulder_b_00",
+   "region": "r2_1",
+   "asset": "kit:boulder_b",
+   "res_path": "res://world_kit/props/boulder_b.glb",
+   "builtin": "",
+   "shape": "box",
+   "color": "#b07d48",
+   "pos": [
+    -187.404,
+    0.10628343129902973,
+    147.416
+   ],
+   "rot_y": 107.9,
+   "scale": 1.0,
+   "footprint": [
+    1.3982,
+    1.2732
+   ],
+   "height": 0.6878,
+   "tags": [
+    "prop",
+    "rock"
+   ],
+   "solid": true,
+   "placed_asset": "props/boulder_b.glb",
+   "catalog_id": "boulder_b",
+   "vis": {
+    "begin": 0.0,
+    "end": 150.0,
+    "end_margin": 15.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 0.10628343129902973,
+   "y_offset": 0.0
+  },
+  {
+   "id": "boulder_b.01",
+   "node_name": "boulder_b_01",
+   "region": "r2_1",
+   "asset": "kit:boulder_b",
+   "res_path": "res://world_kit/props/boulder_b.glb",
+   "builtin": "",
+   "shape": "box",
+   "color": "#b07d48",
+   "pos": [
+    -176.963,
+    0.022801707903003177,
+    154.791
+   ],
+   "rot_y": 87.9,
+   "scale": 1.0,
+   "footprint": [
+    1.3982,
+    1.2732
+   ],
+   "height": 0.6878,
+   "tags": [
+    "prop",
+    "rock"
+   ],
+   "solid": true,
+   "placed_asset": "props/boulder_b.glb",
+   "catalog_id": "boulder_b",
+   "vis": {
+    "begin": 0.0,
+    "end": 150.0,
+    "end_margin": 15.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 0.022801707903003177,
+   "y_offset": 0.0
+  },
+  {
+   "id": "boulder_b.02",
+   "node_name": "boulder_b_02",
+   "region": "r2_1",
+   "asset": "kit:boulder_b",
+   "res_path": "res://world_kit/props/boulder_b.glb",
+   "builtin": "",
+   "shape": "box",
+   "color": "#b07d48",
+   "pos": [
+    -172.925,
+    -0.5550420591991099,
+    155.704
+   ],
+   "rot_y": 103.7,
+   "scale": 1.0,
+   "footprint": [
+    1.3982,
+    1.2732
+   ],
+   "height": 0.6878,
+   "tags": [
+    "prop",
+    "rock"
+   ],
+   "solid": true,
+   "placed_asset": "props/boulder_b.glb",
+   "catalog_id": "boulder_b",
+   "vis": {
+    "begin": 0.0,
+    "end": 150.0,
+    "end_margin": 15.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": -0.5550420591991099,
+   "y_offset": 0.0
+  },
+  {
+   "id": "fern.03",
+   "node_name": "fern_03",
+   "region": "r2_1",
+   "asset": "kit:fern_cluster",
+   "res_path": "res://world_kit/props/fern_cluster.glb",
+   "builtin": "",
+   "shape": "box",
+   "color": "#b07d48",
+   "pos": [
+    -179.684,
+    0.051254809124603895,
+    160.778
+   ],
+   "rot_y": 170.7,
+   "scale": 1.0,
+   "footprint": [
+    2.1064,
+    2.1657
+   ],
+   "height": 0.8064,
+   "tags": [
+    "foliage"
+   ],
+   "solid": false,
+   "placed_asset": "props/fern_cluster.glb",
+   "catalog_id": "fern_cluster",
+   "vis": {
+    "begin": 0.0,
+    "end": 60.0,
+    "end_margin": 10.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 0.051254809124603895,
+   "y_offset": 0.0
+  },
+  {
+   "id": "fern.05",
+   "node_name": "fern_05",
+   "region": "r2_1",
+   "asset": "kit:fern_cluster",
+   "res_path": "res://world_kit/props/fern_cluster.glb",
+   "builtin": "",
+   "shape": "box",
+   "color": "#b07d48",
+   "pos": [
+    -189.326,
+    0.07966095827653419,
+    163.441
+   ],
+   "rot_y": 295.9,
+   "scale": 1.0,
+   "footprint": [
+    2.1064,
+    2.1657
+   ],
+   "height": 0.8064,
+   "tags": [
+    "foliage"
+   ],
+   "solid": false,
+   "placed_asset": "props/fern_cluster.glb",
+   "catalog_id": "fern_cluster",
+   "vis": {
+    "begin": 0.0,
+    "end": 60.0,
+    "end_margin": 10.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 0.07966095827653419,
+   "y_offset": 0.0
+  },
+  {
+   "id": "fern.10",
+   "node_name": "fern_10",
+   "region": "r2_1",
+   "asset": "kit:fern_cluster",
+   "res_path": "res://world_kit/props/fern_cluster.glb",
+   "builtin": "",
+   "shape": "box",
+   "color": "#b07d48",
+   "pos": [
+    -177.472,
+    0.07481264387889297,
+    161.496
+   ],
+   "rot_y": 54.3,
+   "scale": 1.0,
+   "footprint": [
+    2.1064,
+    2.1657
+   ],
+   "height": 0.8064,
+   "tags": [
+    "foliage"
+   ],
+   "solid": false,
+   "placed_asset": "props/fern_cluster.glb",
+   "catalog_id": "fern_cluster",
+   "vis": {
+    "begin": 0.0,
+    "end": 60.0,
+    "end_margin": 10.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 0.07481264387889297,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.104",
+   "node_name": "tree_104",
+   "region": "r2_1",
+   "asset": "kit:fir_a",
+   "res_path": "res://world_kit/props/fir_a.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -167.415,
+    -2.055101446386825,
+    159.909
+   ],
+   "rot_y": 79.2,
+   "scale": 1.17,
+   "footprint": [
+    8.8704,
+    8.7568
+   ],
+   "height": 28.208,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_a",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": -2.055101446386825,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.105",
+   "node_name": "tree_105",
+   "region": "r2_1",
+   "asset": "kit:alder",
+   "res_path": "res://world_kit/props/alder.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -164.609,
+    -2.6729788313136247,
+    158.449
+   ],
+   "rot_y": 50.3,
+   "scale": 0.92,
+   "footprint": [
+    9.2618,
+    10.2717
+   ],
+   "height": 14.7909,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "alder",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": -2.6729788313136247,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.106",
+   "node_name": "tree_106",
+   "region": "r2_1",
+   "asset": "kit:fir_a",
+   "res_path": "res://world_kit/props/fir_a.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -167.995,
+    -0.8211313493580583,
+    167.739
+   ],
+   "rot_y": 148.6,
+   "scale": 0.99,
+   "footprint": [
+    8.8704,
+    8.7568
+   ],
+   "height": 28.208,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_a",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": -0.8211313493580583,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.107",
+   "node_name": "tree_107",
+   "region": "r2_1",
+   "asset": "kit:fir_a",
+   "res_path": "res://world_kit/props/fir_a.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -186.897,
+    0.24990012174304255,
+    174.498
+   ],
+   "rot_y": 45.3,
+   "scale": 1.03,
+   "footprint": [
+    8.8704,
+    8.7568
+   ],
+   "height": 28.208,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_a",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 0.24990012174304255,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.108",
+   "node_name": "tree_108",
+   "region": "r2_1",
+   "asset": "kit:alder",
+   "res_path": "res://world_kit/props/alder.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -175.982,
+    0.12517483814561103,
+    171.249
+   ],
+   "rot_y": 77.7,
+   "scale": 0.94,
+   "footprint": [
+    9.2618,
+    10.2717
+   ],
+   "height": 14.7909,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "alder",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 0.12517483814561103,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.109",
+   "node_name": "tree_109",
+   "region": "r2_1",
+   "asset": "kit:fir_b",
+   "res_path": "res://world_kit/props/fir_b.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -187.798,
+    0.048374884791940076,
+    156.892
+   ],
+   "rot_y": 160.5,
+   "scale": 1.18,
+   "footprint": [
+    7.2404,
+    7.2798
+   ],
+   "height": 19.2053,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_b",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 0.048374884791940076,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.110",
+   "node_name": "tree_110",
+   "region": "r2_1",
+   "asset": "kit:fir_a",
+   "res_path": "res://world_kit/props/fir_a.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -169.191,
+    -0.09236265490518747,
+    171.56
+   ],
+   "rot_y": 7.9,
+   "scale": 0.86,
+   "footprint": [
+    8.8704,
+    8.7568
+   ],
+   "height": 28.208,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_a",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": -0.09236265490518747,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.111",
+   "node_name": "tree_111",
+   "region": "r2_1",
+   "asset": "kit:fir_b",
+   "res_path": "res://world_kit/props/fir_b.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -180.829,
+    0.06463075994402345,
+    162.702
+   ],
+   "rot_y": 0.1,
+   "scale": 0.99,
+   "footprint": [
+    7.2404,
+    7.2798
+   ],
+   "height": 19.2053,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_b",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 0.06463075994402345,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.112",
+   "node_name": "tree_112",
+   "region": "r2_2",
+   "asset": "kit:fir_a",
+   "res_path": "res://world_kit/props/fir_a.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -166.768,
+    0.07669720727107432,
+    210.093
+   ],
+   "rot_y": 308.0,
+   "scale": 1.19,
+   "footprint": [
+    8.8704,
+    8.7568
+   ],
+   "height": 28.208,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_a",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 0.07669720727107432,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.113",
+   "node_name": "tree_113",
+   "region": "r2_2",
+   "asset": "kit:fir_b",
+   "res_path": "res://world_kit/props/fir_b.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -187.798,
+    0.45060632109840526,
+    187.88
+   ],
+   "rot_y": 55.6,
+   "scale": 1.03,
+   "footprint": [
+    7.2404,
+    7.2798
+   ],
+   "height": 19.2053,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_b",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 0.45060632109840526,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.114",
+   "node_name": "tree_114",
+   "region": "r2_2",
+   "asset": "kit:alder",
+   "res_path": "res://world_kit/props/alder.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -174.356,
+    0.23375603077903406,
+    213.686
+   ],
+   "rot_y": 259.8,
+   "scale": 1.08,
+   "footprint": [
+    9.2618,
+    10.2717
+   ],
+   "height": 14.7909,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "alder",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 0.23375603077903406,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.115",
+   "node_name": "tree_115",
+   "region": "r2_2",
+   "asset": "kit:fir_a",
+   "res_path": "res://world_kit/props/fir_a.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -171.791,
+    0.1427447300688307,
+    198.677
+   ],
+   "rot_y": 198.5,
+   "scale": 0.86,
+   "footprint": [
+    8.8704,
+    8.7568
+   ],
+   "height": 28.208,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_a",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 0.1427447300688307,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.116",
+   "node_name": "tree_116",
+   "region": "r2_2",
+   "asset": "kit:alder",
+   "res_path": "res://world_kit/props/alder.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -171.249,
+    0.07678945581172769,
+    191.71
+   ],
+   "rot_y": 331.2,
+   "scale": 1.08,
+   "footprint": [
+    9.2618,
+    10.2717
+   ],
+   "height": 14.7909,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "alder",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 0.07678945581172769,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.117",
+   "node_name": "tree_117",
+   "region": "r2_2",
+   "asset": "kit:fir_a",
+   "res_path": "res://world_kit/props/fir_a.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -187.694,
+    0.441337887672006,
+    204.225
+   ],
+   "rot_y": 251.5,
+   "scale": 0.89,
+   "footprint": [
+    8.8704,
+    8.7568
+   ],
+   "height": 28.208,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_a",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 0.441337887672006,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.118",
+   "node_name": "tree_118",
+   "region": "r2_2",
+   "asset": "kit:alder",
+   "res_path": "res://world_kit/props/alder.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -193.319,
+    0.3982295614105169,
+    200.758
+   ],
+   "rot_y": 209.8,
+   "scale": 0.99,
+   "footprint": [
+    9.2618,
+    10.2717
+   ],
+   "height": 14.7909,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "alder",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 0.3982295614105169,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.119",
+   "node_name": "tree_119",
+   "region": "r2_2",
+   "asset": "kit:fir_a",
+   "res_path": "res://world_kit/props/fir_a.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -195.176,
+    0.4513715663329343,
+    193.847
+   ],
+   "rot_y": 165.8,
+   "scale": 1.19,
+   "footprint": [
+    8.8704,
+    8.7568
+   ],
+   "height": 28.208,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_a",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 0.4513715663329343,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.120",
+   "node_name": "tree_120",
+   "region": "r2_3",
+   "asset": "kit:fir_a",
+   "res_path": "res://world_kit/props/fir_a.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -175.518,
+    0.5671755292401812,
+    251.897
+   ],
+   "rot_y": 171.1,
+   "scale": 0.93,
+   "footprint": [
+    8.8704,
+    8.7568
+   ],
+   "height": 28.208,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_a",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 0.5671755292401812,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.121",
+   "node_name": "tree_121",
+   "region": "r2_3",
+   "asset": "kit:alder",
+   "res_path": "res://world_kit/props/alder.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -187.841,
+    0.6487447442395791,
+    254.279
+   ],
+   "rot_y": 253.7,
+   "scale": 0.96,
+   "footprint": [
+    9.2618,
+    10.2717
+   ],
+   "height": 14.7909,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "alder",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 0.6487447442395791,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.122",
+   "node_name": "tree_122",
+   "region": "r2_3",
+   "asset": "kit:fir_b",
+   "res_path": "res://world_kit/props/fir_b.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -194.825,
+    0.7177067254069875,
+    239.948
+   ],
+   "rot_y": 242.8,
+   "scale": 1.0,
+   "footprint": [
+    7.2404,
+    7.2798
+   ],
+   "height": 19.2053,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_b",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 0.7177067254069875,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.123",
+   "node_name": "tree_123",
+   "region": "r2_3",
+   "asset": "kit:fir_a",
+   "res_path": "res://world_kit/props/fir_a.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -187.525,
+    0.575387167338242,
+    245.188
+   ],
+   "rot_y": 333.1,
+   "scale": 0.93,
+   "footprint": [
+    8.8704,
+    8.7568
+   ],
+   "height": 28.208,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_a",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 0.575387167338242,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.124",
+   "node_name": "tree_124",
+   "region": "r2_3",
+   "asset": "kit:alder",
+   "res_path": "res://world_kit/props/alder.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -194.443,
+    0.6540288345212346,
+    234.98
+   ],
+   "rot_y": 151.4,
+   "scale": 1.09,
+   "footprint": [
+    9.2618,
+    10.2717
+   ],
+   "height": 14.7909,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "alder",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 0.6540288345212346,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.125",
+   "node_name": "tree_125",
+   "region": "r2_3",
+   "asset": "kit:alder",
+   "res_path": "res://world_kit/props/alder.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -189.36,
+    0.5955225835278313,
+    249.209
+   ],
+   "rot_y": 266.1,
+   "scale": 1.03,
+   "footprint": [
+    9.2618,
+    10.2717
+   ],
+   "height": 14.7909,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "alder",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 0.5955225835278313,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.126",
+   "node_name": "tree_126",
+   "region": "r2_3",
+   "asset": "kit:fir_b",
+   "res_path": "res://world_kit/props/fir_b.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -185.837,
+    0.6047699987744934,
+    249.92
+   ],
+   "rot_y": 83.1,
+   "scale": 0.93,
+   "footprint": [
+    7.2404,
+    7.2798
+   ],
+   "height": 19.2053,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_b",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 0.6047699987744934,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.127",
+   "node_name": "tree_127",
+   "region": "r2_3",
+   "asset": "kit:fir_b",
+   "res_path": "res://world_kit/props/fir_b.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -171.925,
+    0.43104275891068156,
+    233.643
+   ],
+   "rot_y": 342.7,
+   "scale": 1.02,
+   "footprint": [
+    7.2404,
+    7.2798
+   ],
+   "height": 19.2053,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_b",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 0.43104275891068156,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.128",
+   "node_name": "tree_128",
+   "region": "r2_4",
+   "asset": "kit:fir_b",
+   "res_path": "res://world_kit/props/fir_b.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -189.693,
+    0.8328184562326513,
+    271.423
+   ],
+   "rot_y": 150.1,
+   "scale": 1.08,
+   "footprint": [
+    7.2404,
+    7.2798
+   ],
+   "height": 19.2053,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_b",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 0.8328184562326513,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.129",
+   "node_name": "tree_129",
+   "region": "r2_4",
+   "asset": "kit:fir_a",
+   "res_path": "res://world_kit/props/fir_a.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -166.088,
+    0.8069937461543155,
+    269.038
+   ],
+   "rot_y": 141.6,
+   "scale": 0.92,
+   "footprint": [
+    8.8704,
+    8.7568
+   ],
+   "height": 28.208,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_a",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 0.8069937461543155,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.130",
+   "node_name": "tree_130",
+   "region": "r2_4",
+   "asset": "kit:fir_a",
+   "res_path": "res://world_kit/props/fir_a.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -193.893,
+    0.7450881173587227,
+    266.364
+   ],
+   "rot_y": 141.6,
+   "scale": 1.16,
+   "footprint": [
+    8.8704,
+    8.7568
+   ],
+   "height": 28.208,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_a",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 0.7450881173587227,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.131",
+   "node_name": "tree_131",
+   "region": "r2_4",
+   "asset": "kit:alder",
+   "res_path": "res://world_kit/props/alder.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -168.109,
+    1.4176080405154678,
+    287.214
+   ],
+   "rot_y": 359.1,
+   "scale": 1.18,
+   "footprint": [
+    9.2618,
+    10.2717
+   ],
+   "height": 14.7909,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "alder",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 1.4176080405154678,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.132",
+   "node_name": "tree_132",
+   "region": "r2_4",
+   "asset": "kit:fir_a",
+   "res_path": "res://world_kit/props/fir_a.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -185.293,
+    0.8176431063091627,
+    270.251
+   ],
+   "rot_y": 336.9,
+   "scale": 1.11,
+   "footprint": [
+    8.8704,
+    8.7568
+   ],
+   "height": 28.208,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_a",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 0.8176431063091627,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.133",
+   "node_name": "tree_133",
+   "region": "r2_4",
+   "asset": "kit:fir_a",
+   "res_path": "res://world_kit/props/fir_a.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -194.511,
+    1.7449058658918268,
+    285.097
+   ],
+   "rot_y": 136.3,
+   "scale": 0.98,
+   "footprint": [
+    8.8704,
+    8.7568
+   ],
+   "height": 28.208,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_a",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 1.7449058658918268,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.134",
+   "node_name": "tree_134",
+   "region": "r2_4",
+   "asset": "kit:fir_a",
+   "res_path": "res://world_kit/props/fir_a.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -195.411,
+    1.0506127985293254,
+    273.174
+   ],
+   "rot_y": 126.5,
+   "scale": 1.18,
+   "footprint": [
+    8.8704,
+    8.7568
+   ],
+   "height": 28.208,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_a",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 1.0506127985293254,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.135",
+   "node_name": "tree_135",
+   "region": "r2_4",
+   "asset": "kit:alder",
+   "res_path": "res://world_kit/props/alder.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -191.665,
+    1.7988681709603647,
+    294.392
+   ],
+   "rot_y": 74.7,
+   "scale": 0.97,
+   "footprint": [
+    9.2618,
+    10.2717
+   ],
+   "height": 14.7909,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "alder",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 1.7988681709603647,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.136",
+   "node_name": "tree_136",
+   "region": "r2_5",
+   "asset": "kit:fir_b",
+   "res_path": "res://world_kit/props/fir_b.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -170.031,
+    2.981738558723219,
+    329.982
+   ],
+   "rot_y": 155.7,
+   "scale": 0.87,
+   "footprint": [
+    7.2404,
+    7.2798
+   ],
+   "height": 19.2053,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_b",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 2.981738558723219,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.137",
+   "node_name": "tree_137",
+   "region": "r2_5",
+   "asset": "kit:fir_b",
+   "res_path": "res://world_kit/props/fir_b.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -180.823,
+    2.845423098083515,
+    316.054
+   ],
+   "rot_y": 331.0,
+   "scale": 0.92,
+   "footprint": [
+    7.2404,
+    7.2798
+   ],
+   "height": 19.2053,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_b",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 2.845423098083515,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.138",
+   "node_name": "tree_138",
+   "region": "r2_5",
+   "asset": "kit:alder",
+   "res_path": "res://world_kit/props/alder.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -184.208,
+    2.9531229638272194,
+    332.307
+   ],
+   "rot_y": 10.9,
+   "scale": 0.99,
+   "footprint": [
+    9.2618,
+    10.2717
+   ],
+   "height": 14.7909,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "alder",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 2.9531229638272194,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.139",
+   "node_name": "tree_139",
+   "region": "r2_5",
+   "asset": "kit:fir_a",
+   "res_path": "res://world_kit/props/fir_a.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -194.24,
+    2.3256056074443876,
+    305.58
+   ],
+   "rot_y": 22.5,
+   "scale": 1.17,
+   "footprint": [
+    8.8704,
+    8.7568
+   ],
+   "height": 28.208,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_a",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 2.3256056074443876,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.140",
+   "node_name": "tree_140",
+   "region": "r2_5",
+   "asset": "kit:fir_b",
+   "res_path": "res://world_kit/props/fir_b.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -187.533,
+    2.744146352620593,
+    327.666
+   ],
+   "rot_y": 323.5,
+   "scale": 0.97,
+   "footprint": [
+    7.2404,
+    7.2798
+   ],
+   "height": 19.2053,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_b",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 2.744146352620593,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.141",
+   "node_name": "tree_141",
+   "region": "r2_5",
+   "asset": "kit:fir_a",
+   "res_path": "res://world_kit/props/fir_a.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -187.058,
+    2.901533849999357,
+    334.188
+   ],
+   "rot_y": 222.1,
+   "scale": 0.94,
+   "footprint": [
+    8.8704,
+    8.7568
+   ],
+   "height": 28.208,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_a",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 2.901533849999357,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.142",
+   "node_name": "tree_142",
+   "region": "r2_5",
+   "asset": "kit:fir_a",
+   "res_path": "res://world_kit/props/fir_a.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -173.284,
+    2.8677964020242577,
+    314.311
+   ],
+   "rot_y": 99.2,
+   "scale": 0.85,
+   "footprint": [
+    8.8704,
+    8.7568
+   ],
+   "height": 28.208,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_a",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 2.8677964020242577,
+   "y_offset": 0.0
+  },
+  {
+   "id": "tree.143",
+   "node_name": "tree_143",
+   "region": "r2_5",
+   "asset": "kit:fir_b",
+   "res_path": "res://world_kit/props/fir_b.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#3f8f3a",
+   "pos": [
+    -172.075,
+    3.010003412744833,
+    332.91
+   ],
+   "rot_y": 228.2,
+   "scale": 1.18,
+   "footprint": [
+    7.2404,
+    7.2798
+   ],
+   "height": 19.2053,
+   "tags": [
+    "tree"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:tree",
+   "catalog_id": "fir_b",
+   "vis": {
+    "begin": 0.0,
+    "end": 220.0,
+    "end_margin": 30.0,
+    "fade_mode": 0
+   },
+   "no_batch": false,
+   "light": null,
+   "ground_y": 3.010003412744833,
+   "y_offset": 0.0
+  },
+  {
+   "id": "lamp.08",
+   "node_name": "lamp_08",
+   "region": "r5_0",
+   "asset": "kit:sodium_streetlamp",
+   "res_path": "res://world_kit/props/sodium_streetlamp.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#ffcc40",
+   "pos": [
+    -43.86,
+    0.0,
+    130.0
+   ],
+   "rot_y": 270.0,
+   "scale": 1.0,
+   "footprint": [
+    0.52,
+    3.43
+   ],
+   "height": 8.61,
+   "tags": [
+    "lamp",
+    "allow_on_path"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:lamp",
+   "catalog_id": "sodium_streetlamp",
+   "vis": {
+    "begin": 0.0,
+    "end": 120.0,
+    "end_margin": 15.0,
+    "fade_mode": 0
+   },
+   "no_batch": true,
+   "light": {
+    "light_energy": 5.0,
+    "light_range": 26.0,
+    "light_spot_angle": 68.0,
+    "light_spot_attenuation": 0.9,
+    "light_color": "#FF9A3C",
+    "anchor": [
+     0.0,
+     8.22,
+     2.75
+    ]
+   },
+   "ground_y": 0.0,
+   "y_offset": 0.0
+  },
+  {
+   "id": "trailhead.sign",
+   "node_name": "trailhead_sign",
+   "region": "r5_1",
+   "asset": "kit:trailhead_sign",
+   "res_path": "res://world_kit/props/trailhead_sign.glb",
+   "builtin": "",
+   "shape": "box",
+   "color": "#b07d48",
+   "pos": [
+    -43.57401124538135,
+    -0.04747032514777416,
+    163.0144638349951
+   ],
+   "rot_y": 139.904,
+   "scale": 1.0,
+   "footprint": [
+    1.7617,
+    0.34
+   ],
+   "height": 2.4255,
+   "tags": [
+    "prop",
+    "landmark",
+    "allow_on_path"
+   ],
+   "solid": true,
+   "placed_asset": "props/trailhead_sign.glb",
+   "catalog_id": "trailhead_sign",
+   "vis": {
+    "begin": 0.0,
+    "end": 100.0,
+    "end_margin": 15.0,
+    "fade_mode": 0
+   },
+   "no_batch": true,
+   "light": null,
+   "ground_y": -0.04747032514777416,
+   "y_offset": 0.0
+  },
+  {
+   "id": "lamp.09",
+   "node_name": "lamp_09",
+   "region": "r6_1",
+   "asset": "kit:sodium_streetlamp",
+   "res_path": "res://world_kit/props/sodium_streetlamp.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#ffcc40",
+   "pos": [
+    -37.06,
+    -0.0371697489663525,
+    160.0
+   ],
+   "rot_y": 270.0,
+   "scale": 1.0,
+   "footprint": [
+    0.52,
+    3.43
+   ],
+   "height": 8.61,
+   "tags": [
+    "lamp",
+    "allow_on_path"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:lamp",
+   "catalog_id": "sodium_streetlamp",
+   "vis": {
+    "begin": 0.0,
+    "end": 120.0,
+    "end_margin": 15.0,
+    "fade_mode": 0
+   },
+   "no_batch": true,
+   "light": {
+    "light_energy": 5.0,
+    "light_range": 26.0,
+    "light_spot_angle": 68.0,
+    "light_spot_attenuation": 0.9,
+    "light_color": "#FF9A3C",
+    "anchor": [
+     0.0,
+     8.22,
+     2.75
+    ]
+   },
+   "ground_y": -0.0371697489663525,
+   "y_offset": 0.0
+  },
+  {
+   "id": "lamp.10",
+   "node_name": "lamp_10",
+   "region": "r6_2",
+   "asset": "kit:sodium_streetlamp",
+   "res_path": "res://world_kit/props/sodium_streetlamp.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#ffcc40",
+   "pos": [
+    -30.15,
+    -0.09459441860933993,
+    190.0
+   ],
+   "rot_y": 270.0,
+   "scale": 1.0,
+   "footprint": [
+    0.52,
+    3.43
+   ],
+   "height": 8.61,
+   "tags": [
+    "lamp",
+    "allow_on_path"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:lamp",
+   "catalog_id": "sodium_streetlamp",
+   "vis": {
+    "begin": 0.0,
+    "end": 120.0,
+    "end_margin": 15.0,
+    "fade_mode": 0
+   },
+   "no_batch": true,
+   "light": {
+    "light_energy": 5.0,
+    "light_range": 26.0,
+    "light_spot_angle": 68.0,
+    "light_spot_attenuation": 0.9,
+    "light_color": "#FF9A3C",
+    "anchor": [
+     0.0,
+     8.22,
+     2.75
+    ]
+   },
+   "ground_y": -0.09459441860933993,
+   "y_offset": 0.0
+  },
+  {
+   "id": "lamp.11",
+   "node_name": "lamp_11",
+   "region": "r6_3",
+   "asset": "kit:sodium_streetlamp",
+   "res_path": "res://world_kit/props/sodium_streetlamp.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#ffcc40",
+   "pos": [
+    -23.56,
+    -0.22687550220232922,
+    220.8
+   ],
+   "rot_y": 270.0,
+   "scale": 1.0,
+   "footprint": [
+    0.52,
+    3.43
+   ],
+   "height": 8.61,
+   "tags": [
+    "lamp",
+    "allow_on_path"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:lamp",
+   "catalog_id": "sodium_streetlamp",
+   "vis": {
+    "begin": 0.0,
+    "end": 120.0,
+    "end_margin": 15.0,
+    "fade_mode": 0
+   },
+   "no_batch": true,
+   "light": {
+    "light_energy": 5.0,
+    "light_range": 26.0,
+    "light_spot_angle": 68.0,
+    "light_spot_attenuation": 0.9,
+    "light_color": "#FF9A3C",
+    "anchor": [
+     0.0,
+     8.22,
+     2.75
+    ]
+   },
+   "ground_y": -0.22687550220232922,
+   "y_offset": 0.0
+  },
+  {
+   "id": "lamp.12",
+   "node_name": "lamp_12",
+   "region": "r6_3",
+   "asset": "kit:sodium_streetlamp",
+   "res_path": "res://world_kit/props/sodium_streetlamp.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#ffcc40",
+   "pos": [
+    -17.66,
+    -0.37771430401690864,
+    250.0
+   ],
+   "rot_y": 270.0,
+   "scale": 1.0,
+   "footprint": [
+    0.52,
+    3.43
+   ],
+   "height": 8.61,
+   "tags": [
+    "lamp",
+    "allow_on_path"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:lamp",
+   "catalog_id": "sodium_streetlamp",
+   "vis": {
+    "begin": 0.0,
+    "end": 120.0,
+    "end_margin": 15.0,
+    "fade_mode": 0
+   },
+   "no_batch": true,
+   "light": {
+    "light_energy": 5.0,
+    "light_range": 26.0,
+    "light_spot_angle": 68.0,
+    "light_spot_attenuation": 0.9,
+    "light_color": "#FF9A3C",
+    "anchor": [
+     0.0,
+     8.22,
+     2.75
+    ]
+   },
+   "ground_y": -0.37771430401690864,
+   "y_offset": 0.0
+  },
+  {
+   "id": "lamp.13",
+   "node_name": "lamp_13",
+   "region": "r6_4",
+   "asset": "kit:sodium_streetlamp",
+   "res_path": "res://world_kit/props/sodium_streetlamp.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#ffcc40",
+   "pos": [
+    -12.69,
+    -0.6112913371834665,
+    280.0
+   ],
+   "rot_y": 270.0,
+   "scale": 1.0,
+   "footprint": [
+    0.52,
+    3.43
+   ],
+   "height": 8.61,
+   "tags": [
+    "lamp",
+    "allow_on_path"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:lamp",
+   "catalog_id": "sodium_streetlamp",
+   "vis": {
+    "begin": 0.0,
+    "end": 120.0,
+    "end_margin": 15.0,
+    "fade_mode": 0
+   },
+   "no_batch": true,
+   "light": {
+    "light_energy": 5.0,
+    "light_range": 26.0,
+    "light_spot_angle": 68.0,
+    "light_spot_attenuation": 0.9,
+    "light_color": "#FF9A3C",
+    "anchor": [
+     0.0,
+     8.22,
+     2.75
+    ]
+   },
+   "ground_y": -0.6112913371834665,
+   "y_offset": 0.0
+  },
+  {
+   "id": "lamp.14",
+   "node_name": "lamp_14",
+   "region": "r6_5",
+   "asset": "kit:sodium_streetlamp",
+   "res_path": "res://world_kit/props/sodium_streetlamp.glb",
+   "builtin": "",
+   "shape": "cylinder",
+   "color": "#ffcc40",
+   "pos": [
+    -8.7,
+    -0.3919349375305323,
+    310.0
+   ],
+   "rot_y": 270.0,
+   "scale": 1.0,
+   "footprint": [
+    0.52,
+    3.43
+   ],
+   "height": 8.61,
+   "tags": [
+    "lamp",
+    "allow_on_path"
+   ],
+   "solid": true,
+   "placed_asset": "builtin:lamp",
+   "catalog_id": "sodium_streetlamp",
+   "vis": {
+    "begin": 0.0,
+    "end": 120.0,
+    "end_margin": 15.0,
+    "fade_mode": 0
+   },
+   "no_batch": true,
+   "light": {
+    "light_energy": 5.0,
+    "light_range": 26.0,
+    "light_spot_angle": 68.0,
+    "light_spot_attenuation": 0.9,
+    "light_color": "#FF9A3C",
+    "anchor": [
+     0.0,
+     8.22,
+     2.75
+    ]
+   },
+   "ground_y": -0.3919349375305323,
+   "y_offset": 0.0
+  }
+ ],
+ "zones": [
+  {
+   "id": "zone.plaza",
+   "node_name": "zone_plaza",
+   "region": "r5_1",
+   "zone": "plaza",
+   "rect": [
+    -68.0,
+    140.0,
+    -44.0,
+    160.0
+   ],
+   "order": 0,
+   "color": "#e8d9b0"
+  },
+  {
+   "id": "zone.sidewalk",
+   "node_name": "zone_sidewalk",
+   "region": "r6_2",
+   "zone": "sidewalk",
+   "rect": [
+    -34.0,
+    184.0,
+    -22.0,
+    196.0
+   ],
+   "order": 0,
+   "color": "#b9b4ad"
+  }
+ ],
+ "paths": [
+  {
+   "id": "trail.r0_5.0",
+   "node_name": "trail_r0_5_0",
+   "region": "r0_5",
+   "kind": "footpath",
+   "width": 1.6,
+   "points": [
+    [
+     -240.0,
+     320.8692
+    ],
+    [
+     -240.73,
+     321.74
+    ],
+    [
+     -249.61,
+     329.79
+    ],
+    [
+     -256.21,
+     339.72
+    ]
+   ],
+   "tags": [
+    "trail"
+   ],
+   "points_y": [
+    5.053126451576148,
+    5.088729955268484,
+    5.351076143236487,
+    5.856520933414551
+   ]
+  },
+  {
+   "id": "trail.r1_1.0",
+   "node_name": "trail_r1_1_0",
+   "region": "r1_1",
+   "kind": "footpath",
+   "width": 1.6,
+   "points": [
+    [
+     -200.0,
+     174.1569
+    ],
+    [
+     -201.4032,
+     180.0
+    ]
+   ],
+   "tags": [
+    "trail"
+   ],
+   "points_y": [
+    0.3368491765095669,
+    0.36121650310295195
+   ]
+  },
+  {
+   "id": "trail.r1_2.0",
+   "node_name": "trail_r1_2_0",
+   "region": "r1_2",
+   "kind": "footpath",
+   "width": 1.6,
+   "points": [
+    [
+     -201.4032,
+     180.0
+    ],
+    [
+     -201.48,
+     180.32
+    ],
+    [
+     -202.0,
+     192.3
+    ],
+    [
+     -202.0,
+     204.3
+    ],
+    [
+     -202.0,
+     216.3
+    ],
+    [
+     -202.0,
+     220.0
+    ]
+   ],
+   "tags": [
+    "trail"
+   ],
+   "points_y": [
+    0.36121650310295195,
+    0.36223071368081605,
+    0.42335358209209417,
+    0.6097648190595208,
+    0.641875926993503,
+    0.6614762136545096
+   ]
+  },
+  {
+   "id": "trail.r1_3.0",
+   "node_name": "trail_r1_3_0",
+   "region": "r1_3",
+   "kind": "footpath",
+   "width": 1.6,
+   "points": [
+    [
+     -202.0,
+     220.0
+    ],
+    [
+     -202.0,
+     228.3
+    ],
+    [
+     -202.0,
+     240.3
+    ],
+    [
+     -202.0,
+     252.3
+    ],
+    [
+     -202.0193,
+     260.0
+    ]
+   ],
+   "tags": [
+    "trail"
+   ],
+   "points_y": [
+    0.6614762136545096,
+    0.8024314666634282,
+    1.1940201725077522,
+    1.5931153711158608,
+    1.884734691468914
+   ]
+  },
+  {
+   "id": "trail.r1_4.0",
+   "node_name": "trail_r1_4_0",
+   "region": "r1_4",
+   "kind": "footpath",
+   "width": 1.6,
+   "points": [
+    [
+     -202.0193,
+     260.0
+    ],
+    [
+     -202.03,
+     264.29
+    ],
+    [
+     -203.84,
+     276.08
+    ],
+    [
+     -211.88,
+     284.71
+    ],
+    [
+     -221.59,
+     291.68
+    ],
+    [
+     -226.7572,
+     300.0
+    ]
+   ],
+   "tags": [
+    "trail"
+   ],
+   "points_y": [
+    1.884734691468914,
+    2.0929580240415646,
+    2.7076794166832308,
+    3.1957916108128614,
+    3.615824085848679,
+    3.966031999250486
+   ]
+  },
+  {
+   "id": "trail.r1_5.0",
+   "node_name": "trail_r1_5_0",
+   "region": "r1_5",
+   "kind": "footpath",
+   "width": 1.6,
+   "points": [
+    [
+     -226.7572,
+     300.0
+    ],
+    [
+     -227.9,
+     301.84
+    ],
+    [
+     -233.11,
+     312.65
+    ],
+    [
+     -240.0,
+     320.8692
+    ]
+   ],
+   "tags": [
+    "trail"
+   ],
+   "points_y": [
+    3.966031999250486,
+    4.050782804717912,
+    4.547125138365132,
+    5.053126451576148
+   ]
+  },
+  {
+   "id": "trail.r2_0.0",
+   "node_name": "trail_r2_0_0",
+   "region": "r2_0",
+   "kind": "footpath",
+   "width": 1.6,
+   "points": [
+    [
+     -160.0,
+     107.0005
+    ],
+    [
+     -161.14,
+     106.43
+    ],
+    [
+     -171.85,
+     101.01
+    ],
+    [
+     -177.62,
+     102.58
+    ],
+    [
+     -172.56,
+     113.46
+    ],
+    [
+     -175.76,
+     123.45
+    ],
+    [
+     -187.17,
+     122.66
+    ],
+    [
+     -190.21,
+     134.19
+    ],
+    [
+     -192.9438,
+     140.0
+    ]
+   ],
+   "tags": [
+    "trail"
+   ],
+   "points_y": [
+    -0.08500070382983793,
+    -0.10113111421078003,
+    -0.4615852859783196,
+    -1.3516763187626246,
+    -2.295561485113357,
+    -5.24228025849526,
+    -2.0792091421617442,
+    -0.295329711879571,
+    -0.0940464446375806
+   ]
+  },
+  {
+   "id": "trail.r2_1.0",
+   "node_name": "trail_r2_1_0",
+   "region": "r2_1",
+   "kind": "footpath",
+   "width": 1.6,
+   "points": [
+    [
+     -192.9438,
+     140.0
+    ],
+    [
+     -195.32,
+     145.05
+    ],
+    [
+     -197.89,
+     156.69
+    ],
+    [
+     -198.68,
+     168.66
+    ],
+    [
+     -200.0,
+     174.1569
+    ]
+   ],
+   "tags": [
+    "trail"
+   ],
+   "points_y": [
+    -0.0940464446375806,
+    0.017854928129096947,
+    0.19181570853618268,
+    0.3051588491977313,
+    0.3368491765095669
+   ]
+  },
+  {
+   "id": "trail.r3_0.0",
+   "node_name": "trail_r3_0_0",
+   "region": "r3_0",
+   "kind": "footpath",
+   "width": 1.6,
+   "points": [
+    [
+     -120.0,
+     127.0042
+    ],
+    [
+     -128.94,
+     122.53
+    ],
+    [
+     -139.68,
+     117.16
+    ],
+    [
+     -150.41,
+     111.8
+    ],
+    [
+     -160.0,
+     107.0005
+    ]
+   ],
+   "tags": [
+    "trail"
+   ],
+   "points_y": [
+    0.0,
+    0.0,
+    0.0,
+    -0.018032362692448345,
+    -0.08500070382983793
+   ]
+  },
+  {
+   "id": "trail.r4_0.0",
+   "node_name": "trail_r4_0_0",
+   "region": "r4_0",
+   "kind": "footpath",
+   "width": 1.6,
+   "points": [
+    [
+     -93.9974,
+     140.0
+    ],
+    [
+     -96.74,
+     138.63
+    ],
+    [
+     -107.48,
+     133.26
+    ],
+    [
+     -118.21,
+     127.9
+    ],
+    [
+     -120.0,
+     127.0042
+    ]
+   ],
+   "tags": [
+    "trail"
+   ],
+   "points_y": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "trail.r4_1.0",
+   "node_name": "trail_r4_1_0",
+   "region": "r4_1",
+   "kind": "footpath",
+   "width": 1.6,
+   "points": [
+    [
+     -80.0,
+     146.9978
+    ],
+    [
+     -86.01,
+     143.99
+    ],
+    [
+     -93.9974,
+     140.0
+    ]
+   ],
+   "tags": [
+    "trail"
+   ],
+   "points_y": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "valley_road.r5_0.0",
+   "node_name": "valley_road_r5_0_0",
+   "region": "r5_0",
+   "kind": "street",
+   "width": 8.0,
+   "points": [
+    [
+     -56.64,
+     108.0
+    ],
+    [
+     -53.24,
+     124.0
+    ],
+    [
+     -49.68,
+     140.0
+    ]
+   ],
+   "tags": [
+    "road"
+   ],
+   "points_y": [
+    0.0,
+    0.0,
+    -0.02244868260181221
+   ]
+  },
+  {
+   "id": "trail.r5_1.0",
+   "node_name": "trail_r5_1_0",
+   "region": "r5_1",
+   "kind": "footpath",
+   "width": 1.6,
+   "points": [
+    [
+     -42.0,
+     162.0
+    ],
+    [
+     -53.69,
+     159.83
+    ],
+    [
+     -64.54,
+     154.73
+    ],
+    [
+     -75.28,
+     149.36
+    ],
+    [
+     -80.0,
+     146.9978
+    ]
+   ],
+   "tags": [
+    "trail"
+   ],
+   "points_y": [
+    -0.04747032514777416,
+    -0.03560589630722788,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "valley_road.r5_1.0",
+   "node_name": "valley_road_r5_1_0",
+   "region": "r5_1",
+   "kind": "street",
+   "width": 8.0,
+   "points": [
+    [
+     -49.68,
+     140.0
+    ],
+    [
+     -46.02,
+     156.0
+    ],
+    [
+     -42.32,
+     172.0
+    ],
+    [
+     -40.485,
+     180.0
+    ]
+   ],
+   "tags": [
+    "road"
+   ],
+   "points_y": [
+    -0.02244868260181221,
+    -0.03912977763245351,
+    -0.06415142017841546,
+    -0.08500278896671887
+   ]
+  },
+  {
+   "id": "valley_road.r5_2.0",
+   "node_name": "valley_road_r5_2_0",
+   "region": "r5_2",
+   "kind": "street",
+   "width": 8.0,
+   "points": [
+    [
+     -40.485,
+     180.0
+    ],
+    [
+     -40.0,
+     182.1144
+    ]
+   ],
+   "tags": [
+    "road"
+   ],
+   "points_y": [
+    -0.08500278896671887,
+    -0.08941160238331847
+   ]
+  },
+  {
+   "id": "valley_road.r6_2.0",
+   "node_name": "valley_road_r6_2_0",
+   "region": "r6_2",
+   "kind": "street",
+   "width": 8.0,
+   "points": [
+    [
+     -40.0,
+     182.1144
+    ],
+    [
+     -38.65,
+     188.0
+    ],
+    [
+     -35.07,
+     204.0
+    ],
+    [
+     -31.64,
+     220.0
+    ]
+   ],
+   "tags": [
+    "road"
+   ],
+   "points_y": [
+    -0.08941160238331847,
+    -0.10585415775502227,
+    -0.16006771660460828,
+    -0.22262182296951494
+   ]
+  },
+  {
+   "id": "valley_road.r6_3.0",
+   "node_name": "valley_road_r6_3_0",
+   "region": "r6_3",
+   "kind": "street",
+   "width": 8.0,
+   "points": [
+    [
+     -31.64,
+     220.0
+    ],
+    [
+     -28.42,
+     236.0
+    ],
+    [
+     -25.44,
+     252.0
+    ],
+    [
+     -24.09,
+     260.0
+    ]
+   ],
+   "tags": [
+    "road"
+   ],
+   "points_y": [
+    -0.22262182296951494,
+    -0.29351647684974225,
+    -0.360240856972311,
+    -0.38526249951827296
+   ]
+  },
+  {
+   "id": "valley_road.r6_4.0",
+   "node_name": "valley_road_r6_4_0",
+   "region": "r6_4",
+   "kind": "street",
+   "width": 8.0,
+   "points": [
+    [
+     -24.09,
+     260.0
+    ],
+    [
+     -22.74,
+     268.0
+    ],
+    [
+     -20.31,
+     284.0
+    ],
+    [
+     -18.17,
+     300.0
+    ]
+   ],
+   "tags": [
+    "road"
+   ],
+   "points_y": [
+    -0.38526249951827296,
+    -0.4102841420642349,
+    -0.4311355108525383,
+    -0.4102841420642349
+   ]
+  },
+  {
+   "id": "valley_road.r6_5.0",
+   "node_name": "valley_road_r6_5_0",
+   "region": "r6_5",
+   "kind": "street",
+   "width": 8.0,
+   "points": [
+    [
+     -18.17,
+     300.0
+    ],
+    [
+     -16.29,
+     316.0
+    ],
+    [
+     -14.62,
+     332.0
+    ]
+   ],
+   "tags": [
+    "road"
+   ],
+   "points_y": [
+    -0.4102841420642349,
+    -0.3435597619416697,
+    -0.22262182296951494
+   ]
+  }
+ ],
+ "npcs": [
+  {
+   "id": "npc.slope_b",
+   "node_name": "npc_slope_b",
+   "region": "r1_4",
+   "archetype": "neighbor",
+   "pos": [
+    -215.0,
+    3.7203720148984765,
+    270.0
+   ],
+   "rot_y": 0.0,
+   "count": 1,
+   "tags": [],
+   "ground_y": 3.7203720148984765,
+   "y_offset": 0.0
+  },
+  {
+   "id": "npc.slope_a",
+   "node_name": "npc_slope_a",
+   "region": "r2_1",
+   "archetype": "student",
+   "pos": [
+    -200.0,
+    0.02759460249011525,
+    140.0
+   ],
+   "rot_y": 0.0,
+   "count": 1,
+   "tags": [],
+   "ground_y": 0.02759460249011525,
+   "y_offset": 0.0
+  },
+  {
+   "id": "npc.pad",
+   "node_name": "npc_pad",
+   "region": "r5_1",
+   "archetype": "jogger",
+   "pos": [
+    -60.0,
+    -0.02244868260181221,
+    150.0
+   ],
+   "rot_y": 0.0,
+   "count": 1,
+   "tags": [],
+   "ground_y": -0.02244868260181221,
+   "y_offset": 0.0
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+  "schema": "world_build/chunk_manifest/1",
+  "region": "r2_0",
+  "bounds": [
+    80.0,
+    0.0,
+    120.0,
+    40.0
+  ],
+  "ops_hash": "e41d54055de799240964cfe90f48d1d738681dddac5a318d6adf30f43c07f150",
+  "head_seq": 17,
+  "counts": {
+    "entities": 8,
+    "zones": 5,
+    "paths": 2,
+    "npcs": 2,
+    "npc_total": 4,
+    "multimeshes": 1,
+    "instanced": 4
+  },
+  "multimeshes": [
+    {
+      "node": "mm_builtin_tree",
+      "asset": "builtin:tree",
+      "count": 4,
+      "entity_ids": [
+        "e-r2_0-8",
+        "e-r2_0-9",
+        "e-r2_0-10",
+        "e-r2_0-11"
+      ],
+      "class": "tree"
+    }
+  ],
+  "assets": [
+    {
+      "path": "builtin:building",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    },
+    {
+      "path": "builtin:tree",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    },
+    {
+      "path": "builtin:lamp",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    }
+  ],
+  "scene": "res://world_build/chunks/r2_0.tscn"
+}

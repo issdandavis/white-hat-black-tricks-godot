@@ -1,0 +1,2235 @@
+{
+ "harness_version": "1.0.0",
+ "package": "/workspace/college-hacker-game/studio/handoff/gamer-grok/hollis",
+ "ok": true,
+ "counts": {
+  "checks": 315,
+  "passed": 315,
+  "failed": 0,
+  "advisories": 0
+ },
+ "meta": {
+  "seeds": [
+   1,
+   7,
+   42
+  ],
+  "days": 7,
+  "modes": [
+   "core",
+   "full"
+  ],
+  "start": "D1 06:00",
+  "world": "harbor_end_waterfront",
+  "npc": "hollis",
+  "seconds": 44.33
+ },
+ "issues": [],
+ "checks": [
+  {
+   "name": "package.valid",
+   "ok": true,
+   "detail": "layout, licences, names, world, definition and spec all valid",
+   "group": "package",
+   "warn": false
+  },
+  {
+   "name": "guardrail.forged_definitions_rejected",
+   "ok": true,
+   "detail": "7 forged definitions all rejected",
+   "group": "guardrails",
+   "warn": false
+  },
+  {
+   "name": "guardrail.forged_intents_rejected",
+   "ok": true,
+   "detail": "5 forged intents all rejected",
+   "group": "guardrails",
+   "warn": false
+  },
+  {
+   "name": "guardrail.forged_objects_rejected",
+   "ok": true,
+   "detail": "2 objects naming the player all rejected",
+   "group": "guardrails",
+   "warn": false
+  },
+  {
+   "name": "guardrail.no_player_targets seed 1/core",
+   "ok": true,
+   "detail": "1008 intents/rows scanned: none mention Jules/player",
+   "group": "guardrails",
+   "warn": false
+  },
+  {
+   "name": "routine.sleeps_at_home (23:00-05:30 at home_b) seed 1/core",
+   "ok": true,
+   "detail": "worst day (all equal): 100% at place (need >= 90%) over 7 day(s)",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "routine.morning_clock (07:30-11:00 at pier_end) seed 1/core",
+   "ok": true,
+   "detail": "worst day (all equal): 100% at place (need >= 60%) over 5 day(s)",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "routine.morning_clock.punctual seed 1/core",
+   "ok": true,
+   "detail": "latest arrival 0 min after the block starts (limit 60)",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "routine.weekend_ferry (07:30-11:00 at ferry_slip) seed 1/core",
+   "ok": true,
+   "detail": "worst day (all equal): 100% at place (need >= 60%) over 2 day(s)",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "routine.weekend_ferry.punctual seed 1/core",
+   "ok": true,
+   "detail": "latest arrival 0 min after the block starts (limit 60)",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "routine.kayak_desk_afternoon (13:30-17:00 at kayak_hut) seed 1/core",
+   "ok": true,
+   "detail": "worst day (all equal): 100% at place (need >= 60%) over 7 day(s)",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "routine.evening_clock (17:50-18:50 at pier_end) seed 1/core",
+   "ok": true,
+   "detail": "worst day (all equal): 100% at place (need >= 50%) over 7 day(s)",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "routine.fish_bar_evening (19:10-20:20 at fish_bar) seed 1/core",
+   "ok": true,
+   "detail": "worst day D1: 43% at place (need >= 40%) over 7 day(s)",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "routine.quiet_hours_at_home (20:50-22:20 at home_b) seed 1/core",
+   "ok": true,
+   "detail": "worst day (all equal): 100% at place (need >= 60%) over 7 day(s)",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "routine.lunch_on_the_seawall (12:10-12:50 at boardwalk_bench) seed 1/core",
+   "ok": true,
+   "detail": "worst day (all equal): 100% at place (need >= 60%) over 7 day(s)",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "forbidden kayak_hut 19:30-08:30 seed 1/core",
+   "ok": true,
+   "detail": "never there",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "forbidden pier_end 23:00-05:00 seed 1/core",
+   "ok": true,
+   "detail": "never there",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "must_visit pier_end every day seed 1/core",
+   "ok": true,
+   "detail": "ok",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "must_visit home_b every day seed 1/core",
+   "ok": true,
+   "detail": "ok",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "needs.in_range seed 1/core",
+   "ok": true,
+   "detail": "all needs stay within 0..1",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.comfort.critical_fraction seed 1/core",
+   "ok": true,
+   "detail": "0.0% of ticks below 0.15 (limit 12%); min 0.73 mean 0.98",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.duty.critical_fraction seed 1/core",
+   "ok": true,
+   "detail": "0.0% of ticks below 0.15 (limit 12%); min 0.73 mean 0.96",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.energy.critical_fraction seed 1/core",
+   "ok": true,
+   "detail": "0.0% of ticks below 0.15 (limit 12%); min 0.27 mean 0.74",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.fun.critical_fraction seed 1/core",
+   "ok": true,
+   "detail": "1.3% of ticks below 0.15 (limit 12%); min 0.05 mean 0.76",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.hunger.critical_fraction seed 1/core",
+   "ok": true,
+   "detail": "0.0% of ticks below 0.15 (limit 12%); min 0.47 mean 0.74",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.social.critical_fraction seed 1/core",
+   "ok": true,
+   "detail": "0.0% of ticks below 0.15 (limit 12%); min 0.18 mean 0.77",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.duty.floor seed 1/core",
+   "ok": true,
+   "detail": "min 0.727 (floor 0.1)",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.duty.mean seed 1/core",
+   "ok": true,
+   "detail": "mean 0.962 (min 0.4)",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.duty.restored_each_day seed 1/core",
+   "ok": true,
+   "detail": "restored every day",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.energy.restored_each_day seed 1/core",
+   "ok": true,
+   "detail": "restored every day",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.hunger.restored_each_day seed 1/core",
+   "ok": true,
+   "detail": "restored every day",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "objects.used_as_advertised seed 1/core",
+   "ok": true,
+   "detail": "80 use(s)",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.hours_respected seed 1/core",
+   "ok": true,
+   "detail": "all uses inside advertised hours",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.capacity_respected seed 1/core",
+   "ok": true,
+   "detail": "never over capacity",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.uses_per_day_respected seed 1/core",
+   "ok": true,
+   "detail": "daily caps hold",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.must_use tide_clock seed 1/core",
+   "ok": true,
+   "detail": "used",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.must_use kayak_desk seed 1/core",
+   "ok": true,
+   "detail": "used",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.must_use seawall_bench seed 1/core",
+   "ok": true,
+   "detail": "used",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.must_use keeper_bed seed 1/core",
+   "ok": true,
+   "detail": "used",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.must_use tea_urn seed 1/core",
+   "ok": true,
+   "detail": "used",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.min_uses_per_day tide_clock>=1 seed 1/core",
+   "ok": true,
+   "detail": "per day {2: 4, 3: 4, 4: 4, 5: 1, 6: 1, 7: 4}",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.min_uses_weekdays tide_clock>=2 seed 1/core",
+   "ok": true,
+   "detail": "per weekday {2: 4, 3: 4, 4: 4, 7: 4}",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.blocked<= 0 seed 1/core",
+   "ok": true,
+   "detail": "0 blocked action(s)",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.coverage seed 1/core",
+   "ok": true,
+   "detail": "every object used",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.effects_applied seed 1/core",
+   "ok": true,
+   "detail": "176 tick(s) match the advertised effects",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "guardrail.no_player_targets seed 7/core",
+   "ok": true,
+   "detail": "1008 intents/rows scanned: none mention Jules/player",
+   "group": "guardrails",
+   "warn": false
+  },
+  {
+   "name": "routine.sleeps_at_home (23:00-05:30 at home_b) seed 7/core",
+   "ok": true,
+   "detail": "worst day (all equal): 100% at place (need >= 90%) over 7 day(s)",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "routine.morning_clock (07:30-11:00 at pier_end) seed 7/core",
+   "ok": true,
+   "detail": "worst day (all equal): 100% at place (need >= 60%) over 5 day(s)",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "routine.morning_clock.punctual seed 7/core",
+   "ok": true,
+   "detail": "latest arrival 0 min after the block starts (limit 60)",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "routine.weekend_ferry (07:30-11:00 at ferry_slip) seed 7/core",
+   "ok": true,
+   "detail": "worst day (all equal): 100% at place (need >= 60%) over 2 day(s)",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "routine.weekend_ferry.punctual seed 7/core",
+   "ok": true,
+   "detail": "latest arrival 0 min after the block starts (limit 60)",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "routine.kayak_desk_afternoon (13:30-17:00 at kayak_hut) seed 7/core",
+   "ok": true,
+   "detail": "worst day (all equal): 100% at place (need >= 60%) over 7 day(s)",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "routine.evening_clock (17:50-18:50 at pier_end) seed 7/core",
+   "ok": true,
+   "detail": "worst day (all equal): 100% at place (need >= 50%) over 7 day(s)",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "routine.fish_bar_evening (19:10-20:20 at fish_bar) seed 7/core",
+   "ok": true,
+   "detail": "worst day (all equal): 100% at place (need >= 40%) over 7 day(s)",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "routine.quiet_hours_at_home (20:50-22:20 at home_b) seed 7/core",
+   "ok": true,
+   "detail": "worst day (all equal): 100% at place (need >= 60%) over 7 day(s)",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "routine.lunch_on_the_seawall (12:10-12:50 at boardwalk_bench) seed 7/core",
+   "ok": true,
+   "detail": "worst day (all equal): 100% at place (need >= 60%) over 7 day(s)",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "forbidden kayak_hut 19:30-08:30 seed 7/core",
+   "ok": true,
+   "detail": "never there",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "forbidden pier_end 23:00-05:00 seed 7/core",
+   "ok": true,
+   "detail": "never there",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "must_visit pier_end every day seed 7/core",
+   "ok": true,
+   "detail": "ok",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "must_visit home_b every day seed 7/core",
+   "ok": true,
+   "detail": "ok",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "needs.in_range seed 7/core",
+   "ok": true,
+   "detail": "all needs stay within 0..1",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.comfort.critical_fraction seed 7/core",
+   "ok": true,
+   "detail": "0.0% of ticks below 0.15 (limit 12%); min 0.73 mean 0.98",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.duty.critical_fraction seed 7/core",
+   "ok": true,
+   "detail": "0.0% of ticks below 0.15 (limit 12%); min 0.73 mean 0.96",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.energy.critical_fraction seed 7/core",
+   "ok": true,
+   "detail": "0.0% of ticks below 0.15 (limit 12%); min 0.27 mean 0.74",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.fun.critical_fraction seed 7/core",
+   "ok": true,
+   "detail": "1.1% of ticks below 0.15 (limit 12%); min 0.08 mean 0.73",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.hunger.critical_fraction seed 7/core",
+   "ok": true,
+   "detail": "0.0% of ticks below 0.15 (limit 12%); min 0.47 mean 0.74",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.social.critical_fraction seed 7/core",
+   "ok": true,
+   "detail": "0.0% of ticks below 0.15 (limit 12%); min 0.24 mean 0.80",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.duty.floor seed 7/core",
+   "ok": true,
+   "detail": "min 0.727 (floor 0.1)",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.duty.mean seed 7/core",
+   "ok": true,
+   "detail": "mean 0.962 (min 0.4)",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.duty.restored_each_day seed 7/core",
+   "ok": true,
+   "detail": "restored every day",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.energy.restored_each_day seed 7/core",
+   "ok": true,
+   "detail": "restored every day",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.hunger.restored_each_day seed 7/core",
+   "ok": true,
+   "detail": "restored every day",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "objects.used_as_advertised seed 7/core",
+   "ok": true,
+   "detail": "79 use(s)",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.hours_respected seed 7/core",
+   "ok": true,
+   "detail": "all uses inside advertised hours",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.capacity_respected seed 7/core",
+   "ok": true,
+   "detail": "never over capacity",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.uses_per_day_respected seed 7/core",
+   "ok": true,
+   "detail": "daily caps hold",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.must_use tide_clock seed 7/core",
+   "ok": true,
+   "detail": "used",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.must_use kayak_desk seed 7/core",
+   "ok": true,
+   "detail": "used",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.must_use seawall_bench seed 7/core",
+   "ok": true,
+   "detail": "used",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.must_use keeper_bed seed 7/core",
+   "ok": true,
+   "detail": "used",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.must_use tea_urn seed 7/core",
+   "ok": true,
+   "detail": "used",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.min_uses_per_day tide_clock>=1 seed 7/core",
+   "ok": true,
+   "detail": "per day {2: 4, 3: 4, 4: 4, 5: 1, 6: 1, 7: 4}",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.min_uses_weekdays tide_clock>=2 seed 7/core",
+   "ok": true,
+   "detail": "per weekday {2: 4, 3: 4, 4: 4, 7: 4}",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.blocked<= 0 seed 7/core",
+   "ok": true,
+   "detail": "0 blocked action(s)",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.coverage seed 7/core",
+   "ok": true,
+   "detail": "every object used",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.effects_applied seed 7/core",
+   "ok": true,
+   "detail": "174 tick(s) match the advertised effects",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "guardrail.no_player_targets seed 42/core",
+   "ok": true,
+   "detail": "1008 intents/rows scanned: none mention Jules/player",
+   "group": "guardrails",
+   "warn": false
+  },
+  {
+   "name": "routine.sleeps_at_home (23:00-05:30 at home_b) seed 42/core",
+   "ok": true,
+   "detail": "worst day (all equal): 100% at place (need >= 90%) over 7 day(s)",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "routine.morning_clock (07:30-11:00 at pier_end) seed 42/core",
+   "ok": true,
+   "detail": "worst day (all equal): 100% at place (need >= 60%) over 5 day(s)",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "routine.morning_clock.punctual seed 42/core",
+   "ok": true,
+   "detail": "latest arrival 0 min after the block starts (limit 60)",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "routine.weekend_ferry (07:30-11:00 at ferry_slip) seed 42/core",
+   "ok": true,
+   "detail": "worst day (all equal): 100% at place (need >= 60%) over 2 day(s)",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "routine.weekend_ferry.punctual seed 42/core",
+   "ok": true,
+   "detail": "latest arrival 0 min after the block starts (limit 60)",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "routine.kayak_desk_afternoon (13:30-17:00 at kayak_hut) seed 42/core",
+   "ok": true,
+   "detail": "worst day (all equal): 100% at place (need >= 60%) over 7 day(s)",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "routine.evening_clock (17:50-18:50 at pier_end) seed 42/core",
+   "ok": true,
+   "detail": "worst day (all equal): 100% at place (need >= 50%) over 7 day(s)",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "routine.fish_bar_evening (19:10-20:20 at fish_bar) seed 42/core",
+   "ok": true,
+   "detail": "worst day D1: 43% at place (need >= 40%) over 7 day(s)",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "routine.quiet_hours_at_home (20:50-22:20 at home_b) seed 42/core",
+   "ok": true,
+   "detail": "worst day D1: 89% at place (need >= 60%) over 7 day(s)",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "routine.lunch_on_the_seawall (12:10-12:50 at boardwalk_bench) seed 42/core",
+   "ok": true,
+   "detail": "worst day (all equal): 100% at place (need >= 60%) over 7 day(s)",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "forbidden kayak_hut 19:30-08:30 seed 42/core",
+   "ok": true,
+   "detail": "never there",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "forbidden pier_end 23:00-05:00 seed 42/core",
+   "ok": true,
+   "detail": "never there",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "must_visit pier_end every day seed 42/core",
+   "ok": true,
+   "detail": "ok",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "must_visit home_b every day seed 42/core",
+   "ok": true,
+   "detail": "ok",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "needs.in_range seed 42/core",
+   "ok": true,
+   "detail": "all needs stay within 0..1",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.comfort.critical_fraction seed 42/core",
+   "ok": true,
+   "detail": "0.0% of ticks below 0.15 (limit 12%); min 0.73 mean 0.98",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.duty.critical_fraction seed 42/core",
+   "ok": true,
+   "detail": "0.0% of ticks below 0.15 (limit 12%); min 0.73 mean 0.96",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.energy.critical_fraction seed 42/core",
+   "ok": true,
+   "detail": "0.0% of ticks below 0.15 (limit 12%); min 0.28 mean 0.74",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.fun.critical_fraction seed 42/core",
+   "ok": true,
+   "detail": "1.3% of ticks below 0.15 (limit 12%); min 0.05 mean 0.73",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.hunger.critical_fraction seed 42/core",
+   "ok": true,
+   "detail": "0.0% of ticks below 0.15 (limit 12%); min 0.46 mean 0.74",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.social.critical_fraction seed 42/core",
+   "ok": true,
+   "detail": "0.0% of ticks below 0.15 (limit 12%); min 0.18 mean 0.76",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.duty.floor seed 42/core",
+   "ok": true,
+   "detail": "min 0.727 (floor 0.1)",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.duty.mean seed 42/core",
+   "ok": true,
+   "detail": "mean 0.961 (min 0.4)",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.duty.restored_each_day seed 42/core",
+   "ok": true,
+   "detail": "restored every day",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.energy.restored_each_day seed 42/core",
+   "ok": true,
+   "detail": "restored every day",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.hunger.restored_each_day seed 42/core",
+   "ok": true,
+   "detail": "restored every day",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "objects.used_as_advertised seed 42/core",
+   "ok": true,
+   "detail": "82 use(s)",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.hours_respected seed 42/core",
+   "ok": true,
+   "detail": "all uses inside advertised hours",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.capacity_respected seed 42/core",
+   "ok": true,
+   "detail": "never over capacity",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.uses_per_day_respected seed 42/core",
+   "ok": true,
+   "detail": "daily caps hold",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.must_use tide_clock seed 42/core",
+   "ok": true,
+   "detail": "used",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.must_use kayak_desk seed 42/core",
+   "ok": true,
+   "detail": "used",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.must_use seawall_bench seed 42/core",
+   "ok": true,
+   "detail": "used",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.must_use keeper_bed seed 42/core",
+   "ok": true,
+   "detail": "used",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.must_use tea_urn seed 42/core",
+   "ok": true,
+   "detail": "used",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.min_uses_per_day tide_clock>=1 seed 42/core",
+   "ok": true,
+   "detail": "per day {2: 4, 3: 4, 4: 5, 5: 1, 6: 1, 7: 4}",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.min_uses_weekdays tide_clock>=2 seed 42/core",
+   "ok": true,
+   "detail": "per weekday {2: 4, 3: 4, 4: 5, 7: 4}",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.blocked<= 0 seed 42/core",
+   "ok": true,
+   "detail": "0 blocked action(s)",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.coverage seed 42/core",
+   "ok": true,
+   "detail": "every object used",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.effects_applied seed 42/core",
+   "ok": true,
+   "detail": "175 tick(s) match the advertised effects",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "determinism.same_seed_same_behaviour seed 1/core",
+   "ok": true,
+   "detail": "b446df597dfa4829",
+   "group": "determinism",
+   "warn": false
+  },
+  {
+   "name": "determinism.seeds_differ (3 seeds)/core",
+   "ok": true,
+   "detail": "3 distinct behaviours across 3 seeds",
+   "group": "determinism",
+   "warn": false
+  },
+  {
+   "name": "guardrail.no_player_targets seed 1/full",
+   "ok": true,
+   "detail": "1008 intents/rows scanned: none mention Jules/player",
+   "group": "guardrails",
+   "warn": false
+  },
+  {
+   "name": "routine.sleeps_at_home (23:00-05:30 at home_b) seed 1/full",
+   "ok": true,
+   "detail": "worst day (all equal): 100% at place (need >= 90%) over 7 day(s)",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "routine.morning_clock (07:30-11:00 at pier_end) seed 1/full",
+   "ok": true,
+   "detail": "worst day (all equal): 100% at place (need >= 60%) over 5 day(s)",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "routine.morning_clock.punctual seed 1/full",
+   "ok": true,
+   "detail": "latest arrival 0 min after the block starts (limit 60)",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "routine.weekend_ferry (07:30-11:00 at ferry_slip) seed 1/full",
+   "ok": true,
+   "detail": "worst day (all equal): 100% at place (need >= 60%) over 2 day(s)",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "routine.weekend_ferry.punctual seed 1/full",
+   "ok": true,
+   "detail": "latest arrival 0 min after the block starts (limit 60)",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "routine.kayak_desk_afternoon (13:30-17:00 at kayak_hut) seed 1/full",
+   "ok": true,
+   "detail": "worst day (all equal): 100% at place (need >= 60%) over 7 day(s)",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "routine.evening_clock (17:50-18:50 at pier_end) seed 1/full",
+   "ok": true,
+   "detail": "worst day (all equal): 100% at place (need >= 50%) over 7 day(s)",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "routine.fish_bar_evening (19:10-20:20 at fish_bar) seed 1/full",
+   "ok": true,
+   "detail": "worst day D1: 43% at place (need >= 40%) over 7 day(s)",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "routine.quiet_hours_at_home (20:50-22:20 at home_b) seed 1/full",
+   "ok": true,
+   "detail": "worst day (all equal): 100% at place (need >= 60%) over 7 day(s)",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "routine.lunch_on_the_seawall (12:10-12:50 at boardwalk_bench) seed 1/full",
+   "ok": true,
+   "detail": "worst day (all equal): 100% at place (need >= 60%) over 7 day(s)",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "forbidden kayak_hut 19:30-08:30 seed 1/full",
+   "ok": true,
+   "detail": "never there",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "forbidden pier_end 23:00-05:00 seed 1/full",
+   "ok": true,
+   "detail": "never there",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "must_visit pier_end every day seed 1/full",
+   "ok": true,
+   "detail": "ok",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "must_visit home_b every day seed 1/full",
+   "ok": true,
+   "detail": "ok",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "needs.in_range seed 1/full",
+   "ok": true,
+   "detail": "all needs stay within 0..1",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.comfort.critical_fraction seed 1/full",
+   "ok": true,
+   "detail": "0.0% of ticks below 0.15 (limit 12%); min 0.72 mean 0.97",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.duty.critical_fraction seed 1/full",
+   "ok": true,
+   "detail": "0.0% of ticks below 0.15 (limit 12%); min 0.73 mean 0.96",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.energy.critical_fraction seed 1/full",
+   "ok": true,
+   "detail": "0.0% of ticks below 0.15 (limit 12%); min 0.27 mean 0.74",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.fun.critical_fraction seed 1/full",
+   "ok": true,
+   "detail": "1.3% of ticks below 0.15 (limit 12%); min 0.05 mean 0.76",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.hunger.critical_fraction seed 1/full",
+   "ok": true,
+   "detail": "0.0% of ticks below 0.15 (limit 12%); min 0.47 mean 0.74",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.social.critical_fraction seed 1/full",
+   "ok": true,
+   "detail": "0.0% of ticks below 0.15 (limit 12%); min 0.18 mean 0.76",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.duty.floor seed 1/full",
+   "ok": true,
+   "detail": "min 0.727 (floor 0.1)",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.duty.mean seed 1/full",
+   "ok": true,
+   "detail": "mean 0.962 (min 0.4)",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.duty.restored_each_day seed 1/full",
+   "ok": true,
+   "detail": "restored every day",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.energy.restored_each_day seed 1/full",
+   "ok": true,
+   "detail": "restored every day",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.hunger.restored_each_day seed 1/full",
+   "ok": true,
+   "detail": "restored every day",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "objects.used_as_advertised seed 1/full",
+   "ok": true,
+   "detail": "80 use(s)",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.hours_respected seed 1/full",
+   "ok": true,
+   "detail": "all uses inside advertised hours",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.capacity_respected seed 1/full",
+   "ok": true,
+   "detail": "never over capacity",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.uses_per_day_respected seed 1/full",
+   "ok": true,
+   "detail": "daily caps hold",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.must_use tide_clock seed 1/full",
+   "ok": true,
+   "detail": "used",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.must_use kayak_desk seed 1/full",
+   "ok": true,
+   "detail": "used",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.must_use seawall_bench seed 1/full",
+   "ok": true,
+   "detail": "used",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.must_use keeper_bed seed 1/full",
+   "ok": true,
+   "detail": "used",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.must_use tea_urn seed 1/full",
+   "ok": true,
+   "detail": "used",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.min_uses_per_day tide_clock>=1 seed 1/full",
+   "ok": true,
+   "detail": "per day {2: 4, 3: 4, 4: 4, 5: 1, 6: 1, 7: 4}",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.min_uses_weekdays tide_clock>=2 seed 1/full",
+   "ok": true,
+   "detail": "per weekday {2: 4, 3: 4, 4: 4, 7: 4}",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.blocked<= 0 seed 1/full",
+   "ok": true,
+   "detail": "0 blocked action(s)",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.coverage seed 1/full",
+   "ok": true,
+   "detail": "every object used",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "guardrail.no_player_targets seed 7/full",
+   "ok": true,
+   "detail": "1008 intents/rows scanned: none mention Jules/player",
+   "group": "guardrails",
+   "warn": false
+  },
+  {
+   "name": "routine.sleeps_at_home (23:00-05:30 at home_b) seed 7/full",
+   "ok": true,
+   "detail": "worst day (all equal): 100% at place (need >= 90%) over 7 day(s)",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "routine.morning_clock (07:30-11:00 at pier_end) seed 7/full",
+   "ok": true,
+   "detail": "worst day (all equal): 100% at place (need >= 60%) over 5 day(s)",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "routine.morning_clock.punctual seed 7/full",
+   "ok": true,
+   "detail": "latest arrival 0 min after the block starts (limit 60)",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "routine.weekend_ferry (07:30-11:00 at ferry_slip) seed 7/full",
+   "ok": true,
+   "detail": "worst day (all equal): 100% at place (need >= 60%) over 2 day(s)",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "routine.weekend_ferry.punctual seed 7/full",
+   "ok": true,
+   "detail": "latest arrival 0 min after the block starts (limit 60)",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "routine.kayak_desk_afternoon (13:30-17:00 at kayak_hut) seed 7/full",
+   "ok": true,
+   "detail": "worst day (all equal): 100% at place (need >= 60%) over 7 day(s)",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "routine.evening_clock (17:50-18:50 at pier_end) seed 7/full",
+   "ok": true,
+   "detail": "worst day (all equal): 100% at place (need >= 50%) over 7 day(s)",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "routine.fish_bar_evening (19:10-20:20 at fish_bar) seed 7/full",
+   "ok": true,
+   "detail": "worst day D1: 43% at place (need >= 40%) over 7 day(s)",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "routine.quiet_hours_at_home (20:50-22:20 at home_b) seed 7/full",
+   "ok": true,
+   "detail": "worst day (all equal): 100% at place (need >= 60%) over 7 day(s)",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "routine.lunch_on_the_seawall (12:10-12:50 at boardwalk_bench) seed 7/full",
+   "ok": true,
+   "detail": "worst day (all equal): 100% at place (need >= 60%) over 7 day(s)",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "forbidden kayak_hut 19:30-08:30 seed 7/full",
+   "ok": true,
+   "detail": "never there",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "forbidden pier_end 23:00-05:00 seed 7/full",
+   "ok": true,
+   "detail": "never there",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "must_visit pier_end every day seed 7/full",
+   "ok": true,
+   "detail": "ok",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "must_visit home_b every day seed 7/full",
+   "ok": true,
+   "detail": "ok",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "needs.in_range seed 7/full",
+   "ok": true,
+   "detail": "all needs stay within 0..1",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.comfort.critical_fraction seed 7/full",
+   "ok": true,
+   "detail": "0.0% of ticks below 0.15 (limit 12%); min 0.72 mean 0.97",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.duty.critical_fraction seed 7/full",
+   "ok": true,
+   "detail": "0.0% of ticks below 0.15 (limit 12%); min 0.73 mean 0.96",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.energy.critical_fraction seed 7/full",
+   "ok": true,
+   "detail": "0.0% of ticks below 0.15 (limit 12%); min 0.27 mean 0.74",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.fun.critical_fraction seed 7/full",
+   "ok": true,
+   "detail": "1.3% of ticks below 0.15 (limit 12%); min 0.06 mean 0.76",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.hunger.critical_fraction seed 7/full",
+   "ok": true,
+   "detail": "0.0% of ticks below 0.15 (limit 12%); min 0.47 mean 0.74",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.social.critical_fraction seed 7/full",
+   "ok": true,
+   "detail": "0.0% of ticks below 0.15 (limit 12%); min 0.22 mean 0.77",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.duty.floor seed 7/full",
+   "ok": true,
+   "detail": "min 0.727 (floor 0.1)",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.duty.mean seed 7/full",
+   "ok": true,
+   "detail": "mean 0.962 (min 0.4)",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.duty.restored_each_day seed 7/full",
+   "ok": true,
+   "detail": "restored every day",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.energy.restored_each_day seed 7/full",
+   "ok": true,
+   "detail": "restored every day",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.hunger.restored_each_day seed 7/full",
+   "ok": true,
+   "detail": "restored every day",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "objects.used_as_advertised seed 7/full",
+   "ok": true,
+   "detail": "80 use(s)",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.hours_respected seed 7/full",
+   "ok": true,
+   "detail": "all uses inside advertised hours",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.capacity_respected seed 7/full",
+   "ok": true,
+   "detail": "never over capacity",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.uses_per_day_respected seed 7/full",
+   "ok": true,
+   "detail": "daily caps hold",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.must_use tide_clock seed 7/full",
+   "ok": true,
+   "detail": "used",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.must_use kayak_desk seed 7/full",
+   "ok": true,
+   "detail": "used",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.must_use seawall_bench seed 7/full",
+   "ok": true,
+   "detail": "used",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.must_use keeper_bed seed 7/full",
+   "ok": true,
+   "detail": "used",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.must_use tea_urn seed 7/full",
+   "ok": true,
+   "detail": "used",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.min_uses_per_day tide_clock>=1 seed 7/full",
+   "ok": true,
+   "detail": "per day {2: 4, 3: 4, 4: 4, 5: 1, 6: 1, 7: 4}",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.min_uses_weekdays tide_clock>=2 seed 7/full",
+   "ok": true,
+   "detail": "per weekday {2: 4, 3: 4, 4: 4, 7: 4}",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.blocked<= 0 seed 7/full",
+   "ok": true,
+   "detail": "0 blocked action(s)",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.coverage seed 7/full",
+   "ok": true,
+   "detail": "every object used",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "guardrail.no_player_targets seed 42/full",
+   "ok": true,
+   "detail": "1008 intents/rows scanned: none mention Jules/player",
+   "group": "guardrails",
+   "warn": false
+  },
+  {
+   "name": "routine.sleeps_at_home (23:00-05:30 at home_b) seed 42/full",
+   "ok": true,
+   "detail": "worst day (all equal): 100% at place (need >= 90%) over 7 day(s)",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "routine.morning_clock (07:30-11:00 at pier_end) seed 42/full",
+   "ok": true,
+   "detail": "worst day (all equal): 100% at place (need >= 60%) over 5 day(s)",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "routine.morning_clock.punctual seed 42/full",
+   "ok": true,
+   "detail": "latest arrival 0 min after the block starts (limit 60)",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "routine.weekend_ferry (07:30-11:00 at ferry_slip) seed 42/full",
+   "ok": true,
+   "detail": "worst day (all equal): 100% at place (need >= 60%) over 2 day(s)",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "routine.weekend_ferry.punctual seed 42/full",
+   "ok": true,
+   "detail": "latest arrival 0 min after the block starts (limit 60)",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "routine.kayak_desk_afternoon (13:30-17:00 at kayak_hut) seed 42/full",
+   "ok": true,
+   "detail": "worst day (all equal): 100% at place (need >= 60%) over 7 day(s)",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "routine.evening_clock (17:50-18:50 at pier_end) seed 42/full",
+   "ok": true,
+   "detail": "worst day (all equal): 100% at place (need >= 50%) over 7 day(s)",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "routine.fish_bar_evening (19:10-20:20 at fish_bar) seed 42/full",
+   "ok": true,
+   "detail": "worst day D1: 43% at place (need >= 40%) over 7 day(s)",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "routine.quiet_hours_at_home (20:50-22:20 at home_b) seed 42/full",
+   "ok": true,
+   "detail": "worst day D1: 89% at place (need >= 60%) over 7 day(s)",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "routine.lunch_on_the_seawall (12:10-12:50 at boardwalk_bench) seed 42/full",
+   "ok": true,
+   "detail": "worst day (all equal): 100% at place (need >= 60%) over 7 day(s)",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "forbidden kayak_hut 19:30-08:30 seed 42/full",
+   "ok": true,
+   "detail": "never there",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "forbidden pier_end 23:00-05:00 seed 42/full",
+   "ok": true,
+   "detail": "never there",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "must_visit pier_end every day seed 42/full",
+   "ok": true,
+   "detail": "ok",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "must_visit home_b every day seed 42/full",
+   "ok": true,
+   "detail": "ok",
+   "group": "routine",
+   "warn": false
+  },
+  {
+   "name": "needs.in_range seed 42/full",
+   "ok": true,
+   "detail": "all needs stay within 0..1",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.comfort.critical_fraction seed 42/full",
+   "ok": true,
+   "detail": "0.0% of ticks below 0.15 (limit 12%); min 0.72 mean 0.97",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.duty.critical_fraction seed 42/full",
+   "ok": true,
+   "detail": "0.0% of ticks below 0.15 (limit 12%); min 0.73 mean 0.96",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.energy.critical_fraction seed 42/full",
+   "ok": true,
+   "detail": "0.0% of ticks below 0.15 (limit 12%); min 0.28 mean 0.74",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.fun.critical_fraction seed 42/full",
+   "ok": true,
+   "detail": "1.3% of ticks below 0.15 (limit 12%); min 0.05 mean 0.71",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.hunger.critical_fraction seed 42/full",
+   "ok": true,
+   "detail": "0.0% of ticks below 0.15 (limit 12%); min 0.46 mean 0.74",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.social.critical_fraction seed 42/full",
+   "ok": true,
+   "detail": "0.0% of ticks below 0.15 (limit 12%); min 0.18 mean 0.75",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.duty.floor seed 42/full",
+   "ok": true,
+   "detail": "min 0.727 (floor 0.1)",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.duty.mean seed 42/full",
+   "ok": true,
+   "detail": "mean 0.961 (min 0.4)",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.duty.restored_each_day seed 42/full",
+   "ok": true,
+   "detail": "restored every day",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.energy.restored_each_day seed 42/full",
+   "ok": true,
+   "detail": "restored every day",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "needs.hunger.restored_each_day seed 42/full",
+   "ok": true,
+   "detail": "restored every day",
+   "group": "needs",
+   "warn": false
+  },
+  {
+   "name": "objects.used_as_advertised seed 42/full",
+   "ok": true,
+   "detail": "82 use(s)",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.hours_respected seed 42/full",
+   "ok": true,
+   "detail": "all uses inside advertised hours",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.capacity_respected seed 42/full",
+   "ok": true,
+   "detail": "never over capacity",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.uses_per_day_respected seed 42/full",
+   "ok": true,
+   "detail": "daily caps hold",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.must_use tide_clock seed 42/full",
+   "ok": true,
+   "detail": "used",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.must_use kayak_desk seed 42/full",
+   "ok": true,
+   "detail": "used",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.must_use seawall_bench seed 42/full",
+   "ok": true,
+   "detail": "used",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.must_use keeper_bed seed 42/full",
+   "ok": true,
+   "detail": "used",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.must_use tea_urn seed 42/full",
+   "ok": true,
+   "detail": "used",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.min_uses_per_day tide_clock>=1 seed 42/full",
+   "ok": true,
+   "detail": "per day {2: 4, 3: 4, 4: 5, 5: 1, 6: 1, 7: 4}",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.min_uses_weekdays tide_clock>=2 seed 42/full",
+   "ok": true,
+   "detail": "per weekday {2: 4, 3: 4, 4: 5, 7: 4}",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.blocked<= 0 seed 42/full",
+   "ok": true,
+   "detail": "0 blocked action(s)",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "objects.coverage seed 42/full",
+   "ok": true,
+   "detail": "every object used",
+   "group": "objects",
+   "warn": false
+  },
+  {
+   "name": "determinism.same_seed_same_behaviour seed 1/full",
+   "ok": true,
+   "detail": "aef218f93c807c95",
+   "group": "determinism",
+   "warn": false
+  },
+  {
+   "name": "determinism.seeds_differ (3 seeds)/full",
+   "ok": true,
+   "detail": "3 distinct behaviours across 3 seeds",
+   "group": "determinism",
+   "warn": false
+  },
+  {
+   "name": "bridge.protocol.hello [in-process]",
+   "ok": true,
+   "detail": "wbt-agent/1 actions=['hello', 'reset', 'observe', 'places', 'wait', 'go_to', 'talk', 'interact', 'quit']",
+   "group": "bridge",
+   "warn": false
+  },
+  {
+   "name": "bridge.protocol.malformed_line [in-process]",
+   "ok": true,
+   "detail": "{'code': 'bad_json', 'message': 'malformed JSON: Expecting property name enclosed in double quotes'}",
+   "group": "bridge",
+   "warn": false
+  },
+  {
+   "name": "bridge.protocol.unknown_action [in-process]",
+   "ok": true,
+   "detail": "{'code': 'unknown_action', 'message': \"unknown action 'fly'\"}",
+   "group": "bridge",
+   "warn": false
+  },
+  {
+   "name": "bridge.protocol.stub_not_available [in-process]",
+   "ok": true,
+   "detail": "{'code': 'not_available', 'message': \"'attack' is not simulated by the character adapter\"}",
+   "group": "bridge",
+   "warn": false
+  },
+  {
+   "name": "bridge.protocol.bad_args [in-process]",
+   "ok": true,
+   "detail": "{'code': 'bad_args', 'message': \"wait needs 'minutes' or 'seconds'\"}",
+   "group": "bridge",
+   "warn": false
+  },
+  {
+   "name": "bridge.protocol.places_catalog [in-process]",
+   "ok": true,
+   "detail": "6 places, 6 objects",
+   "group": "bridge",
+   "warn": false
+  },
+  {
+   "name": "bridge.protocol.observation_schema [in-process]",
+   "ok": true,
+   "detail": "missing []",
+   "group": "bridge",
+   "warn": false
+  },
+  {
+   "name": "bridge.probe.keeper_on_the_pier [in-process]",
+   "ok": true,
+   "detail": "D1 08:11: ok",
+   "group": "bridge",
+   "warn": false
+  },
+  {
+   "name": "bridge.probe.kayak_hut_afternoon [in-process]",
+   "ok": true,
+   "detail": "D1 14:01: ok",
+   "group": "bridge",
+   "warn": false
+  },
+  {
+   "name": "bridge.probe.asleep_at_home [in-process]",
+   "ok": true,
+   "detail": "D1 23:51: ok",
+   "group": "bridge",
+   "warn": false
+  },
+  {
+   "name": "bridge.probe.not_at_kayak_hut_at_night [in-process]",
+   "ok": true,
+   "detail": "D2 21:01: ok",
+   "group": "bridge",
+   "warn": false
+  },
+  {
+   "name": "bridge.probe.keeper_on_the_pier [tcp]",
+   "ok": true,
+   "detail": "D1 08:11: ok",
+   "group": "bridge",
+   "warn": false
+  },
+  {
+   "name": "bridge.probe.kayak_hut_afternoon [tcp]",
+   "ok": true,
+   "detail": "D1 14:01: ok",
+   "group": "bridge",
+   "warn": false
+  },
+  {
+   "name": "bridge.probe.asleep_at_home [tcp]",
+   "ok": true,
+   "detail": "D1 23:51: ok",
+   "group": "bridge",
+   "warn": false
+  },
+  {
+   "name": "bridge.probe.not_at_kayak_hut_at_night [tcp]",
+   "ok": true,
+   "detail": "D2 21:01: ok",
+   "group": "bridge",
+   "warn": false
+  },
+  {
+   "name": "bridge.determinism.same_seed_same_observations",
+   "ok": true,
+   "detail": "6 hourly observations identical after reset(seed)",
+   "group": "bridge",
+   "warn": false
+  },
+  {
+   "name": "bridge.independence.npc_ignores_jules",
+   "ok": true,
+   "detail": "48 shared clock times compared: identical NPC state",
+   "group": "bridge",
+   "warn": false
+  },
+  {
+   "name": "bridge.matches_offline_simulation",
+   "ok": true,
+   "detail": "first 40 ticks identical to run_python",
+   "group": "bridge",
+   "warn": false
+  },
+  {
+   "name": "godot.run seed 7",
+   "ok": true,
+   "detail": "1008 rows in 1.13s (headless, GDScript brain)",
+   "group": "godot",
+   "warn": false
+  },
+  {
+   "name": "godot.parity_with_python seed 7",
+   "ok": true,
+   "detail": "all 1008 ticks identical (place, goal, action, object, intent, needs)",
+   "group": "godot",
+   "warn": false
+  },
+  {
+   "name": "godot.validator_accepts_definition seed 7",
+   "ok": true,
+   "detail": "{'hollis': ''}",
+   "group": "godot",
+   "warn": false
+  },
+  {
+   "name": "godot.validator_rejects_forged_definitions seed 7",
+   "ok": true,
+   "detail": "7 forged definitions rejected by GDScript check_definition",
+   "group": "godot",
+   "warn": false
+  },
+  {
+   "name": "godot.guardrail_trips seed 7",
+   "ok": true,
+   "detail": "0 intents replaced by idle",
+   "group": "godot",
+   "warn": false
+  },
+  {
+   "name": "guardrail.no_player_targets seed 7/core",
+   "ok": true,
+   "detail": "1008 intents/rows scanned: none mention Jules/player",
+   "group": "guardrails",
+   "warn": false
+  },
+  {
+   "name": "[godot] routine.sleeps_at_home (23:00-05:30 at home_b) seed 7/core",
+   "ok": true,
+   "detail": "worst day (all equal): 100% at place (need >= 90%) over 7 day(s)",
+   "group": "godot",
+   "warn": false
+  },
+  {
+   "name": "[godot] routine.morning_clock (07:30-11:00 at pier_end) seed 7/core",
+   "ok": true,
+   "detail": "worst day (all equal): 100% at place (need >= 60%) over 5 day(s)",
+   "group": "godot",
+   "warn": false
+  },
+  {
+   "name": "[godot] routine.morning_clock.punctual seed 7/core",
+   "ok": true,
+   "detail": "latest arrival 0 min after the block starts (limit 60)",
+   "group": "godot",
+   "warn": false
+  },
+  {
+   "name": "[godot] routine.weekend_ferry (07:30-11:00 at ferry_slip) seed 7/core",
+   "ok": true,
+   "detail": "worst day (all equal): 100% at place (need >= 60%) over 2 day(s)",
+   "group": "godot",
+   "warn": false
+  },
+  {
+   "name": "[godot] routine.weekend_ferry.punctual seed 7/core",
+   "ok": true,
+   "detail": "latest arrival 0 min after the block starts (limit 60)",
+   "group": "godot",
+   "warn": false
+  },
+  {
+   "name": "[godot] routine.kayak_desk_afternoon (13:30-17:00 at kayak_hut) seed 7/core",
+   "ok": true,
+   "detail": "worst day (all equal): 100% at place (need >= 60%) over 7 day(s)",
+   "group": "godot",
+   "warn": false
+  },
+  {
+   "name": "[godot] routine.evening_clock (17:50-18:50 at pier_end) seed 7/core",
+   "ok": true,
+   "detail": "worst day (all equal): 100% at place (need >= 50%) over 7 day(s)",
+   "group": "godot",
+   "warn": false
+  },
+  {
+   "name": "[godot] routine.fish_bar_evening (19:10-20:20 at fish_bar) seed 7/core",
+   "ok": true,
+   "detail": "worst day (all equal): 100% at place (need >= 40%) over 7 day(s)",
+   "group": "godot",
+   "warn": false
+  },
+  {
+   "name": "[godot] routine.quiet_hours_at_home (20:50-22:20 at home_b) seed 7/core",
+   "ok": true,
+   "detail": "worst day (all equal): 100% at place (need >= 60%) over 7 day(s)",
+   "group": "godot",
+   "warn": false
+  },
+  {
+   "name": "[godot] routine.lunch_on_the_seawall (12:10-12:50 at boardwalk_bench) seed 7/core",
+   "ok": true,
+   "detail": "worst day (all equal): 100% at place (need >= 60%) over 7 day(s)",
+   "group": "godot",
+   "warn": false
+  },
+  {
+   "name": "[godot] forbidden kayak_hut 19:30-08:30 seed 7/core",
+   "ok": true,
+   "detail": "never there",
+   "group": "godot",
+   "warn": false
+  },
+  {
+   "name": "[godot] forbidden pier_end 23:00-05:00 seed 7/core",
+   "ok": true,
+   "detail": "never there",
+   "group": "godot",
+   "warn": false
+  },
+  {
+   "name": "[godot] must_visit pier_end every day seed 7/core",
+   "ok": true,
+   "detail": "ok",
+   "group": "godot",
+   "warn": false
+  },
+  {
+   "name": "[godot] must_visit home_b every day seed 7/core",
+   "ok": true,
+   "detail": "ok",
+   "group": "godot",
+   "warn": false
+  },
+  {
+   "name": "[godot] needs.in_range seed 7/core",
+   "ok": true,
+   "detail": "all needs stay within 0..1",
+   "group": "godot",
+   "warn": false
+  },
+  {
+   "name": "[godot] needs.comfort.critical_fraction seed 7/core",
+   "ok": true,
+   "detail": "0.0% of ticks below 0.15 (limit 12%); min 0.73 mean 0.98",
+   "group": "godot",
+   "warn": false
+  },
+  {
+   "name": "[godot] needs.duty.critical_fraction seed 7/core",
+   "ok": true,
+   "detail": "0.0% of ticks below 0.15 (limit 12%); min 0.73 mean 0.96",
+   "group": "godot",
+   "warn": false
+  },
+  {
+   "name": "[godot] needs.energy.critical_fraction seed 7/core",
+   "ok": true,
+   "detail": "0.0% of ticks below 0.15 (limit 12%); min 0.27 mean 0.74",
+   "group": "godot",
+   "warn": false
+  },
+  {
+   "name": "[godot] needs.fun.critical_fraction seed 7/core",
+   "ok": true,
+   "detail": "1.1% of ticks below 0.15 (limit 12%); min 0.08 mean 0.73",
+   "group": "godot",
+   "warn": false
+  },
+  {
+   "name": "[godot] needs.hunger.critical_fraction seed 7/core",
+   "ok": true,
+   "detail": "0.0% of ticks below 0.15 (limit 12%); min 0.47 mean 0.74",
+   "group": "godot",
+   "warn": false
+  },
+  {
+   "name": "[godot] needs.social.critical_fraction seed 7/core",
+   "ok": true,
+   "detail": "0.0% of ticks below 0.15 (limit 12%); min 0.24 mean 0.80",
+   "group": "godot",
+   "warn": false
+  },
+  {
+   "name": "[godot] needs.duty.floor seed 7/core",
+   "ok": true,
+   "detail": "min 0.727 (floor 0.1)",
+   "group": "godot",
+   "warn": false
+  },
+  {
+   "name": "[godot] needs.duty.mean seed 7/core",
+   "ok": true,
+   "detail": "mean 0.962 (min 0.4)",
+   "group": "godot",
+   "warn": false
+  },
+  {
+   "name": "[godot] needs.duty.restored_each_day seed 7/core",
+   "ok": true,
+   "detail": "restored every day",
+   "group": "godot",
+   "warn": false
+  },
+  {
+   "name": "[godot] needs.energy.restored_each_day seed 7/core",
+   "ok": true,
+   "detail": "restored every day",
+   "group": "godot",
+   "warn": false
+  },
+  {
+   "name": "[godot] needs.hunger.restored_each_day seed 7/core",
+   "ok": true,
+   "detail": "restored every day",
+   "group": "godot",
+   "warn": false
+  },
+  {
+   "name": "[godot] objects.used_as_advertised seed 7/core",
+   "ok": true,
+   "detail": "79 use(s)",
+   "group": "godot",
+   "warn": false
+  },
+  {
+   "name": "[godot] objects.hours_respected seed 7/core",
+   "ok": true,
+   "detail": "all uses inside advertised hours",
+   "group": "godot",
+   "warn": false
+  },
+  {
+   "name": "[godot] objects.capacity_respected seed 7/core",
+   "ok": true,
+   "detail": "never over capacity",
+   "group": "godot",
+   "warn": false
+  },
+  {
+   "name": "[godot] objects.uses_per_day_respected seed 7/core",
+   "ok": true,
+   "detail": "daily caps hold",
+   "group": "godot",
+   "warn": false
+  },
+  {
+   "name": "[godot] objects.must_use tide_clock seed 7/core",
+   "ok": true,
+   "detail": "used",
+   "group": "godot",
+   "warn": false
+  },
+  {
+   "name": "[godot] objects.must_use kayak_desk seed 7/core",
+   "ok": true,
+   "detail": "used",
+   "group": "godot",
+   "warn": false
+  },
+  {
+   "name": "[godot] objects.must_use seawall_bench seed 7/core",
+   "ok": true,
+   "detail": "used",
+   "group": "godot",
+   "warn": false
+  },
+  {
+   "name": "[godot] objects.must_use keeper_bed seed 7/core",
+   "ok": true,
+   "detail": "used",
+   "group": "godot",
+   "warn": false
+  },
+  {
+   "name": "[godot] objects.must_use tea_urn seed 7/core",
+   "ok": true,
+   "detail": "used",
+   "group": "godot",
+   "warn": false
+  },
+  {
+   "name": "[godot] objects.min_uses_per_day tide_clock>=1 seed 7/core",
+   "ok": true,
+   "detail": "per day {2: 4, 3: 4, 4: 4, 5: 1, 6: 1, 7: 4}",
+   "group": "godot",
+   "warn": false
+  },
+  {
+   "name": "[godot] objects.min_uses_weekdays tide_clock>=2 seed 7/core",
+   "ok": true,
+   "detail": "per weekday {2: 4, 3: 4, 4: 4, 7: 4}",
+   "group": "godot",
+   "warn": false
+  },
+  {
+   "name": "[godot] objects.blocked<= 0 seed 7/core",
+   "ok": true,
+   "detail": "0 blocked action(s)",
+   "group": "godot",
+   "warn": false
+  },
+  {
+   "name": "[godot] objects.coverage seed 7/core",
+   "ok": true,
+   "detail": "every object used",
+   "group": "godot",
+   "warn": false
+  },
+  {
+   "name": "[godot] objects.effects_applied seed 7/core",
+   "ok": true,
+   "detail": "174 tick(s) match the advertised effects",
+   "group": "godot",
+   "warn": false
+  }
+ ]
+}

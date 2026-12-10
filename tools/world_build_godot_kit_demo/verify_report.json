@@ -1,0 +1,99 @@
+{
+  "export": "/workspace/college-hacker-game/tools/world_build_godot_kit_demo/world_build",
+  "kit": "/workspace/college-hacker-game/studio/handoff/codet/world_graphics_kit",
+  "project": "/workspace/wb-kit-check",
+  "import_rc": 0,
+  "godot_rc": 0,
+  "result": {
+    "catalog_entities": 176,
+    "checks": 1076,
+    "chunks": 48,
+    "entities_expected": 176,
+    "entities_individual": 55,
+    "entities_multimesh": 121,
+    "fail_count": 0,
+    "failures": [],
+    "has_loader_json": true,
+    "has_terrain_truth": true,
+    "lamps_expected": 7,
+    "loader_lights": 7,
+    "loader_nodes": 200,
+    "max_ground_error_m": 0.0172,
+    "ms": 1487,
+    "multimesh_buffer_instances_checked": 121,
+    "multimesh_buffer_instances_wrong": 0,
+    "multimesh_part_nodes": 29,
+    "multimesh_part_offset_kit:alder": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "multimesh_part_offset_kit:boulder_a": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "multimesh_part_offset_kit:boulder_b": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "multimesh_part_offset_kit:fern_cluster": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "multimesh_part_offset_kit:fir_a": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "multimesh_part_offset_kit:fir_b": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "npc_markers": 3,
+    "paths": 19,
+    "sodium_lights": 7,
+    "transform_checks": 283,
+    "visibility_checks": 135,
+    "y_range": [
+      -5.572,
+      7.799
+    ]
+  },
+  "log_errors_and_warnings": [],
+  "log": "/workspace/wb-kit-check/verify.log",
+  "shots": [
+    {
+      "out": "/workspace/college-hacker-game/tools/world_build_godot_kit_demo/verify.png",
+      "rc": 0,
+      "info": {
+        "chunk_load_errors": 0,
+        "chunks": 48,
+        "draws": 451.0,
+        "mood": 1,
+        "ms": 37371,
+        "out": "/workspace/college-hacker-game/tools/world_build_godot_kit_demo/verify.png",
+        "prims": 899698.0
+      },
+      "log_errors_and_warnings": []
+    },
+    {
+      "out": "/workspace/college-hacker-game/tools/world_build_godot_kit_demo/verify_night.png",
+      "rc": 0,
+      "info": {
+        "chunk_load_errors": 0,
+        "chunks": 48,
+        "draws": 406.0,
+        "mood": 2,
+        "ms": 28706,
+        "out": "/workspace/college-hacker-game/tools/world_build_godot_kit_demo/verify_night.png",
+        "prims": 543760.0
+      },
+      "log_errors_and_warnings": []
+    }
+  ],
+  "ok": true
+}

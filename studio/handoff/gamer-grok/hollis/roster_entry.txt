@@ -1,0 +1,11 @@
+# Paste into godot_slice/scripts/town_roster.gd inside TownRoster.roster() (Gamer Grok only; the harness never edits godot_slice).
+# "plan" is the authored fallback day: the brain overrides it while the NPC is driven (npc_driver.gd), and it is what the
+# game shows if the brain fails to load. "name" must equal identity.engine_name in npc/hollis.json.
+		{"name": "Hollis* (tide keeper)", "speed": 1.9,
+		 "look": {"outfit": "coat", "hair_style": "short", "accessory": "glasses", "pants": Color(0.22, 0.27, 0.35), "shoes": Color(0.3, 0.2, 0.15), "body_color": Color(0.2, 0.55, 0.7), "accent": Color(1.0, 0.8, 0.25), "skin": Color(0.78, 0.58, 0.45), "hair": Color(0.55, 0.55, 0.58)},
+		 "plan": [[t(0), "home_b", ""], [t(7, 10), "pier_end", "Tide Clock: wound, checked, still right."],
+			[t(12), "boardwalk_bench", "Lunch on the seawall. Best seat in Harbor End."],
+			[t(13), "kayak_hut", "Kayak desk is open. Life vests are not a suggestion."],
+			[t(17, 30), "pier_end", "Evening wind. Seven turns, no more."],
+			[t(19), "fish_bar", "Evening, Sal. Same chips, less salt."],
+			[t(20, 30), "home_b", ""]]},

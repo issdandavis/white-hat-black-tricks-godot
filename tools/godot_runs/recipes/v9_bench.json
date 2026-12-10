@@ -1,0 +1,41 @@
+{
+  "description": "v9 bench: default vs --no-outskirts",
+  "original": "gamer_grok_tools/v9_bench.sh",
+  "done_marker": "BENCH_DONE",
+  "defaults": {
+    "xvfb": true,
+    "lavapipe": true,
+    "rendering_driver": "vulkan",
+    "scene": "res://scenes/main.tscn",
+    "resolution": "1280x720",
+    "type": "godot_run",
+    "timeout": 1500,
+    "filter": "BENCH_V9|SCRIPT ERROR|at: res",
+    "markers": [
+      "BENCH_V9"
+    ],
+    "require_marker": true
+  },
+  "steps": [
+    {
+      "id": "default",
+      "announce": "bench  start {time} load {loadavg}",
+      "game_args": [
+        "--bench_v9",
+        "--frames=90",
+        "--quality=medium"
+      ]
+    },
+    {
+      "id": "no_outskirts",
+      "announce": "bench --no-outskirts start {time} load {loadavg}",
+      "game_args": [
+        "--bench_v9",
+        "--no-outskirts",
+        "--frames=90",
+        "--quality=medium"
+      ]
+    }
+  ],
+  "name": "v9_bench"
+}

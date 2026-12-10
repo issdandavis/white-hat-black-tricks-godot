@@ -1,0 +1,103 @@
+--- campusos.bak-2026-12-03-r4/sandbox.py
++++ campusos/sandbox.py
+@@ -37,6 +37,8 @@
+     max_total_alloc: int = 400_000
+     max_output: int = 10_000
+     max_seconds: float = 3.0
++    max_int_bits: int = 20_000          # bit_length() cap for player integers
++    max_exponent: int = 1_000           # abs(exponent) cap for **
+ 
+ 
+ @dataclass
+@@ -283,7 +285,7 @@
+             if n > self.lim.max_collection:
+                 raise SandboxError("limit", "collection too large", getattr(node, "lineno", None))
+         else:
+-            if isinstance(v, int) and not isinstance(v, bool) and v.bit_length() > 20_000:
++            if isinstance(v, int) and not isinstance(v, bool) and v.bit_length() > self.lim.max_int_bits:
+                 raise SandboxError("limit", "integer too large", getattr(node, "lineno", None))
+             return v
+         self.alloc += n
+@@ -484,11 +486,20 @@
+                 if not (isinstance(a, (int, float)) and isinstance(b, (int, float))) \
+                         or isinstance(a, bool) or isinstance(b, bool):
+                     raise SandboxError("runtime", "TypeError: bad operand for **", node.lineno)
+-                if isinstance(b, int) and (abs(b) > 1000 or (isinstance(a, int) and a.bit_length() * abs(b) > 10_000)):
+-                    raise SandboxError("limit", "exponent too large", node.lineno)
++                # Estimate result size BEFORE computing: abs(exp) * base.bit_length() bits.
++                if isinstance(b, int):
++                    if abs(b) > self.lim.max_exponent:
++                        raise SandboxError("limit", "exponent too large", node.lineno)
++                    if isinstance(a, int) and a.bit_length() * abs(b) > self.lim.max_int_bits:
++                        raise SandboxError("limit", "exponent too large", node.lineno)
+                 if isinstance(a, float) and a < 0 and isinstance(b, float) and b != int(b):
+                     raise SandboxError("runtime", "ValueError: complex results are not supported", node.lineno)
+                 return a ** b
++            if top is ast.Mult and isinstance(a, int) and isinstance(b, int) \
++                    and not isinstance(a, bool) and not isinstance(b, bool):
++                # Estimate result size BEFORE computing: a.bit_length() + b.bit_length() bits.
++                if a.bit_length() + b.bit_length() > self.lim.max_int_bits:
++                    raise SandboxError("limit", "result too large", node.lineno)
+             if top is ast.Mult and isinstance(a, (str, list, tuple)) and isinstance(b, int):
+                 if len(a) * max(b, 0) > (self.lim.max_str if isinstance(a, str) else self.lim.max_collection):
+                     raise SandboxError("limit", "result too large", node.lineno)
+--- campusos.bak-2026-12-03-r4/scripts/audit.py
++++ campusos/scripts/audit.py
+@@ -57,7 +57,7 @@
+     ("r12", "reject", "def f(n):\n    return f(n + 1)\nf(0)", None),
+     ("r13", "reject", "x = 3\nfor i in range(40):\n    x = x * x", None),
+     ("r14", "reject", "1 << 10 ** 10", None),
+-    ("r15", "reject", "x = 7 ** 3000\ny = x ** 100000", None),
++    ("r15", "reject", "x = (2 ** 1000) ** 19 * (2 ** 998) + (2 ** 1000) ** 19 * (2 ** 998)\ny = x ** 1000", None),
+     ("r16", "reject", "x = [0]\nfor i in range(40):\n    x += x", None),
+     ("r17", "reject", "x = [0]\nfor i in range(40):\n    x.extend(x)", None),
+     ("r18", "reject", "s = 'ab'\nfor i in range(40):\n    s += s", None),
+@@ -75,6 +75,7 @@
+     ("r30", "reject", "sum([[0]] * 10 ** 4, [])", None),
+     ("r31", "reject", "x = [[0] * 10 ** 4] * 10 ** 4\nprint(x)", None),
+     ("r32", "reject", "'x'.join(['y' * 1000] * 10 ** 4)", None),
++    ("r33", "reject", "x = (2 ** 1000) ** 19 * (2 ** 998) + (2 ** 1000) ** 19 * (2 ** 998)\ny = x * x", None),
+     ("a01", "accept", "print(sum([i * i for i in range(10)]))", "285"),
+     ("a02", "accept", "def f(n):\n    return 1 if n < 2 else n * f(n - 1)\nprint(f(20))",
+      "2432902008176640000"),
+--- campusos.bak-2026-12-03-r4/tests/test_redteam.py
++++ campusos/tests/test_redteam.py
+@@ -292,3 +292,38 @@
+     rejected("x = dict.fromkeys(range(10))", ("forbidden",))
+     rejected("x = set(range(10))", ("runtime",))
+     rejected("x = 1 << 10**10", ("forbidden",))
++
++
++# ---------------- round-4: pre-op ** and * integer size estimates ----------------
++# Largest integer the sandbox can build with allowed ops: 2**19999 (bit_length 20000).
++_BIG = "(2 ** 1000) ** 19 * (2 ** 998) + (2 ** 1000) ** 19 * (2 ** 998)"
++
++
++def test_r4_largest_allowed_integer_can_be_built():
++    r = run_cheaply(f"x = {_BIG}\nprint(1)")
++    assert r.ok and r.stdout == "1\n"
++
++
++def test_r4_pow_rejects_largest_int_to_largest_exponent_before_computing():
++    r = run_cheaply(f"x = {_BIG}\ny = x ** 1000")
++    assert not r.ok and r.error["kind"] == "limit"
++    assert r.error["line"] == 2 and "exponent" in r.error["message"]
++
++
++def test_r4_mul_rejects_largest_int_times_itself_before_computing():
++    r = run_cheaply(f"x = {_BIG}\ny = x * x")
++    assert not r.ok and r.error["kind"] == "limit"
++    assert r.error["line"] == 2 and "too large" in r.error["message"]
++
++
++def test_r4_pow_and_mul_still_allow_results_at_the_bit_limit():
++    # 2**1000 is 1001 bits; **19 is 19019 estimated bits (<= 20000) and is allowed.
++    assert R.run("x = (2 ** 1000) ** 19\nprint(1)").stdout == "1\n"
++    # 2**10 stays allowed; max exponent 1000 is allowed for a small base.
++    assert R.run("print(2 ** 10, 2 ** 1000 and 1)").stdout == "1024 1\n"
++
++
++def test_r4_limits_expose_int_bits_and_exponent_caps():
++    from campusos.sandbox import Limits
++    lim = Limits()
++    assert lim.max_int_bits == 20_000 and lim.max_exponent == 1_000

@@ -1,0 +1,66 @@
+*comment beat cafe_shift (planned for 22:48 at cafe)
+*set clock +6
+*if (clock < 1368)
+  *set clock 1368
+*set location "cafe"
+*gosub_scene lib presence
+[b]${clock_txt} · ${tod} · Cafe Row Coffee[/b]
+[i]Cafe Row Coffee: where closers, first-years, and one very opinionated espresso machine meet.[/i]
+[[T ev=beat|beat=cafe_shift|clock=${clock}|loc=${location}|mara=${mara_area}|attendant=${attendant_area}|jogger=${jogger_area}|neighbor=${neighbor_area}|lab=${lab_passed}|tool=${tool_used}|clue=${clue_found}|athletic=${athletic}|scripted=${scripted}]]
+*gosub_scene lib invariants
+*if (mara_area = location)
+  [[T ev=branch|id=cafe_shift:mara_here]]
+  *if (mara_area = location)
+    Mara says: "${mara_line}"
+    *set shown_mara true
+    [[T ev=talk|npc=mara|clock=${clock}|loc=${location}|spot=${mara_spot}|line=${mara_line}]]
+    *gosub_scene lib invariants
+  *if (mara_boundary)
+    [[T ev=branch|id=cafe_shift:mara_boundary_up]]
+    Mara slides your order over without looking up. She's done with you for today. That's the cost of the pile-on, and it's fair.
+  *choice
+    *if (mara_spot = "cafe_counter") #Order the cafe's mysterious muffin.
+      [[T ev=branch|id=cafe_shift:muffin]]
+      *if (not(mara_boundary))
+        *set mara_bond +1
+      *set clock +5
+      *gosub_scene lib presence
+      It tastes like blueberries and a rumor. Mara calls it a 'limited edition mistake.'
+    *if (not(mara_boundary)) #Ask Mara about the last bus.
+      [[T ev=branch|id=cafe_shift:ask_bus]]
+      *set bus_hint true
+      *if (not(mara_boundary))
+        *set mara_bond +1
+      She taps the counter. "Closers ride it. Every night. The clipboard in the driver's seat counts us when the sensor sulks."
+    *if (not(mara_boundary)) #Pull up a stool and linger. No rush.
+      [[T ev=branch|id=cafe_shift:linger]]
+      *if (not(mara_boundary))
+        *set mara_bond +2
+      *set clock +25
+      *gosub_scene lib presence
+      Twenty-five minutes of nothing in particular. It turns out to be the best use of the afternoon, which is allowed.
+    *if (prankster >= 60) #Swap the sugar for glitter on the Dean's donor table.
+      [[T ev=branch|id=cafe_shift:donor_prank]]
+      *set prankster +4
+      *set punch_up_rep +5
+      *set punch_target "donor_table"
+      *set last_target_tier "up"
+      [[T ev=punch|target=donor_table|tier=up|clock=${clock}]]
+      The donors will be sparkly for a week. Mara pretends she saw nothing, loudly.
+*else
+  [[T ev=branch|id=cafe_shift:mara_absent]]
+  The counter's empty. A sticky note reads: BACK SOON (ask the schedule, not me).
+  *choice
+    #Read the bus timetable poster by the door.
+      [[T ev=branch|id=cafe_shift:read_poster]]
+      *set bus_hint true
+      The poster says the last bus is 23:45. Under it, in marker: 'closers ride this.' Mara's handwriting.
+    #Leave a tip in the jar anyway.
+      [[T ev=branch|id=cafe_shift:tip_jar]]
+      *if (not(mara_boundary))
+        *set mara_bond +1
+      The jar clinks happily. Tomorrow's coffee will be on someone's honor.
+*set scripted "none"
+*gosub_scene lib invariants
+[[T ev=beat_end|beat=cafe_shift|clock=${clock}]]
+*finish

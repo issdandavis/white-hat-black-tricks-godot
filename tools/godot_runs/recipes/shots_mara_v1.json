@@ -1,0 +1,40 @@
+{
+  "description": "character stills then photo stills (Mara v1)",
+  "original": "gamer_grok_tools/shots_mara_v1.sh",
+  "done_marker": "SHOTS_DONE",
+  "defaults": {
+    "xvfb": true,
+    "lavapipe": true,
+    "rendering_driver": "vulkan",
+    "scene": "res://scenes/main.tscn",
+    "resolution": "1280x720",
+    "type": "godot_run",
+    "timeout": 1500,
+    "filter_exclude": "leak|in use|Paged",
+    "tail": 20
+  },
+  "steps": [
+    {
+      "id": "chars",
+      "announce": "start {time} load {loadavg}",
+      "game_args": [
+        "--shots_chars",
+        "--shots_base=127",
+        "--quality=medium"
+      ]
+    },
+    {
+      "type": "echo",
+      "id": "chars_done",
+      "message": "chars done {time}"
+    },
+    {
+      "id": "photo",
+      "game_args": [
+        "--shots_photo",
+        "--quality=medium"
+      ]
+    }
+  ],
+  "name": "shots_mara_v1"
+}

@@ -1,0 +1,200 @@
+{
+ "kit": "Graphy 2 World Graphics Kit",
+ "install_path": "res://world_kit/",
+ "units": "metres, +x east, +z south, +y up; props: origin bottom-centre (ground contact), front faces +Z, scale 1.0",
+ "license_values": "'original' = made by us; 'CC0' = our geometry/textures + CC0 (Poly Haven) textures. Nothing else is used.",
+ "props": [
+  {
+   "id": "fir_a",
+   "glb_path": "props/fir_a.glb",
+   "license": "CC0",
+   "visibility_range": 220,
+   "visibility_range_margin": 30,
+   "multimesh": true,
+   "visibility_class": "tree/foliage",
+   "tris_lod0": 4558,
+   "collider": "convex (-convcolonly)",
+   "notes": "Douglas fir, mature, 28 m. Original geometry + our needle cards; bark = Poly Haven pine_bark (CC0). Far LOD: props/textures/fir_a_billboard.png (crossed quads).",
+   "replaces": "builtin:tree"
+  },
+  {
+   "id": "fir_b",
+   "glb_path": "props/fir_b.glb",
+   "license": "CC0",
+   "visibility_range": 220,
+   "visibility_range_margin": 30,
+   "multimesh": true,
+   "visibility_class": "tree/foliage",
+   "tris_lod0": 2242,
+   "collider": "convex (-convcolonly)",
+   "notes": "Douglas fir, young, 19 m, branches lower. Same sources as fir_a.",
+   "replaces": "builtin:tree"
+  },
+  {
+   "id": "alder",
+   "glb_path": "props/alder.glb",
+   "license": "CC0",
+   "visibility_range": 220,
+   "visibility_range_margin": 30,
+   "multimesh": true,
+   "visibility_class": "tree/foliage",
+   "tris_lod0": 1716,
+   "collider": "convex (-convcolonly)",
+   "notes": "Red alder, 15 m, leaf-cluster cards (ours); bark = Poly Haven bark_willow (CC0). Use near creeks/wet ground.",
+   "replaces": "builtin:tree"
+  },
+  {
+   "id": "fern_cluster",
+   "glb_path": "props/fern_cluster.glb",
+   "license": "original",
+   "visibility_range": 60,
+   "visibility_range_margin": 10,
+   "multimesh": true,
+   "visibility_class": "foliage (understory)",
+   "tris_lod0": 352,
+   "collider": "none",
+   "notes": "Sword fern clump ~2 m across, 22 fronds; texture is ours. Fronds droop to y=-0.19 (hides the ground seam). No collider."
+  },
+  {
+   "id": "boulder_a",
+   "glb_path": "props/boulder_a.glb",
+   "license": "CC0",
+   "visibility_range": 150,
+   "visibility_range_margin": 15,
+   "multimesh": true,
+   "visibility_class": "prop (rock)",
+   "tris_lod0": 1280,
+   "collider": "convex (-convcolonly)",
+   "notes": "Mossy boulder 2.4 x 1.8 x 1.1 m above ground; 0.25 m embed skirt below y=0. Poly Haven mossy_rock (CC0). Convex collider."
+  },
+  {
+   "id": "boulder_b",
+   "glb_path": "props/boulder_b.glb",
+   "license": "CC0",
+   "visibility_range": 150,
+   "visibility_range_margin": 15,
+   "multimesh": true,
+   "visibility_class": "prop (rock)",
+   "tris_lod0": 1280,
+   "collider": "convex (-convcolonly)",
+   "notes": "Smaller flatter boulder 1.4 x 1.15 x 0.7 m; 0.25 m embed. Poly Haven rock_pitted_mossy (CC0). Convex collider."
+  },
+  {
+   "id": "trailhead_sign",
+   "glb_path": "props/trailhead_sign.glb",
+   "license": "CC0",
+   "visibility_range": 100,
+   "visibility_range_margin": 15,
+   "multimesh": false,
+   "visibility_class": "prop",
+   "tris_lod0": 2656,
+   "collider": "convex (-convcolonly)",
+   "notes": "Routed wood sign 'OVERLOOK TRAIL / 0.8 mi - 80 m climb / HARBOR VALLEY PARKS', text faces +Z, gold #FFCC40 blaze on the left post. Planks = Poly Haven weathered_planks (CC0); lettering from Blender's built-in font converted to mesh."
+  },
+  {
+   "id": "footbridge",
+   "glb_path": "props/footbridge.glb",
+   "license": "CC0",
+   "visibility_range": 100,
+   "visibility_range_margin": 15,
+   "multimesh": false,
+   "visibility_class": "prop",
+   "tris_lod0": 886,
+   "collider": "convex (-convcolonly)",
+   "notes": "Log-stringer creek footbridge, 12.6 m span along Z, deck top at y=0.49 (place origin at trail deck height minus 0.49). Rails + gold blaze. pine_bark + weathered_planks (CC0). 3 box colliders (deck, 2 rails).",
+   "deck_height_m": 0.5
+  },
+  {
+   "id": "sodium_streetlamp",
+   "glb_path": "props/sodium_streetlamp.glb",
+   "license": "original",
+   "visibility_range": 120,
+   "visibility_range_margin": 15,
+   "multimesh": true,
+   "visibility_class": "street/lamp",
+   "tris_lod0": 426,
+   "collider": "convex (-convcolonly)",
+   "notes": "8.2 m galvanised pole, cobra-head arm reaching +Z 2.75 m. Lens material 'sodium_lens_FF9A3C' (emissive #FF9A3C). Node '*light_anchor' at (0, 8.22, 2.75): add a SpotLight3D there pointing down (we use 68 deg, range 26 m, energy 5, no shadows). Footing embeds 0.2 m. No textures.",
+   "replaces": "builtin:lamp",
+   "light_anchor": [
+    0,
+    8.22,
+    2.75
+   ],
+   "light_color": "#FF9A3C"
+  },
+  {
+   "id": "campus_banner_post",
+   "glb_path": "props/campus_banner_post.glb",
+   "license": "original",
+   "visibility_range": 120,
+   "visibility_range_margin": 15,
+   "multimesh": false,
+   "visibility_class": "street/lamp",
+   "tris_lod0": 236,
+   "collider": "convex (-convcolonly)",
+   "notes": "District 1 Campus Hill. 5.26 m: sandstone-ashlar plinth, black iron pole, two crimson/gold banners (double-sided cards, alpha-free), square lantern with warm 3000 K glass. Lens material 'lens_campus_FFD9A8'. Node '*light_anchor' at (0, 4.79, 0): OmniLight3D (we use range 14 m, energy 2.6, no shadows). Textures ours (textures/district).",
+   "light_anchor": [
+    0,
+    4.79,
+    0
+   ],
+   "light_color": "#FFD9A8",
+   "district": "campus_hill"
+  },
+  {
+   "id": "industrial_utility_shed",
+   "glb_path": "props/industrial_utility_shed.glb",
+   "license": "original",
+   "visibility_range": 220,
+   "visibility_range_margin": 30,
+   "multimesh": false,
+   "visibility_class": "prop",
+   "tris_lod0": 230,
+   "collider": "convex (-convcolonly)",
+   "notes": "District 3 Industrial Flats. 4.2 x 3.2 m corrugated-steel shed on a slab, mono-pitch roof, roll-up door (front +Z), caged work light above the door, W-beam guardrail 6.8 m in front. Footprint 6.9 x 4.5 m centred on the origin. Lens 'lens_mercury_D9F2E6'; '*light_anchor' at (0, 2.66, 1.38): SpotLight3D tilted ~62 deg down/out (range 20, energy 4). 2 box colliders (shed, rail). Textures ours.",
+   "light_anchor": [
+    0,
+    2.66,
+    1.38
+   ],
+   "light_color": "#D9F2E6",
+   "district": "industrial_flats"
+  },
+  {
+   "id": "wetland_boardwalk_reeds",
+   "glb_path": "props/wetland_boardwalk_reeds.glb",
+   "license": "original",
+   "visibility_range": 120,
+   "visibility_range_margin": 15,
+   "multimesh": true,
+   "visibility_class": "prop",
+   "tris_lod0": 350,
+   "collider": "convex (-convcolonly)",
+   "notes": "District 5 Wetland. 4 m boardwalk segment spanning z -2..+2 (chain end to end along local +Z), 1.4 m wide weathered-cedar deck at y=0.55, posts sink 0.6 m, kick rails; 6 reed/cattail clumps (alpha-mask cards 'fol_reed_card'). Place origin at the highest ground under the segment. Deck box collider. Textures ours.",
+   "deck_height_m": 0.55,
+   "district": "wetland_basin"
+  },
+  {
+   "id": "ridge_lantern_cairn",
+   "glb_path": "props/ridge_lantern_cairn.glb",
+   "license": "original",
+   "visibility_range": 400,
+   "visibility_range_margin": 40,
+   "multimesh": false,
+   "visibility_class": "landmark",
+   "tris_lod0": 572,
+   "collider": "convex (-convcolonly)",
+   "notes": "District 6 High Ridge / Aethermoor threshold. 2.15 m stacked lichen-granite cairn (5 stones, base sinks 0.15 m), aged-brass lantern on top with gold glass 'lens_brass_FFC870', small teal rune plaque on the front (+Z). '*light_anchor' at (0, 1.66, 0): OmniLight3D range 16, energy 3.5. Climbable (coral glint on top). Cylinder collider. Textures ours.",
+   "light_anchor": [
+    0,
+    1.66,
+    0
+   ],
+   "light_color": "#FFC870",
+   "district": "high_ridge",
+   "climbable": true
+  }
+ ],
+ "districts": "districts/district_map.json (query with WKDistrictMap / tools/district_query.py)"
+}

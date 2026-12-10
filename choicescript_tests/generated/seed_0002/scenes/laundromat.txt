@@ -1,0 +1,41 @@
+*comment beat laundromat (planned for 21:12 at laundromat)
+*set clock +6
+*if (clock < 1272)
+  *set clock 1272
+*set location "laundromat"
+*gosub_scene lib presence
+[b]${clock_txt} · ${tod} · Harbor Coin Laundry[/b]
+[i]Harbor Coin Laundry: dryer 4 eats quarters and nobody fights it.[/i]
+[[T ev=beat|beat=laundromat|clock=${clock}|loc=${location}|mara=${mara_area}|attendant=${attendant_area}|jogger=${jogger_area}|neighbor=${neighbor_area}|lab=${lab_passed}|tool=${tool_used}|clue=${clue_found}|athletic=${athletic}|scripted=${scripted}]]
+*gosub_scene lib invariants
+*if (attendant_area = location)
+  [[T ev=branch|id=laundromat:attendant_here]]
+  *if (attendant_area = location)
+    Dot (laundry attendant) says: "${attendant_line}"
+    *set shown_attendant true
+    [[T ev=talk|npc=attendant|clock=${clock}|loc=${location}|spot=${attendant_spot}|line=${attendant_line}]]
+    *gosub_scene lib invariants
+  *choice
+    #Help carry a basket up the ramp.
+      [[T ev=branch|id=laundromat:help_basket]]
+      *set staff_respect +1
+      *set punch_up_rep +1
+      It weighs the same as a small dog. You carry it like a pro.
+    #Ask which dryer is cursed.
+      [[T ev=branch|id=laundromat:ask_dryer]]
+      Dryer 4. Always dryer 4.
+*else
+  [[T ev=branch|id=laundromat:attendant_away]]
+  Self-service hours: only the machines hum. Dryer 4 sits there, smug.
+  *choice
+    #Drop a quarter in the lucky washer.
+      [[T ev=branch|id=laundromat:lucky_washer]]
+      *set prankster +1
+      Nothing happens. Then everything happens, in a pleasant spin cycle.
+    #Leave.
+      [[T ev=branch|id=laundromat:leave]]
+      You step back out into neon.
+*set scripted "none"
+*gosub_scene lib invariants
+[[T ev=beat_end|beat=laundromat|clock=${clock}]]
+*finish

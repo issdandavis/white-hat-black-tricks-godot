@@ -1,0 +1,56 @@
+{
+  "description": "v8 campus bench, crowd on/off, two rounds",
+  "original": "gamer_grok_tools/v8_bench.sh",
+  "done_marker": "BENCH_DONE",
+  "defaults": {
+    "xvfb": true,
+    "lavapipe": true,
+    "rendering_driver": "vulkan",
+    "scene": "res://scenes/main.tscn",
+    "resolution": "1280x720",
+    "type": "godot_run",
+    "timeout": 600,
+    "filter": "BENCH_CAMPUS",
+    "markers": [
+      "BENCH_CAMPUS"
+    ],
+    "require_marker": true
+  },
+  "steps": [
+    {
+      "id": "r1_crowd",
+      "announce": "round 1 flag='' start {time} load {loadavg}",
+      "game_args": [
+        "--bench_campus",
+        "--quality=medium"
+      ]
+    },
+    {
+      "id": "r1_nocrowd",
+      "announce": "round 1 flag='--no-crowd' start {time} load {loadavg}",
+      "game_args": [
+        "--bench_campus",
+        "--no-crowd",
+        "--quality=medium"
+      ]
+    },
+    {
+      "id": "r2_crowd",
+      "announce": "round 2 flag='' start {time} load {loadavg}",
+      "game_args": [
+        "--bench_campus",
+        "--quality=medium"
+      ]
+    },
+    {
+      "id": "r2_nocrowd",
+      "announce": "round 2 flag='--no-crowd' start {time} load {loadavg}",
+      "game_args": [
+        "--bench_campus",
+        "--no-crowd",
+        "--quality=medium"
+      ]
+    }
+  ],
+  "name": "v8_bench"
+}

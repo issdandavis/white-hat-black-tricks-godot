@@ -1,0 +1,26 @@
+{
+  "name": "v9_shots_b2",
+  "description": "v9 batch-2 stills (shots_base=251; greps GULL and HERO_JULES)",
+  "original": "gamer_grok_tools/v9_shots_b2.sh",
+  "done_marker": "SHOTS_DONE",
+  "defaults": {
+    "xvfb": true,
+    "lavapipe": true,
+    "rendering_driver": "vulkan",
+    "scene": "res://scenes/main.tscn",
+    "resolution": "1280x720",
+    "type": "godot_run",
+    "timeout": 900
+  },
+  "steps": [
+    {
+      "id": "batch2",
+      "game_args": [
+        "--shots_v9_batch2",
+        "--shots_base=251",
+        "--quality=medium"
+      ],
+      "filter": "GULL|HERO_JULES|SCRIPT ERROR|at: res"
+    }
+  ]
+}

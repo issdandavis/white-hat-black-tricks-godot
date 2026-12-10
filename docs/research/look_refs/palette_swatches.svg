@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="620" viewBox="0 0 920 620" role="img" aria-labelledby="title desc">
+  <title id="title">Harbor End target palette swatches</title>
+  <desc id="desc">Original swatch diagram of current Harbor End colors, grouped by role. No third-party artwork.</desc>
+  <style>
+    text { font-family: "DejaVu Sans", "Liberation Sans", Arial, sans-serif; }
+    .h { font-size: 22px; font-weight: 700; fill: #1a1528; }
+    .s { font-size: 13px; font-weight: 600; fill: #3a3450; }
+    .l { font-size: 11px; fill: #2a2438; }
+    .w { fill: #ffffff; }
+  </style>
+  <rect width="920" height="620" fill="#f4f1ea"/>
+  <text x="28" y="36" class="h">Harbor End palette (from the current Godot slice)</text>
+  <text x="28" y="58" class="s">Keep coral and gold as the route accents. Mute walls and grass so those accents can pop. Not a copy of any other game.</text>
+
+  <!-- Route accents -->
+  <text x="28" y="96" class="s">Route accents (do not mute)</text>
+  <g transform="translate(28,108)">
+    <rect width="150" height="72" fill="#FF3D6B"/>
+    <text x="8" y="22" class="l w">Coral / route</text>
+    <text x="8" y="40" class="l w">#FF3D6B</text>
+    <text x="8" y="56" class="l w">rails, copings</text>
+  </g>
+  <g transform="translate(190,108)">
+    <rect width="150" height="72" fill="#FFCC40"/>
+    <text x="8" y="22" class="l" fill="#2a2438">Gold</text>
+    <text x="8" y="40" class="l" fill="#2a2438">#FFCC40</text>
+    <text x="8" y="56" class="l" fill="#2a2438">ledge ends, trim</text>
+  </g>
+  <g transform="translate(352,108)">
+    <rect width="150" height="72" fill="#FF40BF"/>
+    <text x="8" y="22" class="l w">Neon pink</text>
+    <text x="8" y="40" class="l w">#FF40BF</text>
+    <text x="8" y="56" class="l w">signs, night glow</text>
+  </g>
+  <g transform="translate(514,108)">
+    <rect width="150" height="72" fill="#33F2FF"/>
+    <text x="8" y="22" class="l" fill="#2a2438">Neon cyan</text>
+    <text x="8" y="40" class="l" fill="#2a2438">#33F2FF</text>
+    <text x="8" y="56" class="l" fill="#2a2438">laundry / transit</text>
+  </g>
+  <g transform="translate(676,108)">
+    <rect width="150" height="72" fill="#B2FF33"/>
+    <text x="8" y="22" class="l" fill="#2a2438">Neon lime</text>
+    <text x="8" y="40" class="l" fill="#2a2438">#B2FF33</text>
+    <text x="8" y="56" class="l" fill="#2a2438">small signs only</text>
+  </g>
+
+  <!-- Grounded surfaces -->
+  <text x="28" y="214" class="s">Grounded surfaces (mute further if they still read as cartoon flat)</text>
+  <g transform="translate(28,226)">
+    <rect width="150" height="72" fill="#F2F2F7" stroke="#c8c4d0"/>
+    <text x="8" y="22" class="l">Concrete light</text>
+    <text x="8" y="40" class="l">#F2F2F7</text>
+    <text x="8" y="56" class="l">corners, plinths</text>
+  </g>
+  <g transform="translate(190,226)">
+    <rect width="150" height="72" fill="#DBDBE6" stroke="#c8c4d0"/>
+    <text x="8" y="22" class="l">Concrete dusty</text>
+    <text x="8" y="40" class="l">#DBDBE6</text>
+    <text x="8" y="56" class="l">second trim</text>
+  </g>
+  <g transform="translate(352,226)">
+    <rect width="150" height="72" fill="#45454C"/>
+    <text x="8" y="22" class="l w">Asphalt</text>
+    <text x="8" y="40" class="l w">#45454C</text>
+    <text x="8" y="56" class="l w">roads, cracks</text>
+  </g>
+  <g transform="translate(514,226)">
+    <rect width="150" height="72" fill="#C7C4C7" stroke="#b0acb4"/>
+    <text x="8" y="22" class="l">Sidewalk slab</text>
+    <text x="8" y="40" class="l">#C7C4C7</text>
+    <text x="8" y="56" class="l">joints visible</text>
+  </g>
+  <g transform="translate(676,226)">
+    <rect width="150" height="72" fill="#6B9A6E"/>
+    <text x="8" y="22" class="l w">Grass target</text>
+    <text x="8" y="40" class="l w">#6B9A6E</text>
+    <text x="8" y="56" class="l w">muted vs #8CD98C</text>
+  </g>
+
+  <!-- Building tints -->
+  <text x="28" y="332" class="s">Building tints (after mute; keep as local color, not a whole-block flat fill)</text>
+  <g transform="translate(28,344)">
+    <rect width="150" height="72" fill="#FADB9E"/>
+    <text x="8" y="22" class="l">Apartment cream</text>
+    <text x="8" y="40" class="l">#FADB9E</text>
+  </g>
+  <g transform="translate(190,344)">
+    <rect width="150" height="72" fill="#F5856B"/>
+    <text x="8" y="22" class="l">Cafe coral</text>
+    <text x="8" y="40" class="l">#F5856B</text>
+  </g>
+  <g transform="translate(352,344)">
+    <rect width="150" height="72" fill="#61C7DB"/>
+    <text x="8" y="22" class="l">Laundry teal</text>
+    <text x="8" y="40" class="l">#61C7DB</text>
+  </g>
+  <g transform="translate(514,344)">
+    <rect width="150" height="72" fill="#4C70AD"/>
+    <text x="8" y="22" class="l w">Glass tint</text>
+    <text x="8" y="40" class="l w">#4C70AD</text>
+  </g>
+  <g transform="translate(676,344)">
+    <rect width="150" height="72" fill="#473873"/>
+    <text x="8" y="22" class="l w">Trim / door</text>
+    <text x="8" y="40" class="l w">#473873 / #382E52</text>
+  </g>
+
+  <!-- Light -->
+  <text x="28" y="450" class="s">Light (day, sunset, night). Night should be warm on the street, not a purple gloom.</text>
+  <g transform="translate(28,462)">
+    <rect width="150" height="72" fill="#FFF7E6" stroke="#d8d0c0"/>
+    <text x="8" y="22" class="l">Day sun</text>
+    <text x="8" y="40" class="l">#FFF7E6</text>
+  </g>
+  <g transform="translate(190,462)">
+    <rect width="150" height="72" fill="#4099FF"/>
+    <text x="8" y="22" class="l w">Day sky top</text>
+    <text x="8" y="40" class="l w">#4099FF</text>
+  </g>
+  <g transform="translate(352,462)">
+    <rect width="150" height="72" fill="#FF8C99"/>
+    <text x="8" y="22" class="l">Sunset sun</text>
+    <text x="8" y="40" class="l">#FF8C99</text>
+  </g>
+  <g transform="translate(514,462)">
+    <rect width="150" height="72" fill="#FFCC85"/>
+    <text x="8" y="22" class="l">Window glow</text>
+    <text x="8" y="40" class="l">#FFCC85</text>
+  </g>
+  <g transform="translate(676,462)">
+    <rect width="150" height="72" fill="#9EADFF"/>
+    <text x="8" y="22" class="l">Moonlight</text>
+    <text x="8" y="40" class="l">#9EADFF</text>
+    <text x="8" y="56" class="l">keep energy low</text>
+  </g>
+
+  <text x="28" y="572" class="l">Hex values are rounded from the Color() constants in town_art.gd, world_builder.gd, town_builder.gd, look_pass.gd, and day_night.gd (read 4 Dec. 2026, America/Los_Angeles). Grass target #6B9A6E is a recommended mute, not the current constant.</text>
+  <text x="28" y="590" class="l">Original diagram for White Hat, Black Tricks / Harbor End. Do not treat these as official colors from Bully, Mirror's Edge, PANLINE, or Skate.</text>
+</svg>

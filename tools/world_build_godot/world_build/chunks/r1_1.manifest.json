@@ -1,0 +1,41 @@
+{
+  "schema": "world_build/chunk_manifest/1",
+  "region": "r1_1",
+  "bounds": [
+    40.0,
+    40.0,
+    80.0,
+    80.0
+  ],
+  "ops_hash": "d4d122cf602fe793a07536519924c6cc92de313bf4bb6e48e6db5f45e3c3887a",
+  "head_seq": 14,
+  "counts": {
+    "entities": 4,
+    "zones": 5,
+    "paths": 3,
+    "npcs": 2,
+    "npc_total": 2,
+    "multimeshes": 0,
+    "instanced": 4
+  },
+  "multimeshes": [],
+  "assets": [
+    {
+      "path": "props/gull/gull.glb",
+      "license": "CC0",
+      "source": "## Dec 5, 2026, second batch (Graphy 2)",
+      "kind": "cc0",
+      "allowed": true,
+      "placeholder": false
+    },
+    {
+      "path": "builtin:lamp",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    }
+  ],
+  "scene": "res://world_build/chunks/r1_1.tscn"
+}

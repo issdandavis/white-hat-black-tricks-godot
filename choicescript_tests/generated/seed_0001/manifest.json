@@ -1,0 +1,167 @@
+{
+  "backend": {
+    "busiest": "Cafe Row",
+    "busiest_avg": 3.93,
+    "clue": {
+      "host": "registrar.harbor.campus",
+      "nights": 21,
+      "ssids": [
+        "FreeCafeWifi_TotallyLegit"
+      ],
+      "sync_nights_without_dropout": 0,
+      "time": "23:41"
+    },
+    "dropouts": 21,
+    "lab": {
+      "busiest": "Cafe Row",
+      "dean_avg": 0.71,
+      "faulty_rows": 20,
+      "score": 1.0,
+      "tool": "harbornet_transit_log_parser"
+    },
+    "latest_bus_row_minute": 1424,
+    "nights": 28
+  },
+  "branches": [
+    "bag_steps:mara_witness",
+    "bag_steps:pile_on",
+    "bag_steps:punch_up",
+    "bag_steps:punch_up_lose",
+    "bag_steps:punch_up_win",
+    "bag_steps:walk_away",
+    "bench:people_watch",
+    "bench:race_jogger",
+    "bench:race_lose",
+    "bench:race_win",
+    "bench:sign_chalk",
+    "cafe_shift:ask_bus",
+    "cafe_shift:donor_prank",
+    "cafe_shift:linger",
+    "cafe_shift:mara_absent",
+    "cafe_shift:mara_boundary_up",
+    "cafe_shift:mara_here",
+    "cafe_shift:muffin",
+    "cafe_shift:read_poster",
+    "cafe_shift:tip_jar",
+    "drift:banner_doodle",
+    "drift:glance_bus",
+    "drift:nod",
+    "drift:vault",
+    "last_bus:board",
+    "last_bus:bus_at_curb",
+    "last_bus:ride_alone",
+    "last_bus:ride_with_mara",
+    "last_bus:wait",
+    "last_bus:wait_for_last_bus",
+    "last_bus:wait_next_bus",
+    "last_bus:walk_home",
+    "last_bus:watch_ping",
+    "moving_day:measure",
+    "moving_day:meet_neighbor",
+    "moving_day:railing_haul",
+    "moving_day:wrestle",
+    "opening:roll_out",
+    "opening:skim_notes",
+    "opening:warm_up",
+    "pc_lab:already_passed",
+    "pc_lab:careful_attempt",
+    "pc_lab:close",
+    "pc_lab:headline_only",
+    "pc_lab:lab_fail",
+    "pc_lab:lab_pass",
+    "pc_lab:leave_lab",
+    "pc_lab:reread",
+    "pc_lab:use_hint"
+  ],
+  "mutation": [],
+  "notes": [
+    "moving day happens in the afternoon: set time_of_day=afternoon"
+  ],
+  "seed": 1,
+  "soft": false,
+  "spine": [
+    {
+      "at": 930,
+      "at_hhmm": "15:30",
+      "scene": "opening",
+      "where": "arcade"
+    },
+    {
+      "at": 940,
+      "at_hhmm": "15:40",
+      "scene": "drift_01",
+      "where": "bench"
+    },
+    {
+      "at": 973,
+      "at_hhmm": "16:13",
+      "scene": "moving_day",
+      "where": "landing"
+    },
+    {
+      "at": 983,
+      "at_hhmm": "16:23",
+      "scene": "drift_02",
+      "where": "bench"
+    },
+    {
+      "at": 1062,
+      "at_hhmm": "17:42",
+      "scene": "bag_steps",
+      "where": "cafe"
+    },
+    {
+      "at": 1072,
+      "at_hhmm": "17:52",
+      "scene": "drift_03",
+      "where": "bench"
+    },
+    {
+      "at": 1231,
+      "at_hhmm": "20:31",
+      "scene": "bench",
+      "where": "bench"
+    },
+    {
+      "at": 1241,
+      "at_hhmm": "20:41",
+      "scene": "drift_04",
+      "where": "bench"
+    },
+    {
+      "at": 1251,
+      "at_hhmm": "20:51",
+      "scene": "pc_lab",
+      "where": "apartment"
+    },
+    {
+      "at": 1331,
+      "at_hhmm": "22:11",
+      "scene": "cafe_shift",
+      "where": "cafe"
+    },
+    {
+      "at": 1408,
+      "at_hhmm": "23:28",
+      "scene": "last_bus",
+      "where": "bus_stop"
+    }
+  ],
+  "tags": {
+    "athletic": 15,
+    "clue_found": false,
+    "day1": true,
+    "lab_passed": false,
+    "location": "arcade",
+    "log_seed": 2001,
+    "npcs_present": [],
+    "prankster": 90,
+    "registrar_pings": true,
+    "reputation": "neutral",
+    "rushes_tool": false,
+    "start_clock": 930,
+    "studious": 45,
+    "time_of_day": "afternoon"
+  },
+  "trace": true
+}

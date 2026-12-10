@@ -1,0 +1,15 @@
+{
+  "format": "wbt-world-overlay/1",
+  "note": "College Hill places for Odessa Vane*. Ids and [x,z] are copied from godot_slice/scripts/town_data.gd SPOTS; area = DISTRICTS key 'college'. Same overlay format as handoff/gamer-grok/hollis/world/overlay.json. The NPC kit's builtin world (harbor_end_slice) only covers the one-block slice plus Old Mill Square, so these campus spots are missing from it.",
+  "places": [
+    {"id": "home_b", "label": "a house on Larkspur Heights", "pos": [-86.0, -82.0], "affords": ["bed", "kitchen", "books", "chores", "shelter"], "indoor": true, "private": true, "area": "heights"},
+    {"id": "quad_bench", "label": "the quad bench", "pos": [80.0, -168.0], "affords": ["seat", "outdoors", "hangout"], "area": "college"},
+    {"id": "rec_center", "label": "the Rec Center (equipment desk)", "pos": [2.5, -186.0], "affords": ["work:equipment_desk", "hangout", "shelter"], "area": "college"},
+    {"id": "commons_steps", "label": "the Learning Commons steps", "pos": [40.0, -186.0], "affords": ["seat", "outdoors", "hangout"], "area": "college"},
+    {"id": "bakery_counter", "label": "the bakery counter", "pos": [62.0, 10.5], "affords": ["food_counter", "hangout"], "area": "downtown"}
+  ],
+  "objects": [
+    {"id": "equipment_desk", "place": "rec_center", "label": "the Rec Center equipment desk", "kind": "counter", "engine_object": "equipment_desk", "capacity": 2, "hours": ["08:00", "19:00"], "advertises": [{"affordance": "equipment_desk"}]},
+    {"id": "foam_sword_rack", "place": "rec_center", "label": "the foam-sword rack ('the armory')", "kind": "locker", "engine_object": "foam_sword_rack", "capacity": 1, "advertises": [{"affordance": "store"}]}
+  ]
+}
