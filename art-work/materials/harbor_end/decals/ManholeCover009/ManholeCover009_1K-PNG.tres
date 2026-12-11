@@ -1,0 +1,23 @@
+[gd_resource type="StandardMaterial3D" load_steps=7 format=3 uid="acg_clrub5oy"]
+
+[ext_resource type="Texture2D" uid="uid://acg_0x5hwgdr" id="Color" path="./ManholeCover009_1K-PNG_Color.png"]
+[ext_resource type="Texture2D" uid="uid://acg_ndpt3mho" id="AmbientOcclusion" path="./ManholeCover009_1K-PNG_AmbientOcclusion.png"]
+[ext_resource type="Texture2D" uid="uid://acg_xf4damgw" id="Metalness" path="./ManholeCover009_1K-PNG_Metalness.png"]
+[ext_resource type="Texture2D" uid="uid://acg_rluyjv9d" id="Displacement" path="./ManholeCover009_1K-PNG_Displacement.png"]
+[ext_resource type="Texture2D" uid="uid://acg_jn95oe4u" id="Roughness" path="./ManholeCover009_1K-PNG_Roughness.png"]
+[ext_resource type="Texture2D" uid="uid://acg_klbneirx" id="NormalGL" path="./ManholeCover009_1K-PNG_NormalGL.png"]
+[resource]
+albedo_texture = ExtResource("Color")
+ao_enabled = true
+ao_texture = ExtResource("AmbientOcclusion")
+ao_texture_channel = 4
+metallic_texture = ExtResource("Metalness")
+metallic = 1.0
+metallic_texture_channel = 4
+roughness_texture = ExtResource("Roughness")
+roughness_texture_channel = 4
+normal_texture = ExtResource("NormalGL")
+normal_enabled = true
+heightmap_texture = ExtResource("Displacement")
+heightmap_scale = 1.0
+heightmap_enabled = true

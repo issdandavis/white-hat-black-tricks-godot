@@ -1,0 +1,977 @@
+{
+ "kit": "Graphy 2 World Graphics Kit",
+ "install_path": "res://world_kit/",
+ "units": "metres, +x east, +z south, +y up; props: origin bottom-centre (ground contact), front faces +Z, scale 1.0",
+ "license_values": "'original' = made by us; 'CC0' = our geometry/textures + CC0 (Poly Haven) textures. Nothing else is used.",
+ "props": [
+  {
+   "id": "fir_a",
+   "glb_path": "props/fir_a.glb",
+   "license": "CC0",
+   "visibility_range": 220,
+   "visibility_range_margin": 30,
+   "multimesh": true,
+   "visibility_class": "tree/foliage",
+   "tris_lod0": 4558,
+   "collider": "convex (-convcolonly)",
+   "notes": "Douglas fir, mature, 28 m. Original geometry + our needle cards; bark = Poly Haven pine_bark (CC0). Far LOD: props/textures/fir_a_billboard.png (crossed quads).",
+   "replaces": "builtin:tree"
+  },
+  {
+   "id": "fir_b",
+   "glb_path": "props/fir_b.glb",
+   "license": "CC0",
+   "visibility_range": 220,
+   "visibility_range_margin": 30,
+   "multimesh": true,
+   "visibility_class": "tree/foliage",
+   "tris_lod0": 2242,
+   "collider": "convex (-convcolonly)",
+   "notes": "Douglas fir, young, 19 m, branches lower. Same sources as fir_a.",
+   "replaces": "builtin:tree"
+  },
+  {
+   "id": "alder",
+   "glb_path": "props/alder.glb",
+   "license": "CC0",
+   "visibility_range": 220,
+   "visibility_range_margin": 30,
+   "multimesh": true,
+   "visibility_class": "tree/foliage",
+   "tris_lod0": 1716,
+   "collider": "convex (-convcolonly)",
+   "notes": "Red alder, 15 m, leaf-cluster cards (ours); bark = Poly Haven bark_willow (CC0). Use near creeks/wet ground.",
+   "replaces": "builtin:tree"
+  },
+  {
+   "id": "fern_cluster",
+   "glb_path": "props/fern_cluster.glb",
+   "license": "original",
+   "visibility_range": 60,
+   "visibility_range_margin": 10,
+   "multimesh": true,
+   "visibility_class": "foliage (understory)",
+   "tris_lod0": 352,
+   "collider": "none",
+   "notes": "Sword fern clump ~2 m across, 22 fronds; texture is ours. Fronds droop to y=-0.19 (hides the ground seam). No collider."
+  },
+  {
+   "id": "boulder_a",
+   "glb_path": "props/boulder_a.glb",
+   "license": "CC0",
+   "visibility_range": 150,
+   "visibility_range_margin": 15,
+   "multimesh": true,
+   "visibility_class": "prop (rock)",
+   "tris_lod0": 1280,
+   "collider": "convex (-convcolonly)",
+   "notes": "Mossy boulder 2.4 x 1.8 x 1.1 m above ground; 0.25 m embed skirt below y=0. Poly Haven mossy_rock (CC0). Convex collider."
+  },
+  {
+   "id": "boulder_b",
+   "glb_path": "props/boulder_b.glb",
+   "license": "CC0",
+   "visibility_range": 150,
+   "visibility_range_margin": 15,
+   "multimesh": true,
+   "visibility_class": "prop (rock)",
+   "tris_lod0": 1280,
+   "collider": "convex (-convcolonly)",
+   "notes": "Smaller flatter boulder 1.4 x 1.15 x 0.7 m; 0.25 m embed. Poly Haven rock_pitted_mossy (CC0). Convex collider."
+  },
+  {
+   "id": "trailhead_sign",
+   "glb_path": "props/trailhead_sign.glb",
+   "license": "CC0",
+   "visibility_range": 100,
+   "visibility_range_margin": 15,
+   "multimesh": false,
+   "visibility_class": "prop",
+   "tris_lod0": 2656,
+   "collider": "convex (-convcolonly)",
+   "notes": "Routed wood sign 'OVERLOOK TRAIL / 0.8 mi - 80 m climb / HARBOR VALLEY PARKS', text faces +Z, gold #FFCC40 blaze on the left post. Planks = Poly Haven weathered_planks (CC0); lettering from Blender's built-in font converted to mesh."
+  },
+  {
+   "id": "footbridge",
+   "glb_path": "props/footbridge.glb",
+   "license": "CC0",
+   "visibility_range": 100,
+   "visibility_range_margin": 15,
+   "multimesh": false,
+   "visibility_class": "prop",
+   "tris_lod0": 886,
+   "collider": "convex (-convcolonly)",
+   "notes": "Log-stringer creek footbridge, 12.6 m span along Z, deck top at y=0.49 (place origin at trail deck height minus 0.49). Rails + gold blaze. pine_bark + weathered_planks (CC0). 3 box colliders (deck, 2 rails).",
+   "deck_height_m": 0.5
+  },
+  {
+   "id": "sodium_streetlamp",
+   "glb_path": "props/sodium_streetlamp.glb",
+   "license": "original",
+   "visibility_range": 120,
+   "visibility_range_margin": 15,
+   "multimesh": true,
+   "visibility_class": "street/lamp",
+   "tris_lod0": 426,
+   "collider": "convex (-convcolonly)",
+   "notes": "8.2 m galvanised pole, cobra-head arm reaching +Z 2.75 m. Lens material 'sodium_lens_FF9A3C' (emissive #FF9A3C). Node '*light_anchor' at (0, 8.22, 2.75): add a SpotLight3D there pointing down (we use 68 deg, range 26 m, energy 5, no shadows). Footing embeds 0.2 m. No textures.",
+   "replaces": "builtin:lamp",
+   "light_anchor": [
+    0,
+    8.22,
+    2.75
+   ],
+   "light_color": "#FF9A3C"
+  },
+  {
+   "id": "campus_banner_post",
+   "glb_path": "props/campus_banner_post.glb",
+   "license": "original",
+   "visibility_range": 120,
+   "visibility_range_margin": 15,
+   "multimesh": false,
+   "visibility_class": "street/lamp",
+   "tris_lod0": 236,
+   "collider": "convex (-convcolonly)",
+   "notes": "District 1 Campus Hill. 5.26 m: sandstone-ashlar plinth, black iron pole, two crimson/gold banners (double-sided cards, alpha-free), square lantern with warm 3000 K glass. Lens material 'lens_campus_FFD9A8'. Node '*light_anchor' at (0, 4.79, 0): OmniLight3D (we use range 14 m, energy 2.6, no shadows). Textures ours (textures/district).",
+   "light_anchor": [
+    0,
+    4.79,
+    0
+   ],
+   "light_color": "#FFD9A8",
+   "district": "campus_hill"
+  },
+  {
+   "id": "industrial_utility_shed",
+   "glb_path": "props/industrial_utility_shed.glb",
+   "license": "original",
+   "visibility_range": 220,
+   "visibility_range_margin": 30,
+   "multimesh": false,
+   "visibility_class": "prop",
+   "tris_lod0": 230,
+   "collider": "convex (-convcolonly)",
+   "notes": "District 3 Industrial Flats. 4.2 x 3.2 m corrugated-steel shed on a slab, mono-pitch roof, roll-up door (front +Z), caged work light above the door, W-beam guardrail 6.8 m in front. Footprint 6.9 x 4.5 m centred on the origin. Lens 'lens_mercury_D9F2E6'; '*light_anchor' at (0, 2.66, 1.38): SpotLight3D tilted ~62 deg down/out (range 20, energy 4). 2 box colliders (shed, rail). Textures ours.",
+   "light_anchor": [
+    0,
+    2.66,
+    1.38
+   ],
+   "light_color": "#D9F2E6",
+   "district": "industrial_flats"
+  },
+  {
+   "id": "wetland_boardwalk_reeds",
+   "glb_path": "props/wetland_boardwalk_reeds.glb",
+   "license": "original",
+   "visibility_range": 120,
+   "visibility_range_margin": 15,
+   "multimesh": true,
+   "visibility_class": "prop",
+   "tris_lod0": 350,
+   "collider": "convex (-convcolonly)",
+   "notes": "District 5 Wetland. 4 m boardwalk segment spanning z -2..+2 (chain end to end along local +Z), 1.4 m wide weathered-cedar deck at y=0.55, posts sink 0.6 m, kick rails; 6 reed/cattail clumps (alpha-mask cards 'fol_reed_card'). Place origin at the highest ground under the segment. Deck box collider. Textures ours.",
+   "deck_height_m": 0.55,
+   "district": "wetland_basin"
+  },
+  {
+   "id": "ridge_lantern_cairn",
+   "glb_path": "props/ridge_lantern_cairn.glb",
+   "license": "original",
+   "visibility_range": 400,
+   "visibility_range_margin": 40,
+   "multimesh": false,
+   "visibility_class": "landmark",
+   "tris_lod0": 572,
+   "collider": "convex (-convcolonly)",
+   "notes": "District 6 High Ridge / Aethermoor threshold. 2.15 m stacked lichen-granite cairn (5 stones, base sinks 0.15 m), aged-brass lantern on top with gold glass 'lens_brass_FFC870', small teal rune plaque on the front (+Z). '*light_anchor' at (0, 1.66, 0): OmniLight3D range 16, energy 3.5. Climbable (coral glint on top). Cylinder collider. Textures ours.",
+   "light_anchor": [
+    0,
+    1.66,
+    0
+   ],
+   "light_color": "#FFC870",
+   "district": "high_ridge",
+   "climbable": true
+  },
+  {
+   "id": "town_storefront_brick",
+   "glb_path": "props/town_storefront_brick.glb",
+   "license": "original",
+   "visibility_range": 900,
+   "visibility_range_margin": 30,
+   "multimesh": false,
+   "visibility_class": "building",
+   "tris_lod0": 504,
+   "collider": "convex (-convcolonly)",
+   "notes": "2-storey weathered-brick Main St storefront, 10 x 14 m footprint, 9.5 m to the parapet coping. Recessed entry between two display windows, striped fabric awning (material 'awning_canvas'; TownBuilder can swap to 'awning_canvas_red'), painted sign band (material 'sign_boards', 4-row atlas; row 0 = HARBOR END BOOKS, shift uv1_offset.y by 0.25 per row), 3 sash windows up front, 3 + alley door at the back. Window materials 'win_shop' / 'win_sash' are textured so they can glow (TownBuilder: emission = albedo texture, energy by mood). '*light_anchor' just under the awning for a warm 7.5 m OmniLight at night. Box collider. Textures ours. Origin bottom-centre, front +Z, scale 1.0, metres. Textures ours (textures/town).",
+   "district": "main_st",
+   "footprint_m": [
+    10.0,
+    14.0
+   ],
+   "height_m": 9.5,
+   "sign_row": 0,
+   "light_anchor": [
+    0,
+    3.0,
+    8.1
+   ],
+   "light_color": "#FFC98A"
+  },
+  {
+   "id": "town_corner_shop_clapboard",
+   "glb_path": "props/town_corner_shop_clapboard.glb",
+   "license": "original",
+   "visibility_range": 900,
+   "visibility_range_margin": 30,
+   "multimesh": false,
+   "visibility_class": "building",
+   "tris_lod0": 327,
+   "collider": "convex (-convcolonly)",
+   "notes": "1-storey painted-clapboard corner shop (cafe / laundromat), 9 x 11 m, false front to 7 m with a painted sign (sign row 1 = TIDELINE COFFEE), gable roof behind, shop windows on the front and the +X corner side, red striped awning wrapping both. Same win_*/sign_*/awning_* material keys as the storefront. Box collider. Origin bottom-centre, front +Z, scale 1.0, metres. Textures ours (textures/town).",
+   "district": "main_st",
+   "footprint_m": [
+    9.0,
+    11.0
+   ],
+   "height_m": 7.0,
+   "sign_row": 1,
+   "light_anchor": [
+    0,
+    3.0,
+    6.5
+   ],
+   "light_color": "#FFC98A"
+  },
+  {
+   "id": "town_walkup_apartments",
+   "glb_path": "props/town_walkup_apartments.glb",
+   "license": "original",
+   "visibility_range": 900,
+   "visibility_range_margin": 30,
+   "multimesh": false,
+   "visibility_class": "building",
+   "tris_lod0": 1608,
+   "collider": "convex (-convcolonly)",
+   "notes": "3-storey brick + cast-concrete walk-up apartment block, 14 x 12 m, 12.9 m to the stair bulkhead. Concrete plinth + belt courses, stoop with canopy and pipe rails, ~50 sash windows mixing lit / blind / dark / TV-glow atlas cells (material 'win_sash'), steel fire-escape balconies on +X. Box + stoop colliders. Origin bottom-centre, front +Z, scale 1.0, metres. Textures ours (textures/town).",
+   "district": "main_st",
+   "footprint_m": [
+    14.0,
+    12.0
+   ],
+   "height_m": 12.9,
+   "light_anchor": [
+    0,
+    3.0,
+    6.9
+   ],
+   "light_color": "#FFD9A8"
+  },
+  {
+   "id": "town_utility_shopfront",
+   "glb_path": "props/town_utility_shopfront.glb",
+   "license": "original",
+   "visibility_range": 900,
+   "visibility_range_margin": 30,
+   "multimesh": false,
+   "visibility_class": "building",
+   "tris_lod0": 188,
+   "collider": "convex (-convcolonly)",
+   "notes": "Compact industrial / utility shopfront for the north flats edge, 13 x 10 m, 6.6 m: corrugated painted steel on a concrete plinth, roll-up door with yellow bollards, lit office window, personnel door, sign 'NORTH FLATS SUPPLY' (sign row 3), caged mercury wall light (lens 'lens_mercury_D9F2E6', '*light_anchor' in front of it), downspout. Box collider. Origin bottom-centre, front +Z, scale 1.0, metres. Textures ours (textures/town).",
+   "district": "main_st",
+   "footprint_m": [
+    13.0,
+    10.0
+   ],
+   "height_m": 6.6,
+   "sign_row": 3,
+   "light_anchor": [
+    5.0,
+    2.8,
+    5.45
+   ],
+   "light_color": "#D9F2E6"
+  },
+  {
+   "id": "hillside_stair_flight",
+   "glb_path": "props/hillside_stair_flight.glb",
+   "license": "original",
+   "visibility_range": 220,
+   "visibility_range_margin": 20,
+   "multimesh": true,
+   "visibility_class": "street/stair",
+   "tris_lod0": 482,
+   "collider": "convex (-convcolonly)",
+   "notes": "Seattle-style public concrete stairway module: 12 risers (0.18 m) x 0.30 m treads + 1.2 m landing = 4.8 m run, 2.16 m rise, 2.2 m clear width; climbs toward local -Z. Chain: next module at local (0, +2.16, -4.8). Cast-concrete cheek walls and the step fill reach ~3 m below the nosing line so hillside gaps never show; galvanized pipe handrails both sides. Ramp-shaped convex collider (31 deg, walkable) + rail colliders. Origin bottom-centre, front +Z, scale 1.0, metres. Textures ours (textures/town).",
+   "district": "main_st",
+   "rise_m": 2.16,
+   "run_m": 4.8,
+   "width_m": 2.2
+  },
+  {
+   "id": "timber_path_steps",
+   "glb_path": "props/timber_path_steps.glb",
+   "license": "original",
+   "visibility_range": 220,
+   "visibility_range_margin": 20,
+   "multimesh": true,
+   "visibility_class": "street/stair",
+   "tris_lod0": 294,
+   "collider": "convex (-convcolonly)",
+   "notes": "Trail-crew timber steps: 5 cedar log risers with packed-gravel treads, 1.4 m wide, 0.2 x 0.4 m steps = 2.0 m run, 1.0 m rise (steep creek bank), climbs toward local -Z, rope-and-post rail on +X. Chain at local (0, +1.0, -2.0). Ramp convex collider. Origin bottom-centre, front +Z, scale 1.0, metres. Textures ours (textures/town).",
+   "district": "main_st",
+   "rise_m": 1.0,
+   "run_m": 2.0,
+   "width_m": 1.4
+  },
+  {
+   "id": "alley_lane_segment",
+   "glb_path": "props/alley_lane_segment.glb",
+   "license": "original",
+   "visibility_range": 220,
+   "visibility_range_margin": 20,
+   "multimesh": true,
+   "visibility_class": "street",
+   "tris_lod0": 22,
+   "collider": "convex (-convcolonly)",
+   "notes": "6 x 10 m patched-asphalt slab (alley lane / short street stub), top 0.05 m above the origin, 0.3 m thick so it rides small slopes, dark concrete centre gutter. Chain along local Z at a 10 m pitch. Box collider. Origin bottom-centre, front +Z, scale 1.0, metres. Textures ours (textures/town).",
+   "district": "main_st",
+   "size_m": [
+    6.0,
+    10.0
+   ]
+  },
+  {
+   "id": "alley_dumpster",
+   "glb_path": "props/alley_dumpster.glb",
+   "license": "original",
+   "visibility_range": 220,
+   "visibility_range_margin": 20,
+   "multimesh": true,
+   "visibility_class": "prop",
+   "tris_lod0": 148,
+   "collider": "convex (-convcolonly)",
+   "notes": "Front-load dumpster: green painted steel, sloped front, two black lids, side pockets, casters. 1.9 x 1.2 x 1.45 m. Box collider. Origin bottom-centre, front +Z, scale 1.0, metres. Textures ours (textures/town).",
+   "district": "main_st",
+   "size_m": [
+    1.9,
+    1.2,
+    1.45
+   ]
+  },
+  {
+   "id": "utility_box_pair",
+   "glb_path": "props/utility_box_pair.glb",
+   "license": "original",
+   "visibility_range": 220,
+   "visibility_range_margin": 20,
+   "multimesh": true,
+   "visibility_class": "prop",
+   "tris_lod0": 154,
+   "collider": "convex (-convcolonly)",
+   "notes": "Two street utility cabinets (power + telecom) on a concrete pad, 2.3 x 1.0 x 1.64 m. Box collider. Origin bottom-centre, front +Z, scale 1.0, metres. Textures ours (textures/town).",
+   "district": "main_st",
+   "size_m": [
+    2.3,
+    1.0,
+    1.64
+   ]
+  },
+  {
+   "id": "alley_lamp",
+   "glb_path": "props/alley_lamp.glb",
+   "license": "original",
+   "visibility_range": 220,
+   "visibility_range_margin": 20,
+   "multimesh": true,
+   "visibility_class": "street/lamp",
+   "tris_lod0": 110,
+   "collider": "convex (-convcolonly)",
+   "notes": "Overhead alley light: 6.4 m galvanized pole, 1.5 m arm reaching +Z, enamel RLM shade, lens 'lens_alley_FFB46B'. '*light_anchor' under the shade: SpotLight3D pointing down (we use 70 deg, 15 m, energy 4, no shadows); joins wk_sodium_light so it is on only at night. Origin bottom-centre, front +Z, scale 1.0, metres. Textures ours (textures/town).",
+   "district": "main_st",
+   "height_m": 6.4,
+   "light_anchor": [
+    0,
+    5.9,
+    1.5
+   ],
+   "light_color": "#FFB46B"
+  },
+  {
+   "id": "dead_end_barrier",
+   "glb_path": "props/dead_end_barrier.glb",
+   "license": "original",
+   "visibility_range": 220,
+   "visibility_range_margin": 20,
+   "multimesh": true,
+   "visibility_class": "street",
+   "tris_lod0": 198,
+   "collider": "convex (-convcolonly)",
+   "notes": "Street-end barricade: 4.2 m, three rails with 45-degree yellow/black stripes on white steel posts, plus a separate galvanized post at local +X 2.75 m with the yellow DEAD END diamond and a NO OUTLET plate (atlas 'road_signs'). Box + post colliders. Origin bottom-centre, front +Z, scale 1.0, metres. Textures ours (textures/town).",
+   "district": "main_st",
+   "width_m": 4.2
+  },
+  {
+   "id": "sidewalk_segment",
+   "glb_path": "props/sidewalk_segment.glb",
+   "license": "original",
+   "visibility_range": 220,
+   "visibility_range_margin": 20,
+   "multimesh": true,
+   "visibility_class": "street",
+   "tris_lod0": 22,
+   "collider": "convex (-convcolonly)",
+   "notes": "2.0 x 6.0 m broom-finished concrete sidewalk with scored joints, top 0.15 m, curb face on local -X (road side). Chain along local Z, 6 m pitch. Box collider. Origin bottom-centre, front +Z, scale 1.0, metres. Textures ours (textures/town).",
+   "district": "main_st",
+   "size_m": [
+    2.0,
+    6.0
+   ]
+  },
+  {
+   "id": "sidewalk_end_ramp",
+   "glb_path": "props/sidewalk_end_ramp.glb",
+   "license": "original",
+   "visibility_range": 220,
+   "visibility_range_margin": 20,
+   "multimesh": true,
+   "visibility_class": "street",
+   "tris_lod0": 52,
+   "collider": "convex (-convcolonly)",
+   "notes": "Where a sidewalk just stops: 2.5 m more slab, a 1:12 curb ramp down to grade, yellow truncated-dome warning pad, then 6 m of loose gravel shoulder. Abut its local +Z end (origin 3 m in) to a sidewalk_segment's -Z end. Box + ramp colliders. Origin bottom-centre, front +Z, scale 1.0, metres. Textures ours (textures/town).",
+   "district": "main_st"
+  },
+  {
+   "id": "tv_news_monitor",
+   "glb_path": "props/tv_news_monitor.glb",
+   "license": "original",
+   "visibility_range": 120,
+   "visibility_range_margin": 10,
+   "multimesh": false,
+   "visibility_class": "prop",
+   "tris_lod0": 74,
+   "collider": "convex (-convcolonly)",
+   "screen_material": "screen_news",
+   "screen_shader": "shaders/news_screen.gdshader (mode 0)",
+   "notes": "55-inch-class news TV (1.27 x 0.88 m) on a slim foot + VESA back plate. Counter: stand on the foot. Wall: put it on a shelf or bracket with the back plate (local z -0.1) at the wall. Call WKAcademySetpiece.dress_screens(node) to swap 'screen_news' for the animated HARBOR NEWS 7 ticker shader. Origin bottom-centre, screen faces +Z, scale 1.0. Textures ours (textures/academy).",
+   "district": "main_st"
+  },
+  {
+   "id": "arcade_cabinet_spy",
+   "glb_path": "props/arcade_cabinet_spy.glb",
+   "license": "original",
+   "visibility_range": 140,
+   "visibility_range_margin": 10,
+   "multimesh": false,
+   "visibility_class": "prop",
+   "tris_lod0": 246,
+   "collider": "convex (-convcolonly)",
+   "screen_material": "screen_arcade",
+   "screen_shader": "shaders/news_screen.gdshader (mode 1)",
+   "notes": "Upright cabinet for our original spy game 'Dead Drop: Daybreak' (0.72 x 0.95 x 1.88 m): emissive marquee, CRT attract screen (dress_screens), coral T-moulding, agent side art, joystick + 3 buttons. Player stands at local (0, 0, 0.95). Origin bottom-centre, screen faces +Z, scale 1.0. Textures ours.",
+   "district": "main_st"
+  },
+  {
+   "id": "backroom_booth_lamp",
+   "glb_path": "props/backroom_booth_lamp.glb",
+   "license": "original",
+   "visibility_range": 120,
+   "visibility_range_margin": 10,
+   "multimesh": false,
+   "visibility_class": "prop",
+   "tris_lod0": 1008,
+   "collider": "convex (-convcolonly): table cylinder + 3 boxes per seat",
+   "light_anchor": [
+    0,
+    1.38,
+    0
+   ],
+   "lamp_colour": "#FFB25E",
+   "ceiling_m": 2.7,
+   "sit_points": [
+    [
+     -1.0,
+     0.46,
+     0.0
+    ],
+    [
+     1.0,
+     0.46,
+     0.0
+    ]
+   ],
+   "notes": "Godfather-style backroom nook: 1.1 m round walnut table, two curved oxblood tufted booth seats (-X and +X), banker's-green glass pendant hanging from a 2.7 m ceiling canopy. WKAcademySetpiece.add_booth_light(node) puts a warm amber top SpotLight (shadowed) + shade spill at light_anchor. Open side (+Z) is the camera side for table_two_shot. Needs a ceiling at 2.7 m. Origin bottom-centre (table centre), scale 1.0. Textures ours.",
+   "district": "main_st"
+  },
+  {
+   "id": "origin_locker_trunk",
+   "glb_path": "props/origin_locker_trunk.glb",
+   "license": "original",
+   "visibility_range": 80,
+   "visibility_range_margin": 8,
+   "multimesh": false,
+   "visibility_class": "prop",
+   "tris_lod0": 228,
+   "collider": "convex (-convcolonly)",
+   "variants": [
+    "harbor_flats_local",
+    "campus_hill_scholar",
+    "arcade_backroom_runner"
+   ],
+   "notes": "Seeded-origin footlocker (0.92 x 0.52 x 0.47 m), brass corners, hasp, handles; trim band + emblem plates use material 'trim_origin' on textures/academy/origin_trims.png. Variant 0 = Flats Local (as exported), 1 = Campus Scholar, 2 = Arcade Runner: WKAcademySetpiece.set_origin_variant(node, v) (uv1_offset.y = v/3 on a shared duplicate). Origin bottom-centre, hasp faces +Z. Textures ours.",
+   "district": "any (see districts/origin_seeds.json)"
+  },
+  {
+   "id": "pier_deck_segment",
+   "glb_path": "props/pier_deck_segment.glb",
+   "license": "CC0",
+   "visibility_range": 700,
+   "visibility_range_margin": 35,
+   "multimesh": false,
+   "visibility_class": "waterfront/pier",
+   "tris_lod0": 892,
+   "collider": "convex (-convcolonly)",
+   "district": "harbor_front",
+   "notes": "12 x 12 m Lantern Pier deck segment (Poly Haven CC0 weathered planks + our cedar), chain along +Z; ORIGIN = deck top centre, creosote pilings hang 12 m. Deck + rail colliders. Metres, scale 1.0, front +Z unless noted. Textures ours (textures/harbor, textures/town, textures/district) + Poly Haven CC0 where noted.",
+   "origin": "deck_top_centre"
+  },
+  {
+   "id": "gull_tower",
+   "glb_path": "props/gull_tower.glb",
+   "license": "original",
+   "visibility_range": 1500,
+   "visibility_range_margin": 75,
+   "multimesh": false,
+   "visibility_class": "landmark",
+   "tris_lod0": 492,
+   "collider": "convex (-convcolonly)",
+   "district": "harbor_front",
+   "notes": "Gull Tower: 17 m pier-end lookout, stair flight to a 9 m deck, white clapboard cabin with warm windows (win_sash), teal hip roof. Porch light at the cabin door. Metres, scale 1.0, front +Z unless noted. Textures ours (textures/harbor, textures/town, textures/district) + Poly Haven CC0 where noted.",
+   "footprint_m": [
+    6.0,
+    6.0
+   ],
+   "height_m": 15.8,
+   "light_anchor": [
+    0,
+    11.0,
+    3.1
+   ],
+   "light_color": "#FFC48A"
+  },
+  {
+   "id": "plaza_skate_ledge",
+   "glb_path": "props/plaza_skate_ledge.glb",
+   "license": "original",
+   "visibility_range": 150,
+   "visibility_range_margin": 15,
+   "multimesh": false,
+   "visibility_class": "waterfront/skate",
+   "tris_lod0": 68,
+   "collider": "convex (-convcolonly)",
+   "district": "harbor_front",
+   "notes": "Pier-plaza skate ledge 6 x 0.6 x 0.45 m with galvanised coping (grind edges listed in stats) + manual pad. Metres, scale 1.0, front +Z unless noted. Textures ours (textures/harbor, textures/town, textures/district) + Poly Haven CC0 where noted.",
+   "footprint_m": [
+    6.0,
+    3.8
+   ],
+   "height_m": 0.47,
+   "grind_edges": [
+    [
+     [
+      -3,
+      0.47,
+      -0.3
+     ],
+     [
+      3,
+      0.47,
+      -0.3
+     ]
+    ],
+    [
+     [
+      -3,
+      0.47,
+      0.3
+     ],
+     [
+      3,
+      0.47,
+      0.3
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "promenade_rail",
+   "glb_path": "props/promenade_rail.glb",
+   "license": "original",
+   "visibility_range": 200,
+   "visibility_range_margin": 15,
+   "multimesh": true,
+   "visibility_class": "waterfront/rail",
+   "tris_lod0": 84,
+   "collider": "convex (-convcolonly)",
+   "district": "harbor_front",
+   "notes": "6 m seawall cap + galvanised rail, chain along +X; also used as bridge rails. Metres, scale 1.0, front +Z unless noted. Textures ours (textures/harbor, textures/town, textures/district) + Poly Haven CC0 where noted.",
+   "height_m": 1.1
+  },
+  {
+   "id": "harbor_bench",
+   "glb_path": "props/harbor_bench.glb",
+   "license": "original",
+   "visibility_range": 120,
+   "visibility_range_margin": 15,
+   "multimesh": true,
+   "visibility_class": "street/bench",
+   "tris_lod0": 96,
+   "collider": "convex (-convcolonly)",
+   "district": "harbor_front",
+   "notes": "Cedar slat bench, steel legs. Metres, scale 1.0, front +Z unless noted. Textures ours (textures/harbor, textures/town, textures/district) + Poly Haven CC0 where noted.",
+   "footprint_m": [
+    2.0,
+    0.6
+   ],
+   "height_m": 0.95
+  },
+  {
+   "id": "pier_lamp",
+   "glb_path": "props/pier_lamp.glb",
+   "license": "original",
+   "visibility_range": 220,
+   "visibility_range_margin": 15,
+   "multimesh": false,
+   "visibility_class": "street/lamp",
+   "tris_lod0": 208,
+   "collider": "convex (-convcolonly)",
+   "district": "harbor_front",
+   "notes": "4.3 m teal harbour lantern post, globe lens 'lens_pier_FFD0A0' (warm LED 3000 K); light anchor at 4.0 m. Metres, scale 1.0, front +Z unless noted. Textures ours (textures/harbor, textures/town, textures/district) + Poly Haven CC0 where noted.",
+   "height_m": 4.3,
+   "light_anchor": [
+    0,
+    4.0,
+    0
+   ],
+   "light_color": "#FFD0A0"
+  },
+  {
+   "id": "ferry_terminal",
+   "glb_path": "props/ferry_terminal.glb",
+   "license": "original",
+   "visibility_range": 1200,
+   "visibility_range_margin": 60,
+   "multimesh": false,
+   "visibility_class": "building",
+   "tris_lod0": 126,
+   "collider": "convex (-convcolonly)",
+   "district": "harbor_front",
+   "notes": "Strait Ferry terminal: glazed waiting room, butterfly roof, overhead walkway stub toward the slip (front +Z = toward the slip). Metres, scale 1.0, front +Z unless noted. Textures ours (textures/harbor, textures/town, textures/district) + Poly Haven CC0 where noted.",
+   "footprint_m": [
+    18.0,
+    24.0
+   ],
+   "height_m": 9.2,
+   "light_anchor": [
+    0,
+    4.0,
+    -6.0
+   ],
+   "light_color": "#FFE6CC"
+  },
+  {
+   "id": "ferry_slip",
+   "glb_path": "props/ferry_slip.glb",
+   "license": "original",
+   "visibility_range": 1500,
+   "visibility_range_margin": 75,
+   "multimesh": false,
+   "visibility_class": "waterfront",
+   "tris_lod0": 320,
+   "collider": "convex (-convcolonly)",
+   "district": "harbor_front",
+   "notes": "Car-ferry slip: 24 m transfer span on a lift-tower frame + two timber dolphins; origin = shore end, span runs +Z. Metres, scale 1.0, front +Z unless noted. Textures ours (textures/harbor, textures/town, textures/district) + Poly Haven CC0 where noted.",
+   "origin": "shore_end_top_of_seawall"
+  },
+  {
+   "id": "strait_ferry",
+   "glb_path": "props/strait_ferry.glb",
+   "license": "original",
+   "visibility_range": 4000,
+   "visibility_range_margin": 200,
+   "multimesh": false,
+   "visibility_class": "skyline",
+   "tris_lod0": 408,
+   "collider": "none",
+   "district": "harbor_front",
+   "notes": "M/V Salt Kestrel (fictional) 104 m double-ended car ferry, skyline/docked prop only (no trip, no collider). Origin = waterline centre, long axis Z. Metres, scale 1.0, front +Z unless noted. Textures ours (textures/harbor, textures/town, textures/district) + Poly Haven CC0 where noted.",
+   "origin": "waterline_centre"
+  },
+  {
+   "id": "marina_float",
+   "glb_path": "props/marina_float.glb",
+   "license": "original",
+   "visibility_range": 500,
+   "visibility_range_margin": 25,
+   "multimesh": false,
+   "visibility_class": "waterfront",
+   "tris_lod0": 164,
+   "collider": "convex (-convcolonly)",
+   "district": "harbor_front",
+   "notes": "24 m marina float with 3 finger piers; origin = deck top (sits at sea + 0.45). Metres, scale 1.0, front +Z unless noted. Textures ours (textures/harbor, textures/town, textures/district) + Poly Haven CC0 where noted.",
+   "origin": "deck_top_centre"
+  },
+  {
+   "id": "small_boat",
+   "glb_path": "props/small_boat.glb",
+   "license": "original",
+   "visibility_range": 400,
+   "visibility_range_margin": 20,
+   "multimesh": false,
+   "visibility_class": "waterfront",
+   "tris_lod0": 116,
+   "collider": "none",
+   "district": "harbor_front",
+   "notes": "7 m skiff with a wheelhouse; origin waterline. Metres, scale 1.0, front +Z unless noted. Textures ours (textures/harbor, textures/town, textures/district) + Poly Haven CC0 where noted.",
+   "origin": "waterline_centre"
+  },
+  {
+   "id": "driftwood_log_a",
+   "glb_path": "props/driftwood_log_a.glb",
+   "license": "original",
+   "visibility_range": 180,
+   "visibility_range_margin": 15,
+   "multimesh": true,
+   "visibility_class": "beach",
+   "tris_lod0": 220,
+   "collider": "convex (-convcolonly)",
+   "district": "strait_spit",
+   "notes": "Bleached 7.5 m driftwood log with root flare (Hookline Spit beach). Metres, scale 1.0, front +Z unless noted. Textures ours (textures/harbor, textures/town, textures/district) + Poly Haven CC0 where noted.",
+   "footprint_m": [
+    7.5,
+    0.76
+   ],
+   "height_m": 0.76
+  },
+  {
+   "id": "driftwood_log_b",
+   "glb_path": "props/driftwood_log_b.glb",
+   "license": "original",
+   "visibility_range": 160,
+   "visibility_range_margin": 15,
+   "multimesh": true,
+   "visibility_class": "beach",
+   "tris_lod0": 220,
+   "collider": "convex (-convcolonly)",
+   "district": "strait_spit",
+   "notes": "Bleached 4.2 m driftwood log. Metres, scale 1.0, front +Z unless noted. Textures ours (textures/harbor, textures/town, textures/district) + Poly Haven CC0 where noted.",
+   "footprint_m": [
+    4.2,
+    0.52
+   ],
+   "height_m": 0.52
+  },
+  {
+   "id": "hookline_light",
+   "glb_path": "props/hookline_light.glb",
+   "license": "original",
+   "visibility_range": 3000,
+   "visibility_range_margin": 150,
+   "multimesh": false,
+   "visibility_class": "landmark",
+   "tris_lod0": 170,
+   "collider": "convex (-convcolonly)",
+   "district": "strait_spit",
+   "notes": "Hookline Light: 13 m white octagonal tower, red gallery + roof, beacon lens 'lens_beacon_FFF1D6'; spit tip. Metres, scale 1.0, front +Z unless noted. Textures ours (textures/harbor, textures/town, textures/district) + Poly Haven CC0 where noted.",
+   "footprint_m": [
+    4.0,
+    4.0
+   ],
+   "height_m": 13.2,
+   "light_anchor": [
+    0,
+    11.0,
+    0
+   ],
+   "light_color": "#FFF1D6"
+  },
+  {
+   "id": "job_corner_cafe",
+   "glb_path": "props/job_corner_cafe.glb",
+   "license": "original",
+   "visibility_range": 900,
+   "visibility_range_margin": 45,
+   "multimesh": false,
+   "visibility_class": "building/job",
+   "tris_lod0": 1294,
+   "collider": "convex (-convcolonly)",
+   "district": "harbor_front",
+   "notes": "JOB: Gull & Grind cafe (fictional), 14 x 16 m, walk-in: door gap 1.8 m (door), counter, espresso machine, pastry case, menu board, 3 tables / 9 stools, 5 pendant lights (interior_lights). work_station = barista spot behind the counter. Colliders: per-wall boxes with the door gap, counter, tables, floor, roof. UV2 generated on import (light_baking = static lightmaps). Metres, scale 1.0, front +Z unless noted. Textures ours (textures/harbor, textures/town, textures/district) + Poly Haven CC0 where noted.",
+   "footprint_m": [
+    14.0,
+    16.0
+   ],
+   "height_m": 6.02,
+   "light_anchor": [
+    0,
+    5.6,
+    9.6
+   ],
+   "light_color": "#FFC48A",
+   "work_station": [
+    -2.5,
+    0.17,
+    -5.5
+   ],
+   "work_station_facing": [
+    0,
+    0,
+    -1
+   ],
+   "door": [
+    3.6,
+    0.17,
+    8.0
+   ],
+   "interior_lights": [
+    [
+     -3.5,
+     2.35,
+     -4.6
+    ],
+    [
+     0.0,
+     2.35,
+     -4.6
+    ],
+    [
+     3.6,
+     2.35,
+     -1.6
+    ],
+    [
+     0.0,
+     2.35,
+     1.5
+    ],
+    [
+     4.2,
+     2.35,
+     3.2
+    ]
+   ],
+   "interior_light_color": "#FFC48A",
+   "job_id": "corner_cafe",
+   "sign": "Gull & Grind (fictional)",
+   "lightmap": "static (UV2 on import, lightmap_texel_size 0.2)"
+  },
+  {
+   "id": "job_auto_shop",
+   "glb_path": "props/job_auto_shop.glb",
+   "license": "original",
+   "visibility_range": 900,
+   "visibility_range_margin": 45,
+   "multimesh": false,
+   "visibility_class": "building/job",
+   "tris_lod0": 1324,
+   "collider": "convex (-convcolonly)",
+   "district": "harbor_front",
+   "notes": "JOB: Hookline Auto (fictional), 18 x 22 m, walk-in: two open bays + office door, two-post lift with a car on it, workbench, tool chest, tyre stacks, oil drums, pegboard, 5 fluorescent strips (interior_lights). work_station = beside the lift. Colliders per wall / lift post / bench / chest. UV2 generated on import. Metres, scale 1.0, front +Z unless noted. Textures ours (textures/harbor, textures/town, textures/district) + Poly Haven CC0 where noted.",
+   "footprint_m": [
+    18.0,
+    22.0
+   ],
+   "height_m": 7.199999999999999,
+   "light_anchor": [
+    6.2,
+    3.4,
+    11.6
+   ],
+   "light_color": "#D9F2E6",
+   "work_station": [
+    -4.3,
+    0.14,
+    0.9
+   ],
+   "work_station_facing": [
+    -0.6,
+    0,
+    -0.8
+   ],
+   "door": [
+    0.0,
+    0.14,
+    11.0
+   ],
+   "interior_lights": [
+    [
+     -5.6,
+     5.0,
+     4.0
+    ],
+    [
+     -5.6,
+     5.0,
+     -5.0
+    ],
+    [
+     0.0,
+     5.0,
+     4.0
+    ],
+    [
+     0.0,
+     5.0,
+     -5.0
+    ],
+    [
+     6.8,
+     5.0,
+     7.0
+    ]
+   ],
+   "interior_light_color": "#F4F1E6",
+   "job_id": "auto_shop",
+   "bays": [
+    [
+     -5.6,
+     0.14,
+     11.0
+    ],
+    [
+     0.0,
+     0.14,
+     11.0
+    ]
+   ],
+   "office_door": [
+    6.2,
+    0.14,
+    11.0
+   ],
+   "sign": "Hookline Auto (fictional)",
+   "lightmap": "static (UV2 on import, lightmap_texel_size 0.2)"
+  }
+ ],
+ "districts": "districts/district_map.json (query with WKDistrictMap / tools/district_query.py)",
+ "town": {
+  "layout": "districts/town_layout.json",
+  "builder": "scripts/town_builder.gd",
+  "note": "Main St shells + 5 micro-paths (Dec 10). Real-place study (Port Angeles / Seattle, OSM ODbL) is design reference only; nothing from it ships."
+ },
+ "academy": {
+  "added": "2026-12-10",
+  "script": "scripts/academy_setpiece.gd (WKAcademySetpiece)",
+  "cutscene_rig": "scripts/godfather_cutscene_rig.gd (WKGodfatherCutsceneRig)",
+  "origin_seeds": "districts/origin_seeds.json",
+  "toggle": "root use_academy_kit"
+ },
+ "harbor": {
+  "layout": "districts/harbor_layout.json",
+  "builder": "scripts/harbor_builder.gd",
+  "shader": "shaders/harbor_water.gdshader",
+  "note": "Harbor End waterfront (Dec 11): organic roads from our heightmap (tools/harbor_build.py rules R1-R8), water, pier, spit, ferry skyline, jobs."
+ }
+}

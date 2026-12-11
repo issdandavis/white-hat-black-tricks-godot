@@ -1,0 +1,43 @@
+{
+ "format": "r16, unsigned 16-bit little-endian, row-major; row 0 = min_z (north), col 0 = min_x (west)",
+ "width": 1025,
+ "height": 1025,
+ "min_x": -958.0,
+ "max_x": 1090.0,
+ "min_z": -1026.0,
+ "max_z": 1022.0,
+ "spacing_m": 2.0,
+ "min_elevation_m": -25.66546201845614,
+ "max_elevation_m": 247.63342868982383,
+ "decode": "y = min_elevation_m + v / 65535 * (max_elevation_m - min_elevation_m); x = min_x + col * spacing_m; z = min_z + row * spacing_m",
+ "town_pad": {
+  "centre_xz": [
+   60.0,
+   40.0
+  ],
+  "half_extent_xz": [
+   210.0,
+   160.0
+  ],
+  "y": 0.0
+ },
+ "axes": "metres, +x east, +z south, +y up",
+ "source": "USGS 3DEP 1/3 arc-second (public domain), Issaquah WA box; compressed and re-graded by Graphy 2 (ours)",
+ "compression": {
+  "true_scale_band_m": [
+   760.0,
+   900.0
+  ],
+  "source_extent_m": [
+   6000.0,
+   5400.0
+  ],
+  "height_scale_above_floor": 0.45,
+  "floor_ref_m": 34.0
+ },
+ "harbor": {
+  "sea_y": -3.0,
+  "built_by": "tools/harbor_build.py (Dec 11 2026)",
+  "backup": "terrain/backup_pre_harbor_dec11/"
+ }
+}

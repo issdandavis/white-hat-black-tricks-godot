@@ -1,0 +1,582 @@
+--- a/README.md
++++ b/README.md
+@@ -2,6 +2,20 @@
+ 
+ This is a small 3D starting point for the game. It is a **test build, not the real game**. It's made in **Godot 4.7.2** (free, about 120 MB) because the bot's computer can't run Unreal. Everything in it is made up, and all the "hacking" runs in a safe sandbox.
+ 
++## New in v6: art direction ("storybook realism")
++
++Art bible: `docs/art_direction.md`. New in the game:
++- warm-sun and cool-shade lighting moods for every time of day, with a golden hour
++- a storybook colour grade
++- big soft clouds
++- teal harbour water with ripples
++- real-sized street trees and stairs
++- weathering patches on every surface
++- heavier, real-world movement: walk 2.4 m/s, eased starts and stops, a 3.4 kg board, 9.81 m/s² gravity
++
++Scale check: `python3 tools/scale_audit.py` (it also runs in `tests/run_checks.sh`). Before and after shots:
++`-- --shots_art [--after]`, saved to `../screenshots-art/`. Backup: `../godot_slice_versions/v6-pre-art-direction-2026-12-04/`.
++
+ ## New in v5: graphics + performance
+ 
+ Real textures for brick, siding, metal, asphalt and sidewalks, a cloud and star sky, less
+--- a/docs/art_assets_and_licenses.md
++++ b/docs/art_assets_and_licenses.md
+@@ -27,3 +27,18 @@
+ 
+ **Adding outside assets later:** use CC0 only (for example Kenney.nl or Poly Haven), and add a
+ row to this table with the source URL and license before committing the file.
++
++## v6 art direction pass (Dec 4, 2026)
++
++| What | Where it comes from | License |
++|---|---|---|
++| Palette, time-of-day lighting moods, storybook colour grade (3D lookup table built in code) | `scripts/art_direction.gd` | Ours (project code) |
++| Painterly cumulus sky (lit tops, shaded bellies, golden rims, horizon haze) | `shaders/town_sky.gdshader` (rewritten) | Ours |
++| Weathering patches and sun-bleach in the shared surface shader | `shaders/town_surface.gdshader` (procedural noise, no textures) | Ours |
++| Harbour water (procedural ripples, shallow/deep tint) | `shaders/town_water.gdshader` | Ours |
++| Real-scale street trees (new canopy meshes) | `scripts/town_art.gd` `tree_mesh()` | Ours |
++| Joke posters (all made-up text) | `scripts/town_infill.gd` `POSTERS` | Ours |
++| Scale audit tool | `tools/scale_audit.py` | Ours |
++
++Fable, Bully, Mirror's Edge, PANLINE, Skate, The Sims and Project Zomboid were used only as written mood
++references. No assets, names, logos or map shapes were taken from them. No outside files were added in this pass.
+--- a/project.godot
++++ b/project.godot
+@@ -15,6 +15,10 @@
+ window/size/viewport_height=720
+ window/stretch/mode="canvas_items"
+ 
++[physics]
++
++3d/default_gravity=9.81
++
+ [rendering]
+ 
+ occlusion_culling/use_occlusion_culling=true
+--- a/scripts/day_night.gd
++++ b/scripts/day_night.gd
+@@ -73,6 +73,10 @@
+ 	# v5: low "harbor haze" hugging the ground (height fog), thicker at night
+ 	env.fog_height = 6.0
+ 	env.fog_height_density = 0.0
++	# v6 art direction: storybook grade (cool shade, warm light, gentle vibrance)
++	# and a warm glow in the haze toward the sun (golden-hour backlight)
++	env.adjustment_color_correction = ArtDirection.grade_lut()
++	env.fog_sun_scatter = 0.18
+ 	var we := WorldEnvironment.new()
+ 	we.environment = env
+ 	parent.add_child(we)
+@@ -134,9 +138,13 @@
+ 	env.ssr_enabled = fplus and q == "high"          # wet-street reflections on real GPUs
+ 	env.ssr_max_steps = 48
+ 	env.volumetric_fog_enabled = fplus and q == "high"
+-	env.volumetric_fog_density = 0.006
+-	env.volumetric_fog_length = 80.0
+-	env.volumetric_fog_ambient_inject = 0.3
++	# v6: thinner volumetric fog (it was washing the whole street grey); a little
++	# forward scatter so low sun makes soft shafts instead of milk
++	env.volumetric_fog_density = 0.0022
++	env.volumetric_fog_length = 64.0
++	env.volumetric_fog_ambient_inject = 0.12
++	env.volumetric_fog_anisotropy = 0.55
++	env.volumetric_fog_albedo = Color(0.95, 0.92, 0.88)
+ 	env.glow_enabled = q != "low"
+ 	var vp := get_viewport()
+ 	if vp:
+@@ -180,30 +188,30 @@
+ func apply() -> void:
+ 	var d := daylight()
+ 	var h := minute / 60.0
+-	var dusk := clampf(1.0 - absf(h - 20.8) / 1.6, 0.0, 1.0) + clampf(1.0 - absf(h - 6.0) / 1.2, 0.0, 1.0) * 0.6
+ 	var sun_angle := remap(clampf(h, 5.0, 22.0), 5.0, 22.0, -5.0, -175.0)
+-	sun.rotation_degrees = Vector3(-15.0 - 55.0 * d, sun_angle, 0)
+-	var day_col := Color(1.0, 0.97, 0.9)
+-	var dusk_col := Color(1.0, 0.55, 0.6)
+-	sun.light_color = Color(0.62, 0.68, 1.0).lerp(day_col.lerp(dusk_col, dusk), clampf(d * 3.0, 0.0, 1.0))  # moonlight at night
+-	sun.light_energy = 0.15 + 1.4 * d
+-	var night_top := Color(0.07, 0.08, 0.2)       # v5 look ref: less purple night, a hint of dusk at the horizon
+-	var night_hor := Color(0.28, 0.2, 0.42)
+-	var day_top := Color(0.25, 0.6, 1.0)
+-	var day_hor := Color(0.65, 0.9, 1.0)
+-	var dusk_hor := Color(1.0, 0.5, 0.55)
+-	var hor := night_hor.lerp(day_hor, d).lerp(dusk_hor, dusk * 0.8)
+-	sky_mat.set_shader_parameter("top_color", night_top.lerp(day_top, d))
++	# v6 art direction: the sun follows a real arc (low in the morning and evening,
++	# about 68 degrees at 13:00) so golden hour has long shadows. The moon sits at 25 degrees.
++	var arc := pow(maxf(sin(PI * (h - 5.3) / 16.0), 0.0), 1.3)
++	var elev := lerpf(25.0, maxf(68.0 * arc, 4.0), clampf(d * 3.0, 0.0, 1.0))
++	sun.rotation_degrees = Vector3(-elev, sun_angle, 0)
++	# v6 art direction: colours, energies and grade come from the time-of-day
++	# moods in ArtDirection (dawn, morning, midday, golden hour, sunset, blue hour, night)
++	var md := ArtDirection.mood(h)
++	sun.light_color = md["sun"]
++	sun.light_energy = md["sun_e"]
++	var hor: Color = md["horizon"]
++	sky_mat.set_shader_parameter("top_color", md["top"])
+ 	sky_mat.set_shader_parameter("horizon_color", hor)
+-	sky_mat.set_shader_parameter("ground_color", Color(0.1, 0.08, 0.2).lerp(hor.darkened(0.25), 0.85))
++	sky_mat.set_shader_parameter("ground_color", Color(0.1, 0.08, 0.2).lerp(hor.darkened(0.3), 0.85))
+ 	sky_mat.set_shader_parameter("sun_tint", sun.light_color)
+ 	sky_mat.set_shader_parameter("night", 1.0 - d)
++	sky_mat.set_shader_parameter("warm", md["warm"])
+ 	sky_mat.set_shader_parameter("cloud_time", float(day) * 1440.0 + minute)
+-	env.ambient_light_color = Color(0.36, 0.36, 0.55).lerp(Color(0.82, 0.88, 0.98), d)   # slight blue bounce on white walls
+-	env.ambient_light_energy = 0.75 - 0.2 * d   # lower ambient by day = crisper sun shadows
+-	env.fog_light_color = hor.lerp(Color(1, 1, 1), 0.2 * d)
++	env.ambient_light_color = md["ambient"]
++	env.ambient_light_energy = md["amb_e"]
++	env.fog_light_color = md["fog"]
+ 	var night := 1.0 - d
+-	env.fog_height_density = 0.003 + 0.006 * night
++	env.fog_height_density = md["fog_h"]
+ 	for sp in spill:
+ 		sp.emission_energy = 0.5 * clampf(night * 1.4 - 0.1, 0.0, 1.0)
+ 	# v5: streets get wet-looking at night (puddle patches in the asphalt texture go glossy)
+@@ -214,9 +222,9 @@
+ 	# v5 perf: at medium, bloom only once signs/windows are lit (saves ~20 ms/frame on the box by day)
+ 	env.glow_enabled = quality == "high" or (quality == "medium" and night > 0.15)
+ 	env.glow_bloom = 0.04 + 0.12 * night
+-	env.adjustment_saturation = 0.98 + 0.14 * night   # v5: grounded daytime colour, neon still pops at night
+-	env.adjustment_contrast = 1.08 - 0.03 * night
+-	env.tonemap_exposure = 1.0 + 0.1 * night
++	env.adjustment_saturation = md["sat"]
++	env.adjustment_contrast = md["contrast"]
++	env.tonemap_exposure = md["exposure"]
+ 	for m in _neon_base:
+ 		m.emission_energy_multiplier = _neon_base[m] * (1.0 + 1.8 * night)
+ 	for l in lamps:
+--- a/scripts/look_pass.gd
++++ b/scripts/look_pass.gd
+@@ -16,6 +16,10 @@
+ 	_swap[m] = nm
+ 	if kind == "asphalt":
+ 		asphalt_mats.append(nm)
++		nm.set_shader_parameter("macro_var", 0.1)
++	elif kind == "grass":     # v6: lawns get bigger, stronger patches (sun-dried vs lush)
++		nm.set_shader_parameter("macro_var", 0.22)
++		nm.set_shader_parameter("macro_m", 14.0)
+ 
+ static func _retexture_cache(cache: Dictionary, road: Color, walk: Color, grass: Color) -> void:
+ 	for key in cache:
+@@ -26,11 +30,11 @@
+ 		if c.a < 0.99 or m.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED:
+ 			continue
+ 		if _same(c, road):
+-			_texture(m, "asphalt", Color(0.27, 0.27, 0.3), 6.0, true)
++			_texture(m, "asphalt", Color(0.28, 0.28, 0.3), 6.0, true)
+ 		elif _same(c, walk):
+-			_texture(m, "sidewalk", Color(0.78, 0.77, 0.78), 3.0, true)
++			_texture(m, "sidewalk", Color(0.79, 0.77, 0.74), 3.0, true)    # v6: warm stone, not lavender
+ 		elif _same(c, grass) or (c.g > c.r + 0.2 and c.g > c.b + 0.2):
+-			_texture(m, "grass", Color("#6B9A6E").lightened(0.06), 5.0, true)    # look ref: #8CD98C -> #6B9A6E
++			_texture(m, "grass", ArtDirection.PAL["grass"].lightened(0.04), 5.0, true)    # v6: lush storybook green (was #6B9A6E)
+ 		else:
+ 			_texture(m, "plaster", TownArt.mute(c, 0.3), 2.0, false)
+ 
+--- a/scripts/main.gd
++++ b/scripts/main.gd
+@@ -78,7 +78,7 @@
+ func _ready() -> void:
+ 	setup_input()
+ 	var args := OS.get_cmdline_user_args()
+-	for a in ["--shots", "--smoke", "--tour", "--shots2", "--tour2", "--shots3", "--shots4", "--bench", "--tour4"]:
++	for a in ["--shots", "--smoke", "--tour", "--shots2", "--tour2", "--shots3", "--shots4", "--bench", "--tour4", "--shots_art"]:
+ 		if a in args:
+ 			automation = a
+ 	world = WorldBuilder.new(self)
+@@ -130,7 +130,7 @@
+ 	beats.setup(self)
+ 	if automation != "":
+ 		GameState.pending = {}
+-		call_deferred({"--shots": "_take_screenshots", "--smoke": "_smoke", "--tour": "_tour_start", "--shots2": "_take_screenshots_town", "--tour2": "_tour2_start", "--shots3": "_take_screenshots_compare", "--shots4": "_take_screenshots_v5", "--bench": "_bench", "--tour4": "_tour4_start"}[automation])
++		call_deferred({"--shots": "_take_screenshots", "--smoke": "_smoke", "--tour": "_tour_start", "--shots2": "_take_screenshots_town", "--tour2": "_tour2_start", "--shots3": "_take_screenshots_compare", "--shots4": "_take_screenshots_v5", "--bench": "_bench", "--tour4": "_tour4_start", "--shots_art": "_take_screenshots_art"}[automation])
+ 	elif GameState.pending.get("post_intro", false):
+ 		GameState.pending = {}
+ 		beats.start_couch_choice()
+@@ -1534,6 +1534,68 @@
+ 		await _shot(dir.path_join("%02d_%s_%s.png" % [n, "after" if after else "before", sh[0]]), 12)
+ 		for t in npcs:
+ 			t.visible = true
++		for w in town_npcs:
++			w.visible = true
++		n += 1
++	GameState.delete_save()
++	get_tree().quit()
++
++# ---------- v6 art direction: before/after shots (same spots, morning to night) ----------
++# Writes to ../screenshots-art/NN_<before|after>_<name>.png. `-- --shots_art [--after]`
++const SHOTS_ART := [
++	# [name, minute, cam, look, fov, kind]
++	["cafe_row_morning", 7 * 60 + 40, Vector3(14, 1.7, 9.5), Vector3(-12, 2.6, -4), 62.0, ""],
++	["front_st_west_midday", 13 * 60, Vector3(-72, 2.4, 9), Vector3(-200, 1.5, 4.5), 62.0, ""],
++	["mill_square_afternoon", 15 * 60 + 30, Vector3(100, 2.4, -50.5), Vector3(150, 1.5, -55), 62.0, ""],
++	["hill_stairs_scale", 16 * 60, Vector3(60, 1.8, -116), Vector3(60, 4.5, -148), 62.0, ""],
++	["cast_scale_lineup", 15 * 60, Vector3(0.0, 1.6, 6.4), Vector3(0.0, 1.0, -2.0), 58.0, "town"],
++	["shore_dr_sunset", 20 * 60 + 35, Vector3(40, 2.4, 52), Vector3(-60, 1.5, 57), 62.0, ""],
++	["downtown_night", 22 * 60 + 10, Vector3(60, 2.2, 8.6), Vector3(130, 2.5, 2), 62.0, ""],
++	["town_aerial_midday", 12 * 60, Vector3(70, 95, 130), Vector3(-30, 0, 10), 60.0, "aerial"],
++]
++
++func _take_screenshots_art() -> void:
++	var after := "--after" in OS.get_cmdline_user_args()
++	var dir := ProjectSettings.globalize_path("res://").path_join("../screenshots-art")
++	DirAccess.make_dir_recursive_absolute(dir)
++	clock.paused = true
++	GameState.delete_save()
++	hud_clock.get_parent().visible = false
++	beats.mode = ""
++	player.set_physics_process(false)
++	var fog_b := clock.env.fog_depth_begin
++	var fog_e := clock.env.fog_depth_end
++	var made: Array = []
++	var n := 1
++	var list: Array = SHOTS_ART.duplicate()
++	if after:     # after-only: the golden-hour mood is new in v6
++		list.append(["golden_hour_front_st", 19 * 60 + 25, Vector3(-72, 2.4, 9), Vector3(-200, 1.5, 4.5), 62.0, ""])
++		list.append(["golden_hour_mill_st", 19 * 60 + 25, Vector3(100, 2.4, -50.5), Vector3(150, 1.5, -55), 62.0, ""])
++	for sh in list:
++		for m2 in made:
++			m2.queue_free()
++		made.clear()
++		_set_time(sh[1])
++		player.stand_up(Vector3(-30, 0.1, -1.0))
++		player.model.rotation.y = 0.0
++		if sh[5] == "town":
++			var i := 0
++			for r in TownRoster.roster():
++				var pm := _lineup_model(r["look"])
++				pm.global_position = Vector3(-5.4 + (i % 5) * 2.7 + (0.0 if i < 5 else 1.35), 0.0, -2.2 if i < 5 else -0.4)
++				made.append(pm)
++				i += 1
++			for t in npcs:
++				t.visible = false
++			for w in town_npcs:
++				w.visible = false
++		_aerial(sh[2], sh[3], sh[4])
++		if sh[5] != "aerial":
++			clock.env.fog_depth_begin = fog_b
++			clock.env.fog_depth_end = fog_e
++		await _shot(dir.path_join("%02d_%s_%s.png" % [n, "after" if after else "before", sh[0]]), 12)
++		for t in npcs:
++			t.visible = true
+ 		for w in town_npcs:
+ 			w.visible = true
+ 		n += 1
+--- a/scripts/player.gd
++++ b/scripts/player.gd
+@@ -5,9 +5,13 @@
+ ## highlighted edges) and a skateboard with Skate-3-spirited feel: push and
+ ## coast, ollie, grind highlighted rails/ledges, manuals, bails, carry/drop.
+ 
+-const WALK := 3.6
++# v6 art direction (docs/art_direction.md): real-world-feeling speeds + weight.
++const WALK := 2.4          # was 3.6 (a jog); a brisk walk that matches the NPCs (1.8-2.4)
+ const RUN := 6.5
+ const JUMP := 4.6
++const FOOT_ACCEL := 14.0   # was 30 (instant); you lean into a start ...
++const FOOT_DECEL := 18.0   # ... and plant your feet to stop
++const FALL_MUL := 1.3      # fall a bit faster than you rise = feels heavy, not floaty
+ const PUSH := 1.7          # speed added per push
+ const MAX_PUSH := 8.5      # pushing tops out here (hills can go faster)
+ const MAX_PUSH_RUN := 10.5
+@@ -228,7 +232,7 @@
+ # ---------------- on foot ----------------
+ func _foot_tick(delta: float) -> void:
+ 	if not is_on_floor():
+-		velocity.y -= gravity * delta
++		velocity.y -= gravity * delta * (FALL_MUL if velocity.y < 0.0 else 1.0)
+ 	var dir := Vector3.ZERO
+ 	var spd := RUN if Input.is_action_pressed("run") else WALK
+ 	if not frozen:
+@@ -241,8 +245,11 @@
+ 				velocity.y = JUMP
+ 		elif not is_on_floor() and velocity.y < 0.0 and dir.length() > 0.3:
+ 			_try_ledge_grab()
+-	velocity.x = move_toward(velocity.x, dir.x * spd, 30.0 * delta)
+-	velocity.z = move_toward(velocity.z, dir.z * spd, 30.0 * delta)
++	var rate := FOOT_ACCEL if dir.length() > 0.1 else FOOT_DECEL
++	if not is_on_floor():
++		rate *= 0.35     # little air control
++	velocity.x = move_toward(velocity.x, dir.x * spd, rate * delta)
++	velocity.z = move_toward(velocity.z, dir.z * spd, rate * delta)
+ 	move_and_slide()
+ 	var flat := Vector2(velocity.x, velocity.z)
+ 	if flat.length() > 0.2:
+@@ -340,7 +347,11 @@
+ 	if loose_board:
+ 		loose_board.queue_free()
+ 	loose_board = RigidBody3D.new()
+-	loose_board.mass = 2.0
++	loose_board.mass = 3.4     # v6: a real complete skateboard (~3-4 kg)
++	var pm := PhysicsMaterial.new()
++	pm.friction = 0.7
++	pm.bounce = 0.12
++	loose_board.physics_material_override = pm
+ 	var cs := CollisionShape3D.new()
+ 	var sh := BoxShape3D.new()
+ 	sh.size = Vector3(0.24, 0.12, 0.84)
+--- a/scripts/town_art.gd
++++ b/scripts/town_art.gd
+@@ -5,9 +5,9 @@
+ ## the walls, coral/gold accents on things you can ride or climb, warm windows
+ ## that light up at night. 100% original, generated in code (no outside assets).
+ 
+-const CONCRETE := Color(0.95, 0.95, 0.97)
+-const CONCRETE_2 := Color(0.86, 0.86, 0.9)
+-const ROOF := Color(0.80, 0.81, 0.87)
++const CONCRETE := Color(0.94, 0.93, 0.91)       # v6: warm white (storybook stone), was cool 0.95/0.95/0.97
++const CONCRETE_2 := Color(0.85, 0.84, 0.81)
++const ROOF := Color(0.79, 0.78, 0.77)
+ const GLASS := Color(0.30, 0.44, 0.68)
+ const DOOR := Color(0.22, 0.18, 0.32)
+ const ROUTE := Color(1.0, 0.24, 0.42)       # coral: rails / copings (matches the HarborNet view)
+@@ -62,9 +62,9 @@
+ static func wall_mat(kind: String) -> Material:
+ 	if _wall_mats.has(kind):
+ 		return _wall_mats[kind]
+-	var tint: Color = {"brick": Color(1.0, 0.8, 0.72), "siding": Color(1.0, 0.98, 0.94), "metal": Color(0.92, 0.95, 1.0),
+-		"concrete": Color(0.94, 0.95, 0.98), "plaster": Color(1.0, 0.98, 0.95)}.get(kind, Color.WHITE)
+-	var rough: float = {"brick": 1.05, "siding": 0.85, "metal": 0.7, "concrete": 0.95, "plaster": 0.95}.get(kind, 1.0)
++	# v6: tints + roughness come from the art-direction palette
++	var tint: Color = ArtDirection.WALL_TINT.get(kind, Color.WHITE)
++	var rough: float = ArtDirection.WALL_ROUGH.get(kind, 1.0)
+ 	var m := TexGen.make(kind, tint, true, 3.0 if kind != "siding" else 2.4)
+ 	m.set_shader_parameter("roughness_mul", rough)
+ 	m.set_shader_parameter("normal_strength", 1.0 if kind in ["brick", "metal", "siding"] else 0.6)
+@@ -429,19 +429,31 @@
+ 	k.box(Vector3(1.3, 4.63, 0), Vector3(0.62, 0.06, 0.26), Color.WHITE, true)
+ 	return k.mesh()
+ 
++## v6 art direction: real street-tree scale (6.5-9 m tall, canopy starts
++## ~3.2 m up so people walk under it, not through it) and a lusher, rounder
++## storybook canopy built from overlapping blobs in three greens.
+ static func tree_mesh(variant: int) -> ArrayMesh:
+ 	var k := ArtKit.new()
+-	k.cyl(Vector3.ZERO, 0.17, 2.0, Color(0.4, 0.31, 0.26), 6, 0.11)
+-	var greens := [[Color(0.27, 0.5, 0.3), Color(0.36, 0.6, 0.35)], [Color(0.18, 0.4, 0.32), Color(0.25, 0.48, 0.38)], [Color(0.42, 0.56, 0.27), Color(0.52, 0.64, 0.32)]]   # v5: deeper, less minty
++	var bark := Color("#5A4636")
++	var greens := [[Color("#3F7A3A"), Color("#5E9443"), Color("#2F5E3F")],
++		[Color("#2A5A40"), Color("#356B4A"), Color("#244D38")],
++		[Color("#58823A"), Color("#76A04A"), Color("#466E34")]]
+ 	var g: Array = greens[variant % 3]
+ 	if variant == 1:
+-		# narrow "pine": stacked cones
+-		for i in 3:
+-			k.cyl(Vector3(0, 1.4 + i * 1.1, 0), 1.5 - i * 0.38, 1.6, g[i % 2], 7, 0.05)
++		# conifer: bare lower trunk, then four stacked tiers (about 9 m)
++		k.cyl(Vector3.ZERO, 0.2, 3.0, bark, 6, 0.14)
++		for i in 4:
++			k.cyl(Vector3(0, 2.4 + i * 1.55, 0), 2.1 - i * 0.45, 2.2, g[i % 2], 8, 0.05)
+ 	else:
+-		k.blob(Vector3(0, 2.7, 0), Vector3(1.5, 1.2, 1.5), g[0], 7, 4, 0.12, variant * 13 + 1)
+-		k.blob(Vector3(0.6, 3.4, 0.3), Vector3(0.95, 0.85, 0.95), g[1], 6, 4, 0.1, variant * 13 + 2)
+-		k.blob(Vector3(-0.6, 3.2, -0.4), Vector3(0.85, 0.75, 0.85), g[1].darkened(0.05), 6, 4, 0.1, variant * 13 + 3)
++		k.cyl(Vector3.ZERO, 0.21, 3.6, bark, 6, 0.13)
++		# two short limbs into the crown so it doesn't float
++		k.tube(Vector3(0, 2.9, 0), Vector3(0.9, 4.1, 0.3), 0.08, bark, 5)
++		k.tube(Vector3(0, 3.1, 0), Vector3(-0.8, 4.3, -0.4), 0.07, bark, 5)
++		k.blob(Vector3(0, 5.0, 0), Vector3(2.2, 1.7, 2.2), g[0], 8, 5, 0.14, variant * 13 + 1)
++		k.blob(Vector3(0.95, 5.9, 0.4), Vector3(1.4, 1.2, 1.4), g[1], 7, 4, 0.12, variant * 13 + 2)
++		k.blob(Vector3(-0.9, 5.7, -0.5), Vector3(1.3, 1.1, 1.3), g[1].darkened(0.06), 7, 4, 0.12, variant * 13 + 3)
++		k.blob(Vector3(0.1, 6.6, -0.1), Vector3(1.1, 0.9, 1.1), g[1].lightened(0.08), 6, 4, 0.1, variant * 13 + 4)
++		k.blob(Vector3(0.3, 4.3, -1.0), Vector3(1.0, 0.75, 1.0), g[2], 6, 3, 0.1, variant * 13 + 5)
+ 	k.cyl(Vector3(0, 0, 0), 0.75, 0.12, Color(0.3, 0.3, 0.32), 8)    # tree grate
+ 	return k.mesh()
+ 
+--- a/scripts/town_builder.gd
++++ b/scripts/town_builder.gd
+@@ -204,13 +204,9 @@
+ 	var pm := PlaneMesh.new()
+ 	pm.size = Vector2(760, 300)
+ 	water.mesh = pm
+-	var wm := StandardMaterial3D.new()
+-	wm.albedo_color = Color(0.18, 0.62, 0.9)
+-	wm.roughness = 0.08
+-	wm.metallic = 0.25
+-	wm.emission_enabled = true
+-	wm.emission = Color(0.05, 0.25, 0.4)
+-	wm.emission_energy_multiplier = 0.4
++	# v6 art direction: storybook harbour water (shaders/town_water.gdshader)
++	var wm := ShaderMaterial.new()
++	wm.shader = load("res://shaders/town_water.gdshader")
+ 	water.material_override = wm
+ 	water.position = Vector3(-90, -0.9, 228)
+ 	p.add_child(water)
+@@ -306,7 +302,7 @@
+ 		var x1: float = s[0]; var x2: float = s[1]; var zt: float = s[2]; var zb: float = s[3]; var yt: float = s[4]; var yb: float = s[5]
+ 		var parent := chunk_at((x1 + x2) * 0.5, (zt + zb) * 0.5)
+ 		var drop := yt - yb
+-		var n := int(ceil(drop / 0.3))
++		var n := int(ceil(drop / ArtDirection.SCALE["stair_riser_target"]))   # v6 scale audit: real ~0.17 m risers (was 0.3 m)
+ 		var run := (zb - zt) / n
+ 		for i in n:
+ 			var top := yt - drop * float(i) / n
+--- a/scripts/town_infill.gd
++++ b/scripts/town_infill.gd
+@@ -274,7 +274,9 @@
+ 		var mi := k.commit(parent)
+ 		mi.visibility_range_end = 230.0
+ 
+-const POSTERS := ["BAND NIGHT\nFRI 9PM\nThe Gull Tones*", "LOST CAT\nMOCHI*\n(very orange)", "BIKE TUNE-UPS\n$10 SAT", "OPEN MIC\nTHURSDAY", "ROOM FOR RENT\nask at the deli", "SKATE JAM\nMill Square\nSUN 2PM", "FERRY\nTIMES\nposted inside", "YARD SALE\nLarkspur Ct"]
++const POSTERS := ["BAND NIGHT\nFRI 9PM\nThe Gull Tones*", "LOST CAT\nMOCHI*\n(very orange)", "BIKE TUNE-UPS\n$10 SAT", "OPEN MIC\nTHURSDAY", "ROOM FOR RENT\nask at the deli", "SKATE JAM\nMill Square\nSUN 2PM", "FERRY\nTIMES\nposted inside", "YARD SALE\nLarkspur Ct",
++	# v6: a few dry, grounded jokes (the town has a sense of humour; all made up)
++	"FOUND: ONE SHOE\nif it's yours\nyou know", "FREE COUCH\nslightly haunted\nask for Theo*", "QUIET PLEASE\ngulls nesting\n(they will win)", "LOST: MY\nWILL TO STUDY\nreward: snacks", "DOG WALKER\nWANTED\nmust tolerate Biscuit*"]
+ 
+ ## v5: lived-in paper on the walls (readable, made-up, friendly)
+ func _poster(p: Vector3, fwd: Vector3, parent: Node3D, text := "") -> void:
+--- a/shaders/town_sky.gdshader
++++ b/shaders/town_sky.gdshader
+@@ -1,5 +1,7 @@
+-// Harbor End sky (v5): gradient + sun/moon + soft drifting clouds + stars.
+-// Original shader written for this project.
++// Harbor End sky (v6 art direction, original): gradient + sun/moon + big soft
++// "storybook" cumulus (lit tops, shaded bellies, warm rims at golden hour),
++// a thin warm haze band on the horizon, and stars at night.
++// Heavy work runs only in the half-resolution pass.
+ shader_type sky;
+ render_mode use_half_res_pass;
+ 
+@@ -8,7 +10,8 @@
+ uniform vec3 ground_color : source_color = vec3(0.3, 0.32, 0.36);
+ uniform vec3 sun_tint : source_color = vec3(1.0, 0.95, 0.85);
+ uniform float night = 0.0;
+-uniform float cloud_cover = 0.45;
++uniform float warm = 0.0;              // 0 midday .. 1 golden hour / sunset (from ArtDirection moods)
++uniform float cloud_cover = 0.52;
+ uniform float cloud_time = 0.0;
+ 
+ float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+@@ -19,19 +22,17 @@
+ }
+ float fbm(vec2 p) {
+ 	float v = 0.0; float a = 0.5;
+-	for (int i = 0; i < 4; i++) { v += a * vnoise(p); p = p * 2.03 + vec2(1.7, 9.2); a *= 0.5; }
++	for (int i = 0; i < 5; i++) { v += a * vnoise(p); p = p * 2.03 + vec2(1.7, 9.2); a *= 0.5; }
+ 	return v;
+ }
+ 
+ void sky() {
+-	// heavy work (clouds/stars) only in the half-resolution pass; the full-res
+-	// pass just upsamples it and redraws the crisp sun disc
+ 	if (!AT_HALF_RES_PASS && !AT_CUBEMAP_PASS) {
+ 		vec3 c0 = HALF_RES_COLOR.rgb;
+ 		if (LIGHT0_ENABLED) {
+ 			float sd0 = max(dot(EYEDIR, LIGHT0_DIRECTION), 0.0);
+ 			float disc0 = smoothstep(mix(0.9994, 0.99975, night), mix(0.9997, 0.9999, night), sd0);
+-			c0 = mix(c0, sun_tint * mix(6.0, 1.6, night), disc0);
++			c0 = mix(c0, sun_tint * mix(6.0, 1.6, night), disc0 * HALF_RES_COLOR.a);
+ 		}
+ 		COLOR = c0;
+ 	} else {
+@@ -39,32 +40,50 @@
+ 	float h = d.y;
+ 	vec3 col;
+ 	if (h >= 0.0) {
+-		col = mix(horizon_color, top_color, pow(clamp(h, 0.0, 1.0), 0.45));
++		col = mix(horizon_color, top_color, pow(clamp(h, 0.0, 1.0), 0.5));
++		// warm haze band hugging the horizon (painterly depth, stronger at golden hour)
++		float band = exp(-h * 14.0);
++		col = mix(col, mix(horizon_color, vec3(1.0, 0.86, 0.7), 0.35 + 0.4 * warm), band * (0.25 + 0.3 * warm) * (1.0 - night));
+ 	} else {
+ 		col = mix(horizon_color, ground_color, clamp(-h * 5.0, 0.0, 1.0));
+ 	}
+ 	vec3 sd = LIGHT0_DIRECTION;
+ 	float sdot = max(dot(d, sd), 0.0);
+ 	if (LIGHT0_ENABLED) {
+-		// broad glow + crisp disc (sun by day, small pale moon at night)
+-		col += sun_tint * pow(sdot, mix(6.0, 60.0, night)) * mix(0.35, 0.08, night);
++		// wide soft halo + tighter glow around the sun (bigger + warmer when low)
++		col += sun_tint * pow(sdot, mix(5.0, 60.0, night)) * mix(0.32 + 0.25 * warm, 0.08, night);
++		col += sun_tint * pow(sdot, 48.0) * 0.35 * (1.0 - night);
+ 		float disc = smoothstep(mix(0.9994, 0.99975, night), mix(0.9997, 0.9999, night), sdot);
+ 		col = mix(col, sun_tint * mix(6.0, 1.6, night), disc);
+ 	}
++	float vis = 1.0;
+ 	if (!AT_CUBEMAP_PASS && h > 0.0) {
+-		vec2 uv = d.xz / (h + 0.12);
+-		float c = fbm(uv * 1.3 + vec2(cloud_time * 0.01, cloud_time * 0.004));
+-		float cov = smoothstep(1.0 - cloud_cover, 1.0 - cloud_cover + 0.35, c);
+-		float lit = 0.75 + 0.35 * pow(sdot, 4.0);
+-		vec3 cloud_col = mix(vec3(1.0, 0.98, 0.95) * lit, horizon_color * 0.55 + vec3(0.06, 0.05, 0.1), night);
+-		col = mix(col, cloud_col, cov * smoothstep(0.0, 0.18, h) * 0.85);
+-		// stars, hidden behind clouds
++		vec2 uv = d.xz / (h + 0.1);
++		vec2 drift = vec2(cloud_time * 0.008, cloud_time * 0.003);
++		float c = fbm(uv * 0.55 + drift);
++		// big cumulus shapes: sharpen the noise into puffs
++		float cov = smoothstep(1.0 - cloud_cover, 1.0 - cloud_cover + 0.12, c);
++		// fake self-shadow: sample a little toward the sun; denser there = shaded belly
++		vec2 to_sun = normalize(sd.xz + vec2(0.0001)) * 0.12;
++		float c2 = fbm(uv * 0.55 + drift + to_sun);
++		float shade = clamp((c2 - c) * 4.0 + 0.55, 0.0, 1.0);
++		vec3 lit_col = mix(vec3(1.0, 0.99, 0.97), mix(vec3(1.0, 0.82, 0.62), sun_tint, 0.5), warm * 0.8);
++		vec3 belly = mix(mix(top_color, vec3(0.62, 0.66, 0.78), 0.6), vec3(0.72, 0.5, 0.58), warm * 0.6);
++		vec3 cloud_col = mix(belly, lit_col, shade);
++		// silver lining toward the sun
++		float edge = cov * (1.0 - cov) * 4.0;
++		cloud_col += sun_tint * edge * pow(sdot, 3.0) * (0.35 + 0.5 * warm);
++		cloud_col = mix(cloud_col, horizon_color * 0.5 + vec3(0.05, 0.05, 0.1), night);
++		float a = cov * smoothstep(0.0, 0.16, h) * 0.92;
++		col = mix(col, cloud_col, a);
++		vis = 1.0 - a;
+ 		if (night > 0.01) {
+ 			vec2 sp = floor(d.xz / (h + 0.4) * 260.0);
+-			float s = step(0.9975, hash(sp)) * night * (1.0 - cov) * smoothstep(0.05, 0.3, h);
++			float s = step(0.9975, hash(sp)) * smoothstep(0.55, 0.95, night) * (1.0 - cov) * smoothstep(0.05, 0.3, h);
+ 			col += vec3(s * 1.5);
+ 		}
+ 	}
+ 	COLOR = col;
++	ALPHA = vis;    // full-res pass hides the sun disc behind clouds
+ 	}
+ }
+--- a/shaders/town_surface.gdshader
++++ b/shaders/town_surface.gdshader
+@@ -14,8 +14,21 @@
+ uniform float normal_strength = 0.8;
+ uniform float roughness_mul = 1.0;     // DayNight lowers this at night on asphalt (wet look)
+ uniform float rim_amount = 0.0;
++// v6 art direction: break up tiling with a large, soft tone variation (like
++// sun-fade and weathering on real walls), and a slight warm/cool split by
++// facing (up-facing surfaces sun-bleached, down-facing a touch cooler).
++uniform float macro_var = 0.14;
++uniform float macro_m = 23.0;          // metres per macro blotch
++uniform float face_tone = 0.05;
+ 
+ varying vec3 p_proj;
++
++float h21(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
++float vn(vec2 p) {
++	vec2 i = floor(p); vec2 f = fract(p);
++	f = f * f * (3.0 - 2.0 * f);
++	return mix(mix(h21(i), h21(i + vec2(1, 0)), f.x), mix(h21(i + vec2(0, 1)), h21(i + vec2(1, 1)), f.x), f.y);
++}
+ varying vec3 n_proj;
+ 
+ void vertex() {
+@@ -42,6 +55,15 @@
+ 	}
+ 	uv /= tile_m;
+ 	vec3 alb = texture(albedo_tex, uv).rgb * tint.rgb;
++	if (macro_var > 0.0 && !local_space) {
++		// two octaves of soft value noise in metres: big weathering blotches
++		vec2 mp = uv * tile_m / macro_m;
++		float v = (vn(mp) * 0.65 + vn(mp * 2.7 + 13.1) * 0.35) * 2.0 - 1.0;
++		alb *= 1.0 + macro_var * v;
++		alb = mix(alb, alb * vec3(1.04, 1.0, 0.94), macro_var * max(v, 0.0));   // faded patches go warm
++	}
++	alb *= 1.0 + face_tone * n_proj.y;
++	alb = mix(alb, alb * vec3(0.97, 0.99, 1.04), face_tone * max(-n_proj.y, 0.0) * 4.0);
+ 	if (use_vertex_color) {
+ 		alb *= COLOR.rgb;
+ 	}
+--- a/tests/run_checks.sh
++++ b/tests/run_checks.sh
+@@ -9,4 +9,5 @@
+ echo "$out" | grep -E "SMOKE|FAIL" || true
+ echo "$out" | grep -q "SMOKE OK" || { echo "SMOKE FAILED"; exit 1; }
+ $GODOT --headless --path . --quit-after 300 res://scenes/intro.tscn
++python3 tools/scale_audit.py   # v6: real-world scale spec (scripts/art_direction.gd)
+ echo "ALL CHECKS PASSED"

@@ -1,0 +1,367 @@
+{
+ "move_forward": {
+  "label": "Move forward",
+  "keyboard": [
+   "kbd_w"
+  ],
+  "xbox": "pad_ls_move",
+  "playstation": "pad_ls_move",
+  "touch": "touch_stick",
+  "status": "existing"
+ },
+ "move_back": {
+  "label": "Move back",
+  "keyboard": [
+   "kbd_s"
+  ],
+  "xbox": "pad_ls_move",
+  "playstation": "pad_ls_move",
+  "touch": "touch_stick",
+  "status": "existing"
+ },
+ "move_left": {
+  "label": "Move left",
+  "keyboard": [
+   "kbd_a"
+  ],
+  "xbox": "pad_ls_move",
+  "playstation": "pad_ls_move",
+  "touch": "touch_stick",
+  "status": "existing"
+ },
+ "move_right": {
+  "label": "Move right",
+  "keyboard": [
+   "kbd_d"
+  ],
+  "xbox": "pad_ls_move",
+  "playstation": "pad_ls_move",
+  "touch": "touch_stick",
+  "status": "existing"
+ },
+ "cam_up": {
+  "label": "Look up",
+  "keyboard": [
+   "kbd_up"
+  ],
+  "xbox": "pad_rs_look",
+  "playstation": "pad_rs_look",
+  "touch": "touch_drag",
+  "status": "existing"
+ },
+ "cam_down": {
+  "label": "Look down",
+  "keyboard": [
+   "kbd_down"
+  ],
+  "xbox": "pad_rs_look",
+  "playstation": "pad_rs_look",
+  "touch": "touch_drag",
+  "status": "existing"
+ },
+ "cam_left": {
+  "label": "Look left",
+  "keyboard": [
+   "kbd_left"
+  ],
+  "xbox": "pad_rs_look",
+  "playstation": "pad_rs_look",
+  "touch": "touch_drag",
+  "status": "existing"
+ },
+ "cam_right": {
+  "label": "Look right",
+  "keyboard": [
+   "kbd_right"
+  ],
+  "xbox": "pad_rs_look",
+  "playstation": "pad_rs_look",
+  "touch": "touch_drag",
+  "status": "existing"
+ },
+ "run": {
+  "label": "Run (hold)",
+  "keyboard": [
+   "kbd_shift"
+  ],
+  "xbox": "xbox_rb",
+  "playstation": "ps_r1",
+  "touch": "touch_stick_sprint",
+  "status": "existing"
+ },
+ "sprint": {
+  "label": "Sprint (double-tap run)",
+  "keyboard": [
+   "badge_double",
+   "kbd_shift"
+  ],
+  "xbox": "xbox_rb",
+  "playstation": "ps_r1",
+  "touch": "touch_stick_sprint",
+  "status": "existing (behaviour)"
+ },
+ "jump": {
+  "label": "Jump \u00b7 climb",
+  "keyboard": [
+   "kbd_space"
+  ],
+  "xbox": "xbox_a",
+  "playstation": "ps_cross",
+  "touch": "touch_swipe_up",
+  "status": "existing"
+ },
+ "interact": {
+  "label": "Talk \u00b7 use \u00b7 pick up \u00b7 sit \u00b7 door \u00b7 Dive",
+  "keyboard": [
+   "kbd_e"
+  ],
+  "xbox": "xbox_x",
+  "playstation": "ps_square",
+  "touch": "touch_tap",
+  "status": "existing"
+ },
+ "punch": {
+  "label": "Punch",
+  "keyboard": [
+   "kbd_f",
+   "mouse_left"
+  ],
+  "xbox": "xbox_y",
+  "playstation": "ps_triangle",
+  "touch": "",
+  "status": "existing"
+ },
+ "board": {
+  "label": "Board on / off",
+  "keyboard": [
+   "kbd_q"
+  ],
+  "xbox": "xbox_b",
+  "playstation": "ps_circle",
+  "touch": "touch_tap",
+  "status": "existing"
+ },
+ "drop_board": {
+  "label": "Put the board down",
+  "keyboard": [
+   "kbd_g"
+  ],
+  "xbox": "pad_dpad_left",
+  "playstation": "pad_dpad_left",
+  "touch": "touch_hold",
+  "status": "existing"
+ },
+ "manual": {
+  "label": "Manual",
+  "keyboard": [
+   "kbd_ctrl"
+  ],
+  "xbox": "pad_ls_click",
+  "playstation": "pad_ls_click",
+  "touch": "",
+  "status": "existing"
+ },
+ "low_cam": {
+  "label": "Low street cam",
+  "keyboard": [
+   "kbd_c"
+  ],
+  "xbox": "pad_rs_click",
+  "playstation": "pad_rs_click",
+  "touch": "touch_swipe_down",
+  "status": "existing"
+ },
+ "route_view": {
+  "label": "HarborNet route view",
+  "keyboard": [
+   "kbd_v"
+  ],
+  "xbox": "pad_dpad_up",
+  "playstation": "pad_dpad_up",
+  "touch": "touch_hold",
+  "status": "existing"
+ },
+ "map": {
+  "label": "Town map",
+  "keyboard": [
+   "kbd_m"
+  ],
+  "xbox": "pad_dpad_down",
+  "playstation": "pad_dpad_down",
+  "touch": "touch_tap",
+  "status": "existing"
+ },
+ "gestures": {
+  "label": "Gestures",
+  "keyboard": [
+   "kbd_r"
+  ],
+  "xbox": "pad_dpad_right",
+  "playstation": "pad_dpad_right",
+  "touch": "touch_tap",
+  "status": "proposed (pad, touch)"
+ },
+ "planner": {
+  "label": "Day planner",
+  "keyboard": [
+   "kbd_j"
+  ],
+  "xbox": "",
+  "playstation": "",
+  "touch": "",
+  "status": "existing (day_one.gd)"
+ },
+ "marker": {
+  "label": "Soft marker",
+  "keyboard": [
+   "kbd_b"
+  ],
+  "xbox": "",
+  "playstation": "",
+  "touch": "",
+  "status": "existing (day_one.gd)"
+ },
+ "photo": {
+  "label": "Photo mode",
+  "keyboard": [
+   "kbd_p"
+  ],
+  "xbox": "",
+  "playstation": "",
+  "touch": "",
+  "status": "hardcoded key"
+ },
+ "help": {
+  "label": "Pause \u00b7 controls",
+  "keyboard": [
+   "kbd_f1",
+   "kbd_esc"
+  ],
+  "xbox": "xbox_menu",
+  "playstation": "ps_options",
+  "touch": "",
+  "status": "existing"
+ },
+ "save": {
+  "label": "Quick save",
+  "keyboard": [
+   "kbd_f5"
+  ],
+  "xbox": "xbox_view",
+  "playstation": "ps_create",
+  "touch": "",
+  "status": "existing"
+ },
+ "load": {
+  "label": "Quick load",
+  "keyboard": [
+   "kbd_f9"
+  ],
+  "xbox": "",
+  "playstation": "",
+  "touch": "",
+  "status": "existing"
+ },
+ "skip_hour": {
+  "label": "Skip an hour (dev)",
+  "keyboard": [
+   "kbd_t"
+  ],
+  "xbox": "xbox_lb",
+  "playstation": "ps_l1",
+  "touch": "",
+  "status": "dev-hidden"
+ },
+ "slower": {
+  "label": "Slower time (dev)",
+  "keyboard": [
+   "kbd_bracketleft"
+  ],
+  "xbox": "",
+  "playstation": "",
+  "touch": "",
+  "status": "dev-hidden"
+ },
+ "faster": {
+  "label": "Faster time (dev)",
+  "keyboard": [
+   "kbd_bracketright"
+  ],
+  "xbox": "",
+  "playstation": "",
+  "touch": "",
+  "status": "dev-hidden"
+ },
+ "new_game": {
+  "label": "New game (dev)",
+  "keyboard": [
+   "kbd_f8"
+  ],
+  "xbox": "",
+  "playstation": "",
+  "touch": "",
+  "status": "dev-hidden"
+ },
+ "quality": {
+  "label": "Quality (dev)",
+  "keyboard": [
+   "kbd_f2"
+  ],
+  "xbox": "",
+  "playstation": "",
+  "touch": "",
+  "status": "dev-hidden"
+ },
+ "dive_attack": {
+  "label": "Dive: attack (heavy: with Shift)",
+  "keyboard": [
+   "kbd_f",
+   "mouse_left"
+  ],
+  "xbox": "xbox_y",
+  "playstation": "ps_triangle",
+  "touch": "touch_tap",
+  "status": "hardcoded key; pad proposed"
+ },
+ "dive_parry": {
+  "label": "Dive: parry",
+  "keyboard": [
+   "kbd_c",
+   "mouse_right"
+  ],
+  "xbox": "xbox_lb",
+  "playstation": "ps_l1",
+  "touch": "touch_hold",
+  "status": "hardcoded key; pad proposed"
+ },
+ "dive_dodge": {
+  "label": "Dive: dodge",
+  "keyboard": [
+   "kbd_space"
+  ],
+  "xbox": "xbox_a",
+  "playstation": "ps_cross",
+  "touch": "touch_swipe_up",
+  "status": "hardcoded key; pad proposed"
+ },
+ "dive_rise": {
+  "label": "Dive: rise",
+  "keyboard": [
+   "kbd_r"
+  ],
+  "xbox": "pad_dpad_right",
+  "playstation": "pad_dpad_right",
+  "touch": "",
+  "status": "hardcoded key; pad proposed"
+ },
+ "choice_pick": {
+  "label": "Choose an answer",
+  "keyboard": [
+   "kbd_1"
+  ],
+  "xbox": "xbox_a",
+  "playstation": "ps_cross",
+  "touch": "touch_tap",
+  "status": "hardcoded key"
+ }
+}

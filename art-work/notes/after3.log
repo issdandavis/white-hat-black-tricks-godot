@@ -1,0 +1,26 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+INFILL {"alley":10,"back":48,"bikes":62,"cars":21,"corner":3,"mural":12,"parking":8,"shops":44} rejected: {"bounds":739,"placed":240,"rules":1487,"slope":207,"solid":2886}
+saved /workspace/college-hacker-game/godot_slice/../screenshots-art/01_after_cafe_row_morning.png
+saved /workspace/college-hacker-game/godot_slice/../screenshots-art/02_after_front_st_west_midday.png
+saved /workspace/college-hacker-game/godot_slice/../screenshots-art/03_after_mill_square_afternoon.png
+saved /workspace/college-hacker-game/godot_slice/../screenshots-art/04_after_hill_stairs_scale.png
+saved /workspace/college-hacker-game/godot_slice/../screenshots-art/05_after_cast_scale_lineup.png
+saved /workspace/college-hacker-game/godot_slice/../screenshots-art/06_after_shore_dr_sunset.png
+saved /workspace/college-hacker-game/godot_slice/../screenshots-art/07_after_downtown_night.png
+saved /workspace/college-hacker-game/godot_slice/../screenshots-art/08_after_town_aerial_midday.png
+saved /workspace/college-hacker-game/godot_slice/../screenshots-art/09_after_golden_hour_front_st.png
+saved /workspace/college-hacker-game/godot_slice/../screenshots-art/10_after_golden_hour_mill_st.png
+ERROR: 5 shaders of type SceneForwardClusteredShaderRD were never freed
+   at: ~ShaderRD (servers/rendering/renderer_rd/shader_rd.cpp:1236)
+WARNING: 343 RIDs of type "UniformBuffer" were leaked.
+   at: _free_rids (servers/rendering/rendering_device.cpp:8686)
+WARNING: 354 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 343 RID allocations of type 'N10RendererRD15MaterialStorage8MaterialE' were leaked at exit.
+ERROR: 5 RID allocations of type 'N10RendererRD15MaterialStorage6ShaderE' were leaked at exit.
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools12BucketMediumE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)

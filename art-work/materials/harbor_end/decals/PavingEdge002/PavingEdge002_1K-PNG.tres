@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" load_steps=5 format=3 uid="acg_8nmbhiva"]
+
+[ext_resource type="Texture2D" uid="uid://acg_0edwr54k" id="Color" path="./PavingEdge002_1K-PNG_Color.png"]
+[ext_resource type="Texture2D" uid="uid://acg_m5e63opn" id="Displacement" path="./PavingEdge002_1K-PNG_Displacement.png"]
+[ext_resource type="Texture2D" uid="uid://acg_9po6d40m" id="Roughness" path="./PavingEdge002_1K-PNG_Roughness.png"]
+[ext_resource type="Texture2D" uid="uid://acg_pyl2m8v4" id="NormalGL" path="./PavingEdge002_1K-PNG_NormalGL.png"]
+[resource]
+albedo_texture = ExtResource("Color")
+roughness_texture = ExtResource("Roughness")
+roughness_texture_channel = 4
+normal_texture = ExtResource("NormalGL")
+normal_enabled = true
+heightmap_texture = ExtResource("Displacement")
+heightmap_scale = 1.0
+heightmap_enabled = true
