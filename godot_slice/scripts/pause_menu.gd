@@ -174,18 +174,17 @@ func _line(key: String, value: String, tint := PAPER) -> void:
 
 func _today(st: GameState) -> void:
 	needs.set_values(st)
-	var task := []
-	if main.day_one.active():
-		task = main.day_one.hud_lines()
-	elif main.day_two.active():
-		task = main.day_two.hud_lines()
-	if not task.is_empty():
-		_section(task[0])
-		_label(rows, task[1], 21, PAPER, true)
+	var brief := preload("res://scripts/campus_today.gd").snapshot(main)
+	var task: Array = brief.task
+	_section("CampusOS   /   " + task[0])
+	_label(rows, task[1], 21, PAPER, true)
+	if brief.tip != "":
+		_label(rows, brief.tip, 19, GOLD, true)
+	if task[2] != "":
 		_label(rows, task[2], 18, MUTED, true)
-	else:
-		_section("Getting settled")
-		_label(rows, "Unpack the boxes in your room above the laundry. Meet Theo on the landing and catch Mara at the cafe.", 21, PAPER, true)
+	if brief.last != "":
+		_section("Latest notice")
+		_label(rows, brief.last, 18, MUTED, true)
 	_section("Around town")
 	_line("Skateboard", "Board up, push forward, then jump to ollie. Hold Manual to balance.")
 	_line("Getting home", "Last bus at 23:45. Sleep in your room to save the day.")

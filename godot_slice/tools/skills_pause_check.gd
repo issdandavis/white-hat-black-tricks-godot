@@ -18,7 +18,29 @@ func _frames(count := 3) -> void:
 	for i in count:
 		await process_frame
 
+const Today := preload("res://scripts/campus_today.gd")
+
+func _today_checks() -> void:
+	var st := GameState.new()
+	check(Today.suggestion(st) == "", "no warning on fresh profile")
+	Needs.set_need(st, "fun", 5)
+	check(Today.suggestion(st).begins_with("Bored"), "fun")
+	Needs.set_need(st, "social", 5)
+	check(Today.suggestion(st).begins_with("Lonely"), "social")
+	Needs.set_need(st, "hunger", 13)
+	st.money = 5
+	check(Today.suggestion(st).contains("snack machine"), "smallest sufficient snack")
+	Needs.set_need(st, "hunger", 12)
+	check(Today.suggestion(st).contains("Bakery"), "roll clears warning")
+	st.money = 2
+	check(Today.suggestion(st).contains("snack machine"), "affordable partial refill")
+	st.money = 0
+	check(Today.suggestion(st).contains("Save $2"), "no unaffordable purchase")
+	Needs.set_need(st, "energy", 19)
+	check(Today.suggestion(st).begins_with("Tired"), "energy takes priority")
+
 func _unit() -> void:
+	_today_checks()
 	var st := GameState.new()
 	GameState.save_path = path
 	MacroSkills.record(st, "workshop", 7)
@@ -76,6 +98,14 @@ func _run() -> void:
 		quit(1)
 		return
 	var st: GameState = m.state
+	var pc: CampusTerminal = m.terminal
+	if "--check-campus" in OS.get_cmdline_user_args():
+		pc.run_command("status")
+		for i in 300:
+			if pc.output.get_parsed_text().contains("CampusOS online · service=campusos"):
+				break
+			await process_frame
+		check(pc.output.get_parsed_text().contains("CampusOS online · service=campusos"), "CampusOS health over HTTP")
 	var today: int = m.clock.day
 	var menu: PauseMenu = m.touch.menu_root
 	check(not m.hud_clock.visible and not m.hud_where.visible and not m.needs_hud.is_visible_in_tree(), "no passive HUD stats")
@@ -142,6 +172,23 @@ func _run() -> void:
 	st.flags.class_scores["python"] = {"right": 2, "total": 3, "passed": true, "day": today}
 	await _pause(false)
 	check(paused and menu.is_visible_in_tree() and m.needs_hud.is_visible_in_tree(), "keyboard opens Today with needs")
+	var saved_flags := st.flags.duplicate(true)
+	var cash := st.money
+	Needs.set_need(st, "hunger", 7)
+	st.money = 3
+	m.toast("[b]Ticket[/b]")
+	var before := JSON.stringify(st.flags)
+	menu.select("Today")
+	var brief := Today.snapshot(m)
+	pc.run_command("today")
+	var screen := pc.output.get_parsed_text()
+	var today_labels := menu.rows.find_children("*", "Label", true, false)
+	for value in [brief.task[1], brief.tip, brief.last]:
+		check(value != "" and screen.contains(value) and today_labels.any(func(l): return l.text == value), "shared Today line " + str(value))
+	check(screen.contains("[b]Ticket[/b]") and screen.contains("Bakery"), "literal notice and live budget")
+	check(JSON.stringify(st.flags) == before and st.money == 3, "reading Today leaves progress untouched")
+	st.flags = saved_flags
+	st.money = cash
 	var stopped_at := SimTime.ms
 	for tab in PauseMenu.PAGES:
 		menu.nav[tab].pressed.emit()

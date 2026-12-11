@@ -160,7 +160,20 @@ func _on_command(raw: String) -> void:
 	_println("[color=#ffd84a]jules@harbor:~$[/color] " + cmd)
 	var parts := cmd.split(" ", false)
 	match parts[0].to_lower():
+		"today":
+			if not host:
+				_println("Open your student profile first.")
+				return
+			var brief := preload("res://scripts/campus_today.gd").snapshot(host)
+			# Journal entries and control hints may contain literal brackets.
+			output.push_color(Color("#79E3D2"))
+			output.add_text(str(brief.task[0]) + "\n")
+			output.pop()
+			for line in [brief.task[1], brief.tip, brief.task[2], brief.last]:
+				if line != "":
+					output.add_text(str(line) + "\n")
 		"help":
+			_println("  [b]today[/b]     current goal, needs and latest notice (works offline)")
 			_println("  [b]status[/b]    is CampusOS (the Python backend) running?")
 			_println("  [b]mail[/b]      read Prof. Ada*'s lab brief")
 			_println("  [b]lab[/b]       open the Intro to Python lab: 'The last bus runs empty?'")
