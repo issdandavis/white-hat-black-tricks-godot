@@ -111,3 +111,7 @@ web-export-prev-*/
 *.wasm
 *.tgz
 **/pass1_snapshot/
+
+# Dec 11, 2026: handover — game audio and status screenshots are needed to run and review the slice
+!godot_slice/audio/*.wav
+!godot_slice/renders/
