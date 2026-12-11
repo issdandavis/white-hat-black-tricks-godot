@@ -1,0 +1,141 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://world_build/world_build_chunk.gd" id="1_wb"]
+
+[ext_resource type="Script" path="res://world_build/world_build_multimesh.gd" id="2_wb"]
+
+[sub_resource type="PlaneMesh" id="wb_1"]
+size = Vector2(36, 36)
+
+[sub_resource type="StandardMaterial3D" id="wb_2"]
+albedo_color = Color(0.294118, 0.247059, 0.360784, 1)
+
+[sub_resource type="PlaneMesh" id="wb_3"]
+size = Vector2(30, 30)
+
+[sub_resource type="StandardMaterial3D" id="wb_4"]
+albedo_color = Color(1, 0.541176, 0.396078, 1)
+
+[sub_resource type="Curve3D" id="wb_5"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 60, 0.05, 20, 0, 0, 0, 0, 0, 0, 40, 0.05, 20),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[sub_resource type="BoxMesh" id="wb_6"]
+size = Vector3(20, 0.04, 3)
+
+[sub_resource type="StandardMaterial3D" id="wb_7"]
+albedo_color = Color(1, 0.239216, 0.419608, 1)
+
+[sub_resource type="Curve3D" id="wb_8"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 60, 0.05, 20, 0, 0, 0, 0, 0, 0, 60, 0.05, 40),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[sub_resource type="BoxMesh" id="wb_9"]
+size = Vector3(1.5, 4, 1.5)
+
+[sub_resource type="MultiMesh" id="wb_10"]
+transform_format = 1
+mesh = SubResource("wb_9")
+instance_count = 18
+buffer = PackedFloat32Array(1, 0, 0, 47, 0, 1, 0, 2, 0, 0, 1, 7, 1, 0, 0, 53, 0, 1, 0, 2, 0, 0, 1, 7, 1, 0, 0, 47, 0, 1, 0, 2, 0, 0, 1, 13, 1, 0, 0, 53, 0, 1, 0, 2, 0, 0, 1, 13, 1, 0, 0, 68, 0, 1, 0, 0.5, 0, 0, 1, 8, 1, 0, 0, 70, 0, 1, 0, 0.5, 0, 0, 1, 8, 1, 0, 0, 72, 0, 1, 0, 0.5, 0, 0, 1, 8, 1, 0, 0, 69, 0, 1, 0, 0.5, 0, 0, 1, 11, 1, 0, 0, 71, 0, 1, 0, 0.5, 0, 0, 1, 11, 1, 0, 0, 47, 0, 1, 0, 2, 0, 0, 1, 27, 1, 0, 0, 53, 0, 1, 0, 2, 0, 0, 1, 27, 1, 0, 0, 47, 0, 1, 0, 2, 0, 0, 1, 33, 1, 0, 0, 53, 0, 1, 0, 2, 0, 0, 1, 33, 1, 0, 0, 68, 0, 1, 0, 0.5, 0, 0, 1, 28, 1, 0, 0, 70, 0, 1, 0, 0.5, 0, 0, 1, 28, 1, 0, 0, 72, 0, 1, 0, 0.5, 0, 0, 1, 28, 1, 0, 0, 69, 0, 1, 0, 0.5, 0, 0, 1, 31, 1, 0, 0, 71, 0, 1, 0, 0.5, 0, 0, 1, 31)
+
+[sub_resource type="StandardMaterial3D" id="wb_11"]
+albedo_color = Color(0.690196, 0.490196, 0.282353, 1)
+
+[node name="WB_r1_0" type="Node3D"]
+script = ExtResource("1_wb")
+metadata/wb_region = "r1_0"
+metadata/wb_ops_hash = "5ae237d62b2f0dd4cd2c73a013be9f9e66e7d015ca783143dedac8bcdbb5a56a"
+metadata/wb_head_seq = 24
+
+[node name="Zones" type="Node3D" parent="."]
+
+[node name="Paths" type="Node3D" parent="."]
+
+[node name="Entities" type="Node3D" parent="."]
+
+[node name="MultiMeshes" type="Node3D" parent="."]
+
+[node name="NPCSpawns" type="Node3D" parent="."]
+
+[node name="dw_f1_r05_floor" type="MeshInstance3D" parent="Zones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 0.01, 20)
+mesh = SubResource("wb_1")
+material_override = SubResource("wb_2")
+visibility_range_begin = 0
+visibility_range_end = 500
+visibility_range_end_margin = 50
+visibility_range_fade_mode = 0
+metadata/wb_zone = "dive_floor"
+
+[node name="dw_f1_r05_zone" type="MeshInstance3D" parent="Zones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 0.012, 20)
+mesh = SubResource("wb_3")
+material_override = SubResource("wb_4")
+visibility_range_begin = 0
+visibility_range_end = 500
+visibility_range_end_margin = 50
+visibility_range_fade_mode = 0
+metadata/wb_zone = "dive_arena"
+
+[node name="dw_f1_r05_p0" type="Path3D" parent="Paths"]
+curve = SubResource("wb_5")
+metadata/wb_kind = "dive_hidden"
+metadata/wb_width = 3
+
+[node name="seg0" type="MeshInstance3D" parent="Paths/dw_f1_r05_p0"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 50, 0.03, 20)
+mesh = SubResource("wb_6")
+material_override = SubResource("wb_7")
+visibility_range_begin = 0
+visibility_range_end = 300
+visibility_range_end_margin = 30
+visibility_range_fade_mode = 0
+
+[node name="dw_f1_r05_p1" type="Path3D" parent="Paths"]
+curve = SubResource("wb_8")
+metadata/wb_kind = "dive_path"
+metadata/wb_width = 3
+
+[node name="seg0" type="MeshInstance3D" parent="Paths/dw_f1_r05_p1"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 60, 0.03, 30)
+mesh = SubResource("wb_6")
+material_override = SubResource("wb_7")
+visibility_range_begin = 0
+visibility_range_end = 300
+visibility_range_end_margin = 30
+visibility_range_fade_mode = 0
+
+[node name="mm_builtin_crate" type="MultiMeshInstance3D" parent="MultiMeshes"]
+script = ExtResource("2_wb")
+multimesh = SubResource("wb_10")
+instance_xforms = PackedFloat32Array(1, 0, 0, 0, 1, 0, 0, 0, 1, 47, 2, 7, 1, 0, 0, 0, 1, 0, 0, 0, 1, 53, 2, 7, 1, 0, 0, 0, 1, 0, 0, 0, 1, 47, 2, 13, 1, 0, 0, 0, 1, 0, 0, 0, 1, 53, 2, 13, 1, 0, 0, 0, 1, 0, 0, 0, 1, 68, 0.5, 8, 1, 0, 0, 0, 1, 0, 0, 0, 1, 70, 0.5, 8, 1, 0, 0, 0, 1, 0, 0, 0, 1, 72, 0.5, 8, 1, 0, 0, 0, 1, 0, 0, 0, 1, 69, 0.5, 11, 1, 0, 0, 0, 1, 0, 0, 0, 1, 71, 0.5, 11, 1, 0, 0, 0, 1, 0, 0, 0, 1, 47, 2, 27, 1, 0, 0, 0, 1, 0, 0, 0, 1, 53, 2, 27, 1, 0, 0, 0, 1, 0, 0, 0, 1, 47, 2, 33, 1, 0, 0, 0, 1, 0, 0, 0, 1, 53, 2, 33, 1, 0, 0, 0, 1, 0, 0, 0, 1, 68, 0.5, 28, 1, 0, 0, 0, 1, 0, 0, 0, 1, 70, 0.5, 28, 1, 0, 0, 0, 1, 0, 0, 0, 1, 72, 0.5, 28, 1, 0, 0, 0, 1, 0, 0, 0, 1, 69, 0.5, 31, 1, 0, 0, 0, 1, 0, 0, 0, 1, 71, 0.5, 31)
+material_override = SubResource("wb_11")
+visibility_range_begin = 0
+visibility_range_end = 150
+visibility_range_end_margin = 20
+visibility_range_fade_mode = 0
+metadata/wb_asset = "builtin:crate"
+metadata/wb_count = 18
+metadata/wb_vis_begin = 0
+metadata/wb_vis_end = 150
+metadata/wb_vis_end_margin = 20
+metadata/wb_vis_fade_mode = 0
+
+[node name="dw_f1_r05_n0" type="Marker3D" parent="NPCSpawns" groups=["wb_npc_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70, 0, 15.5)
+metadata/wb_archetype = "dive_mob.backpack-mimic"
+metadata/wb_count = 4
+metadata/wb_tags = "dive,room:f1-r05,arch:mob_arena"
+
+[node name="dw_f1_r05_n1" type="Marker3D" parent="NPCSpawns" groups=["wb_npc_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 0, 24.5)
+metadata/wb_archetype = "dive_mob.projector-wraith"
+metadata/wb_count = 2
+metadata/wb_tags = "dive,room:f1-r05,arch:mob_arena"

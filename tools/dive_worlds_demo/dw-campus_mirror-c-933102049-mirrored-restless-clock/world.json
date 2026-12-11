@@ -1,0 +1,2229 @@
+{
+ "schema": "dive_worlds/1",
+ "generator": "1.0.0",
+ "id": "dw-campus_mirror-c-933102049-mirrored-restless-clock",
+ "name": "Glitch Commons",
+ "seed": 933102049,
+ "rank": "C",
+ "theme": "campus_mirror",
+ "theme_label": "Corrupted Campus Mirror",
+ "tone": "Inverted Harbor",
+ "blurb": "Harbor State College reflected wrong: the quad is upside down, the library hums, the bell tower counts backwards.",
+ "keywords": {
+  "keywords": [
+   "mirrored",
+   "restless",
+   "clock"
+  ],
+  "slots": [
+   {
+    "slot": 1,
+    "word": "mirrored",
+    "known": true,
+    "mapped_to": "mirrored"
+   },
+   {
+    "slot": 2,
+    "word": "restless",
+    "known": true,
+    "mapped_to": "restless"
+   },
+   {
+    "slot": 3,
+    "word": "clock",
+    "known": true,
+    "mapped_to": "clock"
+   }
+  ],
+  "level_delta": 3,
+  "population": 1.15,
+  "light": "flicker",
+  "loops_delta": 0.05,
+  "enemy_bias": "elite",
+  "rules": [
+   "timed_floors: each floor has a visible countdown"
+  ],
+  "hidden_bonus": 0,
+  "loot_bonus": 0,
+  "theme": "campus_mirror",
+  "rank": "C",
+  "gate_code": "mirrored . restless . clock"
+ },
+ "floors_count": 2,
+ "palette": {
+  "sky_top": "#2b0f3a",
+  "sky_horizon": "#57f2b0",
+  "ground": "#4b3f5c",
+  "accent": "#ff5fd2",
+  "accent2": "#57f2b0",
+  "ui_bg": "#1a0c24",
+  "ui_border": "#ff5fd2",
+  "ui_text": "#fdeaff",
+  "warning": "#ff3d6b"
+ },
+ "rarity_colors": {
+  "common": "#cfd6e0",
+  "uncommon": "#5cf28a",
+  "rare": "#4aa8ff",
+  "epic": "#c46bff",
+  "legendary": "#ffb238"
+ },
+ "lighting": {
+  "sun_color": "#a07bff",
+  "sun_energy": 0.35,
+  "sun_pitch_deg": -25,
+  "ambient_color": "#2a1240",
+  "ambient_energy": 0.5,
+  "fog_color": "#3a1a52",
+  "fog_density": 0.02,
+  "glow_intensity": 1.2,
+  "glow_bloom": 0.25,
+  "tonemap": "aces",
+  "exposure": 0.95,
+  "preset": "mirror_night"
+ },
+ "music": {
+  "world": {
+   "cue": "dive/campus_mirror/explore/i2",
+   "bpm": 88,
+   "mood": "detuned school-bell motif, lo-fi glitch",
+   "stems": [
+    "pad",
+    "perc"
+   ],
+   "loop": true
+  },
+  "victory": {
+   "cue": "dive/campus_mirror/victory/i2",
+   "bpm": 88,
+   "mood": "detuned school-bell motif, lo-fi glitch",
+   "stems": [
+    "fanfare"
+   ],
+   "loop": false
+  },
+  "for": "MELON DIABLO (tags are stable ids; compose or map stems to them)"
+ },
+ "watchers": [
+  "The Kind Static",
+  "Applause in the Wires",
+  "Collector of Wrong Turns"
+ ],
+ "red_gate": null,
+ "overflow": {
+  "after_days": 7,
+  "leak_site": "Ferry Landing",
+  "event": "If the gate stays uncleared, harmless glitch mobs leak into this real-world spot as an AR mini-event. Clear them with the phone scan tool; nobody gets hurt."
+ },
+ "rules": {
+  "log_out_always": true,
+  "on_defeat": "de-res and reload at the floor's safe town; unbanked loot drops",
+  "real_clock": "The town clock keeps running during a Dive (wrist clock shows the last-train time).",
+  "boss_gate": "All floor sigils required; stair beyond the boss room.",
+  "keyword_rules": [
+   "timed_floors: each floor has a visible countdown"
+  ]
+ },
+ "floors": [
+  {
+   "index": 1,
+   "name": "Floor 1: The Mirror Rings",
+   "grid": [
+    4,
+    3
+   ],
+   "rooms": [
+    {
+     "id": "f1.r00",
+     "floor": 1,
+     "cell": [
+      0,
+      1
+     ],
+     "archetype": "safe_town",
+     "label": "Safe Town",
+     "objective": {
+      "type": "rest",
+      "text": "Rest, trade and touch the waypoint to save. No combat here.",
+      "combat": false
+     },
+     "lighting": {
+      "sun_color": "#ffd9a0",
+      "sun_energy": 1.0,
+      "sun_pitch_deg": -25,
+      "ambient_color": "#2a1240",
+      "ambient_energy": 0.9,
+      "fog_color": "#3a1a52",
+      "fog_density": 0.02,
+      "glow_intensity": 0.6,
+      "glow_bloom": 0.25,
+      "tonemap": "aces",
+      "exposure": 0.95,
+      "preset": "mirror_night+safe_warm"
+     },
+     "music": {
+      "cue": "dive/campus_mirror/town/i2",
+      "bpm": 76,
+      "mood": "detuned school-bell motif, lo-fi glitch",
+      "stems": [
+       "pad",
+       "melody",
+       "light_perc"
+      ],
+      "loop": true
+     },
+     "title": "Backwards Lantern Square",
+     "depth": 0,
+     "services": [
+      "waypoint_save",
+      "vendor",
+      "repair_bench",
+      "party_board",
+      "log_out_pad"
+     ]
+    },
+    {
+     "id": "f1.r01",
+     "floor": 1,
+     "cell": [
+      1,
+      1
+     ],
+     "archetype": "trial",
+     "label": "Trial",
+     "objective": {
+      "type": "parkour_bell",
+      "count": 5,
+      "text": "Ring 5 bells across the rooftops.",
+      "grants": "f1.sigil1"
+     },
+     "lighting": {
+      "sun_color": "#a07bff",
+      "sun_energy": 0.35,
+      "sun_pitch_deg": -25,
+      "ambient_color": "#2a1240",
+      "ambient_energy": 0.5,
+      "fog_color": "#3a1a52",
+      "fog_density": 0.02,
+      "glow_intensity": 1.2,
+      "glow_bloom": 0.25,
+      "tonemap": "aces",
+      "exposure": 0.95,
+      "preset": "mirror_night"
+     },
+     "music": {
+      "cue": "dive/campus_mirror/trial/i2",
+      "bpm": 96,
+      "mood": "detuned school-bell motif, lo-fi glitch",
+      "stems": [
+       "drums",
+       "arp",
+       "lead"
+      ],
+      "loop": true
+     },
+     "title": "Inverted Trial of Footing",
+     "depth": 1,
+     "grants": [
+      "f1.sigil1"
+     ],
+     "enemies": [
+      {
+       "name": "Dean's Shadow",
+       "role": "elite",
+       "level": 20,
+       "count": 1,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Vending Golem",
+       "role": "tank",
+       "level": 16,
+       "count": 1,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Projector Wraith",
+       "role": "ranged",
+       "level": 19,
+       "count": 2,
+       "on_defeat": "de-res"
+      }
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Mirror Lanyard",
+        "rarity": "epic",
+        "weight": 6,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Inverted Pin",
+        "rarity": "epic",
+        "weight": 6,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Bell Rope Fiber",
+        "rarity": "common",
+        "weight": 40,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Glitched ID Card",
+        "rarity": "common",
+        "weight": 40,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Quad Pebble",
+        "rarity": "common",
+        "weight": 40,
+        "color": "#cfd6e0"
+       }
+      ],
+      "credits": [
+       30,
+       90
+      ]
+     }
+    },
+    {
+     "id": "f1.r02",
+     "floor": 1,
+     "cell": [
+      0,
+      0
+     ],
+     "archetype": "mob_arena",
+     "label": "Mob Arena",
+     "objective": {
+      "type": "tag_elites",
+      "count": 3,
+      "text": "Tag 3 elites before they reach the gate."
+     },
+     "lighting": {
+      "sun_color": "#a07bff",
+      "sun_energy": 0.35,
+      "sun_pitch_deg": -25,
+      "ambient_color": "#2a1240",
+      "ambient_energy": 0.5,
+      "fog_color": "#3a1a52",
+      "fog_density": 0.02,
+      "glow_intensity": 1.2,
+      "glow_bloom": 0.25,
+      "tonemap": "aces",
+      "exposure": 0.95,
+      "preset": "mirror_night"
+     },
+     "music": {
+      "cue": "dive/campus_mirror/arena/i3",
+      "bpm": 96,
+      "mood": "detuned school-bell motif, lo-fi glitch",
+      "stems": [
+       "drums",
+       "bass",
+       "lead"
+      ],
+      "loop": true
+     },
+     "title": "Inverted Chase Ring",
+     "depth": 1,
+     "enemies": [
+      {
+       "name": "Vending Golem",
+       "role": "tank",
+       "level": 17,
+       "count": 1,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Hall Monitor Echo",
+       "role": "grunt",
+       "level": 20,
+       "count": 5,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Backpack Mimic",
+       "role": "grunt",
+       "level": 20,
+       "count": 5,
+       "on_defeat": "de-res"
+      }
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Mirror Lanyard",
+        "rarity": "uncommon",
+        "weight": 35,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Inverted Pin",
+        "rarity": "common",
+        "weight": 40,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Bell Rope Fiber",
+        "rarity": "rare",
+        "weight": 18,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Glitched ID Card",
+        "rarity": "uncommon",
+        "weight": 35,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Quad Pebble",
+        "rarity": "common",
+        "weight": 40,
+        "color": "#cfd6e0"
+       }
+      ],
+      "credits": [
+       30,
+       90
+      ]
+     }
+    },
+    {
+     "id": "f1.r03",
+     "floor": 1,
+     "cell": [
+      2,
+      1
+     ],
+     "archetype": "code_lock",
+     "label": "Code Lock",
+     "objective": {
+      "type": "code_lock",
+      "text": "Open the terminal and write the unlock program.",
+      "grants": null
+     },
+     "lighting": {
+      "sun_color": "#a07bff",
+      "sun_energy": 0.35,
+      "sun_pitch_deg": -25,
+      "ambient_color": "#2a1240",
+      "ambient_energy": 0.5,
+      "fog_color": "#3a1a52",
+      "fog_density": 0.02,
+      "glow_intensity": 1.2,
+      "glow_bloom": 0.25,
+      "tonemap": "aces",
+      "exposure": 0.95,
+      "preset": "mirror_night"
+     },
+     "music": {
+      "cue": "dive/campus_mirror/code/i2",
+      "bpm": 88,
+      "mood": "detuned school-bell motif, lo-fi glitch",
+      "stems": [
+       "pulse",
+       "arp"
+      ],
+      "loop": true
+     },
+     "title": "Afterhours Terminal Door",
+     "depth": 2,
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Mirror Lanyard",
+        "rarity": "uncommon",
+        "weight": 35,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Inverted Pin",
+        "rarity": "uncommon",
+        "weight": 35,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Bell Rope Fiber",
+        "rarity": "common",
+        "weight": 40,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Glitched ID Card",
+        "rarity": "legendary",
+        "weight": 1,
+        "color": "#ffb238"
+       },
+       {
+        "item": "Quad Pebble",
+        "rarity": "uncommon",
+        "weight": 35,
+        "color": "#5cf28a"
+       }
+      ],
+      "credits": [
+       30,
+       90
+      ]
+     },
+     "lock": {
+      "terminal_id": "term-f1.r03",
+      "opens": "door:f1.r04",
+      "puzzle": {
+       "kind": "sum_evens",
+       "signature": "unlock(nums)",
+       "prompt": "Return the sum of the even numbers in nums.",
+       "skill": "loops and conditionals",
+       "examples": [
+        {
+         "args": [
+          [
+           1,
+           4,
+           21,
+           24
+          ]
+         ],
+         "expect": 28
+        },
+        {
+         "args": [
+          [
+           17,
+           9,
+           14,
+           6,
+           21,
+           2
+          ]
+         ],
+         "expect": 22
+        },
+        {
+         "args": [
+          [
+           3,
+           0,
+           27,
+           21,
+           27,
+           17
+          ]
+         ],
+         "expect": 0
+        }
+       ],
+       "hidden_tests": 5
+      },
+      "campusos": {
+       "commands": [
+        "scan lock-f1-r03",
+        "cat /dive/f1.r03/lock.txt",
+        "edit unlock.py",
+        "run unlock.py",
+        "submit"
+       ],
+       "related_lab": "intro_python_01",
+       "skill": "loops and conditionals",
+       "sandbox": "CampusOS AST sandbox (fiction on made-up systems)"
+      },
+      "fallback": "slow brute-force minigame: no bonus loot, 2 extra in-game minutes"
+     }
+    },
+    {
+     "id": "f1.r04",
+     "floor": 1,
+     "cell": [
+      2,
+      0
+     ],
+     "archetype": "puzzle",
+     "label": "Puzzle",
+     "objective": {
+      "type": "glyph_memory",
+      "count": 6,
+      "text": "Repeat a 6-glyph sequence.",
+      "grants": "f1.sigil2"
+     },
+     "lighting": {
+      "sun_color": "#a07bff",
+      "sun_energy": 0.35,
+      "sun_pitch_deg": -25,
+      "ambient_color": "#2a1240",
+      "ambient_energy": 0.5,
+      "fog_color": "#3a1a52",
+      "fog_density": 0.02,
+      "glow_intensity": 1.2,
+      "glow_bloom": 0.25,
+      "tonemap": "aces",
+      "exposure": 0.95,
+      "preset": "mirror_night"
+     },
+     "music": {
+      "cue": "dive/campus_mirror/puzzle/i2",
+      "bpm": 88,
+      "mood": "detuned school-bell motif, lo-fi glitch",
+      "stems": [
+       "pad",
+       "arp"
+      ],
+      "loop": true
+     },
+     "title": "Afterhours Glyph Vault",
+     "depth": 3,
+     "grants": [
+      "f1.sigil2"
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Mirror Lanyard",
+        "rarity": "rare",
+        "weight": 18,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Inverted Pin",
+        "rarity": "uncommon",
+        "weight": 35,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Bell Rope Fiber",
+        "rarity": "uncommon",
+        "weight": 35,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Glitched ID Card",
+        "rarity": "uncommon",
+        "weight": 35,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Quad Pebble",
+        "rarity": "uncommon",
+        "weight": 35,
+        "color": "#5cf28a"
+       }
+      ],
+      "credits": [
+       30,
+       90
+      ]
+     }
+    },
+    {
+     "id": "f1.r05",
+     "floor": 1,
+     "cell": [
+      1,
+      0
+     ],
+     "archetype": "boss_gate",
+     "label": "Boss Gate",
+     "objective": {
+      "type": "defeat_boss",
+      "text": "Hold every sigil on this floor, open the gate, defeat the guardian."
+     },
+     "lighting": {
+      "sun_color": "#a07bff",
+      "sun_energy": 0.5,
+      "sun_pitch_deg": -25,
+      "ambient_color": "#2a1240",
+      "ambient_energy": 0.35,
+      "fog_color": "#3a1a52",
+      "fog_density": 0.025,
+      "glow_intensity": 1.5,
+      "glow_bloom": 0.25,
+      "tonemap": "aces",
+      "exposure": 0.95,
+      "preset": "mirror_night+boss_rim"
+     },
+     "music": {
+      "cue": "dive/campus_mirror/boss/i3",
+      "bpm": 96,
+      "mood": "detuned school-bell motif, lo-fi glitch",
+      "stems": [
+       "drums",
+       "bass",
+       "lead",
+       "choir"
+      ],
+      "loop": true
+     },
+     "title": "Afterhours Crown Room",
+     "depth": 4,
+     "boss": {
+      "name": "The Reversed Bell",
+      "title": "Rank C Floor Guardian",
+      "level": 22,
+      "scale": 1.0,
+      "phases": [
+       {
+        "n": 1,
+        "hp_pct": [
+         100,
+         50
+        ],
+        "mechanic": "time rings rewind adds",
+        "music": "dive/campus_mirror/boss_p1/i3"
+       },
+       {
+        "n": 2,
+        "hp_pct": [
+         50,
+         0
+        ],
+        "mechanic": "ring the four quad bells",
+        "music": "dive/campus_mirror/boss_p2/i3"
+       }
+      ],
+      "adds": [
+       {
+        "name": "Projector Wraith",
+        "role": "ranged",
+        "level": 17,
+        "count": 3,
+        "on_defeat": "de-res"
+       },
+       {
+        "name": "Dean's Shadow",
+        "role": "elite",
+        "level": 15,
+        "count": 1,
+        "on_defeat": "de-res"
+       }
+      ],
+      "rule": "The gate opens only while you hold every sigil on this floor. The stair is beyond it.",
+      "intro_panels": [
+       {
+        "n": 1,
+        "shot": "wide_establishing",
+        "fx": [
+         "screen_tone"
+        ],
+        "caption": "The sealed gate. Something huge waits behind it.",
+        "sfx": null,
+        "hold_s": 1.4,
+        "scroll_px": 600,
+        "colors": [
+         "#ff5fd2",
+         "#57f2b0"
+        ]
+       },
+       {
+        "n": 2,
+        "shot": "extreme_closeup_eyes",
+        "fx": [
+         "glow_rim"
+        ],
+        "caption": "The Reversed Bell opens its eyes.",
+        "sfx": null,
+        "hold_s": 1.77,
+        "scroll_px": 720,
+        "colors": [
+         "#ff5fd2",
+         "#57f2b0"
+        ]
+       },
+       {
+        "n": 3,
+        "shot": "low_angle_hero",
+        "fx": [
+         "speed_lines_radial",
+         "focus_burst"
+        ],
+        "caption": "The party steps forward.",
+        "sfx": null,
+        "hold_s": 1.41,
+        "scroll_px": 840,
+        "colors": [
+         "#ff5fd2",
+         "#57f2b0"
+        ]
+       },
+       {
+        "n": 4,
+        "shot": "impact_frame",
+        "fx": [
+         "speed_lines_parallel",
+         "chromatic_split",
+         "ink_splash"
+        ],
+        "caption": "The Reversed Bell!",
+        "sfx": "BOOM",
+        "hold_s": 1.39,
+        "scroll_px": 960,
+        "colors": [
+         "#ff5fd2",
+         "#57f2b0"
+        ]
+       },
+       {
+        "n": 5,
+        "shot": "split_panel_faceoff",
+        "fx": [
+         "glow_rim"
+        ],
+        "caption": "Guardian and challengers, face to face.",
+        "sfx": null,
+        "hold_s": 1.32,
+        "scroll_px": 1080,
+        "colors": [
+         "#ff5fd2",
+         "#57f2b0"
+        ]
+       }
+      ]
+     },
+     "requires": [
+      "f1.sigil1",
+      "f1.sigil2"
+     ],
+     "loot": {
+      "rolls": 3,
+      "entries": [
+       {
+        "item": "Mirror Lanyard",
+        "rarity": "uncommon",
+        "weight": 35,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Inverted Pin",
+        "rarity": "rare",
+        "weight": 22,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Bell Rope Fiber",
+        "rarity": "common",
+        "weight": 40,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Glitched ID Card",
+        "rarity": "common",
+        "weight": 40,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Quad Pebble",
+        "rarity": "uncommon",
+        "weight": 35,
+        "color": "#5cf28a"
+       }
+      ],
+      "credits": [
+       30,
+       90
+      ],
+      "carryback": {
+       "kind": "dorm poster",
+       "note": "Cosmetic that also shows up on Jules in the Real World."
+      }
+     },
+     "stair_to": "f2.r00"
+    },
+    {
+     "id": "f1.r06",
+     "floor": 1,
+     "cell": [
+      3,
+      1
+     ],
+     "archetype": "hidden",
+     "label": "Hidden Room",
+     "objective": {
+      "type": "discover",
+      "text": "Find the way in, then open the cache."
+     },
+     "lighting": {
+      "sun_color": "#a07bff",
+      "sun_energy": 0.3,
+      "sun_pitch_deg": -25,
+      "ambient_color": "#2a1240",
+      "ambient_energy": 0.4,
+      "fog_color": "#3a1a52",
+      "fog_density": 0.02,
+      "glow_intensity": 1.1,
+      "glow_bloom": 0.25,
+      "tonemap": "aces",
+      "exposure": 0.95,
+      "preset": "mirror_night+hidden_dim"
+     },
+     "music": {
+      "cue": "dive/campus_mirror/hidden/i2",
+      "bpm": 76,
+      "mood": "detuned school-bell motif, lo-fi glitch",
+      "stems": [
+       "pad",
+       "music_box"
+      ],
+      "loop": true
+     },
+     "title": "Afterhours Glitch Pocket",
+     "depth": 3,
+     "hidden": {
+      "condition": "stand still on the waypoint for 10 seconds",
+      "reveals_edge": true
+     },
+     "loot": {
+      "rolls": 2,
+      "entries": [
+       {
+        "item": "Mirror Lanyard",
+        "rarity": "uncommon",
+        "weight": 35,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Inverted Pin",
+        "rarity": "epic",
+        "weight": 10,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Bell Rope Fiber",
+        "rarity": "uncommon",
+        "weight": 35,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Glitched ID Card",
+        "rarity": "uncommon",
+        "weight": 35,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Quad Pebble",
+        "rarity": "uncommon",
+        "weight": 35,
+        "color": "#5cf28a"
+       }
+      ],
+      "credits": [
+       30,
+       90
+      ],
+      "carryback": {
+       "kind": "skateboard grip graphic",
+       "note": "Cosmetic that also shows up on Jules in the Real World."
+      }
+     },
+     "bounty": {
+      "from_watcher": "Collector of Wrong Turns",
+      "task": "solve the code lock on the first run",
+      "reward": "rare cosmetic + Watcher favour"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "a": "f1.r00",
+     "b": "f1.r01",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f1.r00",
+     "b": "f1.r02",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f1.r01",
+     "b": "f1.r03",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f1.r03",
+     "b": "f1.r04",
+     "kind": "dive_locked"
+    },
+    {
+     "a": "f1.r04",
+     "b": "f1.r05",
+     "kind": "dive_gate"
+    },
+    {
+     "a": "f1.r03",
+     "b": "f1.r06",
+     "kind": "dive_hidden"
+    }
+   ],
+   "safe_town": "f1.r00",
+   "boss_room": "f1.r05",
+   "critical_path": [
+    "f1.r00",
+    "f1.r01",
+    "f1.r03",
+    "f1.r04",
+    "f1.r05"
+   ],
+   "sigils": [
+    "f1.sigil1",
+    "f1.sigil2"
+   ],
+   "red_gate": false,
+   "scenario": {
+    "number": 1,
+    "category": "Main",
+    "difficulty": "C",
+    "clear": [
+     "Collect 2 sigils",
+     "Defeat the guardian in Afterhours Crown Room"
+    ],
+    "time_limit_min": 30,
+    "reward": "300 Dive Credits, floor unlock",
+    "failure": "Logged out to the lobby. Banked loot stays; unbanked loot is lost.",
+    "note": "Optional: Watchers may post bounties."
+   }
+  },
+  {
+   "index": 2,
+   "name": "Floor 2: The Afterhours Spiral",
+   "grid": [
+    4,
+    3
+   ],
+   "rooms": [
+    {
+     "id": "f2.r00",
+     "floor": 2,
+     "cell": [
+      0,
+      1
+     ],
+     "archetype": "safe_town",
+     "label": "Safe Town",
+     "objective": {
+      "type": "rest",
+      "text": "Rest, trade and touch the waypoint to save. No combat here.",
+      "combat": false
+     },
+     "lighting": {
+      "sun_color": "#ffd9a0",
+      "sun_energy": 1.0,
+      "sun_pitch_deg": -25,
+      "ambient_color": "#2a1240",
+      "ambient_energy": 0.9,
+      "fog_color": "#3a1a52",
+      "fog_density": 0.02,
+      "glow_intensity": 0.6,
+      "glow_bloom": 0.25,
+      "tonemap": "aces",
+      "exposure": 0.95,
+      "preset": "mirror_night+safe_warm"
+     },
+     "music": {
+      "cue": "dive/campus_mirror/town/i2",
+      "bpm": 76,
+      "mood": "detuned school-bell motif, lo-fi glitch",
+      "stems": [
+       "pad",
+       "melody",
+       "light_perc"
+      ],
+      "loop": true
+     },
+     "title": "Afterhours Save Garden",
+     "depth": 0,
+     "services": [
+      "waypoint_save",
+      "vendor",
+      "repair_bench",
+      "party_board",
+      "log_out_pad"
+     ],
+     "arrive_from": "f1.stair"
+    },
+    {
+     "id": "f2.r01",
+     "floor": 2,
+     "cell": [
+      1,
+      1
+     ],
+     "archetype": "code_lock",
+     "label": "Code Lock",
+     "objective": {
+      "type": "code_lock",
+      "text": "Open the terminal and write the unlock program.",
+      "grants": null
+     },
+     "lighting": {
+      "sun_color": "#a07bff",
+      "sun_energy": 0.35,
+      "sun_pitch_deg": -25,
+      "ambient_color": "#2a1240",
+      "ambient_energy": 0.5,
+      "fog_color": "#3a1a52",
+      "fog_density": 0.02,
+      "glow_intensity": 1.2,
+      "glow_bloom": 0.25,
+      "tonemap": "aces",
+      "exposure": 0.95,
+      "preset": "mirror_night"
+     },
+     "music": {
+      "cue": "dive/campus_mirror/code/i2",
+      "bpm": 88,
+      "mood": "detuned school-bell motif, lo-fi glitch",
+      "stems": [
+       "pulse",
+       "arp"
+      ],
+      "loop": true
+     },
+     "title": "Mirror Cipher Gate",
+     "depth": 1,
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Mirror Lanyard",
+        "rarity": "epic",
+        "weight": 6,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Inverted Pin",
+        "rarity": "rare",
+        "weight": 18,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Bell Rope Fiber",
+        "rarity": "common",
+        "weight": 40,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Glitched ID Card",
+        "rarity": "uncommon",
+        "weight": 35,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Quad Pebble",
+        "rarity": "rare",
+        "weight": 18,
+        "color": "#4aa8ff"
+       }
+      ],
+      "credits": [
+       30,
+       90
+      ]
+     },
+     "lock": {
+      "terminal_id": "term-f2.r01",
+      "opens": "door:f2.r02",
+      "puzzle": {
+       "kind": "count_up_nodes",
+       "signature": "unlock(pings)",
+       "prompt": "pings is a list of [host, status]. Return how many hosts are 'up'.",
+       "skill": "lists of lists (same idea as the HarborNet Ping Report lab)",
+       "examples": [
+        {
+         "args": [
+          [
+           [
+            "node0.dive",
+            "up"
+           ],
+           [
+            "node1.dive",
+            "down"
+           ],
+           [
+            "node2.dive",
+            "down"
+           ],
+           [
+            "node3.dive",
+            "up"
+           ],
+           [
+            "node4.dive",
+            "up"
+           ]
+          ]
+         ],
+         "expect": 3
+        },
+        {
+         "args": [
+          [
+           [
+            "node0.dive",
+            "up"
+           ],
+           [
+            "node1.dive",
+            "up"
+           ],
+           [
+            "node2.dive",
+            "down"
+           ],
+           [
+            "node3.dive",
+            "down"
+           ],
+           [
+            "node4.dive",
+            "down"
+           ]
+          ]
+         ],
+         "expect": 2
+        },
+        {
+         "args": [
+          [
+           [
+            "node0.dive",
+            "down"
+           ],
+           [
+            "node1.dive",
+            "down"
+           ],
+           [
+            "node2.dive",
+            "up"
+           ]
+          ]
+         ],
+         "expect": 1
+        }
+       ],
+       "hidden_tests": 5
+      },
+      "campusos": {
+       "commands": [
+        "scan lock-f2-r01",
+        "cat /dive/f2.r01/lock.txt",
+        "edit unlock.py",
+        "run unlock.py",
+        "submit"
+       ],
+       "related_lab": "harbornet_diag_00",
+       "skill": "lists of lists (same idea as the HarborNet Ping Report lab)",
+       "sandbox": "CampusOS AST sandbox (fiction on made-up systems)"
+      },
+      "fallback": "slow brute-force minigame: no bonus loot, 2 extra in-game minutes"
+     }
+    },
+    {
+     "id": "f2.r02",
+     "floor": 2,
+     "cell": [
+      2,
+      1
+     ],
+     "archetype": "trial",
+     "label": "Trial",
+     "objective": {
+      "type": "no_hit_run",
+      "count": 1,
+      "text": "Cross the hall without being tagged.",
+      "grants": "f2.sigil1"
+     },
+     "lighting": {
+      "sun_color": "#a07bff",
+      "sun_energy": 0.35,
+      "sun_pitch_deg": -25,
+      "ambient_color": "#2a1240",
+      "ambient_energy": 0.5,
+      "fog_color": "#3a1a52",
+      "fog_density": 0.02,
+      "glow_intensity": 1.2,
+      "glow_bloom": 0.25,
+      "tonemap": "aces",
+      "exposure": 0.95,
+      "preset": "mirror_night"
+     },
+     "music": {
+      "cue": "dive/campus_mirror/trial/i2",
+      "bpm": 96,
+      "mood": "detuned school-bell motif, lo-fi glitch",
+      "stems": [
+       "drums",
+       "arp",
+       "lead"
+      ],
+      "loop": true
+     },
+     "title": "Afterhours Trial of Focus",
+     "depth": 2,
+     "grants": [
+      "f2.sigil1"
+     ],
+     "enemies": [
+      {
+       "name": "Projector Wraith",
+       "role": "ranged",
+       "level": 15,
+       "count": 2,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Sticky-Note Swarm",
+       "role": "swarm",
+       "level": 13,
+       "count": 7,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Backpack Mimic",
+       "role": "grunt",
+       "level": 16,
+       "count": 5,
+       "on_defeat": "de-res"
+      }
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Mirror Lanyard",
+        "rarity": "common",
+        "weight": 40,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Inverted Pin",
+        "rarity": "uncommon",
+        "weight": 35,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Bell Rope Fiber",
+        "rarity": "common",
+        "weight": 40,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Glitched ID Card",
+        "rarity": "uncommon",
+        "weight": 35,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Quad Pebble",
+        "rarity": "uncommon",
+        "weight": 35,
+        "color": "#5cf28a"
+       }
+      ],
+      "credits": [
+       30,
+       90
+      ]
+     }
+    },
+    {
+     "id": "f2.r03",
+     "floor": 2,
+     "cell": [
+      0,
+      0
+     ],
+     "archetype": "mob_arena",
+     "label": "Mob Arena",
+     "objective": {
+      "type": "hold_point",
+      "count": 75,
+      "text": "Hold the point for 75 seconds."
+     },
+     "lighting": {
+      "sun_color": "#a07bff",
+      "sun_energy": 0.35,
+      "sun_pitch_deg": -25,
+      "ambient_color": "#2a1240",
+      "ambient_energy": 0.5,
+      "fog_color": "#3a1a52",
+      "fog_density": 0.02,
+      "glow_intensity": 1.2,
+      "glow_bloom": 0.25,
+      "tonemap": "aces",
+      "exposure": 0.95,
+      "preset": "mirror_night"
+     },
+     "music": {
+      "cue": "dive/campus_mirror/arena/i3",
+      "bpm": 96,
+      "mood": "detuned school-bell motif, lo-fi glitch",
+      "stems": [
+       "drums",
+       "bass",
+       "lead"
+      ],
+      "loop": true
+     },
+     "title": "Mirror Hold",
+     "depth": 1,
+     "enemies": [
+      {
+       "name": "Dean's Shadow",
+       "role": "elite",
+       "level": 15,
+       "count": 1,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Hall Monitor Echo",
+       "role": "grunt",
+       "level": 13,
+       "count": 5,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Backpack Mimic",
+       "role": "grunt",
+       "level": 16,
+       "count": 5,
+       "on_defeat": "de-res"
+      }
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Mirror Lanyard",
+        "rarity": "common",
+        "weight": 40,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Inverted Pin",
+        "rarity": "common",
+        "weight": 40,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Bell Rope Fiber",
+        "rarity": "uncommon",
+        "weight": 35,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Glitched ID Card",
+        "rarity": "rare",
+        "weight": 18,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Quad Pebble",
+        "rarity": "epic",
+        "weight": 6,
+        "color": "#c46bff"
+       }
+      ],
+      "credits": [
+       30,
+       90
+      ]
+     }
+    },
+    {
+     "id": "f2.r04",
+     "floor": 2,
+     "cell": [
+      2,
+      2
+     ],
+     "archetype": "boss_gate",
+     "label": "Boss Gate",
+     "objective": {
+      "type": "defeat_boss",
+      "text": "Hold every sigil on this floor, open the gate, defeat the guardian."
+     },
+     "lighting": {
+      "sun_color": "#a07bff",
+      "sun_energy": 0.5,
+      "sun_pitch_deg": -25,
+      "ambient_color": "#2a1240",
+      "ambient_energy": 0.35,
+      "fog_color": "#3a1a52",
+      "fog_density": 0.025,
+      "glow_intensity": 1.5,
+      "glow_bloom": 0.25,
+      "tonemap": "aces",
+      "exposure": 0.95,
+      "preset": "mirror_night+boss_rim"
+     },
+     "music": {
+      "cue": "dive/campus_mirror/boss/i3",
+      "bpm": 96,
+      "mood": "detuned school-bell motif, lo-fi glitch",
+      "stems": [
+       "drums",
+       "bass",
+       "lead",
+       "choir"
+      ],
+      "loop": true
+     },
+     "title": "Inverted Boss Gate",
+     "depth": 3,
+     "boss": {
+      "name": "The Grade Engine",
+      "title": "Rank C Floor Guardian",
+      "level": 23,
+      "scale": 1.0,
+      "phases": [
+       {
+        "n": 1,
+        "hp_pct": [
+         100,
+         67
+        ],
+        "mechanic": "letter-grade projectiles",
+        "music": "dive/campus_mirror/boss_p1/i3"
+       },
+       {
+        "n": 2,
+        "hp_pct": [
+         67,
+         34
+        ],
+        "mechanic": "curve the score: hack two pylons",
+        "music": "dive/campus_mirror/boss_p2/i3"
+       },
+       {
+        "n": 3,
+        "hp_pct": [
+         34,
+         0
+        ],
+        "mechanic": "final-exam phase",
+        "music": "dive/campus_mirror/boss_p3/i3"
+       }
+      ],
+      "adds": [
+       {
+        "name": "Hall Monitor Echo",
+        "role": "grunt",
+        "level": 20,
+        "count": 6,
+        "on_defeat": "de-res"
+       },
+       {
+        "name": "Vending Golem",
+        "role": "tank",
+        "level": 14,
+        "count": 1,
+        "on_defeat": "de-res"
+       }
+      ],
+      "rule": "The gate opens only while you hold every sigil on this floor. The stair is beyond it.",
+      "intro_panels": [
+       {
+        "n": 1,
+        "shot": "wide_establishing",
+        "fx": [
+         "screen_tone"
+        ],
+        "caption": "The sealed gate. Something huge waits behind it.",
+        "sfx": null,
+        "hold_s": 1.96,
+        "scroll_px": 600,
+        "colors": [
+         "#ff5fd2",
+         "#57f2b0"
+        ]
+       },
+       {
+        "n": 2,
+        "shot": "extreme_closeup_eyes",
+        "fx": [
+         "glow_rim"
+        ],
+        "caption": "The Grade Engine opens its eyes.",
+        "sfx": null,
+        "hold_s": 1.48,
+        "scroll_px": 720,
+        "colors": [
+         "#ff5fd2",
+         "#57f2b0"
+        ]
+       },
+       {
+        "n": 3,
+        "shot": "low_angle_hero",
+        "fx": [
+         "speed_lines_radial",
+         "focus_burst"
+        ],
+        "caption": "The party steps forward.",
+        "sfx": null,
+        "hold_s": 1.46,
+        "scroll_px": 840,
+        "colors": [
+         "#ff5fd2",
+         "#57f2b0"
+        ]
+       },
+       {
+        "n": 4,
+        "shot": "impact_frame",
+        "fx": [
+         "speed_lines_parallel",
+         "chromatic_split",
+         "ink_splash"
+        ],
+        "caption": "The Grade Engine!",
+        "sfx": "BOOM",
+        "hold_s": 1.87,
+        "scroll_px": 960,
+        "colors": [
+         "#ff5fd2",
+         "#57f2b0"
+        ]
+       },
+       {
+        "n": 5,
+        "shot": "split_panel_faceoff",
+        "fx": [
+         "glow_rim"
+        ],
+        "caption": "Guardian and challengers, face to face.",
+        "sfx": null,
+        "hold_s": 1.76,
+        "scroll_px": 1080,
+        "colors": [
+         "#ff5fd2",
+         "#57f2b0"
+        ]
+       }
+      ]
+     },
+     "requires": [
+      "f2.sigil1",
+      "f2.sigil2"
+     ],
+     "loot": {
+      "rolls": 3,
+      "entries": [
+       {
+        "item": "Mirror Lanyard",
+        "rarity": "rare",
+        "weight": 22,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Inverted Pin",
+        "rarity": "rare",
+        "weight": 22,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Bell Rope Fiber",
+        "rarity": "common",
+        "weight": 40,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Glitched ID Card",
+        "rarity": "uncommon",
+        "weight": 35,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Quad Pebble",
+        "rarity": "rare",
+        "weight": 22,
+        "color": "#4aa8ff"
+       }
+      ],
+      "credits": [
+       30,
+       90
+      ],
+      "carryback": {
+       "kind": "enamel pin",
+       "note": "Cosmetic that also shows up on Jules in the Real World."
+      }
+     },
+     "stair_to": "exit:lobby"
+    },
+    {
+     "id": "f2.r05",
+     "floor": 2,
+     "cell": [
+      2,
+      0
+     ],
+     "archetype": "puzzle",
+     "label": "Puzzle",
+     "objective": {
+      "type": "light_beams",
+      "count": 5,
+      "text": "Turn 5 mirrors so the beam reaches the crystal.",
+      "grants": "f2.sigil2"
+     },
+     "lighting": {
+      "sun_color": "#a07bff",
+      "sun_energy": 0.35,
+      "sun_pitch_deg": -25,
+      "ambient_color": "#2a1240",
+      "ambient_energy": 0.5,
+      "fog_color": "#3a1a52",
+      "fog_density": 0.02,
+      "glow_intensity": 1.2,
+      "glow_bloom": 0.25,
+      "tonemap": "aces",
+      "exposure": 0.95,
+      "preset": "mirror_night"
+     },
+     "music": {
+      "cue": "dive/campus_mirror/puzzle/i2",
+      "bpm": 88,
+      "mood": "detuned school-bell motif, lo-fi glitch",
+      "stems": [
+       "pad",
+       "arp"
+      ],
+      "loop": true
+     },
+     "title": "Mirror Beam Room",
+     "depth": 3,
+     "grants": [
+      "f2.sigil2"
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Mirror Lanyard",
+        "rarity": "uncommon",
+        "weight": 35,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Inverted Pin",
+        "rarity": "common",
+        "weight": 40,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Bell Rope Fiber",
+        "rarity": "common",
+        "weight": 40,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Glitched ID Card",
+        "rarity": "common",
+        "weight": 40,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Quad Pebble",
+        "rarity": "rare",
+        "weight": 18,
+        "color": "#4aa8ff"
+       }
+      ],
+      "credits": [
+       30,
+       90
+      ]
+     }
+    },
+    {
+     "id": "f2.r06",
+     "floor": 2,
+     "cell": [
+      3,
+      1
+     ],
+     "archetype": "hidden",
+     "label": "Hidden Room",
+     "objective": {
+      "type": "discover",
+      "text": "Find the way in, then open the cache."
+     },
+     "lighting": {
+      "sun_color": "#a07bff",
+      "sun_energy": 0.3,
+      "sun_pitch_deg": -25,
+      "ambient_color": "#2a1240",
+      "ambient_energy": 0.4,
+      "fog_color": "#3a1a52",
+      "fog_density": 0.02,
+      "glow_intensity": 1.1,
+      "glow_bloom": 0.25,
+      "tonemap": "aces",
+      "exposure": 0.95,
+      "preset": "mirror_night+hidden_dim"
+     },
+     "music": {
+      "cue": "dive/campus_mirror/hidden/i2",
+      "bpm": 76,
+      "mood": "detuned school-bell motif, lo-fi glitch",
+      "stems": [
+       "pad",
+       "music_box"
+      ],
+      "loop": true
+     },
+     "title": "Glitch Hidden Cache",
+     "depth": 3,
+     "hidden": {
+      "condition": "interact with the cracked wall",
+      "reveals_edge": true
+     },
+     "loot": {
+      "rolls": 2,
+      "entries": [
+       {
+        "item": "Mirror Lanyard",
+        "rarity": "uncommon",
+        "weight": 35,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Inverted Pin",
+        "rarity": "common",
+        "weight": 40,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Bell Rope Fiber",
+        "rarity": "rare",
+        "weight": 22,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Glitched ID Card",
+        "rarity": "epic",
+        "weight": 10,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Quad Pebble",
+        "rarity": "rare",
+        "weight": 22,
+        "color": "#4aa8ff"
+       }
+      ],
+      "credits": [
+       30,
+       90
+      ],
+      "carryback": {
+       "kind": "jacket stripe",
+       "note": "Cosmetic that also shows up on Jules in the Real World."
+      }
+     },
+     "bounty": {
+      "from_watcher": "Applause in the Wires",
+      "task": "clear this floor without a de-res",
+      "reward": "rare cosmetic + Watcher favour"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "a": "f2.r00",
+     "b": "f2.r01",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f2.r01",
+     "b": "f2.r02",
+     "kind": "dive_locked"
+    },
+    {
+     "a": "f2.r00",
+     "b": "f2.r03",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f2.r02",
+     "b": "f2.r04",
+     "kind": "dive_gate"
+    },
+    {
+     "a": "f2.r02",
+     "b": "f2.r05",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f2.r02",
+     "b": "f2.r06",
+     "kind": "dive_hidden"
+    }
+   ],
+   "safe_town": "f2.r00",
+   "boss_room": "f2.r04",
+   "critical_path": [
+    "f2.r00",
+    "f2.r01",
+    "f2.r02",
+    "f2.r04"
+   ],
+   "sigils": [
+    "f2.sigil1",
+    "f2.sigil2"
+   ],
+   "red_gate": false,
+   "scenario": {
+    "number": 2,
+    "category": "Main",
+    "difficulty": "C",
+    "clear": [
+     "Collect 2 sigils",
+     "Defeat the guardian in Inverted Boss Gate"
+    ],
+    "time_limit_min": 30,
+    "reward": "300 Dive Credits, floor unlock",
+    "failure": "Logged out to the lobby. Banked loot stays; unbanked loot is lost.",
+    "note": "Optional: Watchers may post bounties."
+   }
+  }
+ ],
+ "messages": [
+  {
+   "id": "m001",
+   "trigger": "on_enter_world",
+   "style": "window",
+   "text": "[System] Gate opened: Glitch Commons. Rank C. Floors: 2.",
+   "color": "#ff5fd2"
+  },
+  {
+   "id": "m002",
+   "trigger": "on_enter_world",
+   "style": "window",
+   "text": "[System] Gate code accepted: mirrored . restless . clock.",
+   "color": "#ff5fd2"
+  },
+  {
+   "id": "m003",
+   "trigger": "on_enter_world",
+   "style": "window",
+   "text": "[System] Log-out is always available from the wrist menu. De-res means you reload at the lobby.",
+   "color": "#ff5fd2"
+  },
+  {
+   "id": "m004",
+   "trigger": "on_enter_world",
+   "style": "watcher",
+   "text": "[3 Watchers are tuned in to your run.]",
+   "color": "#57f2b0"
+  },
+  {
+   "id": "m005",
+   "trigger": "on_enter_floor:1",
+   "style": "scenario",
+   "text": "[Main Scenario 1 has arrived]\n< Scenario 1: Floor 1: The Mirror Rings >\nCategory: Main\nDifficulty: C\nClear conditions:\n  1. Collect 2 sigils\n  2. Defeat the guardian in Afterhours Crown Room\nTime limit: 30 minutes\nReward: 300 Dive Credits, floor unlock\nFailure: Logged out to the lobby. Banked loot stays; unbanked loot is lost.",
+   "color": "#ff5fd2"
+  },
+  {
+   "id": "m006",
+   "trigger": "on_enter_room:f1.r00",
+   "style": "window",
+   "text": "[System] Safe zone: Backwards Lantern Square. Combat is disabled.",
+   "color": "#ff5fd2"
+  },
+  {
+   "id": "m007",
+   "trigger": "on_clear:f1.r01",
+   "style": "window",
+   "text": "[System] Sigil acquired (f1.sigil1).",
+   "color": "#ff5fd2"
+  },
+  {
+   "id": "m008",
+   "trigger": "on_enter_room:f1.r03",
+   "style": "window",
+   "text": "[System] Terminal found. Signature: unlock(nums).",
+   "color": "#ff5fd2"
+  },
+  {
+   "id": "m009",
+   "trigger": "on_clear:f1.r03",
+   "style": "window",
+   "text": "[System] Access granted. Door unlocked.",
+   "color": "#ff5fd2"
+  },
+  {
+   "id": "m010",
+   "trigger": "on_clear:f1.r04",
+   "style": "window",
+   "text": "[System] Sigil acquired (f1.sigil2).",
+   "color": "#ff5fd2"
+  },
+  {
+   "id": "m011",
+   "trigger": "on_enter_room:f1.r05",
+   "style": "warning",
+   "text": "[Warning] Floor Guardian detected: The Reversed Bell (Lv 22).",
+   "color": "#ff3d6b"
+  },
+  {
+   "id": "m012",
+   "trigger": "on_gate_locked:f1.r05",
+   "style": "window",
+   "text": "[System] The gate needs 2 sigil(s). Find them on this floor.",
+   "color": "#ff5fd2"
+  },
+  {
+   "id": "m013",
+   "trigger": "on_boss_phase:f1.r05:2",
+   "style": "warning",
+   "text": "[Warning] The Reversed Bell changes pattern: ring the four quad bells.",
+   "color": "#ff3d6b"
+  },
+  {
+   "id": "m014",
+   "trigger": "on_clear:f1.r05",
+   "style": "levelup",
+   "text": "[System] Floor 1 cleared! The stair is open.",
+   "color": "#ff5fd2"
+  },
+  {
+   "id": "m015",
+   "trigger": "on_discover:f1.r06",
+   "style": "window",
+   "text": "[System] Hidden area discovered: Afterhours Glitch Pocket.",
+   "color": "#ff5fd2"
+  },
+  {
+   "id": "m016",
+   "trigger": "on_discover:f1.r06",
+   "style": "watcher",
+   "text": "[The Watcher 'Collector of Wrong Turns' posts a bounty: solve the code lock on the first run.]",
+   "color": "#57f2b0"
+  },
+  {
+   "id": "m017",
+   "trigger": "on_clear_any_trial:1",
+   "style": "watcher",
+   "text": "[The Watcher 'Applause in the Wires' likes your style.]",
+   "color": "#57f2b0"
+  },
+  {
+   "id": "m018",
+   "trigger": "on_enter_floor:2",
+   "style": "scenario",
+   "text": "[Main Scenario 2 has arrived]\n< Scenario 2: Floor 2: The Afterhours Spiral >\nCategory: Main\nDifficulty: C\nClear conditions:\n  1. Collect 2 sigils\n  2. Defeat the guardian in Inverted Boss Gate\nTime limit: 30 minutes\nReward: 300 Dive Credits, floor unlock\nFailure: Logged out to the lobby. Banked loot stays; unbanked loot is lost.",
+   "color": "#ff5fd2"
+  },
+  {
+   "id": "m019",
+   "trigger": "on_enter_room:f2.r00",
+   "style": "window",
+   "text": "[System] Safe zone: Afterhours Save Garden. Combat is disabled.",
+   "color": "#ff5fd2"
+  },
+  {
+   "id": "m020",
+   "trigger": "on_enter_room:f2.r01",
+   "style": "window",
+   "text": "[System] Terminal found. Signature: unlock(pings).",
+   "color": "#ff5fd2"
+  },
+  {
+   "id": "m021",
+   "trigger": "on_clear:f2.r01",
+   "style": "window",
+   "text": "[System] Access granted. Door unlocked.",
+   "color": "#ff5fd2"
+  },
+  {
+   "id": "m022",
+   "trigger": "on_clear:f2.r02",
+   "style": "window",
+   "text": "[System] Sigil acquired (f2.sigil1).",
+   "color": "#ff5fd2"
+  },
+  {
+   "id": "m023",
+   "trigger": "on_enter_room:f2.r04",
+   "style": "warning",
+   "text": "[Warning] Floor Guardian detected: The Grade Engine (Lv 23).",
+   "color": "#ff3d6b"
+  },
+  {
+   "id": "m024",
+   "trigger": "on_gate_locked:f2.r04",
+   "style": "window",
+   "text": "[System] The gate needs 2 sigil(s). Find them on this floor.",
+   "color": "#ff5fd2"
+  },
+  {
+   "id": "m025",
+   "trigger": "on_boss_phase:f2.r04:2",
+   "style": "warning",
+   "text": "[Warning] The Grade Engine changes pattern: curve the score: hack two pylons.",
+   "color": "#ff3d6b"
+  },
+  {
+   "id": "m026",
+   "trigger": "on_boss_phase:f2.r04:3",
+   "style": "warning",
+   "text": "[Warning] The Grade Engine changes pattern: final-exam phase.",
+   "color": "#ff3d6b"
+  },
+  {
+   "id": "m027",
+   "trigger": "on_clear:f2.r04",
+   "style": "levelup",
+   "text": "[System] Floor 2 cleared! The stair is open.",
+   "color": "#ff5fd2"
+  },
+  {
+   "id": "m028",
+   "trigger": "on_clear:f2.r05",
+   "style": "window",
+   "text": "[System] Sigil acquired (f2.sigil2).",
+   "color": "#ff5fd2"
+  },
+  {
+   "id": "m029",
+   "trigger": "on_discover:f2.r06",
+   "style": "window",
+   "text": "[System] Hidden area discovered: Glitch Hidden Cache.",
+   "color": "#ff5fd2"
+  },
+  {
+   "id": "m030",
+   "trigger": "on_discover:f2.r06",
+   "style": "watcher",
+   "text": "[The Watcher 'Applause in the Wires' posts a bounty: clear this floor without a de-res.]",
+   "color": "#57f2b0"
+  },
+  {
+   "id": "m031",
+   "trigger": "on_clear_any_trial:2",
+   "style": "watcher",
+   "text": "[The Watcher 'Collector of Wrong Turns' likes your style.]",
+   "color": "#57f2b0"
+  },
+  {
+   "id": "m032",
+   "trigger": "on_world_clear",
+   "style": "levelup",
+   "text": "[System] Gate cleared: Glitch Commons. Rewards banked. Returning to the lobby.",
+   "color": "#ff5fd2"
+  },
+  {
+   "id": "m033",
+   "trigger": "on_logout",
+   "style": "window",
+   "text": "[System] Logged out. Unbanked loot was left behind. See you next Dive.",
+   "color": "#ff5fd2"
+  }
+ ],
+ "message_styles": {
+  "window": {
+   "frame": "single",
+   "sound": "ui_chime",
+   "panel": "glass"
+  },
+  "warning": {
+   "frame": "double",
+   "sound": "ui_alarm",
+   "panel": "red_glass"
+  },
+  "scenario": {
+   "frame": "bracket",
+   "sound": "ui_scenario",
+   "panel": "glass_tall"
+  },
+  "watcher": {
+   "frame": "chat",
+   "sound": "ui_whisper",
+   "panel": "chat_bubble"
+  },
+  "levelup": {
+   "frame": "burst",
+   "sound": "ui_levelup",
+   "panel": "gold_glass"
+  }
+ },
+ "cutscenes": {
+  "world_clear": [
+   {
+    "n": 1,
+    "shot": "wide_establishing",
+    "fx": [
+     "sparkle_bokeh"
+    ],
+    "caption": "The gate light fades to white.",
+    "sfx": null,
+    "hold_s": 1.66,
+    "scroll_px": 600,
+    "colors": [
+     "#ff5fd2",
+     "#57f2b0"
+    ]
+   },
+   {
+    "n": 2,
+    "shot": "over_shoulder",
+    "fx": [
+     "glow_rim"
+    ],
+    "caption": "The party looks back at the cleared floor.",
+    "sfx": null,
+    "hold_s": 1.72,
+    "scroll_px": 720,
+    "colors": [
+     "#ff5fd2",
+     "#57f2b0"
+    ]
+   },
+   {
+    "n": 3,
+    "shot": "chibi_beat",
+    "fx": [
+     "sweat_drop"
+    ],
+    "caption": "Someone checks the wrist clock. The last train!",
+    "sfx": "!!",
+    "hold_s": 1.94,
+    "scroll_px": 840,
+    "colors": [
+     "#ff5fd2",
+     "#57f2b0"
+    ]
+   },
+   {
+    "n": 4,
+    "shot": "vertical_reveal_scroll",
+    "fx": [
+     "screen_tone"
+    ],
+    "caption": "Log-out. The arcade hum returns.",
+    "sfx": null,
+    "hold_s": 1.61,
+    "scroll_px": 960,
+    "colors": [
+     "#ff5fd2",
+     "#57f2b0"
+    ]
+   }
+  ]
+ },
+ "stats": {
+  "rooms": 14,
+  "edges": 12,
+  "sigils": 4,
+  "code_locks": 2,
+  "hidden_rooms": 2
+ }
+}

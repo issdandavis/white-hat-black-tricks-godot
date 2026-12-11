@@ -1,0 +1,35 @@
+PASS reset
+PASS located  -- Marlow Quince* (arcade counter)
+PASS brain-driven (Codet's kit)
+PASS slot sleep reached (home_b)  -- 00:40
+PASS smart object used at home_b (bed)  -- {'anim': 'lie_down', 'day': 2, 'minute': 40.0, 'object': 'bed', 'spot': 'home_b', 'verb': 'sleep'}
+PASS slot coffee reached (bakery_counter)  -- 08:25
+PASS slot reading reached (library_desk)  -- 09:25
+PASS slot lunch reached (noodle_bar)  -- 12:25
+PASS slot counter_pm reached (arcade)  -- 13:25
+PASS smart object used at arcade (counter)  -- {'anim': 'gesture', 'day': 2, 'minute': 805.0, 'object': 'counter', 'spot': 'arcade', 'verb': 'order'}
+PASS slot break reached (bench)  -- 18:25
+PASS smart object used at bench (bench)  -- {'anim': 'sit', 'day': 2, 'minute': 1105.0, 'object': 'bench', 'spot': 'bench', 'verb': 'sit'}
+PASS slot counter_eve reached (arcade)  -- 19:25
+PASS smart object used at arcade (counter)  -- {'anim': 'gesture', 'day': 2, 'minute': 1165.0, 'object': 'counter', 'spot': 'arcade', 'verb': 'order'}
+PASS slot wind_down reached (home_b)  -- 23:55
+PASS smart object used at home_b (bed)  -- {'anim': 'lie_down', 'day': 2, 'minute': 1435.0, 'object': 'bed', 'spot': 'home_b', 'verb': 'sleep'}
+PASS near: in obs.roster (LOD rendered)  -- {'agentic_id': 'marlow_quince', 'distance': 2.87, 'id': 'town:Marlow Quince* (arcade counter)', 'lod': 'rendered', 'name': 'Marlow Quince* (arcade counter)', 'spot': 'arcade'}
+PASS near: in obs.nearby with talk verb  -- 2.87
+PASS near: rendered, not far  -- rendered
+PASS far: LOD data (not rendered)  -- 220.0
+PASS far: not in obs.roster / nearby
+PASS far: day keeps moving (data-simulated)  -- arcade -> bench, target bench
+PASS talk 1 ok
+PASS talk 1: line from the JSON pools  -- Welcome to Pixel Arcade. Tokens on the left, legends on the wall.
+PASS talk 1: voice hook fired for that line  -- {'clip': 'res://audio/voice/marlow_quince/mind_counter_0.ogg', 'has_clip': False, 'key': 'mind_counter/0', 'npc': 'marlow_quince', 'text': 'Welcome to Pixel Arcade. Tokens on the left, legends on the wall.', 'type': 'voice_hook'}
+PASS talk 2 ok
+PASS talk 2: line from the JSON pools  -- The cabinet says 'AAA'. The wall says 'Anika, who beat Rafa on a Tuesday.' Whole name, please.
+PASS talk 2: voice hook fired for that line  -- {'clip': 'res://audio/voice/marlow_quince/mind_counter_1.ogg', 'has_clip': False, 'key': 'mind_counter/1', 'npc': 'marlow_quince', 'text': "The cabinet says 'AAA'. The wall says 'Anika, who beat Rafa on a Tuesday.' Whole name, please.", 'type': 'voice_hook'}
+PASS talk: lines rotate (or a one-line pool)
+PASS view first rendered  -- /home/box/.local/share/godot/app_userdata/White Hat, Black Tricks - One-Block Slice/agent_views/p188911_s00023_first.png
+PASS view second rendered  -- /home/box/.local/share/godot/app_userdata/White Hat, Black Tricks - One-Block Slice/agent_views/p188911_s00023_second.png
+PASS view third rendered  -- /home/box/.local/share/godot/app_userdata/White Hat, Black Tricks - One-Block Slice/agent_views/p188911_s00023_third.png
+PASS shift counter_pm held 13:15-18:00 at arcade (brain only, no fixed slot)
+PASS shift counter_eve held 19:15-23:30 at arcade (brain only, no fixed slot)
+CHAR_TEST marlow_quince PASS checks=34 failed=0

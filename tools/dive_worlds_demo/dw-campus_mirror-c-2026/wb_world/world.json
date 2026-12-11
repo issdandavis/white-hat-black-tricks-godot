@@ -1,0 +1,52 @@
+{
+  "asset_root": "",
+  "assets": {},
+  "cols": 9,
+  "created": "2026-12-11T12:29:04-0800",
+  "default_ttl": 300,
+  "dive_world": {
+    "id": "dw-campus_mirror-c-2026",
+    "rank": "C",
+    "schema": "dive_worlds/1",
+    "seed": 2026,
+    "theme": "campus_mirror"
+  },
+  "godot": {
+    "asset_res_prefix": "res://world_build/assets/"
+  },
+  "min_clearance": 0.25,
+  "name": "dw_campus_mirror_c_2026",
+  "npc_budget": {
+    "per_region": 32,
+    "total": 86
+  },
+  "npc_registry": "off",
+  "origin": [
+    0.0,
+    0.0
+  ],
+  "path_kinds": [
+    "dive_path",
+    "dive_bridge",
+    "dive_locked",
+    "dive_hidden",
+    "dive_gate"
+  ],
+  "port_tolerance": 0.5,
+  "region_size": 40.0,
+  "rows": 3,
+  "schema": "world_build/1",
+  "seam_ttl": 60,
+  "seam_width": 4.0,
+  "zone_types": {
+    "dive_arena": "#ff8a65",
+    "dive_boss": "#ff3d6b",
+    "dive_code": "#57f2b0",
+    "dive_floor": "#4b3f5c",
+    "dive_hidden": "#c7c7c7",
+    "dive_puzzle": "#b9a6ff",
+    "dive_safe": "#ffd38a",
+    "dive_trial": "#7fd1ff",
+    "dive_void": "#10131a"
+  }
+}

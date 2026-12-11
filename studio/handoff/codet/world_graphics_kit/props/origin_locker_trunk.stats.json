@@ -1,0 +1,31 @@
+{
+ "id": "origin_locker_trunk",
+ "tris": 228,
+ "collider_tris": 12,
+ "bbox_blender_zup": [
+  [
+   -0.5090000033378601,
+   -0.2800000011920929,
+   0.0
+  ],
+  [
+   0.5090000033378601,
+   0.2574999928474426,
+   0.4645000100135803
+  ]
+ ],
+ "size_kb": 19,
+ "size_m": [
+  0.92,
+  0.52,
+  0.47
+ ],
+ "trim_material": "trim_origin",
+ "variants": {
+  "0": "harbor_flats_local",
+  "1": "campus_hill_scholar",
+  "2": "arcade_backroom_runner"
+ },
+ "variant_rule": "duplicate trim_origin, set uv1_offset.y = row / 3.0",
+ "front": "+Z"
+}

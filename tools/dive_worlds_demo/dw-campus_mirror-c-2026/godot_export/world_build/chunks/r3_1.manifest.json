@@ -1,0 +1,79 @@
+{
+  "schema": "world_build/chunk_manifest/1",
+  "region": "r3_1",
+  "bounds": [
+    120.0,
+    40.0,
+    160.0,
+    80.0
+  ],
+  "ops_hash": "14f12b400c2b369e4ac50bbdebb6c4b0f04936b0f866d3f3af58e7ada3256861",
+  "head_seq": 19,
+  "counts": {
+    "entities": 13,
+    "zones": 2,
+    "paths": 1,
+    "npcs": 3,
+    "npc_total": 9,
+    "multimeshes": 1,
+    "instanced": 5
+  },
+  "multimeshes": [
+    {
+      "node": "mm_builtin_crate",
+      "asset": "builtin:crate",
+      "count": 8,
+      "entity_ids": [
+        "dw.f1.r07.e01",
+        "dw.f1.r07.e02",
+        "dw.f1.r07.e03",
+        "dw.f1.r07.e04",
+        "dw.f1.r07.e07",
+        "dw.f1.r07.e08",
+        "dw.f1.r07.e09",
+        "dw.f1.r07.e10"
+      ],
+      "class": "default",
+      "visibility_range": [
+        0.0,
+        150.0,
+        20.0
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "path": "builtin:crate",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    },
+    {
+      "path": "builtin:build_ramp",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    },
+    {
+      "path": "builtin:lamp",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    },
+    {
+      "path": "builtin:build_doorway",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    }
+  ],
+  "scene": "res://world_build/chunks/r3_1.tscn"
+}

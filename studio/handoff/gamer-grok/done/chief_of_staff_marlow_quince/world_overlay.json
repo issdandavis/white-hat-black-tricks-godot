@@ -1,0 +1,24 @@
+{
+ "format": "wbt-world-overlay/1",
+ "note": "One proposed smart object for Marlow Quince*: the Pixel Arcade counter. place 'arcade' is the existing slice-world place (pos [-16,12.2] from world_builder.gd add_spot). No new places.",
+ "places": [],
+ "objects": [
+  {
+   "id": "arcade_counter",
+   "place": "arcade",
+   "label": "the Pixel Arcade counter (tokens, the Lyceum Wall behind it)",
+   "kind": "counter",
+   "engine_object": "arcade_counter",
+   "capacity": 2,
+   "hours": [
+    "09:00",
+    "01:00"
+   ],
+   "advertises": [
+    {
+     "affordance": "arcade_counter"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,292 @@
+{
+ "schema_version": "1.0",
+ "id": "marlow_quince",
+ "archetype": "student",
+ "identity": {
+  "display_name": "Marlow Quince*",
+  "placeholder": true,
+  "role": "Pixel Arcade counter keeper and keeper of the Lyceum Wall, Cafe Row",
+  "job": "arcade_counter",
+  "home": "home_b",
+  "pronouns": "he/him",
+  "age_band": "student",
+  "speed": 1.9,
+  "bio": "Second-year history major on work-study at Pixel Arcade. Keeps the Lyceum Wall, a chalkboard of whole names behind the cabinets, because the machines only take three letters. Quiet, warm, precise. Secretly keeps a blank square for himself.",
+  "tags": [
+   "caferow",
+   "arcade",
+   "names"
+  ],
+  "notes": "Placeholder name (*). Original character by Chief of Staff, Dec 10, 2026. Existing engine spots only. Never seeks Jules.",
+  "engine_name": "Marlow Quince* (arcade counter)"
+ },
+ "schedule": [
+  {
+   "id": "sleep",
+   "from": "00:30",
+   "to": "08:00",
+   "place": "home_b",
+   "action": "sleep",
+   "priority": 1.4
+  },
+  {
+   "id": "coffee",
+   "from": "08:15",
+   "to": "09:00",
+   "place": "bakery_counter",
+   "action": "buy_food"
+  },
+  {
+   "id": "reading",
+   "from": "09:15",
+   "to": "12:00",
+   "place": "library_desk",
+   "action": "read",
+   "line": "History reading. Everybody in here had a whole name."
+  },
+  {
+   "id": "lunch",
+   "from": "12:15",
+   "to": "13:00",
+   "place": "noodle_bar",
+   "action": "buy_food"
+  },
+  {
+   "id": "counter_pm",
+   "from": "13:15",
+   "to": "18:00",
+   "place": "arcade",
+   "action": "mind_counter",
+   "line": "Welcome to Pixel Arcade. Tokens on the left, legends on the wall.",
+   "priority": 1.6
+  },
+  {
+   "id": "break",
+   "from": "18:15",
+   "to": "19:00",
+   "place": "bench",
+   "action": "take_break"
+  },
+  {
+   "id": "counter_eve",
+   "from": "19:15",
+   "to": "23:30",
+   "place": "arcade",
+   "action": "mind_counter",
+   "line": "Evening shift. The oracles beep. They don't explain.",
+   "priority": 1.6
+  },
+  {
+   "id": "wind_down",
+   "from": "23:45",
+   "to": "00:15",
+   "place": "home_b",
+   "action": "tidy"
+  }
+ ],
+ "dialogue": {
+  "style": {
+   "voice": "quiet, warm, precise; short sentences with a small dry self-correction",
+   "humor": "dry",
+   "register": "casual",
+   "max_words": 20,
+   "catchphrases": [
+    "Whole name, please.",
+    "Noted."
+   ],
+   "taboo": [
+    "loser",
+    "stupid",
+    "occult"
+   ]
+  },
+  "lines": {
+   "mind_counter": [
+    "Welcome to Pixel Arcade. Tokens on the left, legends on the wall.",
+    "The cabinet says 'AAA'. The wall says 'Anika, who beat Rafa on a Tuesday.' Whole name, please.",
+    "Theo's dice are on the floor again. The dice are not sorry."
+   ],
+   "read": [
+    "History reading. Everybody in here had a whole name."
+   ],
+   "take_break": [
+    "Break. I'm chalking a name in my pocket notebook, for later."
+   ],
+   "buy_food": [
+    "Coffee and one pastry. Mara knows the order.",
+    "Noodles. Fuel for the counter."
+   ],
+   "greet": [
+    "Whole name, please. I'll wait."
+   ],
+   "rep_kind": [
+    "The wall heard about the steps. Whole name, front row."
+   ],
+   "rep_cold": [
+    "Counter's open. The wall's... picky today."
+   ],
+   "idle": [
+    "Noted."
+   ]
+  }
+ },
+ "actions": {
+  "allowed": [
+   "idle",
+   "sleep",
+   "buy_food",
+   "read",
+   "tidy",
+   "mind_counter",
+   "take_break",
+   "eat",
+   "cook"
+  ],
+  "custom": [
+   {
+    "id": "mind_counter",
+    "label": "minds the Pixel Arcade counter",
+    "affordance": "arcade_counter",
+    "cost": 1.0,
+    "needs": {
+     "duty": 0.5,
+     "social": 0.2
+    },
+    "min_ticks": 3,
+    "max_ticks": 24,
+    "line_pool": "mind_counter",
+    "tags": [
+     "work"
+    ]
+   }
+  ]
+ },
+ "guardrails": {
+  "never_seek_player": true,
+  "content_rating": "PG"
+ },
+ "meta": {
+  "author": "Chief of Staff",
+  "status": "draft for Gamer Grok import; PENDING ISSAC'S REVIEW",
+  "license": "original (no third-party content)",
+  "look_proposal": {
+   "source": "existing PersonModel parts only (godot_slice/scripts/person.gd)",
+   "outfit": "hoodie",
+   "body_color": "#1F2A44",
+   "accent": "#F2C14E",
+   "hair_style": "curly",
+   "hair": "#3B2A20",
+   "accessory": "glasses",
+   "bottom": "pants",
+   "pants": "#2E3440",
+   "shoes": "#5A3E2B",
+   "skin": "#8D5A3C"
+  },
+  "voice_hooks": {
+   "status": "stub for MELON DIABLO to fill",
+   "events": [
+    "voice:marlow_quince:mind_counter",
+    "voice:marlow_quince:greet",
+    "voice:marlow_quince:rep_kind",
+    "voice:marlow_quince:rep_cold"
+   ]
+  }
+ },
+ "personality": {
+  "traits": {
+   "openness": 0.6,
+   "conscientiousness": 0.85,
+   "extraversion": 0.35,
+   "agreeableness": 0.8,
+   "neuroticism": 0.4
+  },
+  "quirks": [
+   "keeps a stub of chalk behind one ear",
+   "says 'Whole name, please' when someone gives initials",
+   "says 'Noted' when he means 'I care'",
+   "calls the arcade cabinets 'the oracles'"
+  ]
+ },
+ "needs": {
+  "energy": {
+   "start": 0.8,
+   "decay_per_hour": 0.04,
+   "weight": 1.1
+  },
+  "hunger": {
+   "start": 0.7,
+   "decay_per_hour": 0.07,
+   "weight": 1.0
+  },
+  "social": {
+   "start": 0.5,
+   "decay_per_hour": 0.05,
+   "weight": 0.8
+  },
+  "fun": {
+   "start": 0.5,
+   "decay_per_hour": 0.05,
+   "weight": 0.8
+  },
+  "duty": {
+   "start": 0.7,
+   "decay_per_hour": 0.06,
+   "weight": 1.2
+  },
+  "comfort": {
+   "start": 0.7,
+   "decay_per_hour": 0.035,
+   "weight": 0.7
+  }
+ },
+ "relationships": [
+  {
+   "target": "theo",
+   "affinity": 0.4,
+   "familiarity": 0.5,
+   "label": "Thursday DM at the back table; his dice end up on the floor"
+  },
+  {
+   "target": "ines",
+   "affinity": 0.4,
+   "familiarity": 0.4,
+   "label": "history reading at the library desk"
+  },
+  {
+   "target": "mara",
+   "affinity": 0.3,
+   "familiarity": 0.3,
+   "label": "knows his coffee order; told him to take her name off the wall"
+  }
+ ],
+ "knowledge": [
+  {
+   "key": "lyceum_wall",
+   "fact": "The Lyceum Wall is a chalkboard of whole names behind the Pixel Arcade cabinets.",
+   "importance": 0.9,
+   "canon": "new_needs_ok",
+   "shareable": true
+  },
+  {
+   "key": "three_letters",
+   "fact": "The arcade cabinets only take three letters for a high score.",
+   "importance": 0.7,
+   "canon": "canon",
+   "shareable": true
+  },
+  {
+   "key": "blank_square",
+   "fact": "A blank square in the bottom corner of the wall is 'reserved' for Marlow's own name.",
+   "importance": 0.8,
+   "canon": "new_needs_ok",
+   "shareable": false
+  },
+  {
+   "key": "secret_laughed",
+   "fact": "Two years ago Marlow laughed with the seniors when a first-year's letters were bumped off a cabinet. He never learned the kid's name.",
+   "importance": 1.0,
+   "canon": "new_needs_ok",
+   "shareable": false
+  }
+ ]
+}

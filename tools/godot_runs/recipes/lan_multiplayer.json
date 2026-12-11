@@ -1,0 +1,50 @@
+{
+  "name": "lan_multiplayer",
+  "new_tool": true,
+  "description": "hbt-lan/1 LAN smoke test: host + 2 clients (codet, peyton) on unique 127.0.0.1 ports, obs.peers, movement sync, player_build op replication + remove/undo, shared-session export through wb import-live / validate / export. Step 1 always runs (pure-Python mock LAN, seconds). Step 2 runs real Godot on a snapshot copy of godot_slice (never the live tree) and exits 3 (environment) until Gamer Grok wires the spec.md flags, or while another Godot runs. Exit 0 pass, 1 a check failed, 2 bad input, 3 environment. Reports: {tmp_dir}/hbt-lan-recipe/{mock,godot}/report.md + report.json. Needs /workspace/shared-tools/lan_multiplayer. Spec: studio/handoff/gamer-grok/lan_multiplayer/spec.md.",
+  "done_marker": "LAN_MULTIPLAYER_DONE",
+  "steps": [
+    {
+      "type": "mkdir",
+      "id": "out_dir",
+      "path": "{tmp_dir}/hbt-lan-recipe"
+    },
+    {
+      "type": "command",
+      "id": "lan_mock",
+      "announce": "lan_multiplayer mock start {time} load {loadavg}",
+      "argv": [
+        "python3",
+        "-m",
+        "lan_multiplayer.harness",
+        "--mock-lan",
+        "--out",
+        "{tmp_dir}/hbt-lan-recipe/mock"
+      ],
+      "cwd": "/workspace/shared-tools/lan_multiplayer",
+      "tail": 40,
+      "timeout": 300,
+      "announce_exit": "lan_multiplayer mock exit {rc}"
+    },
+    {
+      "type": "command",
+      "id": "lan_godot_snapshot",
+      "announce": "lan_multiplayer godot-snapshot start {time} load {loadavg}",
+      "argv": [
+        "python3",
+        "-m",
+        "lan_multiplayer.harness",
+        "--godot-snapshot",
+        "--make-snapshot",
+        "--out",
+        "{tmp_dir}/hbt-lan-recipe/godot",
+        "--timeout",
+        "300"
+      ],
+      "cwd": "/workspace/shared-tools/lan_multiplayer",
+      "tail": 40,
+      "timeout": 1800,
+      "announce_exit": "lan_multiplayer godot-snapshot exit {rc}"
+    }
+  ]
+}

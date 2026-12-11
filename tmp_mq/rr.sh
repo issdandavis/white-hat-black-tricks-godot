@@ -1,0 +1,3 @@
+cd /workspace/college-hacker-game/godot_slice
+for s in 7 11; do timeout 900 python3 tools/agent_client/test_character.py marlow_quince --seed $s --port 1889$s > /workspace/college-hacker-game/tmp_mq/mq_r_$s.out 2>&1; echo seed $s rc=$? $(tail -1 /workspace/college-hacker-game/tmp_mq/mq_r_$s.out) >> /workspace/college-hacker-game/tmp_mq/summary.txt; for x in md jsonl; do cp logs/agent_runs/char_marlow_quince.$x logs/agent_runs/char_marlow_quince_rendered_seed$s.$x; done; for v in first second third; do cp logs/agent_runs/char_marlow_quince_$v.png logs/agent_runs/char_marlow_quince_${v}_seed$s.png; done; done
+echo ALLDONE >> /workspace/college-hacker-game/tmp_mq/summary.txt

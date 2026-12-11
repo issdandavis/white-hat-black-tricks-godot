@@ -1,0 +1,8864 @@
+{
+ "schema": "dive_worlds/1",
+ "generator": "1.0.0",
+ "id": "dw-neon_night_market-s-8",
+ "name": "Paper-Moon Crossing",
+ "seed": 8,
+ "rank": "S",
+ "theme": "neon_night_market",
+ "theme_label": "Neon Night Market",
+ "tone": "Lantern Neon",
+ "blurb": "Endless stalls under paper lanterns and neon signs in made-up glyphs; every vendor sells a rumor.",
+ "keywords": null,
+ "floors_count": 5,
+ "palette": {
+  "sky_top": "#0a0820",
+  "sky_horizon": "#ff3d9a",
+  "ground": "#22203a",
+  "accent": "#ff3d9a",
+  "accent2": "#ffd166",
+  "ui_bg": "#120a24",
+  "ui_border": "#ffd166",
+  "ui_text": "#fff3d6",
+  "warning": "#ff4545"
+ },
+ "rarity_colors": {
+  "common": "#cfd6e0",
+  "uncommon": "#5cf28a",
+  "rare": "#4aa8ff",
+  "epic": "#c46bff",
+  "legendary": "#ffb238"
+ },
+ "lighting": {
+  "sun_color": "#6a7bff",
+  "sun_energy": 0.25,
+  "sun_pitch_deg": -20,
+  "ambient_color": "#1a1236",
+  "ambient_energy": 0.45,
+  "fog_color": "#2a1240",
+  "fog_density": 0.015,
+  "glow_intensity": 1.4,
+  "glow_bloom": 0.3,
+  "tonemap": "aces",
+  "exposure": 1.0,
+  "preset": "neon_midnight"
+ },
+ "music": {
+  "world": {
+   "cue": "dive/neon_night_market/explore/i3",
+   "bpm": 118,
+   "mood": "city-pop bass, festival drums, synth leads",
+   "stems": [
+    "pad",
+    "perc"
+   ],
+   "loop": true
+  },
+  "victory": {
+   "cue": "dive/neon_night_market/victory/i3",
+   "bpm": 118,
+   "mood": "city-pop bass, festival drums, synth leads",
+   "stems": [
+    "fanfare"
+   ],
+   "loop": false
+  },
+  "for": "MELON DIABLO (tags are stable ids; compose or map stems to them)"
+ },
+ "watchers": [
+  "Keeper of Spare Keys",
+  "Collector of Wrong Turns",
+  "Patron of Late Buses"
+ ],
+ "red_gate": null,
+ "overflow": {
+  "after_days": 3,
+  "leak_site": "Rec Center VR pods",
+  "event": "If the gate stays uncleared, harmless glitch mobs leak into this real-world spot as an AR mini-event. Clear them with the phone scan tool; nobody gets hurt."
+ },
+ "rules": {
+  "log_out_always": true,
+  "on_defeat": "de-res and reload at the floor's safe town; unbanked loot drops",
+  "real_clock": "The town clock keeps running during a Dive (wrist clock shows the last-train time).",
+  "boss_gate": "All floor sigils required; stair beyond the boss room.",
+  "keyword_rules": []
+ },
+ "floors": [
+  {
+   "index": 1,
+   "name": "Floor 1: The Midnight Spiral",
+   "grid": [
+    5,
+    5
+   ],
+   "rooms": [
+    {
+     "id": "f1.r00",
+     "floor": 1,
+     "cell": [
+      0,
+      2
+     ],
+     "archetype": "safe_town",
+     "label": "Safe Town",
+     "objective": {
+      "type": "rest",
+      "text": "Rest, trade and touch the waypoint to save. No combat here.",
+      "combat": false
+     },
+     "lighting": {
+      "sun_color": "#ffd9a0",
+      "sun_energy": 1.0,
+      "sun_pitch_deg": -20,
+      "ambient_color": "#1a1236",
+      "ambient_energy": 0.9,
+      "fog_color": "#2a1240",
+      "fog_density": 0.015,
+      "glow_intensity": 0.6,
+      "glow_bloom": 0.3,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "neon_midnight+safe_warm"
+     },
+     "music": {
+      "cue": "dive/neon_night_market/town/i3",
+      "bpm": 106,
+      "mood": "city-pop bass, festival drums, synth leads",
+      "stems": [
+       "pad",
+       "melody",
+       "light_perc"
+      ],
+      "loop": true
+     },
+     "title": "Glowstall Save Garden",
+     "depth": 0,
+     "services": [
+      "waypoint_save",
+      "vendor",
+      "repair_bench",
+      "party_board",
+      "log_out_pad"
+     ]
+    },
+    {
+     "id": "f1.r01",
+     "floor": 1,
+     "cell": [
+      1,
+      2
+     ],
+     "archetype": "trial",
+     "label": "Trial",
+     "objective": {
+      "type": "no_hit_run",
+      "count": 1,
+      "text": "Cross the hall without being tagged.",
+      "grants": "f1.sigil1"
+     },
+     "lighting": {
+      "sun_color": "#6a7bff",
+      "sun_energy": 0.25,
+      "sun_pitch_deg": -20,
+      "ambient_color": "#1a1236",
+      "ambient_energy": 0.45,
+      "fog_color": "#2a1240",
+      "fog_density": 0.015,
+      "glow_intensity": 1.4,
+      "glow_bloom": 0.3,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "neon_midnight"
+     },
+     "music": {
+      "cue": "dive/neon_night_market/trial/i3",
+      "bpm": 126,
+      "mood": "city-pop bass, festival drums, synth leads",
+      "stems": [
+       "drums",
+       "arp",
+       "lead"
+      ],
+      "loop": true
+     },
+     "title": "Glowstall Trial of Focus",
+     "depth": 1,
+     "grants": [
+      "f1.sigil1"
+     ],
+     "enemies": [
+      {
+       "name": "Moth Lights",
+       "role": "swarm",
+       "level": 77,
+       "count": 6,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Firework Hawker",
+       "role": "ranged",
+       "level": 67,
+       "count": 2,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Coin Beetle",
+       "role": "grunt",
+       "level": 60,
+       "count": 4,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Masked Barker",
+       "role": "elite",
+       "level": 58,
+       "count": 1,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Lantern Imp",
+       "role": "grunt",
+       "level": 73,
+       "count": 4,
+       "on_defeat": "de-res"
+      }
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Lantern Paper",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Neon Tube",
+        "rarity": "epic",
+        "weight": 21,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Rumor Token",
+        "rarity": "legendary",
+        "weight": 7,
+        "color": "#ffb238"
+       },
+       {
+        "item": "Koi Scale",
+        "rarity": "epic",
+        "weight": 21,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Steam Bun (heals)",
+        "rarity": "legendary",
+        "weight": 7,
+        "color": "#ffb238"
+       }
+      ],
+      "credits": [
+       60,
+       180
+      ]
+     }
+    },
+    {
+     "id": "f1.r02",
+     "floor": 1,
+     "cell": [
+      1,
+      3
+     ],
+     "archetype": "code_lock",
+     "label": "Code Lock",
+     "objective": {
+      "type": "code_lock",
+      "text": "Open the terminal and write the unlock program.",
+      "grants": null
+     },
+     "lighting": {
+      "sun_color": "#6a7bff",
+      "sun_energy": 0.25,
+      "sun_pitch_deg": -20,
+      "ambient_color": "#1a1236",
+      "ambient_energy": 0.45,
+      "fog_color": "#2a1240",
+      "fog_density": 0.015,
+      "glow_intensity": 1.4,
+      "glow_bloom": 0.3,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "neon_midnight"
+     },
+     "music": {
+      "cue": "dive/neon_night_market/code/i3",
+      "bpm": 118,
+      "mood": "city-pop bass, festival drums, synth leads",
+      "stems": [
+       "pulse",
+       "arp"
+      ],
+      "loop": true
+     },
+     "title": "Midnight Cipher Gate",
+     "depth": 2,
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Lantern Paper",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Neon Tube",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Rumor Token",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Koi Scale",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Steam Bun (heals)",
+        "rarity": "legendary",
+        "weight": 7,
+        "color": "#ffb238"
+       }
+      ],
+      "credits": [
+       60,
+       180
+      ]
+     },
+     "lock": {
+      "terminal_id": "term-f1.r02",
+      "opens": "door:f1.r06",
+      "puzzle": {
+       "kind": "count_up_nodes",
+       "signature": "unlock(pings)",
+       "prompt": "pings is a list of [host, status]. Return how many hosts are 'up'.",
+       "skill": "lists of lists (same idea as the HarborNet Ping Report lab)",
+       "examples": [
+        {
+         "args": [
+          [
+           [
+            "node0.dive",
+            "down"
+           ],
+           [
+            "node1.dive",
+            "up"
+           ],
+           [
+            "node2.dive",
+            "down"
+           ],
+           [
+            "node3.dive",
+            "up"
+           ]
+          ]
+         ],
+         "expect": 2
+        },
+        {
+         "args": [
+          [
+           [
+            "node0.dive",
+            "up"
+           ],
+           [
+            "node1.dive",
+            "up"
+           ],
+           [
+            "node2.dive",
+            "down"
+           ],
+           [
+            "node3.dive",
+            "up"
+           ],
+           [
+            "node4.dive",
+            "up"
+           ]
+          ]
+         ],
+         "expect": 4
+        },
+        {
+         "args": [
+          [
+           [
+            "node0.dive",
+            "up"
+           ],
+           [
+            "node1.dive",
+            "down"
+           ],
+           [
+            "node2.dive",
+            "up"
+           ]
+          ]
+         ],
+         "expect": 2
+        }
+       ],
+       "hidden_tests": 6
+      },
+      "campusos": {
+       "commands": [
+        "scan lock-f1-r02",
+        "cat /dive/f1.r02/lock.txt",
+        "edit unlock.py",
+        "run unlock.py",
+        "submit"
+       ],
+       "related_lab": "harbornet_diag_00",
+       "skill": "lists of lists (same idea as the HarborNet Ping Report lab)",
+       "sandbox": "CampusOS AST sandbox (fiction on made-up systems)"
+      },
+      "fallback": "slow brute-force minigame: no bonus loot, 2 extra in-game minutes"
+     }
+    },
+    {
+     "id": "f1.r03",
+     "floor": 1,
+     "cell": [
+      0,
+      3
+     ],
+     "archetype": "mob_arena",
+     "label": "Mob Arena",
+     "objective": {
+      "type": "clear_waves",
+      "count": 5,
+      "text": "Clear 5 waves."
+     },
+     "lighting": {
+      "sun_color": "#6a7bff",
+      "sun_energy": 0.25,
+      "sun_pitch_deg": -20,
+      "ambient_color": "#1a1236",
+      "ambient_energy": 0.45,
+      "fog_color": "#2a1240",
+      "fog_density": 0.015,
+      "glow_intensity": 1.4,
+      "glow_bloom": 0.3,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "neon_midnight"
+     },
+     "music": {
+      "cue": "dive/neon_night_market/arena/i3",
+      "bpm": 126,
+      "mood": "city-pop bass, festival drums, synth leads",
+      "stems": [
+       "drums",
+       "bass",
+       "lead"
+      ],
+      "loop": true
+     },
+     "title": "Midnight Arena",
+     "depth": 1,
+     "enemies": [
+      {
+       "name": "Firework Hawker",
+       "role": "ranged",
+       "level": 59,
+       "count": 2,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Noodle-Cart Ogre",
+       "role": "tank",
+       "level": 63,
+       "count": 1,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Moth Lights",
+       "role": "swarm",
+       "level": 62,
+       "count": 6,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Masked Barker",
+       "role": "elite",
+       "level": 75,
+       "count": 1,
+       "on_defeat": "de-res"
+      }
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Lantern Paper",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Neon Tube",
+        "rarity": "common",
+        "weight": 10,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Rumor Token",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Koi Scale",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Steam Bun (heals)",
+        "rarity": "epic",
+        "weight": 21,
+        "color": "#c46bff"
+       }
+      ],
+      "credits": [
+       60,
+       180
+      ]
+     }
+    },
+    {
+     "id": "f1.r04",
+     "floor": 1,
+     "cell": [
+      0,
+      1
+     ],
+     "archetype": "puzzle",
+     "label": "Puzzle",
+     "objective": {
+      "type": "glyph_memory",
+      "count": 7,
+      "text": "Repeat a 7-glyph sequence.",
+      "grants": "f1.sigil2"
+     },
+     "lighting": {
+      "sun_color": "#6a7bff",
+      "sun_energy": 0.25,
+      "sun_pitch_deg": -20,
+      "ambient_color": "#1a1236",
+      "ambient_energy": 0.45,
+      "fog_color": "#2a1240",
+      "fog_density": 0.015,
+      "glow_intensity": 1.4,
+      "glow_bloom": 0.3,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "neon_midnight"
+     },
+     "music": {
+      "cue": "dive/neon_night_market/puzzle/i3",
+      "bpm": 118,
+      "mood": "city-pop bass, festival drums, synth leads",
+      "stems": [
+       "pad",
+       "arp"
+      ],
+      "loop": true
+     },
+     "title": "Rumor Glyph Vault",
+     "depth": 1,
+     "grants": [
+      "f1.sigil2"
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Lantern Paper",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Neon Tube",
+        "rarity": "common",
+        "weight": 10,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Rumor Token",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Koi Scale",
+        "rarity": "common",
+        "weight": 10,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Steam Bun (heals)",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       }
+      ],
+      "credits": [
+       60,
+       180
+      ]
+     }
+    },
+    {
+     "id": "f1.r05",
+     "floor": 1,
+     "cell": [
+      0,
+      0
+     ],
+     "archetype": "trial",
+     "label": "Trial",
+     "objective": {
+      "type": "escort_drone",
+      "count": 1,
+      "text": "Escort the courier drone to the far door.",
+      "grants": "f1.sigil3"
+     },
+     "lighting": {
+      "sun_color": "#6a7bff",
+      "sun_energy": 0.25,
+      "sun_pitch_deg": -20,
+      "ambient_color": "#1a1236",
+      "ambient_energy": 0.45,
+      "fog_color": "#2a1240",
+      "fog_density": 0.015,
+      "glow_intensity": 1.4,
+      "glow_bloom": 0.3,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "neon_midnight"
+     },
+     "music": {
+      "cue": "dive/neon_night_market/trial/i3",
+      "bpm": 126,
+      "mood": "city-pop bass, festival drums, synth leads",
+      "stems": [
+       "drums",
+       "arp",
+       "lead"
+      ],
+      "loop": true
+     },
+     "title": "Rumor Trial of Care",
+     "depth": 2,
+     "grants": [
+      "f1.sigil3"
+     ],
+     "enemies": [
+      {
+       "name": "Coin Beetle",
+       "role": "grunt",
+       "level": 65,
+       "count": 4,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Firework Hawker",
+       "role": "ranged",
+       "level": 64,
+       "count": 2,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Moth Lights",
+       "role": "swarm",
+       "level": 68,
+       "count": 6,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Masked Barker",
+       "role": "elite",
+       "level": 82,
+       "count": 1,
+       "on_defeat": "de-res"
+      }
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Lantern Paper",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Neon Tube",
+        "rarity": "epic",
+        "weight": 21,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Rumor Token",
+        "rarity": "epic",
+        "weight": 21,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Koi Scale",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Steam Bun (heals)",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       }
+      ],
+      "credits": [
+       60,
+       180
+      ]
+     }
+    },
+    {
+     "id": "f1.r06",
+     "floor": 1,
+     "cell": [
+      1,
+      4
+     ],
+     "archetype": "puzzle",
+     "label": "Puzzle",
+     "objective": {
+      "type": "light_beams",
+      "count": 6,
+      "text": "Turn 6 mirrors so the beam reaches the crystal.",
+      "grants": "f1.sigil4"
+     },
+     "lighting": {
+      "sun_color": "#6a7bff",
+      "sun_energy": 0.25,
+      "sun_pitch_deg": -20,
+      "ambient_color": "#1a1236",
+      "ambient_energy": 0.45,
+      "fog_color": "#2a1240",
+      "fog_density": 0.015,
+      "glow_intensity": 1.4,
+      "glow_bloom": 0.3,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "neon_midnight"
+     },
+     "music": {
+      "cue": "dive/neon_night_market/puzzle/i3",
+      "bpm": 118,
+      "mood": "city-pop bass, festival drums, synth leads",
+      "stems": [
+       "pad",
+       "arp"
+      ],
+      "loop": true
+     },
+     "title": "Steam Beam Room",
+     "depth": 3,
+     "grants": [
+      "f1.sigil4"
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Lantern Paper",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Neon Tube",
+        "rarity": "epic",
+        "weight": 21,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Rumor Token",
+        "rarity": "legendary",
+        "weight": 7,
+        "color": "#ffb238"
+       },
+       {
+        "item": "Koi Scale",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Steam Bun (heals)",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       }
+      ],
+      "credits": [
+       60,
+       180
+      ]
+     }
+    },
+    {
+     "id": "f1.r07",
+     "floor": 1,
+     "cell": [
+      2,
+      3
+     ],
+     "archetype": "mob_arena",
+     "label": "Mob Arena",
+     "objective": {
+      "type": "clear_waves",
+      "count": 5,
+      "text": "Clear 5 waves."
+     },
+     "lighting": {
+      "sun_color": "#6a7bff",
+      "sun_energy": 0.25,
+      "sun_pitch_deg": -20,
+      "ambient_color": "#1a1236",
+      "ambient_energy": 0.45,
+      "fog_color": "#2a1240",
+      "fog_density": 0.015,
+      "glow_intensity": 1.4,
+      "glow_bloom": 0.3,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "neon_midnight"
+     },
+     "music": {
+      "cue": "dive/neon_night_market/arena/i3",
+      "bpm": 126,
+      "mood": "city-pop bass, festival drums, synth leads",
+      "stems": [
+       "drums",
+       "bass",
+       "lead"
+      ],
+      "loop": true
+     },
+     "title": "Paper-Moon Arena",
+     "depth": 3,
+     "enemies": [
+      {
+       "name": "Firework Hawker",
+       "role": "ranged",
+       "level": 70,
+       "count": 2,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Coin Beetle",
+       "role": "grunt",
+       "level": 68,
+       "count": 4,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Lantern Imp",
+       "role": "grunt",
+       "level": 80,
+       "count": 4,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Moth Lights",
+       "role": "swarm",
+       "level": 67,
+       "count": 6,
+       "on_defeat": "de-res"
+      }
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Lantern Paper",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Neon Tube",
+        "rarity": "epic",
+        "weight": 21,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Rumor Token",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Koi Scale",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Steam Bun (heals)",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       }
+      ],
+      "credits": [
+       60,
+       180
+      ]
+     }
+    },
+    {
+     "id": "f1.r08",
+     "floor": 1,
+     "cell": [
+      2,
+      2
+     ],
+     "archetype": "trial",
+     "label": "Trial",
+     "objective": {
+      "type": "escort_drone",
+      "count": 1,
+      "text": "Escort the courier drone to the far door.",
+      "grants": "f1.sigil5"
+     },
+     "lighting": {
+      "sun_color": "#6a7bff",
+      "sun_energy": 0.25,
+      "sun_pitch_deg": -20,
+      "ambient_color": "#1a1236",
+      "ambient_energy": 0.45,
+      "fog_color": "#2a1240",
+      "fog_density": 0.015,
+      "glow_intensity": 1.4,
+      "glow_bloom": 0.3,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "neon_midnight"
+     },
+     "music": {
+      "cue": "dive/neon_night_market/trial/i3",
+      "bpm": 126,
+      "mood": "city-pop bass, festival drums, synth leads",
+      "stems": [
+       "drums",
+       "arp",
+       "lead"
+      ],
+      "loop": true
+     },
+     "title": "Midnight Trial of Care",
+     "depth": 2,
+     "grants": [
+      "f1.sigil5"
+     ],
+     "enemies": [
+      {
+       "name": "Moth Lights",
+       "role": "swarm",
+       "level": 64,
+       "count": 6,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Noodle-Cart Ogre",
+       "role": "tank",
+       "level": 72,
+       "count": 1,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Masked Barker",
+       "role": "elite",
+       "level": 81,
+       "count": 1,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Coin Beetle",
+       "role": "grunt",
+       "level": 56,
+       "count": 4,
+       "on_defeat": "de-res"
+      }
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Lantern Paper",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Neon Tube",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Rumor Token",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Koi Scale",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Steam Bun (heals)",
+        "rarity": "epic",
+        "weight": 21,
+        "color": "#c46bff"
+       }
+      ],
+      "credits": [
+       60,
+       180
+      ]
+     }
+    },
+    {
+     "id": "f1.r09",
+     "floor": 1,
+     "cell": [
+      0,
+      4
+     ],
+     "archetype": "mob_arena",
+     "label": "Mob Arena",
+     "objective": {
+      "type": "tag_elites",
+      "count": 4,
+      "text": "Tag 4 elites before they reach the gate."
+     },
+     "lighting": {
+      "sun_color": "#6a7bff",
+      "sun_energy": 0.25,
+      "sun_pitch_deg": -20,
+      "ambient_color": "#1a1236",
+      "ambient_energy": 0.45,
+      "fog_color": "#2a1240",
+      "fog_density": 0.015,
+      "glow_intensity": 1.4,
+      "glow_bloom": 0.3,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "neon_midnight"
+     },
+     "music": {
+      "cue": "dive/neon_night_market/arena/i3",
+      "bpm": 126,
+      "mood": "city-pop bass, festival drums, synth leads",
+      "stems": [
+       "drums",
+       "bass",
+       "lead"
+      ],
+      "loop": true
+     },
+     "title": "Midnight Chase Ring",
+     "depth": 2,
+     "enemies": [
+      {
+       "name": "Coin Beetle",
+       "role": "grunt",
+       "level": 63,
+       "count": 4,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Lantern Imp",
+       "role": "grunt",
+       "level": 59,
+       "count": 4,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Noodle-Cart Ogre",
+       "role": "tank",
+       "level": 65,
+       "count": 1,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Moth Lights",
+       "role": "swarm",
+       "level": 67,
+       "count": 6,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Firework Hawker",
+       "role": "ranged",
+       "level": 76,
+       "count": 2,
+       "on_defeat": "de-res"
+      }
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Lantern Paper",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Neon Tube",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Rumor Token",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Koi Scale",
+        "rarity": "common",
+        "weight": 10,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Steam Bun (heals)",
+        "rarity": "epic",
+        "weight": 21,
+        "color": "#c46bff"
+       }
+      ],
+      "credits": [
+       60,
+       180
+      ]
+     }
+    },
+    {
+     "id": "f1.r10",
+     "floor": 1,
+     "cell": [
+      2,
+      4
+     ],
+     "archetype": "boss_gate",
+     "label": "Boss Gate",
+     "objective": {
+      "type": "defeat_boss",
+      "text": "Hold every sigil on this floor, open the gate, defeat the guardian."
+     },
+     "lighting": {
+      "sun_color": "#6a7bff",
+      "sun_energy": 0.5,
+      "sun_pitch_deg": -20,
+      "ambient_color": "#1a1236",
+      "ambient_energy": 0.35,
+      "fog_color": "#2a1240",
+      "fog_density": 0.025,
+      "glow_intensity": 1.5,
+      "glow_bloom": 0.3,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "neon_midnight+boss_rim"
+     },
+     "music": {
+      "cue": "dive/neon_night_market/boss/i3",
+      "bpm": 126,
+      "mood": "city-pop bass, festival drums, synth leads",
+      "stems": [
+       "drums",
+       "bass",
+       "lead",
+       "choir"
+      ],
+      "loop": true
+     },
+     "title": "Midnight Sealed Door",
+     "depth": 4,
+     "boss": {
+      "name": "Auctioneer of Rumors",
+      "title": "Rank S Floor Guardian",
+      "level": 82,
+      "scale": 1.0,
+      "phases": [
+       {
+        "n": 1,
+        "hp_pct": [
+         100,
+         67
+        ],
+        "mechanic": "bid with collected tokens",
+        "music": "dive/neon_night_market/boss_p1/i3"
+       },
+       {
+        "n": 2,
+        "hp_pct": [
+         67,
+         34
+        ],
+        "mechanic": "fake doubles",
+        "music": "dive/neon_night_market/boss_p2/i3"
+       },
+       {
+        "n": 3,
+        "hp_pct": [
+         34,
+         0
+        ],
+        "mechanic": "gavel slams",
+        "music": "dive/neon_night_market/boss_p3/i3"
+       }
+      ],
+      "adds": [
+       {
+        "name": "Lantern Imp",
+        "role": "grunt",
+        "level": 73,
+        "count": 5,
+        "on_defeat": "de-res"
+       },
+       {
+        "name": "Masked Barker",
+        "role": "elite",
+        "level": 77,
+        "count": 1,
+        "on_defeat": "de-res"
+       }
+      ],
+      "rule": "The gate opens only while you hold every sigil on this floor. The stair is beyond it.",
+      "intro_panels": [
+       {
+        "n": 1,
+        "shot": "wide_establishing",
+        "fx": [
+         "screen_tone"
+        ],
+        "caption": "The sealed gate. Something huge waits behind it.",
+        "sfx": null,
+        "hold_s": 1.58,
+        "scroll_px": 600,
+        "colors": [
+         "#ff3d9a",
+         "#ffd166"
+        ]
+       },
+       {
+        "n": 2,
+        "shot": "extreme_closeup_eyes",
+        "fx": [
+         "glow_rim"
+        ],
+        "caption": "Auctioneer of Rumors opens its eyes.",
+        "sfx": null,
+        "hold_s": 1.2,
+        "scroll_px": 720,
+        "colors": [
+         "#ff3d9a",
+         "#ffd166"
+        ]
+       },
+       {
+        "n": 3,
+        "shot": "low_angle_hero",
+        "fx": [
+         "speed_lines_radial",
+         "focus_burst"
+        ],
+        "caption": "The party steps forward.",
+        "sfx": null,
+        "hold_s": 1.6,
+        "scroll_px": 840,
+        "colors": [
+         "#ff3d9a",
+         "#ffd166"
+        ]
+       },
+       {
+        "n": 4,
+        "shot": "impact_frame",
+        "fx": [
+         "speed_lines_parallel",
+         "chromatic_split",
+         "ink_splash"
+        ],
+        "caption": "Auctioneer of Rumors!",
+        "sfx": "BOOM",
+        "hold_s": 1.2,
+        "scroll_px": 960,
+        "colors": [
+         "#ff3d9a",
+         "#ffd166"
+        ]
+       },
+       {
+        "n": 5,
+        "shot": "split_panel_faceoff",
+        "fx": [
+         "glow_rim"
+        ],
+        "caption": "Guardian and challengers, face to face.",
+        "sfx": null,
+        "hold_s": 1.41,
+        "scroll_px": 1080,
+        "colors": [
+         "#ff3d9a",
+         "#ffd166"
+        ]
+       }
+      ]
+     },
+     "requires": [
+      "f1.sigil1",
+      "f1.sigil2",
+      "f1.sigil3",
+      "f1.sigil4",
+      "f1.sigil5",
+      "f1.sigil6"
+     ],
+     "loot": {
+      "rolls": 3,
+      "entries": [
+       {
+        "item": "Lantern Paper",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Neon Tube",
+        "rarity": "rare",
+        "weight": 38,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Rumor Token",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Koi Scale",
+        "rarity": "epic",
+        "weight": 25,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Steam Bun (heals)",
+        "rarity": "epic",
+        "weight": 25,
+        "color": "#c46bff"
+       }
+      ],
+      "credits": [
+       60,
+       180
+      ],
+      "carryback": {
+       "kind": "phone case skin",
+       "note": "Cosmetic that also shows up on Jules in the Real World."
+      }
+     },
+     "stair_to": "f2.r00"
+    },
+    {
+     "id": "f1.r11",
+     "floor": 1,
+     "cell": [
+      2,
+      1
+     ],
+     "archetype": "trial",
+     "label": "Trial",
+     "objective": {
+      "type": "no_hit_run",
+      "count": 1,
+      "text": "Cross the hall without being tagged.",
+      "grants": "f1.sigil6"
+     },
+     "lighting": {
+      "sun_color": "#6a7bff",
+      "sun_energy": 0.25,
+      "sun_pitch_deg": -20,
+      "ambient_color": "#1a1236",
+      "ambient_energy": 0.45,
+      "fog_color": "#2a1240",
+      "fog_density": 0.015,
+      "glow_intensity": 1.4,
+      "glow_bloom": 0.3,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "neon_midnight"
+     },
+     "music": {
+      "cue": "dive/neon_night_market/trial/i3",
+      "bpm": 126,
+      "mood": "city-pop bass, festival drums, synth leads",
+      "stems": [
+       "drums",
+       "arp",
+       "lead"
+      ],
+      "loop": true
+     },
+     "title": "Lantern Trial of Focus",
+     "depth": 3,
+     "grants": [
+      "f1.sigil6"
+     ],
+     "enemies": [
+      {
+       "name": "Lantern Imp",
+       "role": "grunt",
+       "level": 56,
+       "count": 4,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Noodle-Cart Ogre",
+       "role": "tank",
+       "level": 67,
+       "count": 1,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Coin Beetle",
+       "role": "grunt",
+       "level": 64,
+       "count": 4,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Firework Hawker",
+       "role": "ranged",
+       "level": 76,
+       "count": 2,
+       "on_defeat": "de-res"
+      }
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Lantern Paper",
+        "rarity": "epic",
+        "weight": 21,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Neon Tube",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Rumor Token",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Koi Scale",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Steam Bun (heals)",
+        "rarity": "legendary",
+        "weight": 7,
+        "color": "#ffb238"
+       }
+      ],
+      "credits": [
+       60,
+       180
+      ]
+     }
+    },
+    {
+     "id": "f1.r12",
+     "floor": 1,
+     "cell": [
+      3,
+      3
+     ],
+     "archetype": "hidden",
+     "label": "Hidden Room",
+     "objective": {
+      "type": "discover",
+      "text": "Find the way in, then open the cache."
+     },
+     "lighting": {
+      "sun_color": "#6a7bff",
+      "sun_energy": 0.3,
+      "sun_pitch_deg": -20,
+      "ambient_color": "#1a1236",
+      "ambient_energy": 0.4,
+      "fog_color": "#2a1240",
+      "fog_density": 0.015,
+      "glow_intensity": 1.1,
+      "glow_bloom": 0.3,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "neon_midnight+hidden_dim"
+     },
+     "music": {
+      "cue": "dive/neon_night_market/hidden/i3",
+      "bpm": 106,
+      "mood": "city-pop bass, festival drums, synth leads",
+      "stems": [
+       "pad",
+       "music_box"
+      ],
+      "loop": true
+     },
+     "title": "Lantern Off-Map Room",
+     "depth": 4,
+     "hidden": {
+      "condition": "stand still on the waypoint for 10 seconds",
+      "reveals_edge": true
+     },
+     "loot": {
+      "rolls": 2,
+      "entries": [
+       {
+        "item": "Lantern Paper",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Neon Tube",
+        "rarity": "rare",
+        "weight": 38,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Rumor Token",
+        "rarity": "epic",
+        "weight": 25,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Koi Scale",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Steam Bun (heals)",
+        "rarity": "rare",
+        "weight": 38,
+        "color": "#4aa8ff"
+       }
+      ],
+      "credits": [
+       60,
+       180
+      ],
+      "carryback": {
+       "kind": "jacket stripe",
+       "note": "Cosmetic that also shows up on Jules in the Real World."
+      }
+     },
+     "bounty": {
+      "from_watcher": "Keeper of Spare Keys",
+      "task": "finish the trial under par",
+      "reward": "rare cosmetic + Watcher favour"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "a": "f1.r00",
+     "b": "f1.r01",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f1.r01",
+     "b": "f1.r02",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f1.r00",
+     "b": "f1.r03",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f1.r00",
+     "b": "f1.r04",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f1.r04",
+     "b": "f1.r05",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f1.r02",
+     "b": "f1.r06",
+     "kind": "dive_locked"
+    },
+    {
+     "a": "f1.r02",
+     "b": "f1.r07",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f1.r01",
+     "b": "f1.r08",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f1.r03",
+     "b": "f1.r09",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f1.r06",
+     "b": "f1.r10",
+     "kind": "dive_gate"
+    },
+    {
+     "a": "f1.r08",
+     "b": "f1.r11",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f1.r07",
+     "b": "f1.r12",
+     "kind": "dive_hidden"
+    },
+    {
+     "a": "f1.r02",
+     "b": "f1.r03",
+     "kind": "dive_path",
+     "loop": true
+    },
+    {
+     "a": "f1.r07",
+     "b": "f1.r08",
+     "kind": "dive_path",
+     "loop": true
+    }
+   ],
+   "safe_town": "f1.r00",
+   "boss_room": "f1.r10",
+   "critical_path": [
+    "f1.r00",
+    "f1.r01",
+    "f1.r02",
+    "f1.r06",
+    "f1.r10"
+   ],
+   "sigils": [
+    "f1.sigil1",
+    "f1.sigil2",
+    "f1.sigil3",
+    "f1.sigil4",
+    "f1.sigil5",
+    "f1.sigil6"
+   ],
+   "red_gate": false,
+   "scenario": {
+    "number": 1,
+    "category": "Main",
+    "difficulty": "S",
+    "clear": [
+     "Collect 6 sigils",
+     "Defeat the guardian in Midnight Sealed Door"
+    ],
+    "time_limit_min": 60,
+    "reward": "600 Dive Credits, floor unlock",
+    "failure": "Logged out to the lobby. Banked loot stays; unbanked loot is lost.",
+    "note": "Optional: Watchers may post bounties."
+   }
+  },
+  {
+   "index": 2,
+   "name": "Floor 2: The Midnight Causeway",
+   "grid": [
+    5,
+    5
+   ],
+   "rooms": [
+    {
+     "id": "f2.r00",
+     "floor": 2,
+     "cell": [
+      0,
+      2
+     ],
+     "archetype": "safe_town",
+     "label": "Safe Town",
+     "objective": {
+      "type": "rest",
+      "text": "Rest, trade and touch the waypoint to save. No combat here.",
+      "combat": false
+     },
+     "lighting": {
+      "sun_color": "#ffd9a0",
+      "sun_energy": 1.0,
+      "sun_pitch_deg": -20,
+      "ambient_color": "#1a1236",
+      "ambient_energy": 0.9,
+      "fog_color": "#2a1240",
+      "fog_density": 0.015,
+      "glow_intensity": 0.6,
+      "glow_bloom": 0.3,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "neon_midnight+safe_warm"
+     },
+     "music": {
+      "cue": "dive/neon_night_market/town/i3",
+      "bpm": 106,
+      "mood": "city-pop bass, festival drums, synth leads",
+      "stems": [
+       "pad",
+       "melody",
+       "light_perc"
+      ],
+      "loop": true
+     },
+     "title": "Midnight Save Garden",
+     "depth": 0,
+     "services": [
+      "waypoint_save",
+      "vendor",
+      "repair_bench",
+      "party_board",
+      "log_out_pad"
+     ],
+     "arrive_from": "f1.stair"
+    },
+    {
+     "id": "f2.r01",
+     "floor": 2,
+     "cell": [
+      1,
+      2
+     ],
+     "archetype": "trial",
+     "label": "Trial",
+     "objective": {
+      "type": "no_hit_run",
+      "count": 1,
+      "text": "Cross the hall without being tagged.",
+      "grants": "f2.sigil1"
+     },
+     "lighting": {
+      "sun_color": "#6a7bff",
+      "sun_energy": 0.25,
+      "sun_pitch_deg": -20,
+      "ambient_color": "#1a1236",
+      "ambient_energy": 0.45,
+      "fog_color": "#2a1240",
+      "fog_density": 0.015,
+      "glow_intensity": 1.4,
+      "glow_bloom": 0.3,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "neon_midnight"
+     },
+     "music": {
+      "cue": "dive/neon_night_market/trial/i3",
+      "bpm": 126,
+      "mood": "city-pop bass, festival drums, synth leads",
+      "stems": [
+       "drums",
+       "arp",
+       "lead"
+      ],
+      "loop": true
+     },
+     "title": "Midnight Trial of Focus",
+     "depth": 1,
+     "grants": [
+      "f2.sigil1"
+     ],
+     "enemies": [
+      {
+       "name": "Masked Barker",
+       "role": "elite",
+       "level": 75,
+       "count": 1,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Moth Lights",
+       "role": "swarm",
+       "level": 61,
+       "count": 6,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Firework Hawker",
+       "role": "ranged",
+       "level": 80,
+       "count": 2,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Noodle-Cart Ogre",
+       "role": "tank",
+       "level": 66,
+       "count": 1,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Coin Beetle",
+       "role": "grunt",
+       "level": 68,
+       "count": 4,
+       "on_defeat": "de-res"
+      }
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Lantern Paper",
+        "rarity": "epic",
+        "weight": 21,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Neon Tube",
+        "rarity": "epic",
+        "weight": 21,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Rumor Token",
+        "rarity": "epic",
+        "weight": 21,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Koi Scale",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Steam Bun (heals)",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       }
+      ],
+      "credits": [
+       60,
+       180
+      ]
+     }
+    },
+    {
+     "id": "f2.r02",
+     "floor": 2,
+     "cell": [
+      1,
+      3
+     ],
+     "archetype": "mob_arena",
+     "label": "Mob Arena",
+     "objective": {
+      "type": "clear_waves",
+      "count": 5,
+      "text": "Clear 5 waves."
+     },
+     "lighting": {
+      "sun_color": "#6a7bff",
+      "sun_energy": 0.25,
+      "sun_pitch_deg": -20,
+      "ambient_color": "#1a1236",
+      "ambient_energy": 0.45,
+      "fog_color": "#2a1240",
+      "fog_density": 0.015,
+      "glow_intensity": 1.4,
+      "glow_bloom": 0.3,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "neon_midnight"
+     },
+     "music": {
+      "cue": "dive/neon_night_market/arena/i3",
+      "bpm": 126,
+      "mood": "city-pop bass, festival drums, synth leads",
+      "stems": [
+       "drums",
+       "bass",
+       "lead"
+      ],
+      "loop": true
+     },
+     "title": "Steam Arena",
+     "depth": 2,
+     "enemies": [
+      {
+       "name": "Firework Hawker",
+       "role": "ranged",
+       "level": 77,
+       "count": 2,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Noodle-Cart Ogre",
+       "role": "tank",
+       "level": 61,
+       "count": 1,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Lantern Imp",
+       "role": "grunt",
+       "level": 57,
+       "count": 4,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Coin Beetle",
+       "role": "grunt",
+       "level": 73,
+       "count": 4,
+       "on_defeat": "de-res"
+      }
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Lantern Paper",
+        "rarity": "common",
+        "weight": 10,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Neon Tube",
+        "rarity": "epic",
+        "weight": 21,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Rumor Token",
+        "rarity": "legendary",
+        "weight": 7,
+        "color": "#ffb238"
+       },
+       {
+        "item": "Koi Scale",
+        "rarity": "common",
+        "weight": 10,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Steam Bun (heals)",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       }
+      ],
+      "credits": [
+       60,
+       180
+      ]
+     }
+    },
+    {
+     "id": "f2.r03",
+     "floor": 2,
+     "cell": [
+      2,
+      2
+     ],
+     "archetype": "puzzle",
+     "label": "Puzzle",
+     "objective": {
+      "type": "glyph_memory",
+      "count": 6,
+      "text": "Repeat a 6-glyph sequence.",
+      "grants": "f2.sigil2"
+     },
+     "lighting": {
+      "sun_color": "#6a7bff",
+      "sun_energy": 0.25,
+      "sun_pitch_deg": -20,
+      "ambient_color": "#1a1236",
+      "ambient_energy": 0.45,
+      "fog_color": "#2a1240",
+      "fog_density": 0.015,
+      "glow_intensity": 1.4,
+      "glow_bloom": 0.3,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "neon_midnight"
+     },
+     "music": {
+      "cue": "dive/neon_night_market/puzzle/i3",
+      "bpm": 118,
+      "mood": "city-pop bass, festival drums, synth leads",
+      "stems": [
+       "pad",
+       "arp"
+      ],
+      "loop": true
+     },
+     "title": "Steam Glyph Vault",
+     "depth": 2,
+     "grants": [
+      "f2.sigil2"
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Lantern Paper",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Neon Tube",
+        "rarity": "common",
+        "weight": 10,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Rumor Token",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Koi Scale",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Steam Bun (heals)",
+        "rarity": "legendary",
+        "weight": 7,
+        "color": "#ffb238"
+       }
+      ],
+      "credits": [
+       60,
+       180
+      ]
+     }
+    },
+    {
+     "id": "f2.r04",
+     "floor": 2,
+     "cell": [
+      3,
+      2
+     ],
+     "archetype": "trial",
+     "label": "Trial",
+     "objective": {
+      "type": "time_trial",
+      "count": 42,
+      "text": "Reach the bell in 42 seconds.",
+      "grants": "f2.sigil3"
+     },
+     "lighting": {
+      "sun_color": "#6a7bff",
+      "sun_energy": 0.25,
+      "sun_pitch_deg": -20,
+      "ambient_color": "#1a1236",
+      "ambient_energy": 0.45,
+      "fog_color": "#2a1240",
+      "fog_density": 0.015,
+      "glow_intensity": 1.4,
+      "glow_bloom": 0.3,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "neon_midnight"
+     },
+     "music": {
+      "cue": "dive/neon_night_market/trial/i3",
+      "bpm": 126,
+      "mood": "city-pop bass, festival drums, synth leads",
+      "stems": [
+       "drums",
+       "arp",
+       "lead"
+      ],
+      "loop": true
+     },
+     "title": "Rumor Trial of Speed",
+     "depth": 3,
+     "grants": [
+      "f2.sigil3"
+     ],
+     "enemies": [
+      {
+       "name": "Firework Hawker",
+       "role": "ranged",
+       "level": 58,
+       "count": 2,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Moth Lights",
+       "role": "swarm",
+       "level": 62,
+       "count": 6,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Coin Beetle",
+       "role": "grunt",
+       "level": 75,
+       "count": 4,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Lantern Imp",
+       "role": "grunt",
+       "level": 76,
+       "count": 4,
+       "on_defeat": "de-res"
+      }
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Lantern Paper",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Neon Tube",
+        "rarity": "legendary",
+        "weight": 7,
+        "color": "#ffb238"
+       },
+       {
+        "item": "Rumor Token",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Koi Scale",
+        "rarity": "common",
+        "weight": 10,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Steam Bun (heals)",
+        "rarity": "common",
+        "weight": 10,
+        "color": "#cfd6e0"
+       }
+      ],
+      "credits": [
+       60,
+       180
+      ]
+     }
+    },
+    {
+     "id": "f2.r05",
+     "floor": 2,
+     "cell": [
+      2,
+      3
+     ],
+     "archetype": "puzzle",
+     "label": "Puzzle",
+     "objective": {
+      "type": "light_beams",
+      "count": 7,
+      "text": "Turn 7 mirrors so the beam reaches the crystal.",
+      "grants": "f2.sigil4"
+     },
+     "lighting": {
+      "sun_color": "#6a7bff",
+      "sun_energy": 0.25,
+      "sun_pitch_deg": -20,
+      "ambient_color": "#1a1236",
+      "ambient_energy": 0.45,
+      "fog_color": "#2a1240",
+      "fog_density": 0.015,
+      "glow_intensity": 1.4,
+      "glow_bloom": 0.3,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "neon_midnight"
+     },
+     "music": {
+      "cue": "dive/neon_night_market/puzzle/i3",
+      "bpm": 118,
+      "mood": "city-pop bass, festival drums, synth leads",
+      "stems": [
+       "pad",
+       "arp"
+      ],
+      "loop": true
+     },
+     "title": "Paper-Moon Beam Room",
+     "depth": 3,
+     "grants": [
+      "f2.sigil4"
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Lantern Paper",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Neon Tube",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Rumor Token",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Koi Scale",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Steam Bun (heals)",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       }
+      ],
+      "credits": [
+       60,
+       180
+      ]
+     }
+    },
+    {
+     "id": "f2.r06",
+     "floor": 2,
+     "cell": [
+      0,
+      3
+     ],
+     "archetype": "puzzle",
+     "label": "Puzzle",
+     "objective": {
+      "type": "light_beams",
+      "count": 6,
+      "text": "Turn 6 mirrors so the beam reaches the crystal.",
+      "grants": "f2.sigil5"
+     },
+     "lighting": {
+      "sun_color": "#6a7bff",
+      "sun_energy": 0.25,
+      "sun_pitch_deg": -20,
+      "ambient_color": "#1a1236",
+      "ambient_energy": 0.45,
+      "fog_color": "#2a1240",
+      "fog_density": 0.015,
+      "glow_intensity": 1.4,
+      "glow_bloom": 0.3,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "neon_midnight"
+     },
+     "music": {
+      "cue": "dive/neon_night_market/puzzle/i3",
+      "bpm": 118,
+      "mood": "city-pop bass, festival drums, synth leads",
+      "stems": [
+       "pad",
+       "arp"
+      ],
+      "loop": true
+     },
+     "title": "Glowstall Beam Room",
+     "depth": 3,
+     "grants": [
+      "f2.sigil5"
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Lantern Paper",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Neon Tube",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Rumor Token",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Koi Scale",
+        "rarity": "legendary",
+        "weight": 7,
+        "color": "#ffb238"
+       },
+       {
+        "item": "Steam Bun (heals)",
+        "rarity": "common",
+        "weight": 10,
+        "color": "#cfd6e0"
+       }
+      ],
+      "credits": [
+       60,
+       180
+      ]
+     }
+    },
+    {
+     "id": "f2.r07",
+     "floor": 2,
+     "cell": [
+      3,
+      3
+     ],
+     "archetype": "code_lock",
+     "label": "Code Lock",
+     "objective": {
+      "type": "code_lock",
+      "text": "Open the terminal and write the unlock program.",
+      "grants": null
+     },
+     "lighting": {
+      "sun_color": "#6a7bff",
+      "sun_energy": 0.25,
+      "sun_pitch_deg": -20,
+      "ambient_color": "#1a1236",
+      "ambient_energy": 0.45,
+      "fog_color": "#2a1240",
+      "fog_density": 0.015,
+      "glow_intensity": 1.4,
+      "glow_bloom": 0.3,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "neon_midnight"
+     },
+     "music": {
+      "cue": "dive/neon_night_market/code/i3",
+      "bpm": 118,
+      "mood": "city-pop bass, festival drums, synth leads",
+      "stems": [
+       "pulse",
+       "arp"
+      ],
+      "loop": true
+     },
+     "title": "Glowstall Patch Room",
+     "depth": 4,
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Lantern Paper",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Neon Tube",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Rumor Token",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Koi Scale",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Steam Bun (heals)",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       }
+      ],
+      "credits": [
+       60,
+       180
+      ]
+     },
+     "lock": {
+      "terminal_id": "term-f2.r07",
+      "opens": "door:f2.r09",
+      "puzzle": {
+       "kind": "sum_evens",
+       "signature": "unlock(nums)",
+       "prompt": "Return the sum of the even numbers in nums.",
+       "skill": "loops and conditionals",
+       "examples": [
+        {
+         "args": [
+          [
+           26,
+           9,
+           19
+          ]
+         ],
+         "expect": 26
+        },
+        {
+         "args": [
+          [
+           15,
+           25,
+           7,
+           8
+          ]
+         ],
+         "expect": 8
+        },
+        {
+         "args": [
+          [
+           27,
+           6,
+           22,
+           7,
+           9
+          ]
+         ],
+         "expect": 28
+        }
+       ],
+       "hidden_tests": 6
+      },
+      "campusos": {
+       "commands": [
+        "scan lock-f2-r07",
+        "cat /dive/f2.r07/lock.txt",
+        "edit unlock.py",
+        "run unlock.py",
+        "submit"
+       ],
+       "related_lab": "intro_python_01",
+       "skill": "loops and conditionals",
+       "sandbox": "CampusOS AST sandbox (fiction on made-up systems)"
+      },
+      "fallback": "slow brute-force minigame: no bonus loot, 2 extra in-game minutes"
+     }
+    },
+    {
+     "id": "f2.r08",
+     "floor": 2,
+     "cell": [
+      4,
+      3
+     ],
+     "archetype": "trial",
+     "label": "Trial",
+     "objective": {
+      "type": "no_hit_run",
+      "count": 1,
+      "text": "Cross the hall without being tagged.",
+      "grants": "f2.sigil6"
+     },
+     "lighting": {
+      "sun_color": "#6a7bff",
+      "sun_energy": 0.25,
+      "sun_pitch_deg": -20,
+      "ambient_color": "#1a1236",
+      "ambient_energy": 0.45,
+      "fog_color": "#2a1240",
+      "fog_density": 0.015,
+      "glow_intensity": 1.4,
+      "glow_bloom": 0.3,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "neon_midnight"
+     },
+     "music": {
+      "cue": "dive/neon_night_market/trial/i3",
+      "bpm": 126,
+      "mood": "city-pop bass, festival drums, synth leads",
+      "stems": [
+       "drums",
+       "arp",
+       "lead"
+      ],
+      "loop": true
+     },
+     "title": "Paper-Moon Trial of Focus",
+     "depth": 5,
+     "grants": [
+      "f2.sigil6"
+     ],
+     "enemies": [
+      {
+       "name": "Moth Lights",
+       "role": "swarm",
+       "level": 73,
+       "count": 6,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Noodle-Cart Ogre",
+       "role": "tank",
+       "level": 65,
+       "count": 1,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Masked Barker",
+       "role": "elite",
+       "level": 80,
+       "count": 1,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Coin Beetle",
+       "role": "grunt",
+       "level": 77,
+       "count": 4,
+       "on_defeat": "de-res"
+      }
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Lantern Paper",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Neon Tube",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Rumor Token",
+        "rarity": "epic",
+        "weight": 21,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Koi Scale",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Steam Bun (heals)",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       }
+      ],
+      "credits": [
+       60,
+       180
+      ]
+     }
+    },
+    {
+     "id": "f2.r09",
+     "floor": 2,
+     "cell": [
+      3,
+      4
+     ],
+     "archetype": "trial",
+     "label": "Trial",
+     "objective": {
+      "type": "survive_waves",
+      "count": 5,
+      "text": "Survive 5 waves.",
+      "grants": "f2.sigil7"
+     },
+     "lighting": {
+      "sun_color": "#6a7bff",
+      "sun_energy": 0.25,
+      "sun_pitch_deg": -20,
+      "ambient_color": "#1a1236",
+      "ambient_energy": 0.45,
+      "fog_color": "#2a1240",
+      "fog_density": 0.015,
+      "glow_intensity": 1.4,
+      "glow_bloom": 0.3,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "neon_midnight"
+     },
+     "music": {
+      "cue": "dive/neon_night_market/trial/i3",
+      "bpm": 126,
+      "mood": "city-pop bass, festival drums, synth leads",
+      "stems": [
+       "drums",
+       "arp",
+       "lead"
+      ],
+      "loop": true
+     },
+     "title": "Steam Trial of Nerve",
+     "depth": 5,
+     "grants": [
+      "f2.sigil7"
+     ],
+     "enemies": [
+      {
+       "name": "Moth Lights",
+       "role": "swarm",
+       "level": 69,
+       "count": 6,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Firework Hawker",
+       "role": "ranged",
+       "level": 58,
+       "count": 2,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Lantern Imp",
+       "role": "grunt",
+       "level": 77,
+       "count": 4,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Noodle-Cart Ogre",
+       "role": "tank",
+       "level": 72,
+       "count": 1,
+       "on_defeat": "de-res"
+      }
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Lantern Paper",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Neon Tube",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Rumor Token",
+        "rarity": "epic",
+        "weight": 21,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Koi Scale",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Steam Bun (heals)",
+        "rarity": "common",
+        "weight": 10,
+        "color": "#cfd6e0"
+       }
+      ],
+      "credits": [
+       60,
+       180
+      ]
+     }
+    },
+    {
+     "id": "f2.r10",
+     "floor": 2,
+     "cell": [
+      2,
+      4
+     ],
+     "archetype": "puzzle",
+     "label": "Puzzle",
+     "objective": {
+      "type": "light_beams",
+      "count": 7,
+      "text": "Turn 7 mirrors so the beam reaches the crystal.",
+      "grants": "f2.sigil8"
+     },
+     "lighting": {
+      "sun_color": "#6a7bff",
+      "sun_energy": 0.25,
+      "sun_pitch_deg": -20,
+      "ambient_color": "#1a1236",
+      "ambient_energy": 0.45,
+      "fog_color": "#2a1240",
+      "fog_density": 0.015,
+      "glow_intensity": 1.4,
+      "glow_bloom": 0.3,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "neon_midnight"
+     },
+     "music": {
+      "cue": "dive/neon_night_market/puzzle/i3",
+      "bpm": 118,
+      "mood": "city-pop bass, festival drums, synth leads",
+      "stems": [
+       "pad",
+       "arp"
+      ],
+      "loop": true
+     },
+     "title": "Rumor Beam Room",
+     "depth": 4,
+     "grants": [
+      "f2.sigil8"
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Lantern Paper",
+        "rarity": "epic",
+        "weight": 21,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Neon Tube",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Rumor Token",
+        "rarity": "epic",
+        "weight": 21,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Koi Scale",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Steam Bun (heals)",
+        "rarity": "epic",
+        "weight": 21,
+        "color": "#c46bff"
+       }
+      ],
+      "credits": [
+       60,
+       180
+      ]
+     }
+    },
+    {
+     "id": "f2.r11",
+     "floor": 2,
+     "cell": [
+      1,
+      4
+     ],
+     "archetype": "trial",
+     "label": "Trial",
+     "objective": {
+      "type": "escort_drone",
+      "count": 1,
+      "text": "Escort the courier drone to the far door.",
+      "grants": "f2.sigil9"
+     },
+     "lighting": {
+      "sun_color": "#6a7bff",
+      "sun_energy": 0.25,
+      "sun_pitch_deg": -20,
+      "ambient_color": "#1a1236",
+      "ambient_energy": 0.45,
+      "fog_color": "#2a1240",
+      "fog_density": 0.015,
+      "glow_intensity": 1.4,
+      "glow_bloom": 0.3,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "neon_midnight"
+     },
+     "music": {
+      "cue": "dive/neon_night_market/trial/i3",
+      "bpm": 126,
+      "mood": "city-pop bass, festival drums, synth leads",
+      "stems": [
+       "drums",
+       "arp",
+       "lead"
+      ],
+      "loop": true
+     },
+     "title": "Rumor Trial of Care",
+     "depth": 5,
+     "grants": [
+      "f2.sigil9"
+     ],
+     "enemies": [
+      {
+       "name": "Coin Beetle",
+       "role": "grunt",
+       "level": 75,
+       "count": 4,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Moth Lights",
+       "role": "swarm",
+       "level": 61,
+       "count": 6,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Masked Barker",
+       "role": "elite",
+       "level": 82,
+       "count": 1,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Noodle-Cart Ogre",
+       "role": "tank",
+       "level": 75,
+       "count": 1,
+       "on_defeat": "de-res"
+      }
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Lantern Paper",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Neon Tube",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Rumor Token",
+        "rarity": "epic",
+        "weight": 21,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Koi Scale",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Steam Bun (heals)",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       }
+      ],
+      "credits": [
+       60,
+       180
+      ]
+     }
+    },
+    {
+     "id": "f2.r12",
+     "floor": 2,
+     "cell": [
+      4,
+      4
+     ],
+     "archetype": "boss_gate",
+     "label": "Boss Gate",
+     "objective": {
+      "type": "defeat_boss",
+      "text": "Hold every sigil on this floor, open the gate, defeat the guardian."
+     },
+     "lighting": {
+      "sun_color": "#6a7bff",
+      "sun_energy": 0.5,
+      "sun_pitch_deg": -20,
+      "ambient_color": "#1a1236",
+      "ambient_energy": 0.35,
+      "fog_color": "#2a1240",
+      "fog_density": 0.025,
+      "glow_intensity": 1.5,
+      "glow_bloom": 0.3,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "neon_midnight+boss_rim"
+     },
+     "music": {
+      "cue": "dive/neon_night_market/boss/i3",
+      "bpm": 126,
+      "mood": "city-pop bass, festival drums, synth leads",
+      "stems": [
+       "drums",
+       "bass",
+       "lead",
+       "choir"
+      ],
+      "loop": true
+     },
+     "title": "Lantern Sealed Door",
+     "depth": 6,
+     "boss": {
+      "name": "Neon Koi Dragon",
+      "title": "Rank S Floor Guardian",
+      "level": 83,
+      "scale": 1.0,
+      "phases": [
+       {
+        "n": 1,
+        "hp_pct": [
+         100,
+         67
+        ],
+        "mechanic": "swims through signs",
+        "music": "dive/neon_night_market/boss_p1/i3"
+       },
+       {
+        "n": 2,
+        "hp_pct": [
+         67,
+         34
+        ],
+        "mechanic": "light-up weak scales",
+        "music": "dive/neon_night_market/boss_p2/i3"
+       },
+       {
+        "n": 3,
+        "hp_pct": [
+         34,
+         0
+        ],
+        "mechanic": "steam vents",
+        "music": "dive/neon_night_market/boss_p3/i3"
+       }
+      ],
+      "adds": [
+       {
+        "name": "Firework Hawker",
+        "role": "ranged",
+        "level": 57,
+        "count": 3,
+        "on_defeat": "de-res"
+       },
+       {
+        "name": "Coin Beetle",
+        "role": "grunt",
+        "level": 69,
+        "count": 5,
+        "on_defeat": "de-res"
+       }
+      ],
+      "rule": "The gate opens only while you hold every sigil on this floor. The stair is beyond it.",
+      "intro_panels": [
+       {
+        "n": 1,
+        "shot": "wide_establishing",
+        "fx": [
+         "screen_tone"
+        ],
+        "caption": "The sealed gate. Something huge waits behind it.",
+        "sfx": null,
+        "hold_s": 1.65,
+        "scroll_px": 600,
+        "colors": [
+         "#ff3d9a",
+         "#ffd166"
+        ]
+       },
+       {
+        "n": 2,
+        "shot": "extreme_closeup_eyes",
+        "fx": [
+         "glow_rim"
+        ],
+        "caption": "Neon Koi Dragon opens its eyes.",
+        "sfx": null,
+        "hold_s": 1.25,
+        "scroll_px": 720,
+        "colors": [
+         "#ff3d9a",
+         "#ffd166"
+        ]
+       },
+       {
+        "n": 3,
+        "shot": "low_angle_hero",
+        "fx": [
+         "speed_lines_radial",
+         "focus_burst"
+        ],
+        "caption": "The party steps forward.",
+        "sfx": null,
+        "hold_s": 1.85,
+        "scroll_px": 840,
+        "colors": [
+         "#ff3d9a",
+         "#ffd166"
+        ]
+       },
+       {
+        "n": 4,
+        "shot": "impact_frame",
+        "fx": [
+         "speed_lines_parallel",
+         "chromatic_split",
+         "ink_splash"
+        ],
+        "caption": "Neon Koi Dragon!",
+        "sfx": "BOOM",
+        "hold_s": 1.6,
+        "scroll_px": 960,
+        "colors": [
+         "#ff3d9a",
+         "#ffd166"
+        ]
+       },
+       {
+        "n": 5,
+        "shot": "split_panel_faceoff",
+        "fx": [
+         "glow_rim"
+        ],
+        "caption": "Guardian and challengers, face to face.",
+        "sfx": null,
+        "hold_s": 1.3,
+        "scroll_px": 1080,
+        "colors": [
+         "#ff3d9a",
+         "#ffd166"
+        ]
+       }
+      ]
+     },
+     "requires": [
+      "f2.sigil1",
+      "f2.sigil2",
+      "f2.sigil3",
+      "f2.sigil4",
+      "f2.sigil5",
+      "f2.sigil6",
+      "f2.sigil7",
+      "f2.sigil8",
+      "f2.sigil9"
+     ],
+     "loot": {
+      "rolls": 3,
+      "entries": [
+       {
+        "item": "Lantern Paper",
+        "rarity": "rare",
+        "weight": 38,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Neon Tube",
+        "rarity": "epic",
+        "weight": 25,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Rumor Token",
+        "rarity": "rare",
+        "weight": 38,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Koi Scale",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Steam Bun (heals)",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       }
+      ],
+      "credits": [
+       60,
+       180
+      ],
+      "carryback": {
+       "kind": "jacket stripe",
+       "note": "Cosmetic that also shows up on Jules in the Real World."
+      }
+     },
+     "stair_to": "f3.r00"
+    },
+    {
+     "id": "f2.r13",
+     "floor": 2,
+     "cell": [
+      0,
+      4
+     ],
+     "archetype": "hidden",
+     "label": "Hidden Room",
+     "objective": {
+      "type": "discover",
+      "text": "Find the way in, then open the cache."
+     },
+     "lighting": {
+      "sun_color": "#6a7bff",
+      "sun_energy": 0.3,
+      "sun_pitch_deg": -20,
+      "ambient_color": "#1a1236",
+      "ambient_energy": 0.4,
+      "fog_color": "#2a1240",
+      "fog_density": 0.015,
+      "glow_intensity": 1.1,
+      "glow_bloom": 0.3,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "neon_midnight+hidden_dim"
+     },
+     "music": {
+      "cue": "dive/neon_night_market/hidden/i3",
+      "bpm": 106,
+      "mood": "city-pop bass, festival drums, synth leads",
+      "stems": [
+       "pad",
+       "music_box"
+      ],
+      "loop": true
+     },
+     "title": "Lantern Glitch Pocket",
+     "depth": 6,
+     "hidden": {
+      "condition": "return here at in-game night",
+      "reveals_edge": true
+     },
+     "loot": {
+      "rolls": 2,
+      "entries": [
+       {
+        "item": "Lantern Paper",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Neon Tube",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Rumor Token",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Koi Scale",
+        "rarity": "common",
+        "weight": 10,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Steam Bun (heals)",
+        "rarity": "rare",
+        "weight": 38,
+        "color": "#4aa8ff"
+       }
+      ],
+      "credits": [
+       60,
+       180
+      ],
+      "carryback": {
+       "kind": "dorm poster",
+       "note": "Cosmetic that also shows up on Jules in the Real World."
+      }
+     },
+     "bounty": {
+      "from_watcher": "Patron of Late Buses",
+      "task": "clear this floor without a de-res",
+      "reward": "rare cosmetic + Watcher favour"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "a": "f2.r00",
+     "b": "f2.r01",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f2.r01",
+     "b": "f2.r02",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f2.r01",
+     "b": "f2.r03",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f2.r03",
+     "b": "f2.r04",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f2.r03",
+     "b": "f2.r05",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f2.r02",
+     "b": "f2.r06",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f2.r05",
+     "b": "f2.r07",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f2.r07",
+     "b": "f2.r08",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f2.r07",
+     "b": "f2.r09",
+     "kind": "dive_locked"
+    },
+    {
+     "a": "f2.r05",
+     "b": "f2.r10",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f2.r10",
+     "b": "f2.r11",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f2.r09",
+     "b": "f2.r12",
+     "kind": "dive_gate"
+    },
+    {
+     "a": "f2.r11",
+     "b": "f2.r13",
+     "kind": "dive_hidden"
+    },
+    {
+     "a": "f2.r02",
+     "b": "f2.r05",
+     "kind": "dive_path",
+     "loop": true
+    },
+    {
+     "a": "f2.r04",
+     "b": "f2.r07",
+     "kind": "dive_path",
+     "loop": true
+    }
+   ],
+   "safe_town": "f2.r00",
+   "boss_room": "f2.r12",
+   "critical_path": [
+    "f2.r00",
+    "f2.r01",
+    "f2.r03",
+    "f2.r05",
+    "f2.r07",
+    "f2.r09",
+    "f2.r12"
+   ],
+   "sigils": [
+    "f2.sigil1",
+    "f2.sigil2",
+    "f2.sigil3",
+    "f2.sigil4",
+    "f2.sigil5",
+    "f2.sigil6",
+    "f2.sigil7",
+    "f2.sigil8",
+    "f2.sigil9"
+   ],
+   "red_gate": false,
+   "scenario": {
+    "number": 2,
+    "category": "Main",
+    "difficulty": "S",
+    "clear": [
+     "Collect 9 sigils",
+     "Defeat the guardian in Lantern Sealed Door"
+    ],
+    "time_limit_min": 60,
+    "reward": "600 Dive Credits, floor unlock",
+    "failure": "Logged out to the lobby. Banked loot stays; unbanked loot is lost.",
+    "note": "Optional: Watchers may post bounties."
+   }
+  },
+  {
+   "index": 3,
+   "name": "Floor 3: The Paper-Moon Causeway",
+   "grid": [
+    5,
+    5
+   ],
+   "rooms": [
+    {
+     "id": "f3.r00",
+     "floor": 3,
+     "cell": [
+      0,
+      2
+     ],
+     "archetype": "safe_town",
+     "label": "Safe Town",
+     "objective": {
+      "type": "rest",
+      "text": "Rest, trade and touch the waypoint to save. No combat here.",
+      "combat": false
+     },
+     "lighting": {
+      "sun_color": "#ffd9a0",
+      "sun_energy": 1.0,
+      "sun_pitch_deg": -20,
+      "ambient_color": "#1a1236",
+      "ambient_energy": 0.9,
+      "fog_color": "#2a1240",
+      "fog_density": 0.015,
+      "glow_intensity": 0.6,
+      "glow_bloom": 0.3,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "neon_midnight+safe_warm"
+     },
+     "music": {
+      "cue": "dive/neon_night_market/town/i3",
+      "bpm": 106,
+      "mood": "city-pop bass, festival drums, synth leads",
+      "stems": [
+       "pad",
+       "melody",
+       "light_perc"
+      ],
+      "loop": true
+     },
+     "title": "Rumor Save Garden",
+     "depth": 0,
+     "services": [
+      "waypoint_save",
+      "vendor",
+      "repair_bench",
+      "party_board",
+      "log_out_pad"
+     ],
+     "arrive_from": "f2.stair"
+    },
+    {
+     "id": "f3.r01",
+     "floor": 3,
+     "cell": [
+      1,
+      2
+     ],
+     "archetype": "trial",
+     "label": "Trial",
+     "objective": {
+      "type": "parkour_bell",
+      "count": 6,
+      "text": "Ring 6 bells across the rooftops.",
+      "grants": "f3.sigil1"
+     },
+     "lighting": {
+      "sun_color": "#6a7bff",
+      "sun_energy": 0.25,
+      "sun_pitch_deg": -20,
+      "ambient_color": "#1a1236",
+      "ambient_energy": 0.45,
+      "fog_color": "#2a1240",
+      "fog_density": 0.015,
+      "glow_intensity": 1.4,
+      "glow_bloom": 0.3,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "neon_midnight"
+     },
+     "music": {
+      "cue": "dive/neon_night_market/trial/i3",
+      "bpm": 126,
+      "mood": "city-pop bass, festival drums, synth leads",
+      "stems": [
+       "drums",
+       "arp",
+       "lead"
+      ],
+      "loop": true
+     },
+     "title": "Paper-Moon Trial of Footing",
+     "depth": 1,
+     "grants": [
+      "f3.sigil1"
+     ],
+     "enemies": [
+      {
+       "name": "Masked Barker",
+       "role": "elite",
+       "level": 65,
+       "count": 1,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Lantern Imp",
+       "role": "grunt",
+       "level": 73,
+       "count": 4,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Coin Beetle",
+       "role": "grunt",
+       "level": 58,
+       "count": 4,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Moth Lights",
+       "role": "swarm",
+       "level": 76,
+       "count": 6,
+       "on_defeat": "de-res"
+      }
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Lantern Paper",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Neon Tube",
+        "rarity": "epic",
+        "weight": 21,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Rumor Token",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Koi Scale",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Steam Bun (heals)",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       }
+      ],
+      "credits": [
+       60,
+       180
+      ]
+     }
+    },
+    {
+     "id": "f3.r02",
+     "floor": 3,
+     "cell": [
+      1,
+      1
+     ],
+     "archetype": "mob_arena",
+     "label": "Mob Arena",
+     "objective": {
+      "type": "hold_point",
+      "count": 90,
+      "text": "Hold the point for 90 seconds."
+     },
+     "lighting": {
+      "sun_color": "#6a7bff",
+      "sun_energy": 0.25,
+      "sun_pitch_deg": -20,
+      "ambient_color": "#1a1236",
+      "ambient_energy": 0.45,
+      "fog_color": "#2a1240",
+      "fog_density": 0.015,
+      "glow_intensity": 1.4,
+      "glow_bloom": 0.3,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "neon_midnight"
+     },
+     "music": {
+      "cue": "dive/neon_night_market/arena/i3",
+      "bpm": 126,
+      "mood": "city-pop bass, festival drums, synth leads",
+      "stems": [
+       "drums",
+       "bass",
+       "lead"
+      ],
+      "loop": true
+     },
+     "title": "Rumor Hold",
+     "depth": 2,
+     "enemies": [
+      {
+       "name": "Masked Barker",
+       "role": "elite",
+       "level": 79,
+       "count": 1,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Firework Hawker",
+       "role": "ranged",
+       "level": 66,
+       "count": 2,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Moth Lights",
+       "role": "swarm",
+       "level": 71,
+       "count": 6,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Lantern Imp",
+       "role": "grunt",
+       "level": 58,
+       "count": 4,
+       "on_defeat": "de-res"
+      }
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Lantern Paper",
+        "rarity": "epic",
+        "weight": 21,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Neon Tube",
+        "rarity": "epic",
+        "weight": 21,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Rumor Token",
+        "rarity": "epic",
+        "weight": 21,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Koi Scale",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Steam Bun (heals)",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       }
+      ],
+      "credits": [
+       60,
+       180
+      ]
+     }
+    },
+    {
+     "id": "f3.r03",
+     "floor": 3,
+     "cell": [
+      0,
+      1
+     ],
+     "archetype": "puzzle",
+     "label": "Puzzle",
+     "objective": {
+      "type": "weight_scales",
+      "count": 7,
+      "text": "Balance the scales using 7 weights.",
+      "grants": "f3.sigil2"
+     },
+     "lighting": {
+      "sun_color": "#6a7bff",
+      "sun_energy": 0.25,
+      "sun_pitch_deg": -20,
+      "ambient_color": "#1a1236",
+      "ambient_energy": 0.45,
+      "fog_color": "#2a1240",
+      "fog_density": 0.015,
+      "glow_intensity": 1.4,
+      "glow_bloom": 0.3,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "neon_midnight"
+     },
+     "music": {
+      "cue": "dive/neon_night_market/puzzle/i3",
+      "bpm": 118,
+      "mood": "city-pop bass, festival drums, synth leads",
+      "stems": [
+       "pad",
+       "arp"
+      ],
+      "loop": true
+     },
+     "title": "Midnight Scale Hall",
+     "depth": 1,
+     "grants": [
+      "f3.sigil2"
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Lantern Paper",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Neon Tube",
+        "rarity": "common",
+        "weight": 10,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Rumor Token",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Koi Scale",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Steam Bun (heals)",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       }
+      ],
+      "credits": [
+       60,
+       180
+      ]
+     }
+    },
+    {
+     "id": "f3.r04",
+     "floor": 3,
+     "cell": [
+      1,
+      0
+     ],
+     "archetype": "mob_arena",
+     "label": "Mob Arena",
+     "objective": {
+      "type": "hold_point",
+      "count": 90,
+      "text": "Hold the point for 90 seconds."
+     },
+     "lighting": {
+      "sun_color": "#6a7bff",
+      "sun_energy": 0.25,
+      "sun_pitch_deg": -20,
+      "ambient_color": "#1a1236",
+      "ambient_energy": 0.45,
+      "fog_color": "#2a1240",
+      "fog_density": 0.015,
+      "glow_intensity": 1.4,
+      "glow_bloom": 0.3,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "neon_midnight"
+     },
+     "music": {
+      "cue": "dive/neon_night_market/arena/i3",
+      "bpm": 126,
+      "mood": "city-pop bass, festival drums, synth leads",
+      "stems": [
+       "drums",
+       "bass",
+       "lead"
+      ],
+      "loop": true
+     },
+     "title": "Glowstall Hold",
+     "depth": 3,
+     "enemies": [
+      {
+       "name": "Noodle-Cart Ogre",
+       "role": "tank",
+       "level": 62,
+       "count": 1,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Firework Hawker",
+       "role": "ranged",
+       "level": 58,
+       "count": 2,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Lantern Imp",
+       "role": "grunt",
+       "level": 60,
+       "count": 4,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Coin Beetle",
+       "role": "grunt",
+       "level": 70,
+       "count": 4,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Masked Barker",
+       "role": "elite",
+       "level": 69,
+       "count": 1,
+       "on_defeat": "de-res"
+      }
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Lantern Paper",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Neon Tube",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Rumor Token",
+        "rarity": "epic",
+        "weight": 21,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Koi Scale",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Steam Bun (heals)",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       }
+      ],
+      "credits": [
+       60,
+       180
+      ]
+     }
+    },
+    {
+     "id": "f3.r05",
+     "floor": 3,
+     "cell": [
+      0,
+      0
+     ],
+     "archetype": "hidden",
+     "label": "Hidden Room",
+     "objective": {
+      "type": "discover",
+      "text": "Find the way in, then open the cache."
+     },
+     "lighting": {
+      "sun_color": "#6a7bff",
+      "sun_energy": 0.3,
+      "sun_pitch_deg": -20,
+      "ambient_color": "#1a1236",
+      "ambient_energy": 0.4,
+      "fog_color": "#2a1240",
+      "fog_density": 0.015,
+      "glow_intensity": 1.1,
+      "glow_bloom": 0.3,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "neon_midnight+hidden_dim"
+     },
+     "music": {
+      "cue": "dive/neon_night_market/hidden/i3",
+      "bpm": 106,
+      "mood": "city-pop bass, festival drums, synth leads",
+      "stems": [
+       "pad",
+       "music_box"
+      ],
+      "loop": true
+     },
+     "title": "Paper-Moon Hidden Cache",
+     "depth": 4,
+     "hidden": {
+      "condition": "stand still on the waypoint for 10 seconds",
+      "reveals_edge": true
+     },
+     "loot": {
+      "rolls": 2,
+      "entries": [
+       {
+        "item": "Lantern Paper",
+        "rarity": "rare",
+        "weight": 38,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Neon Tube",
+        "rarity": "epic",
+        "weight": 25,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Rumor Token",
+        "rarity": "legendary",
+        "weight": 11,
+        "color": "#ffb238"
+       },
+       {
+        "item": "Koi Scale",
+        "rarity": "epic",
+        "weight": 25,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Steam Bun (heals)",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       }
+      ],
+      "credits": [
+       60,
+       180
+      ],
+      "carryback": {
+       "kind": "sneaker lace color",
+       "note": "Cosmetic that also shows up on Jules in the Real World."
+      }
+     },
+     "bounty": {
+      "from_watcher": "Keeper of Spare Keys",
+      "task": "solve the code lock on the first run",
+      "reward": "rare cosmetic + Watcher favour"
+     }
+    },
+    {
+     "id": "f3.r06",
+     "floor": 3,
+     "cell": [
+      2,
+      2
+     ],
+     "archetype": "mob_arena",
+     "label": "Mob Arena",
+     "objective": {
+      "type": "clear_waves",
+      "count": 5,
+      "text": "Clear 5 waves."
+     },
+     "lighting": {
+      "sun_color": "#6a7bff",
+      "sun_energy": 0.25,
+      "sun_pitch_deg": -20,
+      "ambient_color": "#1a1236",
+      "ambient_energy": 0.45,
+      "fog_color": "#2a1240",
+      "fog_density": 0.015,
+      "glow_intensity": 1.4,
+      "glow_bloom": 0.3,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "neon_midnight"
+     },
+     "music": {
+      "cue": "dive/neon_night_market/arena/i3",
+      "bpm": 126,
+      "mood": "city-pop bass, festival drums, synth leads",
+      "stems": [
+       "drums",
+       "bass",
+       "lead"
+      ],
+      "loop": true
+     },
+     "title": "Glowstall Arena",
+     "depth": 2,
+     "enemies": [
+      {
+       "name": "Firework Hawker",
+       "role": "ranged",
+       "level": 55,
+       "count": 2,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Coin Beetle",
+       "role": "grunt",
+       "level": 78,
+       "count": 4,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Noodle-Cart Ogre",
+       "role": "tank",
+       "level": 77,
+       "count": 1,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Lantern Imp",
+       "role": "grunt",
+       "level": 75,
+       "count": 4,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Masked Barker",
+       "role": "elite",
+       "level": 78,
+       "count": 1,
+       "on_defeat": "de-res"
+      }
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Lantern Paper",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Neon Tube",
+        "rarity": "epic",
+        "weight": 21,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Rumor Token",
+        "rarity": "legendary",
+        "weight": 7,
+        "color": "#ffb238"
+       },
+       {
+        "item": "Koi Scale",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Steam Bun (heals)",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       }
+      ],
+      "credits": [
+       60,
+       180
+      ]
+     }
+    },
+    {
+     "id": "f3.r07",
+     "floor": 3,
+     "cell": [
+      3,
+      2
+     ],
+     "archetype": "mob_arena",
+     "label": "Mob Arena",
+     "objective": {
+      "type": "tag_elites",
+      "count": 4,
+      "text": "Tag 4 elites before they reach the gate."
+     },
+     "lighting": {
+      "sun_color": "#6a7bff",
+      "sun_energy": 0.25,
+      "sun_pitch_deg": -20,
+      "ambient_color": "#1a1236",
+      "ambient_energy": 0.45,
+      "fog_color": "#2a1240",
+      "fog_density": 0.015,
+      "glow_intensity": 1.4,
+      "glow_bloom": 0.3,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "neon_midnight"
+     },
+     "music": {
+      "cue": "dive/neon_night_market/arena/i3",
+      "bpm": 126,
+      "mood": "city-pop bass, festival drums, synth leads",
+      "stems": [
+       "drums",
+       "bass",
+       "lead"
+      ],
+      "loop": true
+     },
+     "title": "Glowstall Chase Ring",
+     "depth": 3,
+     "enemies": [
+      {
+       "name": "Moth Lights",
+       "role": "swarm",
+       "level": 61,
+       "count": 6,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Coin Beetle",
+       "role": "grunt",
+       "level": 74,
+       "count": 4,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Firework Hawker",
+       "role": "ranged",
+       "level": 67,
+       "count": 2,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Lantern Imp",
+       "role": "grunt",
+       "level": 73,
+       "count": 4,
+       "on_defeat": "de-res"
+      }
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Lantern Paper",
+        "rarity": "epic",
+        "weight": 21,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Neon Tube",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Rumor Token",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Koi Scale",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Steam Bun (heals)",
+        "rarity": "epic",
+        "weight": 21,
+        "color": "#c46bff"
+       }
+      ],
+      "credits": [
+       60,
+       180
+      ]
+     }
+    },
+    {
+     "id": "f3.r08",
+     "floor": 3,
+     "cell": [
+      2,
+      1
+     ],
+     "archetype": "code_lock",
+     "label": "Code Lock",
+     "objective": {
+      "type": "code_lock",
+      "text": "Open the terminal and write the unlock program.",
+      "grants": null
+     },
+     "lighting": {
+      "sun_color": "#6a7bff",
+      "sun_energy": 0.25,
+      "sun_pitch_deg": -20,
+      "ambient_color": "#1a1236",
+      "ambient_energy": 0.45,
+      "fog_color": "#2a1240",
+      "fog_density": 0.015,
+      "glow_intensity": 1.4,
+      "glow_bloom": 0.3,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "neon_midnight"
+     },
+     "music": {
+      "cue": "dive/neon_night_market/code/i3",
+      "bpm": 118,
+      "mood": "city-pop bass, festival drums, synth leads",
+      "stems": [
+       "pulse",
+       "arp"
+      ],
+      "loop": true
+     },
+     "title": "Rumor Cipher Gate",
+     "depth": 3,
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Lantern Paper",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Neon Tube",
+        "rarity": "common",
+        "weight": 10,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Rumor Token",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Koi Scale",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Steam Bun (heals)",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       }
+      ],
+      "credits": [
+       60,
+       180
+      ]
+     },
+     "lock": {
+      "terminal_id": "term-f3.r08",
+      "opens": "door:f3.r10",
+      "puzzle": {
+       "kind": "max_signal",
+       "signature": "unlock(signals)",
+       "prompt": "signals maps node -> strength. Return the node with the strongest signal.",
+       "skill": "dictionaries",
+       "examples": [
+        {
+         "args": [
+          {
+           "n0": 85,
+           "n1": 76,
+           "n2": 40,
+           "n3": 20
+          }
+         ],
+         "expect": "n0"
+        },
+        {
+         "args": [
+          {
+           "n0": 54,
+           "n1": 87,
+           "n2": 15,
+           "n3": 14,
+           "n4": 66
+          }
+         ],
+         "expect": "n1"
+        },
+        {
+         "args": [
+          {
+           "n0": 70,
+           "n1": 86,
+           "n2": 63
+          }
+         ],
+         "expect": "n1"
+        }
+       ],
+       "hidden_tests": 6
+      },
+      "campusos": {
+       "commands": [
+        "scan lock-f3-r08",
+        "cat /dive/f3.r08/lock.txt",
+        "edit unlock.py",
+        "run unlock.py",
+        "submit"
+       ],
+       "related_lab": "harbornet_diag_00",
+       "skill": "dictionaries",
+       "sandbox": "CampusOS AST sandbox (fiction on made-up systems)"
+      },
+      "fallback": "slow brute-force minigame: no bonus loot, 2 extra in-game minutes"
+     }
+    },
+    {
+     "id": "f3.r09",
+     "floor": 3,
+     "cell": [
+      0,
+      3
+     ],
+     "archetype": "mob_arena",
+     "label": "Mob Arena",
+     "objective": {
+      "type": "tag_elites",
+      "count": 4,
+      "text": "Tag 4 elites before they reach the gate."
+     },
+     "lighting": {
+      "sun_color": "#6a7bff",
+      "sun_energy": 0.25,
+      "sun_pitch_deg": -20,
+      "ambient_color": "#1a1236",
+      "ambient_energy": 0.45,
+      "fog_color": "#2a1240",
+      "fog_density": 0.015,
+      "glow_intensity": 1.4,
+      "glow_bloom": 0.3,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "neon_midnight"
+     },
+     "music": {
+      "cue": "dive/neon_night_market/arena/i3",
+      "bpm": 126,
+      "mood": "city-pop bass, festival drums, synth leads",
+      "stems": [
+       "drums",
+       "bass",
+       "lead"
+      ],
+      "loop": true
+     },
+     "title": "Lantern Chase Ring",
+     "depth": 1,
+     "enemies": [
+      {
+       "name": "Firework Hawker",
+       "role": "ranged",
+       "level": 79,
+       "count": 2,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Moth Lights",
+       "role": "swarm",
+       "level": 68,
+       "count": 6,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Coin Beetle",
+       "role": "grunt",
+       "level": 63,
+       "count": 4,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Masked Barker",
+       "role": "elite",
+       "level": 61,
+       "count": 1,
+       "on_defeat": "de-res"
+      }
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Lantern Paper",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Neon Tube",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Rumor Token",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Koi Scale",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Steam Bun (heals)",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       }
+      ],
+      "credits": [
+       60,
+       180
+      ]
+     }
+    },
+    {
+     "id": "f3.r10",
+     "floor": 3,
+     "cell": [
+      3,
+      1
+     ],
+     "archetype": "mob_arena",
+     "label": "Mob Arena",
+     "objective": {
+      "type": "tag_elites",
+      "count": 4,
+      "text": "Tag 4 elites before they reach the gate."
+     },
+     "lighting": {
+      "sun_color": "#6a7bff",
+      "sun_energy": 0.25,
+      "sun_pitch_deg": -20,
+      "ambient_color": "#1a1236",
+      "ambient_energy": 0.45,
+      "fog_color": "#2a1240",
+      "fog_density": 0.015,
+      "glow_intensity": 1.4,
+      "glow_bloom": 0.3,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "neon_midnight"
+     },
+     "music": {
+      "cue": "dive/neon_night_market/arena/i3",
+      "bpm": 126,
+      "mood": "city-pop bass, festival drums, synth leads",
+      "stems": [
+       "drums",
+       "bass",
+       "lead"
+      ],
+      "loop": true
+     },
+     "title": "Steam Chase Ring",
+     "depth": 4,
+     "enemies": [
+      {
+       "name": "Firework Hawker",
+       "role": "ranged",
+       "level": 57,
+       "count": 2,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Moth Lights",
+       "role": "swarm",
+       "level": 67,
+       "count": 6,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Coin Beetle",
+       "role": "grunt",
+       "level": 64,
+       "count": 4,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Lantern Imp",
+       "role": "grunt",
+       "level": 70,
+       "count": 4,
+       "on_defeat": "de-res"
+      }
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Lantern Paper",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Neon Tube",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Rumor Token",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Koi Scale",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Steam Bun (heals)",
+        "rarity": "common",
+        "weight": 10,
+        "color": "#cfd6e0"
+       }
+      ],
+      "credits": [
+       60,
+       180
+      ]
+     }
+    },
+    {
+     "id": "f3.r11",
+     "floor": 3,
+     "cell": [
+      4,
+      1
+     ],
+     "archetype": "boss_gate",
+     "label": "Boss Gate",
+     "objective": {
+      "type": "defeat_boss",
+      "text": "Hold every sigil on this floor, open the gate, defeat the guardian."
+     },
+     "lighting": {
+      "sun_color": "#6a7bff",
+      "sun_energy": 0.5,
+      "sun_pitch_deg": -20,
+      "ambient_color": "#1a1236",
+      "ambient_energy": 0.35,
+      "fog_color": "#2a1240",
+      "fog_density": 0.025,
+      "glow_intensity": 1.5,
+      "glow_bloom": 0.3,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "neon_midnight+boss_rim"
+     },
+     "music": {
+      "cue": "dive/neon_night_market/boss/i3",
+      "bpm": 126,
+      "mood": "city-pop bass, festival drums, synth leads",
+      "stems": [
+       "drums",
+       "bass",
+       "lead",
+       "choir"
+      ],
+      "loop": true
+     },
+     "title": "Glowstall Sealed Door",
+     "depth": 5,
+     "boss": {
+      "name": "Auctioneer of Rumors",
+      "title": "Rank S Floor Guardian",
+      "level": 84,
+      "scale": 1.0,
+      "phases": [
+       {
+        "n": 1,
+        "hp_pct": [
+         100,
+         67
+        ],
+        "mechanic": "bid with collected tokens",
+        "music": "dive/neon_night_market/boss_p1/i3"
+       },
+       {
+        "n": 2,
+        "hp_pct": [
+         67,
+         34
+        ],
+        "mechanic": "fake doubles",
+        "music": "dive/neon_night_market/boss_p2/i3"
+       },
+       {
+        "n": 3,
+        "hp_pct": [
+         34,
+         0
+        ],
+        "mechanic": "gavel slams",
+        "music": "dive/neon_night_market/boss_p3/i3"
+       }
+      ],
+      "adds": [
+       {
+        "name": "Moth Lights",
+        "role": "swarm",
+        "level": 58,
+        "count": 8,
+        "on_defeat": "de-res"
+       },
+       {
+        "name": "Firework Hawker",
+        "role": "ranged",
+        "level": 57,
+        "count": 3,
+        "on_defeat": "de-res"
+       }
+      ],
+      "rule": "The gate opens only while you hold every sigil on this floor. The stair is beyond it.",
+      "intro_panels": [
+       {
+        "n": 1,
+        "shot": "wide_establishing",
+        "fx": [
+         "screen_tone"
+        ],
+        "caption": "The sealed gate. Something huge waits behind it.",
+        "sfx": null,
+        "hold_s": 1.62,
+        "scroll_px": 600,
+        "colors": [
+         "#ff3d9a",
+         "#ffd166"
+        ]
+       },
+       {
+        "n": 2,
+        "shot": "extreme_closeup_eyes",
+        "fx": [
+         "glow_rim"
+        ],
+        "caption": "Auctioneer of Rumors opens its eyes.",
+        "sfx": null,
+        "hold_s": 1.54,
+        "scroll_px": 720,
+        "colors": [
+         "#ff3d9a",
+         "#ffd166"
+        ]
+       },
+       {
+        "n": 3,
+        "shot": "low_angle_hero",
+        "fx": [
+         "speed_lines_radial",
+         "focus_burst"
+        ],
+        "caption": "The party steps forward.",
+        "sfx": null,
+        "hold_s": 1.8,
+        "scroll_px": 840,
+        "colors": [
+         "#ff3d9a",
+         "#ffd166"
+        ]
+       },
+       {
+        "n": 4,
+        "shot": "impact_frame",
+        "fx": [
+         "speed_lines_parallel",
+         "chromatic_split",
+         "ink_splash"
+        ],
+        "caption": "Auctioneer of Rumors!",
+        "sfx": "BOOM",
+        "hold_s": 1.87,
+        "scroll_px": 960,
+        "colors": [
+         "#ff3d9a",
+         "#ffd166"
+        ]
+       },
+       {
+        "n": 5,
+        "shot": "split_panel_faceoff",
+        "fx": [
+         "glow_rim"
+        ],
+        "caption": "Guardian and challengers, face to face.",
+        "sfx": null,
+        "hold_s": 1.39,
+        "scroll_px": 1080,
+        "colors": [
+         "#ff3d9a",
+         "#ffd166"
+        ]
+       }
+      ]
+     },
+     "requires": [
+      "f3.sigil1",
+      "f3.sigil2"
+     ],
+     "loot": {
+      "rolls": 3,
+      "entries": [
+       {
+        "item": "Lantern Paper",
+        "rarity": "common",
+        "weight": 10,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Neon Tube",
+        "rarity": "rare",
+        "weight": 38,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Rumor Token",
+        "rarity": "epic",
+        "weight": 25,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Koi Scale",
+        "rarity": "rare",
+        "weight": 38,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Steam Bun (heals)",
+        "rarity": "epic",
+        "weight": 25,
+        "color": "#c46bff"
+       }
+      ],
+      "credits": [
+       60,
+       180
+      ],
+      "carryback": {
+       "kind": "skateboard grip graphic",
+       "note": "Cosmetic that also shows up on Jules in the Real World."
+      }
+     },
+     "stair_to": "f4.r00"
+    }
+   ],
+   "edges": [
+    {
+     "a": "f3.r00",
+     "b": "f3.r01",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f3.r01",
+     "b": "f3.r02",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f3.r00",
+     "b": "f3.r03",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f3.r02",
+     "b": "f3.r04",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f3.r04",
+     "b": "f3.r05",
+     "kind": "dive_hidden"
+    },
+    {
+     "a": "f3.r01",
+     "b": "f3.r06",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f3.r06",
+     "b": "f3.r07",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f3.r02",
+     "b": "f3.r08",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f3.r00",
+     "b": "f3.r09",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f3.r08",
+     "b": "f3.r10",
+     "kind": "dive_locked"
+    },
+    {
+     "a": "f3.r10",
+     "b": "f3.r11",
+     "kind": "dive_gate"
+    },
+    {
+     "a": "f3.r06",
+     "b": "f3.r08",
+     "kind": "dive_path",
+     "loop": true
+    }
+   ],
+   "safe_town": "f3.r00",
+   "boss_room": "f3.r11",
+   "critical_path": [
+    "f3.r00",
+    "f3.r01",
+    "f3.r02",
+    "f3.r08",
+    "f3.r10",
+    "f3.r11"
+   ],
+   "sigils": [
+    "f3.sigil1",
+    "f3.sigil2"
+   ],
+   "red_gate": false,
+   "scenario": {
+    "number": 3,
+    "category": "Main",
+    "difficulty": "S",
+    "clear": [
+     "Collect 2 sigils",
+     "Defeat the guardian in Glowstall Sealed Door"
+    ],
+    "time_limit_min": 60,
+    "reward": "600 Dive Credits, floor unlock",
+    "failure": "Logged out to the lobby. Banked loot stays; unbanked loot is lost.",
+    "note": "Optional: Watchers may post bounties."
+   }
+  },
+  {
+   "index": 4,
+   "name": "Floor 4: The Steam Depths",
+   "grid": [
+    5,
+    5
+   ],
+   "rooms": [
+    {
+     "id": "f4.r00",
+     "floor": 4,
+     "cell": [
+      0,
+      2
+     ],
+     "archetype": "safe_town",
+     "label": "Safe Town",
+     "objective": {
+      "type": "rest",
+      "text": "Rest, trade and touch the waypoint to save. No combat here.",
+      "combat": false
+     },
+     "lighting": {
+      "sun_color": "#ffd9a0",
+      "sun_energy": 1.0,
+      "sun_pitch_deg": -20,
+      "ambient_color": "#1a1236",
+      "ambient_energy": 0.9,
+      "fog_color": "#2a1240",
+      "fog_density": 0.015,
+      "glow_intensity": 0.6,
+      "glow_bloom": 0.3,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "neon_midnight+safe_warm"
+     },
+     "music": {
+      "cue": "dive/neon_night_market/town/i3",
+      "bpm": 106,
+      "mood": "city-pop bass, festival drums, synth leads",
+      "stems": [
+       "pad",
+       "melody",
+       "light_perc"
+      ],
+      "loop": true
+     },
+     "title": "Steam Waypoint",
+     "depth": 0,
+     "services": [
+      "waypoint_save",
+      "vendor",
+      "repair_bench",
+      "party_board",
+      "log_out_pad"
+     ],
+     "arrive_from": "f3.stair"
+    },
+    {
+     "id": "f4.r01",
+     "floor": 4,
+     "cell": [
+      0,
+      3
+     ],
+     "archetype": "trial",
+     "label": "Trial",
+     "objective": {
+      "type": "parkour_bell",
+      "count": 6,
+      "text": "Ring 6 bells across the rooftops.",
+      "grants": "f4.sigil1"
+     },
+     "lighting": {
+      "sun_color": "#6a7bff",
+      "sun_energy": 0.25,
+      "sun_pitch_deg": -20,
+      "ambient_color": "#1a1236",
+      "ambient_energy": 0.45,
+      "fog_color": "#2a1240",
+      "fog_density": 0.015,
+      "glow_intensity": 1.4,
+      "glow_bloom": 0.3,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "neon_midnight"
+     },
+     "music": {
+      "cue": "dive/neon_night_market/trial/i3",
+      "bpm": 126,
+      "mood": "city-pop bass, festival drums, synth leads",
+      "stems": [
+       "drums",
+       "arp",
+       "lead"
+      ],
+      "loop": true
+     },
+     "title": "Midnight Trial of Footing",
+     "depth": 1,
+     "grants": [
+      "f4.sigil1"
+     ],
+     "enemies": [
+      {
+       "name": "Moth Lights",
+       "role": "swarm",
+       "level": 77,
+       "count": 6,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Masked Barker",
+       "role": "elite",
+       "level": 59,
+       "count": 1,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Noodle-Cart Ogre",
+       "role": "tank",
+       "level": 59,
+       "count": 1,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Lantern Imp",
+       "role": "grunt",
+       "level": 57,
+       "count": 4,
+       "on_defeat": "de-res"
+      }
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Lantern Paper",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Neon Tube",
+        "rarity": "epic",
+        "weight": 21,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Rumor Token",
+        "rarity": "legendary",
+        "weight": 7,
+        "color": "#ffb238"
+       },
+       {
+        "item": "Koi Scale",
+        "rarity": "epic",
+        "weight": 21,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Steam Bun (heals)",
+        "rarity": "epic",
+        "weight": 21,
+        "color": "#c46bff"
+       }
+      ],
+      "credits": [
+       60,
+       180
+      ]
+     }
+    },
+    {
+     "id": "f4.r02",
+     "floor": 4,
+     "cell": [
+      0,
+      1
+     ],
+     "archetype": "mob_arena",
+     "label": "Mob Arena",
+     "objective": {
+      "type": "clear_waves",
+      "count": 5,
+      "text": "Clear 5 waves."
+     },
+     "lighting": {
+      "sun_color": "#6a7bff",
+      "sun_energy": 0.25,
+      "sun_pitch_deg": -20,
+      "ambient_color": "#1a1236",
+      "ambient_energy": 0.45,
+      "fog_color": "#2a1240",
+      "fog_density": 0.015,
+      "glow_intensity": 1.4,
+      "glow_bloom": 0.3,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "neon_midnight"
+     },
+     "music": {
+      "cue": "dive/neon_night_market/arena/i3",
+      "bpm": 126,
+      "mood": "city-pop bass, festival drums, synth leads",
+      "stems": [
+       "drums",
+       "bass",
+       "lead"
+      ],
+      "loop": true
+     },
+     "title": "Midnight Arena",
+     "depth": 1,
+     "enemies": [
+      {
+       "name": "Moth Lights",
+       "role": "swarm",
+       "level": 56,
+       "count": 6,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Firework Hawker",
+       "role": "ranged",
+       "level": 64,
+       "count": 2,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Masked Barker",
+       "role": "elite",
+       "level": 80,
+       "count": 1,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Coin Beetle",
+       "role": "grunt",
+       "level": 67,
+       "count": 4,
+       "on_defeat": "de-res"
+      }
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Lantern Paper",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Neon Tube",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Rumor Token",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Koi Scale",
+        "rarity": "epic",
+        "weight": 21,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Steam Bun (heals)",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       }
+      ],
+      "credits": [
+       60,
+       180
+      ]
+     }
+    },
+    {
+     "id": "f4.r03",
+     "floor": 4,
+     "cell": [
+      1,
+      1
+     ],
+     "archetype": "puzzle",
+     "label": "Puzzle",
+     "objective": {
+      "type": "glyph_memory",
+      "count": 7,
+      "text": "Repeat a 7-glyph sequence.",
+      "grants": "f4.sigil2"
+     },
+     "lighting": {
+      "sun_color": "#6a7bff",
+      "sun_energy": 0.25,
+      "sun_pitch_deg": -20,
+      "ambient_color": "#1a1236",
+      "ambient_energy": 0.45,
+      "fog_color": "#2a1240",
+      "fog_density": 0.015,
+      "glow_intensity": 1.4,
+      "glow_bloom": 0.3,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "neon_midnight"
+     },
+     "music": {
+      "cue": "dive/neon_night_market/puzzle/i3",
+      "bpm": 118,
+      "mood": "city-pop bass, festival drums, synth leads",
+      "stems": [
+       "pad",
+       "arp"
+      ],
+      "loop": true
+     },
+     "title": "Steam Glyph Vault",
+     "depth": 2,
+     "grants": [
+      "f4.sigil2"
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Lantern Paper",
+        "rarity": "epic",
+        "weight": 21,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Neon Tube",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Rumor Token",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Koi Scale",
+        "rarity": "epic",
+        "weight": 21,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Steam Bun (heals)",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       }
+      ],
+      "credits": [
+       60,
+       180
+      ]
+     }
+    },
+    {
+     "id": "f4.r04",
+     "floor": 4,
+     "cell": [
+      2,
+      1
+     ],
+     "archetype": "puzzle",
+     "label": "Puzzle",
+     "objective": {
+      "type": "glyph_memory",
+      "count": 7,
+      "text": "Repeat a 7-glyph sequence.",
+      "grants": "f4.sigil3"
+     },
+     "lighting": {
+      "sun_color": "#6a7bff",
+      "sun_energy": 0.25,
+      "sun_pitch_deg": -20,
+      "ambient_color": "#1a1236",
+      "ambient_energy": 0.45,
+      "fog_color": "#2a1240",
+      "fog_density": 0.015,
+      "glow_intensity": 1.4,
+      "glow_bloom": 0.3,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "neon_midnight"
+     },
+     "music": {
+      "cue": "dive/neon_night_market/puzzle/i3",
+      "bpm": 118,
+      "mood": "city-pop bass, festival drums, synth leads",
+      "stems": [
+       "pad",
+       "arp"
+      ],
+      "loop": true
+     },
+     "title": "Steam Glyph Vault",
+     "depth": 3,
+     "grants": [
+      "f4.sigil3"
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Lantern Paper",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Neon Tube",
+        "rarity": "legendary",
+        "weight": 7,
+        "color": "#ffb238"
+       },
+       {
+        "item": "Rumor Token",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Koi Scale",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Steam Bun (heals)",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       }
+      ],
+      "credits": [
+       60,
+       180
+      ]
+     }
+    },
+    {
+     "id": "f4.r05",
+     "floor": 4,
+     "cell": [
+      3,
+      1
+     ],
+     "archetype": "code_lock",
+     "label": "Code Lock",
+     "objective": {
+      "type": "code_lock",
+      "text": "Open the terminal and write the unlock program.",
+      "grants": null
+     },
+     "lighting": {
+      "sun_color": "#6a7bff",
+      "sun_energy": 0.25,
+      "sun_pitch_deg": -20,
+      "ambient_color": "#1a1236",
+      "ambient_energy": 0.45,
+      "fog_color": "#2a1240",
+      "fog_density": 0.015,
+      "glow_intensity": 1.4,
+      "glow_bloom": 0.3,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "neon_midnight"
+     },
+     "music": {
+      "cue": "dive/neon_night_market/code/i3",
+      "bpm": 118,
+      "mood": "city-pop bass, festival drums, synth leads",
+      "stems": [
+       "pulse",
+       "arp"
+      ],
+      "loop": true
+     },
+     "title": "Steam Cipher Gate",
+     "depth": 4,
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Lantern Paper",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Neon Tube",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Rumor Token",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Koi Scale",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Steam Bun (heals)",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       }
+      ],
+      "credits": [
+       60,
+       180
+      ]
+     },
+     "lock": {
+      "terminal_id": "term-f4.r05",
+      "opens": "door:f4.r08",
+      "puzzle": {
+       "kind": "sort_by_priority",
+       "signature": "unlock(tasks)",
+       "prompt": "tasks is a list of [name, priority]. Return the names, highest priority first (ties keep their order).",
+       "skill": "sorting",
+       "examples": [
+        {
+         "args": [
+          [
+           [
+            "t0",
+            1
+           ],
+           [
+            "t1",
+            2
+           ],
+           [
+            "t2",
+            3
+           ],
+           [
+            "t3",
+            5
+           ],
+           [
+            "t4",
+            1
+           ]
+          ]
+         ],
+         "expect": [
+          "t3",
+          "t2",
+          "t1",
+          "t0",
+          "t4"
+         ]
+        },
+        {
+         "args": [
+          [
+           [
+            "t0",
+            1
+           ],
+           [
+            "t1",
+            2
+           ],
+           [
+            "t2",
+            3
+           ]
+          ]
+         ],
+         "expect": [
+          "t2",
+          "t1",
+          "t0"
+         ]
+        },
+        {
+         "args": [
+          [
+           [
+            "t0",
+            5
+           ],
+           [
+            "t1",
+            4
+           ],
+           [
+            "t2",
+            5
+           ],
+           [
+            "t3",
+            4
+           ],
+           [
+            "t4",
+            5
+           ],
+           [
+            "t5",
+            2
+           ]
+          ]
+         ],
+         "expect": [
+          "t0",
+          "t2",
+          "t4",
+          "t1",
+          "t3",
+          "t5"
+         ]
+        }
+       ],
+       "hidden_tests": 6
+      },
+      "campusos": {
+       "commands": [
+        "scan lock-f4-r05",
+        "cat /dive/f4.r05/lock.txt",
+        "edit unlock.py",
+        "run unlock.py",
+        "submit"
+       ],
+       "related_lab": "intro_python_01",
+       "skill": "sorting",
+       "sandbox": "CampusOS AST sandbox (fiction on made-up systems)"
+      },
+      "fallback": "slow brute-force minigame: no bonus loot, 2 extra in-game minutes"
+     }
+    },
+    {
+     "id": "f4.r06",
+     "floor": 4,
+     "cell": [
+      2,
+      0
+     ],
+     "archetype": "mob_arena",
+     "label": "Mob Arena",
+     "objective": {
+      "type": "clear_waves",
+      "count": 5,
+      "text": "Clear 5 waves."
+     },
+     "lighting": {
+      "sun_color": "#6a7bff",
+      "sun_energy": 0.25,
+      "sun_pitch_deg": -20,
+      "ambient_color": "#1a1236",
+      "ambient_energy": 0.45,
+      "fog_color": "#2a1240",
+      "fog_density": 0.015,
+      "glow_intensity": 1.4,
+      "glow_bloom": 0.3,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "neon_midnight"
+     },
+     "music": {
+      "cue": "dive/neon_night_market/arena/i3",
+      "bpm": 126,
+      "mood": "city-pop bass, festival drums, synth leads",
+      "stems": [
+       "drums",
+       "bass",
+       "lead"
+      ],
+      "loop": true
+     },
+     "title": "Rumor Arena",
+     "depth": 4,
+     "enemies": [
+      {
+       "name": "Coin Beetle",
+       "role": "grunt",
+       "level": 79,
+       "count": 4,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Noodle-Cart Ogre",
+       "role": "tank",
+       "level": 58,
+       "count": 1,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Lantern Imp",
+       "role": "grunt",
+       "level": 64,
+       "count": 4,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Firework Hawker",
+       "role": "ranged",
+       "level": 66,
+       "count": 2,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Moth Lights",
+       "role": "swarm",
+       "level": 63,
+       "count": 6,
+       "on_defeat": "de-res"
+      }
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Lantern Paper",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Neon Tube",
+        "rarity": "epic",
+        "weight": 21,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Rumor Token",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Koi Scale",
+        "rarity": "epic",
+        "weight": 21,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Steam Bun (heals)",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       }
+      ],
+      "credits": [
+       60,
+       180
+      ]
+     }
+    },
+    {
+     "id": "f4.r07",
+     "floor": 4,
+     "cell": [
+      3,
+      0
+     ],
+     "archetype": "trial",
+     "label": "Trial",
+     "objective": {
+      "type": "time_trial",
+      "count": 57,
+      "text": "Reach the bell in 57 seconds.",
+      "grants": "f4.sigil4"
+     },
+     "lighting": {
+      "sun_color": "#6a7bff",
+      "sun_energy": 0.25,
+      "sun_pitch_deg": -20,
+      "ambient_color": "#1a1236",
+      "ambient_energy": 0.45,
+      "fog_color": "#2a1240",
+      "fog_density": 0.015,
+      "glow_intensity": 1.4,
+      "glow_bloom": 0.3,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "neon_midnight"
+     },
+     "music": {
+      "cue": "dive/neon_night_market/trial/i3",
+      "bpm": 126,
+      "mood": "city-pop bass, festival drums, synth leads",
+      "stems": [
+       "drums",
+       "arp",
+       "lead"
+      ],
+      "loop": true
+     },
+     "title": "Steam Trial of Speed",
+     "depth": 5,
+     "grants": [
+      "f4.sigil4"
+     ],
+     "enemies": [
+      {
+       "name": "Coin Beetle",
+       "role": "grunt",
+       "level": 71,
+       "count": 4,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Lantern Imp",
+       "role": "grunt",
+       "level": 67,
+       "count": 4,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Moth Lights",
+       "role": "swarm",
+       "level": 63,
+       "count": 6,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Firework Hawker",
+       "role": "ranged",
+       "level": 69,
+       "count": 2,
+       "on_defeat": "de-res"
+      }
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Lantern Paper",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Neon Tube",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Rumor Token",
+        "rarity": "legendary",
+        "weight": 7,
+        "color": "#ffb238"
+       },
+       {
+        "item": "Koi Scale",
+        "rarity": "common",
+        "weight": 10,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Steam Bun (heals)",
+        "rarity": "epic",
+        "weight": 21,
+        "color": "#c46bff"
+       }
+      ],
+      "credits": [
+       60,
+       180
+      ]
+     }
+    },
+    {
+     "id": "f4.r08",
+     "floor": 4,
+     "cell": [
+      3,
+      2
+     ],
+     "archetype": "mob_arena",
+     "label": "Mob Arena",
+     "objective": {
+      "type": "tag_elites",
+      "count": 4,
+      "text": "Tag 4 elites before they reach the gate."
+     },
+     "lighting": {
+      "sun_color": "#6a7bff",
+      "sun_energy": 0.25,
+      "sun_pitch_deg": -20,
+      "ambient_color": "#1a1236",
+      "ambient_energy": 0.45,
+      "fog_color": "#2a1240",
+      "fog_density": 0.015,
+      "glow_intensity": 1.4,
+      "glow_bloom": 0.3,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "neon_midnight"
+     },
+     "music": {
+      "cue": "dive/neon_night_market/arena/i3",
+      "bpm": 126,
+      "mood": "city-pop bass, festival drums, synth leads",
+      "stems": [
+       "drums",
+       "bass",
+       "lead"
+      ],
+      "loop": true
+     },
+     "title": "Paper-Moon Chase Ring",
+     "depth": 5,
+     "enemies": [
+      {
+       "name": "Moth Lights",
+       "role": "swarm",
+       "level": 79,
+       "count": 6,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Noodle-Cart Ogre",
+       "role": "tank",
+       "level": 61,
+       "count": 1,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Masked Barker",
+       "role": "elite",
+       "level": 62,
+       "count": 1,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Firework Hawker",
+       "role": "ranged",
+       "level": 73,
+       "count": 2,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Lantern Imp",
+       "role": "grunt",
+       "level": 63,
+       "count": 4,
+       "on_defeat": "de-res"
+      }
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Lantern Paper",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Neon Tube",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Rumor Token",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Koi Scale",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Steam Bun (heals)",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       }
+      ],
+      "credits": [
+       60,
+       180
+      ]
+     }
+    },
+    {
+     "id": "f4.r09",
+     "floor": 4,
+     "cell": [
+      4,
+      2
+     ],
+     "archetype": "boss_gate",
+     "label": "Boss Gate",
+     "objective": {
+      "type": "defeat_boss",
+      "text": "Hold every sigil on this floor, open the gate, defeat the guardian."
+     },
+     "lighting": {
+      "sun_color": "#6a7bff",
+      "sun_energy": 0.5,
+      "sun_pitch_deg": -20,
+      "ambient_color": "#1a1236",
+      "ambient_energy": 0.35,
+      "fog_color": "#2a1240",
+      "fog_density": 0.025,
+      "glow_intensity": 1.5,
+      "glow_bloom": 0.3,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "neon_midnight+boss_rim"
+     },
+     "music": {
+      "cue": "dive/neon_night_market/boss/i3",
+      "bpm": 126,
+      "mood": "city-pop bass, festival drums, synth leads",
+      "stems": [
+       "drums",
+       "bass",
+       "lead",
+       "choir"
+      ],
+      "loop": true
+     },
+     "title": "Steam Boss Gate",
+     "depth": 6,
+     "boss": {
+      "name": "Neon Koi Dragon",
+      "title": "Rank S Floor Guardian",
+      "level": 85,
+      "scale": 1.0,
+      "phases": [
+       {
+        "n": 1,
+        "hp_pct": [
+         100,
+         67
+        ],
+        "mechanic": "swims through signs",
+        "music": "dive/neon_night_market/boss_p1/i3"
+       },
+       {
+        "n": 2,
+        "hp_pct": [
+         67,
+         34
+        ],
+        "mechanic": "light-up weak scales",
+        "music": "dive/neon_night_market/boss_p2/i3"
+       },
+       {
+        "n": 3,
+        "hp_pct": [
+         34,
+         0
+        ],
+        "mechanic": "steam vents",
+        "music": "dive/neon_night_market/boss_p3/i3"
+       }
+      ],
+      "adds": [
+       {
+        "name": "Lantern Imp",
+        "role": "grunt",
+        "level": 78,
+        "count": 5,
+        "on_defeat": "de-res"
+       },
+       {
+        "name": "Coin Beetle",
+        "role": "grunt",
+        "level": 55,
+        "count": 5,
+        "on_defeat": "de-res"
+       }
+      ],
+      "rule": "The gate opens only while you hold every sigil on this floor. The stair is beyond it.",
+      "intro_panels": [
+       {
+        "n": 1,
+        "shot": "wide_establishing",
+        "fx": [
+         "screen_tone"
+        ],
+        "caption": "The sealed gate. Something huge waits behind it.",
+        "sfx": null,
+        "hold_s": 1.9,
+        "scroll_px": 600,
+        "colors": [
+         "#ff3d9a",
+         "#ffd166"
+        ]
+       },
+       {
+        "n": 2,
+        "shot": "extreme_closeup_eyes",
+        "fx": [
+         "glow_rim"
+        ],
+        "caption": "Neon Koi Dragon opens its eyes.",
+        "sfx": null,
+        "hold_s": 1.77,
+        "scroll_px": 720,
+        "colors": [
+         "#ff3d9a",
+         "#ffd166"
+        ]
+       },
+       {
+        "n": 3,
+        "shot": "low_angle_hero",
+        "fx": [
+         "speed_lines_radial",
+         "focus_burst"
+        ],
+        "caption": "The party steps forward.",
+        "sfx": null,
+        "hold_s": 1.54,
+        "scroll_px": 840,
+        "colors": [
+         "#ff3d9a",
+         "#ffd166"
+        ]
+       },
+       {
+        "n": 4,
+        "shot": "impact_frame",
+        "fx": [
+         "speed_lines_parallel",
+         "chromatic_split",
+         "ink_splash"
+        ],
+        "caption": "Neon Koi Dragon!",
+        "sfx": "BOOM",
+        "hold_s": 1.86,
+        "scroll_px": 960,
+        "colors": [
+         "#ff3d9a",
+         "#ffd166"
+        ]
+       },
+       {
+        "n": 5,
+        "shot": "split_panel_faceoff",
+        "fx": [
+         "glow_rim"
+        ],
+        "caption": "Guardian and challengers, face to face.",
+        "sfx": null,
+        "hold_s": 1.44,
+        "scroll_px": 1080,
+        "colors": [
+         "#ff3d9a",
+         "#ffd166"
+        ]
+       }
+      ]
+     },
+     "requires": [
+      "f4.sigil1",
+      "f4.sigil2",
+      "f4.sigil3",
+      "f4.sigil4",
+      "f4.sigil5"
+     ],
+     "loot": {
+      "rolls": 3,
+      "entries": [
+       {
+        "item": "Lantern Paper",
+        "rarity": "rare",
+        "weight": 38,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Neon Tube",
+        "rarity": "rare",
+        "weight": 38,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Rumor Token",
+        "rarity": "rare",
+        "weight": 38,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Koi Scale",
+        "rarity": "common",
+        "weight": 10,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Steam Bun (heals)",
+        "rarity": "rare",
+        "weight": 38,
+        "color": "#4aa8ff"
+       }
+      ],
+      "credits": [
+       60,
+       180
+      ],
+      "carryback": {
+       "kind": "dorm poster",
+       "note": "Cosmetic that also shows up on Jules in the Real World."
+      }
+     },
+     "stair_to": "f5.r00"
+    },
+    {
+     "id": "f4.r10",
+     "floor": 4,
+     "cell": [
+      2,
+      2
+     ],
+     "archetype": "hidden",
+     "label": "Hidden Room",
+     "objective": {
+      "type": "discover",
+      "text": "Find the way in, then open the cache."
+     },
+     "lighting": {
+      "sun_color": "#6a7bff",
+      "sun_energy": 0.3,
+      "sun_pitch_deg": -20,
+      "ambient_color": "#1a1236",
+      "ambient_energy": 0.4,
+      "fog_color": "#2a1240",
+      "fog_density": 0.015,
+      "glow_intensity": 1.1,
+      "glow_bloom": 0.3,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "neon_midnight+hidden_dim"
+     },
+     "music": {
+      "cue": "dive/neon_night_market/hidden/i3",
+      "bpm": 106,
+      "mood": "city-pop bass, festival drums, synth leads",
+      "stems": [
+       "pad",
+       "music_box"
+      ],
+      "loop": true
+     },
+     "title": "Glowstall Off-Map Room",
+     "depth": 6,
+     "hidden": {
+      "condition": "interact with the cracked wall",
+      "reveals_edge": true
+     },
+     "loot": {
+      "rolls": 2,
+      "entries": [
+       {
+        "item": "Lantern Paper",
+        "rarity": "epic",
+        "weight": 25,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Neon Tube",
+        "rarity": "epic",
+        "weight": 25,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Rumor Token",
+        "rarity": "rare",
+        "weight": 38,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Koi Scale",
+        "rarity": "epic",
+        "weight": 25,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Steam Bun (heals)",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       }
+      ],
+      "credits": [
+       60,
+       180
+      ],
+      "carryback": {
+       "kind": "jacket stripe",
+       "note": "Cosmetic that also shows up on Jules in the Real World."
+      }
+     },
+     "bounty": {
+      "from_watcher": "Collector of Wrong Turns",
+      "task": "clear this floor without a de-res",
+      "reward": "rare cosmetic + Watcher favour"
+     }
+    },
+    {
+     "id": "f4.r11",
+     "floor": 4,
+     "cell": [
+      1,
+      3
+     ],
+     "archetype": "mob_arena",
+     "label": "Mob Arena",
+     "objective": {
+      "type": "tag_elites",
+      "count": 4,
+      "text": "Tag 4 elites before they reach the gate."
+     },
+     "lighting": {
+      "sun_color": "#6a7bff",
+      "sun_energy": 0.25,
+      "sun_pitch_deg": -20,
+      "ambient_color": "#1a1236",
+      "ambient_energy": 0.45,
+      "fog_color": "#2a1240",
+      "fog_density": 0.015,
+      "glow_intensity": 1.4,
+      "glow_bloom": 0.3,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "neon_midnight"
+     },
+     "music": {
+      "cue": "dive/neon_night_market/arena/i3",
+      "bpm": 126,
+      "mood": "city-pop bass, festival drums, synth leads",
+      "stems": [
+       "drums",
+       "bass",
+       "lead"
+      ],
+      "loop": true
+     },
+     "title": "Midnight Chase Ring",
+     "depth": 2,
+     "enemies": [
+      {
+       "name": "Firework Hawker",
+       "role": "ranged",
+       "level": 66,
+       "count": 2,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Lantern Imp",
+       "role": "grunt",
+       "level": 59,
+       "count": 4,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Coin Beetle",
+       "role": "grunt",
+       "level": 69,
+       "count": 4,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Moth Lights",
+       "role": "swarm",
+       "level": 61,
+       "count": 6,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Noodle-Cart Ogre",
+       "role": "tank",
+       "level": 69,
+       "count": 1,
+       "on_defeat": "de-res"
+      }
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Lantern Paper",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Neon Tube",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Rumor Token",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Koi Scale",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Steam Bun (heals)",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       }
+      ],
+      "credits": [
+       60,
+       180
+      ]
+     }
+    },
+    {
+     "id": "f4.r12",
+     "floor": 4,
+     "cell": [
+      1,
+      2
+     ],
+     "archetype": "puzzle",
+     "label": "Puzzle",
+     "objective": {
+      "type": "pressure_plates",
+      "count": 7,
+      "text": "Step on 7 plates in the order the lights show.",
+      "grants": "f4.sigil5"
+     },
+     "lighting": {
+      "sun_color": "#6a7bff",
+      "sun_energy": 0.25,
+      "sun_pitch_deg": -20,
+      "ambient_color": "#1a1236",
+      "ambient_energy": 0.45,
+      "fog_color": "#2a1240",
+      "fog_density": 0.015,
+      "glow_intensity": 1.4,
+      "glow_bloom": 0.3,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "neon_midnight"
+     },
+     "music": {
+      "cue": "dive/neon_night_market/puzzle/i3",
+      "bpm": 118,
+      "mood": "city-pop bass, festival drums, synth leads",
+      "stems": [
+       "pad",
+       "arp"
+      ],
+      "loop": true
+     },
+     "title": "Glowstall Plate Court",
+     "depth": 3,
+     "grants": [
+      "f4.sigil5"
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Lantern Paper",
+        "rarity": "epic",
+        "weight": 21,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Neon Tube",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Rumor Token",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Koi Scale",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Steam Bun (heals)",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       }
+      ],
+      "credits": [
+       60,
+       180
+      ]
+     }
+    }
+   ],
+   "edges": [
+    {
+     "a": "f4.r00",
+     "b": "f4.r01",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f4.r00",
+     "b": "f4.r02",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f4.r02",
+     "b": "f4.r03",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f4.r03",
+     "b": "f4.r04",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f4.r04",
+     "b": "f4.r05",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f4.r04",
+     "b": "f4.r06",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f4.r05",
+     "b": "f4.r07",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f4.r05",
+     "b": "f4.r08",
+     "kind": "dive_locked"
+    },
+    {
+     "a": "f4.r08",
+     "b": "f4.r09",
+     "kind": "dive_gate"
+    },
+    {
+     "a": "f4.r08",
+     "b": "f4.r10",
+     "kind": "dive_hidden"
+    },
+    {
+     "a": "f4.r01",
+     "b": "f4.r11",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f4.r11",
+     "b": "f4.r12",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f4.r03",
+     "b": "f4.r12",
+     "kind": "dive_path",
+     "loop": true
+    }
+   ],
+   "safe_town": "f4.r00",
+   "boss_room": "f4.r09",
+   "critical_path": [
+    "f4.r00",
+    "f4.r02",
+    "f4.r03",
+    "f4.r04",
+    "f4.r05",
+    "f4.r08",
+    "f4.r09"
+   ],
+   "sigils": [
+    "f4.sigil1",
+    "f4.sigil2",
+    "f4.sigil3",
+    "f4.sigil4",
+    "f4.sigil5"
+   ],
+   "red_gate": false,
+   "scenario": {
+    "number": 4,
+    "category": "Main",
+    "difficulty": "S",
+    "clear": [
+     "Collect 5 sigils",
+     "Defeat the guardian in Steam Boss Gate"
+    ],
+    "time_limit_min": 60,
+    "reward": "600 Dive Credits, floor unlock",
+    "failure": "Logged out to the lobby. Banked loot stays; unbanked loot is lost.",
+    "note": "Optional: Watchers may post bounties."
+   }
+  },
+  {
+   "index": 5,
+   "name": "Floor 5: The Paper-Moon Depths",
+   "grid": [
+    5,
+    5
+   ],
+   "rooms": [
+    {
+     "id": "f5.r00",
+     "floor": 5,
+     "cell": [
+      0,
+      2
+     ],
+     "archetype": "safe_town",
+     "label": "Safe Town",
+     "objective": {
+      "type": "rest",
+      "text": "Rest, trade and touch the waypoint to save. No combat here.",
+      "combat": false
+     },
+     "lighting": {
+      "sun_color": "#ffd9a0",
+      "sun_energy": 1.0,
+      "sun_pitch_deg": -20,
+      "ambient_color": "#1a1236",
+      "ambient_energy": 0.9,
+      "fog_color": "#2a1240",
+      "fog_density": 0.015,
+      "glow_intensity": 0.6,
+      "glow_bloom": 0.3,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "neon_midnight+safe_warm"
+     },
+     "music": {
+      "cue": "dive/neon_night_market/town/i3",
+      "bpm": 106,
+      "mood": "city-pop bass, festival drums, synth leads",
+      "stems": [
+       "pad",
+       "melody",
+       "light_perc"
+      ],
+      "loop": true
+     },
+     "title": "Steam Waypoint",
+     "depth": 0,
+     "services": [
+      "waypoint_save",
+      "vendor",
+      "repair_bench",
+      "party_board",
+      "log_out_pad"
+     ],
+     "arrive_from": "f4.stair"
+    },
+    {
+     "id": "f5.r01",
+     "floor": 5,
+     "cell": [
+      0,
+      3
+     ],
+     "archetype": "trial",
+     "label": "Trial",
+     "objective": {
+      "type": "no_hit_run",
+      "count": 1,
+      "text": "Cross the hall without being tagged.",
+      "grants": "f5.sigil1"
+     },
+     "lighting": {
+      "sun_color": "#6a7bff",
+      "sun_energy": 0.25,
+      "sun_pitch_deg": -20,
+      "ambient_color": "#1a1236",
+      "ambient_energy": 0.45,
+      "fog_color": "#2a1240",
+      "fog_density": 0.015,
+      "glow_intensity": 1.4,
+      "glow_bloom": 0.3,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "neon_midnight"
+     },
+     "music": {
+      "cue": "dive/neon_night_market/trial/i3",
+      "bpm": 126,
+      "mood": "city-pop bass, festival drums, synth leads",
+      "stems": [
+       "drums",
+       "arp",
+       "lead"
+      ],
+      "loop": true
+     },
+     "title": "Rumor Trial of Focus",
+     "depth": 1,
+     "grants": [
+      "f5.sigil1"
+     ],
+     "enemies": [
+      {
+       "name": "Coin Beetle",
+       "role": "grunt",
+       "level": 63,
+       "count": 4,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Firework Hawker",
+       "role": "ranged",
+       "level": 74,
+       "count": 2,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Noodle-Cart Ogre",
+       "role": "tank",
+       "level": 69,
+       "count": 1,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Moth Lights",
+       "role": "swarm",
+       "level": 76,
+       "count": 6,
+       "on_defeat": "de-res"
+      }
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Lantern Paper",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Neon Tube",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Rumor Token",
+        "rarity": "legendary",
+        "weight": 7,
+        "color": "#ffb238"
+       },
+       {
+        "item": "Koi Scale",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Steam Bun (heals)",
+        "rarity": "epic",
+        "weight": 21,
+        "color": "#c46bff"
+       }
+      ],
+      "credits": [
+       60,
+       180
+      ]
+     }
+    },
+    {
+     "id": "f5.r02",
+     "floor": 5,
+     "cell": [
+      0,
+      1
+     ],
+     "archetype": "mob_arena",
+     "label": "Mob Arena",
+     "objective": {
+      "type": "hold_point",
+      "count": 90,
+      "text": "Hold the point for 90 seconds."
+     },
+     "lighting": {
+      "sun_color": "#6a7bff",
+      "sun_energy": 0.25,
+      "sun_pitch_deg": -20,
+      "ambient_color": "#1a1236",
+      "ambient_energy": 0.45,
+      "fog_color": "#2a1240",
+      "fog_density": 0.015,
+      "glow_intensity": 1.4,
+      "glow_bloom": 0.3,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "neon_midnight"
+     },
+     "music": {
+      "cue": "dive/neon_night_market/arena/i3",
+      "bpm": 126,
+      "mood": "city-pop bass, festival drums, synth leads",
+      "stems": [
+       "drums",
+       "bass",
+       "lead"
+      ],
+      "loop": true
+     },
+     "title": "Lantern Hold",
+     "depth": 1,
+     "enemies": [
+      {
+       "name": "Moth Lights",
+       "role": "swarm",
+       "level": 58,
+       "count": 6,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Firework Hawker",
+       "role": "ranged",
+       "level": 55,
+       "count": 2,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Lantern Imp",
+       "role": "grunt",
+       "level": 61,
+       "count": 4,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Coin Beetle",
+       "role": "grunt",
+       "level": 64,
+       "count": 4,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Masked Barker",
+       "role": "elite",
+       "level": 61,
+       "count": 1,
+       "on_defeat": "de-res"
+      }
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Lantern Paper",
+        "rarity": "common",
+        "weight": 10,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Neon Tube",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Rumor Token",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Koi Scale",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Steam Bun (heals)",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       }
+      ],
+      "credits": [
+       60,
+       180
+      ]
+     }
+    },
+    {
+     "id": "f5.r03",
+     "floor": 5,
+     "cell": [
+      0,
+      4
+     ],
+     "archetype": "puzzle",
+     "label": "Puzzle",
+     "objective": {
+      "type": "weight_scales",
+      "count": 6,
+      "text": "Balance the scales using 6 weights.",
+      "grants": "f5.sigil2"
+     },
+     "lighting": {
+      "sun_color": "#6a7bff",
+      "sun_energy": 0.25,
+      "sun_pitch_deg": -20,
+      "ambient_color": "#1a1236",
+      "ambient_energy": 0.45,
+      "fog_color": "#2a1240",
+      "fog_density": 0.015,
+      "glow_intensity": 1.4,
+      "glow_bloom": 0.3,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "neon_midnight"
+     },
+     "music": {
+      "cue": "dive/neon_night_market/puzzle/i3",
+      "bpm": 118,
+      "mood": "city-pop bass, festival drums, synth leads",
+      "stems": [
+       "pad",
+       "arp"
+      ],
+      "loop": true
+     },
+     "title": "Paper-Moon Scale Hall",
+     "depth": 2,
+     "grants": [
+      "f5.sigil2"
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Lantern Paper",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Neon Tube",
+        "rarity": "common",
+        "weight": 10,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Rumor Token",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Koi Scale",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Steam Bun (heals)",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       }
+      ],
+      "credits": [
+       60,
+       180
+      ]
+     }
+    },
+    {
+     "id": "f5.r04",
+     "floor": 5,
+     "cell": [
+      1,
+      1
+     ],
+     "archetype": "puzzle",
+     "label": "Puzzle",
+     "objective": {
+      "type": "pressure_plates",
+      "count": 7,
+      "text": "Step on 7 plates in the order the lights show.",
+      "grants": "f5.sigil3"
+     },
+     "lighting": {
+      "sun_color": "#6a7bff",
+      "sun_energy": 0.25,
+      "sun_pitch_deg": -20,
+      "ambient_color": "#1a1236",
+      "ambient_energy": 0.45,
+      "fog_color": "#2a1240",
+      "fog_density": 0.015,
+      "glow_intensity": 1.4,
+      "glow_bloom": 0.3,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "neon_midnight"
+     },
+     "music": {
+      "cue": "dive/neon_night_market/puzzle/i3",
+      "bpm": 118,
+      "mood": "city-pop bass, festival drums, synth leads",
+      "stems": [
+       "pad",
+       "arp"
+      ],
+      "loop": true
+     },
+     "title": "Paper-Moon Plate Court",
+     "depth": 2,
+     "grants": [
+      "f5.sigil3"
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Lantern Paper",
+        "rarity": "epic",
+        "weight": 21,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Neon Tube",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Rumor Token",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Koi Scale",
+        "rarity": "epic",
+        "weight": 21,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Steam Bun (heals)",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       }
+      ],
+      "credits": [
+       60,
+       180
+      ]
+     }
+    },
+    {
+     "id": "f5.r05",
+     "floor": 5,
+     "cell": [
+      1,
+      2
+     ],
+     "archetype": "trial",
+     "label": "Trial",
+     "objective": {
+      "type": "escort_drone",
+      "count": 1,
+      "text": "Escort the courier drone to the far door.",
+      "grants": "f5.sigil4"
+     },
+     "lighting": {
+      "sun_color": "#6a7bff",
+      "sun_energy": 0.25,
+      "sun_pitch_deg": -20,
+      "ambient_color": "#1a1236",
+      "ambient_energy": 0.45,
+      "fog_color": "#2a1240",
+      "fog_density": 0.015,
+      "glow_intensity": 1.4,
+      "glow_bloom": 0.3,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "neon_midnight"
+     },
+     "music": {
+      "cue": "dive/neon_night_market/trial/i3",
+      "bpm": 126,
+      "mood": "city-pop bass, festival drums, synth leads",
+      "stems": [
+       "drums",
+       "arp",
+       "lead"
+      ],
+      "loop": true
+     },
+     "title": "Lantern Trial of Care",
+     "depth": 1,
+     "grants": [
+      "f5.sigil4"
+     ],
+     "enemies": [
+      {
+       "name": "Moth Lights",
+       "role": "swarm",
+       "level": 65,
+       "count": 6,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Coin Beetle",
+       "role": "grunt",
+       "level": 69,
+       "count": 4,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Noodle-Cart Ogre",
+       "role": "tank",
+       "level": 59,
+       "count": 1,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Lantern Imp",
+       "role": "grunt",
+       "level": 77,
+       "count": 4,
+       "on_defeat": "de-res"
+      }
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Lantern Paper",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Neon Tube",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Rumor Token",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Koi Scale",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Steam Bun (heals)",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       }
+      ],
+      "credits": [
+       60,
+       180
+      ]
+     }
+    },
+    {
+     "id": "f5.r06",
+     "floor": 5,
+     "cell": [
+      1,
+      4
+     ],
+     "archetype": "trial",
+     "label": "Trial",
+     "objective": {
+      "type": "time_trial",
+      "count": 60,
+      "text": "Reach the bell in 60 seconds.",
+      "grants": "f5.sigil5"
+     },
+     "lighting": {
+      "sun_color": "#6a7bff",
+      "sun_energy": 0.25,
+      "sun_pitch_deg": -20,
+      "ambient_color": "#1a1236",
+      "ambient_energy": 0.45,
+      "fog_color": "#2a1240",
+      "fog_density": 0.015,
+      "glow_intensity": 1.4,
+      "glow_bloom": 0.3,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "neon_midnight"
+     },
+     "music": {
+      "cue": "dive/neon_night_market/trial/i3",
+      "bpm": 126,
+      "mood": "city-pop bass, festival drums, synth leads",
+      "stems": [
+       "drums",
+       "arp",
+       "lead"
+      ],
+      "loop": true
+     },
+     "title": "Lantern Trial of Speed",
+     "depth": 3,
+     "grants": [
+      "f5.sigil5"
+     ],
+     "enemies": [
+      {
+       "name": "Firework Hawker",
+       "role": "ranged",
+       "level": 59,
+       "count": 2,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Moth Lights",
+       "role": "swarm",
+       "level": 79,
+       "count": 6,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Masked Barker",
+       "role": "elite",
+       "level": 79,
+       "count": 1,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Lantern Imp",
+       "role": "grunt",
+       "level": 76,
+       "count": 4,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Coin Beetle",
+       "role": "grunt",
+       "level": 63,
+       "count": 4,
+       "on_defeat": "de-res"
+      }
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Lantern Paper",
+        "rarity": "epic",
+        "weight": 21,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Neon Tube",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Rumor Token",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Koi Scale",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Steam Bun (heals)",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       }
+      ],
+      "credits": [
+       60,
+       180
+      ]
+     }
+    },
+    {
+     "id": "f5.r07",
+     "floor": 5,
+     "cell": [
+      1,
+      3
+     ],
+     "archetype": "trial",
+     "label": "Trial",
+     "objective": {
+      "type": "survive_waves",
+      "count": 5,
+      "text": "Survive 5 waves.",
+      "grants": "f5.sigil6"
+     },
+     "lighting": {
+      "sun_color": "#6a7bff",
+      "sun_energy": 0.25,
+      "sun_pitch_deg": -20,
+      "ambient_color": "#1a1236",
+      "ambient_energy": 0.45,
+      "fog_color": "#2a1240",
+      "fog_density": 0.015,
+      "glow_intensity": 1.4,
+      "glow_bloom": 0.3,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "neon_midnight"
+     },
+     "music": {
+      "cue": "dive/neon_night_market/trial/i3",
+      "bpm": 126,
+      "mood": "city-pop bass, festival drums, synth leads",
+      "stems": [
+       "drums",
+       "arp",
+       "lead"
+      ],
+      "loop": true
+     },
+     "title": "Midnight Trial of Nerve",
+     "depth": 2,
+     "grants": [
+      "f5.sigil6"
+     ],
+     "enemies": [
+      {
+       "name": "Coin Beetle",
+       "role": "grunt",
+       "level": 71,
+       "count": 4,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Masked Barker",
+       "role": "elite",
+       "level": 73,
+       "count": 1,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Firework Hawker",
+       "role": "ranged",
+       "level": 64,
+       "count": 2,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Lantern Imp",
+       "role": "grunt",
+       "level": 69,
+       "count": 4,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Moth Lights",
+       "role": "swarm",
+       "level": 67,
+       "count": 6,
+       "on_defeat": "de-res"
+      }
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Lantern Paper",
+        "rarity": "epic",
+        "weight": 21,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Neon Tube",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Rumor Token",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Koi Scale",
+        "rarity": "epic",
+        "weight": 21,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Steam Bun (heals)",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       }
+      ],
+      "credits": [
+       60,
+       180
+      ]
+     }
+    },
+    {
+     "id": "f5.r08",
+     "floor": 5,
+     "cell": [
+      0,
+      0
+     ],
+     "archetype": "hidden",
+     "label": "Hidden Room",
+     "objective": {
+      "type": "discover",
+      "text": "Find the way in, then open the cache."
+     },
+     "lighting": {
+      "sun_color": "#6a7bff",
+      "sun_energy": 0.3,
+      "sun_pitch_deg": -20,
+      "ambient_color": "#1a1236",
+      "ambient_energy": 0.4,
+      "fog_color": "#2a1240",
+      "fog_density": 0.015,
+      "glow_intensity": 1.1,
+      "glow_bloom": 0.3,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "neon_midnight+hidden_dim"
+     },
+     "music": {
+      "cue": "dive/neon_night_market/hidden/i3",
+      "bpm": 106,
+      "mood": "city-pop bass, festival drums, synth leads",
+      "stems": [
+       "pad",
+       "music_box"
+      ],
+      "loop": true
+     },
+     "title": "Rumor Hidden Cache",
+     "depth": 2,
+     "hidden": {
+      "condition": "return here at in-game night",
+      "reveals_edge": true
+     },
+     "loot": {
+      "rolls": 2,
+      "entries": [
+       {
+        "item": "Lantern Paper",
+        "rarity": "rare",
+        "weight": 38,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Neon Tube",
+        "rarity": "epic",
+        "weight": 25,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Rumor Token",
+        "rarity": "rare",
+        "weight": 38,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Koi Scale",
+        "rarity": "rare",
+        "weight": 38,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Steam Bun (heals)",
+        "rarity": "rare",
+        "weight": 38,
+        "color": "#4aa8ff"
+       }
+      ],
+      "credits": [
+       60,
+       180
+      ],
+      "carryback": {
+       "kind": "enamel pin",
+       "note": "Cosmetic that also shows up on Jules in the Real World."
+      }
+     },
+     "bounty": {
+      "from_watcher": "Keeper of Spare Keys",
+      "task": "finish the trial under par",
+      "reward": "rare cosmetic + Watcher favour"
+     }
+    },
+    {
+     "id": "f5.r09",
+     "floor": 5,
+     "cell": [
+      2,
+      4
+     ],
+     "archetype": "trial",
+     "label": "Trial",
+     "objective": {
+      "type": "time_trial",
+      "count": 75,
+      "text": "Reach the bell in 75 seconds.",
+      "grants": "f5.sigil7"
+     },
+     "lighting": {
+      "sun_color": "#6a7bff",
+      "sun_energy": 0.25,
+      "sun_pitch_deg": -20,
+      "ambient_color": "#1a1236",
+      "ambient_energy": 0.45,
+      "fog_color": "#2a1240",
+      "fog_density": 0.015,
+      "glow_intensity": 1.4,
+      "glow_bloom": 0.3,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "neon_midnight"
+     },
+     "music": {
+      "cue": "dive/neon_night_market/trial/i3",
+      "bpm": 126,
+      "mood": "city-pop bass, festival drums, synth leads",
+      "stems": [
+       "drums",
+       "arp",
+       "lead"
+      ],
+      "loop": true
+     },
+     "title": "Rumor Trial of Speed",
+     "depth": 4,
+     "grants": [
+      "f5.sigil7"
+     ],
+     "enemies": [
+      {
+       "name": "Firework Hawker",
+       "role": "ranged",
+       "level": 60,
+       "count": 2,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Coin Beetle",
+       "role": "grunt",
+       "level": 72,
+       "count": 4,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Noodle-Cart Ogre",
+       "role": "tank",
+       "level": 71,
+       "count": 1,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Masked Barker",
+       "role": "elite",
+       "level": 65,
+       "count": 1,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Lantern Imp",
+       "role": "grunt",
+       "level": 67,
+       "count": 4,
+       "on_defeat": "de-res"
+      }
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Lantern Paper",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Neon Tube",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Rumor Token",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Koi Scale",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Steam Bun (heals)",
+        "rarity": "epic",
+        "weight": 21,
+        "color": "#c46bff"
+       }
+      ],
+      "credits": [
+       60,
+       180
+      ]
+     }
+    },
+    {
+     "id": "f5.r10",
+     "floor": 5,
+     "cell": [
+      2,
+      3
+     ],
+     "archetype": "code_lock",
+     "label": "Code Lock",
+     "objective": {
+      "type": "code_lock",
+      "text": "Open the terminal and write the unlock program.",
+      "grants": null
+     },
+     "lighting": {
+      "sun_color": "#6a7bff",
+      "sun_energy": 0.25,
+      "sun_pitch_deg": -20,
+      "ambient_color": "#1a1236",
+      "ambient_energy": 0.45,
+      "fog_color": "#2a1240",
+      "fog_density": 0.015,
+      "glow_intensity": 1.4,
+      "glow_bloom": 0.3,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "neon_midnight"
+     },
+     "music": {
+      "cue": "dive/neon_night_market/code/i3",
+      "bpm": 118,
+      "mood": "city-pop bass, festival drums, synth leads",
+      "stems": [
+       "pulse",
+       "arp"
+      ],
+      "loop": true
+     },
+     "title": "Rumor Patch Room",
+     "depth": 5,
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Lantern Paper",
+        "rarity": "epic",
+        "weight": 21,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Neon Tube",
+        "rarity": "legendary",
+        "weight": 7,
+        "color": "#ffb238"
+       },
+       {
+        "item": "Rumor Token",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Koi Scale",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Steam Bun (heals)",
+        "rarity": "epic",
+        "weight": 21,
+        "color": "#c46bff"
+       }
+      ],
+      "credits": [
+       60,
+       180
+      ]
+     },
+     "lock": {
+      "terminal_id": "term-f5.r10",
+      "opens": "door:f5.r11",
+      "puzzle": {
+       "kind": "binary_to_int",
+       "signature": "unlock(bits)",
+       "prompt": "bits is a string of 0s and 1s. Return its value as a whole number.",
+       "skill": "number bases",
+       "examples": [
+        {
+         "args": [
+          "1110010"
+         ],
+         "expect": 114
+        },
+        {
+         "args": [
+          "11001110"
+         ],
+         "expect": 206
+        },
+        {
+         "args": [
+          "0101"
+         ],
+         "expect": 5
+        }
+       ],
+       "hidden_tests": 6
+      },
+      "campusos": {
+       "commands": [
+        "scan lock-f5-r10",
+        "cat /dive/f5.r10/lock.txt",
+        "edit unlock.py",
+        "run unlock.py",
+        "submit"
+       ],
+       "related_lab": "intro_python_01",
+       "skill": "number bases",
+       "sandbox": "CampusOS AST sandbox (fiction on made-up systems)"
+      },
+      "fallback": "slow brute-force minigame: no bonus loot, 2 extra in-game minutes"
+     }
+    },
+    {
+     "id": "f5.r11",
+     "floor": 5,
+     "cell": [
+      3,
+      3
+     ],
+     "archetype": "mob_arena",
+     "label": "Mob Arena",
+     "objective": {
+      "type": "hold_point",
+      "count": 90,
+      "text": "Hold the point for 90 seconds."
+     },
+     "lighting": {
+      "sun_color": "#6a7bff",
+      "sun_energy": 0.25,
+      "sun_pitch_deg": -20,
+      "ambient_color": "#1a1236",
+      "ambient_energy": 0.45,
+      "fog_color": "#2a1240",
+      "fog_density": 0.015,
+      "glow_intensity": 1.4,
+      "glow_bloom": 0.3,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "neon_midnight"
+     },
+     "music": {
+      "cue": "dive/neon_night_market/arena/i3",
+      "bpm": 126,
+      "mood": "city-pop bass, festival drums, synth leads",
+      "stems": [
+       "drums",
+       "bass",
+       "lead"
+      ],
+      "loop": true
+     },
+     "title": "Lantern Hold",
+     "depth": 6,
+     "enemies": [
+      {
+       "name": "Moth Lights",
+       "role": "swarm",
+       "level": 77,
+       "count": 6,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Coin Beetle",
+       "role": "grunt",
+       "level": 70,
+       "count": 4,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Lantern Imp",
+       "role": "grunt",
+       "level": 70,
+       "count": 4,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Firework Hawker",
+       "role": "ranged",
+       "level": 75,
+       "count": 2,
+       "on_defeat": "de-res"
+      }
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Lantern Paper",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Neon Tube",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Rumor Token",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Koi Scale",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Steam Bun (heals)",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       }
+      ],
+      "credits": [
+       60,
+       180
+      ]
+     }
+    },
+    {
+     "id": "f5.r12",
+     "floor": 5,
+     "cell": [
+      3,
+      2
+     ],
+     "archetype": "boss_gate",
+     "label": "Boss Gate",
+     "objective": {
+      "type": "defeat_boss",
+      "text": "Hold every sigil on this floor, open the gate, defeat the guardian."
+     },
+     "lighting": {
+      "sun_color": "#6a7bff",
+      "sun_energy": 0.5,
+      "sun_pitch_deg": -20,
+      "ambient_color": "#1a1236",
+      "ambient_energy": 0.35,
+      "fog_color": "#2a1240",
+      "fog_density": 0.025,
+      "glow_intensity": 1.5,
+      "glow_bloom": 0.3,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "neon_midnight+boss_rim"
+     },
+     "music": {
+      "cue": "dive/neon_night_market/boss/i3",
+      "bpm": 126,
+      "mood": "city-pop bass, festival drums, synth leads",
+      "stems": [
+       "drums",
+       "bass",
+       "lead",
+       "choir"
+      ],
+      "loop": true
+     },
+     "title": "Lantern Crown Room",
+     "depth": 7,
+     "boss": {
+      "name": "The Ringmaster of Stalls",
+      "title": "Rank S Floor Guardian",
+      "level": 86,
+      "scale": 1.0,
+      "phases": [
+       {
+        "n": 1,
+        "hp_pct": [
+         100,
+         75
+        ],
+        "mechanic": "stalls rearrange",
+        "music": "dive/neon_night_market/boss_p1/i3"
+       },
+       {
+        "n": 2,
+        "hp_pct": [
+         75,
+         50
+        ],
+        "mechanic": "win a carnival game to stun",
+        "music": "dive/neon_night_market/boss_p2/i3"
+       },
+       {
+        "n": 3,
+        "hp_pct": [
+         50,
+         25
+        ],
+        "mechanic": "firework barrage",
+        "music": "dive/neon_night_market/boss_p3/i3"
+       },
+       {
+        "n": 4,
+        "hp_pct": [
+         25,
+         0
+        ],
+        "mechanic": "stalls rearrange",
+        "music": "dive/neon_night_market/boss_p4/i3"
+       }
+      ],
+      "adds": [
+       {
+        "name": "Moth Lights",
+        "role": "swarm",
+        "level": 76,
+        "count": 8,
+        "on_defeat": "de-res"
+       },
+       {
+        "name": "Firework Hawker",
+        "role": "ranged",
+        "level": 75,
+        "count": 3,
+        "on_defeat": "de-res"
+       }
+      ],
+      "rule": "The gate opens only while you hold every sigil on this floor. The stair is beyond it.",
+      "intro_panels": [
+       {
+        "n": 1,
+        "shot": "wide_establishing",
+        "fx": [
+         "screen_tone"
+        ],
+        "caption": "The sealed gate. Something huge waits behind it.",
+        "sfx": null,
+        "hold_s": 1.66,
+        "scroll_px": 600,
+        "colors": [
+         "#ff3d9a",
+         "#ffd166"
+        ]
+       },
+       {
+        "n": 2,
+        "shot": "extreme_closeup_eyes",
+        "fx": [
+         "glow_rim"
+        ],
+        "caption": "The Ringmaster of Stalls opens its eyes.",
+        "sfx": null,
+        "hold_s": 1.96,
+        "scroll_px": 720,
+        "colors": [
+         "#ff3d9a",
+         "#ffd166"
+        ]
+       },
+       {
+        "n": 3,
+        "shot": "low_angle_hero",
+        "fx": [
+         "speed_lines_radial",
+         "focus_burst"
+        ],
+        "caption": "The party steps forward.",
+        "sfx": null,
+        "hold_s": 1.55,
+        "scroll_px": 840,
+        "colors": [
+         "#ff3d9a",
+         "#ffd166"
+        ]
+       },
+       {
+        "n": 4,
+        "shot": "impact_frame",
+        "fx": [
+         "speed_lines_parallel",
+         "chromatic_split",
+         "ink_splash"
+        ],
+        "caption": "The Ringmaster of Stalls!",
+        "sfx": "BOOM",
+        "hold_s": 1.51,
+        "scroll_px": 960,
+        "colors": [
+         "#ff3d9a",
+         "#ffd166"
+        ]
+       },
+       {
+        "n": 5,
+        "shot": "split_panel_faceoff",
+        "fx": [
+         "glow_rim"
+        ],
+        "caption": "Guardian and challengers, face to face.",
+        "sfx": null,
+        "hold_s": 1.54,
+        "scroll_px": 1080,
+        "colors": [
+         "#ff3d9a",
+         "#ffd166"
+        ]
+       }
+      ]
+     },
+     "requires": [
+      "f5.sigil1",
+      "f5.sigil2",
+      "f5.sigil3",
+      "f5.sigil4",
+      "f5.sigil5",
+      "f5.sigil6",
+      "f5.sigil7"
+     ],
+     "loot": {
+      "rolls": 3,
+      "entries": [
+       {
+        "item": "Lantern Paper",
+        "rarity": "uncommon",
+        "weight": 28,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Neon Tube",
+        "rarity": "rare",
+        "weight": 38,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Rumor Token",
+        "rarity": "rare",
+        "weight": 38,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Koi Scale",
+        "rarity": "epic",
+        "weight": 25,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Steam Bun (heals)",
+        "rarity": "rare",
+        "weight": 38,
+        "color": "#4aa8ff"
+       }
+      ],
+      "credits": [
+       60,
+       180
+      ],
+      "carryback": {
+       "kind": "enamel pin",
+       "note": "Cosmetic that also shows up on Jules in the Real World."
+      }
+     },
+     "stair_to": "exit:lobby"
+    }
+   ],
+   "edges": [
+    {
+     "a": "f5.r00",
+     "b": "f5.r01",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f5.r00",
+     "b": "f5.r02",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f5.r01",
+     "b": "f5.r03",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f5.r02",
+     "b": "f5.r04",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f5.r00",
+     "b": "f5.r05",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f5.r03",
+     "b": "f5.r06",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f5.r05",
+     "b": "f5.r07",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f5.r02",
+     "b": "f5.r08",
+     "kind": "dive_hidden"
+    },
+    {
+     "a": "f5.r06",
+     "b": "f5.r09",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f5.r09",
+     "b": "f5.r10",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f5.r10",
+     "b": "f5.r11",
+     "kind": "dive_locked"
+    },
+    {
+     "a": "f5.r11",
+     "b": "f5.r12",
+     "kind": "dive_gate"
+    },
+    {
+     "a": "f5.r06",
+     "b": "f5.r07",
+     "kind": "dive_path",
+     "loop": true
+    }
+   ],
+   "safe_town": "f5.r00",
+   "boss_room": "f5.r12",
+   "critical_path": [
+    "f5.r00",
+    "f5.r01",
+    "f5.r03",
+    "f5.r06",
+    "f5.r09",
+    "f5.r10",
+    "f5.r11",
+    "f5.r12"
+   ],
+   "sigils": [
+    "f5.sigil1",
+    "f5.sigil2",
+    "f5.sigil3",
+    "f5.sigil4",
+    "f5.sigil5",
+    "f5.sigil6",
+    "f5.sigil7"
+   ],
+   "red_gate": false,
+   "scenario": {
+    "number": 5,
+    "category": "Main",
+    "difficulty": "S",
+    "clear": [
+     "Collect 7 sigils",
+     "Defeat the guardian in Lantern Crown Room"
+    ],
+    "time_limit_min": 60,
+    "reward": "600 Dive Credits, floor unlock",
+    "failure": "Logged out to the lobby. Banked loot stays; unbanked loot is lost.",
+    "note": "Optional: Watchers may post bounties."
+   }
+  }
+ ],
+ "messages": [
+  {
+   "id": "m001",
+   "trigger": "on_enter_world",
+   "style": "window",
+   "text": "[System] Gate opened: Paper-Moon Crossing. Rank S. Floors: 5.",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m002",
+   "trigger": "on_enter_world",
+   "style": "window",
+   "text": "[System] Log-out is always available from the wrist menu. De-res means you reload at the lobby.",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m003",
+   "trigger": "on_enter_world",
+   "style": "watcher",
+   "text": "[3 Watchers are tuned in to your run.]",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m004",
+   "trigger": "on_enter_floor:1",
+   "style": "scenario",
+   "text": "[Main Scenario 1 has arrived]\n< Scenario 1: Floor 1: The Midnight Spiral >\nCategory: Main\nDifficulty: S\nClear conditions:\n  1. Collect 6 sigils\n  2. Defeat the guardian in Midnight Sealed Door\nTime limit: 60 minutes\nReward: 600 Dive Credits, floor unlock\nFailure: Logged out to the lobby. Banked loot stays; unbanked loot is lost.",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m005",
+   "trigger": "on_enter_room:f1.r00",
+   "style": "window",
+   "text": "[System] Safe zone: Glowstall Save Garden. Combat is disabled.",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m006",
+   "trigger": "on_clear:f1.r01",
+   "style": "window",
+   "text": "[System] Sigil acquired (f1.sigil1).",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m007",
+   "trigger": "on_enter_room:f1.r02",
+   "style": "window",
+   "text": "[System] Terminal found. Signature: unlock(pings).",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m008",
+   "trigger": "on_clear:f1.r02",
+   "style": "window",
+   "text": "[System] Access granted. Door unlocked.",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m009",
+   "trigger": "on_clear:f1.r04",
+   "style": "window",
+   "text": "[System] Sigil acquired (f1.sigil2).",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m010",
+   "trigger": "on_clear:f1.r05",
+   "style": "window",
+   "text": "[System] Sigil acquired (f1.sigil3).",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m011",
+   "trigger": "on_clear:f1.r06",
+   "style": "window",
+   "text": "[System] Sigil acquired (f1.sigil4).",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m012",
+   "trigger": "on_clear:f1.r08",
+   "style": "window",
+   "text": "[System] Sigil acquired (f1.sigil5).",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m013",
+   "trigger": "on_enter_room:f1.r10",
+   "style": "warning",
+   "text": "[Warning] Floor Guardian detected: Auctioneer of Rumors (Lv 82).",
+   "color": "#ff4545"
+  },
+  {
+   "id": "m014",
+   "trigger": "on_gate_locked:f1.r10",
+   "style": "window",
+   "text": "[System] The gate needs 6 sigil(s). Find them on this floor.",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m015",
+   "trigger": "on_boss_phase:f1.r10:2",
+   "style": "warning",
+   "text": "[Warning] Auctioneer of Rumors changes pattern: fake doubles.",
+   "color": "#ff4545"
+  },
+  {
+   "id": "m016",
+   "trigger": "on_boss_phase:f1.r10:3",
+   "style": "warning",
+   "text": "[Warning] Auctioneer of Rumors changes pattern: gavel slams.",
+   "color": "#ff4545"
+  },
+  {
+   "id": "m017",
+   "trigger": "on_clear:f1.r10",
+   "style": "levelup",
+   "text": "[System] Floor 1 cleared! The stair is open.",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m018",
+   "trigger": "on_clear:f1.r11",
+   "style": "window",
+   "text": "[System] Sigil acquired (f1.sigil6).",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m019",
+   "trigger": "on_discover:f1.r12",
+   "style": "window",
+   "text": "[System] Hidden area discovered: Lantern Off-Map Room.",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m020",
+   "trigger": "on_discover:f1.r12",
+   "style": "watcher",
+   "text": "[The Watcher 'Keeper of Spare Keys' posts a bounty: finish the trial under par.]",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m021",
+   "trigger": "on_clear_any_trial:1",
+   "style": "watcher",
+   "text": "[The Watcher 'Collector of Wrong Turns' likes your style.]",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m022",
+   "trigger": "on_enter_floor:2",
+   "style": "scenario",
+   "text": "[Main Scenario 2 has arrived]\n< Scenario 2: Floor 2: The Midnight Causeway >\nCategory: Main\nDifficulty: S\nClear conditions:\n  1. Collect 9 sigils\n  2. Defeat the guardian in Lantern Sealed Door\nTime limit: 60 minutes\nReward: 600 Dive Credits, floor unlock\nFailure: Logged out to the lobby. Banked loot stays; unbanked loot is lost.",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m023",
+   "trigger": "on_enter_room:f2.r00",
+   "style": "window",
+   "text": "[System] Safe zone: Midnight Save Garden. Combat is disabled.",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m024",
+   "trigger": "on_clear:f2.r01",
+   "style": "window",
+   "text": "[System] Sigil acquired (f2.sigil1).",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m025",
+   "trigger": "on_clear:f2.r03",
+   "style": "window",
+   "text": "[System] Sigil acquired (f2.sigil2).",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m026",
+   "trigger": "on_clear:f2.r04",
+   "style": "window",
+   "text": "[System] Sigil acquired (f2.sigil3).",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m027",
+   "trigger": "on_clear:f2.r05",
+   "style": "window",
+   "text": "[System] Sigil acquired (f2.sigil4).",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m028",
+   "trigger": "on_clear:f2.r06",
+   "style": "window",
+   "text": "[System] Sigil acquired (f2.sigil5).",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m029",
+   "trigger": "on_enter_room:f2.r07",
+   "style": "window",
+   "text": "[System] Terminal found. Signature: unlock(nums).",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m030",
+   "trigger": "on_clear:f2.r07",
+   "style": "window",
+   "text": "[System] Access granted. Door unlocked.",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m031",
+   "trigger": "on_clear:f2.r08",
+   "style": "window",
+   "text": "[System] Sigil acquired (f2.sigil6).",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m032",
+   "trigger": "on_clear:f2.r09",
+   "style": "window",
+   "text": "[System] Sigil acquired (f2.sigil7).",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m033",
+   "trigger": "on_clear:f2.r10",
+   "style": "window",
+   "text": "[System] Sigil acquired (f2.sigil8).",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m034",
+   "trigger": "on_clear:f2.r11",
+   "style": "window",
+   "text": "[System] Sigil acquired (f2.sigil9).",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m035",
+   "trigger": "on_enter_room:f2.r12",
+   "style": "warning",
+   "text": "[Warning] Floor Guardian detected: Neon Koi Dragon (Lv 83).",
+   "color": "#ff4545"
+  },
+  {
+   "id": "m036",
+   "trigger": "on_gate_locked:f2.r12",
+   "style": "window",
+   "text": "[System] The gate needs 9 sigil(s). Find them on this floor.",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m037",
+   "trigger": "on_boss_phase:f2.r12:2",
+   "style": "warning",
+   "text": "[Warning] Neon Koi Dragon changes pattern: light-up weak scales.",
+   "color": "#ff4545"
+  },
+  {
+   "id": "m038",
+   "trigger": "on_boss_phase:f2.r12:3",
+   "style": "warning",
+   "text": "[Warning] Neon Koi Dragon changes pattern: steam vents.",
+   "color": "#ff4545"
+  },
+  {
+   "id": "m039",
+   "trigger": "on_clear:f2.r12",
+   "style": "levelup",
+   "text": "[System] Floor 2 cleared! The stair is open.",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m040",
+   "trigger": "on_discover:f2.r13",
+   "style": "window",
+   "text": "[System] Hidden area discovered: Lantern Glitch Pocket.",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m041",
+   "trigger": "on_discover:f2.r13",
+   "style": "watcher",
+   "text": "[The Watcher 'Patron of Late Buses' posts a bounty: clear this floor without a de-res.]",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m042",
+   "trigger": "on_clear_any_trial:2",
+   "style": "watcher",
+   "text": "[The Watcher 'Patron of Late Buses' likes your style.]",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m043",
+   "trigger": "on_enter_floor:3",
+   "style": "scenario",
+   "text": "[Main Scenario 3 has arrived]\n< Scenario 3: Floor 3: The Paper-Moon Causeway >\nCategory: Main\nDifficulty: S\nClear conditions:\n  1. Collect 2 sigils\n  2. Defeat the guardian in Glowstall Sealed Door\nTime limit: 60 minutes\nReward: 600 Dive Credits, floor unlock\nFailure: Logged out to the lobby. Banked loot stays; unbanked loot is lost.",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m044",
+   "trigger": "on_enter_room:f3.r00",
+   "style": "window",
+   "text": "[System] Safe zone: Rumor Save Garden. Combat is disabled.",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m045",
+   "trigger": "on_clear:f3.r01",
+   "style": "window",
+   "text": "[System] Sigil acquired (f3.sigil1).",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m046",
+   "trigger": "on_clear:f3.r03",
+   "style": "window",
+   "text": "[System] Sigil acquired (f3.sigil2).",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m047",
+   "trigger": "on_discover:f3.r05",
+   "style": "window",
+   "text": "[System] Hidden area discovered: Paper-Moon Hidden Cache.",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m048",
+   "trigger": "on_discover:f3.r05",
+   "style": "watcher",
+   "text": "[The Watcher 'Keeper of Spare Keys' posts a bounty: solve the code lock on the first run.]",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m049",
+   "trigger": "on_enter_room:f3.r08",
+   "style": "window",
+   "text": "[System] Terminal found. Signature: unlock(signals).",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m050",
+   "trigger": "on_clear:f3.r08",
+   "style": "window",
+   "text": "[System] Access granted. Door unlocked.",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m051",
+   "trigger": "on_enter_room:f3.r11",
+   "style": "warning",
+   "text": "[Warning] Floor Guardian detected: Auctioneer of Rumors (Lv 84).",
+   "color": "#ff4545"
+  },
+  {
+   "id": "m052",
+   "trigger": "on_gate_locked:f3.r11",
+   "style": "window",
+   "text": "[System] The gate needs 2 sigil(s). Find them on this floor.",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m053",
+   "trigger": "on_boss_phase:f3.r11:2",
+   "style": "warning",
+   "text": "[Warning] Auctioneer of Rumors changes pattern: fake doubles.",
+   "color": "#ff4545"
+  },
+  {
+   "id": "m054",
+   "trigger": "on_boss_phase:f3.r11:3",
+   "style": "warning",
+   "text": "[Warning] Auctioneer of Rumors changes pattern: gavel slams.",
+   "color": "#ff4545"
+  },
+  {
+   "id": "m055",
+   "trigger": "on_clear:f3.r11",
+   "style": "levelup",
+   "text": "[System] Floor 3 cleared! The stair is open.",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m056",
+   "trigger": "on_clear_any_trial:3",
+   "style": "watcher",
+   "text": "[The Watcher 'Keeper of Spare Keys' likes your style.]",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m057",
+   "trigger": "on_enter_floor:4",
+   "style": "scenario",
+   "text": "[Main Scenario 4 has arrived]\n< Scenario 4: Floor 4: The Steam Depths >\nCategory: Main\nDifficulty: S\nClear conditions:\n  1. Collect 5 sigils\n  2. Defeat the guardian in Steam Boss Gate\nTime limit: 60 minutes\nReward: 600 Dive Credits, floor unlock\nFailure: Logged out to the lobby. Banked loot stays; unbanked loot is lost.",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m058",
+   "trigger": "on_enter_room:f4.r00",
+   "style": "window",
+   "text": "[System] Safe zone: Steam Waypoint. Combat is disabled.",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m059",
+   "trigger": "on_clear:f4.r01",
+   "style": "window",
+   "text": "[System] Sigil acquired (f4.sigil1).",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m060",
+   "trigger": "on_clear:f4.r03",
+   "style": "window",
+   "text": "[System] Sigil acquired (f4.sigil2).",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m061",
+   "trigger": "on_clear:f4.r04",
+   "style": "window",
+   "text": "[System] Sigil acquired (f4.sigil3).",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m062",
+   "trigger": "on_enter_room:f4.r05",
+   "style": "window",
+   "text": "[System] Terminal found. Signature: unlock(tasks).",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m063",
+   "trigger": "on_clear:f4.r05",
+   "style": "window",
+   "text": "[System] Access granted. Door unlocked.",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m064",
+   "trigger": "on_clear:f4.r07",
+   "style": "window",
+   "text": "[System] Sigil acquired (f4.sigil4).",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m065",
+   "trigger": "on_enter_room:f4.r09",
+   "style": "warning",
+   "text": "[Warning] Floor Guardian detected: Neon Koi Dragon (Lv 85).",
+   "color": "#ff4545"
+  },
+  {
+   "id": "m066",
+   "trigger": "on_gate_locked:f4.r09",
+   "style": "window",
+   "text": "[System] The gate needs 5 sigil(s). Find them on this floor.",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m067",
+   "trigger": "on_boss_phase:f4.r09:2",
+   "style": "warning",
+   "text": "[Warning] Neon Koi Dragon changes pattern: light-up weak scales.",
+   "color": "#ff4545"
+  },
+  {
+   "id": "m068",
+   "trigger": "on_boss_phase:f4.r09:3",
+   "style": "warning",
+   "text": "[Warning] Neon Koi Dragon changes pattern: steam vents.",
+   "color": "#ff4545"
+  },
+  {
+   "id": "m069",
+   "trigger": "on_clear:f4.r09",
+   "style": "levelup",
+   "text": "[System] Floor 4 cleared! The stair is open.",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m070",
+   "trigger": "on_discover:f4.r10",
+   "style": "window",
+   "text": "[System] Hidden area discovered: Glowstall Off-Map Room.",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m071",
+   "trigger": "on_discover:f4.r10",
+   "style": "watcher",
+   "text": "[The Watcher 'Collector of Wrong Turns' posts a bounty: clear this floor without a de-res.]",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m072",
+   "trigger": "on_clear:f4.r12",
+   "style": "window",
+   "text": "[System] Sigil acquired (f4.sigil5).",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m073",
+   "trigger": "on_clear_any_trial:4",
+   "style": "watcher",
+   "text": "[The Watcher 'Collector of Wrong Turns' likes your style.]",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m074",
+   "trigger": "on_enter_floor:5",
+   "style": "scenario",
+   "text": "[Main Scenario 5 has arrived]\n< Scenario 5: Floor 5: The Paper-Moon Depths >\nCategory: Main\nDifficulty: S\nClear conditions:\n  1. Collect 7 sigils\n  2. Defeat the guardian in Lantern Crown Room\nTime limit: 60 minutes\nReward: 600 Dive Credits, floor unlock\nFailure: Logged out to the lobby. Banked loot stays; unbanked loot is lost.",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m075",
+   "trigger": "on_enter_room:f5.r00",
+   "style": "window",
+   "text": "[System] Safe zone: Steam Waypoint. Combat is disabled.",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m076",
+   "trigger": "on_clear:f5.r01",
+   "style": "window",
+   "text": "[System] Sigil acquired (f5.sigil1).",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m077",
+   "trigger": "on_clear:f5.r03",
+   "style": "window",
+   "text": "[System] Sigil acquired (f5.sigil2).",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m078",
+   "trigger": "on_clear:f5.r04",
+   "style": "window",
+   "text": "[System] Sigil acquired (f5.sigil3).",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m079",
+   "trigger": "on_clear:f5.r05",
+   "style": "window",
+   "text": "[System] Sigil acquired (f5.sigil4).",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m080",
+   "trigger": "on_clear:f5.r06",
+   "style": "window",
+   "text": "[System] Sigil acquired (f5.sigil5).",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m081",
+   "trigger": "on_clear:f5.r07",
+   "style": "window",
+   "text": "[System] Sigil acquired (f5.sigil6).",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m082",
+   "trigger": "on_discover:f5.r08",
+   "style": "window",
+   "text": "[System] Hidden area discovered: Rumor Hidden Cache.",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m083",
+   "trigger": "on_discover:f5.r08",
+   "style": "watcher",
+   "text": "[The Watcher 'Keeper of Spare Keys' posts a bounty: finish the trial under par.]",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m084",
+   "trigger": "on_clear:f5.r09",
+   "style": "window",
+   "text": "[System] Sigil acquired (f5.sigil7).",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m085",
+   "trigger": "on_enter_room:f5.r10",
+   "style": "window",
+   "text": "[System] Terminal found. Signature: unlock(bits).",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m086",
+   "trigger": "on_clear:f5.r10",
+   "style": "window",
+   "text": "[System] Access granted. Door unlocked.",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m087",
+   "trigger": "on_enter_room:f5.r12",
+   "style": "warning",
+   "text": "[Warning] Floor Guardian detected: The Ringmaster of Stalls (Lv 86).",
+   "color": "#ff4545"
+  },
+  {
+   "id": "m088",
+   "trigger": "on_gate_locked:f5.r12",
+   "style": "window",
+   "text": "[System] The gate needs 7 sigil(s). Find them on this floor.",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m089",
+   "trigger": "on_boss_phase:f5.r12:2",
+   "style": "warning",
+   "text": "[Warning] The Ringmaster of Stalls changes pattern: win a carnival game to stun.",
+   "color": "#ff4545"
+  },
+  {
+   "id": "m090",
+   "trigger": "on_boss_phase:f5.r12:3",
+   "style": "warning",
+   "text": "[Warning] The Ringmaster of Stalls changes pattern: firework barrage.",
+   "color": "#ff4545"
+  },
+  {
+   "id": "m091",
+   "trigger": "on_boss_phase:f5.r12:4",
+   "style": "warning",
+   "text": "[Warning] The Ringmaster of Stalls changes pattern: stalls rearrange.",
+   "color": "#ff4545"
+  },
+  {
+   "id": "m092",
+   "trigger": "on_clear:f5.r12",
+   "style": "levelup",
+   "text": "[System] Floor 5 cleared! The stair is open.",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m093",
+   "trigger": "on_clear_any_trial:5",
+   "style": "watcher",
+   "text": "[The Watcher 'Patron of Late Buses' likes your style.]",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m094",
+   "trigger": "on_world_clear",
+   "style": "levelup",
+   "text": "[System] Gate cleared: Paper-Moon Crossing. Rewards banked. Returning to the lobby.",
+   "color": "#ffd166"
+  },
+  {
+   "id": "m095",
+   "trigger": "on_logout",
+   "style": "window",
+   "text": "[System] Logged out. Unbanked loot was left behind. See you next Dive.",
+   "color": "#ffd166"
+  }
+ ],
+ "message_styles": {
+  "window": {
+   "frame": "single",
+   "sound": "ui_chime",
+   "panel": "glass"
+  },
+  "warning": {
+   "frame": "double",
+   "sound": "ui_alarm",
+   "panel": "red_glass"
+  },
+  "scenario": {
+   "frame": "bracket",
+   "sound": "ui_scenario",
+   "panel": "glass_tall"
+  },
+  "watcher": {
+   "frame": "chat",
+   "sound": "ui_whisper",
+   "panel": "chat_bubble"
+  },
+  "levelup": {
+   "frame": "burst",
+   "sound": "ui_levelup",
+   "panel": "gold_glass"
+  }
+ },
+ "cutscenes": {
+  "world_clear": [
+   {
+    "n": 1,
+    "shot": "wide_establishing",
+    "fx": [
+     "sparkle_bokeh"
+    ],
+    "caption": "The gate light fades to white.",
+    "sfx": null,
+    "hold_s": 1.55,
+    "scroll_px": 600,
+    "colors": [
+     "#ff3d9a",
+     "#ffd166"
+    ]
+   },
+   {
+    "n": 2,
+    "shot": "over_shoulder",
+    "fx": [
+     "glow_rim"
+    ],
+    "caption": "The party looks back at the cleared floor.",
+    "sfx": null,
+    "hold_s": 1.38,
+    "scroll_px": 720,
+    "colors": [
+     "#ff3d9a",
+     "#ffd166"
+    ]
+   },
+   {
+    "n": 3,
+    "shot": "chibi_beat",
+    "fx": [
+     "sweat_drop"
+    ],
+    "caption": "Someone checks the wrist clock. The last train!",
+    "sfx": "!!",
+    "hold_s": 1.49,
+    "scroll_px": 840,
+    "colors": [
+     "#ff3d9a",
+     "#ffd166"
+    ]
+   },
+   {
+    "n": 4,
+    "shot": "vertical_reveal_scroll",
+    "fx": [
+     "screen_tone"
+    ],
+    "caption": "Log-out. The arcade hum returns.",
+    "sfx": null,
+    "hold_s": 1.97,
+    "scroll_px": 960,
+    "colors": [
+     "#ff3d9a",
+     "#ffd166"
+    ]
+   }
+  ]
+ },
+ "stats": {
+  "rooms": 65,
+  "edges": 67,
+  "sigils": 29,
+  "code_locks": 5,
+  "hidden_rooms": 5
+ }
+}

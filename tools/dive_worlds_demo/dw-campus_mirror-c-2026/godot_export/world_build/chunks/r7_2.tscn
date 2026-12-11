@@ -1,0 +1,524 @@
+[gd_scene load_steps=18 format=3]
+
+[ext_resource type="Script" path="res://world_build/world_build_chunk.gd" id="1_wb"]
+
+[ext_resource type="Script" path="res://world_build/world_build_multimesh.gd" id="2_wb"]
+
+[sub_resource type="PlaneMesh" id="wb_1"]
+size = Vector2(36, 36)
+
+[sub_resource type="StandardMaterial3D" id="wb_2"]
+albedo_color = Color(0.294118, 0.247059, 0.360784, 1)
+
+[sub_resource type="PlaneMesh" id="wb_3"]
+size = Vector2(30, 30)
+
+[sub_resource type="StandardMaterial3D" id="wb_4"]
+albedo_color = Color(0.72549, 0.65098, 1, 1)
+
+[sub_resource type="Curve3D" id="wb_5"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 300, 0.05, 100, 0, 0, 0, 0, 0, 0, 280, 0.05, 100),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[sub_resource type="BoxMesh" id="wb_6"]
+size = Vector3(20, 0.04, 3)
+
+[sub_resource type="StandardMaterial3D" id="wb_7"]
+albedo_color = Color(1, 0.239216, 0.419608, 1)
+
+[sub_resource type="Curve3D" id="wb_8"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 300, 0.05, 100, 0, 0, 0, 0, 0, 0, 320, 0.05, 100),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[sub_resource type="BoxMesh" id="wb_9"]
+size = Vector3(4, 0.2, 4)
+
+[sub_resource type="StandardMaterial3D" id="wb_10"]
+albedo_color = Color(0.560784, 0.603922, 0.65098, 1)
+
+[sub_resource type="BoxShape3D" id="wb_11"]
+size = Vector3(4, 0.2, 4)
+
+[sub_resource type="BoxMesh" id="wb_12"]
+size = Vector3(0.9, 0.95, 0.9)
+
+[sub_resource type="StandardMaterial3D" id="wb_13"]
+albedo_color = Color(0.780392, 0.635294, 0.478431, 1)
+
+[sub_resource type="CylinderMesh" id="wb_14"]
+top_radius = 0.2
+bottom_radius = 0.2
+height = 4.5
+
+[sub_resource type="StandardMaterial3D" id="wb_15"]
+albedo_color = Color(1, 0.8, 0.25098, 1)
+
+[node name="WB_r7_2" type="Node3D"]
+script = ExtResource("1_wb")
+metadata/wb_region = "r7_2"
+metadata/wb_ops_hash = "ba28eb3b5c447ec73fe262aa110e9b6d02209ef15ac961c13e963f2dd4f01d4a"
+metadata/wb_head_seq = 20
+
+[node name="Zones" type="Node3D" parent="."]
+
+[node name="Paths" type="Node3D" parent="."]
+
+[node name="Entities" type="Node3D" parent="."]
+
+[node name="MultiMeshes" type="Node3D" parent="."]
+
+[node name="NPCSpawns" type="Node3D" parent="."]
+
+[node name="dw_f2_r04_floor" type="MeshInstance3D" parent="Zones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 300, 0.01, 100)
+mesh = SubResource("wb_1")
+material_override = SubResource("wb_2")
+visibility_range_begin = 0
+visibility_range_end = 500
+visibility_range_end_margin = 50
+visibility_range_fade_mode = 0
+metadata/wb_zone = "dive_floor"
+
+[node name="dw_f2_r04_zone" type="MeshInstance3D" parent="Zones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 300, 0.012, 100)
+mesh = SubResource("wb_3")
+material_override = SubResource("wb_4")
+visibility_range_begin = 0
+visibility_range_end = 500
+visibility_range_end_margin = 50
+visibility_range_fade_mode = 0
+metadata/wb_zone = "dive_puzzle"
+
+[node name="dw_f2_r04_p0" type="Path3D" parent="Paths"]
+curve = SubResource("wb_5")
+metadata/wb_kind = "dive_path"
+metadata/wb_width = 3
+
+[node name="seg0" type="MeshInstance3D" parent="Paths/dw_f2_r04_p0"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 290, 0.03, 100)
+mesh = SubResource("wb_6")
+material_override = SubResource("wb_7")
+visibility_range_begin = 0
+visibility_range_end = 300
+visibility_range_end_margin = 30
+visibility_range_fade_mode = 0
+
+[node name="dw_f2_r04_p1" type="Path3D" parent="Paths"]
+curve = SubResource("wb_8")
+metadata/wb_kind = "dive_path"
+metadata/wb_width = 3
+
+[node name="seg0" type="MeshInstance3D" parent="Paths/dw_f2_r04_p1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 310, 0.03, 100)
+mesh = SubResource("wb_6")
+material_override = SubResource("wb_7")
+visibility_range_begin = 0
+visibility_range_end = 300
+visibility_range_end_margin = 30
+visibility_range_fade_mode = 0
+
+[node name="dw_f2_r04_e01" type="Node3D" parent="Entities"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 287.8, 0, 87.8)
+metadata/wb_id = "dw.f2.r04.e01"
+metadata/wb_asset = "builtin:build_floor"
+metadata/wb_tags = "dive,room:f2-r04,arch:puzzle,kit:plates,plate"
+metadata/wb_vis_begin = 0
+metadata/wb_vis_end = 150
+metadata/wb_vis_end_margin = 20
+metadata/wb_vis_fade_mode = 0
+metadata/wb_structure = true
+
+[node name="Mesh0" type="MeshInstance3D" parent="Entities/dw_f2_r04_e01"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+mesh = SubResource("wb_9")
+material_override = SubResource("wb_10")
+visibility_range_begin = 0
+visibility_range_end = 150
+visibility_range_end_margin = 20
+visibility_range_fade_mode = 0
+
+[node name="Body" type="StaticBody3D" parent="Entities/dw_f2_r04_e01"]
+metadata/wb_id = "dw.f2.r04.e01"
+
+[node name="Shape0" type="CollisionShape3D" parent="Entities/dw_f2_r04_e01/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+shape = SubResource("wb_11")
+
+[node name="dw_f2_r04_e02" type="Node3D" parent="Entities"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 292.2, 0, 87.8)
+metadata/wb_id = "dw.f2.r04.e02"
+metadata/wb_asset = "builtin:build_floor"
+metadata/wb_tags = "dive,room:f2-r04,arch:puzzle,kit:plates,plate"
+metadata/wb_vis_begin = 0
+metadata/wb_vis_end = 150
+metadata/wb_vis_end_margin = 20
+metadata/wb_vis_fade_mode = 0
+metadata/wb_structure = true
+
+[node name="Mesh0" type="MeshInstance3D" parent="Entities/dw_f2_r04_e02"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+mesh = SubResource("wb_9")
+material_override = SubResource("wb_10")
+visibility_range_begin = 0
+visibility_range_end = 150
+visibility_range_end_margin = 20
+visibility_range_fade_mode = 0
+
+[node name="Body" type="StaticBody3D" parent="Entities/dw_f2_r04_e02"]
+metadata/wb_id = "dw.f2.r04.e02"
+
+[node name="Shape0" type="CollisionShape3D" parent="Entities/dw_f2_r04_e02/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+shape = SubResource("wb_11")
+
+[node name="dw_f2_r04_e03" type="Node3D" parent="Entities"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 287.8, 0, 92.2)
+metadata/wb_id = "dw.f2.r04.e03"
+metadata/wb_asset = "builtin:build_floor"
+metadata/wb_tags = "dive,room:f2-r04,arch:puzzle,kit:plates,plate"
+metadata/wb_vis_begin = 0
+metadata/wb_vis_end = 150
+metadata/wb_vis_end_margin = 20
+metadata/wb_vis_fade_mode = 0
+metadata/wb_structure = true
+
+[node name="Mesh0" type="MeshInstance3D" parent="Entities/dw_f2_r04_e03"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+mesh = SubResource("wb_9")
+material_override = SubResource("wb_10")
+visibility_range_begin = 0
+visibility_range_end = 150
+visibility_range_end_margin = 20
+visibility_range_fade_mode = 0
+
+[node name="Body" type="StaticBody3D" parent="Entities/dw_f2_r04_e03"]
+metadata/wb_id = "dw.f2.r04.e03"
+
+[node name="Shape0" type="CollisionShape3D" parent="Entities/dw_f2_r04_e03/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+shape = SubResource("wb_11")
+
+[node name="dw_f2_r04_e04" type="Node3D" parent="Entities"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 292.2, 0, 92.2)
+metadata/wb_id = "dw.f2.r04.e04"
+metadata/wb_asset = "builtin:build_floor"
+metadata/wb_tags = "dive,room:f2-r04,arch:puzzle,kit:plates,plate"
+metadata/wb_vis_begin = 0
+metadata/wb_vis_end = 150
+metadata/wb_vis_end_margin = 20
+metadata/wb_vis_fade_mode = 0
+metadata/wb_structure = true
+
+[node name="Mesh0" type="MeshInstance3D" parent="Entities/dw_f2_r04_e04"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+mesh = SubResource("wb_9")
+material_override = SubResource("wb_10")
+visibility_range_begin = 0
+visibility_range_end = 150
+visibility_range_end_margin = 20
+visibility_range_fade_mode = 0
+
+[node name="Body" type="StaticBody3D" parent="Entities/dw_f2_r04_e04"]
+metadata/wb_id = "dw.f2.r04.e04"
+
+[node name="Shape0" type="CollisionShape3D" parent="Entities/dw_f2_r04_e04/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+shape = SubResource("wb_11")
+
+[node name="dw_f2_r04_e05" type="Node3D" parent="Entities"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 307.8, 0, 87.8)
+metadata/wb_id = "dw.f2.r04.e05"
+metadata/wb_asset = "builtin:build_floor"
+metadata/wb_tags = "dive,room:f2-r04,arch:puzzle,kit:plates,plate"
+metadata/wb_vis_begin = 0
+metadata/wb_vis_end = 150
+metadata/wb_vis_end_margin = 20
+metadata/wb_vis_fade_mode = 0
+metadata/wb_structure = true
+
+[node name="Mesh0" type="MeshInstance3D" parent="Entities/dw_f2_r04_e05"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+mesh = SubResource("wb_9")
+material_override = SubResource("wb_10")
+visibility_range_begin = 0
+visibility_range_end = 150
+visibility_range_end_margin = 20
+visibility_range_fade_mode = 0
+
+[node name="Body" type="StaticBody3D" parent="Entities/dw_f2_r04_e05"]
+metadata/wb_id = "dw.f2.r04.e05"
+
+[node name="Shape0" type="CollisionShape3D" parent="Entities/dw_f2_r04_e05/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+shape = SubResource("wb_11")
+
+[node name="dw_f2_r04_e06" type="Node3D" parent="Entities"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 312.2, 0, 87.8)
+metadata/wb_id = "dw.f2.r04.e06"
+metadata/wb_asset = "builtin:build_floor"
+metadata/wb_tags = "dive,room:f2-r04,arch:puzzle,kit:plates,plate"
+metadata/wb_vis_begin = 0
+metadata/wb_vis_end = 150
+metadata/wb_vis_end_margin = 20
+metadata/wb_vis_fade_mode = 0
+metadata/wb_structure = true
+
+[node name="Mesh0" type="MeshInstance3D" parent="Entities/dw_f2_r04_e06"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+mesh = SubResource("wb_9")
+material_override = SubResource("wb_10")
+visibility_range_begin = 0
+visibility_range_end = 150
+visibility_range_end_margin = 20
+visibility_range_fade_mode = 0
+
+[node name="Body" type="StaticBody3D" parent="Entities/dw_f2_r04_e06"]
+metadata/wb_id = "dw.f2.r04.e06"
+
+[node name="Shape0" type="CollisionShape3D" parent="Entities/dw_f2_r04_e06/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+shape = SubResource("wb_11")
+
+[node name="dw_f2_r04_e07" type="Node3D" parent="Entities"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 307.8, 0, 92.2)
+metadata/wb_id = "dw.f2.r04.e07"
+metadata/wb_asset = "builtin:build_floor"
+metadata/wb_tags = "dive,room:f2-r04,arch:puzzle,kit:plates,plate"
+metadata/wb_vis_begin = 0
+metadata/wb_vis_end = 150
+metadata/wb_vis_end_margin = 20
+metadata/wb_vis_fade_mode = 0
+metadata/wb_structure = true
+
+[node name="Mesh0" type="MeshInstance3D" parent="Entities/dw_f2_r04_e07"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+mesh = SubResource("wb_9")
+material_override = SubResource("wb_10")
+visibility_range_begin = 0
+visibility_range_end = 150
+visibility_range_end_margin = 20
+visibility_range_fade_mode = 0
+
+[node name="Body" type="StaticBody3D" parent="Entities/dw_f2_r04_e07"]
+metadata/wb_id = "dw.f2.r04.e07"
+
+[node name="Shape0" type="CollisionShape3D" parent="Entities/dw_f2_r04_e07/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+shape = SubResource("wb_11")
+
+[node name="dw_f2_r04_e08" type="Node3D" parent="Entities"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 312.2, 0, 92.2)
+metadata/wb_id = "dw.f2.r04.e08"
+metadata/wb_asset = "builtin:build_floor"
+metadata/wb_tags = "dive,room:f2-r04,arch:puzzle,kit:plates,plate"
+metadata/wb_vis_begin = 0
+metadata/wb_vis_end = 150
+metadata/wb_vis_end_margin = 20
+metadata/wb_vis_fade_mode = 0
+metadata/wb_structure = true
+
+[node name="Mesh0" type="MeshInstance3D" parent="Entities/dw_f2_r04_e08"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+mesh = SubResource("wb_9")
+material_override = SubResource("wb_10")
+visibility_range_begin = 0
+visibility_range_end = 150
+visibility_range_end_margin = 20
+visibility_range_fade_mode = 0
+
+[node name="Body" type="StaticBody3D" parent="Entities/dw_f2_r04_e08"]
+metadata/wb_id = "dw.f2.r04.e08"
+
+[node name="Shape0" type="CollisionShape3D" parent="Entities/dw_f2_r04_e08/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+shape = SubResource("wb_11")
+
+[node name="dw_f2_r04_e09" type="Node3D" parent="Entities"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 287, 0, 107)
+metadata/wb_id = "dw.f2.r04.e09"
+metadata/wb_asset = "builtin:table"
+metadata/wb_tags = "dive,room:f2-r04,arch:puzzle,kit:mirrors,mirror"
+metadata/wb_vis_begin = 0
+metadata/wb_vis_end = 150
+metadata/wb_vis_end_margin = 20
+metadata/wb_vis_fade_mode = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Entities/dw_f2_r04_e09"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0)
+mesh = SubResource("wb_12")
+material_override = SubResource("wb_13")
+visibility_range_begin = 0
+visibility_range_end = 150
+visibility_range_end_margin = 20
+visibility_range_fade_mode = 0
+
+[node name="dw_f2_r04_e10" type="Node3D" parent="Entities"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 293, 0, 107)
+metadata/wb_id = "dw.f2.r04.e10"
+metadata/wb_asset = "builtin:table"
+metadata/wb_tags = "dive,room:f2-r04,arch:puzzle,kit:mirrors,mirror"
+metadata/wb_vis_begin = 0
+metadata/wb_vis_end = 150
+metadata/wb_vis_end_margin = 20
+metadata/wb_vis_fade_mode = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Entities/dw_f2_r04_e10"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0)
+mesh = SubResource("wb_12")
+material_override = SubResource("wb_13")
+visibility_range_begin = 0
+visibility_range_end = 150
+visibility_range_end_margin = 20
+visibility_range_fade_mode = 0
+
+[node name="dw_f2_r04_e11" type="Node3D" parent="Entities"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 290, 0, 113)
+metadata/wb_id = "dw.f2.r04.e11"
+metadata/wb_asset = "builtin:table"
+metadata/wb_tags = "dive,room:f2-r04,arch:puzzle,kit:mirrors,mirror"
+metadata/wb_vis_begin = 0
+metadata/wb_vis_end = 150
+metadata/wb_vis_end_margin = 20
+metadata/wb_vis_fade_mode = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Entities/dw_f2_r04_e11"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0)
+mesh = SubResource("wb_12")
+material_override = SubResource("wb_13")
+visibility_range_begin = 0
+visibility_range_end = 150
+visibility_range_end_margin = 20
+visibility_range_fade_mode = 0
+
+[node name="dw_f2_r04_e12" type="Node3D" parent="Entities"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 290, 0, 110)
+metadata/wb_id = "dw.f2.r04.e12"
+metadata/wb_asset = "builtin:lamp"
+metadata/wb_tags = "dive,room:f2-r04,arch:puzzle,kit:mirrors,beam_source"
+metadata/wb_vis_begin = 0
+metadata/wb_vis_end = 120
+metadata/wb_vis_end_margin = 15
+metadata/wb_vis_fade_mode = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Entities/dw_f2_r04_e12"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 0)
+mesh = SubResource("wb_14")
+material_override = SubResource("wb_15")
+visibility_range_begin = 0
+visibility_range_end = 120
+visibility_range_end_margin = 15
+visibility_range_fade_mode = 0
+
+[node name="dw_f2_r04_e13" type="Node3D" parent="Entities"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 307.8, 0, 107.8)
+metadata/wb_id = "dw.f2.r04.e13"
+metadata/wb_asset = "builtin:build_floor"
+metadata/wb_tags = "dive,room:f2-r04,arch:puzzle,kit:plates,plate"
+metadata/wb_vis_begin = 0
+metadata/wb_vis_end = 150
+metadata/wb_vis_end_margin = 20
+metadata/wb_vis_fade_mode = 0
+metadata/wb_structure = true
+
+[node name="Mesh0" type="MeshInstance3D" parent="Entities/dw_f2_r04_e13"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+mesh = SubResource("wb_9")
+material_override = SubResource("wb_10")
+visibility_range_begin = 0
+visibility_range_end = 150
+visibility_range_end_margin = 20
+visibility_range_fade_mode = 0
+
+[node name="Body" type="StaticBody3D" parent="Entities/dw_f2_r04_e13"]
+metadata/wb_id = "dw.f2.r04.e13"
+
+[node name="Shape0" type="CollisionShape3D" parent="Entities/dw_f2_r04_e13/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+shape = SubResource("wb_11")
+
+[node name="dw_f2_r04_e14" type="Node3D" parent="Entities"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 312.2, 0, 107.8)
+metadata/wb_id = "dw.f2.r04.e14"
+metadata/wb_asset = "builtin:build_floor"
+metadata/wb_tags = "dive,room:f2-r04,arch:puzzle,kit:plates,plate"
+metadata/wb_vis_begin = 0
+metadata/wb_vis_end = 150
+metadata/wb_vis_end_margin = 20
+metadata/wb_vis_fade_mode = 0
+metadata/wb_structure = true
+
+[node name="Mesh0" type="MeshInstance3D" parent="Entities/dw_f2_r04_e14"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+mesh = SubResource("wb_9")
+material_override = SubResource("wb_10")
+visibility_range_begin = 0
+visibility_range_end = 150
+visibility_range_end_margin = 20
+visibility_range_fade_mode = 0
+
+[node name="Body" type="StaticBody3D" parent="Entities/dw_f2_r04_e14"]
+metadata/wb_id = "dw.f2.r04.e14"
+
+[node name="Shape0" type="CollisionShape3D" parent="Entities/dw_f2_r04_e14/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+shape = SubResource("wb_11")
+
+[node name="dw_f2_r04_e15" type="Node3D" parent="Entities"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 307.8, 0, 112.2)
+metadata/wb_id = "dw.f2.r04.e15"
+metadata/wb_asset = "builtin:build_floor"
+metadata/wb_tags = "dive,room:f2-r04,arch:puzzle,kit:plates,plate"
+metadata/wb_vis_begin = 0
+metadata/wb_vis_end = 150
+metadata/wb_vis_end_margin = 20
+metadata/wb_vis_fade_mode = 0
+metadata/wb_structure = true
+
+[node name="Mesh0" type="MeshInstance3D" parent="Entities/dw_f2_r04_e15"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+mesh = SubResource("wb_9")
+material_override = SubResource("wb_10")
+visibility_range_begin = 0
+visibility_range_end = 150
+visibility_range_end_margin = 20
+visibility_range_fade_mode = 0
+
+[node name="Body" type="StaticBody3D" parent="Entities/dw_f2_r04_e15"]
+metadata/wb_id = "dw.f2.r04.e15"
+
+[node name="Shape0" type="CollisionShape3D" parent="Entities/dw_f2_r04_e15/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+shape = SubResource("wb_11")
+
+[node name="dw_f2_r04_e16" type="Node3D" parent="Entities"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 312.2, 0, 112.2)
+metadata/wb_id = "dw.f2.r04.e16"
+metadata/wb_asset = "builtin:build_floor"
+metadata/wb_tags = "dive,room:f2-r04,arch:puzzle,kit:plates,plate"
+metadata/wb_vis_begin = 0
+metadata/wb_vis_end = 150
+metadata/wb_vis_end_margin = 20
+metadata/wb_vis_fade_mode = 0
+metadata/wb_structure = true
+
+[node name="Mesh0" type="MeshInstance3D" parent="Entities/dw_f2_r04_e16"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+mesh = SubResource("wb_9")
+material_override = SubResource("wb_10")
+visibility_range_begin = 0
+visibility_range_end = 150
+visibility_range_end_margin = 20
+visibility_range_fade_mode = 0
+
+[node name="Body" type="StaticBody3D" parent="Entities/dw_f2_r04_e16"]
+metadata/wb_id = "dw.f2.r04.e16"
+
+[node name="Shape0" type="CollisionShape3D" parent="Entities/dw_f2_r04_e16/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+shape = SubResource("wb_11")

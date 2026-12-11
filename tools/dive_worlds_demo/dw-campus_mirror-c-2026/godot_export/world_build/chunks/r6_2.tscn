@@ -1,0 +1,147 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://world_build/world_build_chunk.gd" id="1_wb"]
+
+[ext_resource type="Script" path="res://world_build/world_build_multimesh.gd" id="2_wb"]
+
+[sub_resource type="PlaneMesh" id="wb_1"]
+size = Vector2(36, 36)
+
+[sub_resource type="StandardMaterial3D" id="wb_2"]
+albedo_color = Color(0.294118, 0.247059, 0.360784, 1)
+
+[sub_resource type="PlaneMesh" id="wb_3"]
+size = Vector2(30, 30)
+
+[sub_resource type="StandardMaterial3D" id="wb_4"]
+albedo_color = Color(1, 0.541176, 0.396078, 1)
+
+[sub_resource type="Curve3D" id="wb_5"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 260, 0.05, 100, 0, 0, 0, 0, 0, 0, 240, 0.05, 100),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[sub_resource type="BoxMesh" id="wb_6"]
+size = Vector3(20, 0.04, 3)
+
+[sub_resource type="StandardMaterial3D" id="wb_7"]
+albedo_color = Color(1, 0.239216, 0.419608, 1)
+
+[sub_resource type="Curve3D" id="wb_8"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 260, 0.05, 100, 0, 0, 0, 0, 0, 0, 280, 0.05, 100),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[sub_resource type="BoxMesh" id="wb_9"]
+size = Vector3(1.5, 4, 1.5)
+
+[sub_resource type="MultiMesh" id="wb_10"]
+transform_format = 1
+mesh = SubResource("wb_9")
+instance_count = 18
+buffer = PackedFloat32Array(1, 0, 0, 247, 0, 1, 0, 2, 0, 0, 1, 87, 1, 0, 0, 253, 0, 1, 0, 2, 0, 0, 1, 87, 1, 0, 0, 247, 0, 1, 0, 2, 0, 0, 1, 93, 1, 0, 0, 253, 0, 1, 0, 2, 0, 0, 1, 93, 1, 0, 0, 268, 0, 1, 0, 0.5, 0, 0, 1, 88, 1, 0, 0, 270, 0, 1, 0, 0.5, 0, 0, 1, 88, 1, 0, 0, 272, 0, 1, 0, 0.5, 0, 0, 1, 88, 1, 0, 0, 269, 0, 1, 0, 0.5, 0, 0, 1, 91, 1, 0, 0, 271, 0, 1, 0, 0.5, 0, 0, 1, 91, 1, 0, 0, 247, 0, 1, 0, 2, 0, 0, 1, 107, 1, 0, 0, 253, 0, 1, 0, 2, 0, 0, 1, 107, 1, 0, 0, 247, 0, 1, 0, 2, 0, 0, 1, 113, 1, 0, 0, 253, 0, 1, 0, 2, 0, 0, 1, 113, 1, 0, 0, 268, 0, 1, 0, 0.5, 0, 0, 1, 108, 1, 0, 0, 270, 0, 1, 0, 0.5, 0, 0, 1, 108, 1, 0, 0, 272, 0, 1, 0, 0.5, 0, 0, 1, 108, 1, 0, 0, 269, 0, 1, 0, 0.5, 0, 0, 1, 111, 1, 0, 0, 271, 0, 1, 0, 0.5, 0, 0, 1, 111)
+
+[sub_resource type="StandardMaterial3D" id="wb_11"]
+albedo_color = Color(0.690196, 0.490196, 0.282353, 1)
+
+[node name="WB_r6_2" type="Node3D"]
+script = ExtResource("1_wb")
+metadata/wb_region = "r6_2"
+metadata/wb_ops_hash = "8b035ca55b6ba21cd1f67cb4a5f4edb956fd42b5d75df0329fe5939199407300"
+metadata/wb_head_seq = 25
+
+[node name="Zones" type="Node3D" parent="."]
+
+[node name="Paths" type="Node3D" parent="."]
+
+[node name="Entities" type="Node3D" parent="."]
+
+[node name="MultiMeshes" type="Node3D" parent="."]
+
+[node name="NPCSpawns" type="Node3D" parent="."]
+
+[node name="dw_f2_r02_floor" type="MeshInstance3D" parent="Zones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 260, 0.01, 100)
+mesh = SubResource("wb_1")
+material_override = SubResource("wb_2")
+visibility_range_begin = 0
+visibility_range_end = 500
+visibility_range_end_margin = 50
+visibility_range_fade_mode = 0
+metadata/wb_zone = "dive_floor"
+
+[node name="dw_f2_r02_zone" type="MeshInstance3D" parent="Zones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 260, 0.012, 100)
+mesh = SubResource("wb_3")
+material_override = SubResource("wb_4")
+visibility_range_begin = 0
+visibility_range_end = 500
+visibility_range_end_margin = 50
+visibility_range_fade_mode = 0
+metadata/wb_zone = "dive_arena"
+
+[node name="dw_f2_r02_p0" type="Path3D" parent="Paths"]
+curve = SubResource("wb_5")
+metadata/wb_kind = "dive_path"
+metadata/wb_width = 3
+
+[node name="seg0" type="MeshInstance3D" parent="Paths/dw_f2_r02_p0"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 250, 0.03, 100)
+mesh = SubResource("wb_6")
+material_override = SubResource("wb_7")
+visibility_range_begin = 0
+visibility_range_end = 300
+visibility_range_end_margin = 30
+visibility_range_fade_mode = 0
+
+[node name="dw_f2_r02_p1" type="Path3D" parent="Paths"]
+curve = SubResource("wb_8")
+metadata/wb_kind = "dive_path"
+metadata/wb_width = 3
+
+[node name="seg0" type="MeshInstance3D" parent="Paths/dw_f2_r02_p1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 270, 0.03, 100)
+mesh = SubResource("wb_6")
+material_override = SubResource("wb_7")
+visibility_range_begin = 0
+visibility_range_end = 300
+visibility_range_end_margin = 30
+visibility_range_fade_mode = 0
+
+[node name="mm_builtin_crate" type="MultiMeshInstance3D" parent="MultiMeshes"]
+script = ExtResource("2_wb")
+multimesh = SubResource("wb_10")
+instance_xforms = PackedFloat32Array(1, 0, 0, 0, 1, 0, 0, 0, 1, 247, 2, 87, 1, 0, 0, 0, 1, 0, 0, 0, 1, 253, 2, 87, 1, 0, 0, 0, 1, 0, 0, 0, 1, 247, 2, 93, 1, 0, 0, 0, 1, 0, 0, 0, 1, 253, 2, 93, 1, 0, 0, 0, 1, 0, 0, 0, 1, 268, 0.5, 88, 1, 0, 0, 0, 1, 0, 0, 0, 1, 270, 0.5, 88, 1, 0, 0, 0, 1, 0, 0, 0, 1, 272, 0.5, 88, 1, 0, 0, 0, 1, 0, 0, 0, 1, 269, 0.5, 91, 1, 0, 0, 0, 1, 0, 0, 0, 1, 271, 0.5, 91, 1, 0, 0, 0, 1, 0, 0, 0, 1, 247, 2, 107, 1, 0, 0, 0, 1, 0, 0, 0, 1, 253, 2, 107, 1, 0, 0, 0, 1, 0, 0, 0, 1, 247, 2, 113, 1, 0, 0, 0, 1, 0, 0, 0, 1, 253, 2, 113, 1, 0, 0, 0, 1, 0, 0, 0, 1, 268, 0.5, 108, 1, 0, 0, 0, 1, 0, 0, 0, 1, 270, 0.5, 108, 1, 0, 0, 0, 1, 0, 0, 0, 1, 272, 0.5, 108, 1, 0, 0, 0, 1, 0, 0, 0, 1, 269, 0.5, 111, 1, 0, 0, 0, 1, 0, 0, 0, 1, 271, 0.5, 111)
+material_override = SubResource("wb_11")
+visibility_range_begin = 0
+visibility_range_end = 150
+visibility_range_end_margin = 20
+visibility_range_fade_mode = 0
+metadata/wb_asset = "builtin:crate"
+metadata/wb_count = 18
+metadata/wb_vis_begin = 0
+metadata/wb_vis_end = 150
+metadata/wb_vis_end_margin = 20
+metadata/wb_vis_fade_mode = 0
+
+[node name="dw_f2_r02_n0" type="Marker3D" parent="NPCSpawns" groups=["wb_npc_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 270, 0, 95.5)
+metadata/wb_archetype = "dive_mob.vending-golem"
+metadata/wb_count = 1
+metadata/wb_tags = "dive,room:f2-r02,arch:mob_arena"
+
+[node name="dw_f2_r02_n1" type="Marker3D" parent="NPCSpawns" groups=["wb_npc_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 250, 0, 104.5)
+metadata/wb_archetype = "dive_mob.backpack-mimic"
+metadata/wb_count = 4
+metadata/wb_tags = "dive,room:f2-r02,arch:mob_arena"
+
+[node name="dw_f2_r02_n2" type="Marker3D" parent="NPCSpawns" groups=["wb_npc_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 270, 0, 115.5)
+metadata/wb_archetype = "dive_mob.sticky-note-swarm"
+metadata/wb_count = 6
+metadata/wb_tags = "dive,room:f2-r02,arch:mob_arena"

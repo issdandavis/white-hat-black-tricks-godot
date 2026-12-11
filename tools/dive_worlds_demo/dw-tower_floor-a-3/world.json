@@ -1,0 +1,5903 @@
+{
+ "schema": "dive_worlds/1",
+ "generator": "1.0.0",
+ "id": "dw-tower_floor-a-3",
+ "name": "Spiral Floor",
+ "seed": 3,
+ "rank": "A",
+ "theme": "tower_floor",
+ "theme_label": "Tower Floor",
+ "tone": "Marble & Test",
+ "blurb": "One floor of an endless tower; every hall is an exam hall and the examiner is watching.",
+ "keywords": null,
+ "floors_count": 4,
+ "palette": {
+  "sky_top": "#20183a",
+  "sky_horizon": "#e9c97b",
+  "ground": "#e8e1d4",
+  "accent": "#e9c97b",
+  "accent2": "#7b8cff",
+  "ui_bg": "#14102a",
+  "ui_border": "#e9c97b",
+  "ui_text": "#fff8e6",
+  "warning": "#ff4f6d"
+ },
+ "rarity_colors": {
+  "common": "#cfd6e0",
+  "uncommon": "#5cf28a",
+  "rare": "#4aa8ff",
+  "epic": "#c46bff",
+  "legendary": "#ffb238"
+ },
+ "lighting": {
+  "sun_color": "#ffe1a0",
+  "sun_energy": 1.0,
+  "sun_pitch_deg": -35,
+  "ambient_color": "#5a4a7a",
+  "ambient_energy": 0.7,
+  "fog_color": "#d9c08a",
+  "fog_density": 0.006,
+  "glow_intensity": 0.8,
+  "glow_bloom": 0.1,
+  "tonemap": "aces",
+  "exposure": 1.0,
+  "preset": "golden_hall"
+ },
+ "music": {
+  "world": {
+   "cue": "dive/tower_floor/explore/i3",
+   "bpm": 104,
+   "mood": "choir pads, taiko, rising tension",
+   "stems": [
+    "pad",
+    "perc"
+   ],
+   "loop": true
+  },
+  "victory": {
+   "cue": "dive/tower_floor/victory/i3",
+   "bpm": 104,
+   "mood": "choir pads, taiko, rising tension",
+   "stems": [
+    "fanfare"
+   ],
+   "loop": false
+  },
+  "for": "MELON DIABLO (tags are stable ids; compose or map stems to them)"
+ },
+ "watchers": [
+  "Old Arcade Ghost",
+  "Fan of Long Shots",
+  "Lighthouse Who Blinks Twice"
+ ],
+ "red_gate": {
+  "floor": 1,
+  "time_dilation": 4,
+  "exits_sealed_until_boss": true,
+  "log_out_available": true
+ },
+ "overflow": {
+  "after_days": 4,
+  "leak_site": "Student Union",
+  "event": "If the gate stays uncleared, harmless glitch mobs leak into this real-world spot as an AR mini-event. Clear them with the phone scan tool; nobody gets hurt."
+ },
+ "rules": {
+  "log_out_always": true,
+  "on_defeat": "de-res and reload at the floor's safe town; unbanked loot drops",
+  "real_clock": "The town clock keeps running during a Dive (wrist clock shows the last-train time).",
+  "boss_gate": "All floor sigils required; stair beyond the boss room.",
+  "keyword_rules": []
+ },
+ "floors": [
+  {
+   "index": 1,
+   "name": "Floor 1: The Hundred-Step Rings",
+   "grid": [
+    5,
+    4
+   ],
+   "rooms": [
+    {
+     "id": "f1.r00",
+     "floor": 1,
+     "cell": [
+      0,
+      2
+     ],
+     "archetype": "safe_town",
+     "label": "Safe Town",
+     "objective": {
+      "type": "rest",
+      "text": "Rest, trade and touch the waypoint to save. No combat here.",
+      "combat": false
+     },
+     "lighting": {
+      "sun_color": "#ff4a3d",
+      "sun_energy": 1.0,
+      "sun_pitch_deg": -35,
+      "ambient_color": "#3a0a0a",
+      "ambient_energy": 0.9,
+      "fog_color": "#4a0f0f",
+      "fog_density": 0.006,
+      "glow_intensity": 1.3,
+      "glow_bloom": 0.1,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "golden_hall+safe_warm+red_gate"
+     },
+     "music": {
+      "cue": "dive/tower_floor/town/i3",
+      "bpm": 92,
+      "mood": "choir pads, taiko, rising tension",
+      "stems": [
+       "pad",
+       "melody",
+       "light_perc"
+      ],
+      "loop": true
+     },
+     "title": "Ivory Save Garden",
+     "depth": 0,
+     "services": [
+      "waypoint_save",
+      "vendor",
+      "repair_bench",
+      "party_board",
+      "log_out_pad"
+     ]
+    },
+    {
+     "id": "f1.r01",
+     "floor": 1,
+     "cell": [
+      0,
+      1
+     ],
+     "archetype": "trial",
+     "label": "Trial",
+     "objective": {
+      "type": "survive_waves",
+      "count": 5,
+      "text": "Survive 5 waves.",
+      "grants": "f1.sigil1"
+     },
+     "lighting": {
+      "sun_color": "#ff4a3d",
+      "sun_energy": 1.0,
+      "sun_pitch_deg": -35,
+      "ambient_color": "#3a0a0a",
+      "ambient_energy": 0.7,
+      "fog_color": "#4a0f0f",
+      "fog_density": 0.006,
+      "glow_intensity": 1.3,
+      "glow_bloom": 0.1,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "golden_hall+red_gate"
+     },
+     "music": {
+      "cue": "dive/tower_floor/trial/i3",
+      "bpm": 112,
+      "mood": "choir pads, taiko, rising tension",
+      "stems": [
+       "drums",
+       "arp",
+       "lead"
+      ],
+      "loop": true
+     },
+     "title": "Spiral Trial of Nerve",
+     "depth": 1,
+     "grants": [
+      "f1.sigil1"
+     ],
+     "enemies": [
+      {
+       "name": "Paper Cranes",
+       "role": "swarm",
+       "level": 45,
+       "count": 6,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Proctor Doll",
+       "role": "grunt",
+       "level": 40,
+       "count": 4,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Ink Wisp",
+       "role": "grunt",
+       "level": 43,
+       "count": 4,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Test-Giver Mask",
+       "role": "elite",
+       "level": 54,
+       "count": 1,
+       "on_defeat": "de-res"
+      }
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Exam Seal",
+        "rarity": "rare",
+        "weight": 30,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Ink Stone",
+        "rarity": "epic",
+        "weight": 16,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Marble Chip",
+        "rarity": "rare",
+        "weight": 30,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Proctor Bell",
+        "rarity": "common",
+        "weight": 18,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Gold Leaf",
+        "rarity": "rare",
+        "weight": 30,
+        "color": "#4aa8ff"
+       }
+      ],
+      "credits": [
+       50,
+       150
+      ]
+     }
+    },
+    {
+     "id": "f1.r02",
+     "floor": 1,
+     "cell": [
+      1,
+      2
+     ],
+     "archetype": "mob_arena",
+     "label": "Mob Arena",
+     "objective": {
+      "type": "tag_elites",
+      "count": 4,
+      "text": "Tag 4 elites before they reach the gate."
+     },
+     "lighting": {
+      "sun_color": "#ff4a3d",
+      "sun_energy": 1.0,
+      "sun_pitch_deg": -35,
+      "ambient_color": "#3a0a0a",
+      "ambient_energy": 0.7,
+      "fog_color": "#4a0f0f",
+      "fog_density": 0.006,
+      "glow_intensity": 1.3,
+      "glow_bloom": 0.1,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "golden_hall+red_gate"
+     },
+     "music": {
+      "cue": "dive/tower_floor/arena/i3",
+      "bpm": 112,
+      "mood": "choir pads, taiko, rising tension",
+      "stems": [
+       "drums",
+       "bass",
+       "lead"
+      ],
+      "loop": true
+     },
+     "title": "Ledger Chase Ring",
+     "depth": 1,
+     "enemies": [
+      {
+       "name": "Column Knight",
+       "role": "tank",
+       "level": 50,
+       "count": 1,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Paper Cranes",
+       "role": "swarm",
+       "level": 53,
+       "count": 6,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Test-Giver Mask",
+       "role": "elite",
+       "level": 49,
+       "count": 1,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Ink Wisp",
+       "role": "grunt",
+       "level": 52,
+       "count": 4,
+       "on_defeat": "de-res"
+      }
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Exam Seal",
+        "rarity": "common",
+        "weight": 18,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Ink Stone",
+        "rarity": "common",
+        "weight": 18,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Marble Chip",
+        "rarity": "rare",
+        "weight": 30,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Proctor Bell",
+        "rarity": "uncommon",
+        "weight": 32,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Gold Leaf",
+        "rarity": "common",
+        "weight": 18,
+        "color": "#cfd6e0"
+       }
+      ],
+      "credits": [
+       50,
+       150
+      ]
+     }
+    },
+    {
+     "id": "f1.r03",
+     "floor": 1,
+     "cell": [
+      1,
+      1
+     ],
+     "archetype": "code_lock",
+     "label": "Code Lock",
+     "objective": {
+      "type": "code_lock",
+      "text": "Open the terminal and write the unlock program.",
+      "grants": null
+     },
+     "lighting": {
+      "sun_color": "#ff4a3d",
+      "sun_energy": 1.0,
+      "sun_pitch_deg": -35,
+      "ambient_color": "#3a0a0a",
+      "ambient_energy": 0.7,
+      "fog_color": "#4a0f0f",
+      "fog_density": 0.006,
+      "glow_intensity": 1.3,
+      "glow_bloom": 0.1,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "golden_hall+red_gate"
+     },
+     "music": {
+      "cue": "dive/tower_floor/code/i3",
+      "bpm": 104,
+      "mood": "choir pads, taiko, rising tension",
+      "stems": [
+       "pulse",
+       "arp"
+      ],
+      "loop": true
+     },
+     "title": "Hundred-Step Patch Room",
+     "depth": 2,
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Exam Seal",
+        "rarity": "uncommon",
+        "weight": 32,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Ink Stone",
+        "rarity": "rare",
+        "weight": 30,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Marble Chip",
+        "rarity": "rare",
+        "weight": 30,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Proctor Bell",
+        "rarity": "rare",
+        "weight": 30,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Gold Leaf",
+        "rarity": "rare",
+        "weight": 30,
+        "color": "#4aa8ff"
+       }
+      ],
+      "credits": [
+       50,
+       150
+      ]
+     },
+     "lock": {
+      "terminal_id": "term-f1.r03",
+      "opens": "door:f1.r06",
+      "puzzle": {
+       "kind": "sort_by_priority",
+       "signature": "unlock(tasks)",
+       "prompt": "tasks is a list of [name, priority]. Return the names, highest priority first (ties keep their order).",
+       "skill": "sorting",
+       "examples": [
+        {
+         "args": [
+          [
+           [
+            "t0",
+            1
+           ],
+           [
+            "t1",
+            2
+           ],
+           [
+            "t2",
+            3
+           ]
+          ]
+         ],
+         "expect": [
+          "t2",
+          "t1",
+          "t0"
+         ]
+        },
+        {
+         "args": [
+          [
+           [
+            "t0",
+            2
+           ],
+           [
+            "t1",
+            1
+           ],
+           [
+            "t2",
+            4
+           ],
+           [
+            "t3",
+            3
+           ],
+           [
+            "t4",
+            4
+           ]
+          ]
+         ],
+         "expect": [
+          "t2",
+          "t4",
+          "t3",
+          "t0",
+          "t1"
+         ]
+        },
+        {
+         "args": [
+          [
+           [
+            "t0",
+            2
+           ],
+           [
+            "t1",
+            1
+           ],
+           [
+            "t2",
+            3
+           ],
+           [
+            "t3",
+            4
+           ],
+           [
+            "t4",
+            5
+           ],
+           [
+            "t5",
+            5
+           ]
+          ]
+         ],
+         "expect": [
+          "t4",
+          "t5",
+          "t3",
+          "t2",
+          "t0",
+          "t1"
+         ]
+        }
+       ],
+       "hidden_tests": 6
+      },
+      "campusos": {
+       "commands": [
+        "scan lock-f1-r03",
+        "cat /dive/f1.r03/lock.txt",
+        "edit unlock.py",
+        "run unlock.py",
+        "submit"
+       ],
+       "related_lab": "intro_python_01",
+       "skill": "sorting",
+       "sandbox": "CampusOS AST sandbox (fiction on made-up systems)"
+      },
+      "fallback": "slow brute-force minigame: no bonus loot, 2 extra in-game minutes"
+     }
+    },
+    {
+     "id": "f1.r04",
+     "floor": 1,
+     "cell": [
+      0,
+      3
+     ],
+     "archetype": "puzzle",
+     "label": "Puzzle",
+     "objective": {
+      "type": "weight_scales",
+      "count": 7,
+      "text": "Balance the scales using 7 weights.",
+      "grants": "f1.sigil2"
+     },
+     "lighting": {
+      "sun_color": "#ff4a3d",
+      "sun_energy": 1.0,
+      "sun_pitch_deg": -35,
+      "ambient_color": "#3a0a0a",
+      "ambient_energy": 0.7,
+      "fog_color": "#4a0f0f",
+      "fog_density": 0.006,
+      "glow_intensity": 1.3,
+      "glow_bloom": 0.1,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "golden_hall+red_gate"
+     },
+     "music": {
+      "cue": "dive/tower_floor/puzzle/i3",
+      "bpm": 104,
+      "mood": "choir pads, taiko, rising tension",
+      "stems": [
+       "pad",
+       "arp"
+      ],
+      "loop": true
+     },
+     "title": "Ascent Scale Hall",
+     "depth": 1,
+     "grants": [
+      "f1.sigil2"
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Exam Seal",
+        "rarity": "legendary",
+        "weight": 4,
+        "color": "#ffb238"
+       },
+       {
+        "item": "Ink Stone",
+        "rarity": "common",
+        "weight": 18,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Marble Chip",
+        "rarity": "legendary",
+        "weight": 4,
+        "color": "#ffb238"
+       },
+       {
+        "item": "Proctor Bell",
+        "rarity": "common",
+        "weight": 18,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Gold Leaf",
+        "rarity": "rare",
+        "weight": 30,
+        "color": "#4aa8ff"
+       }
+      ],
+      "credits": [
+       50,
+       150
+      ]
+     }
+    },
+    {
+     "id": "f1.r05",
+     "floor": 1,
+     "cell": [
+      1,
+      3
+     ],
+     "archetype": "puzzle",
+     "label": "Puzzle",
+     "objective": {
+      "type": "glyph_memory",
+      "count": 7,
+      "text": "Repeat a 7-glyph sequence.",
+      "grants": "f1.sigil3"
+     },
+     "lighting": {
+      "sun_color": "#ff4a3d",
+      "sun_energy": 1.0,
+      "sun_pitch_deg": -35,
+      "ambient_color": "#3a0a0a",
+      "ambient_energy": 0.7,
+      "fog_color": "#4a0f0f",
+      "fog_density": 0.006,
+      "glow_intensity": 1.3,
+      "glow_bloom": 0.1,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "golden_hall+red_gate"
+     },
+     "music": {
+      "cue": "dive/tower_floor/puzzle/i3",
+      "bpm": 104,
+      "mood": "choir pads, taiko, rising tension",
+      "stems": [
+       "pad",
+       "arp"
+      ],
+      "loop": true
+     },
+     "title": "Ivory Glyph Vault",
+     "depth": 2,
+     "grants": [
+      "f1.sigil3"
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Exam Seal",
+        "rarity": "rare",
+        "weight": 30,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Ink Stone",
+        "rarity": "uncommon",
+        "weight": 32,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Marble Chip",
+        "rarity": "legendary",
+        "weight": 4,
+        "color": "#ffb238"
+       },
+       {
+        "item": "Proctor Bell",
+        "rarity": "rare",
+        "weight": 30,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Gold Leaf",
+        "rarity": "rare",
+        "weight": 30,
+        "color": "#4aa8ff"
+       }
+      ],
+      "credits": [
+       50,
+       150
+      ]
+     }
+    },
+    {
+     "id": "f1.r06",
+     "floor": 1,
+     "cell": [
+      2,
+      1
+     ],
+     "archetype": "puzzle",
+     "label": "Puzzle",
+     "objective": {
+      "type": "pressure_plates",
+      "count": 7,
+      "text": "Step on 7 plates in the order the lights show.",
+      "grants": "f1.sigil4"
+     },
+     "lighting": {
+      "sun_color": "#ff4a3d",
+      "sun_energy": 1.0,
+      "sun_pitch_deg": -35,
+      "ambient_color": "#3a0a0a",
+      "ambient_energy": 0.7,
+      "fog_color": "#4a0f0f",
+      "fog_density": 0.006,
+      "glow_intensity": 1.3,
+      "glow_bloom": 0.1,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "golden_hall+red_gate"
+     },
+     "music": {
+      "cue": "dive/tower_floor/puzzle/i3",
+      "bpm": 104,
+      "mood": "choir pads, taiko, rising tension",
+      "stems": [
+       "pad",
+       "arp"
+      ],
+      "loop": true
+     },
+     "title": "Ascent Plate Court",
+     "depth": 3,
+     "grants": [
+      "f1.sigil4"
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Exam Seal",
+        "rarity": "epic",
+        "weight": 16,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Ink Stone",
+        "rarity": "rare",
+        "weight": 30,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Marble Chip",
+        "rarity": "uncommon",
+        "weight": 32,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Proctor Bell",
+        "rarity": "uncommon",
+        "weight": 32,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Gold Leaf",
+        "rarity": "epic",
+        "weight": 16,
+        "color": "#c46bff"
+       }
+      ],
+      "credits": [
+       50,
+       150
+      ]
+     }
+    },
+    {
+     "id": "f1.r07",
+     "floor": 1,
+     "cell": [
+      2,
+      3
+     ],
+     "archetype": "puzzle",
+     "label": "Puzzle",
+     "objective": {
+      "type": "weight_scales",
+      "count": 6,
+      "text": "Balance the scales using 6 weights.",
+      "grants": "f1.sigil5"
+     },
+     "lighting": {
+      "sun_color": "#ff4a3d",
+      "sun_energy": 1.0,
+      "sun_pitch_deg": -35,
+      "ambient_color": "#3a0a0a",
+      "ambient_energy": 0.7,
+      "fog_color": "#4a0f0f",
+      "fog_density": 0.006,
+      "glow_intensity": 1.3,
+      "glow_bloom": 0.1,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "golden_hall+red_gate"
+     },
+     "music": {
+      "cue": "dive/tower_floor/puzzle/i3",
+      "bpm": 104,
+      "mood": "choir pads, taiko, rising tension",
+      "stems": [
+       "pad",
+       "arp"
+      ],
+      "loop": true
+     },
+     "title": "Ledger Scale Hall",
+     "depth": 3,
+     "grants": [
+      "f1.sigil5"
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Exam Seal",
+        "rarity": "uncommon",
+        "weight": 32,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Ink Stone",
+        "rarity": "uncommon",
+        "weight": 32,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Marble Chip",
+        "rarity": "common",
+        "weight": 18,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Proctor Bell",
+        "rarity": "rare",
+        "weight": 30,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Gold Leaf",
+        "rarity": "common",
+        "weight": 18,
+        "color": "#cfd6e0"
+       }
+      ],
+      "credits": [
+       50,
+       150
+      ]
+     }
+    },
+    {
+     "id": "f1.r08",
+     "floor": 1,
+     "cell": [
+      2,
+      0
+     ],
+     "archetype": "boss_gate",
+     "label": "Boss Gate",
+     "objective": {
+      "type": "defeat_boss",
+      "text": "Hold every sigil on this floor, open the gate, defeat the guardian."
+     },
+     "lighting": {
+      "sun_color": "#ff4a3d",
+      "sun_energy": 0.5,
+      "sun_pitch_deg": -35,
+      "ambient_color": "#3a0a0a",
+      "ambient_energy": 0.35,
+      "fog_color": "#4a0f0f",
+      "fog_density": 0.025,
+      "glow_intensity": 1.3,
+      "glow_bloom": 0.1,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "golden_hall+boss_rim+red_gate"
+     },
+     "music": {
+      "cue": "dive/tower_floor/red_gate/i3",
+      "bpm": 104,
+      "mood": "choir pads, taiko, rising tension",
+      "stems": [
+       "drone",
+       "heartbeat",
+       "lead"
+      ],
+      "loop": true
+     },
+     "title": "Hundred-Step Sealed Door",
+     "depth": 4,
+     "boss": {
+      "name": "The Proctor Eternal",
+      "title": "Rank A Floor Guardian",
+      "level": 57,
+      "scale": 1.0,
+      "phases": [
+       {
+        "n": 1,
+        "hp_pct": [
+         100,
+         67
+        ],
+        "mechanic": "question rounds: answer by standing on tiles",
+        "music": "dive/tower_floor/boss_p1/i3"
+       },
+       {
+        "n": 2,
+        "hp_pct": [
+         67,
+         34
+        ],
+        "mechanic": "timer ring",
+        "music": "dive/tower_floor/boss_p2/i3"
+       },
+       {
+        "n": 3,
+        "hp_pct": [
+         34,
+         0
+        ],
+        "mechanic": "wrong answers spawn adds",
+        "music": "dive/tower_floor/boss_p3/i3"
+       }
+      ],
+      "adds": [
+       {
+        "name": "Paper Cranes",
+        "role": "swarm",
+        "level": 53,
+        "count": 8,
+        "on_defeat": "de-res"
+       },
+       {
+        "name": "Proctor Doll",
+        "role": "grunt",
+        "level": 42,
+        "count": 5,
+        "on_defeat": "de-res"
+       }
+      ],
+      "rule": "The gate opens only while you hold every sigil on this floor. The stair is beyond it.",
+      "intro_panels": [
+       {
+        "n": 1,
+        "shot": "wide_establishing",
+        "fx": [
+         "screen_tone"
+        ],
+        "caption": "The sealed gate. Something huge waits behind it.",
+        "sfx": null,
+        "hold_s": 1.47,
+        "scroll_px": 600,
+        "colors": [
+         "#e9c97b",
+         "#7b8cff"
+        ]
+       },
+       {
+        "n": 2,
+        "shot": "extreme_closeup_eyes",
+        "fx": [
+         "glow_rim"
+        ],
+        "caption": "The Proctor Eternal opens its eyes.",
+        "sfx": null,
+        "hold_s": 1.27,
+        "scroll_px": 720,
+        "colors": [
+         "#e9c97b",
+         "#7b8cff"
+        ]
+       },
+       {
+        "n": 3,
+        "shot": "low_angle_hero",
+        "fx": [
+         "speed_lines_radial",
+         "focus_burst"
+        ],
+        "caption": "The party steps forward.",
+        "sfx": null,
+        "hold_s": 1.65,
+        "scroll_px": 840,
+        "colors": [
+         "#e9c97b",
+         "#7b8cff"
+        ]
+       },
+       {
+        "n": 4,
+        "shot": "impact_frame",
+        "fx": [
+         "speed_lines_parallel",
+         "chromatic_split",
+         "ink_splash"
+        ],
+        "caption": "The Proctor Eternal!",
+        "sfx": "BOOM",
+        "hold_s": 1.62,
+        "scroll_px": 960,
+        "colors": [
+         "#e9c97b",
+         "#7b8cff"
+        ]
+       },
+       {
+        "n": 5,
+        "shot": "split_panel_faceoff",
+        "fx": [
+         "glow_rim"
+        ],
+        "caption": "Guardian and challengers, face to face.",
+        "sfx": null,
+        "hold_s": 2.0,
+        "scroll_px": 1080,
+        "colors": [
+         "#e9c97b",
+         "#7b8cff"
+        ]
+       }
+      ]
+     },
+     "requires": [
+      "f1.sigil1",
+      "f1.sigil2",
+      "f1.sigil3",
+      "f1.sigil4",
+      "f1.sigil5",
+      "f1.sigil6"
+     ],
+     "loot": {
+      "rolls": 3,
+      "entries": [
+       {
+        "item": "Exam Seal",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Ink Stone",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Marble Chip",
+        "rarity": "uncommon",
+        "weight": 32,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Proctor Bell",
+        "rarity": "uncommon",
+        "weight": 32,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Gold Leaf",
+        "rarity": "uncommon",
+        "weight": 32,
+        "color": "#5cf28a"
+       }
+      ],
+      "credits": [
+       50,
+       150
+      ],
+      "carryback": {
+       "kind": "jacket stripe",
+       "note": "Cosmetic that also shows up on Jules in the Real World."
+      }
+     },
+     "stair_to": "f2.r00"
+    },
+    {
+     "id": "f1.r09",
+     "floor": 1,
+     "cell": [
+      3,
+      1
+     ],
+     "archetype": "hidden",
+     "label": "Hidden Room",
+     "objective": {
+      "type": "discover",
+      "text": "Find the way in, then open the cache."
+     },
+     "lighting": {
+      "sun_color": "#ff4a3d",
+      "sun_energy": 0.3,
+      "sun_pitch_deg": -35,
+      "ambient_color": "#3a0a0a",
+      "ambient_energy": 0.4,
+      "fog_color": "#4a0f0f",
+      "fog_density": 0.006,
+      "glow_intensity": 1.3,
+      "glow_bloom": 0.1,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "golden_hall+hidden_dim+red_gate"
+     },
+     "music": {
+      "cue": "dive/tower_floor/hidden/i3",
+      "bpm": 92,
+      "mood": "choir pads, taiko, rising tension",
+      "stems": [
+       "pad",
+       "music_box"
+      ],
+      "loop": true
+     },
+     "title": "Ivory Glitch Pocket",
+     "depth": 4,
+     "hidden": {
+      "condition": "listen for the off-key chime",
+      "reveals_edge": true
+     },
+     "loot": {
+      "rolls": 2,
+      "entries": [
+       {
+        "item": "Exam Seal",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Ink Stone",
+        "rarity": "uncommon",
+        "weight": 32,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Marble Chip",
+        "rarity": "uncommon",
+        "weight": 32,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Proctor Bell",
+        "rarity": "common",
+        "weight": 18,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Gold Leaf",
+        "rarity": "uncommon",
+        "weight": 32,
+        "color": "#5cf28a"
+       }
+      ],
+      "credits": [
+       50,
+       150
+      ],
+      "carryback": {
+       "kind": "skateboard grip graphic",
+       "note": "Cosmetic that also shows up on Jules in the Real World."
+      }
+     },
+     "bounty": {
+      "from_watcher": "Lighthouse Who Blinks Twice",
+      "task": "clear this floor without a de-res",
+      "reward": "rare cosmetic + Watcher favour"
+     }
+    },
+    {
+     "id": "f1.r10",
+     "floor": 1,
+     "cell": [
+      0,
+      0
+     ],
+     "archetype": "trial",
+     "label": "Trial",
+     "objective": {
+      "type": "survive_waves",
+      "count": 5,
+      "text": "Survive 5 waves.",
+      "grants": "f1.sigil6"
+     },
+     "lighting": {
+      "sun_color": "#ff4a3d",
+      "sun_energy": 1.0,
+      "sun_pitch_deg": -35,
+      "ambient_color": "#3a0a0a",
+      "ambient_energy": 0.7,
+      "fog_color": "#4a0f0f",
+      "fog_density": 0.006,
+      "glow_intensity": 1.3,
+      "glow_bloom": 0.1,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "golden_hall+red_gate"
+     },
+     "music": {
+      "cue": "dive/tower_floor/trial/i3",
+      "bpm": 112,
+      "mood": "choir pads, taiko, rising tension",
+      "stems": [
+       "drums",
+       "arp",
+       "lead"
+      ],
+      "loop": true
+     },
+     "title": "Spiral Trial of Nerve",
+     "depth": 2,
+     "grants": [
+      "f1.sigil6"
+     ],
+     "enemies": [
+      {
+       "name": "Lantern Monk",
+       "role": "ranged",
+       "level": 38,
+       "count": 2,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Column Knight",
+       "role": "tank",
+       "level": 35,
+       "count": 1,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Paper Cranes",
+       "role": "swarm",
+       "level": 36,
+       "count": 6,
+       "on_defeat": "de-res"
+      }
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Exam Seal",
+        "rarity": "rare",
+        "weight": 30,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Ink Stone",
+        "rarity": "uncommon",
+        "weight": 32,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Marble Chip",
+        "rarity": "epic",
+        "weight": 16,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Proctor Bell",
+        "rarity": "uncommon",
+        "weight": 32,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Gold Leaf",
+        "rarity": "rare",
+        "weight": 30,
+        "color": "#4aa8ff"
+       }
+      ],
+      "credits": [
+       50,
+       150
+      ]
+     }
+    }
+   ],
+   "edges": [
+    {
+     "a": "f1.r00",
+     "b": "f1.r01",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f1.r00",
+     "b": "f1.r02",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f1.r01",
+     "b": "f1.r03",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f1.r00",
+     "b": "f1.r04",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f1.r02",
+     "b": "f1.r05",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f1.r03",
+     "b": "f1.r06",
+     "kind": "dive_locked"
+    },
+    {
+     "a": "f1.r05",
+     "b": "f1.r07",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f1.r06",
+     "b": "f1.r08",
+     "kind": "dive_gate"
+    },
+    {
+     "a": "f1.r06",
+     "b": "f1.r09",
+     "kind": "dive_hidden"
+    },
+    {
+     "a": "f1.r01",
+     "b": "f1.r10",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f1.r02",
+     "b": "f1.r03",
+     "kind": "dive_path",
+     "loop": true
+    },
+    {
+     "a": "f1.r04",
+     "b": "f1.r05",
+     "kind": "dive_path",
+     "loop": true
+    }
+   ],
+   "safe_town": "f1.r00",
+   "boss_room": "f1.r08",
+   "critical_path": [
+    "f1.r00",
+    "f1.r01",
+    "f1.r03",
+    "f1.r06",
+    "f1.r08"
+   ],
+   "sigils": [
+    "f1.sigil1",
+    "f1.sigil2",
+    "f1.sigil3",
+    "f1.sigil4",
+    "f1.sigil5",
+    "f1.sigil6"
+   ],
+   "red_gate": true,
+   "scenario": {
+    "number": 1,
+    "category": "Main",
+    "difficulty": "A",
+    "clear": [
+     "Collect 6 sigils",
+     "Defeat the guardian in Hundred-Step Sealed Door"
+    ],
+    "time_limit_min": 45,
+    "reward": "500 Dive Credits, floor unlock",
+    "failure": "Logged out to the lobby. Banked loot stays; unbanked loot is lost.",
+    "note": "Optional: Watchers may post bounties."
+   }
+  },
+  {
+   "index": 2,
+   "name": "Floor 2: The Ledger Causeway",
+   "grid": [
+    5,
+    4
+   ],
+   "rooms": [
+    {
+     "id": "f2.r00",
+     "floor": 2,
+     "cell": [
+      0,
+      2
+     ],
+     "archetype": "safe_town",
+     "label": "Safe Town",
+     "objective": {
+      "type": "rest",
+      "text": "Rest, trade and touch the waypoint to save. No combat here.",
+      "combat": false
+     },
+     "lighting": {
+      "sun_color": "#ffd9a0",
+      "sun_energy": 1.0,
+      "sun_pitch_deg": -35,
+      "ambient_color": "#5a4a7a",
+      "ambient_energy": 0.9,
+      "fog_color": "#d9c08a",
+      "fog_density": 0.006,
+      "glow_intensity": 0.6,
+      "glow_bloom": 0.1,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "golden_hall+safe_warm"
+     },
+     "music": {
+      "cue": "dive/tower_floor/town/i3",
+      "bpm": 92,
+      "mood": "choir pads, taiko, rising tension",
+      "stems": [
+       "pad",
+       "melody",
+       "light_perc"
+      ],
+      "loop": true
+     },
+     "title": "Ascent Waypoint",
+     "depth": 0,
+     "services": [
+      "waypoint_save",
+      "vendor",
+      "repair_bench",
+      "party_board",
+      "log_out_pad"
+     ],
+     "arrive_from": "f1.stair"
+    },
+    {
+     "id": "f2.r01",
+     "floor": 2,
+     "cell": [
+      0,
+      1
+     ],
+     "archetype": "trial",
+     "label": "Trial",
+     "objective": {
+      "type": "survive_waves",
+      "count": 5,
+      "text": "Survive 5 waves.",
+      "grants": "f2.sigil1"
+     },
+     "lighting": {
+      "sun_color": "#ffe1a0",
+      "sun_energy": 1.0,
+      "sun_pitch_deg": -35,
+      "ambient_color": "#5a4a7a",
+      "ambient_energy": 0.7,
+      "fog_color": "#d9c08a",
+      "fog_density": 0.006,
+      "glow_intensity": 0.8,
+      "glow_bloom": 0.1,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "golden_hall"
+     },
+     "music": {
+      "cue": "dive/tower_floor/trial/i3",
+      "bpm": 112,
+      "mood": "choir pads, taiko, rising tension",
+      "stems": [
+       "drums",
+       "arp",
+       "lead"
+      ],
+      "loop": true
+     },
+     "title": "Spiral Trial of Nerve",
+     "depth": 1,
+     "grants": [
+      "f2.sigil1"
+     ],
+     "enemies": [
+      {
+       "name": "Column Knight",
+       "role": "tank",
+       "level": 55,
+       "count": 1,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Ink Wisp",
+       "role": "grunt",
+       "level": 49,
+       "count": 4,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Paper Cranes",
+       "role": "swarm",
+       "level": 48,
+       "count": 6,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Lantern Monk",
+       "role": "ranged",
+       "level": 49,
+       "count": 2,
+       "on_defeat": "de-res"
+      }
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Exam Seal",
+        "rarity": "uncommon",
+        "weight": 32,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Ink Stone",
+        "rarity": "uncommon",
+        "weight": 32,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Marble Chip",
+        "rarity": "uncommon",
+        "weight": 32,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Proctor Bell",
+        "rarity": "uncommon",
+        "weight": 32,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Gold Leaf",
+        "rarity": "uncommon",
+        "weight": 32,
+        "color": "#5cf28a"
+       }
+      ],
+      "credits": [
+       50,
+       150
+      ]
+     }
+    },
+    {
+     "id": "f2.r02",
+     "floor": 2,
+     "cell": [
+      1,
+      2
+     ],
+     "archetype": "mob_arena",
+     "label": "Mob Arena",
+     "objective": {
+      "type": "clear_waves",
+      "count": 5,
+      "text": "Clear 5 waves."
+     },
+     "lighting": {
+      "sun_color": "#ffe1a0",
+      "sun_energy": 1.0,
+      "sun_pitch_deg": -35,
+      "ambient_color": "#5a4a7a",
+      "ambient_energy": 0.7,
+      "fog_color": "#d9c08a",
+      "fog_density": 0.006,
+      "glow_intensity": 0.8,
+      "glow_bloom": 0.1,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "golden_hall"
+     },
+     "music": {
+      "cue": "dive/tower_floor/arena/i3",
+      "bpm": 112,
+      "mood": "choir pads, taiko, rising tension",
+      "stems": [
+       "drums",
+       "bass",
+       "lead"
+      ],
+      "loop": true
+     },
+     "title": "Ascent Arena",
+     "depth": 1,
+     "enemies": [
+      {
+       "name": "Lantern Monk",
+       "role": "ranged",
+       "level": 48,
+       "count": 2,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Ink Wisp",
+       "role": "grunt",
+       "level": 55,
+       "count": 4,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Column Knight",
+       "role": "tank",
+       "level": 41,
+       "count": 1,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Paper Cranes",
+       "role": "swarm",
+       "level": 54,
+       "count": 6,
+       "on_defeat": "de-res"
+      }
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Exam Seal",
+        "rarity": "epic",
+        "weight": 16,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Ink Stone",
+        "rarity": "uncommon",
+        "weight": 32,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Marble Chip",
+        "rarity": "common",
+        "weight": 18,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Proctor Bell",
+        "rarity": "epic",
+        "weight": 16,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Gold Leaf",
+        "rarity": "epic",
+        "weight": 16,
+        "color": "#c46bff"
+       }
+      ],
+      "credits": [
+       50,
+       150
+      ]
+     }
+    },
+    {
+     "id": "f2.r03",
+     "floor": 2,
+     "cell": [
+      0,
+      3
+     ],
+     "archetype": "puzzle",
+     "label": "Puzzle",
+     "objective": {
+      "type": "pressure_plates",
+      "count": 7,
+      "text": "Step on 7 plates in the order the lights show.",
+      "grants": "f2.sigil2"
+     },
+     "lighting": {
+      "sun_color": "#ffe1a0",
+      "sun_energy": 1.0,
+      "sun_pitch_deg": -35,
+      "ambient_color": "#5a4a7a",
+      "ambient_energy": 0.7,
+      "fog_color": "#d9c08a",
+      "fog_density": 0.006,
+      "glow_intensity": 0.8,
+      "glow_bloom": 0.1,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "golden_hall"
+     },
+     "music": {
+      "cue": "dive/tower_floor/puzzle/i3",
+      "bpm": 104,
+      "mood": "choir pads, taiko, rising tension",
+      "stems": [
+       "pad",
+       "arp"
+      ],
+      "loop": true
+     },
+     "title": "Spiral Plate Court",
+     "depth": 1,
+     "grants": [
+      "f2.sigil2"
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Exam Seal",
+        "rarity": "epic",
+        "weight": 16,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Ink Stone",
+        "rarity": "uncommon",
+        "weight": 32,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Marble Chip",
+        "rarity": "uncommon",
+        "weight": 32,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Proctor Bell",
+        "rarity": "common",
+        "weight": 18,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Gold Leaf",
+        "rarity": "rare",
+        "weight": 30,
+        "color": "#4aa8ff"
+       }
+      ],
+      "credits": [
+       50,
+       150
+      ]
+     }
+    },
+    {
+     "id": "f2.r04",
+     "floor": 2,
+     "cell": [
+      1,
+      3
+     ],
+     "archetype": "code_lock",
+     "label": "Code Lock",
+     "objective": {
+      "type": "code_lock",
+      "text": "Open the terminal and write the unlock program.",
+      "grants": null
+     },
+     "lighting": {
+      "sun_color": "#ffe1a0",
+      "sun_energy": 1.0,
+      "sun_pitch_deg": -35,
+      "ambient_color": "#5a4a7a",
+      "ambient_energy": 0.7,
+      "fog_color": "#d9c08a",
+      "fog_density": 0.006,
+      "glow_intensity": 0.8,
+      "glow_bloom": 0.1,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "golden_hall"
+     },
+     "music": {
+      "cue": "dive/tower_floor/code/i3",
+      "bpm": 104,
+      "mood": "choir pads, taiko, rising tension",
+      "stems": [
+       "pulse",
+       "arp"
+      ],
+      "loop": true
+     },
+     "title": "Ascent Terminal Door",
+     "depth": 2,
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Exam Seal",
+        "rarity": "rare",
+        "weight": 30,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Ink Stone",
+        "rarity": "rare",
+        "weight": 30,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Marble Chip",
+        "rarity": "rare",
+        "weight": 30,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Proctor Bell",
+        "rarity": "epic",
+        "weight": 16,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Gold Leaf",
+        "rarity": "rare",
+        "weight": 30,
+        "color": "#4aa8ff"
+       }
+      ],
+      "credits": [
+       50,
+       150
+      ]
+     },
+     "lock": {
+      "terminal_id": "term-f2.r04",
+      "opens": "door:f2.r05",
+      "puzzle": {
+       "kind": "sort_by_priority",
+       "signature": "unlock(tasks)",
+       "prompt": "tasks is a list of [name, priority]. Return the names, highest priority first (ties keep their order).",
+       "skill": "sorting",
+       "examples": [
+        {
+         "args": [
+          [
+           [
+            "t0",
+            4
+           ],
+           [
+            "t1",
+            5
+           ],
+           [
+            "t2",
+            2
+           ],
+           [
+            "t3",
+            1
+           ],
+           [
+            "t4",
+            1
+           ]
+          ]
+         ],
+         "expect": [
+          "t1",
+          "t0",
+          "t2",
+          "t3",
+          "t4"
+         ]
+        },
+        {
+         "args": [
+          [
+           [
+            "t0",
+            2
+           ],
+           [
+            "t1",
+            1
+           ],
+           [
+            "t2",
+            3
+           ],
+           [
+            "t3",
+            5
+           ]
+          ]
+         ],
+         "expect": [
+          "t3",
+          "t2",
+          "t0",
+          "t1"
+         ]
+        },
+        {
+         "args": [
+          [
+           [
+            "t0",
+            4
+           ],
+           [
+            "t1",
+            3
+           ],
+           [
+            "t2",
+            1
+           ],
+           [
+            "t3",
+            4
+           ],
+           [
+            "t4",
+            1
+           ]
+          ]
+         ],
+         "expect": [
+          "t0",
+          "t3",
+          "t1",
+          "t2",
+          "t4"
+         ]
+        }
+       ],
+       "hidden_tests": 6
+      },
+      "campusos": {
+       "commands": [
+        "scan lock-f2-r04",
+        "cat /dive/f2.r04/lock.txt",
+        "edit unlock.py",
+        "run unlock.py",
+        "submit"
+       ],
+       "related_lab": "intro_python_01",
+       "skill": "sorting",
+       "sandbox": "CampusOS AST sandbox (fiction on made-up systems)"
+      },
+      "fallback": "slow brute-force minigame: no bonus loot, 2 extra in-game minutes"
+     }
+    },
+    {
+     "id": "f2.r05",
+     "floor": 2,
+     "cell": [
+      2,
+      3
+     ],
+     "archetype": "trial",
+     "label": "Trial",
+     "objective": {
+      "type": "parkour_bell",
+      "count": 6,
+      "text": "Ring 6 bells across the rooftops.",
+      "grants": "f2.sigil3"
+     },
+     "lighting": {
+      "sun_color": "#ffe1a0",
+      "sun_energy": 1.0,
+      "sun_pitch_deg": -35,
+      "ambient_color": "#5a4a7a",
+      "ambient_energy": 0.7,
+      "fog_color": "#d9c08a",
+      "fog_density": 0.006,
+      "glow_intensity": 0.8,
+      "glow_bloom": 0.1,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "golden_hall"
+     },
+     "music": {
+      "cue": "dive/tower_floor/trial/i3",
+      "bpm": 112,
+      "mood": "choir pads, taiko, rising tension",
+      "stems": [
+       "drums",
+       "arp",
+       "lead"
+      ],
+      "loop": true
+     },
+     "title": "Ascent Trial of Footing",
+     "depth": 3,
+     "grants": [
+      "f2.sigil3"
+     ],
+     "enemies": [
+      {
+       "name": "Lantern Monk",
+       "role": "ranged",
+       "level": 36,
+       "count": 2,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Proctor Doll",
+       "role": "grunt",
+       "level": 53,
+       "count": 4,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Paper Cranes",
+       "role": "swarm",
+       "level": 47,
+       "count": 6,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Ink Wisp",
+       "role": "grunt",
+       "level": 55,
+       "count": 4,
+       "on_defeat": "de-res"
+      }
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Exam Seal",
+        "rarity": "rare",
+        "weight": 30,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Ink Stone",
+        "rarity": "epic",
+        "weight": 16,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Marble Chip",
+        "rarity": "uncommon",
+        "weight": 32,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Proctor Bell",
+        "rarity": "rare",
+        "weight": 30,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Gold Leaf",
+        "rarity": "rare",
+        "weight": 30,
+        "color": "#4aa8ff"
+       }
+      ],
+      "credits": [
+       50,
+       150
+      ]
+     }
+    },
+    {
+     "id": "f2.r06",
+     "floor": 2,
+     "cell": [
+      1,
+      1
+     ],
+     "archetype": "mob_arena",
+     "label": "Mob Arena",
+     "objective": {
+      "type": "hold_point",
+      "count": 90,
+      "text": "Hold the point for 90 seconds."
+     },
+     "lighting": {
+      "sun_color": "#ffe1a0",
+      "sun_energy": 1.0,
+      "sun_pitch_deg": -35,
+      "ambient_color": "#5a4a7a",
+      "ambient_energy": 0.7,
+      "fog_color": "#d9c08a",
+      "fog_density": 0.006,
+      "glow_intensity": 0.8,
+      "glow_bloom": 0.1,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "golden_hall"
+     },
+     "music": {
+      "cue": "dive/tower_floor/arena/i3",
+      "bpm": 112,
+      "mood": "choir pads, taiko, rising tension",
+      "stems": [
+       "drums",
+       "bass",
+       "lead"
+      ],
+      "loop": true
+     },
+     "title": "Ledger Hold",
+     "depth": 2,
+     "enemies": [
+      {
+       "name": "Proctor Doll",
+       "role": "grunt",
+       "level": 35,
+       "count": 4,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Ink Wisp",
+       "role": "grunt",
+       "level": 42,
+       "count": 4,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Lantern Monk",
+       "role": "ranged",
+       "level": 47,
+       "count": 2,
+       "on_defeat": "de-res"
+      }
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Exam Seal",
+        "rarity": "legendary",
+        "weight": 4,
+        "color": "#ffb238"
+       },
+       {
+        "item": "Ink Stone",
+        "rarity": "rare",
+        "weight": 30,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Marble Chip",
+        "rarity": "common",
+        "weight": 18,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Proctor Bell",
+        "rarity": "common",
+        "weight": 18,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Gold Leaf",
+        "rarity": "rare",
+        "weight": 30,
+        "color": "#4aa8ff"
+       }
+      ],
+      "credits": [
+       50,
+       150
+      ]
+     }
+    },
+    {
+     "id": "f2.r07",
+     "floor": 2,
+     "cell": [
+      3,
+      3
+     ],
+     "archetype": "boss_gate",
+     "label": "Boss Gate",
+     "objective": {
+      "type": "defeat_boss",
+      "text": "Hold every sigil on this floor, open the gate, defeat the guardian."
+     },
+     "lighting": {
+      "sun_color": "#ffe1a0",
+      "sun_energy": 0.5,
+      "sun_pitch_deg": -35,
+      "ambient_color": "#5a4a7a",
+      "ambient_energy": 0.35,
+      "fog_color": "#d9c08a",
+      "fog_density": 0.025,
+      "glow_intensity": 1.5,
+      "glow_bloom": 0.1,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "golden_hall+boss_rim"
+     },
+     "music": {
+      "cue": "dive/tower_floor/boss/i3",
+      "bpm": 112,
+      "mood": "choir pads, taiko, rising tension",
+      "stems": [
+       "drums",
+       "bass",
+       "lead",
+       "choir"
+      ],
+      "loop": true
+     },
+     "title": "Hundred-Step Guardian Hall",
+     "depth": 4,
+     "boss": {
+      "name": "The Proctor Eternal",
+      "title": "Rank A Floor Guardian",
+      "level": 58,
+      "scale": 1.0,
+      "phases": [
+       {
+        "n": 1,
+        "hp_pct": [
+         100,
+         67
+        ],
+        "mechanic": "question rounds: answer by standing on tiles",
+        "music": "dive/tower_floor/boss_p1/i3"
+       },
+       {
+        "n": 2,
+        "hp_pct": [
+         67,
+         34
+        ],
+        "mechanic": "timer ring",
+        "music": "dive/tower_floor/boss_p2/i3"
+       },
+       {
+        "n": 3,
+        "hp_pct": [
+         34,
+         0
+        ],
+        "mechanic": "wrong answers spawn adds",
+        "music": "dive/tower_floor/boss_p3/i3"
+       }
+      ],
+      "adds": [
+       {
+        "name": "Lantern Monk",
+        "role": "ranged",
+        "level": 42,
+        "count": 3,
+        "on_defeat": "de-res"
+       },
+       {
+        "name": "Ink Wisp",
+        "role": "grunt",
+        "level": 44,
+        "count": 5,
+        "on_defeat": "de-res"
+       }
+      ],
+      "rule": "The gate opens only while you hold every sigil on this floor. The stair is beyond it.",
+      "intro_panels": [
+       {
+        "n": 1,
+        "shot": "wide_establishing",
+        "fx": [
+         "screen_tone"
+        ],
+        "caption": "The sealed gate. Something huge waits behind it.",
+        "sfx": null,
+        "hold_s": 1.37,
+        "scroll_px": 600,
+        "colors": [
+         "#e9c97b",
+         "#7b8cff"
+        ]
+       },
+       {
+        "n": 2,
+        "shot": "extreme_closeup_eyes",
+        "fx": [
+         "glow_rim"
+        ],
+        "caption": "The Proctor Eternal opens its eyes.",
+        "sfx": null,
+        "hold_s": 1.77,
+        "scroll_px": 720,
+        "colors": [
+         "#e9c97b",
+         "#7b8cff"
+        ]
+       },
+       {
+        "n": 3,
+        "shot": "low_angle_hero",
+        "fx": [
+         "speed_lines_radial",
+         "focus_burst"
+        ],
+        "caption": "The party steps forward.",
+        "sfx": null,
+        "hold_s": 1.97,
+        "scroll_px": 840,
+        "colors": [
+         "#e9c97b",
+         "#7b8cff"
+        ]
+       },
+       {
+        "n": 4,
+        "shot": "impact_frame",
+        "fx": [
+         "speed_lines_parallel",
+         "chromatic_split",
+         "ink_splash"
+        ],
+        "caption": "The Proctor Eternal!",
+        "sfx": "BOOM",
+        "hold_s": 1.56,
+        "scroll_px": 960,
+        "colors": [
+         "#e9c97b",
+         "#7b8cff"
+        ]
+       },
+       {
+        "n": 5,
+        "shot": "split_panel_faceoff",
+        "fx": [
+         "glow_rim"
+        ],
+        "caption": "Guardian and challengers, face to face.",
+        "sfx": null,
+        "hold_s": 1.9,
+        "scroll_px": 1080,
+        "colors": [
+         "#e9c97b",
+         "#7b8cff"
+        ]
+       }
+      ]
+     },
+     "requires": [
+      "f2.sigil1",
+      "f2.sigil2",
+      "f2.sigil3"
+     ],
+     "loot": {
+      "rolls": 3,
+      "entries": [
+       {
+        "item": "Exam Seal",
+        "rarity": "legendary",
+        "weight": 8,
+        "color": "#ffb238"
+       },
+       {
+        "item": "Ink Stone",
+        "rarity": "uncommon",
+        "weight": 32,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Marble Chip",
+        "rarity": "epic",
+        "weight": 20,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Proctor Bell",
+        "rarity": "uncommon",
+        "weight": 32,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Gold Leaf",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       }
+      ],
+      "credits": [
+       50,
+       150
+      ],
+      "carryback": {
+       "kind": "jacket stripe",
+       "note": "Cosmetic that also shows up on Jules in the Real World."
+      }
+     },
+     "stair_to": "f3.r00"
+    },
+    {
+     "id": "f2.r08",
+     "floor": 2,
+     "cell": [
+      2,
+      2
+     ],
+     "archetype": "hidden",
+     "label": "Hidden Room",
+     "objective": {
+      "type": "discover",
+      "text": "Find the way in, then open the cache."
+     },
+     "lighting": {
+      "sun_color": "#ffe1a0",
+      "sun_energy": 0.3,
+      "sun_pitch_deg": -35,
+      "ambient_color": "#5a4a7a",
+      "ambient_energy": 0.4,
+      "fog_color": "#d9c08a",
+      "fog_density": 0.006,
+      "glow_intensity": 1.1,
+      "glow_bloom": 0.1,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "golden_hall+hidden_dim"
+     },
+     "music": {
+      "cue": "dive/tower_floor/hidden/i3",
+      "bpm": 92,
+      "mood": "choir pads, taiko, rising tension",
+      "stems": [
+       "pad",
+       "music_box"
+      ],
+      "loop": true
+     },
+     "title": "Examiner's Off-Map Room",
+     "depth": 4,
+     "hidden": {
+      "condition": "stand still on the waypoint for 10 seconds",
+      "reveals_edge": true
+     },
+     "loot": {
+      "rolls": 2,
+      "entries": [
+       {
+        "item": "Exam Seal",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Ink Stone",
+        "rarity": "uncommon",
+        "weight": 32,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Marble Chip",
+        "rarity": "uncommon",
+        "weight": 32,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Proctor Bell",
+        "rarity": "uncommon",
+        "weight": 32,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Gold Leaf",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       }
+      ],
+      "credits": [
+       50,
+       150
+      ],
+      "carryback": {
+       "kind": "phone case skin",
+       "note": "Cosmetic that also shows up on Jules in the Real World."
+      }
+     },
+     "bounty": {
+      "from_watcher": "Lighthouse Who Blinks Twice",
+      "task": "find this room before the boss",
+      "reward": "rare cosmetic + Watcher favour"
+     }
+    },
+    {
+     "id": "f2.r09",
+     "floor": 2,
+     "cell": [
+      0,
+      0
+     ],
+     "archetype": "mob_arena",
+     "label": "Mob Arena",
+     "objective": {
+      "type": "hold_point",
+      "count": 90,
+      "text": "Hold the point for 90 seconds."
+     },
+     "lighting": {
+      "sun_color": "#ffe1a0",
+      "sun_energy": 1.0,
+      "sun_pitch_deg": -35,
+      "ambient_color": "#5a4a7a",
+      "ambient_energy": 0.7,
+      "fog_color": "#d9c08a",
+      "fog_density": 0.006,
+      "glow_intensity": 0.8,
+      "glow_bloom": 0.1,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "golden_hall"
+     },
+     "music": {
+      "cue": "dive/tower_floor/arena/i3",
+      "bpm": 112,
+      "mood": "choir pads, taiko, rising tension",
+      "stems": [
+       "drums",
+       "bass",
+       "lead"
+      ],
+      "loop": true
+     },
+     "title": "Ivory Hold",
+     "depth": 2,
+     "enemies": [
+      {
+       "name": "Lantern Monk",
+       "role": "ranged",
+       "level": 49,
+       "count": 2,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Proctor Doll",
+       "role": "grunt",
+       "level": 55,
+       "count": 4,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Test-Giver Mask",
+       "role": "elite",
+       "level": 43,
+       "count": 1,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Ink Wisp",
+       "role": "grunt",
+       "level": 36,
+       "count": 4,
+       "on_defeat": "de-res"
+      }
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Exam Seal",
+        "rarity": "uncommon",
+        "weight": 32,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Ink Stone",
+        "rarity": "uncommon",
+        "weight": 32,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Marble Chip",
+        "rarity": "common",
+        "weight": 18,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Proctor Bell",
+        "rarity": "common",
+        "weight": 18,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Gold Leaf",
+        "rarity": "rare",
+        "weight": 30,
+        "color": "#4aa8ff"
+       }
+      ],
+      "credits": [
+       50,
+       150
+      ]
+     }
+    }
+   ],
+   "edges": [
+    {
+     "a": "f2.r00",
+     "b": "f2.r01",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f2.r00",
+     "b": "f2.r02",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f2.r00",
+     "b": "f2.r03",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f2.r02",
+     "b": "f2.r04",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f2.r04",
+     "b": "f2.r05",
+     "kind": "dive_locked"
+    },
+    {
+     "a": "f2.r02",
+     "b": "f2.r06",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f2.r05",
+     "b": "f2.r07",
+     "kind": "dive_gate"
+    },
+    {
+     "a": "f2.r05",
+     "b": "f2.r08",
+     "kind": "dive_hidden"
+    },
+    {
+     "a": "f2.r01",
+     "b": "f2.r09",
+     "kind": "dive_path"
+    }
+   ],
+   "safe_town": "f2.r00",
+   "boss_room": "f2.r07",
+   "critical_path": [
+    "f2.r00",
+    "f2.r02",
+    "f2.r04",
+    "f2.r05",
+    "f2.r07"
+   ],
+   "sigils": [
+    "f2.sigil1",
+    "f2.sigil2",
+    "f2.sigil3"
+   ],
+   "red_gate": false,
+   "scenario": {
+    "number": 2,
+    "category": "Main",
+    "difficulty": "A",
+    "clear": [
+     "Collect 3 sigils",
+     "Defeat the guardian in Hundred-Step Guardian Hall"
+    ],
+    "time_limit_min": 45,
+    "reward": "500 Dive Credits, floor unlock",
+    "failure": "Logged out to the lobby. Banked loot stays; unbanked loot is lost.",
+    "note": "Optional: Watchers may post bounties."
+   }
+  },
+  {
+   "index": 3,
+   "name": "Floor 3: The Spiral Depths",
+   "grid": [
+    5,
+    4
+   ],
+   "rooms": [
+    {
+     "id": "f3.r00",
+     "floor": 3,
+     "cell": [
+      0,
+      2
+     ],
+     "archetype": "safe_town",
+     "label": "Safe Town",
+     "objective": {
+      "type": "rest",
+      "text": "Rest, trade and touch the waypoint to save. No combat here.",
+      "combat": false
+     },
+     "lighting": {
+      "sun_color": "#ffd9a0",
+      "sun_energy": 1.0,
+      "sun_pitch_deg": -35,
+      "ambient_color": "#5a4a7a",
+      "ambient_energy": 0.9,
+      "fog_color": "#d9c08a",
+      "fog_density": 0.006,
+      "glow_intensity": 0.6,
+      "glow_bloom": 0.1,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "golden_hall+safe_warm"
+     },
+     "music": {
+      "cue": "dive/tower_floor/town/i3",
+      "bpm": 92,
+      "mood": "choir pads, taiko, rising tension",
+      "stems": [
+       "pad",
+       "melody",
+       "light_perc"
+      ],
+      "loop": true
+     },
+     "title": "Ivory Rest Plaza",
+     "depth": 0,
+     "services": [
+      "waypoint_save",
+      "vendor",
+      "repair_bench",
+      "party_board",
+      "log_out_pad"
+     ],
+     "arrive_from": "f2.stair"
+    },
+    {
+     "id": "f3.r01",
+     "floor": 3,
+     "cell": [
+      1,
+      2
+     ],
+     "archetype": "code_lock",
+     "label": "Code Lock",
+     "objective": {
+      "type": "code_lock",
+      "text": "Open the terminal and write the unlock program.",
+      "grants": null
+     },
+     "lighting": {
+      "sun_color": "#ffe1a0",
+      "sun_energy": 1.0,
+      "sun_pitch_deg": -35,
+      "ambient_color": "#5a4a7a",
+      "ambient_energy": 0.7,
+      "fog_color": "#d9c08a",
+      "fog_density": 0.006,
+      "glow_intensity": 0.8,
+      "glow_bloom": 0.1,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "golden_hall"
+     },
+     "music": {
+      "cue": "dive/tower_floor/code/i3",
+      "bpm": 104,
+      "mood": "choir pads, taiko, rising tension",
+      "stems": [
+       "pulse",
+       "arp"
+      ],
+      "loop": true
+     },
+     "title": "Examiner's Patch Room",
+     "depth": 1,
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Exam Seal",
+        "rarity": "uncommon",
+        "weight": 32,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Ink Stone",
+        "rarity": "rare",
+        "weight": 30,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Marble Chip",
+        "rarity": "rare",
+        "weight": 30,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Proctor Bell",
+        "rarity": "epic",
+        "weight": 16,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Gold Leaf",
+        "rarity": "uncommon",
+        "weight": 32,
+        "color": "#5cf28a"
+       }
+      ],
+      "credits": [
+       50,
+       150
+      ]
+     },
+     "lock": {
+      "terminal_id": "term-f3.r01",
+      "opens": "door:f3.r05",
+      "puzzle": {
+       "kind": "sum_evens",
+       "signature": "unlock(nums)",
+       "prompt": "Return the sum of the even numbers in nums.",
+       "skill": "loops and conditionals",
+       "examples": [
+        {
+         "args": [
+          [
+           23,
+           22,
+           10,
+           4
+          ]
+         ],
+         "expect": 36
+        },
+        {
+         "args": [
+          [
+           25,
+           3,
+           0,
+           28,
+           11
+          ]
+         ],
+         "expect": 28
+        },
+        {
+         "args": [
+          [
+           8,
+           11,
+           17,
+           0,
+           23,
+           0
+          ]
+         ],
+         "expect": 8
+        }
+       ],
+       "hidden_tests": 6
+      },
+      "campusos": {
+       "commands": [
+        "scan lock-f3-r01",
+        "cat /dive/f3.r01/lock.txt",
+        "edit unlock.py",
+        "run unlock.py",
+        "submit"
+       ],
+       "related_lab": "intro_python_01",
+       "skill": "loops and conditionals",
+       "sandbox": "CampusOS AST sandbox (fiction on made-up systems)"
+      },
+      "fallback": "slow brute-force minigame: no bonus loot, 2 extra in-game minutes"
+     }
+    },
+    {
+     "id": "f3.r02",
+     "floor": 3,
+     "cell": [
+      0,
+      1
+     ],
+     "archetype": "trial",
+     "label": "Trial",
+     "objective": {
+      "type": "time_trial",
+      "count": 74,
+      "text": "Reach the bell in 74 seconds.",
+      "grants": "f3.sigil1"
+     },
+     "lighting": {
+      "sun_color": "#ffe1a0",
+      "sun_energy": 1.0,
+      "sun_pitch_deg": -35,
+      "ambient_color": "#5a4a7a",
+      "ambient_energy": 0.7,
+      "fog_color": "#d9c08a",
+      "fog_density": 0.006,
+      "glow_intensity": 0.8,
+      "glow_bloom": 0.1,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "golden_hall"
+     },
+     "music": {
+      "cue": "dive/tower_floor/trial/i3",
+      "bpm": 112,
+      "mood": "choir pads, taiko, rising tension",
+      "stems": [
+       "drums",
+       "arp",
+       "lead"
+      ],
+      "loop": true
+     },
+     "title": "Ledger Trial of Speed",
+     "depth": 1,
+     "grants": [
+      "f3.sigil1"
+     ],
+     "enemies": [
+      {
+       "name": "Lantern Monk",
+       "role": "ranged",
+       "level": 41,
+       "count": 2,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Proctor Doll",
+       "role": "grunt",
+       "level": 48,
+       "count": 4,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Paper Cranes",
+       "role": "swarm",
+       "level": 55,
+       "count": 6,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Test-Giver Mask",
+       "role": "elite",
+       "level": 53,
+       "count": 1,
+       "on_defeat": "de-res"
+      }
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Exam Seal",
+        "rarity": "common",
+        "weight": 18,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Ink Stone",
+        "rarity": "epic",
+        "weight": 16,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Marble Chip",
+        "rarity": "common",
+        "weight": 18,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Proctor Bell",
+        "rarity": "rare",
+        "weight": 30,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Gold Leaf",
+        "rarity": "uncommon",
+        "weight": 32,
+        "color": "#5cf28a"
+       }
+      ],
+      "credits": [
+       50,
+       150
+      ]
+     }
+    },
+    {
+     "id": "f3.r03",
+     "floor": 3,
+     "cell": [
+      2,
+      2
+     ],
+     "archetype": "mob_arena",
+     "label": "Mob Arena",
+     "objective": {
+      "type": "tag_elites",
+      "count": 4,
+      "text": "Tag 4 elites before they reach the gate."
+     },
+     "lighting": {
+      "sun_color": "#ffe1a0",
+      "sun_energy": 1.0,
+      "sun_pitch_deg": -35,
+      "ambient_color": "#5a4a7a",
+      "ambient_energy": 0.7,
+      "fog_color": "#d9c08a",
+      "fog_density": 0.006,
+      "glow_intensity": 0.8,
+      "glow_bloom": 0.1,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "golden_hall"
+     },
+     "music": {
+      "cue": "dive/tower_floor/arena/i3",
+      "bpm": 112,
+      "mood": "choir pads, taiko, rising tension",
+      "stems": [
+       "drums",
+       "bass",
+       "lead"
+      ],
+      "loop": true
+     },
+     "title": "Hundred-Step Chase Ring",
+     "depth": 2,
+     "enemies": [
+      {
+       "name": "Paper Cranes",
+       "role": "swarm",
+       "level": 36,
+       "count": 6,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Test-Giver Mask",
+       "role": "elite",
+       "level": 41,
+       "count": 1,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Lantern Monk",
+       "role": "ranged",
+       "level": 38,
+       "count": 2,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Column Knight",
+       "role": "tank",
+       "level": 35,
+       "count": 1,
+       "on_defeat": "de-res"
+      }
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Exam Seal",
+        "rarity": "uncommon",
+        "weight": 32,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Ink Stone",
+        "rarity": "rare",
+        "weight": 30,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Marble Chip",
+        "rarity": "epic",
+        "weight": 16,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Proctor Bell",
+        "rarity": "uncommon",
+        "weight": 32,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Gold Leaf",
+        "rarity": "epic",
+        "weight": 16,
+        "color": "#c46bff"
+       }
+      ],
+      "credits": [
+       50,
+       150
+      ]
+     }
+    },
+    {
+     "id": "f3.r04",
+     "floor": 3,
+     "cell": [
+      0,
+      0
+     ],
+     "archetype": "puzzle",
+     "label": "Puzzle",
+     "objective": {
+      "type": "light_beams",
+      "count": 7,
+      "text": "Turn 7 mirrors so the beam reaches the crystal.",
+      "grants": "f3.sigil2"
+     },
+     "lighting": {
+      "sun_color": "#ffe1a0",
+      "sun_energy": 1.0,
+      "sun_pitch_deg": -35,
+      "ambient_color": "#5a4a7a",
+      "ambient_energy": 0.7,
+      "fog_color": "#d9c08a",
+      "fog_density": 0.006,
+      "glow_intensity": 0.8,
+      "glow_bloom": 0.1,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "golden_hall"
+     },
+     "music": {
+      "cue": "dive/tower_floor/puzzle/i3",
+      "bpm": 104,
+      "mood": "choir pads, taiko, rising tension",
+      "stems": [
+       "pad",
+       "arp"
+      ],
+      "loop": true
+     },
+     "title": "Spiral Beam Room",
+     "depth": 2,
+     "grants": [
+      "f3.sigil2"
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Exam Seal",
+        "rarity": "epic",
+        "weight": 16,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Ink Stone",
+        "rarity": "epic",
+        "weight": 16,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Marble Chip",
+        "rarity": "rare",
+        "weight": 30,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Proctor Bell",
+        "rarity": "common",
+        "weight": 18,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Gold Leaf",
+        "rarity": "rare",
+        "weight": 30,
+        "color": "#4aa8ff"
+       }
+      ],
+      "credits": [
+       50,
+       150
+      ]
+     }
+    },
+    {
+     "id": "f3.r05",
+     "floor": 3,
+     "cell": [
+      1,
+      3
+     ],
+     "archetype": "mob_arena",
+     "label": "Mob Arena",
+     "objective": {
+      "type": "hold_point",
+      "count": 90,
+      "text": "Hold the point for 90 seconds."
+     },
+     "lighting": {
+      "sun_color": "#ffe1a0",
+      "sun_energy": 1.0,
+      "sun_pitch_deg": -35,
+      "ambient_color": "#5a4a7a",
+      "ambient_energy": 0.7,
+      "fog_color": "#d9c08a",
+      "fog_density": 0.006,
+      "glow_intensity": 0.8,
+      "glow_bloom": 0.1,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "golden_hall"
+     },
+     "music": {
+      "cue": "dive/tower_floor/arena/i3",
+      "bpm": 112,
+      "mood": "choir pads, taiko, rising tension",
+      "stems": [
+       "drums",
+       "bass",
+       "lead"
+      ],
+      "loop": true
+     },
+     "title": "Hundred-Step Hold",
+     "depth": 2,
+     "enemies": [
+      {
+       "name": "Test-Giver Mask",
+       "role": "elite",
+       "level": 45,
+       "count": 1,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Lantern Monk",
+       "role": "ranged",
+       "level": 40,
+       "count": 2,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Proctor Doll",
+       "role": "grunt",
+       "level": 50,
+       "count": 4,
+       "on_defeat": "de-res"
+      }
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Exam Seal",
+        "rarity": "epic",
+        "weight": 16,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Ink Stone",
+        "rarity": "rare",
+        "weight": 30,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Marble Chip",
+        "rarity": "legendary",
+        "weight": 4,
+        "color": "#ffb238"
+       },
+       {
+        "item": "Proctor Bell",
+        "rarity": "rare",
+        "weight": 30,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Gold Leaf",
+        "rarity": "rare",
+        "weight": 30,
+        "color": "#4aa8ff"
+       }
+      ],
+      "credits": [
+       50,
+       150
+      ]
+     }
+    },
+    {
+     "id": "f3.r06",
+     "floor": 3,
+     "cell": [
+      2,
+      3
+     ],
+     "archetype": "boss_gate",
+     "label": "Boss Gate",
+     "objective": {
+      "type": "defeat_boss",
+      "text": "Hold every sigil on this floor, open the gate, defeat the guardian."
+     },
+     "lighting": {
+      "sun_color": "#ffe1a0",
+      "sun_energy": 0.5,
+      "sun_pitch_deg": -35,
+      "ambient_color": "#5a4a7a",
+      "ambient_energy": 0.35,
+      "fog_color": "#d9c08a",
+      "fog_density": 0.025,
+      "glow_intensity": 1.5,
+      "glow_bloom": 0.1,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "golden_hall+boss_rim"
+     },
+     "music": {
+      "cue": "dive/tower_floor/boss/i3",
+      "bpm": 112,
+      "mood": "choir pads, taiko, rising tension",
+      "stems": [
+       "drums",
+       "bass",
+       "lead",
+       "choir"
+      ],
+      "loop": true
+     },
+     "title": "Spiral Crown Room",
+     "depth": 3,
+     "boss": {
+      "name": "The Proctor Eternal",
+      "title": "Rank A Floor Guardian",
+      "level": 59,
+      "scale": 1.0,
+      "phases": [
+       {
+        "n": 1,
+        "hp_pct": [
+         100,
+         67
+        ],
+        "mechanic": "question rounds: answer by standing on tiles",
+        "music": "dive/tower_floor/boss_p1/i3"
+       },
+       {
+        "n": 2,
+        "hp_pct": [
+         67,
+         34
+        ],
+        "mechanic": "timer ring",
+        "music": "dive/tower_floor/boss_p2/i3"
+       },
+       {
+        "n": 3,
+        "hp_pct": [
+         34,
+         0
+        ],
+        "mechanic": "wrong answers spawn adds",
+        "music": "dive/tower_floor/boss_p3/i3"
+       }
+      ],
+      "adds": [
+       {
+        "name": "Proctor Doll",
+        "role": "grunt",
+        "level": 39,
+        "count": 5,
+        "on_defeat": "de-res"
+       },
+       {
+        "name": "Lantern Monk",
+        "role": "ranged",
+        "level": 52,
+        "count": 3,
+        "on_defeat": "de-res"
+       }
+      ],
+      "rule": "The gate opens only while you hold every sigil on this floor. The stair is beyond it.",
+      "intro_panels": [
+       {
+        "n": 1,
+        "shot": "wide_establishing",
+        "fx": [
+         "screen_tone"
+        ],
+        "caption": "The sealed gate. Something huge waits behind it.",
+        "sfx": null,
+        "hold_s": 1.57,
+        "scroll_px": 600,
+        "colors": [
+         "#e9c97b",
+         "#7b8cff"
+        ]
+       },
+       {
+        "n": 2,
+        "shot": "extreme_closeup_eyes",
+        "fx": [
+         "glow_rim"
+        ],
+        "caption": "The Proctor Eternal opens its eyes.",
+        "sfx": null,
+        "hold_s": 1.85,
+        "scroll_px": 720,
+        "colors": [
+         "#e9c97b",
+         "#7b8cff"
+        ]
+       },
+       {
+        "n": 3,
+        "shot": "low_angle_hero",
+        "fx": [
+         "speed_lines_radial",
+         "focus_burst"
+        ],
+        "caption": "The party steps forward.",
+        "sfx": null,
+        "hold_s": 1.51,
+        "scroll_px": 840,
+        "colors": [
+         "#e9c97b",
+         "#7b8cff"
+        ]
+       },
+       {
+        "n": 4,
+        "shot": "impact_frame",
+        "fx": [
+         "speed_lines_parallel",
+         "chromatic_split",
+         "ink_splash"
+        ],
+        "caption": "The Proctor Eternal!",
+        "sfx": "BOOM",
+        "hold_s": 1.5,
+        "scroll_px": 960,
+        "colors": [
+         "#e9c97b",
+         "#7b8cff"
+        ]
+       },
+       {
+        "n": 5,
+        "shot": "split_panel_faceoff",
+        "fx": [
+         "glow_rim"
+        ],
+        "caption": "Guardian and challengers, face to face.",
+        "sfx": null,
+        "hold_s": 1.6,
+        "scroll_px": 1080,
+        "colors": [
+         "#e9c97b",
+         "#7b8cff"
+        ]
+       }
+      ]
+     },
+     "requires": [
+      "f3.sigil1",
+      "f3.sigil2",
+      "f3.sigil3"
+     ],
+     "loot": {
+      "rolls": 3,
+      "entries": [
+       {
+        "item": "Exam Seal",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Ink Stone",
+        "rarity": "uncommon",
+        "weight": 32,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Marble Chip",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Proctor Bell",
+        "rarity": "uncommon",
+        "weight": 32,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Gold Leaf",
+        "rarity": "legendary",
+        "weight": 8,
+        "color": "#ffb238"
+       }
+      ],
+      "credits": [
+       50,
+       150
+      ],
+      "carryback": {
+       "kind": "skateboard grip graphic",
+       "note": "Cosmetic that also shows up on Jules in the Real World."
+      }
+     },
+     "stair_to": "f4.r00"
+    },
+    {
+     "id": "f3.r07",
+     "floor": 3,
+     "cell": [
+      1,
+      0
+     ],
+     "archetype": "mob_arena",
+     "label": "Mob Arena",
+     "objective": {
+      "type": "hold_point",
+      "count": 90,
+      "text": "Hold the point for 90 seconds."
+     },
+     "lighting": {
+      "sun_color": "#ffe1a0",
+      "sun_energy": 1.0,
+      "sun_pitch_deg": -35,
+      "ambient_color": "#5a4a7a",
+      "ambient_energy": 0.7,
+      "fog_color": "#d9c08a",
+      "fog_density": 0.006,
+      "glow_intensity": 0.8,
+      "glow_bloom": 0.1,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "golden_hall"
+     },
+     "music": {
+      "cue": "dive/tower_floor/arena/i3",
+      "bpm": 112,
+      "mood": "choir pads, taiko, rising tension",
+      "stems": [
+       "drums",
+       "bass",
+       "lead"
+      ],
+      "loop": true
+     },
+     "title": "Ledger Hold",
+     "depth": 3,
+     "enemies": [
+      {
+       "name": "Paper Cranes",
+       "role": "swarm",
+       "level": 53,
+       "count": 6,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Proctor Doll",
+       "role": "grunt",
+       "level": 42,
+       "count": 4,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Column Knight",
+       "role": "tank",
+       "level": 49,
+       "count": 1,
+       "on_defeat": "de-res"
+      }
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Exam Seal",
+        "rarity": "uncommon",
+        "weight": 32,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Ink Stone",
+        "rarity": "common",
+        "weight": 18,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Marble Chip",
+        "rarity": "common",
+        "weight": 18,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Proctor Bell",
+        "rarity": "uncommon",
+        "weight": 32,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Gold Leaf",
+        "rarity": "uncommon",
+        "weight": 32,
+        "color": "#5cf28a"
+       }
+      ],
+      "credits": [
+       50,
+       150
+      ]
+     }
+    },
+    {
+     "id": "f3.r08",
+     "floor": 3,
+     "cell": [
+      0,
+      3
+     ],
+     "archetype": "mob_arena",
+     "label": "Mob Arena",
+     "objective": {
+      "type": "clear_waves",
+      "count": 5,
+      "text": "Clear 5 waves."
+     },
+     "lighting": {
+      "sun_color": "#ffe1a0",
+      "sun_energy": 1.0,
+      "sun_pitch_deg": -35,
+      "ambient_color": "#5a4a7a",
+      "ambient_energy": 0.7,
+      "fog_color": "#d9c08a",
+      "fog_density": 0.006,
+      "glow_intensity": 0.8,
+      "glow_bloom": 0.1,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "golden_hall"
+     },
+     "music": {
+      "cue": "dive/tower_floor/arena/i3",
+      "bpm": 112,
+      "mood": "choir pads, taiko, rising tension",
+      "stems": [
+       "drums",
+       "bass",
+       "lead"
+      ],
+      "loop": true
+     },
+     "title": "Ledger Arena",
+     "depth": 1,
+     "enemies": [
+      {
+       "name": "Proctor Doll",
+       "role": "grunt",
+       "level": 48,
+       "count": 4,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Lantern Monk",
+       "role": "ranged",
+       "level": 49,
+       "count": 2,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Ink Wisp",
+       "role": "grunt",
+       "level": 38,
+       "count": 4,
+       "on_defeat": "de-res"
+      }
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Exam Seal",
+        "rarity": "epic",
+        "weight": 16,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Ink Stone",
+        "rarity": "uncommon",
+        "weight": 32,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Marble Chip",
+        "rarity": "uncommon",
+        "weight": 32,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Proctor Bell",
+        "rarity": "uncommon",
+        "weight": 32,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Gold Leaf",
+        "rarity": "legendary",
+        "weight": 4,
+        "color": "#ffb238"
+       }
+      ],
+      "credits": [
+       50,
+       150
+      ]
+     }
+    },
+    {
+     "id": "f3.r09",
+     "floor": 3,
+     "cell": [
+      2,
+      1
+     ],
+     "archetype": "hidden",
+     "label": "Hidden Room",
+     "objective": {
+      "type": "discover",
+      "text": "Find the way in, then open the cache."
+     },
+     "lighting": {
+      "sun_color": "#ffe1a0",
+      "sun_energy": 0.3,
+      "sun_pitch_deg": -35,
+      "ambient_color": "#5a4a7a",
+      "ambient_energy": 0.4,
+      "fog_color": "#d9c08a",
+      "fog_density": 0.006,
+      "glow_intensity": 1.1,
+      "glow_bloom": 0.1,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "golden_hall+hidden_dim"
+     },
+     "music": {
+      "cue": "dive/tower_floor/hidden/i3",
+      "bpm": 92,
+      "mood": "choir pads, taiko, rising tension",
+      "stems": [
+       "pad",
+       "music_box"
+      ],
+      "loop": true
+     },
+     "title": "Spiral Glitch Pocket",
+     "depth": 3,
+     "hidden": {
+      "condition": "listen for the off-key chime",
+      "reveals_edge": true
+     },
+     "loot": {
+      "rolls": 2,
+      "entries": [
+       {
+        "item": "Exam Seal",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Ink Stone",
+        "rarity": "uncommon",
+        "weight": 32,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Marble Chip",
+        "rarity": "uncommon",
+        "weight": 32,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Proctor Bell",
+        "rarity": "epic",
+        "weight": 20,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Gold Leaf",
+        "rarity": "common",
+        "weight": 18,
+        "color": "#cfd6e0"
+       }
+      ],
+      "credits": [
+       50,
+       150
+      ],
+      "carryback": {
+       "kind": "skateboard grip graphic",
+       "note": "Cosmetic that also shows up on Jules in the Real World."
+      }
+     },
+     "bounty": {
+      "from_watcher": "Lighthouse Who Blinks Twice",
+      "task": "clear this floor without a de-res",
+      "reward": "rare cosmetic + Watcher favour"
+     }
+    },
+    {
+     "id": "f3.r10",
+     "floor": 3,
+     "cell": [
+      1,
+      1
+     ],
+     "archetype": "puzzle",
+     "label": "Puzzle",
+     "objective": {
+      "type": "glyph_memory",
+      "count": 7,
+      "text": "Repeat a 7-glyph sequence.",
+      "grants": "f3.sigil3"
+     },
+     "lighting": {
+      "sun_color": "#ffe1a0",
+      "sun_energy": 1.0,
+      "sun_pitch_deg": -35,
+      "ambient_color": "#5a4a7a",
+      "ambient_energy": 0.7,
+      "fog_color": "#d9c08a",
+      "fog_density": 0.006,
+      "glow_intensity": 0.8,
+      "glow_bloom": 0.1,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "golden_hall"
+     },
+     "music": {
+      "cue": "dive/tower_floor/puzzle/i3",
+      "bpm": 104,
+      "mood": "choir pads, taiko, rising tension",
+      "stems": [
+       "pad",
+       "arp"
+      ],
+      "loop": true
+     },
+     "title": "Ascent Glyph Vault",
+     "depth": 2,
+     "grants": [
+      "f3.sigil3"
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Exam Seal",
+        "rarity": "epic",
+        "weight": 16,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Ink Stone",
+        "rarity": "common",
+        "weight": 18,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Marble Chip",
+        "rarity": "uncommon",
+        "weight": 32,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Proctor Bell",
+        "rarity": "common",
+        "weight": 18,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Gold Leaf",
+        "rarity": "rare",
+        "weight": 30,
+        "color": "#4aa8ff"
+       }
+      ],
+      "credits": [
+       50,
+       150
+      ]
+     }
+    }
+   ],
+   "edges": [
+    {
+     "a": "f3.r00",
+     "b": "f3.r01",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f3.r00",
+     "b": "f3.r02",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f3.r01",
+     "b": "f3.r03",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f3.r02",
+     "b": "f3.r04",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f3.r01",
+     "b": "f3.r05",
+     "kind": "dive_locked"
+    },
+    {
+     "a": "f3.r05",
+     "b": "f3.r06",
+     "kind": "dive_gate"
+    },
+    {
+     "a": "f3.r04",
+     "b": "f3.r07",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f3.r00",
+     "b": "f3.r08",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f3.r03",
+     "b": "f3.r09",
+     "kind": "dive_hidden"
+    },
+    {
+     "a": "f3.r01",
+     "b": "f3.r10",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f3.r02",
+     "b": "f3.r10",
+     "kind": "dive_path",
+     "loop": true
+    }
+   ],
+   "safe_town": "f3.r00",
+   "boss_room": "f3.r06",
+   "critical_path": [
+    "f3.r00",
+    "f3.r01",
+    "f3.r05",
+    "f3.r06"
+   ],
+   "sigils": [
+    "f3.sigil1",
+    "f3.sigil2",
+    "f3.sigil3"
+   ],
+   "red_gate": false,
+   "scenario": {
+    "number": 3,
+    "category": "Main",
+    "difficulty": "A",
+    "clear": [
+     "Collect 3 sigils",
+     "Defeat the guardian in Spiral Crown Room"
+    ],
+    "time_limit_min": 45,
+    "reward": "500 Dive Credits, floor unlock",
+    "failure": "Logged out to the lobby. Banked loot stays; unbanked loot is lost.",
+    "note": "Optional: Watchers may post bounties."
+   }
+  },
+  {
+   "index": 4,
+   "name": "Floor 4: The Ivory Commons",
+   "grid": [
+    5,
+    4
+   ],
+   "rooms": [
+    {
+     "id": "f4.r00",
+     "floor": 4,
+     "cell": [
+      0,
+      2
+     ],
+     "archetype": "safe_town",
+     "label": "Safe Town",
+     "objective": {
+      "type": "rest",
+      "text": "Rest, trade and touch the waypoint to save. No combat here.",
+      "combat": false
+     },
+     "lighting": {
+      "sun_color": "#ffd9a0",
+      "sun_energy": 1.0,
+      "sun_pitch_deg": -35,
+      "ambient_color": "#5a4a7a",
+      "ambient_energy": 0.9,
+      "fog_color": "#d9c08a",
+      "fog_density": 0.006,
+      "glow_intensity": 0.6,
+      "glow_bloom": 0.1,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "golden_hall+safe_warm"
+     },
+     "music": {
+      "cue": "dive/tower_floor/town/i3",
+      "bpm": 92,
+      "mood": "choir pads, taiko, rising tension",
+      "stems": [
+       "pad",
+       "melody",
+       "light_perc"
+      ],
+      "loop": true
+     },
+     "title": "Examiner's Lantern Square",
+     "depth": 0,
+     "services": [
+      "waypoint_save",
+      "vendor",
+      "repair_bench",
+      "party_board",
+      "log_out_pad"
+     ],
+     "arrive_from": "f3.stair"
+    },
+    {
+     "id": "f4.r01",
+     "floor": 4,
+     "cell": [
+      1,
+      2
+     ],
+     "archetype": "trial",
+     "label": "Trial",
+     "objective": {
+      "type": "parkour_bell",
+      "count": 6,
+      "text": "Ring 6 bells across the rooftops.",
+      "grants": "f4.sigil1"
+     },
+     "lighting": {
+      "sun_color": "#ffe1a0",
+      "sun_energy": 1.0,
+      "sun_pitch_deg": -35,
+      "ambient_color": "#5a4a7a",
+      "ambient_energy": 0.7,
+      "fog_color": "#d9c08a",
+      "fog_density": 0.006,
+      "glow_intensity": 0.8,
+      "glow_bloom": 0.1,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "golden_hall"
+     },
+     "music": {
+      "cue": "dive/tower_floor/trial/i3",
+      "bpm": 112,
+      "mood": "choir pads, taiko, rising tension",
+      "stems": [
+       "drums",
+       "arp",
+       "lead"
+      ],
+      "loop": true
+     },
+     "title": "Hundred-Step Trial of Footing",
+     "depth": 1,
+     "grants": [
+      "f4.sigil1"
+     ],
+     "enemies": [
+      {
+       "name": "Paper Cranes",
+       "role": "swarm",
+       "level": 50,
+       "count": 6,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Lantern Monk",
+       "role": "ranged",
+       "level": 42,
+       "count": 2,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Test-Giver Mask",
+       "role": "elite",
+       "level": 45,
+       "count": 1,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Ink Wisp",
+       "role": "grunt",
+       "level": 46,
+       "count": 4,
+       "on_defeat": "de-res"
+      }
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Exam Seal",
+        "rarity": "legendary",
+        "weight": 4,
+        "color": "#ffb238"
+       },
+       {
+        "item": "Ink Stone",
+        "rarity": "rare",
+        "weight": 30,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Marble Chip",
+        "rarity": "rare",
+        "weight": 30,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Proctor Bell",
+        "rarity": "legendary",
+        "weight": 4,
+        "color": "#ffb238"
+       },
+       {
+        "item": "Gold Leaf",
+        "rarity": "uncommon",
+        "weight": 32,
+        "color": "#5cf28a"
+       }
+      ],
+      "credits": [
+       50,
+       150
+      ]
+     }
+    },
+    {
+     "id": "f4.r02",
+     "floor": 4,
+     "cell": [
+      1,
+      3
+     ],
+     "archetype": "mob_arena",
+     "label": "Mob Arena",
+     "objective": {
+      "type": "tag_elites",
+      "count": 4,
+      "text": "Tag 4 elites before they reach the gate."
+     },
+     "lighting": {
+      "sun_color": "#ffe1a0",
+      "sun_energy": 1.0,
+      "sun_pitch_deg": -35,
+      "ambient_color": "#5a4a7a",
+      "ambient_energy": 0.7,
+      "fog_color": "#d9c08a",
+      "fog_density": 0.006,
+      "glow_intensity": 0.8,
+      "glow_bloom": 0.1,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "golden_hall"
+     },
+     "music": {
+      "cue": "dive/tower_floor/arena/i3",
+      "bpm": 112,
+      "mood": "choir pads, taiko, rising tension",
+      "stems": [
+       "drums",
+       "bass",
+       "lead"
+      ],
+      "loop": true
+     },
+     "title": "Hundred-Step Chase Ring",
+     "depth": 2,
+     "enemies": [
+      {
+       "name": "Proctor Doll",
+       "role": "grunt",
+       "level": 37,
+       "count": 4,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Paper Cranes",
+       "role": "swarm",
+       "level": 35,
+       "count": 6,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Test-Giver Mask",
+       "role": "elite",
+       "level": 52,
+       "count": 1,
+       "on_defeat": "de-res"
+      }
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Exam Seal",
+        "rarity": "rare",
+        "weight": 30,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Ink Stone",
+        "rarity": "common",
+        "weight": 18,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Marble Chip",
+        "rarity": "uncommon",
+        "weight": 32,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Proctor Bell",
+        "rarity": "uncommon",
+        "weight": 32,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Gold Leaf",
+        "rarity": "common",
+        "weight": 18,
+        "color": "#cfd6e0"
+       }
+      ],
+      "credits": [
+       50,
+       150
+      ]
+     }
+    },
+    {
+     "id": "f4.r03",
+     "floor": 4,
+     "cell": [
+      0,
+      3
+     ],
+     "archetype": "puzzle",
+     "label": "Puzzle",
+     "objective": {
+      "type": "pressure_plates",
+      "count": 7,
+      "text": "Step on 7 plates in the order the lights show.",
+      "grants": "f4.sigil2"
+     },
+     "lighting": {
+      "sun_color": "#ffe1a0",
+      "sun_energy": 1.0,
+      "sun_pitch_deg": -35,
+      "ambient_color": "#5a4a7a",
+      "ambient_energy": 0.7,
+      "fog_color": "#d9c08a",
+      "fog_density": 0.006,
+      "glow_intensity": 0.8,
+      "glow_bloom": 0.1,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "golden_hall"
+     },
+     "music": {
+      "cue": "dive/tower_floor/puzzle/i3",
+      "bpm": 104,
+      "mood": "choir pads, taiko, rising tension",
+      "stems": [
+       "pad",
+       "arp"
+      ],
+      "loop": true
+     },
+     "title": "Examiner's Plate Court",
+     "depth": 1,
+     "grants": [
+      "f4.sigil2"
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Exam Seal",
+        "rarity": "rare",
+        "weight": 30,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Ink Stone",
+        "rarity": "epic",
+        "weight": 16,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Marble Chip",
+        "rarity": "uncommon",
+        "weight": 32,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Proctor Bell",
+        "rarity": "rare",
+        "weight": 30,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Gold Leaf",
+        "rarity": "rare",
+        "weight": 30,
+        "color": "#4aa8ff"
+       }
+      ],
+      "credits": [
+       50,
+       150
+      ]
+     }
+    },
+    {
+     "id": "f4.r04",
+     "floor": 4,
+     "cell": [
+      2,
+      2
+     ],
+     "archetype": "puzzle",
+     "label": "Puzzle",
+     "objective": {
+      "type": "weight_scales",
+      "count": 7,
+      "text": "Balance the scales using 7 weights.",
+      "grants": "f4.sigil3"
+     },
+     "lighting": {
+      "sun_color": "#ffe1a0",
+      "sun_energy": 1.0,
+      "sun_pitch_deg": -35,
+      "ambient_color": "#5a4a7a",
+      "ambient_energy": 0.7,
+      "fog_color": "#d9c08a",
+      "fog_density": 0.006,
+      "glow_intensity": 0.8,
+      "glow_bloom": 0.1,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "golden_hall"
+     },
+     "music": {
+      "cue": "dive/tower_floor/puzzle/i3",
+      "bpm": 104,
+      "mood": "choir pads, taiko, rising tension",
+      "stems": [
+       "pad",
+       "arp"
+      ],
+      "loop": true
+     },
+     "title": "Hundred-Step Scale Hall",
+     "depth": 2,
+     "grants": [
+      "f4.sigil3"
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Exam Seal",
+        "rarity": "common",
+        "weight": 18,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Ink Stone",
+        "rarity": "common",
+        "weight": 18,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Marble Chip",
+        "rarity": "uncommon",
+        "weight": 32,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Proctor Bell",
+        "rarity": "common",
+        "weight": 18,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Gold Leaf",
+        "rarity": "rare",
+        "weight": 30,
+        "color": "#4aa8ff"
+       }
+      ],
+      "credits": [
+       50,
+       150
+      ]
+     }
+    },
+    {
+     "id": "f4.r05",
+     "floor": 4,
+     "cell": [
+      2,
+      1
+     ],
+     "archetype": "puzzle",
+     "label": "Puzzle",
+     "objective": {
+      "type": "glyph_memory",
+      "count": 6,
+      "text": "Repeat a 6-glyph sequence.",
+      "grants": "f4.sigil4"
+     },
+     "lighting": {
+      "sun_color": "#ffe1a0",
+      "sun_energy": 1.0,
+      "sun_pitch_deg": -35,
+      "ambient_color": "#5a4a7a",
+      "ambient_energy": 0.7,
+      "fog_color": "#d9c08a",
+      "fog_density": 0.006,
+      "glow_intensity": 0.8,
+      "glow_bloom": 0.1,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "golden_hall"
+     },
+     "music": {
+      "cue": "dive/tower_floor/puzzle/i3",
+      "bpm": 104,
+      "mood": "choir pads, taiko, rising tension",
+      "stems": [
+       "pad",
+       "arp"
+      ],
+      "loop": true
+     },
+     "title": "Spiral Glyph Vault",
+     "depth": 3,
+     "grants": [
+      "f4.sigil4"
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Exam Seal",
+        "rarity": "uncommon",
+        "weight": 32,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Ink Stone",
+        "rarity": "common",
+        "weight": 18,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Marble Chip",
+        "rarity": "uncommon",
+        "weight": 32,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Proctor Bell",
+        "rarity": "uncommon",
+        "weight": 32,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Gold Leaf",
+        "rarity": "uncommon",
+        "weight": 32,
+        "color": "#5cf28a"
+       }
+      ],
+      "credits": [
+       50,
+       150
+      ]
+     }
+    },
+    {
+     "id": "f4.r06",
+     "floor": 4,
+     "cell": [
+      3,
+      2
+     ],
+     "archetype": "code_lock",
+     "label": "Code Lock",
+     "objective": {
+      "type": "code_lock",
+      "text": "Open the terminal and write the unlock program.",
+      "grants": null
+     },
+     "lighting": {
+      "sun_color": "#ffe1a0",
+      "sun_energy": 1.0,
+      "sun_pitch_deg": -35,
+      "ambient_color": "#5a4a7a",
+      "ambient_energy": 0.7,
+      "fog_color": "#d9c08a",
+      "fog_density": 0.006,
+      "glow_intensity": 0.8,
+      "glow_bloom": 0.1,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "golden_hall"
+     },
+     "music": {
+      "cue": "dive/tower_floor/code/i3",
+      "bpm": 104,
+      "mood": "choir pads, taiko, rising tension",
+      "stems": [
+       "pulse",
+       "arp"
+      ],
+      "loop": true
+     },
+     "title": "Ivory Locked Relay",
+     "depth": 3,
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Exam Seal",
+        "rarity": "uncommon",
+        "weight": 32,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Ink Stone",
+        "rarity": "uncommon",
+        "weight": 32,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Marble Chip",
+        "rarity": "rare",
+        "weight": 30,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Proctor Bell",
+        "rarity": "uncommon",
+        "weight": 32,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Gold Leaf",
+        "rarity": "epic",
+        "weight": 16,
+        "color": "#c46bff"
+       }
+      ],
+      "credits": [
+       50,
+       150
+      ]
+     },
+     "lock": {
+      "terminal_id": "term-f4.r06",
+      "opens": "door:f4.r07",
+      "puzzle": {
+       "kind": "max_signal",
+       "signature": "unlock(signals)",
+       "prompt": "signals maps node -> strength. Return the node with the strongest signal.",
+       "skill": "dictionaries",
+       "examples": [
+        {
+         "args": [
+          {
+           "n0": 48,
+           "n1": 25,
+           "n2": 57
+          }
+         ],
+         "expect": "n2"
+        },
+        {
+         "args": [
+          {
+           "n0": 38,
+           "n1": 35,
+           "n2": 18,
+           "n3": 48
+          }
+         ],
+         "expect": "n3"
+        },
+        {
+         "args": [
+          {
+           "n0": 10,
+           "n1": 47,
+           "n2": 22,
+           "n3": 30,
+           "n4": 98
+          }
+         ],
+         "expect": "n4"
+        }
+       ],
+       "hidden_tests": 6
+      },
+      "campusos": {
+       "commands": [
+        "scan lock-f4-r06",
+        "cat /dive/f4.r06/lock.txt",
+        "edit unlock.py",
+        "run unlock.py",
+        "submit"
+       ],
+       "related_lab": "harbornet_diag_00",
+       "skill": "dictionaries",
+       "sandbox": "CampusOS AST sandbox (fiction on made-up systems)"
+      },
+      "fallback": "slow brute-force minigame: no bonus loot, 2 extra in-game minutes"
+     }
+    },
+    {
+     "id": "f4.r07",
+     "floor": 4,
+     "cell": [
+      4,
+      2
+     ],
+     "archetype": "puzzle",
+     "label": "Puzzle",
+     "objective": {
+      "type": "pressure_plates",
+      "count": 6,
+      "text": "Step on 6 plates in the order the lights show.",
+      "grants": "f4.sigil5"
+     },
+     "lighting": {
+      "sun_color": "#ffe1a0",
+      "sun_energy": 1.0,
+      "sun_pitch_deg": -35,
+      "ambient_color": "#5a4a7a",
+      "ambient_energy": 0.7,
+      "fog_color": "#d9c08a",
+      "fog_density": 0.006,
+      "glow_intensity": 0.8,
+      "glow_bloom": 0.1,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "golden_hall"
+     },
+     "music": {
+      "cue": "dive/tower_floor/puzzle/i3",
+      "bpm": 104,
+      "mood": "choir pads, taiko, rising tension",
+      "stems": [
+       "pad",
+       "arp"
+      ],
+      "loop": true
+     },
+     "title": "Spiral Plate Court",
+     "depth": 4,
+     "grants": [
+      "f4.sigil5"
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Exam Seal",
+        "rarity": "uncommon",
+        "weight": 32,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Ink Stone",
+        "rarity": "uncommon",
+        "weight": 32,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Marble Chip",
+        "rarity": "common",
+        "weight": 18,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Proctor Bell",
+        "rarity": "epic",
+        "weight": 16,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Gold Leaf",
+        "rarity": "rare",
+        "weight": 30,
+        "color": "#4aa8ff"
+       }
+      ],
+      "credits": [
+       50,
+       150
+      ]
+     }
+    },
+    {
+     "id": "f4.r08",
+     "floor": 4,
+     "cell": [
+      1,
+      1
+     ],
+     "archetype": "hidden",
+     "label": "Hidden Room",
+     "objective": {
+      "type": "discover",
+      "text": "Find the way in, then open the cache."
+     },
+     "lighting": {
+      "sun_color": "#ffe1a0",
+      "sun_energy": 0.3,
+      "sun_pitch_deg": -35,
+      "ambient_color": "#5a4a7a",
+      "ambient_energy": 0.4,
+      "fog_color": "#d9c08a",
+      "fog_density": 0.006,
+      "glow_intensity": 1.1,
+      "glow_bloom": 0.1,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "golden_hall+hidden_dim"
+     },
+     "music": {
+      "cue": "dive/tower_floor/hidden/i3",
+      "bpm": 92,
+      "mood": "choir pads, taiko, rising tension",
+      "stems": [
+       "pad",
+       "music_box"
+      ],
+      "loop": true
+     },
+     "title": "Spiral Secret Nook",
+     "depth": 4,
+     "hidden": {
+      "condition": "stand still on the waypoint for 10 seconds",
+      "reveals_edge": true
+     },
+     "loot": {
+      "rolls": 2,
+      "entries": [
+       {
+        "item": "Exam Seal",
+        "rarity": "epic",
+        "weight": 20,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Ink Stone",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Marble Chip",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Proctor Bell",
+        "rarity": "legendary",
+        "weight": 8,
+        "color": "#ffb238"
+       },
+       {
+        "item": "Gold Leaf",
+        "rarity": "uncommon",
+        "weight": 32,
+        "color": "#5cf28a"
+       }
+      ],
+      "credits": [
+       50,
+       150
+      ],
+      "carryback": {
+       "kind": "enamel pin",
+       "note": "Cosmetic that also shows up on Jules in the Real World."
+      }
+     },
+     "bounty": {
+      "from_watcher": "Old Arcade Ghost",
+      "task": "clear this floor without a de-res",
+      "reward": "rare cosmetic + Watcher favour"
+     }
+    },
+    {
+     "id": "f4.r09",
+     "floor": 4,
+     "cell": [
+      4,
+      1
+     ],
+     "archetype": "boss_gate",
+     "label": "Boss Gate",
+     "objective": {
+      "type": "defeat_boss",
+      "text": "Hold every sigil on this floor, open the gate, defeat the guardian."
+     },
+     "lighting": {
+      "sun_color": "#ffe1a0",
+      "sun_energy": 0.5,
+      "sun_pitch_deg": -35,
+      "ambient_color": "#5a4a7a",
+      "ambient_energy": 0.35,
+      "fog_color": "#d9c08a",
+      "fog_density": 0.025,
+      "glow_intensity": 1.5,
+      "glow_bloom": 0.1,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "golden_hall+boss_rim"
+     },
+     "music": {
+      "cue": "dive/tower_floor/boss/i3",
+      "bpm": 112,
+      "mood": "choir pads, taiko, rising tension",
+      "stems": [
+       "drums",
+       "bass",
+       "lead",
+       "choir"
+      ],
+      "loop": true
+     },
+     "title": "Spiral Guardian Hall",
+     "depth": 5,
+     "boss": {
+      "name": "Stair-Serpent",
+      "title": "Rank A Floor Guardian",
+      "level": 60,
+      "scale": 1.0,
+      "phases": [
+       {
+        "n": 1,
+        "hp_pct": [
+         100,
+         75
+        ],
+        "mechanic": "coils around the stair",
+        "music": "dive/tower_floor/boss_p1/i3"
+       },
+       {
+        "n": 2,
+        "hp_pct": [
+         75,
+         50
+        ],
+        "mechanic": "climb as it moves",
+        "music": "dive/tower_floor/boss_p2/i3"
+       },
+       {
+        "n": 3,
+        "hp_pct": [
+         50,
+         25
+        ],
+        "mechanic": "tail slam shockwave",
+        "music": "dive/tower_floor/boss_p3/i3"
+       },
+       {
+        "n": 4,
+        "hp_pct": [
+         25,
+         0
+        ],
+        "mechanic": "coils around the stair",
+        "music": "dive/tower_floor/boss_p4/i3"
+       }
+      ],
+      "adds": [
+       {
+        "name": "Lantern Monk",
+        "role": "ranged",
+        "level": 35,
+        "count": 3,
+        "on_defeat": "de-res"
+       },
+       {
+        "name": "Ink Wisp",
+        "role": "grunt",
+        "level": 46,
+        "count": 5,
+        "on_defeat": "de-res"
+       }
+      ],
+      "rule": "The gate opens only while you hold every sigil on this floor. The stair is beyond it.",
+      "intro_panels": [
+       {
+        "n": 1,
+        "shot": "wide_establishing",
+        "fx": [
+         "screen_tone"
+        ],
+        "caption": "The sealed gate. Something huge waits behind it.",
+        "sfx": null,
+        "hold_s": 1.99,
+        "scroll_px": 600,
+        "colors": [
+         "#e9c97b",
+         "#7b8cff"
+        ]
+       },
+       {
+        "n": 2,
+        "shot": "extreme_closeup_eyes",
+        "fx": [
+         "glow_rim"
+        ],
+        "caption": "Stair-Serpent opens its eyes.",
+        "sfx": null,
+        "hold_s": 1.38,
+        "scroll_px": 720,
+        "colors": [
+         "#e9c97b",
+         "#7b8cff"
+        ]
+       },
+       {
+        "n": 3,
+        "shot": "low_angle_hero",
+        "fx": [
+         "speed_lines_radial",
+         "focus_burst"
+        ],
+        "caption": "The party steps forward.",
+        "sfx": null,
+        "hold_s": 1.57,
+        "scroll_px": 840,
+        "colors": [
+         "#e9c97b",
+         "#7b8cff"
+        ]
+       },
+       {
+        "n": 4,
+        "shot": "impact_frame",
+        "fx": [
+         "speed_lines_parallel",
+         "chromatic_split",
+         "ink_splash"
+        ],
+        "caption": "Stair-Serpent!",
+        "sfx": "BOOM",
+        "hold_s": 1.61,
+        "scroll_px": 960,
+        "colors": [
+         "#e9c97b",
+         "#7b8cff"
+        ]
+       },
+       {
+        "n": 5,
+        "shot": "split_panel_faceoff",
+        "fx": [
+         "glow_rim"
+        ],
+        "caption": "Guardian and challengers, face to face.",
+        "sfx": null,
+        "hold_s": 1.49,
+        "scroll_px": 1080,
+        "colors": [
+         "#e9c97b",
+         "#7b8cff"
+        ]
+       }
+      ]
+     },
+     "requires": [
+      "f4.sigil1",
+      "f4.sigil2",
+      "f4.sigil3",
+      "f4.sigil4",
+      "f4.sigil5"
+     ],
+     "loot": {
+      "rolls": 3,
+      "entries": [
+       {
+        "item": "Exam Seal",
+        "rarity": "common",
+        "weight": 18,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Ink Stone",
+        "rarity": "epic",
+        "weight": 20,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Marble Chip",
+        "rarity": "common",
+        "weight": 18,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Proctor Bell",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Gold Leaf",
+        "rarity": "rare",
+        "weight": 34,
+        "color": "#4aa8ff"
+       }
+      ],
+      "credits": [
+       50,
+       150
+      ],
+      "carryback": {
+       "kind": "jacket stripe",
+       "note": "Cosmetic that also shows up on Jules in the Real World."
+      }
+     },
+     "stair_to": "exit:lobby"
+    },
+    {
+     "id": "f4.r10",
+     "floor": 4,
+     "cell": [
+      0,
+      1
+     ],
+     "archetype": "mob_arena",
+     "label": "Mob Arena",
+     "objective": {
+      "type": "tag_elites",
+      "count": 4,
+      "text": "Tag 4 elites before they reach the gate."
+     },
+     "lighting": {
+      "sun_color": "#ffe1a0",
+      "sun_energy": 1.0,
+      "sun_pitch_deg": -35,
+      "ambient_color": "#5a4a7a",
+      "ambient_energy": 0.7,
+      "fog_color": "#d9c08a",
+      "fog_density": 0.006,
+      "glow_intensity": 0.8,
+      "glow_bloom": 0.1,
+      "tonemap": "aces",
+      "exposure": 1.0,
+      "preset": "golden_hall"
+     },
+     "music": {
+      "cue": "dive/tower_floor/arena/i3",
+      "bpm": 112,
+      "mood": "choir pads, taiko, rising tension",
+      "stems": [
+       "drums",
+       "bass",
+       "lead"
+      ],
+      "loop": true
+     },
+     "title": "Spiral Chase Ring",
+     "depth": 1,
+     "enemies": [
+      {
+       "name": "Paper Cranes",
+       "role": "swarm",
+       "level": 39,
+       "count": 6,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Lantern Monk",
+       "role": "ranged",
+       "level": 42,
+       "count": 2,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Column Knight",
+       "role": "tank",
+       "level": 36,
+       "count": 1,
+       "on_defeat": "de-res"
+      }
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Exam Seal",
+        "rarity": "uncommon",
+        "weight": 32,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Ink Stone",
+        "rarity": "common",
+        "weight": 18,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Marble Chip",
+        "rarity": "common",
+        "weight": 18,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Proctor Bell",
+        "rarity": "rare",
+        "weight": 30,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Gold Leaf",
+        "rarity": "common",
+        "weight": 18,
+        "color": "#cfd6e0"
+       }
+      ],
+      "credits": [
+       50,
+       150
+      ]
+     }
+    }
+   ],
+   "edges": [
+    {
+     "a": "f4.r00",
+     "b": "f4.r01",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f4.r01",
+     "b": "f4.r02",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f4.r00",
+     "b": "f4.r03",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f4.r01",
+     "b": "f4.r04",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f4.r04",
+     "b": "f4.r05",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f4.r04",
+     "b": "f4.r06",
+     "kind": "dive_path"
+    },
+    {
+     "a": "f4.r06",
+     "b": "f4.r07",
+     "kind": "dive_locked"
+    },
+    {
+     "a": "f4.r05",
+     "b": "f4.r08",
+     "kind": "dive_hidden"
+    },
+    {
+     "a": "f4.r07",
+     "b": "f4.r09",
+     "kind": "dive_gate"
+    },
+    {
+     "a": "f4.r00",
+     "b": "f4.r10",
+     "kind": "dive_path"
+    }
+   ],
+   "safe_town": "f4.r00",
+   "boss_room": "f4.r09",
+   "critical_path": [
+    "f4.r00",
+    "f4.r01",
+    "f4.r04",
+    "f4.r06",
+    "f4.r07",
+    "f4.r09"
+   ],
+   "sigils": [
+    "f4.sigil1",
+    "f4.sigil2",
+    "f4.sigil3",
+    "f4.sigil4",
+    "f4.sigil5"
+   ],
+   "red_gate": false,
+   "scenario": {
+    "number": 4,
+    "category": "Main",
+    "difficulty": "A",
+    "clear": [
+     "Collect 5 sigils",
+     "Defeat the guardian in Spiral Guardian Hall"
+    ],
+    "time_limit_min": 45,
+    "reward": "500 Dive Credits, floor unlock",
+    "failure": "Logged out to the lobby. Banked loot stays; unbanked loot is lost.",
+    "note": "Optional: Watchers may post bounties."
+   }
+  }
+ ],
+ "messages": [
+  {
+   "id": "m001",
+   "trigger": "on_enter_world",
+   "style": "window",
+   "text": "[System] Gate opened: Spiral Floor. Rank A. Floors: 4.",
+   "color": "#e9c97b"
+  },
+  {
+   "id": "m002",
+   "trigger": "on_enter_world",
+   "style": "window",
+   "text": "[System] Log-out is always available from the wrist menu. De-res means you reload at the lobby.",
+   "color": "#e9c97b"
+  },
+  {
+   "id": "m003",
+   "trigger": "on_enter_world",
+   "style": "watcher",
+   "text": "[3 Watchers are tuned in to your run.]",
+   "color": "#7b8cff"
+  },
+  {
+   "id": "m004",
+   "trigger": "on_enter_floor:1",
+   "style": "scenario",
+   "text": "[Main Scenario 1 has arrived]\n< Scenario 1: Floor 1: The Hundred-Step Rings >\nCategory: Main\nDifficulty: A\nClear conditions:\n  1. Collect 6 sigils\n  2. Defeat the guardian in Hundred-Step Sealed Door\nTime limit: 45 minutes\nReward: 500 Dive Credits, floor unlock\nFailure: Logged out to the lobby. Banked loot stays; unbanked loot is lost.",
+   "color": "#e9c97b"
+  },
+  {
+   "id": "m005",
+   "trigger": "on_enter_floor:1",
+   "style": "warning",
+   "text": "[Warning] RED GATE. The floor exits have sealed until the guardian falls. Dive time runs 4x here: your wrist clock shows both. Log-out still works.",
+   "color": "#ff4f6d"
+  },
+  {
+   "id": "m006",
+   "trigger": "on_enter_room:f1.r00",
+   "style": "window",
+   "text": "[System] Safe zone: Ivory Save Garden. Combat is disabled.",
+   "color": "#e9c97b"
+  },
+  {
+   "id": "m007",
+   "trigger": "on_clear:f1.r01",
+   "style": "window",
+   "text": "[System] Sigil acquired (f1.sigil1).",
+   "color": "#e9c97b"
+  },
+  {
+   "id": "m008",
+   "trigger": "on_enter_room:f1.r03",
+   "style": "window",
+   "text": "[System] Terminal found. Signature: unlock(tasks).",
+   "color": "#e9c97b"
+  },
+  {
+   "id": "m009",
+   "trigger": "on_clear:f1.r03",
+   "style": "window",
+   "text": "[System] Access granted. Door unlocked.",
+   "color": "#e9c97b"
+  },
+  {
+   "id": "m010",
+   "trigger": "on_clear:f1.r04",
+   "style": "window",
+   "text": "[System] Sigil acquired (f1.sigil2).",
+   "color": "#e9c97b"
+  },
+  {
+   "id": "m011",
+   "trigger": "on_clear:f1.r05",
+   "style": "window",
+   "text": "[System] Sigil acquired (f1.sigil3).",
+   "color": "#e9c97b"
+  },
+  {
+   "id": "m012",
+   "trigger": "on_clear:f1.r06",
+   "style": "window",
+   "text": "[System] Sigil acquired (f1.sigil4).",
+   "color": "#e9c97b"
+  },
+  {
+   "id": "m013",
+   "trigger": "on_clear:f1.r07",
+   "style": "window",
+   "text": "[System] Sigil acquired (f1.sigil5).",
+   "color": "#e9c97b"
+  },
+  {
+   "id": "m014",
+   "trigger": "on_enter_room:f1.r08",
+   "style": "warning",
+   "text": "[Warning] Floor Guardian detected: The Proctor Eternal (Lv 57).",
+   "color": "#ff4f6d"
+  },
+  {
+   "id": "m015",
+   "trigger": "on_gate_locked:f1.r08",
+   "style": "window",
+   "text": "[System] The gate needs 6 sigil(s). Find them on this floor.",
+   "color": "#e9c97b"
+  },
+  {
+   "id": "m016",
+   "trigger": "on_boss_phase:f1.r08:2",
+   "style": "warning",
+   "text": "[Warning] The Proctor Eternal changes pattern: timer ring.",
+   "color": "#ff4f6d"
+  },
+  {
+   "id": "m017",
+   "trigger": "on_boss_phase:f1.r08:3",
+   "style": "warning",
+   "text": "[Warning] The Proctor Eternal changes pattern: wrong answers spawn adds.",
+   "color": "#ff4f6d"
+  },
+  {
+   "id": "m018",
+   "trigger": "on_clear:f1.r08",
+   "style": "levelup",
+   "text": "[System] Floor 1 cleared! The stair is open.",
+   "color": "#e9c97b"
+  },
+  {
+   "id": "m019",
+   "trigger": "on_discover:f1.r09",
+   "style": "window",
+   "text": "[System] Hidden area discovered: Ivory Glitch Pocket.",
+   "color": "#e9c97b"
+  },
+  {
+   "id": "m020",
+   "trigger": "on_discover:f1.r09",
+   "style": "watcher",
+   "text": "[The Watcher 'Lighthouse Who Blinks Twice' posts a bounty: clear this floor without a de-res.]",
+   "color": "#7b8cff"
+  },
+  {
+   "id": "m021",
+   "trigger": "on_clear:f1.r10",
+   "style": "window",
+   "text": "[System] Sigil acquired (f1.sigil6).",
+   "color": "#e9c97b"
+  },
+  {
+   "id": "m022",
+   "trigger": "on_clear_any_trial:1",
+   "style": "watcher",
+   "text": "[The Watcher 'Fan of Long Shots' likes your style.]",
+   "color": "#7b8cff"
+  },
+  {
+   "id": "m023",
+   "trigger": "on_enter_floor:2",
+   "style": "scenario",
+   "text": "[Main Scenario 2 has arrived]\n< Scenario 2: Floor 2: The Ledger Causeway >\nCategory: Main\nDifficulty: A\nClear conditions:\n  1. Collect 3 sigils\n  2. Defeat the guardian in Hundred-Step Guardian Hall\nTime limit: 45 minutes\nReward: 500 Dive Credits, floor unlock\nFailure: Logged out to the lobby. Banked loot stays; unbanked loot is lost.",
+   "color": "#e9c97b"
+  },
+  {
+   "id": "m024",
+   "trigger": "on_enter_room:f2.r00",
+   "style": "window",
+   "text": "[System] Safe zone: Ascent Waypoint. Combat is disabled.",
+   "color": "#e9c97b"
+  },
+  {
+   "id": "m025",
+   "trigger": "on_clear:f2.r01",
+   "style": "window",
+   "text": "[System] Sigil acquired (f2.sigil1).",
+   "color": "#e9c97b"
+  },
+  {
+   "id": "m026",
+   "trigger": "on_clear:f2.r03",
+   "style": "window",
+   "text": "[System] Sigil acquired (f2.sigil2).",
+   "color": "#e9c97b"
+  },
+  {
+   "id": "m027",
+   "trigger": "on_enter_room:f2.r04",
+   "style": "window",
+   "text": "[System] Terminal found. Signature: unlock(tasks).",
+   "color": "#e9c97b"
+  },
+  {
+   "id": "m028",
+   "trigger": "on_clear:f2.r04",
+   "style": "window",
+   "text": "[System] Access granted. Door unlocked.",
+   "color": "#e9c97b"
+  },
+  {
+   "id": "m029",
+   "trigger": "on_clear:f2.r05",
+   "style": "window",
+   "text": "[System] Sigil acquired (f2.sigil3).",
+   "color": "#e9c97b"
+  },
+  {
+   "id": "m030",
+   "trigger": "on_enter_room:f2.r07",
+   "style": "warning",
+   "text": "[Warning] Floor Guardian detected: The Proctor Eternal (Lv 58).",
+   "color": "#ff4f6d"
+  },
+  {
+   "id": "m031",
+   "trigger": "on_gate_locked:f2.r07",
+   "style": "window",
+   "text": "[System] The gate needs 3 sigil(s). Find them on this floor.",
+   "color": "#e9c97b"
+  },
+  {
+   "id": "m032",
+   "trigger": "on_boss_phase:f2.r07:2",
+   "style": "warning",
+   "text": "[Warning] The Proctor Eternal changes pattern: timer ring.",
+   "color": "#ff4f6d"
+  },
+  {
+   "id": "m033",
+   "trigger": "on_boss_phase:f2.r07:3",
+   "style": "warning",
+   "text": "[Warning] The Proctor Eternal changes pattern: wrong answers spawn adds.",
+   "color": "#ff4f6d"
+  },
+  {
+   "id": "m034",
+   "trigger": "on_clear:f2.r07",
+   "style": "levelup",
+   "text": "[System] Floor 2 cleared! The stair is open.",
+   "color": "#e9c97b"
+  },
+  {
+   "id": "m035",
+   "trigger": "on_discover:f2.r08",
+   "style": "window",
+   "text": "[System] Hidden area discovered: Examiner's Off-Map Room.",
+   "color": "#e9c97b"
+  },
+  {
+   "id": "m036",
+   "trigger": "on_discover:f2.r08",
+   "style": "watcher",
+   "text": "[The Watcher 'Lighthouse Who Blinks Twice' posts a bounty: find this room before the boss.]",
+   "color": "#7b8cff"
+  },
+  {
+   "id": "m037",
+   "trigger": "on_clear_any_trial:2",
+   "style": "watcher",
+   "text": "[The Watcher 'Lighthouse Who Blinks Twice' likes your style.]",
+   "color": "#7b8cff"
+  },
+  {
+   "id": "m038",
+   "trigger": "on_enter_floor:3",
+   "style": "scenario",
+   "text": "[Main Scenario 3 has arrived]\n< Scenario 3: Floor 3: The Spiral Depths >\nCategory: Main\nDifficulty: A\nClear conditions:\n  1. Collect 3 sigils\n  2. Defeat the guardian in Spiral Crown Room\nTime limit: 45 minutes\nReward: 500 Dive Credits, floor unlock\nFailure: Logged out to the lobby. Banked loot stays; unbanked loot is lost.",
+   "color": "#e9c97b"
+  },
+  {
+   "id": "m039",
+   "trigger": "on_enter_room:f3.r00",
+   "style": "window",
+   "text": "[System] Safe zone: Ivory Rest Plaza. Combat is disabled.",
+   "color": "#e9c97b"
+  },
+  {
+   "id": "m040",
+   "trigger": "on_enter_room:f3.r01",
+   "style": "window",
+   "text": "[System] Terminal found. Signature: unlock(nums).",
+   "color": "#e9c97b"
+  },
+  {
+   "id": "m041",
+   "trigger": "on_clear:f3.r01",
+   "style": "window",
+   "text": "[System] Access granted. Door unlocked.",
+   "color": "#e9c97b"
+  },
+  {
+   "id": "m042",
+   "trigger": "on_clear:f3.r02",
+   "style": "window",
+   "text": "[System] Sigil acquired (f3.sigil1).",
+   "color": "#e9c97b"
+  },
+  {
+   "id": "m043",
+   "trigger": "on_clear:f3.r04",
+   "style": "window",
+   "text": "[System] Sigil acquired (f3.sigil2).",
+   "color": "#e9c97b"
+  },
+  {
+   "id": "m044",
+   "trigger": "on_enter_room:f3.r06",
+   "style": "warning",
+   "text": "[Warning] Floor Guardian detected: The Proctor Eternal (Lv 59).",
+   "color": "#ff4f6d"
+  },
+  {
+   "id": "m045",
+   "trigger": "on_gate_locked:f3.r06",
+   "style": "window",
+   "text": "[System] The gate needs 3 sigil(s). Find them on this floor.",
+   "color": "#e9c97b"
+  },
+  {
+   "id": "m046",
+   "trigger": "on_boss_phase:f3.r06:2",
+   "style": "warning",
+   "text": "[Warning] The Proctor Eternal changes pattern: timer ring.",
+   "color": "#ff4f6d"
+  },
+  {
+   "id": "m047",
+   "trigger": "on_boss_phase:f3.r06:3",
+   "style": "warning",
+   "text": "[Warning] The Proctor Eternal changes pattern: wrong answers spawn adds.",
+   "color": "#ff4f6d"
+  },
+  {
+   "id": "m048",
+   "trigger": "on_clear:f3.r06",
+   "style": "levelup",
+   "text": "[System] Floor 3 cleared! The stair is open.",
+   "color": "#e9c97b"
+  },
+  {
+   "id": "m049",
+   "trigger": "on_discover:f3.r09",
+   "style": "window",
+   "text": "[System] Hidden area discovered: Spiral Glitch Pocket.",
+   "color": "#e9c97b"
+  },
+  {
+   "id": "m050",
+   "trigger": "on_discover:f3.r09",
+   "style": "watcher",
+   "text": "[The Watcher 'Lighthouse Who Blinks Twice' posts a bounty: clear this floor without a de-res.]",
+   "color": "#7b8cff"
+  },
+  {
+   "id": "m051",
+   "trigger": "on_clear:f3.r10",
+   "style": "window",
+   "text": "[System] Sigil acquired (f3.sigil3).",
+   "color": "#e9c97b"
+  },
+  {
+   "id": "m052",
+   "trigger": "on_clear_any_trial:3",
+   "style": "watcher",
+   "text": "[The Watcher 'Old Arcade Ghost' likes your style.]",
+   "color": "#7b8cff"
+  },
+  {
+   "id": "m053",
+   "trigger": "on_enter_floor:4",
+   "style": "scenario",
+   "text": "[Main Scenario 4 has arrived]\n< Scenario 4: Floor 4: The Ivory Commons >\nCategory: Main\nDifficulty: A\nClear conditions:\n  1. Collect 5 sigils\n  2. Defeat the guardian in Spiral Guardian Hall\nTime limit: 45 minutes\nReward: 500 Dive Credits, floor unlock\nFailure: Logged out to the lobby. Banked loot stays; unbanked loot is lost.",
+   "color": "#e9c97b"
+  },
+  {
+   "id": "m054",
+   "trigger": "on_enter_room:f4.r00",
+   "style": "window",
+   "text": "[System] Safe zone: Examiner's Lantern Square. Combat is disabled.",
+   "color": "#e9c97b"
+  },
+  {
+   "id": "m055",
+   "trigger": "on_clear:f4.r01",
+   "style": "window",
+   "text": "[System] Sigil acquired (f4.sigil1).",
+   "color": "#e9c97b"
+  },
+  {
+   "id": "m056",
+   "trigger": "on_clear:f4.r03",
+   "style": "window",
+   "text": "[System] Sigil acquired (f4.sigil2).",
+   "color": "#e9c97b"
+  },
+  {
+   "id": "m057",
+   "trigger": "on_clear:f4.r04",
+   "style": "window",
+   "text": "[System] Sigil acquired (f4.sigil3).",
+   "color": "#e9c97b"
+  },
+  {
+   "id": "m058",
+   "trigger": "on_clear:f4.r05",
+   "style": "window",
+   "text": "[System] Sigil acquired (f4.sigil4).",
+   "color": "#e9c97b"
+  },
+  {
+   "id": "m059",
+   "trigger": "on_enter_room:f4.r06",
+   "style": "window",
+   "text": "[System] Terminal found. Signature: unlock(signals).",
+   "color": "#e9c97b"
+  },
+  {
+   "id": "m060",
+   "trigger": "on_clear:f4.r06",
+   "style": "window",
+   "text": "[System] Access granted. Door unlocked.",
+   "color": "#e9c97b"
+  },
+  {
+   "id": "m061",
+   "trigger": "on_clear:f4.r07",
+   "style": "window",
+   "text": "[System] Sigil acquired (f4.sigil5).",
+   "color": "#e9c97b"
+  },
+  {
+   "id": "m062",
+   "trigger": "on_discover:f4.r08",
+   "style": "window",
+   "text": "[System] Hidden area discovered: Spiral Secret Nook.",
+   "color": "#e9c97b"
+  },
+  {
+   "id": "m063",
+   "trigger": "on_discover:f4.r08",
+   "style": "watcher",
+   "text": "[The Watcher 'Old Arcade Ghost' posts a bounty: clear this floor without a de-res.]",
+   "color": "#7b8cff"
+  },
+  {
+   "id": "m064",
+   "trigger": "on_enter_room:f4.r09",
+   "style": "warning",
+   "text": "[Warning] Floor Guardian detected: Stair-Serpent (Lv 60).",
+   "color": "#ff4f6d"
+  },
+  {
+   "id": "m065",
+   "trigger": "on_gate_locked:f4.r09",
+   "style": "window",
+   "text": "[System] The gate needs 5 sigil(s). Find them on this floor.",
+   "color": "#e9c97b"
+  },
+  {
+   "id": "m066",
+   "trigger": "on_boss_phase:f4.r09:2",
+   "style": "warning",
+   "text": "[Warning] Stair-Serpent changes pattern: climb as it moves.",
+   "color": "#ff4f6d"
+  },
+  {
+   "id": "m067",
+   "trigger": "on_boss_phase:f4.r09:3",
+   "style": "warning",
+   "text": "[Warning] Stair-Serpent changes pattern: tail slam shockwave.",
+   "color": "#ff4f6d"
+  },
+  {
+   "id": "m068",
+   "trigger": "on_boss_phase:f4.r09:4",
+   "style": "warning",
+   "text": "[Warning] Stair-Serpent changes pattern: coils around the stair.",
+   "color": "#ff4f6d"
+  },
+  {
+   "id": "m069",
+   "trigger": "on_clear:f4.r09",
+   "style": "levelup",
+   "text": "[System] Floor 4 cleared! The stair is open.",
+   "color": "#e9c97b"
+  },
+  {
+   "id": "m070",
+   "trigger": "on_clear_any_trial:4",
+   "style": "watcher",
+   "text": "[The Watcher 'Fan of Long Shots' likes your style.]",
+   "color": "#7b8cff"
+  },
+  {
+   "id": "m071",
+   "trigger": "on_world_clear",
+   "style": "levelup",
+   "text": "[System] Gate cleared: Spiral Floor. Rewards banked. Returning to the lobby.",
+   "color": "#e9c97b"
+  },
+  {
+   "id": "m072",
+   "trigger": "on_logout",
+   "style": "window",
+   "text": "[System] Logged out. Unbanked loot was left behind. See you next Dive.",
+   "color": "#e9c97b"
+  }
+ ],
+ "message_styles": {
+  "window": {
+   "frame": "single",
+   "sound": "ui_chime",
+   "panel": "glass"
+  },
+  "warning": {
+   "frame": "double",
+   "sound": "ui_alarm",
+   "panel": "red_glass"
+  },
+  "scenario": {
+   "frame": "bracket",
+   "sound": "ui_scenario",
+   "panel": "glass_tall"
+  },
+  "watcher": {
+   "frame": "chat",
+   "sound": "ui_whisper",
+   "panel": "chat_bubble"
+  },
+  "levelup": {
+   "frame": "burst",
+   "sound": "ui_levelup",
+   "panel": "gold_glass"
+  }
+ },
+ "cutscenes": {
+  "world_clear": [
+   {
+    "n": 1,
+    "shot": "wide_establishing",
+    "fx": [
+     "sparkle_bokeh"
+    ],
+    "caption": "The gate light fades to white.",
+    "sfx": null,
+    "hold_s": 1.41,
+    "scroll_px": 600,
+    "colors": [
+     "#e9c97b",
+     "#7b8cff"
+    ]
+   },
+   {
+    "n": 2,
+    "shot": "over_shoulder",
+    "fx": [
+     "glow_rim"
+    ],
+    "caption": "The party looks back at the cleared floor.",
+    "sfx": null,
+    "hold_s": 1.82,
+    "scroll_px": 720,
+    "colors": [
+     "#e9c97b",
+     "#7b8cff"
+    ]
+   },
+   {
+    "n": 3,
+    "shot": "chibi_beat",
+    "fx": [
+     "sweat_drop"
+    ],
+    "caption": "Someone checks the wrist clock. The last train!",
+    "sfx": "!!",
+    "hold_s": 1.73,
+    "scroll_px": 840,
+    "colors": [
+     "#e9c97b",
+     "#7b8cff"
+    ]
+   },
+   {
+    "n": 4,
+    "shot": "vertical_reveal_scroll",
+    "fx": [
+     "screen_tone"
+    ],
+    "caption": "Log-out. The arcade hum returns.",
+    "sfx": null,
+    "hold_s": 1.91,
+    "scroll_px": 960,
+    "colors": [
+     "#e9c97b",
+     "#7b8cff"
+    ]
+   }
+  ]
+ },
+ "stats": {
+  "rooms": 43,
+  "edges": 42,
+  "sigils": 17,
+  "code_locks": 4,
+  "hidden_rooms": 4
+ }
+}

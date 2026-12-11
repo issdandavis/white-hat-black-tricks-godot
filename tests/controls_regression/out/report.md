@@ -1,6 +1,6 @@
 # Controls regression: hbt_controls  —  **PASS**
 
-Godot 4.7.2-stable (official) · seed 1337 · 60 Hz physics · wall_s 17.2
+Godot 4.7.2-stable (official) · seed 1337 · 60 Hz physics · wall_s 23.9
 
 | Control | Result | Scenarios |
 |---|---|---|

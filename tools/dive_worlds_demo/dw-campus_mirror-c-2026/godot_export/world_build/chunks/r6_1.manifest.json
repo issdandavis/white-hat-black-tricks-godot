@@ -1,0 +1,85 @@
+{
+  "schema": "world_build/chunk_manifest/1",
+  "region": "r6_1",
+  "bounds": [
+    240.0,
+    40.0,
+    280.0,
+    80.0
+  ],
+  "ops_hash": "cdb65fb87d76be75eafb72e4a40f03977ae8c8872d6d682667b0fc63e8eb4e99",
+  "head_seq": 19,
+  "counts": {
+    "entities": 16,
+    "zones": 2,
+    "paths": 1,
+    "npcs": 0,
+    "npc_total": 0,
+    "multimeshes": 1,
+    "instanced": 10
+  },
+  "multimeshes": [
+    {
+      "node": "mm_builtin_crate",
+      "asset": "builtin:crate",
+      "count": 6,
+      "entity_ids": [
+        "dw.f2.r03.e01",
+        "dw.f2.r03.e04",
+        "dw.f2.r03.e05",
+        "dw.f2.r03.e06",
+        "dw.f2.r03.e07",
+        "dw.f2.r03.e08"
+      ],
+      "class": "default",
+      "visibility_range": [
+        0.0,
+        150.0,
+        20.0
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "path": "builtin:crate",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    },
+    {
+      "path": "builtin:planter",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    },
+    {
+      "path": "builtin:bench",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    },
+    {
+      "path": "builtin:lamp",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    },
+    {
+      "path": "builtin:table",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    }
+  ],
+  "scene": "res://world_build/chunks/r6_1.tscn"
+}

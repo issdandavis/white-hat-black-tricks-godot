@@ -1,0 +1,77 @@
+{
+  "schema": "world_build/chunk_manifest/1",
+  "region": "r8_1",
+  "bounds": [
+    320.0,
+    40.0,
+    360.0,
+    80.0
+  ],
+  "ops_hash": "ce2fd5548e2bdd09e1ec0c7c2d0e616a826570d2eacae585a7fea77b222d1f11",
+  "head_seq": 19,
+  "counts": {
+    "entities": 12,
+    "zones": 2,
+    "paths": 2,
+    "npcs": 3,
+    "npc_total": 8,
+    "multimeshes": 1,
+    "instanced": 6
+  },
+  "multimeshes": [
+    {
+      "node": "mm_builtin_crate",
+      "asset": "builtin:crate",
+      "count": 6,
+      "entity_ids": [
+        "dw.f2.r06.e06",
+        "dw.f2.r06.e08",
+        "dw.f2.r06.e09",
+        "dw.f2.r06.e10",
+        "dw.f2.r06.e11",
+        "dw.f2.r06.e12"
+      ],
+      "class": "default",
+      "visibility_range": [
+        0.0,
+        150.0,
+        20.0
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "path": "builtin:ledge",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    },
+    {
+      "path": "builtin:rail",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    },
+    {
+      "path": "builtin:crate",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    },
+    {
+      "path": "builtin:build_platform",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    }
+  ],
+  "scene": "res://world_build/chunks/r8_1.tscn"
+}

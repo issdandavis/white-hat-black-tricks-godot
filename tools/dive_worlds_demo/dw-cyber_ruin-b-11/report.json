@@ -1,0 +1,41 @@
+{
+ "command": "demo",
+ "files": [
+  "/workspace/college-hacker-game/tools/dive_worlds_demo/dw-cyber_ruin-b-11/world.json",
+  "/workspace/college-hacker-game/tools/dive_worlds_demo/dw-cyber_ruin-b-11/maps/floor_1.png",
+  "/workspace/college-hacker-game/tools/dive_worlds_demo/dw-cyber_ruin-b-11/maps/floor_2.png",
+  "/workspace/college-hacker-game/tools/dive_worlds_demo/dw-cyber_ruin-b-11/maps/floor_3.png",
+  "/workspace/college-hacker-game/tools/dive_worlds_demo/dw-cyber_ruin-b-11/maps/world_card.png"
+ ],
+ "flavor": null,
+ "ok": true,
+ "schema": "dive_worlds/report/1",
+ "validation": {
+  "errors": 0,
+  "issues": [],
+  "warnings": 0
+ },
+ "world": {
+  "floors": 3,
+  "gate_code": null,
+  "id": "dw-cyber_ruin-b-11",
+  "name": "Ironbloom Yard",
+  "overflow": {
+   "after_days": 5,
+   "event": "If the gate stays uncleared, harmless glitch mobs leak into this real-world spot as an AR mini-event. Clear them with the phone scan tool; nobody gets hurt.",
+   "leak_site": "Harbor State quad"
+  },
+  "rank": "B",
+  "red_gate": null,
+  "seed": 11,
+  "stats": {
+   "code_locks": 3,
+   "edges": 26,
+   "hidden_rooms": 3,
+   "rooms": 26,
+   "sigils": 10
+  },
+  "theme": "cyber_ruin"
+ },
+ "world_build": null
+}

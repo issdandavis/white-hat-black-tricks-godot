@@ -1,0 +1,1597 @@
+{
+ "kit": "Graphy 2 World Graphics Kit",
+ "version": "pa_scale_proposal_A_2026-12-11",
+ "license": "original",
+ "units": "metres, +x east, +z south, +y up (same as heightmap_meta.json / features.json)",
+ "query": {
+  "algorithm": [
+   "For each district: local = rotate((x,z) - centre_xz, -rot_deg); r = length(local / radii_xz).",
+   "Signed edge distance in metres d = (r - 1) * |local| / r  (d = -min(radii) at the exact centre; <0 inside).",
+   "Raw weight w = priority * smoothstep(0, 1, clamp(0.5 - d / blend_m, 0, 1))   (0.5 on the ellipse edge, 1 at blend_m/2 inside, 0 at blend_m/2 outside).",
+   "Fallback weight w0 = max(0, 1 - sum(w)); normalise all weights by (w0 + sum(w)).",
+   "Dominant district = argmax weight (fallback 'valley_floor' wins if nothing else is > its weight)."
+  ],
+  "gdscript": "WKDistrictMap.load_default().query(x, z) -> {id, name, weight, weights{id:w}, district{...}}; .district_at(x, z) -> id",
+  "python": "tools/district_query.py: query(x, z) -> (dominant_id, {id: weight})",
+  "blend_atmosphere": "Overrides are relative to the active WorldLighting mood: colours are hue-shifted toward *_tint at *_amount (keeping the mood's luminance), numbers are multiplied (*_mul). Mixed by weight; the fallback contributes identity."
+ },
+ "fallback": {
+  "id": "valley_floor",
+  "index": 0,
+  "name": "Valley floor (between districts)",
+  "atmosphere": {
+   "fog_tint": "#FFFFFF",
+   "fog_tint_amount": 0.0,
+   "fog_density_mul": 1.0,
+   "fog_end_mul": 1.0,
+   "ambient_tint": "#FFFFFF",
+   "ambient_tint_amount": 0.0,
+   "ambient_energy_mul": 1.0,
+   "saturation_mul": 1.0,
+   "contrast_mul": 1.0,
+   "grade_tint": "#FFFFFF",
+   "grade_tint_amount": 0.0,
+   "glow_mul": 1.0
+  },
+  "lamps": {
+   "color": "#FF9A3C",
+   "kelvin": 2000,
+   "type": "high-pressure sodium",
+   "energy": 5.0,
+   "range_m": 26
+  },
+  "ground_tags": [
+   "forest_duff"
+  ],
+  "foliage_tags": [
+   "douglas_fir"
+  ],
+  "foliage": {
+   "tree_density_mul": 1.0,
+   "fern_density_mul": 1.0,
+   "alder_bias": 0.0
+  }
+ },
+ "districts": [
+  {
+   "id": "campus_hill",
+   "index": 1,
+   "name": "Harbor State Campus Hill",
+   "shape": {
+    "type": "ellipse",
+    "centre_xz": [
+     690,
+     120
+    ],
+    "radii_xz": [
+     250,
+     330
+    ],
+    "rot_deg": 0
+   },
+   "blend_m": 110,
+   "priority": 1.0,
+   "style": "Collegiate: warm brick + sandstone ashlar, crisp paths, crimson/gold banners (our 'neokitsch warmth', no wealth message)",
+   "atmosphere": {
+    "fog_tint": "#F2E2C6",
+    "fog_tint_amount": 0.35,
+    "fog_density_mul": 0.75,
+    "fog_end_mul": 1.15,
+    "ambient_tint": "#FFE3C0",
+    "ambient_tint_amount": 0.22,
+    "ambient_energy_mul": 1.05,
+    "saturation_mul": 1.08,
+    "contrast_mul": 1.03,
+    "grade_tint": "#FFF0DC",
+    "grade_tint_amount": 0.5,
+    "glow_mul": 1.0,
+    "sun_tint": "#FFE6C8",
+    "sun_tint_amount": 0.15
+   },
+   "lamps": {
+    "color": "#FFD9A8",
+    "kelvin": 3000,
+    "type": "warm-white LED banner lantern",
+    "energy": 2.6,
+    "range_m": 14
+   },
+   "ground_tags": [
+    "mown_lawn",
+    "sandstone_paths",
+    "clean_gravel"
+   ],
+   "ground_channel": "G",
+   "foliage_tags": [
+    "specimen_trees",
+    "open_lawn",
+    "alder_groves"
+   ],
+   "foliage": {
+    "tree_density_mul": 0.3,
+    "fern_density_mul": 0.25,
+    "alder_bias": 0.55
+   },
+   "landmarks": [
+    {
+     "id": "bell_tower",
+     "kind": "bell_tower",
+     "xz": [
+      762,
+      110
+     ],
+     "height_m": 34,
+     "role": "weenie at the end of the banner-post path; compass east, visible from Main St"
+    }
+   ],
+   "thresholds": [
+    {
+     "kind": "elevation_step",
+     "xz": [
+      575,
+      110
+     ],
+     "note": "the bench step (~40 m) up from the Main St apron; banner-post path climbs it"
+    }
+   ],
+   "buildings": [
+    {
+     "xz": [
+      708,
+      153
+     ],
+     "size": [
+      34,
+      14,
+      22
+     ],
+     "mat": "brick"
+    },
+    {
+     "xz": [
+      708,
+      67
+     ],
+     "size": [
+      34,
+      14,
+      22
+     ],
+     "mat": "brick"
+    },
+    {
+     "xz": [
+      806,
+      40
+     ],
+     "size": [
+      28,
+      13,
+      20
+     ],
+     "mat": "sandstone"
+    },
+    {
+     "xz": [
+      812,
+      182
+     ],
+     "size": [
+      24,
+      16,
+      30
+     ],
+     "mat": "sandstone"
+    },
+    {
+     "xz": [
+      720,
+      -20
+     ],
+     "size": [
+      40,
+      14,
+      18
+     ],
+     "mat": "brick"
+    },
+    {
+     "xz": [
+      730,
+      240
+     ],
+     "size": [
+      36,
+      12,
+      20
+     ],
+     "mat": "brick"
+    }
+   ],
+   "climbables": [
+    {
+     "xz": [
+      756.4,
+      110
+     ],
+     "y_offsets": [
+      1.4
+     ],
+     "note": "bell tower door step (future climb route)"
+    }
+   ],
+   "props": [
+    {
+     "prop": "campus_banner_post",
+     "xz": [
+      560,
+      104
+     ],
+     "rot_y": 90.0
+    },
+    {
+     "prop": "campus_banner_post",
+     "xz": [
+      560,
+      116
+     ],
+     "rot_y": -90.0
+    },
+    {
+     "prop": "campus_banner_post",
+     "xz": [
+      582,
+      104
+     ],
+     "rot_y": 90.0
+    },
+    {
+     "prop": "campus_banner_post",
+     "xz": [
+      582,
+      116
+     ],
+     "rot_y": -90.0
+    },
+    {
+     "prop": "campus_banner_post",
+     "xz": [
+      604,
+      104
+     ],
+     "rot_y": 90.0
+    },
+    {
+     "prop": "campus_banner_post",
+     "xz": [
+      604,
+      116
+     ],
+     "rot_y": -90.0
+    },
+    {
+     "prop": "campus_banner_post",
+     "xz": [
+      626,
+      104
+     ],
+     "rot_y": 90.0
+    },
+    {
+     "prop": "campus_banner_post",
+     "xz": [
+      626,
+      116
+     ],
+     "rot_y": -90.0
+    },
+    {
+     "prop": "campus_banner_post",
+     "xz": [
+      648,
+      104
+     ],
+     "rot_y": 90.0
+    },
+    {
+     "prop": "campus_banner_post",
+     "xz": [
+      648,
+      116
+     ],
+     "rot_y": -90.0
+    },
+    {
+     "prop": "campus_banner_post",
+     "xz": [
+      670,
+      104
+     ],
+     "rot_y": 90.0
+    },
+    {
+     "prop": "campus_banner_post",
+     "xz": [
+      670,
+      116
+     ],
+     "rot_y": -90.0
+    },
+    {
+     "prop": "campus_banner_post",
+     "xz": [
+      692,
+      104
+     ],
+     "rot_y": 90.0
+    },
+    {
+     "prop": "campus_banner_post",
+     "xz": [
+      692,
+      116
+     ],
+     "rot_y": -90.0
+    },
+    {
+     "prop": "campus_banner_post",
+     "xz": [
+      714,
+      104
+     ],
+     "rot_y": 90.0
+    },
+    {
+     "prop": "campus_banner_post",
+     "xz": [
+      714,
+      116
+     ],
+     "rot_y": -90.0
+    },
+    {
+     "prop": "campus_banner_post",
+     "xz": [
+      736,
+      104
+     ],
+     "rot_y": 90.0
+    },
+    {
+     "prop": "campus_banner_post",
+     "xz": [
+      736,
+      116
+     ],
+     "rot_y": -90.0
+    }
+   ]
+  },
+  {
+   "id": "main_st",
+   "index": 2,
+   "name": "Harbor End Front Street (downtown)",
+   "shape": {
+    "type": "ellipse",
+    "centre_xz": [
+     60,
+     40
+    ],
+    "radii_xz": [
+     240,
+     190
+    ],
+    "rot_deg": 0
+   },
+   "blend_m": 80,
+   "priority": 1.0,
+   "style": "Main Street (kitsch-lite): dense shopfronts, lit windows, signage, PNW college downtown",
+   "atmosphere": {
+    "fog_tint": "#E8D2B8",
+    "fog_tint_amount": 0.15,
+    "fog_density_mul": 1.0,
+    "fog_end_mul": 1.0,
+    "ambient_tint": "#FFD8B0",
+    "ambient_tint_amount": 0.12,
+    "ambient_energy_mul": 1.0,
+    "saturation_mul": 1.04,
+    "contrast_mul": 1.02,
+    "grade_tint": "#FFEBD6",
+    "grade_tint_amount": 0.3,
+    "glow_mul": 1.0
+   },
+   "lamps": {
+    "color": "#FF9A3C",
+    "kelvin": 2000,
+    "type": "high-pressure sodium cobra-head",
+    "energy": 5.0,
+    "range_m": 26
+   },
+   "ground_tags": [
+    "asphalt",
+    "town_gravel",
+    "curb_concrete"
+   ],
+   "ground_channel": null,
+   "foliage_tags": [
+    "street_edge_firs",
+    "dense_forest_edge_band"
+   ],
+   "foliage": {
+    "tree_density_mul": 0.7,
+    "fern_density_mul": 0.6,
+    "alder_bias": 0.0
+   },
+   "landmarks": [
+    {
+     "id": "marquee_blade",
+     "kind": "marquee_blade",
+     "xz": [
+      55,
+      124
+     ],
+     "height_m": 20,
+     "role": "lit vertical kitsch sign between the south-row shopfronts, facing the road; town 'you are here'"
+    }
+   ],
+   "thresholds": [
+    {
+     "kind": "foliage_wall",
+     "xz": [
+      -150,
+      120
+     ],
+     "note": "dense 10-15 m forest edge band to the woods"
+    },
+    {
+     "kind": "underpass",
+     "xz": [
+      -60,
+      -175
+     ],
+     "note": "road gantry over the road marks the step to the flats"
+    }
+   ],
+   "buildings": [],
+   "props": [],
+   "_old_name": "Harbor End Main St"
+  },
+  {
+   "id": "industrial_flats",
+   "index": 3,
+   "name": "Hookbase Mill & Port Flats",
+   "shape": {
+    "type": "ellipse",
+    "centre_xz": [
+     -560,
+     -340
+    ],
+    "radii_xz": [
+     190,
+     140
+    ],
+    "rot_deg": 0
+   },
+   "blend_m": 110,
+   "priority": 1.0,
+   "style": "Utility (entropism): corrugated steel, patched paint, gravel yards, rail spur; function over style",
+   "atmosphere": {
+    "fog_tint": "#B8C8C0",
+    "fog_tint_amount": 0.45,
+    "fog_density_mul": 1.35,
+    "fog_end_mul": 0.75,
+    "ambient_tint": "#C8DDE0",
+    "ambient_tint_amount": 0.3,
+    "ambient_energy_mul": 0.95,
+    "saturation_mul": 0.8,
+    "contrast_mul": 1.06,
+    "grade_tint": "#E2F0EA",
+    "grade_tint_amount": 0.55,
+    "glow_mul": 1.1,
+    "sun_tint": "#E8F4F0",
+    "sun_tint_amount": 0.12
+   },
+   "lamps": {
+    "color": "#D9F2E6",
+    "kelvin": 4200,
+    "type": "clear mercury-vapour / metal-halide work light (greenish white)",
+    "energy": 7.0,
+    "range_m": 24
+   },
+   "ground_tags": [
+    "compacted_gravel",
+    "worn_asphalt",
+    "oil_stains",
+    "rail_ballast"
+   ],
+   "ground_channel": "R",
+   "foliage_tags": [
+    "sparse_scrub",
+    "creekside_alders"
+   ],
+   "foliage": {
+    "tree_density_mul": 0.05,
+    "fern_density_mul": 0.2,
+    "alder_bias": 0.8
+   },
+   "landmarks": [
+    {
+     "id": "water_tower",
+     "kind": "water_tower",
+     "xz": [
+      -540,
+      -340
+     ],
+     "height_m": 32,
+     "role": "compass north, red beacon at night"
+    }
+   ],
+   "thresholds": [
+    {
+     "kind": "rail_spur_edge",
+     "xz": [
+      -646,
+      -340
+     ],
+     "note": "rail spur along x=-46 z -660..-240 (Lynch edge)"
+    },
+    {
+     "kind": "underpass",
+     "xz": [
+      -660,
+      -85
+     ],
+     "note": "road gantry from Main St"
+    }
+   ],
+   "rail_spur": {
+    "x": -46,
+    "z0": -660,
+    "z1": -240
+   },
+   "gantry": {
+    "xz": [
+     -60,
+     -175
+    ],
+    "span_x": [
+     -80,
+     -40
+    ],
+    "height_m": 6.5,
+    "text": "FLATS  /  WETLAND"
+   },
+   "climbables": [
+    {
+     "xz": [
+      -535.4,
+      -334.9
+     ],
+     "y_offsets": [
+      1.5,
+      11.0,
+      21.0
+     ],
+     "note": "water tower ladder"
+    }
+   ],
+   "buildings": [
+    {
+     "xz": [
+      -580,
+      -303
+     ],
+     "size": [
+      44,
+      10,
+      20
+     ],
+     "mat": "corrugated"
+    },
+    {
+     "xz": [
+      -522,
+      -382
+     ],
+     "size": [
+      36,
+      9,
+      18
+     ],
+     "mat": "corrugated"
+    },
+    {
+     "xz": [
+      -602,
+      -382
+     ],
+     "size": [
+      26,
+      8,
+      16
+     ],
+     "mat": "corrugated"
+    },
+    {
+     "xz": [
+      -500,
+      -290
+     ],
+     "size": [
+      24,
+      7,
+      14
+     ],
+     "mat": "concrete"
+    },
+    {
+     "xz": [
+      -570,
+      -450
+     ],
+     "size": [
+      46,
+      11,
+      22
+     ],
+     "mat": "corrugated"
+    },
+    {
+     "xz": [
+      -470,
+      -340
+     ],
+     "size": [
+      30,
+      8,
+      40
+     ],
+     "mat": "corrugated"
+    }
+   ],
+   "props": [
+    {
+     "prop": "industrial_utility_shed",
+     "xz": [
+      -624,
+      -270
+     ],
+     "rot_y": 90
+    },
+    {
+     "prop": "industrial_utility_shed",
+     "xz": [
+      -622,
+      -342
+     ],
+     "rot_y": 90
+    },
+    {
+     "prop": "industrial_utility_shed",
+     "xz": [
+      -508,
+      -340
+     ],
+     "rot_y": -90
+    },
+    {
+     "prop": "industrial_utility_shed",
+     "xz": [
+      -578,
+      -342
+     ],
+     "rot_y": 90
+    },
+    {
+     "prop": "industrial_utility_shed",
+     "xz": [
+      -490,
+      -415
+     ],
+     "rot_y": 180
+    },
+    {
+     "prop": "industrial_utility_shed",
+     "xz": [
+      -622,
+      -425
+     ],
+     "rot_y": 90
+    }
+   ],
+   "_old_name": "Creek & Industrial Flats",
+   "_moved_by_xz": [
+    -600,
+    90
+   ]
+  },
+  {
+   "id": "wooded_gully",
+   "index": 4,
+   "name": "Hollow Creek Ravine (wet-side trails)",
+   "shape": {
+    "type": "ellipse",
+    "centre_xz": [
+     -330,
+     330
+    ],
+    "radii_xz": [
+     230,
+     330
+    ],
+    "rot_deg": -15
+   },
+   "blend_m": 120,
+   "priority": 1.0,
+   "style": "Wild: no architecture; blue-green canopy, dappled sun, cool mist, packed dirt, mossy boulders",
+   "atmosphere": {
+    "fog_tint": "#9FC4BC",
+    "fog_tint_amount": 0.4,
+    "fog_density_mul": 1.2,
+    "fog_end_mul": 0.85,
+    "ambient_tint": "#B8E0D0",
+    "ambient_tint_amount": 0.3,
+    "ambient_energy_mul": 0.92,
+    "saturation_mul": 1.02,
+    "contrast_mul": 1.03,
+    "grade_tint": "#E0F4EA",
+    "grade_tint_amount": 0.5,
+    "glow_mul": 1.0,
+    "sun_tint": "#EEFFE4",
+    "sun_tint_amount": 0.1
+   },
+   "lamps": null,
+   "ground_tags": [
+    "forest_duff",
+    "packed_trail_dirt",
+    "mossy_rock"
+   ],
+   "ground_channel": null,
+   "foliage_tags": [
+    "douglas_fir",
+    "sword_fern",
+    "riparian_alder",
+    "mossy_boulders"
+   ],
+   "foliage": {
+    "tree_density_mul": 1.2,
+    "fern_density_mul": 1.25,
+    "alder_bias": 0.0
+   },
+   "landmarks": [],
+   "landmark_note": "deliberately none (Disney Adventureland rule): mystery; orientation comes from the ridge cairn glimpsed uphill",
+   "thresholds": [
+    {
+     "kind": "bridge",
+     "xz": [
+      -176.68,
+      123.82
+     ],
+     "note": "creek footbridge from town"
+    },
+    {
+     "kind": "trailhead",
+     "xz": [
+      -40.94,
+      160.66
+     ],
+     "note": "trailhead sign"
+    }
+   ],
+   "buildings": [],
+   "props": [],
+   "_old_name": "Wet-Side Wooded Trails & Gully"
+  },
+  {
+   "id": "wetland_basin",
+   "index": 5,
+   "name": "River-Mouth Marsh (outside the spit)",
+   "shape": {
+    "type": "ellipse",
+    "centre_xz": [
+     -430,
+     -800
+    ],
+    "radii_xz": [
+     320,
+     235
+    ],
+    "rot_deg": 0
+   },
+   "blend_m": 130,
+   "priority": 1.0,
+   "style": "Wet vernacular: weathered cedar boardwalk, reeds and cattails, alder snags",
+   "atmosphere": {
+    "fog_tint": "#8FC9C2",
+    "fog_tint_amount": 0.6,
+    "fog_density_mul": 1.6,
+    "fog_end_mul": 0.55,
+    "ambient_tint": "#A8E6DC",
+    "ambient_tint_amount": 0.35,
+    "ambient_energy_mul": 0.95,
+    "saturation_mul": 0.92,
+    "contrast_mul": 1.0,
+    "grade_tint": "#DCF6F0",
+    "grade_tint_amount": 0.6,
+    "glow_mul": 1.0,
+    "sun_tint": "#E4FFF6",
+    "sun_tint_amount": 0.12
+   },
+   "mood_overrides": {
+    "SODIUM_NIGHT": {
+     "fog_density_mul": 1.3,
+     "fog_end_mul": 0.7
+    }
+   },
+   "lamps": null,
+   "ground_tags": [
+    "wetland_mud",
+    "standing_water",
+    "reed_beds"
+   ],
+   "ground_channel": "B",
+   "foliage_tags": [
+    "riparian_alder",
+    "reeds",
+    "skunk_cabbage_ferns"
+   ],
+   "foliage": {
+    "tree_density_mul": 0.5,
+    "fern_density_mul": 1.0,
+    "alder_bias": 0.9
+   },
+   "landmarks": [
+    {
+     "id": "heron_blind",
+     "kind": "heron_blind",
+     "xz": [
+      -342,
+      -753
+     ],
+     "height_m": 6,
+     "role": "end of the boardwalk"
+    }
+   ],
+   "thresholds": [
+    {
+     "kind": "boardwalk_start",
+     "xz": [
+      -226.0,
+      -636.0
+     ],
+     "note": "gravel ends, boardwalk begins"
+    }
+   ],
+   "climbables": [
+    {
+     "xz": [
+      -342,
+      -750.9
+     ],
+     "y_offsets": [
+      1.2,
+      4.2
+     ],
+     "note": "heron blind ladder"
+    }
+   ],
+   "buildings": [],
+   "props": [
+    {
+     "prop": "wetland_boardwalk_reeds",
+     "xz": [
+      -227.41,
+      -637.41
+     ],
+     "rot_y": -135.0,
+     "snap": "max_ground"
+    },
+    {
+     "prop": "wetland_boardwalk_reeds",
+     "xz": [
+      -230.24,
+      -640.24
+     ],
+     "rot_y": -135.0,
+     "snap": "max_ground"
+    },
+    {
+     "prop": "wetland_boardwalk_reeds",
+     "xz": [
+      -233.07,
+      -643.07
+     ],
+     "rot_y": -135.0,
+     "snap": "max_ground"
+    },
+    {
+     "prop": "wetland_boardwalk_reeds",
+     "xz": [
+      -235.9,
+      -645.9
+     ],
+     "rot_y": -135.0,
+     "snap": "max_ground"
+    },
+    {
+     "prop": "wetland_boardwalk_reeds",
+     "xz": [
+      -238.73,
+      -648.73
+     ],
+     "rot_y": -135.0,
+     "snap": "max_ground"
+    },
+    {
+     "prop": "wetland_boardwalk_reeds",
+     "xz": [
+      -241.56,
+      -651.56
+     ],
+     "rot_y": -135.0,
+     "snap": "max_ground"
+    },
+    {
+     "prop": "wetland_boardwalk_reeds",
+     "xz": [
+      -244.38,
+      -654.38
+     ],
+     "rot_y": -135.0,
+     "snap": "max_ground"
+    },
+    {
+     "prop": "wetland_boardwalk_reeds",
+     "xz": [
+      -247.21,
+      -657.21
+     ],
+     "rot_y": -135.0,
+     "snap": "max_ground"
+    },
+    {
+     "prop": "wetland_boardwalk_reeds",
+     "xz": [
+      -250.04,
+      -660.04
+     ],
+     "rot_y": -135.0,
+     "snap": "max_ground"
+    },
+    {
+     "prop": "wetland_boardwalk_reeds",
+     "xz": [
+      -252.87,
+      -662.87
+     ],
+     "rot_y": -135.0,
+     "snap": "max_ground"
+    },
+    {
+     "prop": "wetland_boardwalk_reeds",
+     "xz": [
+      -255.7,
+      -665.7
+     ],
+     "rot_y": -135.0,
+     "snap": "max_ground"
+    },
+    {
+     "prop": "wetland_boardwalk_reeds",
+     "xz": [
+      -258.53,
+      -668.53
+     ],
+     "rot_y": -135.0,
+     "snap": "max_ground"
+    },
+    {
+     "prop": "wetland_boardwalk_reeds",
+     "xz": [
+      -261.36,
+      -671.36
+     ],
+     "rot_y": -135.0,
+     "snap": "max_ground"
+    },
+    {
+     "prop": "wetland_boardwalk_reeds",
+     "xz": [
+      -264.18,
+      -674.18
+     ],
+     "rot_y": -135.0,
+     "snap": "max_ground"
+    },
+    {
+     "prop": "wetland_boardwalk_reeds",
+     "xz": [
+      -267.01,
+      -677.01
+     ],
+     "rot_y": -135.0,
+     "snap": "max_ground"
+    },
+    {
+     "prop": "wetland_boardwalk_reeds",
+     "xz": [
+      -269.84,
+      -679.84
+     ],
+     "rot_y": -135.0,
+     "snap": "max_ground"
+    },
+    {
+     "prop": "wetland_boardwalk_reeds",
+     "xz": [
+      -272.67,
+      -682.67
+     ],
+     "rot_y": -135.0,
+     "snap": "max_ground"
+    },
+    {
+     "prop": "wetland_boardwalk_reeds",
+     "xz": [
+      -275.5,
+      -685.5
+     ],
+     "rot_y": -135.0,
+     "snap": "max_ground"
+    },
+    {
+     "prop": "wetland_boardwalk_reeds",
+     "xz": [
+      -278.33,
+      -688.33
+     ],
+     "rot_y": -135.0,
+     "snap": "max_ground"
+    },
+    {
+     "prop": "wetland_boardwalk_reeds",
+     "xz": [
+      -281.15,
+      -691.15
+     ],
+     "rot_y": -135.0,
+     "snap": "max_ground"
+    },
+    {
+     "prop": "wetland_boardwalk_reeds",
+     "xz": [
+      -283.98,
+      -693.98
+     ],
+     "rot_y": -135.0,
+     "snap": "max_ground"
+    },
+    {
+     "prop": "wetland_boardwalk_reeds",
+     "xz": [
+      -286.81,
+      -696.81
+     ],
+     "rot_y": -135.0,
+     "snap": "max_ground"
+    },
+    {
+     "prop": "wetland_boardwalk_reeds",
+     "xz": [
+      -289.64,
+      -699.64
+     ],
+     "rot_y": -135.0,
+     "snap": "max_ground"
+    },
+    {
+     "prop": "wetland_boardwalk_reeds",
+     "xz": [
+      -292.47,
+      -702.47
+     ],
+     "rot_y": -135.0,
+     "snap": "max_ground"
+    },
+    {
+     "prop": "wetland_boardwalk_reeds",
+     "xz": [
+      -295.3,
+      -705.3
+     ],
+     "rot_y": -135.0,
+     "snap": "max_ground"
+    },
+    {
+     "prop": "wetland_boardwalk_reeds",
+     "xz": [
+      -298.12,
+      -708.12
+     ],
+     "rot_y": -135.0,
+     "snap": "max_ground"
+    },
+    {
+     "prop": "wetland_boardwalk_reeds",
+     "xz": [
+      -300.95,
+      -710.95
+     ],
+     "rot_y": -135.0,
+     "snap": "max_ground"
+    },
+    {
+     "prop": "wetland_boardwalk_reeds",
+     "xz": [
+      -303.78,
+      -713.78
+     ],
+     "rot_y": -135.0,
+     "snap": "max_ground"
+    },
+    {
+     "prop": "wetland_boardwalk_reeds",
+     "xz": [
+      -306.61,
+      -716.61
+     ],
+     "rot_y": -135.0,
+     "snap": "max_ground"
+    },
+    {
+     "prop": "wetland_boardwalk_reeds",
+     "xz": [
+      -309.44,
+      -719.44
+     ],
+     "rot_y": -135.0,
+     "snap": "max_ground"
+    },
+    {
+     "prop": "wetland_boardwalk_reeds",
+     "xz": [
+      -312.27,
+      -722.27
+     ],
+     "rot_y": -135.0,
+     "snap": "max_ground"
+    },
+    {
+     "prop": "wetland_boardwalk_reeds",
+     "xz": [
+      -315.1,
+      -725.1
+     ],
+     "rot_y": -135.0,
+     "snap": "max_ground"
+    },
+    {
+     "prop": "wetland_boardwalk_reeds",
+     "xz": [
+      -317.92,
+      -727.92
+     ],
+     "rot_y": -135.0,
+     "snap": "max_ground"
+    },
+    {
+     "prop": "wetland_boardwalk_reeds",
+     "xz": [
+      -320.75,
+      -730.75
+     ],
+     "rot_y": -135.0,
+     "snap": "max_ground"
+    },
+    {
+     "prop": "wetland_boardwalk_reeds",
+     "xz": [
+      -323.58,
+      -733.58
+     ],
+     "rot_y": -135.0,
+     "snap": "max_ground"
+    },
+    {
+     "prop": "wetland_boardwalk_reeds",
+     "xz": [
+      -326.41,
+      -736.41
+     ],
+     "rot_y": -135.0,
+     "snap": "max_ground"
+    },
+    {
+     "prop": "wetland_boardwalk_reeds",
+     "xz": [
+      -329.24,
+      -739.24
+     ],
+     "rot_y": -135.0,
+     "snap": "max_ground"
+    },
+    {
+     "prop": "wetland_boardwalk_reeds",
+     "xz": [
+      -332.07,
+      -742.07
+     ],
+     "rot_y": -135.0,
+     "snap": "max_ground"
+    }
+   ],
+   "_old_name": "Wetland / Swamp Basin"
+  },
+  {
+   "id": "high_ridge",
+   "index": 6,
+   "name": "Gale Ridge / Aethermoor Threshold",
+   "shape": {
+    "type": "ellipse",
+    "centre_xz": [
+     -414.0,
+     802.0
+    ],
+    "radii_xz": [
+     190,
+     160
+    ],
+    "rot_deg": 0
+   },
+   "blend_m": 120,
+   "priority": 1.2,
+   "style": "Threshold: lichen granite + aged brass, teal rune inlay; violet/gold/teal shift (hint of Aethermoor)",
+   "atmosphere": {
+    "fog_tint": "#B9A6D6",
+    "fog_tint_amount": 0.45,
+    "fog_density_mul": 0.7,
+    "fog_end_mul": 1.25,
+    "ambient_tint": "#9FE0D6",
+    "ambient_tint_amount": 0.25,
+    "ambient_energy_mul": 1.05,
+    "saturation_mul": 1.12,
+    "contrast_mul": 1.05,
+    "grade_tint": "#FFE6C0",
+    "grade_tint_amount": 0.45,
+    "glow_mul": 1.2,
+    "sun_tint": "#FFD9A0",
+    "sun_tint_amount": 0.25
+   },
+   "lamps": {
+    "color": "#FFC870",
+    "kelvin": 2400,
+    "type": "brass oil-style lantern (gold)",
+    "energy": 3.5,
+    "range_m": 16
+   },
+   "ground_tags": [
+    "granite_scree",
+    "heather",
+    "mossy_rock"
+   ],
+   "ground_channel": "A",
+   "foliage_tags": [
+    "wind_thinned_firs",
+    "low_ferns"
+   ],
+   "foliage": {
+    "tree_density_mul": 0.75,
+    "fern_density_mul": 0.7,
+    "alder_bias": 0.0
+   },
+   "landmarks": [
+    {
+     "id": "lantern_cairn",
+     "kind": "prop:ridge_lantern_cairn",
+     "xz": [
+      -410.83,
+      796.91
+     ],
+     "height_m": 2.15,
+     "role": "glows gold at night; seen from town as a point of light"
+    }
+   ],
+   "thresholds": [
+    {
+     "kind": "switchback_crest",
+     "xz": [
+      -380,
+      700
+     ],
+     "note": "last switchbacks; fog thins, colour shifts"
+    }
+   ],
+   "climbables": [
+    {
+     "xz": [
+      -410.83,
+      796.91
+     ],
+     "y_offsets": [
+      2.5
+     ],
+     "note": "cairn top"
+    }
+   ],
+   "buildings": [],
+   "props": [
+    {
+     "prop": "ridge_lantern_cairn",
+     "xz": [
+      -410.83,
+      796.91
+     ],
+     "rot_y": -31.88,
+     "scale": 1.0
+    }
+   ],
+   "_old_name": "High Ridge / Aethermoor Threshold"
+  },
+  {
+   "id": "harbor_front",
+   "name": "Harbor End Waterfront (pier, ferry, promenade)",
+   "shape": {
+    "type": "ellipse",
+    "centre_xz": [
+     60,
+     -160
+    ],
+    "radii_xz": [
+     330,
+     110
+    ],
+    "rot_deg": 0
+   },
+   "blend_m": 80,
+   "priority": 1.0,
+   "style": "Seawall promenade, Lantern Pier on pilings with the Gull Tower, ferry ramp, salt-stained timber + galvanised rail. Borrowed from PA's City Pier/Coho waterfront, ours.",
+   "atmosphere": {
+    "fog_tint": "#D6E2EA",
+    "fog_tint_amount": 0.4,
+    "fog_density_mul": 1.25,
+    "fog_end_mul": 0.9,
+    "ambient_tint": "#DCE8F0",
+    "ambient_tint_amount": 0.18,
+    "ambient_energy_mul": 1.0,
+    "saturation_mul": 0.95,
+    "contrast_mul": 1.0,
+    "grade_tint": "#EEF4F8",
+    "grade_tint_amount": 0.35,
+    "glow_mul": 1.1,
+    "sun_tint": "#FFE9CF",
+    "sun_tint_amount": 0.12,
+    "_note": "salt haze: cooler, foggier than Front St; golden hour hits the water hard (glow_mul)"
+   },
+   "lamps": {
+    "color": "#FFE2B8",
+    "kelvin": 3200,
+    "type": "warm-white LED promenade post",
+    "energy": 2.8,
+    "range_m": 16
+   },
+   "ground_tags": [
+    "wet_concrete",
+    "timber_decking",
+    "beach_gravel"
+   ],
+   "ground_channel": "G",
+   "foliage_tags": [
+    "street_trees_autumn",
+    "dune_grass"
+   ],
+   "foliage": {
+    "tree_density_mul": 0.15,
+    "fern_density_mul": 0.1,
+    "alder_bias": 0.3
+   },
+   "landmarks": [
+    {
+     "id": "gull_tower",
+     "kind": "proposed_prop:pier_observation_tower",
+     "xz": [
+      150,
+      -245
+     ],
+     "height_m": 16,
+     "role": "skyline marker: seen from Front St, climbable to a view platform"
+    },
+    {
+     "id": "ferry_ramp",
+     "kind": "proposed_prop:ferry_ramp_and_terminal",
+     "xz": [
+      -95,
+      -170
+     ],
+     "height_m": 9,
+     "role": "daily ferry arrives/leaves (news, outsiders: 007-style stakes come in from here)"
+    }
+   ],
+   "thresholds": [],
+   "climbables": [],
+   "buildings": [],
+   "props": [],
+   "proposed_props": [
+    "pier_deck_segment_12m",
+    "pier_piling_pair",
+    "pier_observation_tower",
+    "ferry_ramp_and_terminal",
+    "seawall_rail_segment",
+    "promenade_bench",
+    "crab_pot_stack",
+    "driftwood_log_a"
+   ],
+   "_status": "PROPOSED Dec 11 (pa_scale_update)",
+   "index": 7
+  },
+  {
+   "id": "strait_spit",
+   "name": "Hookline Spit (gravel spit + light)",
+   "shape": {
+    "type": "ellipse",
+    "centre_xz": [
+     -15.0,
+     -645.0
+    ],
+    "radii_xz": [
+     249.09837414162303,
+     60
+    ],
+    "rot_deg": -10.4
+   },
+   "blend_m": 60,
+   "priority": 1.15,
+   "style": "Long gravel spit: driftwood, wind-bent grass, a single road, light station at the tip. Ediz Hook-inspired, ours.",
+   "atmosphere": {
+    "fog_tint": "#D6E2EA",
+    "fog_tint_amount": 0.4,
+    "fog_density_mul": 1.4,
+    "fog_end_mul": 0.9,
+    "ambient_tint": "#DCE8F0",
+    "ambient_tint_amount": 0.18,
+    "ambient_energy_mul": 1.0,
+    "saturation_mul": 0.9,
+    "contrast_mul": 1.0,
+    "grade_tint": "#EEF4F8",
+    "grade_tint_amount": 0.35,
+    "glow_mul": 1.1,
+    "sun_tint": "#FFE9CF",
+    "sun_tint_amount": 0.12,
+    "_note": "windy, washed-out; gravel + driftwood; long sightlines back to town"
+   },
+   "lamps": {
+    "color": "#FFF4E0",
+    "kelvin": 4000,
+    "type": "sparse road lamp + light-station beam",
+    "energy": 2.0,
+    "range_m": 22
+   },
+   "ground_tags": [
+    "beach_gravel",
+    "driftwood",
+    "dune_grass"
+   ],
+   "ground_channel": "R",
+   "foliage_tags": [
+    "dune_grass",
+    "wind_bent_shrubs"
+   ],
+   "foliage": {
+    "tree_density_mul": 0.0,
+    "fern_density_mul": 0.0,
+    "alder_bias": 0.0
+   },
+   "landmarks": [
+    {
+     "id": "hookline_light",
+     "kind": "proposed_prop:light_station",
+     "xz": [
+      230,
+      -690
+     ],
+     "height_m": 12,
+     "role": "rotating beam at night; sunset spot"
+    }
+   ],
+   "thresholds": [],
+   "climbables": [],
+   "buildings": [],
+   "props": [],
+   "proposed_props": [
+    "light_station",
+    "driftwood_log_a",
+    "driftwood_log_b",
+    "spit_road_segment",
+    "beach_access_steps"
+   ],
+   "_status": "PROPOSED Dec 11 (pa_scale_update)",
+   "index": 8
+  },
+  {
+   "id": "pebble_ravine",
+   "name": "Pebble Creek Ravine (green strip through town)",
+   "shape": {
+    "type": "ellipse",
+    "centre_xz": [
+     265,
+     400
+    ],
+    "radii_xz": [
+     45,
+     250
+    ],
+    "rot_deg": 0
+   },
+   "blend_m": 40,
+   "priority": 1.0,
+   "style": "Narrow forested ravine that cuts between the downtown grid and the bluff, with log steps and a footbridge. Peabody Creek-inspired, ours.",
+   "atmosphere": {
+    "fog_tint": "#C9D8C4",
+    "fog_tint_amount": 0.3,
+    "fog_density_mul": 1.2,
+    "fog_end_mul": 0.85,
+    "ambient_tint": "#CFE0C8",
+    "ambient_tint_amount": 0.25,
+    "ambient_energy_mul": 0.85,
+    "saturation_mul": 1.05,
+    "contrast_mul": 1.02,
+    "grade_tint": "#E8F2E2",
+    "grade_tint_amount": 0.3,
+    "glow_mul": 0.9
+   },
+   "lamps": null,
+   "ground_tags": [
+    "forest_duff",
+    "mossy_rock"
+   ],
+   "ground_channel": "A",
+   "foliage_tags": [
+    "douglas_fir",
+    "alder_groves",
+    "sword_fern"
+   ],
+   "foliage": {
+    "tree_density_mul": 1.4,
+    "fern_density_mul": 1.6,
+    "alder_bias": 0.4
+   },
+   "landmarks": [],
+   "thresholds": [],
+   "climbables": [],
+   "buildings": [],
+   "props": [],
+   "proposed_props": [
+    "footbridge",
+    "timber_path_steps",
+    "trailhead_sign"
+   ],
+   "_status": "PROPOSED Dec 11 (pa_scale_update)",
+   "index": 9
+  }
+ ],
+ "pa_scale_proposal": {
+  "variant": "A",
+  "title": "Variant A: Harbor Front (downtown on the water)",
+  "status": "PROPOSAL ONLY - live kit unchanged",
+  "sea_plane_y": -3.0,
+  "codet_test_box_xz": {
+   "x": [
+    0,
+    120
+   ],
+   "z": [
+    0,
+    80
+   ],
+   "rule": "nothing placed inside"
+  },
+  "terrain_edits": [
+   "Carve the bay where ground is under 22 m: from shore z=-100 (bending north to about z=-360 at x=-560) out to the spit; floor y -5..-13 with a 30 m soft edge. Hills over 22 m stay as natural bluffs (the east side becomes a bluff shore).",
+   "Raise Hookline Spit (34 m wide, crown y +1.5) from the river-mouth marsh at (-260,-600) to the tip at (230,-690); harbour mouth opens NE between the tip and the east bluff (x 250..380).",
+   "North of the spit, x -250..400: lower land under y 45 to y -10 (open strait). The existing wetland basin west of x -250 stays as the river-mouth marsh the spit grows from.",
+   "Cut a mill terrace at y 3.0 around (-560,-340), r 90 m (ground there is about 30 m today: a quarry-like cut face behind the mill reads well)."
+  ],
+  "road_changes": [
+   "Valley/Flats Rd now ends at the ferry ramp (x -95, z -100); north of it the old road bed becomes the ferry pier causeway.",
+   "New mill access road along the west shore: (-100,-100) -> (-420,-250) -> (-560,-300)."
+  ]
+ }
+}

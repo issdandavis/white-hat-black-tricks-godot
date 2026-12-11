@@ -1,0 +1,6169 @@
+{
+ "init": {
+  "cols": 9,
+  "extra": {
+   "dive_world": {
+    "id": "dw-campus_mirror-c-2026",
+    "rank": "C",
+    "schema": "dive_worlds/1",
+    "seed": 2026,
+    "theme": "campus_mirror"
+   },
+   "npc_registry": "off"
+  },
+  "min_clearance": 0.25,
+  "name": "dw_campus_mirror_c_2026",
+  "npc_per_region": 32,
+  "npc_total": 86,
+  "path_kinds": [
+   "dive_path",
+   "dive_bridge",
+   "dive_locked",
+   "dive_hidden",
+   "dive_gate"
+  ],
+  "region_size": 40.0,
+  "rows": 3,
+  "seam_width": 4.0,
+  "zone_types": {
+   "dive_arena": "#ff8a65",
+   "dive_boss": "#ff3d6b",
+   "dive_code": "#57f2b0",
+   "dive_floor": "#4b3f5c",
+   "dive_hidden": "#c7c7c7",
+   "dive_puzzle": "#b9a6ff",
+   "dive_safe": "#ffd38a",
+   "dive_trial": "#7fd1ff",
+   "dive_void": "#10131a"
+  }
+ },
+ "ops_total": 337,
+ "regions": {
+  "r0_0": [
+   {
+    "id": "dw.f1.r08.floor",
+    "rect": [
+     2.0,
+     2.0,
+     38.0,
+     38.0
+    ],
+    "type": "paint_zone",
+    "zone": "dive_floor"
+   },
+   {
+    "id": "dw.f1.r08.zone",
+    "rect": [
+     5.0,
+     5.0,
+     35.0,
+     35.0
+    ],
+    "type": "paint_zone",
+    "zone": "dive_hidden"
+   },
+   {
+    "id": "dw.f1.r08.p0",
+    "kind": "dive_hidden",
+    "points": [
+     [
+      20.0,
+      20.0
+     ],
+     [
+      40.0,
+      20.0
+     ]
+    ],
+    "tags": [
+     "dive",
+     "room:f1-r08",
+     "arch:hidden"
+    ],
+    "type": "add_path",
+    "width": 3.0
+   },
+   {
+    "asset": "builtin:crate",
+    "footprint": [
+     1.4,
+     1.0
+    ],
+    "height": 1.0,
+    "id": "dw.f1.r08.e01",
+    "pos": [
+     10.0,
+     0.0,
+     10.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r08",
+     "arch:hidden",
+     "kit:chest",
+     "loot_chest"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:planter",
+    "id": "dw.f1.r08.e02",
+    "pos": [
+     7.0,
+     0.0,
+     13.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r08",
+     "arch:hidden",
+     "kit:chest"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:planter",
+    "id": "dw.f1.r08.e03",
+    "pos": [
+     13.0,
+     0.0,
+     13.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r08",
+     "arch:hidden",
+     "kit:chest"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f1.r08.e04",
+    "pos": [
+     28.0,
+     0.0,
+     8.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r08",
+     "arch:hidden",
+     "kit:crates"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f1.r08.e05",
+    "pos": [
+     30.0,
+     0.0,
+     8.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r08",
+     "arch:hidden",
+     "kit:crates"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f1.r08.e06",
+    "pos": [
+     32.0,
+     0.0,
+     8.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r08",
+     "arch:hidden",
+     "kit:crates"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f1.r08.e07",
+    "pos": [
+     29.0,
+     0.0,
+     11.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r08",
+     "arch:hidden",
+     "kit:crates"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f1.r08.e08",
+    "pos": [
+     31.0,
+     0.0,
+     11.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r08",
+     "arch:hidden",
+     "kit:crates"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:bench",
+    "id": "dw.f1.r08.e09",
+    "pos": [
+     7.8,
+     0.0,
+     30.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r08",
+     "arch:hidden",
+     "kit:benches"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:bench",
+    "id": "dw.f1.r08.e10",
+    "pos": [
+     12.2,
+     0.0,
+     30.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r08",
+     "arch:hidden",
+     "kit:benches"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:lamp",
+    "id": "dw.f1.r08.e11",
+    "pos": [
+     10.0,
+     0.0,
+     33.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r08",
+     "arch:hidden",
+     "kit:benches"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:planter",
+    "id": "dw.f1.r08.e12",
+    "pos": [
+     10.0,
+     0.0,
+     27.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r08",
+     "arch:hidden",
+     "kit:benches"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:table",
+    "id": "dw.f1.r08.e13",
+    "pos": [
+     27.0,
+     0.0,
+     27.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r08",
+     "arch:hidden",
+     "kit:mirrors",
+     "mirror"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:table",
+    "id": "dw.f1.r08.e14",
+    "pos": [
+     33.0,
+     0.0,
+     27.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r08",
+     "arch:hidden",
+     "kit:mirrors",
+     "mirror"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:table",
+    "id": "dw.f1.r08.e15",
+    "pos": [
+     30.0,
+     0.0,
+     33.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r08",
+     "arch:hidden",
+     "kit:mirrors",
+     "mirror"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:lamp",
+    "id": "dw.f1.r08.e16",
+    "pos": [
+     30.0,
+     0.0,
+     30.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r08",
+     "arch:hidden",
+     "kit:mirrors",
+     "beam_source"
+    ],
+    "type": "place"
+   }
+  ],
+  "r0_1": [
+   {
+    "id": "dw.f1.r00.floor",
+    "rect": [
+     2.0,
+     42.0,
+     38.0,
+     78.0
+    ],
+    "type": "paint_zone",
+    "zone": "dive_floor"
+   },
+   {
+    "id": "dw.f1.r00.zone",
+    "rect": [
+     5.0,
+     45.0,
+     35.0,
+     75.0
+    ],
+    "type": "paint_zone",
+    "zone": "dive_safe"
+   },
+   {
+    "id": "dw.f1.r00.p0",
+    "kind": "dive_path",
+    "points": [
+     [
+      20.0,
+      60.0
+     ],
+     [
+      20.0,
+      80.0
+     ]
+    ],
+    "tags": [
+     "dive",
+     "room:f1-r00",
+     "arch:safe_town"
+    ],
+    "type": "add_path",
+    "width": 3.0
+   },
+   {
+    "id": "dw.f1.r00.p1",
+    "kind": "dive_path",
+    "points": [
+     [
+      20.0,
+      60.0
+     ],
+     [
+      40.0,
+      60.0
+     ]
+    ],
+    "tags": [
+     "dive",
+     "room:f1-r00",
+     "arch:safe_town"
+    ],
+    "type": "add_path",
+    "width": 3.0
+   },
+   {
+    "asset": "builtin:shop",
+    "id": "dw.f1.r00.e01",
+    "pos": [
+     10.0,
+     0.0,
+     49.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r00",
+     "arch:safe_town",
+     "kit:shops"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:lamp",
+    "id": "dw.f1.r00.e02",
+    "pos": [
+     15.0,
+     0.0,
+     54.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r00",
+     "arch:safe_town",
+     "kit:shops"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:shop",
+    "id": "dw.f1.r00.e03",
+    "pos": [
+     30.0,
+     0.0,
+     49.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r00",
+     "arch:safe_town",
+     "kit:shops"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:lamp",
+    "id": "dw.f1.r00.e04",
+    "pos": [
+     35.0,
+     0.0,
+     54.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r00",
+     "arch:safe_town",
+     "kit:shops"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:bench",
+    "id": "dw.f1.r00.e05",
+    "pos": [
+     7.8,
+     0.0,
+     70.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r00",
+     "arch:safe_town",
+     "kit:benches"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:bench",
+    "id": "dw.f1.r00.e06",
+    "pos": [
+     12.2,
+     0.0,
+     70.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r00",
+     "arch:safe_town",
+     "kit:benches"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:lamp",
+    "id": "dw.f1.r00.e07",
+    "pos": [
+     10.0,
+     0.0,
+     73.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r00",
+     "arch:safe_town",
+     "kit:benches"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:planter",
+    "id": "dw.f1.r00.e08",
+    "pos": [
+     10.0,
+     0.0,
+     67.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r00",
+     "arch:safe_town",
+     "kit:benches"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:planter",
+    "footprint": [
+     2.0,
+     2.0
+    ],
+    "height": 3.0,
+    "id": "dw.f1.r00.e09",
+    "pos": [
+     30.0,
+     0.0,
+     70.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r00",
+     "arch:safe_town",
+     "kit:waypoint",
+     "waypoint",
+     "save"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:lamp",
+    "id": "dw.f1.r00.e10",
+    "pos": [
+     33.0,
+     0.0,
+     73.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r00",
+     "arch:safe_town",
+     "kit:waypoint"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:lamp",
+    "id": "dw.f1.r00.e11",
+    "pos": [
+     27.0,
+     0.0,
+     73.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r00",
+     "arch:safe_town",
+     "kit:waypoint"
+    ],
+    "type": "place"
+   },
+   {
+    "archetype": "dive_npc.vendor",
+    "count": 2,
+    "id": "dw.f1.r00.n0",
+    "pos": [
+     10.0,
+     0.0,
+     54.5
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r00",
+     "arch:safe_town"
+    ],
+    "type": "spawn_npc"
+   },
+   {
+    "archetype": "dive_npc.guide",
+    "count": 1,
+    "id": "dw.f1.r00.n1",
+    "pos": [
+     10.0,
+     0.0,
+     74.5
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r00",
+     "arch:safe_town"
+    ],
+    "type": "spawn_npc"
+   }
+  ],
+  "r0_2": [
+   {
+    "id": "dw.f1.r02.floor",
+    "rect": [
+     2.0,
+     82.0,
+     38.0,
+     118.0
+    ],
+    "type": "paint_zone",
+    "zone": "dive_floor"
+   },
+   {
+    "id": "dw.f1.r02.zone",
+    "rect": [
+     5.0,
+     85.0,
+     35.0,
+     115.0
+    ],
+    "type": "paint_zone",
+    "zone": "dive_arena"
+   },
+   {
+    "id": "dw.f1.r02.p0",
+    "kind": "dive_path",
+    "points": [
+     [
+      20.0,
+      100.0
+     ],
+     [
+      20.0,
+      80.0
+     ]
+    ],
+    "tags": [
+     "dive",
+     "room:f1-r02",
+     "arch:mob_arena"
+    ],
+    "type": "add_path",
+    "width": 3.0
+   },
+   {
+    "asset": "builtin:crate",
+    "footprint": [
+     1.5,
+     1.5
+    ],
+    "height": 4.0,
+    "id": "dw.f1.r02.e01",
+    "pos": [
+     7.0,
+     0.0,
+     87.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r02",
+     "arch:mob_arena",
+     "kit:pillars",
+     "pillar"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "footprint": [
+     1.5,
+     1.5
+    ],
+    "height": 4.0,
+    "id": "dw.f1.r02.e02",
+    "pos": [
+     13.0,
+     0.0,
+     87.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r02",
+     "arch:mob_arena",
+     "kit:pillars",
+     "pillar"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "footprint": [
+     1.5,
+     1.5
+    ],
+    "height": 4.0,
+    "id": "dw.f1.r02.e03",
+    "pos": [
+     7.0,
+     0.0,
+     93.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r02",
+     "arch:mob_arena",
+     "kit:pillars",
+     "pillar"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "footprint": [
+     1.5,
+     1.5
+    ],
+    "height": 4.0,
+    "id": "dw.f1.r02.e04",
+    "pos": [
+     13.0,
+     0.0,
+     93.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r02",
+     "arch:mob_arena",
+     "kit:pillars",
+     "pillar"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f1.r02.e05",
+    "pos": [
+     28.0,
+     0.0,
+     88.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r02",
+     "arch:mob_arena",
+     "kit:crates"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f1.r02.e06",
+    "pos": [
+     30.0,
+     0.0,
+     88.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r02",
+     "arch:mob_arena",
+     "kit:crates"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f1.r02.e07",
+    "pos": [
+     32.0,
+     0.0,
+     88.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r02",
+     "arch:mob_arena",
+     "kit:crates"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f1.r02.e08",
+    "pos": [
+     29.0,
+     0.0,
+     91.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r02",
+     "arch:mob_arena",
+     "kit:crates"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f1.r02.e09",
+    "pos": [
+     31.0,
+     0.0,
+     91.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r02",
+     "arch:mob_arena",
+     "kit:crates"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "footprint": [
+     1.5,
+     1.5
+    ],
+    "height": 4.0,
+    "id": "dw.f1.r02.e10",
+    "pos": [
+     7.0,
+     0.0,
+     107.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r02",
+     "arch:mob_arena",
+     "kit:pillars",
+     "pillar"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "footprint": [
+     1.5,
+     1.5
+    ],
+    "height": 4.0,
+    "id": "dw.f1.r02.e11",
+    "pos": [
+     13.0,
+     0.0,
+     107.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r02",
+     "arch:mob_arena",
+     "kit:pillars",
+     "pillar"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "footprint": [
+     1.5,
+     1.5
+    ],
+    "height": 4.0,
+    "id": "dw.f1.r02.e12",
+    "pos": [
+     7.0,
+     0.0,
+     113.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r02",
+     "arch:mob_arena",
+     "kit:pillars",
+     "pillar"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "footprint": [
+     1.5,
+     1.5
+    ],
+    "height": 4.0,
+    "id": "dw.f1.r02.e13",
+    "pos": [
+     13.0,
+     0.0,
+     113.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r02",
+     "arch:mob_arena",
+     "kit:pillars",
+     "pillar"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f1.r02.e14",
+    "pos": [
+     28.0,
+     0.0,
+     108.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r02",
+     "arch:mob_arena",
+     "kit:crates"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f1.r02.e15",
+    "pos": [
+     30.0,
+     0.0,
+     108.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r02",
+     "arch:mob_arena",
+     "kit:crates"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f1.r02.e16",
+    "pos": [
+     32.0,
+     0.0,
+     108.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r02",
+     "arch:mob_arena",
+     "kit:crates"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f1.r02.e17",
+    "pos": [
+     29.0,
+     0.0,
+     111.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r02",
+     "arch:mob_arena",
+     "kit:crates"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f1.r02.e18",
+    "pos": [
+     31.0,
+     0.0,
+     111.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r02",
+     "arch:mob_arena",
+     "kit:crates"
+    ],
+    "type": "place"
+   },
+   {
+    "archetype": "dive_mob.projector-wraith",
+    "count": 2,
+    "id": "dw.f1.r02.n0",
+    "pos": [
+     30.0,
+     0.0,
+     95.5
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r02",
+     "arch:mob_arena"
+    ],
+    "type": "spawn_npc"
+   },
+   {
+    "archetype": "dive_mob.backpack-mimic",
+    "count": 4,
+    "id": "dw.f1.r02.n1",
+    "pos": [
+     10.0,
+     0.0,
+     104.5
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r02",
+     "arch:mob_arena"
+    ],
+    "type": "spawn_npc"
+   },
+   {
+    "archetype": "dive_mob.hall-monitor-echo",
+    "count": 4,
+    "id": "dw.f1.r02.n2",
+    "pos": [
+     30.0,
+     0.0,
+     115.5
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r02",
+     "arch:mob_arena"
+    ],
+    "type": "spawn_npc"
+   }
+  ],
+  "r1_0": [
+   {
+    "id": "dw.f1.r05.floor",
+    "rect": [
+     42.0,
+     2.0,
+     78.0,
+     38.0
+    ],
+    "type": "paint_zone",
+    "zone": "dive_floor"
+   },
+   {
+    "id": "dw.f1.r05.zone",
+    "rect": [
+     45.0,
+     5.0,
+     75.0,
+     35.0
+    ],
+    "type": "paint_zone",
+    "zone": "dive_arena"
+   },
+   {
+    "id": "dw.f1.r05.p0",
+    "kind": "dive_hidden",
+    "points": [
+     [
+      60.0,
+      20.0
+     ],
+     [
+      40.0,
+      20.0
+     ]
+    ],
+    "tags": [
+     "dive",
+     "room:f1-r05",
+     "arch:mob_arena"
+    ],
+    "type": "add_path",
+    "width": 3.0
+   },
+   {
+    "id": "dw.f1.r05.p1",
+    "kind": "dive_path",
+    "points": [
+     [
+      60.0,
+      20.0
+     ],
+     [
+      60.0,
+      40.0
+     ]
+    ],
+    "tags": [
+     "dive",
+     "room:f1-r05",
+     "arch:mob_arena"
+    ],
+    "type": "add_path",
+    "width": 3.0
+   },
+   {
+    "asset": "builtin:crate",
+    "footprint": [
+     1.5,
+     1.5
+    ],
+    "height": 4.0,
+    "id": "dw.f1.r05.e01",
+    "pos": [
+     47.0,
+     0.0,
+     7.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r05",
+     "arch:mob_arena",
+     "kit:pillars",
+     "pillar"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "footprint": [
+     1.5,
+     1.5
+    ],
+    "height": 4.0,
+    "id": "dw.f1.r05.e02",
+    "pos": [
+     53.0,
+     0.0,
+     7.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r05",
+     "arch:mob_arena",
+     "kit:pillars",
+     "pillar"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "footprint": [
+     1.5,
+     1.5
+    ],
+    "height": 4.0,
+    "id": "dw.f1.r05.e03",
+    "pos": [
+     47.0,
+     0.0,
+     13.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r05",
+     "arch:mob_arena",
+     "kit:pillars",
+     "pillar"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "footprint": [
+     1.5,
+     1.5
+    ],
+    "height": 4.0,
+    "id": "dw.f1.r05.e04",
+    "pos": [
+     53.0,
+     0.0,
+     13.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r05",
+     "arch:mob_arena",
+     "kit:pillars",
+     "pillar"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f1.r05.e05",
+    "pos": [
+     68.0,
+     0.0,
+     8.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r05",
+     "arch:mob_arena",
+     "kit:crates"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f1.r05.e06",
+    "pos": [
+     70.0,
+     0.0,
+     8.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r05",
+     "arch:mob_arena",
+     "kit:crates"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f1.r05.e07",
+    "pos": [
+     72.0,
+     0.0,
+     8.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r05",
+     "arch:mob_arena",
+     "kit:crates"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f1.r05.e08",
+    "pos": [
+     69.0,
+     0.0,
+     11.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r05",
+     "arch:mob_arena",
+     "kit:crates"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f1.r05.e09",
+    "pos": [
+     71.0,
+     0.0,
+     11.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r05",
+     "arch:mob_arena",
+     "kit:crates"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "footprint": [
+     1.5,
+     1.5
+    ],
+    "height": 4.0,
+    "id": "dw.f1.r05.e10",
+    "pos": [
+     47.0,
+     0.0,
+     27.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r05",
+     "arch:mob_arena",
+     "kit:pillars",
+     "pillar"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "footprint": [
+     1.5,
+     1.5
+    ],
+    "height": 4.0,
+    "id": "dw.f1.r05.e11",
+    "pos": [
+     53.0,
+     0.0,
+     27.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r05",
+     "arch:mob_arena",
+     "kit:pillars",
+     "pillar"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "footprint": [
+     1.5,
+     1.5
+    ],
+    "height": 4.0,
+    "id": "dw.f1.r05.e12",
+    "pos": [
+     47.0,
+     0.0,
+     33.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r05",
+     "arch:mob_arena",
+     "kit:pillars",
+     "pillar"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "footprint": [
+     1.5,
+     1.5
+    ],
+    "height": 4.0,
+    "id": "dw.f1.r05.e13",
+    "pos": [
+     53.0,
+     0.0,
+     33.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r05",
+     "arch:mob_arena",
+     "kit:pillars",
+     "pillar"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f1.r05.e14",
+    "pos": [
+     68.0,
+     0.0,
+     28.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r05",
+     "arch:mob_arena",
+     "kit:crates"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f1.r05.e15",
+    "pos": [
+     70.0,
+     0.0,
+     28.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r05",
+     "arch:mob_arena",
+     "kit:crates"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f1.r05.e16",
+    "pos": [
+     72.0,
+     0.0,
+     28.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r05",
+     "arch:mob_arena",
+     "kit:crates"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f1.r05.e17",
+    "pos": [
+     69.0,
+     0.0,
+     31.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r05",
+     "arch:mob_arena",
+     "kit:crates"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f1.r05.e18",
+    "pos": [
+     71.0,
+     0.0,
+     31.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r05",
+     "arch:mob_arena",
+     "kit:crates"
+    ],
+    "type": "place"
+   },
+   {
+    "archetype": "dive_mob.backpack-mimic",
+    "count": 4,
+    "id": "dw.f1.r05.n0",
+    "pos": [
+     70.0,
+     0.0,
+     15.5
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r05",
+     "arch:mob_arena"
+    ],
+    "type": "spawn_npc"
+   },
+   {
+    "archetype": "dive_mob.projector-wraith",
+    "count": 2,
+    "id": "dw.f1.r05.n1",
+    "pos": [
+     50.0,
+     0.0,
+     24.5
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r05",
+     "arch:mob_arena"
+    ],
+    "type": "spawn_npc"
+   }
+  ],
+  "r1_1": [
+   {
+    "id": "dw.f1.r01.floor",
+    "rect": [
+     42.0,
+     42.0,
+     78.0,
+     78.0
+    ],
+    "type": "paint_zone",
+    "zone": "dive_floor"
+   },
+   {
+    "id": "dw.f1.r01.zone",
+    "rect": [
+     45.0,
+     45.0,
+     75.0,
+     75.0
+    ],
+    "type": "paint_zone",
+    "zone": "dive_trial"
+   },
+   {
+    "id": "dw.f1.r01.p0",
+    "kind": "dive_path",
+    "points": [
+     [
+      60.0,
+      60.0
+     ],
+     [
+      40.0,
+      60.0
+     ]
+    ],
+    "tags": [
+     "dive",
+     "room:f1-r01",
+     "arch:trial"
+    ],
+    "type": "add_path",
+    "width": 3.0
+   },
+   {
+    "id": "dw.f1.r01.p1",
+    "kind": "dive_path",
+    "points": [
+     [
+      60.0,
+      60.0
+     ],
+     [
+      60.0,
+      40.0
+     ]
+    ],
+    "tags": [
+     "dive",
+     "room:f1-r01",
+     "arch:trial"
+    ],
+    "type": "add_path",
+    "width": 3.0
+   },
+   {
+    "id": "dw.f1.r01.p2",
+    "kind": "dive_path",
+    "points": [
+     [
+      60.0,
+      60.0
+     ],
+     [
+      60.0,
+      80.0
+     ]
+    ],
+    "tags": [
+     "dive",
+     "room:f1-r01",
+     "arch:trial"
+    ],
+    "type": "add_path",
+    "width": 3.0
+   },
+   {
+    "asset": "builtin:ledge",
+    "id": "dw.f1.r01.e01",
+    "pos": [
+     50.0,
+     0.0,
+     46.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r01",
+     "arch:trial",
+     "kit:ledges"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:ledge",
+    "id": "dw.f1.r01.e02",
+    "pos": [
+     50.0,
+     0.0,
+     50.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r01",
+     "arch:trial",
+     "kit:ledges"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:ledge",
+    "id": "dw.f1.r01.e03",
+    "pos": [
+     50.0,
+     0.0,
+     54.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r01",
+     "arch:trial",
+     "kit:ledges"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:rail",
+    "id": "dw.f1.r01.e04",
+    "pos": [
+     70.0,
+     0.0,
+     48.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r01",
+     "arch:trial",
+     "kit:rails"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:rail",
+    "id": "dw.f1.r01.e05",
+    "pos": [
+     70.0,
+     0.0,
+     52.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r01",
+     "arch:trial",
+     "kit:rails"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f1.r01.e06",
+    "pos": [
+     66.0,
+     0.0,
+     54.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r01",
+     "arch:trial",
+     "kit:rails"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:build_platform",
+    "id": "dw.f1.r01.e07",
+    "pos": [
+     50.0,
+     0.0,
+     70.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r01",
+     "arch:trial",
+     "kit:platform"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f1.r01.e08",
+    "pos": [
+     68.0,
+     0.0,
+     68.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r01",
+     "arch:trial",
+     "kit:crates"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f1.r01.e09",
+    "pos": [
+     70.0,
+     0.0,
+     68.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r01",
+     "arch:trial",
+     "kit:crates"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f1.r01.e10",
+    "pos": [
+     72.0,
+     0.0,
+     68.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r01",
+     "arch:trial",
+     "kit:crates"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f1.r01.e11",
+    "pos": [
+     69.0,
+     0.0,
+     71.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r01",
+     "arch:trial",
+     "kit:crates"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f1.r01.e12",
+    "pos": [
+     71.0,
+     0.0,
+     71.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r01",
+     "arch:trial",
+     "kit:crates"
+    ],
+    "type": "place"
+   },
+   {
+    "archetype": "dive_mob.backpack-mimic",
+    "count": 4,
+    "id": "dw.f1.r01.n0",
+    "pos": [
+     70.0,
+     0.0,
+     55.5
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r01",
+     "arch:trial"
+    ],
+    "type": "spawn_npc"
+   },
+   {
+    "archetype": "dive_mob.hall-monitor-echo",
+    "count": 4,
+    "id": "dw.f1.r01.n1",
+    "pos": [
+     50.0,
+     0.0,
+     64.5
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r01",
+     "arch:trial"
+    ],
+    "type": "spawn_npc"
+   }
+  ],
+  "r1_2": [
+   {
+    "id": "dw.f1.r03.floor",
+    "rect": [
+     42.0,
+     82.0,
+     78.0,
+     118.0
+    ],
+    "type": "paint_zone",
+    "zone": "dive_floor"
+   },
+   {
+    "id": "dw.f1.r03.zone",
+    "rect": [
+     45.0,
+     85.0,
+     75.0,
+     115.0
+    ],
+    "type": "paint_zone",
+    "zone": "dive_puzzle"
+   },
+   {
+    "id": "dw.f1.r03.p0",
+    "kind": "dive_path",
+    "points": [
+     [
+      60.0,
+      100.0
+     ],
+     [
+      60.0,
+      80.0
+     ]
+    ],
+    "tags": [
+     "dive",
+     "room:f1-r03",
+     "arch:puzzle"
+    ],
+    "type": "add_path",
+    "width": 3.0
+   },
+   {
+    "id": "dw.f1.r03.p1",
+    "kind": "dive_path",
+    "points": [
+     [
+      60.0,
+      100.0
+     ],
+     [
+      80.0,
+      100.0
+     ]
+    ],
+    "tags": [
+     "dive",
+     "room:f1-r03",
+     "arch:puzzle"
+    ],
+    "type": "add_path",
+    "width": 3.0
+   },
+   {
+    "asset": "builtin:build_floor",
+    "id": "dw.f1.r03.e01",
+    "pos": [
+     47.8,
+     0.0,
+     87.8
+    ],
+    "rot_y": 0.0,
+    "solid": false,
+    "tags": [
+     "dive",
+     "room:f1-r03",
+     "arch:puzzle",
+     "kit:plates",
+     "plate"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:build_floor",
+    "id": "dw.f1.r03.e02",
+    "pos": [
+     52.2,
+     0.0,
+     87.8
+    ],
+    "rot_y": 0.0,
+    "solid": false,
+    "tags": [
+     "dive",
+     "room:f1-r03",
+     "arch:puzzle",
+     "kit:plates",
+     "plate"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:build_floor",
+    "id": "dw.f1.r03.e03",
+    "pos": [
+     47.8,
+     0.0,
+     92.2
+    ],
+    "rot_y": 0.0,
+    "solid": false,
+    "tags": [
+     "dive",
+     "room:f1-r03",
+     "arch:puzzle",
+     "kit:plates",
+     "plate"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:build_floor",
+    "id": "dw.f1.r03.e04",
+    "pos": [
+     52.2,
+     0.0,
+     92.2
+    ],
+    "rot_y": 0.0,
+    "solid": false,
+    "tags": [
+     "dive",
+     "room:f1-r03",
+     "arch:puzzle",
+     "kit:plates",
+     "plate"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:build_floor",
+    "id": "dw.f1.r03.e05",
+    "pos": [
+     67.8,
+     0.0,
+     87.8
+    ],
+    "rot_y": 0.0,
+    "solid": false,
+    "tags": [
+     "dive",
+     "room:f1-r03",
+     "arch:puzzle",
+     "kit:plates",
+     "plate"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:build_floor",
+    "id": "dw.f1.r03.e06",
+    "pos": [
+     72.2,
+     0.0,
+     87.8
+    ],
+    "rot_y": 0.0,
+    "solid": false,
+    "tags": [
+     "dive",
+     "room:f1-r03",
+     "arch:puzzle",
+     "kit:plates",
+     "plate"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:build_floor",
+    "id": "dw.f1.r03.e07",
+    "pos": [
+     67.8,
+     0.0,
+     92.2
+    ],
+    "rot_y": 0.0,
+    "solid": false,
+    "tags": [
+     "dive",
+     "room:f1-r03",
+     "arch:puzzle",
+     "kit:plates",
+     "plate"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:build_floor",
+    "id": "dw.f1.r03.e08",
+    "pos": [
+     72.2,
+     0.0,
+     92.2
+    ],
+    "rot_y": 0.0,
+    "solid": false,
+    "tags": [
+     "dive",
+     "room:f1-r03",
+     "arch:puzzle",
+     "kit:plates",
+     "plate"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:table",
+    "id": "dw.f1.r03.e09",
+    "pos": [
+     47.0,
+     0.0,
+     107.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r03",
+     "arch:puzzle",
+     "kit:mirrors",
+     "mirror"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:table",
+    "id": "dw.f1.r03.e10",
+    "pos": [
+     53.0,
+     0.0,
+     107.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r03",
+     "arch:puzzle",
+     "kit:mirrors",
+     "mirror"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:table",
+    "id": "dw.f1.r03.e11",
+    "pos": [
+     50.0,
+     0.0,
+     113.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r03",
+     "arch:puzzle",
+     "kit:mirrors",
+     "mirror"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:lamp",
+    "id": "dw.f1.r03.e12",
+    "pos": [
+     50.0,
+     0.0,
+     110.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r03",
+     "arch:puzzle",
+     "kit:mirrors",
+     "beam_source"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:build_floor",
+    "id": "dw.f1.r03.e13",
+    "pos": [
+     67.8,
+     0.0,
+     107.8
+    ],
+    "rot_y": 0.0,
+    "solid": false,
+    "tags": [
+     "dive",
+     "room:f1-r03",
+     "arch:puzzle",
+     "kit:plates",
+     "plate"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:build_floor",
+    "id": "dw.f1.r03.e14",
+    "pos": [
+     72.2,
+     0.0,
+     107.8
+    ],
+    "rot_y": 0.0,
+    "solid": false,
+    "tags": [
+     "dive",
+     "room:f1-r03",
+     "arch:puzzle",
+     "kit:plates",
+     "plate"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:build_floor",
+    "id": "dw.f1.r03.e15",
+    "pos": [
+     67.8,
+     0.0,
+     112.2
+    ],
+    "rot_y": 0.0,
+    "solid": false,
+    "tags": [
+     "dive",
+     "room:f1-r03",
+     "arch:puzzle",
+     "kit:plates",
+     "plate"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:build_floor",
+    "id": "dw.f1.r03.e16",
+    "pos": [
+     72.2,
+     0.0,
+     112.2
+    ],
+    "rot_y": 0.0,
+    "solid": false,
+    "tags": [
+     "dive",
+     "room:f1-r03",
+     "arch:puzzle",
+     "kit:plates",
+     "plate"
+    ],
+    "type": "place"
+   }
+  ],
+  "r2_1": [
+   {
+    "id": "dw.f1.r06.floor",
+    "rect": [
+     82.0,
+     42.0,
+     118.0,
+     78.0
+    ],
+    "type": "paint_zone",
+    "zone": "dive_floor"
+   },
+   {
+    "id": "dw.f1.r06.zone",
+    "rect": [
+     85.0,
+     45.0,
+     115.0,
+     75.0
+    ],
+    "type": "paint_zone",
+    "zone": "dive_puzzle"
+   },
+   {
+    "id": "dw.f1.r06.p0",
+    "kind": "dive_locked",
+    "points": [
+     [
+      100.0,
+      60.0
+     ],
+     [
+      100.0,
+      80.0
+     ]
+    ],
+    "tags": [
+     "dive",
+     "room:f1-r06",
+     "arch:puzzle"
+    ],
+    "type": "add_path",
+    "width": 3.0
+   },
+   {
+    "id": "dw.f1.r06.p1",
+    "kind": "dive_gate",
+    "points": [
+     [
+      100.0,
+      60.0
+     ],
+     [
+      120.0,
+      60.0
+     ]
+    ],
+    "tags": [
+     "dive",
+     "room:f1-r06",
+     "arch:puzzle"
+    ],
+    "type": "add_path",
+    "width": 3.0
+   },
+   {
+    "asset": "builtin:build_floor",
+    "id": "dw.f1.r06.e01",
+    "pos": [
+     87.8,
+     0.0,
+     47.8
+    ],
+    "rot_y": 0.0,
+    "solid": false,
+    "tags": [
+     "dive",
+     "room:f1-r06",
+     "arch:puzzle",
+     "kit:plates",
+     "plate"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:build_floor",
+    "id": "dw.f1.r06.e02",
+    "pos": [
+     92.2,
+     0.0,
+     47.8
+    ],
+    "rot_y": 0.0,
+    "solid": false,
+    "tags": [
+     "dive",
+     "room:f1-r06",
+     "arch:puzzle",
+     "kit:plates",
+     "plate"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:build_floor",
+    "id": "dw.f1.r06.e03",
+    "pos": [
+     87.8,
+     0.0,
+     52.2
+    ],
+    "rot_y": 0.0,
+    "solid": false,
+    "tags": [
+     "dive",
+     "room:f1-r06",
+     "arch:puzzle",
+     "kit:plates",
+     "plate"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:build_floor",
+    "id": "dw.f1.r06.e04",
+    "pos": [
+     92.2,
+     0.0,
+     52.2
+    ],
+    "rot_y": 0.0,
+    "solid": false,
+    "tags": [
+     "dive",
+     "room:f1-r06",
+     "arch:puzzle",
+     "kit:plates",
+     "plate"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:build_floor",
+    "id": "dw.f1.r06.e05",
+    "pos": [
+     107.8,
+     0.0,
+     47.8
+    ],
+    "rot_y": 0.0,
+    "solid": false,
+    "tags": [
+     "dive",
+     "room:f1-r06",
+     "arch:puzzle",
+     "kit:plates",
+     "plate"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:build_floor",
+    "id": "dw.f1.r06.e06",
+    "pos": [
+     112.2,
+     0.0,
+     47.8
+    ],
+    "rot_y": 0.0,
+    "solid": false,
+    "tags": [
+     "dive",
+     "room:f1-r06",
+     "arch:puzzle",
+     "kit:plates",
+     "plate"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:build_floor",
+    "id": "dw.f1.r06.e07",
+    "pos": [
+     107.8,
+     0.0,
+     52.2
+    ],
+    "rot_y": 0.0,
+    "solid": false,
+    "tags": [
+     "dive",
+     "room:f1-r06",
+     "arch:puzzle",
+     "kit:plates",
+     "plate"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:build_floor",
+    "id": "dw.f1.r06.e08",
+    "pos": [
+     112.2,
+     0.0,
+     52.2
+    ],
+    "rot_y": 0.0,
+    "solid": false,
+    "tags": [
+     "dive",
+     "room:f1-r06",
+     "arch:puzzle",
+     "kit:plates",
+     "plate"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:table",
+    "id": "dw.f1.r06.e09",
+    "pos": [
+     87.0,
+     0.0,
+     67.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r06",
+     "arch:puzzle",
+     "kit:mirrors",
+     "mirror"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:table",
+    "id": "dw.f1.r06.e10",
+    "pos": [
+     93.0,
+     0.0,
+     67.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r06",
+     "arch:puzzle",
+     "kit:mirrors",
+     "mirror"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:table",
+    "id": "dw.f1.r06.e11",
+    "pos": [
+     90.0,
+     0.0,
+     73.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r06",
+     "arch:puzzle",
+     "kit:mirrors",
+     "mirror"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:lamp",
+    "id": "dw.f1.r06.e12",
+    "pos": [
+     90.0,
+     0.0,
+     70.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r06",
+     "arch:puzzle",
+     "kit:mirrors",
+     "beam_source"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:build_floor",
+    "id": "dw.f1.r06.e13",
+    "pos": [
+     107.8,
+     0.0,
+     67.8
+    ],
+    "rot_y": 0.0,
+    "solid": false,
+    "tags": [
+     "dive",
+     "room:f1-r06",
+     "arch:puzzle",
+     "kit:plates",
+     "plate"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:build_floor",
+    "id": "dw.f1.r06.e14",
+    "pos": [
+     112.2,
+     0.0,
+     67.8
+    ],
+    "rot_y": 0.0,
+    "solid": false,
+    "tags": [
+     "dive",
+     "room:f1-r06",
+     "arch:puzzle",
+     "kit:plates",
+     "plate"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:build_floor",
+    "id": "dw.f1.r06.e15",
+    "pos": [
+     107.8,
+     0.0,
+     72.2
+    ],
+    "rot_y": 0.0,
+    "solid": false,
+    "tags": [
+     "dive",
+     "room:f1-r06",
+     "arch:puzzle",
+     "kit:plates",
+     "plate"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:build_floor",
+    "id": "dw.f1.r06.e16",
+    "pos": [
+     112.2,
+     0.0,
+     72.2
+    ],
+    "rot_y": 0.0,
+    "solid": false,
+    "tags": [
+     "dive",
+     "room:f1-r06",
+     "arch:puzzle",
+     "kit:plates",
+     "plate"
+    ],
+    "type": "place"
+   }
+  ],
+  "r2_2": [
+   {
+    "id": "dw.f1.r04.floor",
+    "rect": [
+     82.0,
+     82.0,
+     118.0,
+     118.0
+    ],
+    "type": "paint_zone",
+    "zone": "dive_floor"
+   },
+   {
+    "id": "dw.f1.r04.zone",
+    "rect": [
+     85.0,
+     85.0,
+     115.0,
+     115.0
+    ],
+    "type": "paint_zone",
+    "zone": "dive_code"
+   },
+   {
+    "id": "dw.f1.r04.p0",
+    "kind": "dive_path",
+    "points": [
+     [
+      100.0,
+      100.0
+     ],
+     [
+      80.0,
+      100.0
+     ]
+    ],
+    "tags": [
+     "dive",
+     "room:f1-r04",
+     "arch:code_lock"
+    ],
+    "type": "add_path",
+    "width": 3.0
+   },
+   {
+    "id": "dw.f1.r04.p1",
+    "kind": "dive_locked",
+    "points": [
+     [
+      100.0,
+      100.0
+     ],
+     [
+      100.0,
+      80.0
+     ]
+    ],
+    "tags": [
+     "dive",
+     "room:f1-r04",
+     "arch:code_lock"
+    ],
+    "type": "add_path",
+    "width": 3.0
+   },
+   {
+    "asset": "builtin:table",
+    "footprint": [
+     1.4,
+     0.8
+    ],
+    "height": 1.1,
+    "id": "dw.f1.r04.e01",
+    "pos": [
+     90.0,
+     0.0,
+     90.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r04",
+     "arch:code_lock",
+     "kit:terminal",
+     "terminal",
+     "campusos"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:lamp",
+    "id": "dw.f1.r04.e02",
+    "pos": [
+     92.5,
+     0.0,
+     90.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r04",
+     "arch:code_lock",
+     "kit:terminal"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f1.r04.e03",
+    "pos": [
+     87.0,
+     0.0,
+     93.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r04",
+     "arch:code_lock",
+     "kit:terminal"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:build_doorway",
+    "id": "dw.f1.r04.e04",
+    "pos": [
+     110.0,
+     0.0,
+     90.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r04",
+     "arch:code_lock",
+     "kit:doorway",
+     "lock_door"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:lamp",
+    "id": "dw.f1.r04.e05",
+    "pos": [
+     107.0,
+     0.0,
+     92.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r04",
+     "arch:code_lock",
+     "kit:doorway"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:lamp",
+    "id": "dw.f1.r04.e06",
+    "pos": [
+     113.0,
+     0.0,
+     92.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r04",
+     "arch:code_lock",
+     "kit:doorway"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f1.r04.e07",
+    "pos": [
+     88.0,
+     0.0,
+     108.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r04",
+     "arch:code_lock",
+     "kit:crates"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f1.r04.e08",
+    "pos": [
+     90.0,
+     0.0,
+     108.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r04",
+     "arch:code_lock",
+     "kit:crates"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f1.r04.e09",
+    "pos": [
+     92.0,
+     0.0,
+     108.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r04",
+     "arch:code_lock",
+     "kit:crates"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f1.r04.e10",
+    "pos": [
+     89.0,
+     0.0,
+     111.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r04",
+     "arch:code_lock",
+     "kit:crates"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f1.r04.e11",
+    "pos": [
+     91.0,
+     0.0,
+     111.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r04",
+     "arch:code_lock",
+     "kit:crates"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "footprint": [
+     1.5,
+     1.5
+    ],
+    "height": 4.0,
+    "id": "dw.f1.r04.e12",
+    "pos": [
+     107.0,
+     0.0,
+     107.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r04",
+     "arch:code_lock",
+     "kit:pillars",
+     "pillar"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "footprint": [
+     1.5,
+     1.5
+    ],
+    "height": 4.0,
+    "id": "dw.f1.r04.e13",
+    "pos": [
+     113.0,
+     0.0,
+     107.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r04",
+     "arch:code_lock",
+     "kit:pillars",
+     "pillar"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "footprint": [
+     1.5,
+     1.5
+    ],
+    "height": 4.0,
+    "id": "dw.f1.r04.e14",
+    "pos": [
+     107.0,
+     0.0,
+     113.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r04",
+     "arch:code_lock",
+     "kit:pillars",
+     "pillar"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "footprint": [
+     1.5,
+     1.5
+    ],
+    "height": 4.0,
+    "id": "dw.f1.r04.e15",
+    "pos": [
+     113.0,
+     0.0,
+     113.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r04",
+     "arch:code_lock",
+     "kit:pillars",
+     "pillar"
+    ],
+    "type": "place"
+   }
+  ],
+  "r3_1": [
+   {
+    "id": "dw.f1.r07.floor",
+    "rect": [
+     122.0,
+     42.0,
+     158.0,
+     78.0
+    ],
+    "type": "paint_zone",
+    "zone": "dive_floor"
+   },
+   {
+    "id": "dw.f1.r07.zone",
+    "rect": [
+     125.0,
+     45.0,
+     155.0,
+     75.0
+    ],
+    "type": "paint_zone",
+    "zone": "dive_boss"
+   },
+   {
+    "id": "dw.f1.r07.p0",
+    "kind": "dive_gate",
+    "points": [
+     [
+      140.0,
+      60.0
+     ],
+     [
+      120.0,
+      60.0
+     ]
+    ],
+    "tags": [
+     "dive",
+     "room:f1-r07",
+     "arch:boss_gate"
+    ],
+    "type": "add_path",
+    "width": 3.0
+   },
+   {
+    "asset": "builtin:crate",
+    "footprint": [
+     1.5,
+     1.5
+    ],
+    "height": 4.0,
+    "id": "dw.f1.r07.e01",
+    "pos": [
+     127.0,
+     0.0,
+     47.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r07",
+     "arch:boss_gate",
+     "kit:pillars",
+     "pillar"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "footprint": [
+     1.5,
+     1.5
+    ],
+    "height": 4.0,
+    "id": "dw.f1.r07.e02",
+    "pos": [
+     133.0,
+     0.0,
+     47.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r07",
+     "arch:boss_gate",
+     "kit:pillars",
+     "pillar"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "footprint": [
+     1.5,
+     1.5
+    ],
+    "height": 4.0,
+    "id": "dw.f1.r07.e03",
+    "pos": [
+     127.0,
+     0.0,
+     53.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r07",
+     "arch:boss_gate",
+     "kit:pillars",
+     "pillar"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "footprint": [
+     1.5,
+     1.5
+    ],
+    "height": 4.0,
+    "id": "dw.f1.r07.e04",
+    "pos": [
+     133.0,
+     0.0,
+     53.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r07",
+     "arch:boss_gate",
+     "kit:pillars",
+     "pillar"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:build_ramp",
+    "id": "dw.f1.r07.e05",
+    "pos": [
+     150.0,
+     0.0,
+     50.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r07",
+     "arch:boss_gate",
+     "kit:stair",
+     "stair"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:lamp",
+    "id": "dw.f1.r07.e06",
+    "pos": [
+     153.0,
+     0.0,
+     53.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r07",
+     "arch:boss_gate",
+     "kit:stair"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "footprint": [
+     1.5,
+     1.5
+    ],
+    "height": 4.0,
+    "id": "dw.f1.r07.e07",
+    "pos": [
+     127.0,
+     0.0,
+     67.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r07",
+     "arch:boss_gate",
+     "kit:pillars",
+     "pillar"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "footprint": [
+     1.5,
+     1.5
+    ],
+    "height": 4.0,
+    "id": "dw.f1.r07.e08",
+    "pos": [
+     133.0,
+     0.0,
+     67.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r07",
+     "arch:boss_gate",
+     "kit:pillars",
+     "pillar"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "footprint": [
+     1.5,
+     1.5
+    ],
+    "height": 4.0,
+    "id": "dw.f1.r07.e09",
+    "pos": [
+     127.0,
+     0.0,
+     73.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r07",
+     "arch:boss_gate",
+     "kit:pillars",
+     "pillar"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "footprint": [
+     1.5,
+     1.5
+    ],
+    "height": 4.0,
+    "id": "dw.f1.r07.e10",
+    "pos": [
+     133.0,
+     0.0,
+     73.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r07",
+     "arch:boss_gate",
+     "kit:pillars",
+     "pillar"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:build_doorway",
+    "id": "dw.f1.r07.e11",
+    "pos": [
+     150.0,
+     0.0,
+     70.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r07",
+     "arch:boss_gate",
+     "kit:gate",
+     "boss_gate"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:lamp",
+    "id": "dw.f1.r07.e12",
+    "pos": [
+     147.0,
+     0.0,
+     72.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r07",
+     "arch:boss_gate",
+     "kit:gate"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:lamp",
+    "id": "dw.f1.r07.e13",
+    "pos": [
+     153.0,
+     0.0,
+     72.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r07",
+     "arch:boss_gate",
+     "kit:gate"
+    ],
+    "type": "place"
+   },
+   {
+    "archetype": "dive_boss.overdue-librarian-thing",
+    "count": 1,
+    "id": "dw.f1.r07.n0",
+    "pos": [
+     146.5,
+     0.0,
+     66.5
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r07",
+     "arch:boss_gate"
+    ],
+    "type": "spawn_npc"
+   },
+   {
+    "archetype": "dive_mob.sticky-note-swarm",
+    "count": 4,
+    "id": "dw.f1.r07.n1",
+    "pos": [
+     133.0,
+     0.0,
+     60.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r07",
+     "arch:boss_gate"
+    ],
+    "type": "spawn_npc"
+   },
+   {
+    "archetype": "dive_mob.hall-monitor-echo",
+    "count": 4,
+    "id": "dw.f1.r07.n2",
+    "pos": [
+     140.0,
+     0.0,
+     53.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f1-r07",
+     "arch:boss_gate"
+    ],
+    "type": "spawn_npc"
+   }
+  ],
+  "r5_1": [
+   {
+    "id": "dw.f2.r00.floor",
+    "rect": [
+     202.0,
+     42.0,
+     238.0,
+     78.0
+    ],
+    "type": "paint_zone",
+    "zone": "dive_floor"
+   },
+   {
+    "id": "dw.f2.r00.zone",
+    "rect": [
+     205.0,
+     45.0,
+     235.0,
+     75.0
+    ],
+    "type": "paint_zone",
+    "zone": "dive_safe"
+   },
+   {
+    "id": "dw.f2.r00.p0",
+    "kind": "dive_path",
+    "points": [
+     [
+      220.0,
+      60.0
+     ],
+     [
+      220.0,
+      80.0
+     ]
+    ],
+    "tags": [
+     "dive",
+     "room:f2-r00",
+     "arch:safe_town"
+    ],
+    "type": "add_path",
+    "width": 3.0
+   },
+   {
+    "id": "dw.f2.r00.p1",
+    "kind": "dive_hidden",
+    "points": [
+     [
+      220.0,
+      60.0
+     ],
+     [
+      240.0,
+      60.0
+     ]
+    ],
+    "tags": [
+     "dive",
+     "room:f2-r00",
+     "arch:safe_town"
+    ],
+    "type": "add_path",
+    "width": 3.0
+   },
+   {
+    "asset": "builtin:shop",
+    "id": "dw.f2.r00.e01",
+    "pos": [
+     210.0,
+     0.0,
+     49.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r00",
+     "arch:safe_town",
+     "kit:shops"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:lamp",
+    "id": "dw.f2.r00.e02",
+    "pos": [
+     215.0,
+     0.0,
+     54.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r00",
+     "arch:safe_town",
+     "kit:shops"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:shop",
+    "id": "dw.f2.r00.e03",
+    "pos": [
+     230.0,
+     0.0,
+     49.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r00",
+     "arch:safe_town",
+     "kit:shops"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:lamp",
+    "id": "dw.f2.r00.e04",
+    "pos": [
+     235.0,
+     0.0,
+     54.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r00",
+     "arch:safe_town",
+     "kit:shops"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:bench",
+    "id": "dw.f2.r00.e05",
+    "pos": [
+     207.8,
+     0.0,
+     70.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r00",
+     "arch:safe_town",
+     "kit:benches"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:bench",
+    "id": "dw.f2.r00.e06",
+    "pos": [
+     212.2,
+     0.0,
+     70.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r00",
+     "arch:safe_town",
+     "kit:benches"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:lamp",
+    "id": "dw.f2.r00.e07",
+    "pos": [
+     210.0,
+     0.0,
+     73.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r00",
+     "arch:safe_town",
+     "kit:benches"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:planter",
+    "id": "dw.f2.r00.e08",
+    "pos": [
+     210.0,
+     0.0,
+     67.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r00",
+     "arch:safe_town",
+     "kit:benches"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:planter",
+    "footprint": [
+     2.0,
+     2.0
+    ],
+    "height": 3.0,
+    "id": "dw.f2.r00.e09",
+    "pos": [
+     230.0,
+     0.0,
+     70.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r00",
+     "arch:safe_town",
+     "kit:waypoint",
+     "waypoint",
+     "save"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:lamp",
+    "id": "dw.f2.r00.e10",
+    "pos": [
+     233.0,
+     0.0,
+     73.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r00",
+     "arch:safe_town",
+     "kit:waypoint"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:lamp",
+    "id": "dw.f2.r00.e11",
+    "pos": [
+     227.0,
+     0.0,
+     73.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r00",
+     "arch:safe_town",
+     "kit:waypoint"
+    ],
+    "type": "place"
+   },
+   {
+    "archetype": "dive_npc.vendor",
+    "count": 2,
+    "id": "dw.f2.r00.n0",
+    "pos": [
+     210.0,
+     0.0,
+     54.5
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r00",
+     "arch:safe_town"
+    ],
+    "type": "spawn_npc"
+   },
+   {
+    "archetype": "dive_npc.guide",
+    "count": 1,
+    "id": "dw.f2.r00.n1",
+    "pos": [
+     210.0,
+     0.0,
+     74.5
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r00",
+     "arch:safe_town"
+    ],
+    "type": "spawn_npc"
+   }
+  ],
+  "r5_2": [
+   {
+    "id": "dw.f2.r01.floor",
+    "rect": [
+     202.0,
+     82.0,
+     238.0,
+     118.0
+    ],
+    "type": "paint_zone",
+    "zone": "dive_floor"
+   },
+   {
+    "id": "dw.f2.r01.zone",
+    "rect": [
+     205.0,
+     85.0,
+     235.0,
+     115.0
+    ],
+    "type": "paint_zone",
+    "zone": "dive_trial"
+   },
+   {
+    "id": "dw.f2.r01.p0",
+    "kind": "dive_path",
+    "points": [
+     [
+      220.0,
+      100.0
+     ],
+     [
+      220.0,
+      80.0
+     ]
+    ],
+    "tags": [
+     "dive",
+     "room:f2-r01",
+     "arch:trial"
+    ],
+    "type": "add_path",
+    "width": 3.0
+   },
+   {
+    "id": "dw.f2.r01.p1",
+    "kind": "dive_path",
+    "points": [
+     [
+      220.0,
+      100.0
+     ],
+     [
+      240.0,
+      100.0
+     ]
+    ],
+    "tags": [
+     "dive",
+     "room:f2-r01",
+     "arch:trial"
+    ],
+    "type": "add_path",
+    "width": 3.0
+   },
+   {
+    "asset": "builtin:ledge",
+    "id": "dw.f2.r01.e01",
+    "pos": [
+     210.0,
+     0.0,
+     86.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r01",
+     "arch:trial",
+     "kit:ledges"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:ledge",
+    "id": "dw.f2.r01.e02",
+    "pos": [
+     210.0,
+     0.0,
+     90.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r01",
+     "arch:trial",
+     "kit:ledges"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:ledge",
+    "id": "dw.f2.r01.e03",
+    "pos": [
+     210.0,
+     0.0,
+     94.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r01",
+     "arch:trial",
+     "kit:ledges"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:rail",
+    "id": "dw.f2.r01.e04",
+    "pos": [
+     230.0,
+     0.0,
+     88.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r01",
+     "arch:trial",
+     "kit:rails"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:rail",
+    "id": "dw.f2.r01.e05",
+    "pos": [
+     230.0,
+     0.0,
+     92.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r01",
+     "arch:trial",
+     "kit:rails"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f2.r01.e06",
+    "pos": [
+     226.0,
+     0.0,
+     94.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r01",
+     "arch:trial",
+     "kit:rails"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:build_platform",
+    "id": "dw.f2.r01.e07",
+    "pos": [
+     210.0,
+     0.0,
+     110.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r01",
+     "arch:trial",
+     "kit:platform"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f2.r01.e08",
+    "pos": [
+     228.0,
+     0.0,
+     108.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r01",
+     "arch:trial",
+     "kit:crates"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f2.r01.e09",
+    "pos": [
+     230.0,
+     0.0,
+     108.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r01",
+     "arch:trial",
+     "kit:crates"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f2.r01.e10",
+    "pos": [
+     232.0,
+     0.0,
+     108.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r01",
+     "arch:trial",
+     "kit:crates"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f2.r01.e11",
+    "pos": [
+     229.0,
+     0.0,
+     111.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r01",
+     "arch:trial",
+     "kit:crates"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f2.r01.e12",
+    "pos": [
+     231.0,
+     0.0,
+     111.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r01",
+     "arch:trial",
+     "kit:crates"
+    ],
+    "type": "place"
+   },
+   {
+    "archetype": "dive_mob.vending-golem",
+    "count": 1,
+    "id": "dw.f2.r01.n0",
+    "pos": [
+     230.0,
+     0.0,
+     95.5
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r01",
+     "arch:trial"
+    ],
+    "type": "spawn_npc"
+   },
+   {
+    "archetype": "dive_mob.sticky-note-swarm",
+    "count": 6,
+    "id": "dw.f2.r01.n1",
+    "pos": [
+     210.0,
+     0.0,
+     104.5
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r01",
+     "arch:trial"
+    ],
+    "type": "spawn_npc"
+   }
+  ],
+  "r6_1": [
+   {
+    "id": "dw.f2.r03.floor",
+    "rect": [
+     242.0,
+     42.0,
+     278.0,
+     78.0
+    ],
+    "type": "paint_zone",
+    "zone": "dive_floor"
+   },
+   {
+    "id": "dw.f2.r03.zone",
+    "rect": [
+     245.0,
+     45.0,
+     275.0,
+     75.0
+    ],
+    "type": "paint_zone",
+    "zone": "dive_hidden"
+   },
+   {
+    "id": "dw.f2.r03.p0",
+    "kind": "dive_hidden",
+    "points": [
+     [
+      260.0,
+      60.0
+     ],
+     [
+      240.0,
+      60.0
+     ]
+    ],
+    "tags": [
+     "dive",
+     "room:f2-r03",
+     "arch:hidden"
+    ],
+    "type": "add_path",
+    "width": 3.0
+   },
+   {
+    "asset": "builtin:crate",
+    "footprint": [
+     1.4,
+     1.0
+    ],
+    "height": 1.0,
+    "id": "dw.f2.r03.e01",
+    "pos": [
+     250.0,
+     0.0,
+     50.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r03",
+     "arch:hidden",
+     "kit:chest",
+     "loot_chest"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:planter",
+    "id": "dw.f2.r03.e02",
+    "pos": [
+     247.0,
+     0.0,
+     53.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r03",
+     "arch:hidden",
+     "kit:chest"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:planter",
+    "id": "dw.f2.r03.e03",
+    "pos": [
+     253.0,
+     0.0,
+     53.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r03",
+     "arch:hidden",
+     "kit:chest"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f2.r03.e04",
+    "pos": [
+     268.0,
+     0.0,
+     48.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r03",
+     "arch:hidden",
+     "kit:crates"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f2.r03.e05",
+    "pos": [
+     270.0,
+     0.0,
+     48.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r03",
+     "arch:hidden",
+     "kit:crates"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f2.r03.e06",
+    "pos": [
+     272.0,
+     0.0,
+     48.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r03",
+     "arch:hidden",
+     "kit:crates"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f2.r03.e07",
+    "pos": [
+     269.0,
+     0.0,
+     51.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r03",
+     "arch:hidden",
+     "kit:crates"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f2.r03.e08",
+    "pos": [
+     271.0,
+     0.0,
+     51.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r03",
+     "arch:hidden",
+     "kit:crates"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:bench",
+    "id": "dw.f2.r03.e09",
+    "pos": [
+     247.8,
+     0.0,
+     70.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r03",
+     "arch:hidden",
+     "kit:benches"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:bench",
+    "id": "dw.f2.r03.e10",
+    "pos": [
+     252.2,
+     0.0,
+     70.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r03",
+     "arch:hidden",
+     "kit:benches"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:lamp",
+    "id": "dw.f2.r03.e11",
+    "pos": [
+     250.0,
+     0.0,
+     73.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r03",
+     "arch:hidden",
+     "kit:benches"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:planter",
+    "id": "dw.f2.r03.e12",
+    "pos": [
+     250.0,
+     0.0,
+     67.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r03",
+     "arch:hidden",
+     "kit:benches"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:table",
+    "id": "dw.f2.r03.e13",
+    "pos": [
+     267.0,
+     0.0,
+     67.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r03",
+     "arch:hidden",
+     "kit:mirrors",
+     "mirror"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:table",
+    "id": "dw.f2.r03.e14",
+    "pos": [
+     273.0,
+     0.0,
+     67.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r03",
+     "arch:hidden",
+     "kit:mirrors",
+     "mirror"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:table",
+    "id": "dw.f2.r03.e15",
+    "pos": [
+     270.0,
+     0.0,
+     73.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r03",
+     "arch:hidden",
+     "kit:mirrors",
+     "mirror"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:lamp",
+    "id": "dw.f2.r03.e16",
+    "pos": [
+     270.0,
+     0.0,
+     70.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r03",
+     "arch:hidden",
+     "kit:mirrors",
+     "beam_source"
+    ],
+    "type": "place"
+   }
+  ],
+  "r6_2": [
+   {
+    "id": "dw.f2.r02.floor",
+    "rect": [
+     242.0,
+     82.0,
+     278.0,
+     118.0
+    ],
+    "type": "paint_zone",
+    "zone": "dive_floor"
+   },
+   {
+    "id": "dw.f2.r02.zone",
+    "rect": [
+     245.0,
+     85.0,
+     275.0,
+     115.0
+    ],
+    "type": "paint_zone",
+    "zone": "dive_arena"
+   },
+   {
+    "id": "dw.f2.r02.p0",
+    "kind": "dive_path",
+    "points": [
+     [
+      260.0,
+      100.0
+     ],
+     [
+      240.0,
+      100.0
+     ]
+    ],
+    "tags": [
+     "dive",
+     "room:f2-r02",
+     "arch:mob_arena"
+    ],
+    "type": "add_path",
+    "width": 3.0
+   },
+   {
+    "id": "dw.f2.r02.p1",
+    "kind": "dive_path",
+    "points": [
+     [
+      260.0,
+      100.0
+     ],
+     [
+      280.0,
+      100.0
+     ]
+    ],
+    "tags": [
+     "dive",
+     "room:f2-r02",
+     "arch:mob_arena"
+    ],
+    "type": "add_path",
+    "width": 3.0
+   },
+   {
+    "asset": "builtin:crate",
+    "footprint": [
+     1.5,
+     1.5
+    ],
+    "height": 4.0,
+    "id": "dw.f2.r02.e01",
+    "pos": [
+     247.0,
+     0.0,
+     87.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r02",
+     "arch:mob_arena",
+     "kit:pillars",
+     "pillar"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "footprint": [
+     1.5,
+     1.5
+    ],
+    "height": 4.0,
+    "id": "dw.f2.r02.e02",
+    "pos": [
+     253.0,
+     0.0,
+     87.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r02",
+     "arch:mob_arena",
+     "kit:pillars",
+     "pillar"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "footprint": [
+     1.5,
+     1.5
+    ],
+    "height": 4.0,
+    "id": "dw.f2.r02.e03",
+    "pos": [
+     247.0,
+     0.0,
+     93.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r02",
+     "arch:mob_arena",
+     "kit:pillars",
+     "pillar"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "footprint": [
+     1.5,
+     1.5
+    ],
+    "height": 4.0,
+    "id": "dw.f2.r02.e04",
+    "pos": [
+     253.0,
+     0.0,
+     93.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r02",
+     "arch:mob_arena",
+     "kit:pillars",
+     "pillar"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f2.r02.e05",
+    "pos": [
+     268.0,
+     0.0,
+     88.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r02",
+     "arch:mob_arena",
+     "kit:crates"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f2.r02.e06",
+    "pos": [
+     270.0,
+     0.0,
+     88.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r02",
+     "arch:mob_arena",
+     "kit:crates"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f2.r02.e07",
+    "pos": [
+     272.0,
+     0.0,
+     88.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r02",
+     "arch:mob_arena",
+     "kit:crates"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f2.r02.e08",
+    "pos": [
+     269.0,
+     0.0,
+     91.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r02",
+     "arch:mob_arena",
+     "kit:crates"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f2.r02.e09",
+    "pos": [
+     271.0,
+     0.0,
+     91.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r02",
+     "arch:mob_arena",
+     "kit:crates"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "footprint": [
+     1.5,
+     1.5
+    ],
+    "height": 4.0,
+    "id": "dw.f2.r02.e10",
+    "pos": [
+     247.0,
+     0.0,
+     107.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r02",
+     "arch:mob_arena",
+     "kit:pillars",
+     "pillar"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "footprint": [
+     1.5,
+     1.5
+    ],
+    "height": 4.0,
+    "id": "dw.f2.r02.e11",
+    "pos": [
+     253.0,
+     0.0,
+     107.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r02",
+     "arch:mob_arena",
+     "kit:pillars",
+     "pillar"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "footprint": [
+     1.5,
+     1.5
+    ],
+    "height": 4.0,
+    "id": "dw.f2.r02.e12",
+    "pos": [
+     247.0,
+     0.0,
+     113.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r02",
+     "arch:mob_arena",
+     "kit:pillars",
+     "pillar"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "footprint": [
+     1.5,
+     1.5
+    ],
+    "height": 4.0,
+    "id": "dw.f2.r02.e13",
+    "pos": [
+     253.0,
+     0.0,
+     113.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r02",
+     "arch:mob_arena",
+     "kit:pillars",
+     "pillar"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f2.r02.e14",
+    "pos": [
+     268.0,
+     0.0,
+     108.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r02",
+     "arch:mob_arena",
+     "kit:crates"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f2.r02.e15",
+    "pos": [
+     270.0,
+     0.0,
+     108.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r02",
+     "arch:mob_arena",
+     "kit:crates"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f2.r02.e16",
+    "pos": [
+     272.0,
+     0.0,
+     108.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r02",
+     "arch:mob_arena",
+     "kit:crates"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f2.r02.e17",
+    "pos": [
+     269.0,
+     0.0,
+     111.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r02",
+     "arch:mob_arena",
+     "kit:crates"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f2.r02.e18",
+    "pos": [
+     271.0,
+     0.0,
+     111.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r02",
+     "arch:mob_arena",
+     "kit:crates"
+    ],
+    "type": "place"
+   },
+   {
+    "archetype": "dive_mob.vending-golem",
+    "count": 1,
+    "id": "dw.f2.r02.n0",
+    "pos": [
+     270.0,
+     0.0,
+     95.5
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r02",
+     "arch:mob_arena"
+    ],
+    "type": "spawn_npc"
+   },
+   {
+    "archetype": "dive_mob.backpack-mimic",
+    "count": 4,
+    "id": "dw.f2.r02.n1",
+    "pos": [
+     250.0,
+     0.0,
+     104.5
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r02",
+     "arch:mob_arena"
+    ],
+    "type": "spawn_npc"
+   },
+   {
+    "archetype": "dive_mob.sticky-note-swarm",
+    "count": 6,
+    "id": "dw.f2.r02.n2",
+    "pos": [
+     270.0,
+     0.0,
+     115.5
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r02",
+     "arch:mob_arena"
+    ],
+    "type": "spawn_npc"
+   }
+  ],
+  "r7_2": [
+   {
+    "id": "dw.f2.r04.floor",
+    "rect": [
+     282.0,
+     82.0,
+     318.0,
+     118.0
+    ],
+    "type": "paint_zone",
+    "zone": "dive_floor"
+   },
+   {
+    "id": "dw.f2.r04.zone",
+    "rect": [
+     285.0,
+     85.0,
+     315.0,
+     115.0
+    ],
+    "type": "paint_zone",
+    "zone": "dive_puzzle"
+   },
+   {
+    "id": "dw.f2.r04.p0",
+    "kind": "dive_path",
+    "points": [
+     [
+      300.0,
+      100.0
+     ],
+     [
+      280.0,
+      100.0
+     ]
+    ],
+    "tags": [
+     "dive",
+     "room:f2-r04",
+     "arch:puzzle"
+    ],
+    "type": "add_path",
+    "width": 3.0
+   },
+   {
+    "id": "dw.f2.r04.p1",
+    "kind": "dive_path",
+    "points": [
+     [
+      300.0,
+      100.0
+     ],
+     [
+      320.0,
+      100.0
+     ]
+    ],
+    "tags": [
+     "dive",
+     "room:f2-r04",
+     "arch:puzzle"
+    ],
+    "type": "add_path",
+    "width": 3.0
+   },
+   {
+    "asset": "builtin:build_floor",
+    "id": "dw.f2.r04.e01",
+    "pos": [
+     287.8,
+     0.0,
+     87.8
+    ],
+    "rot_y": 0.0,
+    "solid": false,
+    "tags": [
+     "dive",
+     "room:f2-r04",
+     "arch:puzzle",
+     "kit:plates",
+     "plate"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:build_floor",
+    "id": "dw.f2.r04.e02",
+    "pos": [
+     292.2,
+     0.0,
+     87.8
+    ],
+    "rot_y": 0.0,
+    "solid": false,
+    "tags": [
+     "dive",
+     "room:f2-r04",
+     "arch:puzzle",
+     "kit:plates",
+     "plate"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:build_floor",
+    "id": "dw.f2.r04.e03",
+    "pos": [
+     287.8,
+     0.0,
+     92.2
+    ],
+    "rot_y": 0.0,
+    "solid": false,
+    "tags": [
+     "dive",
+     "room:f2-r04",
+     "arch:puzzle",
+     "kit:plates",
+     "plate"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:build_floor",
+    "id": "dw.f2.r04.e04",
+    "pos": [
+     292.2,
+     0.0,
+     92.2
+    ],
+    "rot_y": 0.0,
+    "solid": false,
+    "tags": [
+     "dive",
+     "room:f2-r04",
+     "arch:puzzle",
+     "kit:plates",
+     "plate"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:build_floor",
+    "id": "dw.f2.r04.e05",
+    "pos": [
+     307.8,
+     0.0,
+     87.8
+    ],
+    "rot_y": 0.0,
+    "solid": false,
+    "tags": [
+     "dive",
+     "room:f2-r04",
+     "arch:puzzle",
+     "kit:plates",
+     "plate"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:build_floor",
+    "id": "dw.f2.r04.e06",
+    "pos": [
+     312.2,
+     0.0,
+     87.8
+    ],
+    "rot_y": 0.0,
+    "solid": false,
+    "tags": [
+     "dive",
+     "room:f2-r04",
+     "arch:puzzle",
+     "kit:plates",
+     "plate"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:build_floor",
+    "id": "dw.f2.r04.e07",
+    "pos": [
+     307.8,
+     0.0,
+     92.2
+    ],
+    "rot_y": 0.0,
+    "solid": false,
+    "tags": [
+     "dive",
+     "room:f2-r04",
+     "arch:puzzle",
+     "kit:plates",
+     "plate"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:build_floor",
+    "id": "dw.f2.r04.e08",
+    "pos": [
+     312.2,
+     0.0,
+     92.2
+    ],
+    "rot_y": 0.0,
+    "solid": false,
+    "tags": [
+     "dive",
+     "room:f2-r04",
+     "arch:puzzle",
+     "kit:plates",
+     "plate"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:table",
+    "id": "dw.f2.r04.e09",
+    "pos": [
+     287.0,
+     0.0,
+     107.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r04",
+     "arch:puzzle",
+     "kit:mirrors",
+     "mirror"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:table",
+    "id": "dw.f2.r04.e10",
+    "pos": [
+     293.0,
+     0.0,
+     107.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r04",
+     "arch:puzzle",
+     "kit:mirrors",
+     "mirror"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:table",
+    "id": "dw.f2.r04.e11",
+    "pos": [
+     290.0,
+     0.0,
+     113.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r04",
+     "arch:puzzle",
+     "kit:mirrors",
+     "mirror"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:lamp",
+    "id": "dw.f2.r04.e12",
+    "pos": [
+     290.0,
+     0.0,
+     110.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r04",
+     "arch:puzzle",
+     "kit:mirrors",
+     "beam_source"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:build_floor",
+    "id": "dw.f2.r04.e13",
+    "pos": [
+     307.8,
+     0.0,
+     107.8
+    ],
+    "rot_y": 0.0,
+    "solid": false,
+    "tags": [
+     "dive",
+     "room:f2-r04",
+     "arch:puzzle",
+     "kit:plates",
+     "plate"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:build_floor",
+    "id": "dw.f2.r04.e14",
+    "pos": [
+     312.2,
+     0.0,
+     107.8
+    ],
+    "rot_y": 0.0,
+    "solid": false,
+    "tags": [
+     "dive",
+     "room:f2-r04",
+     "arch:puzzle",
+     "kit:plates",
+     "plate"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:build_floor",
+    "id": "dw.f2.r04.e15",
+    "pos": [
+     307.8,
+     0.0,
+     112.2
+    ],
+    "rot_y": 0.0,
+    "solid": false,
+    "tags": [
+     "dive",
+     "room:f2-r04",
+     "arch:puzzle",
+     "kit:plates",
+     "plate"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:build_floor",
+    "id": "dw.f2.r04.e16",
+    "pos": [
+     312.2,
+     0.0,
+     112.2
+    ],
+    "rot_y": 0.0,
+    "solid": false,
+    "tags": [
+     "dive",
+     "room:f2-r04",
+     "arch:puzzle",
+     "kit:plates",
+     "plate"
+    ],
+    "type": "place"
+   }
+  ],
+  "r8_0": [
+   {
+    "id": "dw.f2.r07.floor",
+    "rect": [
+     322.0,
+     2.0,
+     358.0,
+     38.0
+    ],
+    "type": "paint_zone",
+    "zone": "dive_floor"
+   },
+   {
+    "id": "dw.f2.r07.zone",
+    "rect": [
+     325.0,
+     5.0,
+     355.0,
+     35.0
+    ],
+    "type": "paint_zone",
+    "zone": "dive_boss"
+   },
+   {
+    "id": "dw.f2.r07.p0",
+    "kind": "dive_gate",
+    "points": [
+     [
+      340.0,
+      20.0
+     ],
+     [
+      340.0,
+      40.0
+     ]
+    ],
+    "tags": [
+     "dive",
+     "room:f2-r07",
+     "arch:boss_gate"
+    ],
+    "type": "add_path",
+    "width": 3.0
+   },
+   {
+    "asset": "builtin:crate",
+    "footprint": [
+     1.5,
+     1.5
+    ],
+    "height": 4.0,
+    "id": "dw.f2.r07.e01",
+    "pos": [
+     327.0,
+     0.0,
+     7.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r07",
+     "arch:boss_gate",
+     "kit:pillars",
+     "pillar"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "footprint": [
+     1.5,
+     1.5
+    ],
+    "height": 4.0,
+    "id": "dw.f2.r07.e02",
+    "pos": [
+     333.0,
+     0.0,
+     7.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r07",
+     "arch:boss_gate",
+     "kit:pillars",
+     "pillar"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "footprint": [
+     1.5,
+     1.5
+    ],
+    "height": 4.0,
+    "id": "dw.f2.r07.e03",
+    "pos": [
+     327.0,
+     0.0,
+     13.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r07",
+     "arch:boss_gate",
+     "kit:pillars",
+     "pillar"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "footprint": [
+     1.5,
+     1.5
+    ],
+    "height": 4.0,
+    "id": "dw.f2.r07.e04",
+    "pos": [
+     333.0,
+     0.0,
+     13.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r07",
+     "arch:boss_gate",
+     "kit:pillars",
+     "pillar"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:build_ramp",
+    "id": "dw.f2.r07.e05",
+    "pos": [
+     350.0,
+     0.0,
+     10.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r07",
+     "arch:boss_gate",
+     "kit:stair",
+     "stair"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:lamp",
+    "id": "dw.f2.r07.e06",
+    "pos": [
+     353.0,
+     0.0,
+     13.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r07",
+     "arch:boss_gate",
+     "kit:stair"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "footprint": [
+     1.5,
+     1.5
+    ],
+    "height": 4.0,
+    "id": "dw.f2.r07.e07",
+    "pos": [
+     327.0,
+     0.0,
+     27.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r07",
+     "arch:boss_gate",
+     "kit:pillars",
+     "pillar"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "footprint": [
+     1.5,
+     1.5
+    ],
+    "height": 4.0,
+    "id": "dw.f2.r07.e08",
+    "pos": [
+     333.0,
+     0.0,
+     27.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r07",
+     "arch:boss_gate",
+     "kit:pillars",
+     "pillar"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "footprint": [
+     1.5,
+     1.5
+    ],
+    "height": 4.0,
+    "id": "dw.f2.r07.e09",
+    "pos": [
+     327.0,
+     0.0,
+     33.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r07",
+     "arch:boss_gate",
+     "kit:pillars",
+     "pillar"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "footprint": [
+     1.5,
+     1.5
+    ],
+    "height": 4.0,
+    "id": "dw.f2.r07.e10",
+    "pos": [
+     333.0,
+     0.0,
+     33.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r07",
+     "arch:boss_gate",
+     "kit:pillars",
+     "pillar"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:build_doorway",
+    "id": "dw.f2.r07.e11",
+    "pos": [
+     350.0,
+     0.0,
+     30.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r07",
+     "arch:boss_gate",
+     "kit:gate",
+     "boss_gate"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:lamp",
+    "id": "dw.f2.r07.e12",
+    "pos": [
+     347.0,
+     0.0,
+     32.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r07",
+     "arch:boss_gate",
+     "kit:gate"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:lamp",
+    "id": "dw.f2.r07.e13",
+    "pos": [
+     353.0,
+     0.0,
+     32.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r07",
+     "arch:boss_gate",
+     "kit:gate"
+    ],
+    "type": "place"
+   },
+   {
+    "archetype": "dive_boss.overdue-librarian-thing",
+    "count": 1,
+    "id": "dw.f2.r07.n0",
+    "pos": [
+     346.5,
+     0.0,
+     26.5
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r07",
+     "arch:boss_gate"
+    ],
+    "type": "spawn_npc"
+   },
+   {
+    "archetype": "dive_mob.projector-wraith",
+    "count": 3,
+    "id": "dw.f2.r07.n1",
+    "pos": [
+     333.0,
+     0.0,
+     20.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r07",
+     "arch:boss_gate"
+    ],
+    "type": "spawn_npc"
+   },
+   {
+    "archetype": "dive_mob.dean-s-shadow",
+    "count": 1,
+    "id": "dw.f2.r07.n2",
+    "pos": [
+     340.0,
+     0.0,
+     13.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r07",
+     "arch:boss_gate"
+    ],
+    "type": "spawn_npc"
+   }
+  ],
+  "r8_1": [
+   {
+    "id": "dw.f2.r06.floor",
+    "rect": [
+     322.0,
+     42.0,
+     358.0,
+     78.0
+    ],
+    "type": "paint_zone",
+    "zone": "dive_floor"
+   },
+   {
+    "id": "dw.f2.r06.zone",
+    "rect": [
+     325.0,
+     45.0,
+     355.0,
+     75.0
+    ],
+    "type": "paint_zone",
+    "zone": "dive_trial"
+   },
+   {
+    "id": "dw.f2.r06.p0",
+    "kind": "dive_gate",
+    "points": [
+     [
+      340.0,
+      60.0
+     ],
+     [
+      340.0,
+      40.0
+     ]
+    ],
+    "tags": [
+     "dive",
+     "room:f2-r06",
+     "arch:trial"
+    ],
+    "type": "add_path",
+    "width": 3.0
+   },
+   {
+    "id": "dw.f2.r06.p1",
+    "kind": "dive_locked",
+    "points": [
+     [
+      340.0,
+      60.0
+     ],
+     [
+      340.0,
+      80.0
+     ]
+    ],
+    "tags": [
+     "dive",
+     "room:f2-r06",
+     "arch:trial"
+    ],
+    "type": "add_path",
+    "width": 3.0
+   },
+   {
+    "asset": "builtin:ledge",
+    "id": "dw.f2.r06.e01",
+    "pos": [
+     330.0,
+     0.0,
+     46.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r06",
+     "arch:trial",
+     "kit:ledges"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:ledge",
+    "id": "dw.f2.r06.e02",
+    "pos": [
+     330.0,
+     0.0,
+     50.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r06",
+     "arch:trial",
+     "kit:ledges"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:ledge",
+    "id": "dw.f2.r06.e03",
+    "pos": [
+     330.0,
+     0.0,
+     54.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r06",
+     "arch:trial",
+     "kit:ledges"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:rail",
+    "id": "dw.f2.r06.e04",
+    "pos": [
+     350.0,
+     0.0,
+     48.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r06",
+     "arch:trial",
+     "kit:rails"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:rail",
+    "id": "dw.f2.r06.e05",
+    "pos": [
+     350.0,
+     0.0,
+     52.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r06",
+     "arch:trial",
+     "kit:rails"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f2.r06.e06",
+    "pos": [
+     346.0,
+     0.0,
+     54.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r06",
+     "arch:trial",
+     "kit:rails"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:build_platform",
+    "id": "dw.f2.r06.e07",
+    "pos": [
+     330.0,
+     0.0,
+     70.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r06",
+     "arch:trial",
+     "kit:platform"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f2.r06.e08",
+    "pos": [
+     348.0,
+     0.0,
+     68.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r06",
+     "arch:trial",
+     "kit:crates"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f2.r06.e09",
+    "pos": [
+     350.0,
+     0.0,
+     68.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r06",
+     "arch:trial",
+     "kit:crates"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f2.r06.e10",
+    "pos": [
+     352.0,
+     0.0,
+     68.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r06",
+     "arch:trial",
+     "kit:crates"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f2.r06.e11",
+    "pos": [
+     349.0,
+     0.0,
+     71.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r06",
+     "arch:trial",
+     "kit:crates"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f2.r06.e12",
+    "pos": [
+     351.0,
+     0.0,
+     71.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r06",
+     "arch:trial",
+     "kit:crates"
+    ],
+    "type": "place"
+   },
+   {
+    "archetype": "dive_mob.sticky-note-swarm",
+    "count": 6,
+    "id": "dw.f2.r06.n0",
+    "pos": [
+     350.0,
+     0.0,
+     55.5
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r06",
+     "arch:trial"
+    ],
+    "type": "spawn_npc"
+   },
+   {
+    "archetype": "dive_mob.vending-golem",
+    "count": 1,
+    "id": "dw.f2.r06.n1",
+    "pos": [
+     330.0,
+     0.0,
+     64.5
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r06",
+     "arch:trial"
+    ],
+    "type": "spawn_npc"
+   },
+   {
+    "archetype": "dive_mob.dean-s-shadow",
+    "count": 1,
+    "id": "dw.f2.r06.n2",
+    "pos": [
+     350.0,
+     0.0,
+     75.5
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r06",
+     "arch:trial"
+    ],
+    "type": "spawn_npc"
+   }
+  ],
+  "r8_2": [
+   {
+    "id": "dw.f2.r05.floor",
+    "rect": [
+     322.0,
+     82.0,
+     358.0,
+     118.0
+    ],
+    "type": "paint_zone",
+    "zone": "dive_floor"
+   },
+   {
+    "id": "dw.f2.r05.zone",
+    "rect": [
+     325.0,
+     85.0,
+     355.0,
+     115.0
+    ],
+    "type": "paint_zone",
+    "zone": "dive_code"
+   },
+   {
+    "id": "dw.f2.r05.p0",
+    "kind": "dive_path",
+    "points": [
+     [
+      340.0,
+      100.0
+     ],
+     [
+      320.0,
+      100.0
+     ]
+    ],
+    "tags": [
+     "dive",
+     "room:f2-r05",
+     "arch:code_lock"
+    ],
+    "type": "add_path",
+    "width": 3.0
+   },
+   {
+    "id": "dw.f2.r05.p1",
+    "kind": "dive_locked",
+    "points": [
+     [
+      340.0,
+      100.0
+     ],
+     [
+      340.0,
+      80.0
+     ]
+    ],
+    "tags": [
+     "dive",
+     "room:f2-r05",
+     "arch:code_lock"
+    ],
+    "type": "add_path",
+    "width": 3.0
+   },
+   {
+    "asset": "builtin:table",
+    "footprint": [
+     1.4,
+     0.8
+    ],
+    "height": 1.1,
+    "id": "dw.f2.r05.e01",
+    "pos": [
+     330.0,
+     0.0,
+     90.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r05",
+     "arch:code_lock",
+     "kit:terminal",
+     "terminal",
+     "campusos"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:lamp",
+    "id": "dw.f2.r05.e02",
+    "pos": [
+     332.5,
+     0.0,
+     90.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r05",
+     "arch:code_lock",
+     "kit:terminal"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f2.r05.e03",
+    "pos": [
+     327.0,
+     0.0,
+     93.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r05",
+     "arch:code_lock",
+     "kit:terminal"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:build_doorway",
+    "id": "dw.f2.r05.e04",
+    "pos": [
+     350.0,
+     0.0,
+     90.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r05",
+     "arch:code_lock",
+     "kit:doorway",
+     "lock_door"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:lamp",
+    "id": "dw.f2.r05.e05",
+    "pos": [
+     347.0,
+     0.0,
+     92.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r05",
+     "arch:code_lock",
+     "kit:doorway"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:lamp",
+    "id": "dw.f2.r05.e06",
+    "pos": [
+     353.0,
+     0.0,
+     92.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r05",
+     "arch:code_lock",
+     "kit:doorway"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f2.r05.e07",
+    "pos": [
+     328.0,
+     0.0,
+     108.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r05",
+     "arch:code_lock",
+     "kit:crates"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f2.r05.e08",
+    "pos": [
+     330.0,
+     0.0,
+     108.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r05",
+     "arch:code_lock",
+     "kit:crates"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f2.r05.e09",
+    "pos": [
+     332.0,
+     0.0,
+     108.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r05",
+     "arch:code_lock",
+     "kit:crates"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f2.r05.e10",
+    "pos": [
+     329.0,
+     0.0,
+     111.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r05",
+     "arch:code_lock",
+     "kit:crates"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "id": "dw.f2.r05.e11",
+    "pos": [
+     331.0,
+     0.0,
+     111.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r05",
+     "arch:code_lock",
+     "kit:crates"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "footprint": [
+     1.5,
+     1.5
+    ],
+    "height": 4.0,
+    "id": "dw.f2.r05.e12",
+    "pos": [
+     347.0,
+     0.0,
+     107.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r05",
+     "arch:code_lock",
+     "kit:pillars",
+     "pillar"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "footprint": [
+     1.5,
+     1.5
+    ],
+    "height": 4.0,
+    "id": "dw.f2.r05.e13",
+    "pos": [
+     353.0,
+     0.0,
+     107.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r05",
+     "arch:code_lock",
+     "kit:pillars",
+     "pillar"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "footprint": [
+     1.5,
+     1.5
+    ],
+    "height": 4.0,
+    "id": "dw.f2.r05.e14",
+    "pos": [
+     347.0,
+     0.0,
+     113.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r05",
+     "arch:code_lock",
+     "kit:pillars",
+     "pillar"
+    ],
+    "type": "place"
+   },
+   {
+    "asset": "builtin:crate",
+    "footprint": [
+     1.5,
+     1.5
+    ],
+    "height": 4.0,
+    "id": "dw.f2.r05.e15",
+    "pos": [
+     353.0,
+     0.0,
+     113.0
+    ],
+    "rot_y": 0.0,
+    "tags": [
+     "dive",
+     "room:f2-r05",
+     "arch:code_lock",
+     "kit:pillars",
+     "pillar"
+    ],
+    "type": "place"
+   }
+  ]
+ },
+ "room_regions": {
+  "f1.r00": "r0_1",
+  "f1.r01": "r1_1",
+  "f1.r02": "r0_2",
+  "f1.r03": "r1_2",
+  "f1.r04": "r2_2",
+  "f1.r05": "r1_0",
+  "f1.r06": "r2_1",
+  "f1.r07": "r3_1",
+  "f1.r08": "r0_0",
+  "f2.r00": "r5_1",
+  "f2.r01": "r5_2",
+  "f2.r02": "r6_2",
+  "f2.r03": "r6_1",
+  "f2.r04": "r7_2",
+  "f2.r05": "r8_2",
+  "f2.r06": "r8_1",
+  "f2.r07": "r8_0"
+ },
+ "schema": "dive_worlds/wb_layout/1",
+ "world_id": "dw-campus_mirror-c-2026"
+}

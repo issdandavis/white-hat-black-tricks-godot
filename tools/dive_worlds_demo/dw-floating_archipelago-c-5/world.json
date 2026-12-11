@@ -1,0 +1,2367 @@
+{
+ "schema": "dive_worlds/1",
+ "generator": "1.0.0",
+ "id": "dw-floating_archipelago-c-5",
+ "name": "Driftwind Moorings",
+ "seed": 5,
+ "rank": "C",
+ "theme": "floating_archipelago",
+ "theme_label": "Floating Archipelago",
+ "tone": "Sky Glass",
+ "blurb": "Islands of grass and glass drift above a sea of clouds, stitched together by light bridges.",
+ "keywords": null,
+ "floors_count": 2,
+ "palette": {
+  "sky_top": "#5aa9ff",
+  "sky_horizon": "#ffe7c2",
+  "ground": "#8fd47a",
+  "accent": "#ffffff",
+  "accent2": "#7ff0ff",
+  "ui_bg": "#0f2a44",
+  "ui_border": "#9ae8ff",
+  "ui_text": "#f2fbff",
+  "warning": "#ff6b6b"
+ },
+ "rarity_colors": {
+  "common": "#cfd6e0",
+  "uncommon": "#5cf28a",
+  "rare": "#4aa8ff",
+  "epic": "#c46bff",
+  "legendary": "#ffb238"
+ },
+ "lighting": {
+  "sun_color": "#fff6e0",
+  "sun_energy": 1.3,
+  "sun_pitch_deg": -60,
+  "ambient_color": "#bfe3ff",
+  "ambient_energy": 1.0,
+  "fog_color": "#e8f4ff",
+  "fog_density": 0.004,
+  "glow_intensity": 0.5,
+  "glow_bloom": 0.05,
+  "tonemap": "filmic",
+  "exposure": 1.05,
+  "preset": "high_noon_sky"
+ },
+ "music": {
+  "world": {
+   "cue": "dive/floating_archipelago/explore/i2",
+   "bpm": 96,
+   "mood": "airy strings, chimes, soaring melody",
+   "stems": [
+    "pad",
+    "perc"
+   ],
+   "loop": true
+  },
+  "victory": {
+   "cue": "dive/floating_archipelago/victory/i2",
+   "bpm": 96,
+   "mood": "airy strings, chimes, soaring melody",
+   "stems": [
+    "fanfare"
+   ],
+   "loop": false
+  },
+  "for": "MELON DIABLO (tags are stable ids; compose or map stems to them)"
+ },
+ "watchers": [
+  "Lighthouse Who Blinks Twice",
+  "Keeper of Spare Keys",
+  "The Quiet Moderator"
+ ],
+ "red_gate": null,
+ "overflow": {
+  "after_days": 7,
+  "leak_site": "Rec Center VR pods",
+  "event": "If the gate stays uncleared, harmless glitch mobs leak into this real-world spot as an AR mini-event. Clear them with the phone scan tool; nobody gets hurt."
+ },
+ "rules": {
+  "log_out_always": true,
+  "on_defeat": "de-res and reload at the floor's safe town; unbanked loot drops",
+  "real_clock": "The town clock keeps running during a Dive (wrist clock shows the last-train time).",
+  "boss_gate": "All floor sigils required; stair beyond the boss room.",
+  "keyword_rules": []
+ },
+ "floors": [
+  {
+   "index": 1,
+   "name": "Floor 1: The Skyglass Spiral",
+   "grid": [
+    4,
+    3
+   ],
+   "rooms": [
+    {
+     "id": "f1.r00",
+     "floor": 1,
+     "cell": [
+      0,
+      1
+     ],
+     "archetype": "safe_town",
+     "label": "Safe Town",
+     "objective": {
+      "type": "rest",
+      "text": "Rest, trade and touch the waypoint to save. No combat here.",
+      "combat": false
+     },
+     "lighting": {
+      "sun_color": "#ffd9a0",
+      "sun_energy": 1.0,
+      "sun_pitch_deg": -60,
+      "ambient_color": "#bfe3ff",
+      "ambient_energy": 0.9,
+      "fog_color": "#e8f4ff",
+      "fog_density": 0.004,
+      "glow_intensity": 0.6,
+      "glow_bloom": 0.05,
+      "tonemap": "filmic",
+      "exposure": 1.05,
+      "preset": "high_noon_sky+safe_warm"
+     },
+     "music": {
+      "cue": "dive/floating_archipelago/town/i2",
+      "bpm": 84,
+      "mood": "airy strings, chimes, soaring melody",
+      "stems": [
+       "pad",
+       "melody",
+       "light_perc"
+      ],
+      "loop": true
+     },
+     "title": "Highreed Save Garden",
+     "depth": 0,
+     "services": [
+      "waypoint_save",
+      "vendor",
+      "repair_bench",
+      "party_board",
+      "log_out_pad"
+     ]
+    },
+    {
+     "id": "f1.r01",
+     "floor": 1,
+     "cell": [
+      0,
+      0
+     ],
+     "archetype": "trial",
+     "label": "Trial",
+     "objective": {
+      "type": "time_trial",
+      "count": 60,
+      "text": "Reach the bell in 60 seconds.",
+      "grants": "f1.sigil1"
+     },
+     "lighting": {
+      "sun_color": "#fff6e0",
+      "sun_energy": 1.3,
+      "sun_pitch_deg": -60,
+      "ambient_color": "#bfe3ff",
+      "ambient_energy": 1.0,
+      "fog_color": "#e8f4ff",
+      "fog_density": 0.004,
+      "glow_intensity": 0.5,
+      "glow_bloom": 0.05,
+      "tonemap": "filmic",
+      "exposure": 1.05,
+      "preset": "high_noon_sky"
+     },
+     "music": {
+      "cue": "dive/floating_archipelago/trial/i2",
+      "bpm": 104,
+      "mood": "airy strings, chimes, soaring melody",
+      "stems": [
+       "drums",
+       "arp",
+       "lead"
+      ],
+      "loop": true
+     },
+     "title": "Skyglass Trial of Speed",
+     "depth": 1,
+     "grants": [
+      "f1.sigil1"
+     ],
+     "enemies": [
+      {
+       "name": "Gale Moths",
+       "role": "swarm",
+       "level": 18,
+       "count": 6,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Thunderhead Heron",
+       "role": "elite",
+       "level": 20,
+       "count": 1,
+       "on_defeat": "de-res"
+      }
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Cloud Silk",
+        "rarity": "common",
+        "weight": 40,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Bridge Prism",
+        "rarity": "common",
+        "weight": 40,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Wind Bead",
+        "rarity": "common",
+        "weight": 40,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Skyglass Pane",
+        "rarity": "rare",
+        "weight": 18,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Heron Plume",
+        "rarity": "common",
+        "weight": 40,
+        "color": "#cfd6e0"
+       }
+      ],
+      "credits": [
+       30,
+       90
+      ]
+     }
+    },
+    {
+     "id": "f1.r02",
+     "floor": 1,
+     "cell": [
+      0,
+      2
+     ],
+     "archetype": "mob_arena",
+     "label": "Mob Arena",
+     "objective": {
+      "type": "tag_elites",
+      "count": 3,
+      "text": "Tag 3 elites before they reach the gate."
+     },
+     "lighting": {
+      "sun_color": "#fff6e0",
+      "sun_energy": 1.3,
+      "sun_pitch_deg": -60,
+      "ambient_color": "#bfe3ff",
+      "ambient_energy": 1.0,
+      "fog_color": "#e8f4ff",
+      "fog_density": 0.004,
+      "glow_intensity": 0.5,
+      "glow_bloom": 0.05,
+      "tonemap": "filmic",
+      "exposure": 1.05,
+      "preset": "high_noon_sky"
+     },
+     "music": {
+      "cue": "dive/floating_archipelago/arena/i3",
+      "bpm": 104,
+      "mood": "airy strings, chimes, soaring melody",
+      "stems": [
+       "drums",
+       "bass",
+       "lead"
+      ],
+      "loop": true
+     },
+     "title": "Updraft Chase Ring",
+     "depth": 1,
+     "enemies": [
+      {
+       "name": "Gale Moths",
+       "role": "swarm",
+       "level": 14,
+       "count": 6,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Stonewing Ox",
+       "role": "tank",
+       "level": 17,
+       "count": 1,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Reed Sprite",
+       "role": "grunt",
+       "level": 13,
+       "count": 4,
+       "on_defeat": "de-res"
+      }
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Cloud Silk",
+        "rarity": "common",
+        "weight": 40,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Bridge Prism",
+        "rarity": "epic",
+        "weight": 6,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Wind Bead",
+        "rarity": "rare",
+        "weight": 18,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Skyglass Pane",
+        "rarity": "common",
+        "weight": 40,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Heron Plume",
+        "rarity": "epic",
+        "weight": 6,
+        "color": "#c46bff"
+       }
+      ],
+      "credits": [
+       30,
+       90
+      ]
+     }
+    },
+    {
+     "id": "f1.r03",
+     "floor": 1,
+     "cell": [
+      1,
+      2
+     ],
+     "archetype": "puzzle",
+     "label": "Puzzle",
+     "objective": {
+      "type": "weight_scales",
+      "count": 6,
+      "text": "Balance the scales using 6 weights.",
+      "grants": "f1.sigil2"
+     },
+     "lighting": {
+      "sun_color": "#fff6e0",
+      "sun_energy": 1.3,
+      "sun_pitch_deg": -60,
+      "ambient_color": "#bfe3ff",
+      "ambient_energy": 1.0,
+      "fog_color": "#e8f4ff",
+      "fog_density": 0.004,
+      "glow_intensity": 0.5,
+      "glow_bloom": 0.05,
+      "tonemap": "filmic",
+      "exposure": 1.05,
+      "preset": "high_noon_sky"
+     },
+     "music": {
+      "cue": "dive/floating_archipelago/puzzle/i2",
+      "bpm": 96,
+      "mood": "airy strings, chimes, soaring melody",
+      "stems": [
+       "pad",
+       "arp"
+      ],
+      "loop": true
+     },
+     "title": "Highreed Scale Hall",
+     "depth": 2,
+     "grants": [
+      "f1.sigil2"
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Cloud Silk",
+        "rarity": "common",
+        "weight": 40,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Bridge Prism",
+        "rarity": "common",
+        "weight": 40,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Wind Bead",
+        "rarity": "common",
+        "weight": 40,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Skyglass Pane",
+        "rarity": "epic",
+        "weight": 6,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Heron Plume",
+        "rarity": "uncommon",
+        "weight": 35,
+        "color": "#5cf28a"
+       }
+      ],
+      "credits": [
+       30,
+       90
+      ]
+     }
+    },
+    {
+     "id": "f1.r04",
+     "floor": 1,
+     "cell": [
+      2,
+      2
+     ],
+     "archetype": "code_lock",
+     "label": "Code Lock",
+     "objective": {
+      "type": "code_lock",
+      "text": "Open the terminal and write the unlock program.",
+      "grants": null
+     },
+     "lighting": {
+      "sun_color": "#fff6e0",
+      "sun_energy": 1.3,
+      "sun_pitch_deg": -60,
+      "ambient_color": "#bfe3ff",
+      "ambient_energy": 1.0,
+      "fog_color": "#e8f4ff",
+      "fog_density": 0.004,
+      "glow_intensity": 0.5,
+      "glow_bloom": 0.05,
+      "tonemap": "filmic",
+      "exposure": 1.05,
+      "preset": "high_noon_sky"
+     },
+     "music": {
+      "cue": "dive/floating_archipelago/code/i2",
+      "bpm": 96,
+      "mood": "airy strings, chimes, soaring melody",
+      "stems": [
+       "pulse",
+       "arp"
+      ],
+      "loop": true
+     },
+     "title": "Updraft Terminal Door",
+     "depth": 3,
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Cloud Silk",
+        "rarity": "common",
+        "weight": 40,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Bridge Prism",
+        "rarity": "common",
+        "weight": 40,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Wind Bead",
+        "rarity": "uncommon",
+        "weight": 35,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Skyglass Pane",
+        "rarity": "uncommon",
+        "weight": 35,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Heron Plume",
+        "rarity": "uncommon",
+        "weight": 35,
+        "color": "#5cf28a"
+       }
+      ],
+      "credits": [
+       30,
+       90
+      ]
+     },
+     "lock": {
+      "terminal_id": "term-f1.r04",
+      "opens": "door:f1.r06",
+      "puzzle": {
+       "kind": "count_up_nodes",
+       "signature": "unlock(pings)",
+       "prompt": "pings is a list of [host, status]. Return how many hosts are 'up'.",
+       "skill": "lists of lists (same idea as the HarborNet Ping Report lab)",
+       "examples": [
+        {
+         "args": [
+          [
+           [
+            "node0.dive",
+            "down"
+           ],
+           [
+            "node1.dive",
+            "down"
+           ],
+           [
+            "node2.dive",
+            "down"
+           ],
+           [
+            "node3.dive",
+            "down"
+           ],
+           [
+            "node4.dive",
+            "down"
+           ]
+          ]
+         ],
+         "expect": 0
+        },
+        {
+         "args": [
+          [
+           [
+            "node0.dive",
+            "down"
+           ],
+           [
+            "node1.dive",
+            "down"
+           ],
+           [
+            "node2.dive",
+            "up"
+           ]
+          ]
+         ],
+         "expect": 1
+        },
+        {
+         "args": [
+          [
+           [
+            "node0.dive",
+            "up"
+           ],
+           [
+            "node1.dive",
+            "up"
+           ],
+           [
+            "node2.dive",
+            "up"
+           ],
+           [
+            "node3.dive",
+            "up"
+           ]
+          ]
+         ],
+         "expect": 4
+        }
+       ],
+       "hidden_tests": 5
+      },
+      "campusos": {
+       "commands": [
+        "scan lock-f1-r04",
+        "cat /dive/f1.r04/lock.txt",
+        "edit unlock.py",
+        "run unlock.py",
+        "submit"
+       ],
+       "related_lab": "harbornet_diag_00",
+       "skill": "lists of lists (same idea as the HarborNet Ping Report lab)",
+       "sandbox": "CampusOS AST sandbox (fiction on made-up systems)"
+      },
+      "fallback": "slow brute-force minigame: no bonus loot, 2 extra in-game minutes"
+     }
+    },
+    {
+     "id": "f1.r05",
+     "floor": 1,
+     "cell": [
+      3,
+      2
+     ],
+     "archetype": "hidden",
+     "label": "Hidden Room",
+     "objective": {
+      "type": "discover",
+      "text": "Find the way in, then open the cache."
+     },
+     "lighting": {
+      "sun_color": "#fff6e0",
+      "sun_energy": 0.3,
+      "sun_pitch_deg": -60,
+      "ambient_color": "#bfe3ff",
+      "ambient_energy": 0.4,
+      "fog_color": "#e8f4ff",
+      "fog_density": 0.004,
+      "glow_intensity": 1.1,
+      "glow_bloom": 0.05,
+      "tonemap": "filmic",
+      "exposure": 1.05,
+      "preset": "high_noon_sky+hidden_dim"
+     },
+     "music": {
+      "cue": "dive/floating_archipelago/hidden/i2",
+      "bpm": 84,
+      "mood": "airy strings, chimes, soaring melody",
+      "stems": [
+       "pad",
+       "music_box"
+      ],
+      "loop": true
+     },
+     "title": "Skyglass Hidden Cache",
+     "depth": 4,
+     "hidden": {
+      "condition": "interact with the cracked wall",
+      "reveals_edge": true
+     },
+     "loot": {
+      "rolls": 2,
+      "entries": [
+       {
+        "item": "Cloud Silk",
+        "rarity": "common",
+        "weight": 40,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Bridge Prism",
+        "rarity": "rare",
+        "weight": 22,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Wind Bead",
+        "rarity": "rare",
+        "weight": 22,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Skyglass Pane",
+        "rarity": "common",
+        "weight": 40,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Heron Plume",
+        "rarity": "rare",
+        "weight": 22,
+        "color": "#4aa8ff"
+       }
+      ],
+      "credits": [
+       30,
+       90
+      ],
+      "carryback": {
+       "kind": "enamel pin",
+       "note": "Cosmetic that also shows up on Jules in the Real World."
+      }
+     },
+     "bounty": {
+      "from_watcher": "Lighthouse Who Blinks Twice",
+      "task": "finish the trial under par",
+      "reward": "rare cosmetic + Watcher favour"
+     }
+    },
+    {
+     "id": "f1.r06",
+     "floor": 1,
+     "cell": [
+      2,
+      1
+     ],
+     "archetype": "puzzle",
+     "label": "Puzzle",
+     "objective": {
+      "type": "weight_scales",
+      "count": 5,
+      "text": "Balance the scales using 5 weights.",
+      "grants": "f1.sigil3"
+     },
+     "lighting": {
+      "sun_color": "#fff6e0",
+      "sun_energy": 1.3,
+      "sun_pitch_deg": -60,
+      "ambient_color": "#bfe3ff",
+      "ambient_energy": 1.0,
+      "fog_color": "#e8f4ff",
+      "fog_density": 0.004,
+      "glow_intensity": 0.5,
+      "glow_bloom": 0.05,
+      "tonemap": "filmic",
+      "exposure": 1.05,
+      "preset": "high_noon_sky"
+     },
+     "music": {
+      "cue": "dive/floating_archipelago/puzzle/i2",
+      "bpm": 96,
+      "mood": "airy strings, chimes, soaring melody",
+      "stems": [
+       "pad",
+       "arp"
+      ],
+      "loop": true
+     },
+     "title": "Highreed Scale Hall",
+     "depth": 4,
+     "grants": [
+      "f1.sigil3"
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Cloud Silk",
+        "rarity": "uncommon",
+        "weight": 35,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Bridge Prism",
+        "rarity": "common",
+        "weight": 40,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Wind Bead",
+        "rarity": "uncommon",
+        "weight": 35,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Skyglass Pane",
+        "rarity": "common",
+        "weight": 40,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Heron Plume",
+        "rarity": "rare",
+        "weight": 18,
+        "color": "#4aa8ff"
+       }
+      ],
+      "credits": [
+       30,
+       90
+      ]
+     }
+    },
+    {
+     "id": "f1.r07",
+     "floor": 1,
+     "cell": [
+      2,
+      0
+     ],
+     "archetype": "boss_gate",
+     "label": "Boss Gate",
+     "objective": {
+      "type": "defeat_boss",
+      "text": "Hold every sigil on this floor, open the gate, defeat the guardian."
+     },
+     "lighting": {
+      "sun_color": "#fff6e0",
+      "sun_energy": 0.5,
+      "sun_pitch_deg": -60,
+      "ambient_color": "#bfe3ff",
+      "ambient_energy": 0.35,
+      "fog_color": "#e8f4ff",
+      "fog_density": 0.025,
+      "glow_intensity": 1.5,
+      "glow_bloom": 0.05,
+      "tonemap": "filmic",
+      "exposure": 1.05,
+      "preset": "high_noon_sky+boss_rim"
+     },
+     "music": {
+      "cue": "dive/floating_archipelago/boss/i3",
+      "bpm": 104,
+      "mood": "airy strings, chimes, soaring melody",
+      "stems": [
+       "drums",
+       "bass",
+       "lead",
+       "choir"
+      ],
+      "loop": true
+     },
+     "title": "Highreed Crown Room",
+     "depth": 5,
+     "boss": {
+      "name": "Warden of the Updraft",
+      "title": "Rank C Floor Guardian",
+      "level": 22,
+      "scale": 1.0,
+      "phases": [
+       {
+        "n": 1,
+        "hp_pct": [
+         100,
+         50
+        ],
+        "mechanic": "wind pushback",
+        "music": "dive/floating_archipelago/boss_p1/i3"
+       },
+       {
+        "n": 2,
+        "hp_pct": [
+         50,
+         0
+        ],
+        "mechanic": "glide between pillars",
+        "music": "dive/floating_archipelago/boss_p2/i3"
+       }
+      ],
+      "adds": [
+       {
+        "name": "Puff Ray",
+        "role": "grunt",
+        "level": 17,
+        "count": 5,
+        "on_defeat": "de-res"
+       },
+       {
+        "name": "Reed Sprite",
+        "role": "grunt",
+        "level": 16,
+        "count": 5,
+        "on_defeat": "de-res"
+       }
+      ],
+      "rule": "The gate opens only while you hold every sigil on this floor. The stair is beyond it.",
+      "intro_panels": [
+       {
+        "n": 1,
+        "shot": "wide_establishing",
+        "fx": [
+         "screen_tone"
+        ],
+        "caption": "The sealed gate. Something huge waits behind it.",
+        "sfx": null,
+        "hold_s": 1.8,
+        "scroll_px": 600,
+        "colors": [
+         "#ffffff",
+         "#7ff0ff"
+        ]
+       },
+       {
+        "n": 2,
+        "shot": "extreme_closeup_eyes",
+        "fx": [
+         "glow_rim"
+        ],
+        "caption": "Warden of the Updraft opens its eyes.",
+        "sfx": null,
+        "hold_s": 1.55,
+        "scroll_px": 720,
+        "colors": [
+         "#ffffff",
+         "#7ff0ff"
+        ]
+       },
+       {
+        "n": 3,
+        "shot": "low_angle_hero",
+        "fx": [
+         "speed_lines_radial",
+         "focus_burst"
+        ],
+        "caption": "The party steps forward.",
+        "sfx": null,
+        "hold_s": 1.38,
+        "scroll_px": 840,
+        "colors": [
+         "#ffffff",
+         "#7ff0ff"
+        ]
+       },
+       {
+        "n": 4,
+        "shot": "impact_frame",
+        "fx": [
+         "speed_lines_parallel",
+         "chromatic_split",
+         "ink_splash"
+        ],
+        "caption": "Warden of the Updraft!",
+        "sfx": "BOOM",
+        "hold_s": 1.84,
+        "scroll_px": 960,
+        "colors": [
+         "#ffffff",
+         "#7ff0ff"
+        ]
+       },
+       {
+        "n": 5,
+        "shot": "split_panel_faceoff",
+        "fx": [
+         "glow_rim"
+        ],
+        "caption": "Guardian and challengers, face to face.",
+        "sfx": null,
+        "hold_s": 1.42,
+        "scroll_px": 1080,
+        "colors": [
+         "#ffffff",
+         "#7ff0ff"
+        ]
+       }
+      ]
+     },
+     "requires": [
+      "f1.sigil1",
+      "f1.sigil2",
+      "f1.sigil3"
+     ],
+     "loot": {
+      "rolls": 3,
+      "entries": [
+       {
+        "item": "Cloud Silk",
+        "rarity": "common",
+        "weight": 40,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Bridge Prism",
+        "rarity": "uncommon",
+        "weight": 35,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Wind Bead",
+        "rarity": "common",
+        "weight": 40,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Skyglass Pane",
+        "rarity": "uncommon",
+        "weight": 35,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Heron Plume",
+        "rarity": "common",
+        "weight": 40,
+        "color": "#cfd6e0"
+       }
+      ],
+      "credits": [
+       30,
+       90
+      ],
+      "carryback": {
+       "kind": "dorm poster",
+       "note": "Cosmetic that also shows up on Jules in the Real World."
+      }
+     },
+     "stair_to": "f2.r00"
+    }
+   ],
+   "edges": [
+    {
+     "a": "f1.r00",
+     "b": "f1.r01",
+     "kind": "dive_bridge"
+    },
+    {
+     "a": "f1.r00",
+     "b": "f1.r02",
+     "kind": "dive_bridge"
+    },
+    {
+     "a": "f1.r02",
+     "b": "f1.r03",
+     "kind": "dive_bridge"
+    },
+    {
+     "a": "f1.r03",
+     "b": "f1.r04",
+     "kind": "dive_bridge"
+    },
+    {
+     "a": "f1.r04",
+     "b": "f1.r05",
+     "kind": "dive_hidden"
+    },
+    {
+     "a": "f1.r04",
+     "b": "f1.r06",
+     "kind": "dive_locked"
+    },
+    {
+     "a": "f1.r06",
+     "b": "f1.r07",
+     "kind": "dive_gate"
+    }
+   ],
+   "safe_town": "f1.r00",
+   "boss_room": "f1.r07",
+   "critical_path": [
+    "f1.r00",
+    "f1.r02",
+    "f1.r03",
+    "f1.r04",
+    "f1.r06",
+    "f1.r07"
+   ],
+   "sigils": [
+    "f1.sigil1",
+    "f1.sigil2",
+    "f1.sigil3"
+   ],
+   "red_gate": false,
+   "scenario": {
+    "number": 1,
+    "category": "Main",
+    "difficulty": "C",
+    "clear": [
+     "Collect 3 sigils",
+     "Defeat the guardian in Highreed Crown Room"
+    ],
+    "time_limit_min": 30,
+    "reward": "300 Dive Credits, floor unlock",
+    "failure": "Logged out to the lobby. Banked loot stays; unbanked loot is lost.",
+    "note": "Optional: Watchers may post bounties."
+   }
+  },
+  {
+   "index": 2,
+   "name": "Floor 2: The Driftwind Commons",
+   "grid": [
+    4,
+    3
+   ],
+   "rooms": [
+    {
+     "id": "f2.r00",
+     "floor": 2,
+     "cell": [
+      0,
+      1
+     ],
+     "archetype": "safe_town",
+     "label": "Safe Town",
+     "objective": {
+      "type": "rest",
+      "text": "Rest, trade and touch the waypoint to save. No combat here.",
+      "combat": false
+     },
+     "lighting": {
+      "sun_color": "#ffd9a0",
+      "sun_energy": 1.0,
+      "sun_pitch_deg": -60,
+      "ambient_color": "#bfe3ff",
+      "ambient_energy": 0.9,
+      "fog_color": "#e8f4ff",
+      "fog_density": 0.004,
+      "glow_intensity": 0.6,
+      "glow_bloom": 0.05,
+      "tonemap": "filmic",
+      "exposure": 1.05,
+      "preset": "high_noon_sky+safe_warm"
+     },
+     "music": {
+      "cue": "dive/floating_archipelago/town/i2",
+      "bpm": 84,
+      "mood": "airy strings, chimes, soaring melody",
+      "stems": [
+       "pad",
+       "melody",
+       "light_perc"
+      ],
+      "loop": true
+     },
+     "title": "Skyglass Lantern Square",
+     "depth": 0,
+     "services": [
+      "waypoint_save",
+      "vendor",
+      "repair_bench",
+      "party_board",
+      "log_out_pad"
+     ],
+     "arrive_from": "f1.stair"
+    },
+    {
+     "id": "f2.r01",
+     "floor": 2,
+     "cell": [
+      0,
+      2
+     ],
+     "archetype": "trial",
+     "label": "Trial",
+     "objective": {
+      "type": "no_hit_run",
+      "count": 1,
+      "text": "Cross the hall without being tagged.",
+      "grants": "f2.sigil1"
+     },
+     "lighting": {
+      "sun_color": "#fff6e0",
+      "sun_energy": 1.3,
+      "sun_pitch_deg": -60,
+      "ambient_color": "#bfe3ff",
+      "ambient_energy": 1.0,
+      "fog_color": "#e8f4ff",
+      "fog_density": 0.004,
+      "glow_intensity": 0.5,
+      "glow_bloom": 0.05,
+      "tonemap": "filmic",
+      "exposure": 1.05,
+      "preset": "high_noon_sky"
+     },
+     "music": {
+      "cue": "dive/floating_archipelago/trial/i2",
+      "bpm": 104,
+      "mood": "airy strings, chimes, soaring melody",
+      "stems": [
+       "drums",
+       "arp",
+       "lead"
+      ],
+      "loop": true
+     },
+     "title": "Driftwind Trial of Focus",
+     "depth": 1,
+     "grants": [
+      "f2.sigil1"
+     ],
+     "enemies": [
+      {
+       "name": "Gale Moths",
+       "role": "swarm",
+       "level": 16,
+       "count": 6,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Stonewing Ox",
+       "role": "tank",
+       "level": 13,
+       "count": 1,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Puff Ray",
+       "role": "grunt",
+       "level": 15,
+       "count": 4,
+       "on_defeat": "de-res"
+      }
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Cloud Silk",
+        "rarity": "common",
+        "weight": 40,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Bridge Prism",
+        "rarity": "common",
+        "weight": 40,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Wind Bead",
+        "rarity": "uncommon",
+        "weight": 35,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Skyglass Pane",
+        "rarity": "uncommon",
+        "weight": 35,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Heron Plume",
+        "rarity": "common",
+        "weight": 40,
+        "color": "#cfd6e0"
+       }
+      ],
+      "credits": [
+       30,
+       90
+      ]
+     }
+    },
+    {
+     "id": "f2.r02",
+     "floor": 2,
+     "cell": [
+      1,
+      2
+     ],
+     "archetype": "mob_arena",
+     "label": "Mob Arena",
+     "objective": {
+      "type": "hold_point",
+      "count": 75,
+      "text": "Hold the point for 75 seconds."
+     },
+     "lighting": {
+      "sun_color": "#fff6e0",
+      "sun_energy": 1.3,
+      "sun_pitch_deg": -60,
+      "ambient_color": "#bfe3ff",
+      "ambient_energy": 1.0,
+      "fog_color": "#e8f4ff",
+      "fog_density": 0.004,
+      "glow_intensity": 0.5,
+      "glow_bloom": 0.05,
+      "tonemap": "filmic",
+      "exposure": 1.05,
+      "preset": "high_noon_sky"
+     },
+     "music": {
+      "cue": "dive/floating_archipelago/arena/i3",
+      "bpm": 104,
+      "mood": "airy strings, chimes, soaring melody",
+      "stems": [
+       "drums",
+       "bass",
+       "lead"
+      ],
+      "loop": true
+     },
+     "title": "Cloudhook Hold",
+     "depth": 2,
+     "enemies": [
+      {
+       "name": "Puff Ray",
+       "role": "grunt",
+       "level": 16,
+       "count": 4,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Stonewing Ox",
+       "role": "tank",
+       "level": 14,
+       "count": 1,
+       "on_defeat": "de-res"
+      },
+      {
+       "name": "Gale Moths",
+       "role": "swarm",
+       "level": 15,
+       "count": 6,
+       "on_defeat": "de-res"
+      }
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Cloud Silk",
+        "rarity": "common",
+        "weight": 40,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Bridge Prism",
+        "rarity": "common",
+        "weight": 40,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Wind Bead",
+        "rarity": "common",
+        "weight": 40,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Skyglass Pane",
+        "rarity": "common",
+        "weight": 40,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Heron Plume",
+        "rarity": "uncommon",
+        "weight": 35,
+        "color": "#5cf28a"
+       }
+      ],
+      "credits": [
+       30,
+       90
+      ]
+     }
+    },
+    {
+     "id": "f2.r03",
+     "floor": 2,
+     "cell": [
+      1,
+      1
+     ],
+     "archetype": "hidden",
+     "label": "Hidden Room",
+     "objective": {
+      "type": "discover",
+      "text": "Find the way in, then open the cache."
+     },
+     "lighting": {
+      "sun_color": "#fff6e0",
+      "sun_energy": 0.3,
+      "sun_pitch_deg": -60,
+      "ambient_color": "#bfe3ff",
+      "ambient_energy": 0.4,
+      "fog_color": "#e8f4ff",
+      "fog_density": 0.004,
+      "glow_intensity": 1.1,
+      "glow_bloom": 0.05,
+      "tonemap": "filmic",
+      "exposure": 1.05,
+      "preset": "high_noon_sky+hidden_dim"
+     },
+     "music": {
+      "cue": "dive/floating_archipelago/hidden/i2",
+      "bpm": 84,
+      "mood": "airy strings, chimes, soaring melody",
+      "stems": [
+       "pad",
+       "music_box"
+      ],
+      "loop": true
+     },
+     "title": "Lantern Secret Nook",
+     "depth": 3,
+     "hidden": {
+      "condition": "interact with the cracked wall",
+      "reveals_edge": true
+     },
+     "loot": {
+      "rolls": 2,
+      "entries": [
+       {
+        "item": "Cloud Silk",
+        "rarity": "common",
+        "weight": 40,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Bridge Prism",
+        "rarity": "common",
+        "weight": 40,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Wind Bead",
+        "rarity": "common",
+        "weight": 40,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Skyglass Pane",
+        "rarity": "uncommon",
+        "weight": 35,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Heron Plume",
+        "rarity": "common",
+        "weight": 40,
+        "color": "#cfd6e0"
+       }
+      ],
+      "credits": [
+       30,
+       90
+      ],
+      "carryback": {
+       "kind": "skateboard grip graphic",
+       "note": "Cosmetic that also shows up on Jules in the Real World."
+      }
+     },
+     "bounty": {
+      "from_watcher": "Keeper of Spare Keys",
+      "task": "solve the code lock on the first run",
+      "reward": "rare cosmetic + Watcher favour"
+     }
+    },
+    {
+     "id": "f2.r04",
+     "floor": 2,
+     "cell": [
+      2,
+      2
+     ],
+     "archetype": "puzzle",
+     "label": "Puzzle",
+     "objective": {
+      "type": "glyph_memory",
+      "count": 6,
+      "text": "Repeat a 6-glyph sequence.",
+      "grants": "f2.sigil2"
+     },
+     "lighting": {
+      "sun_color": "#fff6e0",
+      "sun_energy": 1.3,
+      "sun_pitch_deg": -60,
+      "ambient_color": "#bfe3ff",
+      "ambient_energy": 1.0,
+      "fog_color": "#e8f4ff",
+      "fog_density": 0.004,
+      "glow_intensity": 0.5,
+      "glow_bloom": 0.05,
+      "tonemap": "filmic",
+      "exposure": 1.05,
+      "preset": "high_noon_sky"
+     },
+     "music": {
+      "cue": "dive/floating_archipelago/puzzle/i2",
+      "bpm": 96,
+      "mood": "airy strings, chimes, soaring melody",
+      "stems": [
+       "pad",
+       "arp"
+      ],
+      "loop": true
+     },
+     "title": "Highreed Glyph Vault",
+     "depth": 3,
+     "grants": [
+      "f2.sigil2"
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Cloud Silk",
+        "rarity": "uncommon",
+        "weight": 35,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Bridge Prism",
+        "rarity": "common",
+        "weight": 40,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Wind Bead",
+        "rarity": "uncommon",
+        "weight": 35,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Skyglass Pane",
+        "rarity": "uncommon",
+        "weight": 35,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Heron Plume",
+        "rarity": "uncommon",
+        "weight": 35,
+        "color": "#5cf28a"
+       }
+      ],
+      "credits": [
+       30,
+       90
+      ]
+     }
+    },
+    {
+     "id": "f2.r05",
+     "floor": 2,
+     "cell": [
+      3,
+      2
+     ],
+     "archetype": "code_lock",
+     "label": "Code Lock",
+     "objective": {
+      "type": "code_lock",
+      "text": "Open the terminal and write the unlock program.",
+      "grants": null
+     },
+     "lighting": {
+      "sun_color": "#fff6e0",
+      "sun_energy": 1.3,
+      "sun_pitch_deg": -60,
+      "ambient_color": "#bfe3ff",
+      "ambient_energy": 1.0,
+      "fog_color": "#e8f4ff",
+      "fog_density": 0.004,
+      "glow_intensity": 0.5,
+      "glow_bloom": 0.05,
+      "tonemap": "filmic",
+      "exposure": 1.05,
+      "preset": "high_noon_sky"
+     },
+     "music": {
+      "cue": "dive/floating_archipelago/code/i2",
+      "bpm": 96,
+      "mood": "airy strings, chimes, soaring melody",
+      "stems": [
+       "pulse",
+       "arp"
+      ],
+      "loop": true
+     },
+     "title": "Updraft Locked Relay",
+     "depth": 4,
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Cloud Silk",
+        "rarity": "uncommon",
+        "weight": 35,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Bridge Prism",
+        "rarity": "uncommon",
+        "weight": 35,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Wind Bead",
+        "rarity": "common",
+        "weight": 40,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Skyglass Pane",
+        "rarity": "common",
+        "weight": 40,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Heron Plume",
+        "rarity": "uncommon",
+        "weight": 35,
+        "color": "#5cf28a"
+       }
+      ],
+      "credits": [
+       30,
+       90
+      ]
+     },
+     "lock": {
+      "terminal_id": "term-f2.r05",
+      "opens": "door:f2.r06",
+      "puzzle": {
+       "kind": "max_signal",
+       "signature": "unlock(signals)",
+       "prompt": "signals maps node -> strength. Return the node with the strongest signal.",
+       "skill": "dictionaries",
+       "examples": [
+        {
+         "args": [
+          {
+           "n0": 48,
+           "n1": 54,
+           "n2": 10,
+           "n3": 94,
+           "n4": 31
+          }
+         ],
+         "expect": "n3"
+        },
+        {
+         "args": [
+          {
+           "n0": 14,
+           "n1": 70,
+           "n2": 32,
+           "n3": 87
+          }
+         ],
+         "expect": "n3"
+        },
+        {
+         "args": [
+          {
+           "n0": 19,
+           "n1": 90,
+           "n2": 52,
+           "n3": 49
+          }
+         ],
+         "expect": "n1"
+        }
+       ],
+       "hidden_tests": 5
+      },
+      "campusos": {
+       "commands": [
+        "scan lock-f2-r05",
+        "cat /dive/f2.r05/lock.txt",
+        "edit unlock.py",
+        "run unlock.py",
+        "submit"
+       ],
+       "related_lab": "harbornet_diag_00",
+       "skill": "dictionaries",
+       "sandbox": "CampusOS AST sandbox (fiction on made-up systems)"
+      },
+      "fallback": "slow brute-force minigame: no bonus loot, 2 extra in-game minutes"
+     }
+    },
+    {
+     "id": "f2.r06",
+     "floor": 2,
+     "cell": [
+      3,
+      1
+     ],
+     "archetype": "puzzle",
+     "label": "Puzzle",
+     "objective": {
+      "type": "glyph_memory",
+      "count": 6,
+      "text": "Repeat a 6-glyph sequence.",
+      "grants": "f2.sigil3"
+     },
+     "lighting": {
+      "sun_color": "#fff6e0",
+      "sun_energy": 1.3,
+      "sun_pitch_deg": -60,
+      "ambient_color": "#bfe3ff",
+      "ambient_energy": 1.0,
+      "fog_color": "#e8f4ff",
+      "fog_density": 0.004,
+      "glow_intensity": 0.5,
+      "glow_bloom": 0.05,
+      "tonemap": "filmic",
+      "exposure": 1.05,
+      "preset": "high_noon_sky"
+     },
+     "music": {
+      "cue": "dive/floating_archipelago/puzzle/i2",
+      "bpm": 96,
+      "mood": "airy strings, chimes, soaring melody",
+      "stems": [
+       "pad",
+       "arp"
+      ],
+      "loop": true
+     },
+     "title": "Skyglass Glyph Vault",
+     "depth": 5,
+     "grants": [
+      "f2.sigil3"
+     ],
+     "loot": {
+      "rolls": 1,
+      "entries": [
+       {
+        "item": "Cloud Silk",
+        "rarity": "common",
+        "weight": 40,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Bridge Prism",
+        "rarity": "common",
+        "weight": 40,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Wind Bead",
+        "rarity": "rare",
+        "weight": 18,
+        "color": "#4aa8ff"
+       },
+       {
+        "item": "Skyglass Pane",
+        "rarity": "common",
+        "weight": 40,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Heron Plume",
+        "rarity": "common",
+        "weight": 40,
+        "color": "#cfd6e0"
+       }
+      ],
+      "credits": [
+       30,
+       90
+      ]
+     }
+    },
+    {
+     "id": "f2.r07",
+     "floor": 2,
+     "cell": [
+      2,
+      1
+     ],
+     "archetype": "boss_gate",
+     "label": "Boss Gate",
+     "objective": {
+      "type": "defeat_boss",
+      "text": "Hold every sigil on this floor, open the gate, defeat the guardian."
+     },
+     "lighting": {
+      "sun_color": "#fff6e0",
+      "sun_energy": 0.5,
+      "sun_pitch_deg": -60,
+      "ambient_color": "#bfe3ff",
+      "ambient_energy": 0.35,
+      "fog_color": "#e8f4ff",
+      "fog_density": 0.025,
+      "glow_intensity": 1.5,
+      "glow_bloom": 0.05,
+      "tonemap": "filmic",
+      "exposure": 1.05,
+      "preset": "high_noon_sky+boss_rim"
+     },
+     "music": {
+      "cue": "dive/floating_archipelago/boss/i3",
+      "bpm": 104,
+      "mood": "airy strings, chimes, soaring melody",
+      "stems": [
+       "drums",
+       "bass",
+       "lead",
+       "choir"
+      ],
+      "loop": true
+     },
+     "title": "Highreed Boss Gate",
+     "depth": 6,
+     "boss": {
+      "name": "Glass Choir Kite",
+      "title": "Rank C Floor Guardian",
+      "level": 23,
+      "scale": 1.0,
+      "phases": [
+       {
+        "n": 1,
+        "hp_pct": [
+         100,
+         67
+        ],
+        "mechanic": "mirror copies",
+        "music": "dive/floating_archipelago/boss_p1/i3"
+       },
+       {
+        "n": 2,
+        "hp_pct": [
+         67,
+         34
+        ],
+        "mechanic": "note-matching weak points",
+        "music": "dive/floating_archipelago/boss_p2/i3"
+       },
+       {
+        "n": 3,
+        "hp_pct": [
+         34,
+         0
+        ],
+        "mechanic": "falling shards",
+        "music": "dive/floating_archipelago/boss_p3/i3"
+       }
+      ],
+      "adds": [
+       {
+        "name": "Thunderhead Heron",
+        "role": "elite",
+        "level": 17,
+        "count": 1,
+        "on_defeat": "de-res"
+       },
+       {
+        "name": "Reed Sprite",
+        "role": "grunt",
+        "level": 13,
+        "count": 5,
+        "on_defeat": "de-res"
+       }
+      ],
+      "rule": "The gate opens only while you hold every sigil on this floor. The stair is beyond it.",
+      "intro_panels": [
+       {
+        "n": 1,
+        "shot": "wide_establishing",
+        "fx": [
+         "screen_tone"
+        ],
+        "caption": "The sealed gate. Something huge waits behind it.",
+        "sfx": null,
+        "hold_s": 1.73,
+        "scroll_px": 600,
+        "colors": [
+         "#ffffff",
+         "#7ff0ff"
+        ]
+       },
+       {
+        "n": 2,
+        "shot": "extreme_closeup_eyes",
+        "fx": [
+         "glow_rim"
+        ],
+        "caption": "Glass Choir Kite opens its eyes.",
+        "sfx": null,
+        "hold_s": 1.28,
+        "scroll_px": 720,
+        "colors": [
+         "#ffffff",
+         "#7ff0ff"
+        ]
+       },
+       {
+        "n": 3,
+        "shot": "low_angle_hero",
+        "fx": [
+         "speed_lines_radial",
+         "focus_burst"
+        ],
+        "caption": "The party steps forward.",
+        "sfx": null,
+        "hold_s": 1.84,
+        "scroll_px": 840,
+        "colors": [
+         "#ffffff",
+         "#7ff0ff"
+        ]
+       },
+       {
+        "n": 4,
+        "shot": "impact_frame",
+        "fx": [
+         "speed_lines_parallel",
+         "chromatic_split",
+         "ink_splash"
+        ],
+        "caption": "Glass Choir Kite!",
+        "sfx": "BOOM",
+        "hold_s": 1.82,
+        "scroll_px": 960,
+        "colors": [
+         "#ffffff",
+         "#7ff0ff"
+        ]
+       },
+       {
+        "n": 5,
+        "shot": "split_panel_faceoff",
+        "fx": [
+         "glow_rim"
+        ],
+        "caption": "Guardian and challengers, face to face.",
+        "sfx": null,
+        "hold_s": 1.91,
+        "scroll_px": 1080,
+        "colors": [
+         "#ffffff",
+         "#7ff0ff"
+        ]
+       }
+      ]
+     },
+     "requires": [
+      "f2.sigil1",
+      "f2.sigil2",
+      "f2.sigil3"
+     ],
+     "loot": {
+      "rolls": 3,
+      "entries": [
+       {
+        "item": "Cloud Silk",
+        "rarity": "common",
+        "weight": 40,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Bridge Prism",
+        "rarity": "uncommon",
+        "weight": 35,
+        "color": "#5cf28a"
+       },
+       {
+        "item": "Wind Bead",
+        "rarity": "epic",
+        "weight": 10,
+        "color": "#c46bff"
+       },
+       {
+        "item": "Skyglass Pane",
+        "rarity": "common",
+        "weight": 40,
+        "color": "#cfd6e0"
+       },
+       {
+        "item": "Heron Plume",
+        "rarity": "uncommon",
+        "weight": 35,
+        "color": "#5cf28a"
+       }
+      ],
+      "credits": [
+       30,
+       90
+      ],
+      "carryback": {
+       "kind": "skateboard grip graphic",
+       "note": "Cosmetic that also shows up on Jules in the Real World."
+      }
+     },
+     "stair_to": "exit:lobby"
+    }
+   ],
+   "edges": [
+    {
+     "a": "f2.r00",
+     "b": "f2.r01",
+     "kind": "dive_bridge"
+    },
+    {
+     "a": "f2.r01",
+     "b": "f2.r02",
+     "kind": "dive_bridge"
+    },
+    {
+     "a": "f2.r02",
+     "b": "f2.r03",
+     "kind": "dive_hidden"
+    },
+    {
+     "a": "f2.r02",
+     "b": "f2.r04",
+     "kind": "dive_bridge"
+    },
+    {
+     "a": "f2.r04",
+     "b": "f2.r05",
+     "kind": "dive_bridge"
+    },
+    {
+     "a": "f2.r05",
+     "b": "f2.r06",
+     "kind": "dive_locked"
+    },
+    {
+     "a": "f2.r06",
+     "b": "f2.r07",
+     "kind": "dive_gate"
+    }
+   ],
+   "safe_town": "f2.r00",
+   "boss_room": "f2.r07",
+   "critical_path": [
+    "f2.r00",
+    "f2.r01",
+    "f2.r02",
+    "f2.r04",
+    "f2.r05",
+    "f2.r06",
+    "f2.r07"
+   ],
+   "sigils": [
+    "f2.sigil1",
+    "f2.sigil2",
+    "f2.sigil3"
+   ],
+   "red_gate": false,
+   "scenario": {
+    "number": 2,
+    "category": "Main",
+    "difficulty": "C",
+    "clear": [
+     "Collect 3 sigils",
+     "Defeat the guardian in Highreed Boss Gate"
+    ],
+    "time_limit_min": 30,
+    "reward": "300 Dive Credits, floor unlock",
+    "failure": "Logged out to the lobby. Banked loot stays; unbanked loot is lost.",
+    "note": "Optional: Watchers may post bounties."
+   }
+  }
+ ],
+ "messages": [
+  {
+   "id": "m001",
+   "trigger": "on_enter_world",
+   "style": "window",
+   "text": "[System] Gate opened: Driftwind Moorings. Rank C. Floors: 2.",
+   "color": "#9ae8ff"
+  },
+  {
+   "id": "m002",
+   "trigger": "on_enter_world",
+   "style": "window",
+   "text": "[System] Log-out is always available from the wrist menu. De-res means you reload at the lobby.",
+   "color": "#9ae8ff"
+  },
+  {
+   "id": "m003",
+   "trigger": "on_enter_world",
+   "style": "watcher",
+   "text": "[3 Watchers are tuned in to your run.]",
+   "color": "#7ff0ff"
+  },
+  {
+   "id": "m004",
+   "trigger": "on_enter_floor:1",
+   "style": "scenario",
+   "text": "[Main Scenario 1 has arrived]\n< Scenario 1: Floor 1: The Skyglass Spiral >\nCategory: Main\nDifficulty: C\nClear conditions:\n  1. Collect 3 sigils\n  2. Defeat the guardian in Highreed Crown Room\nTime limit: 30 minutes\nReward: 300 Dive Credits, floor unlock\nFailure: Logged out to the lobby. Banked loot stays; unbanked loot is lost.",
+   "color": "#9ae8ff"
+  },
+  {
+   "id": "m005",
+   "trigger": "on_enter_room:f1.r00",
+   "style": "window",
+   "text": "[System] Safe zone: Highreed Save Garden. Combat is disabled.",
+   "color": "#9ae8ff"
+  },
+  {
+   "id": "m006",
+   "trigger": "on_clear:f1.r01",
+   "style": "window",
+   "text": "[System] Sigil acquired (f1.sigil1).",
+   "color": "#9ae8ff"
+  },
+  {
+   "id": "m007",
+   "trigger": "on_clear:f1.r03",
+   "style": "window",
+   "text": "[System] Sigil acquired (f1.sigil2).",
+   "color": "#9ae8ff"
+  },
+  {
+   "id": "m008",
+   "trigger": "on_enter_room:f1.r04",
+   "style": "window",
+   "text": "[System] Terminal found. Signature: unlock(pings).",
+   "color": "#9ae8ff"
+  },
+  {
+   "id": "m009",
+   "trigger": "on_clear:f1.r04",
+   "style": "window",
+   "text": "[System] Access granted. Door unlocked.",
+   "color": "#9ae8ff"
+  },
+  {
+   "id": "m010",
+   "trigger": "on_discover:f1.r05",
+   "style": "window",
+   "text": "[System] Hidden area discovered: Skyglass Hidden Cache.",
+   "color": "#9ae8ff"
+  },
+  {
+   "id": "m011",
+   "trigger": "on_discover:f1.r05",
+   "style": "watcher",
+   "text": "[The Watcher 'Lighthouse Who Blinks Twice' posts a bounty: finish the trial under par.]",
+   "color": "#7ff0ff"
+  },
+  {
+   "id": "m012",
+   "trigger": "on_clear:f1.r06",
+   "style": "window",
+   "text": "[System] Sigil acquired (f1.sigil3).",
+   "color": "#9ae8ff"
+  },
+  {
+   "id": "m013",
+   "trigger": "on_enter_room:f1.r07",
+   "style": "warning",
+   "text": "[Warning] Floor Guardian detected: Warden of the Updraft (Lv 22).",
+   "color": "#ff6b6b"
+  },
+  {
+   "id": "m014",
+   "trigger": "on_gate_locked:f1.r07",
+   "style": "window",
+   "text": "[System] The gate needs 3 sigil(s). Find them on this floor.",
+   "color": "#9ae8ff"
+  },
+  {
+   "id": "m015",
+   "trigger": "on_boss_phase:f1.r07:2",
+   "style": "warning",
+   "text": "[Warning] Warden of the Updraft changes pattern: glide between pillars.",
+   "color": "#ff6b6b"
+  },
+  {
+   "id": "m016",
+   "trigger": "on_clear:f1.r07",
+   "style": "levelup",
+   "text": "[System] Floor 1 cleared! The stair is open.",
+   "color": "#9ae8ff"
+  },
+  {
+   "id": "m017",
+   "trigger": "on_clear_any_trial:1",
+   "style": "watcher",
+   "text": "[The Watcher 'Keeper of Spare Keys' likes your style.]",
+   "color": "#7ff0ff"
+  },
+  {
+   "id": "m018",
+   "trigger": "on_enter_floor:2",
+   "style": "scenario",
+   "text": "[Main Scenario 2 has arrived]\n< Scenario 2: Floor 2: The Driftwind Commons >\nCategory: Main\nDifficulty: C\nClear conditions:\n  1. Collect 3 sigils\n  2. Defeat the guardian in Highreed Boss Gate\nTime limit: 30 minutes\nReward: 300 Dive Credits, floor unlock\nFailure: Logged out to the lobby. Banked loot stays; unbanked loot is lost.",
+   "color": "#9ae8ff"
+  },
+  {
+   "id": "m019",
+   "trigger": "on_enter_room:f2.r00",
+   "style": "window",
+   "text": "[System] Safe zone: Skyglass Lantern Square. Combat is disabled.",
+   "color": "#9ae8ff"
+  },
+  {
+   "id": "m020",
+   "trigger": "on_clear:f2.r01",
+   "style": "window",
+   "text": "[System] Sigil acquired (f2.sigil1).",
+   "color": "#9ae8ff"
+  },
+  {
+   "id": "m021",
+   "trigger": "on_discover:f2.r03",
+   "style": "window",
+   "text": "[System] Hidden area discovered: Lantern Secret Nook.",
+   "color": "#9ae8ff"
+  },
+  {
+   "id": "m022",
+   "trigger": "on_discover:f2.r03",
+   "style": "watcher",
+   "text": "[The Watcher 'Keeper of Spare Keys' posts a bounty: solve the code lock on the first run.]",
+   "color": "#7ff0ff"
+  },
+  {
+   "id": "m023",
+   "trigger": "on_clear:f2.r04",
+   "style": "window",
+   "text": "[System] Sigil acquired (f2.sigil2).",
+   "color": "#9ae8ff"
+  },
+  {
+   "id": "m024",
+   "trigger": "on_enter_room:f2.r05",
+   "style": "window",
+   "text": "[System] Terminal found. Signature: unlock(signals).",
+   "color": "#9ae8ff"
+  },
+  {
+   "id": "m025",
+   "trigger": "on_clear:f2.r05",
+   "style": "window",
+   "text": "[System] Access granted. Door unlocked.",
+   "color": "#9ae8ff"
+  },
+  {
+   "id": "m026",
+   "trigger": "on_clear:f2.r06",
+   "style": "window",
+   "text": "[System] Sigil acquired (f2.sigil3).",
+   "color": "#9ae8ff"
+  },
+  {
+   "id": "m027",
+   "trigger": "on_enter_room:f2.r07",
+   "style": "warning",
+   "text": "[Warning] Floor Guardian detected: Glass Choir Kite (Lv 23).",
+   "color": "#ff6b6b"
+  },
+  {
+   "id": "m028",
+   "trigger": "on_gate_locked:f2.r07",
+   "style": "window",
+   "text": "[System] The gate needs 3 sigil(s). Find them on this floor.",
+   "color": "#9ae8ff"
+  },
+  {
+   "id": "m029",
+   "trigger": "on_boss_phase:f2.r07:2",
+   "style": "warning",
+   "text": "[Warning] Glass Choir Kite changes pattern: note-matching weak points.",
+   "color": "#ff6b6b"
+  },
+  {
+   "id": "m030",
+   "trigger": "on_boss_phase:f2.r07:3",
+   "style": "warning",
+   "text": "[Warning] Glass Choir Kite changes pattern: falling shards.",
+   "color": "#ff6b6b"
+  },
+  {
+   "id": "m031",
+   "trigger": "on_clear:f2.r07",
+   "style": "levelup",
+   "text": "[System] Floor 2 cleared! The stair is open.",
+   "color": "#9ae8ff"
+  },
+  {
+   "id": "m032",
+   "trigger": "on_clear_any_trial:2",
+   "style": "watcher",
+   "text": "[The Watcher 'The Quiet Moderator' likes your style.]",
+   "color": "#7ff0ff"
+  },
+  {
+   "id": "m033",
+   "trigger": "on_world_clear",
+   "style": "levelup",
+   "text": "[System] Gate cleared: Driftwind Moorings. Rewards banked. Returning to the lobby.",
+   "color": "#9ae8ff"
+  },
+  {
+   "id": "m034",
+   "trigger": "on_logout",
+   "style": "window",
+   "text": "[System] Logged out. Unbanked loot was left behind. See you next Dive.",
+   "color": "#9ae8ff"
+  }
+ ],
+ "message_styles": {
+  "window": {
+   "frame": "single",
+   "sound": "ui_chime",
+   "panel": "glass"
+  },
+  "warning": {
+   "frame": "double",
+   "sound": "ui_alarm",
+   "panel": "red_glass"
+  },
+  "scenario": {
+   "frame": "bracket",
+   "sound": "ui_scenario",
+   "panel": "glass_tall"
+  },
+  "watcher": {
+   "frame": "chat",
+   "sound": "ui_whisper",
+   "panel": "chat_bubble"
+  },
+  "levelup": {
+   "frame": "burst",
+   "sound": "ui_levelup",
+   "panel": "gold_glass"
+  }
+ },
+ "cutscenes": {
+  "world_clear": [
+   {
+    "n": 1,
+    "shot": "wide_establishing",
+    "fx": [
+     "sparkle_bokeh"
+    ],
+    "caption": "The gate light fades to white.",
+    "sfx": null,
+    "hold_s": 1.21,
+    "scroll_px": 600,
+    "colors": [
+     "#ffffff",
+     "#7ff0ff"
+    ]
+   },
+   {
+    "n": 2,
+    "shot": "over_shoulder",
+    "fx": [
+     "glow_rim"
+    ],
+    "caption": "The party looks back at the cleared floor.",
+    "sfx": null,
+    "hold_s": 1.56,
+    "scroll_px": 720,
+    "colors": [
+     "#ffffff",
+     "#7ff0ff"
+    ]
+   },
+   {
+    "n": 3,
+    "shot": "chibi_beat",
+    "fx": [
+     "sweat_drop"
+    ],
+    "caption": "Someone checks the wrist clock. The last train!",
+    "sfx": "!!",
+    "hold_s": 1.33,
+    "scroll_px": 840,
+    "colors": [
+     "#ffffff",
+     "#7ff0ff"
+    ]
+   },
+   {
+    "n": 4,
+    "shot": "vertical_reveal_scroll",
+    "fx": [
+     "screen_tone"
+    ],
+    "caption": "Log-out. The arcade hum returns.",
+    "sfx": null,
+    "hold_s": 1.48,
+    "scroll_px": 960,
+    "colors": [
+     "#ffffff",
+     "#7ff0ff"
+    ]
+   }
+  ]
+ },
+ "stats": {
+  "rooms": 16,
+  "edges": 14,
+  "sigils": 6,
+  "code_locks": 2,
+  "hidden_rooms": 2
+ }
+}

@@ -1,0 +1,448 @@
+{
+ "kit": "Graphy 2 World Graphics Kit",
+ "version": "2026-12-10",
+ "license": "original (ours)",
+ "units": "metres, +X east, +Z south, +Y up; yaw_deg = Godot rotation.y in degrees (0 = facing +Z)",
+ "note": "Seeded origins for White Hat, Black Tricks. Each origin = starting district + opening room + mood + camera + clothing accent + a trunk variant + one callback in each of the six districts. Heights from terrain/valley_heightmap.r16; nook heights use the BackroomNook floor (y 0.05). PG.",
+ "wiring": {
+  "mood": "WorldLighting.mood = mood.world_lighting; apply()",
+  "trunk": "WKAcademySetpiece.set_origin_variant(trunk, variant)",
+  "camera": "WKGodfatherCutsceneRig.play_shot(camera_open.preset, speaker_a, speaker_b)",
+  "district": "WKDistrictMap.district_at(x, z) == starting_district (checked by the builder)"
+ },
+ "districts_covered": [
+  "campus_hill",
+  "main_st",
+  "industrial_flats",
+  "wooded_gully",
+  "wetland_basin",
+  "high_ridge"
+ ],
+ "origins": [
+  {
+   "id": "harbor_flats_local",
+   "name": "Harbor Flats Local",
+   "variant": 0,
+   "pitch": "Born on the Flats. Your family's repair shed is your whole world until a city alert on the shed radio says a Spirewater port contractor is hiring kids who 'know machines'. (Dwarf Commoner / Trooper on Ord Mantell energy: working-class, practical, rough start.)",
+   "seed_refs": [
+    "DA:O Dwarf Commoner (casteless, crime-lord errands, prove yourself by actions)",
+    "SWTOR Trooper (practical start on a contested world)"
+   ],
+   "starting_district": "industrial_flats",
+   "spawn": {
+    "xyz": [
+     -14.0,
+     -2.37,
+     -431.0
+    ],
+    "yaw_deg": 89.2,
+    "facing": "east, toward the water tower (red beacon)"
+   },
+   "opening_room": {
+    "name": "family repair shed (industrial_utility_shed at -22,-432)",
+    "lighting": "mercury work light #D9F2E6 + grey overcast through the roll door; one warm radio dial practical",
+    "props": [
+     "origin_locker_trunk (variant 0)",
+     "industrial_utility_shed",
+     "utility_box_pair",
+     "tv_news_monitor as a shop-radio/TV on a bench (optional)"
+    ]
+   },
+   "mood": {
+    "world_lighting": 0,
+    "name": "PNW_OVERCAST",
+    "tint": "#9FB1A8",
+    "grade": "cool sage, low saturation, high contrast on rust",
+    "time": "07:10"
+   },
+   "camera_open": {
+    "preset": "doorway_reveal",
+    "from_xyz": [
+     -8.0,
+     -0.73,
+     -431.0
+    ],
+    "look_xyz": [
+     -20.0,
+     -1.51,
+     -432.0
+    ],
+    "fov": 50,
+    "note": "from outside the roll door, push in on the player at the bench"
+   },
+   "clothing_accent": {
+    "colour": "#C8642D",
+    "secondary": "#22304A",
+    "emblem": "tide wave + anchor (origin_trims row 0)",
+    "where": "work-jacket patch, beanie, deck grip tape"
+   },
+   "origin_prop": {
+    "prop": "origin_locker_trunk",
+    "variant": 0,
+    "xz": [
+     -18.5,
+     -429.0
+    ],
+    "rot_y": 90.0
+   },
+   "callbacks": [
+    {
+     "id": "flats_tide_stencil_water_tower",
+     "district": "industrial_flats",
+     "xyz": [
+      60,
+      -0.39,
+      -430
+     ],
+     "kind": "stencil",
+     "note": "rust-orange tide-wave stencil at the water tower ladder base; family tag from 'before'"
+    },
+    {
+     "id": "flats_ticker_mention",
+     "district": "main_st",
+     "xyz": [
+      60.9,
+      1.86,
+      133.6
+     ],
+     "kind": "screen_text",
+     "note": "caf\u00e9 TV ticker line about the ferry/port the shed radio mentioned (HARBOR NEWS)"
+    },
+    {
+     "id": "flats_bridge_padlock",
+     "district": "wooded_gully",
+     "xyz": [
+      -177.0,
+      -4.17,
+      124.0
+     ],
+     "kind": "prop_decal",
+     "note": "orange padlock with the anchor tag on the creek footbridge rail"
+    },
+    {
+     "id": "flats_heron_blind_rope",
+     "district": "wetland_basin",
+     "xyz": [
+      -342.0,
+      -17.35,
+      -753.0
+     ],
+     "kind": "prop_decal",
+     "note": "your dad's knot on the heron-blind rope; NPC remembers him"
+    },
+    {
+     "id": "flats_ridge_cairn_charm",
+     "district": "high_ridge",
+     "xyz": [
+      -410.83,
+      81.08,
+      796.91
+     ],
+     "kind": "prop_decal",
+     "note": "anchor charm tied to the lantern cairn (seen gold at night)"
+    },
+    {
+     "id": "flats_campus_maintenance_door",
+     "district": "campus_hill",
+     "xyz": [
+      708.0,
+      42.97,
+      79.5
+     ],
+     "kind": "door_sign",
+     "note": "Campus Hill maintenance door the Flats kid can open (staff-only sign, orange trim)"
+    }
+   ],
+   "callback_districts": [
+    "campus_hill",
+    "high_ridge",
+    "industrial_flats",
+    "main_st",
+    "wetland_basin",
+    "wooded_gully"
+   ]
+  },
+  {
+   "id": "campus_hill_scholar",
+   "name": "Campus Hill Scholar",
+   "variant": 1,
+   "pitch": "Scholarship kid, move-in day at Harbor State. The dorm TV runs a Spirewater city alert on loop; your new RA is weirdly interested in your entrance-exam score. (Circle Mage / Jedi Consular on Tython energy: sheltered institution, a final test, watched by authority.)",
+   "seed_refs": [
+    "DA:O Mage (Circle tower, final test, watched by templars)",
+    "SWTOR Jedi Consular (academy world, wisdom and diplomacy)"
+   ],
+   "starting_district": "campus_hill",
+   "spawn": {
+    "xyz": [
+     708.0,
+     42.67,
+     85.0
+    ],
+    "yaw_deg": 65.2,
+    "facing": "east-south-east, the 34 m bell tower over the dorm roofline"
+   },
+   "opening_room": {
+    "name": "dorm lawn and lobby (district building at 708,67)",
+    "lighting": "golden hour, warm-white banner lanterns #FFD9A8 coming on, lobby TV glow inside",
+    "props": [
+     "origin_locker_trunk (variant 1)",
+     "campus_banner_post",
+     "tv_news_monitor in the lobby"
+    ]
+   },
+   "mood": {
+    "world_lighting": 1,
+    "name": "GOLDEN_HOUR",
+    "tint": "#FFD9A8",
+    "grade": "warm, soft, sandstone highlights; crimson + gold accents",
+    "time": "18:40"
+   },
+   "camera_open": {
+    "preset": "table_two_shot",
+    "from_xyz": [
+     714.0,
+     44.14,
+     90.0
+    ],
+    "look_xyz": [
+     708.0,
+     43.56,
+     83.0
+    ],
+    "fov": 40,
+    "note": "two-shot: player + RA over the trunk, bell tower in the gap"
+   },
+   "clothing_accent": {
+    "colour": "#D6AC48",
+    "secondary": "#60141E",
+    "emblem": "open book under laurel (origin_trims row 1)",
+    "where": "lanyard, scarf stripe, notebook sticker"
+   },
+   "origin_prop": {
+    "prop": "origin_locker_trunk",
+    "variant": 1,
+    "xz": [
+     708.0,
+     82.0
+    ],
+    "rot_y": 0.0
+   },
+   "callbacks": [
+    {
+     "id": "scholar_banner_laurel",
+     "district": "campus_hill",
+     "xyz": [
+      626.0,
+      16.53,
+      104.0
+     ],
+     "kind": "banner",
+     "note": "laurel emblem on the banner-post path, crimson/gold"
+    },
+    {
+     "id": "scholar_wetland_sample_station",
+     "district": "wetland_basin",
+     "xyz": [
+      -230.0,
+      -7.12,
+      -640.0
+     ],
+     "kind": "prop",
+     "note": "Harbor State water-sample station at the boardwalk start, laurel sticker, your lab partner's notes"
+    },
+    {
+     "id": "scholar_ridge_benchmark",
+     "district": "high_ridge",
+     "xyz": [
+      -405.0,
+      78.58,
+      790.0
+     ],
+     "kind": "plaque",
+     "note": "geology-dept survey benchmark disc at the overlook, engraved with the scholarship's founding year"
+    },
+    {
+     "id": "scholar_flats_textbook",
+     "district": "industrial_flats",
+     "xyz": [
+      -24.0,
+      -1.72,
+      -360.0
+     ],
+     "kind": "prop",
+     "note": "a library textbook left in a Flats shed (overdue - your name on the card)"
+    },
+    {
+     "id": "scholar_gully_field_marker",
+     "district": "wooded_gully",
+     "xyz": [
+      -330.0,
+      8.78,
+      330.0
+     ],
+     "kind": "marker",
+     "note": "biology field-study stake with a laurel tag deep in the gully"
+    },
+    {
+     "id": "scholar_arcade_highscore",
+     "district": "main_st",
+     "xyz": [
+      53.0,
+      1.35,
+      139.7
+     ],
+     "kind": "screen_text",
+     "note": "your initials already on the Dead Drop board (an RA set them... why?)"
+    }
+   ],
+   "callback_districts": [
+    "campus_hill",
+    "high_ridge",
+    "industrial_flats",
+    "main_st",
+    "wetland_basin",
+    "wooded_gully"
+   ]
+  },
+  {
+   "id": "arcade_backroom_runner",
+   "name": "Arcade Backroom Runner",
+   "variant": 2,
+   "pitch": "You run errands and high scores out of the Pixel Arcade's backroom off Marquee Alley. The owner calls you to the booth: a Spirewater 'friend' wants a favour, and the TV behind him is showing the same city alert. (City Elf / Smuggler / Imperial Agent energy: street-smart, owes someone, a Godfather-style ask on day one - PG: favours, respect, no violence.)",
+   "seed_refs": [
+    "DA:O City Elf + Dwarf Commoner (street-level, owes a local boss)",
+    "SWTOR Smuggler / Imperial Agent (charm, deals, spy-thriller ask)",
+    "The Godfather (2006) walk-in backroom ask, respect"
+   ],
+   "starting_district": "main_st",
+   "spawn": {
+    "xyz": [
+     52.6,
+     0.05,
+     145.4
+    ],
+    "yaw_deg": -141.3,
+    "facing": "the booth under the amber pendant"
+   },
+   "opening_room": {
+    "name": "BackroomNook (x 46..54.5, z 139..147.5) off Marquee Alley",
+    "lighting": "sodium night: amber banker's pendant top light #FFB25E, cool blind-striped window fill #8FB0FF, teal CRT + blue TV glow",
+    "props": [
+     "backroom_booth_lamp",
+     "arcade_cabinet_spy",
+     "tv_news_monitor (on a sideboard)",
+     "origin_locker_trunk (variant 2)"
+    ]
+   },
+   "mood": {
+    "world_lighting": 2,
+    "name": "SODIUM_NIGHT",
+    "tint": "#FF9A3C",
+    "grade": "amber key vs cool blue fill, deep blacks (Willis), teal/coral accents",
+    "time": "23:05"
+   },
+   "camera_open": {
+    "preset": "over_shoulder_a",
+    "rig": "BackroomNook/GodfatherCutsceneRig",
+    "speakers": [
+     "BackroomNook/SpeakerA",
+     "BackroomNook/SpeakerB"
+    ],
+    "fov": 36,
+    "note": "doorway_reveal on entry, then OTS A/B on the ask, table_two_shot on the handshake"
+   },
+   "clothing_accent": {
+    "colour": "#40E6C8",
+    "secondary": "#FF3D6B",
+    "emblem": "pixel bolt + joystick (origin_trims row 2)",
+    "where": "hoodie drawstrings, cap badge, wrist tokens"
+   },
+   "origin_prop": {
+    "prop": "origin_locker_trunk",
+    "variant": 2,
+    "xz": [
+     46.65,
+     146.2
+    ],
+    "rot_y": 90.0,
+    "in_nook": true
+   },
+   "callbacks": [
+    {
+     "id": "runner_alley_chalk_bolt",
+     "district": "main_st",
+     "xyz": [
+      55.2,
+      1.2,
+      152.0
+     ],
+     "kind": "chalk_tag",
+     "note": "teal chalk pixel-bolt on the alley wall (route-gold glint nearby)"
+    },
+    {
+     "id": "runner_deadend_desire_path",
+     "district": "wooded_gully",
+     "xyz": [
+      -119.0,
+      1.46,
+      262.0
+     ],
+     "kind": "sticker",
+     "note": "pixel-bolt sticker on a fir where the DEAD END desire path drops into the gully: your shortcut"
+    },
+    {
+     "id": "runner_flats_crate",
+     "district": "industrial_flats",
+     "xyz": [
+      22.0,
+      -1.26,
+      -432.0
+     ],
+     "kind": "prop_decal",
+     "note": "a crate stencilled with the arcade's delivery mark at a Flats shed"
+    },
+    {
+     "id": "runner_wetland_token",
+     "district": "wetland_basin",
+     "xyz": [
+      -342.0,
+      -17.65,
+      -753.0
+     ],
+     "kind": "token",
+     "note": "arcade token wedged in the heron-blind boardwalk (a dead drop)"
+    },
+    {
+     "id": "runner_campus_flyer",
+     "district": "campus_hill",
+     "xyz": [
+      604.0,
+      9.56,
+      116.0
+     ],
+     "kind": "flyer",
+     "note": "Dead Drop high-score-night flyer zip-tied to a campus banner post"
+    },
+    {
+     "id": "runner_ridge_view",
+     "district": "high_ridge",
+     "xyz": [
+      -414.0,
+      81.08,
+      802.0
+     ],
+     "kind": "vista",
+     "note": "from the overlook the arcade marquee blade is the brightest point in town"
+    }
+   ],
+   "callback_districts": [
+    "campus_hill",
+    "high_ridge",
+    "industrial_flats",
+    "main_st",
+    "wetland_basin",
+    "wooded_gully"
+   ]
+  }
+ ]
+}

@@ -191,3 +191,213 @@ Scratch project `/workspace/world-kit-check` (kit symlinked), Godot 4.7.2 Forwar
 4. The wetland pond is not visible from the boardwalk shot, because a bank sits in between. The boardwalk ends at the shore by the heron blind.
 5. No district audio beds yet: hook `district_changed` for ambience (MELON DIABLO).
 6. Nothing was measured on a real GPU.
+
+## Town: Main St shells + five PNW micro-paths (Dec 10, Graphy 2)
+Design study: `art-work/research/PA_SEATTLE_TOWN_MICROPATHS_DEC10.md` and the reference sheet
+`research/pa_seattle_micropaths/pa_seattle_micropaths_sheet.png`. OpenStreetMap was used for reference only: nothing
+from OSM ships.
+
+**How it plugs in**
+- The new root child `TownBuilder` (`scripts/town_builder.gd`) reads `districts/town_layout.json`, which is generated
+  by `tools/town_layout_build.py` from `data/features.json` (road and bridge).
+- Root toggle `use_town_kit` (default true):
+  - `false`: TownBuilder frees itself and the grey placeholder blocks come back, exactly as on Dec 9.
+  - `placeholder_town = false`: no buildings at all (kit or grey), but the micro-paths stay. Use this when world_build
+    places the real town.
+  - `use_districts` is independent of both.
+- Foliage keep-outs for the stairs, the dead end, the creek steps and the buildings west of the road are appended to
+  `Foliage.extra_keep_out`.
+- Main St runs E–W at z 104–120 (asphalt), with 4 m curbed sidewalks at z 100–104 and 120–124, from the valley road
+  east to x 172.
+  - South row fronts are at z 124 (rot 180); north row fronts are at z 100 (rot 0).
+  - Codet's world_build test town box (x 0..120, z 0..80) stays clear: the nearest building back is at z 86.
+- Window glow: every `win_*` surface gets a shared material whose emission is its own texture (multiply). The energy
+  follows `WorldLighting.mood_applied`: 0.08 overcast, 0.25 golden, 1.1 sodium night. Atlas cells mix lit, blind,
+  dark and TV-glow windows.
+- Shop lights: warm OmniLights at the catalog `light_anchor`, no shadows. Alley lamps are SpotLights. Main St lamps
+  reuse `sodium_streetlamp`. All of them join `wk_sodium_light`, so they are on only at night (30 lights).
+- Per-instance variety: the `sign_row` swaps the painted sign (`sign_boards` atlas: uv1_offset.y += 0.25 per row),
+  and the awning can be green or red.
+
+**New props** (all license "original", bottom-centre origin, front +Z, scale 1.0, metres, convex `-convcolonly`
+colliders):
+
+| id | what | tris |
+|---|---|---|
+| `town_storefront_brick` | 2-storey brick storefront, 10 x 14 m, recessed entry, awning, sign band, parapet | 504 |
+| `town_corner_shop_clapboard` | clapboard corner café, 9 x 11 m, false front, gable roof, wrap awning | 327 |
+| `town_walkup_apartments` | 3-storey brick + concrete walk-up, 14 x 12 m, stoop, fire escapes | 1608 |
+| `town_utility_shopfront` | corrugated utility shopfront, 13 x 10 m, roll-up door, mercury wall light | 188 |
+| `hillside_stair_flight` | concrete public-stair module: 12 risers + landing, 4.8 m run / 2.16 m rise, pipe rails; ramp collider | 482 |
+| `timber_path_steps` | log steps with gravel treads, 2.0 m run / 1.0 m rise | 294 |
+| `alley_lane_segment` | 6 x 10 m patched asphalt slab + gutter (alley / street stub) | 22 |
+| `alley_dumpster`, `utility_box_pair` | alley dressing | 148 / 154 |
+| `alley_lamp` | 6.4 m pole, RLM shade, lens `lens_alley_FFB46B` | 110 |
+| `dead_end_barrier` | chevron barricade + DEAD END diamond + NO OUTLET plate | 198 |
+| `sidewalk_segment`, `sidewalk_end_ramp` | 2 x 6 m sidewalk; curb ramp + dome pad + gravel shoulder | 22 / 52 |
+
+The scene places 40 building instances (about 30k tris), 37 micro-path props, 10 decals (`textures/town_decals`) and
+30 lights.
+
+**Micro-paths in the scene**
+
+| Name | Where | Borrowed from |
+|---|---|---|
+| Marquee Alley | x 58, z 124–164 | the Port Angeles alley grid |
+| Bench Street Stairs | 9 flights from (612, 135) up to the campus banner path at (649, 113), +19.4 m | Seattle street-end stairs |
+| Ravine Street dead end | stub off the road at z 236, barrier, desire path into the creek gully | Port Angeles E 3rd, Beacon Hill S Walker |
+| Flats Road sidewalk that ends | road east edge, z −16 → −106, past 3 utility shopfronts | Port Angeles sidewalk gaps |
+| Creek Cut-Through | Main St continues west between 2 buildings, then timber steps down to the footbridge | the Peabody Creek ravine |
+
+Snap modes in the JSON:
+- `max_ground`: slab sits on the highest ground under it.
+- `tilt`: slab follows the slope along local Z.
+- `chains`: stair modules stack by rise and run.
+
+**Verified** (Dec 10, ~2:50 AM PT; Godot 4.7.2 Forward+ Vulkan on llvmpipe)
+- Errors and warnings: 0 ERROR and 0 WARNING lines across import, `wk_backcompat`, `wk_town_test` and `wk_district_test`.
+  The district test ran headless, since it only reads Environment values.
+- Catalog: 26 props, all original or CC0.
+- Toggles:
+  - `use_town_kit = false` gives the Dec 9 greybox (24 blocks).
+  - `placeholder_town = false` gives 0 buildings and keeps the micro-paths.
+  - `use_districts = false` still builds the town.
+- Mood checks:
+  - window energy is 0.08 / 0.25 / 1.10 across the three moods;
+  - 72 night lights are on at night and none by day;
+  - district blends are still smooth: the largest change per frame is ≤ 0.0047.
+- Colliders: 112 town static bodies. Rays hit the stair (y 15.24), the alley, the sidewalk and Main St.
+- Handoff copy: loads with 72 lamps.
+- VRAM:
+  - 398.8 MB at 1200x675 (golden Main St), against 367.0 MB before the town (+32 MB);
+  - 0.70 M primitives and about 1,314 draws in that view.
+
+**Known gaps**
+- The stair top lands about 2.6 m short of the banner post.
+- Decals also project onto props on layer 1.
+- Window glow is per material (no per-room flicker).
+- The shells have no interiors, and the single box collider blocks the recessed entries.
+- The desire paths cross trees; only the stubs are cleared.
+- Nothing has been measured on a real GPU yet.
+- The Port Angeles "Underground" level change is not built.
+
+## Academy update (Dec 10, Graphy 2): news screens, Godfather backroom, seeded origins
+
+Research: `art-work/research/ACADEMY_GODFATHER_ORIGINS_ART_DEC10.md` (V/R/U/O tags, MLA Works Cited). Issac's direction [pt60u]: a 007 First Light academy story where the spy stuff happens outside town (on the news, in Spirewater, in the arcade), Godfather (2006) interactions and cutscenes, and SWTOR / Dragon Age: Origins seeded origins.
+
+**New props** (Blender 5.3 `tools/props_build.py`; `prop_catalog.json` now 30 entries, all original or CC0). Origin is bottom-centre, front +Z, scale 1.0, with convex `-convcolonly` colliders:
+| Prop | Tris | Notes |
+|---|---|---|
+| `tv_news_monitor` | 74 | HARBOR NEWS 7 TV (1.27 x 0.88 m). Use it on a foot, a shelf or a wall bracket. Material `screen_news` |
+| `arcade_cabinet_spy` | 246 | Upright cabinet for our original game "Dead Drop: Daybreak": emissive marquee, CRT, side art. Material `screen_arcade` |
+| `backroom_booth_lamp` | 1,008 | Round walnut table, two curved tufted booth seats, banker's-green pendant from a 2.7 m ceiling. `light_anchor` [0, 1.38, 0], `sit_points` (±1.0, 0.46, 0) |
+| `origin_locker_trunk` | 228 | Footlocker. One atlas `textures/academy/origin_trims.png`, 3 rows: 0 Flats Local, 1 Campus Scholar, 2 Arcade Runner |
+
+**Screen shader** `shaders/news_screen.gdshader`:
+- `mode 0`: news frame + scrolling ticker + blinking LIVE bug.
+- `mode 1`: arcade CRT attract screen with barrel distortion, a sweep bar and an INSERT COIN blink.
+- The picture goes to EMISSION. Two texture taps, no loops. `power` = 0 turns the screen off.
+
+**`scripts/academy_setpiece.gd`** (`WKAcademySetpiece`, the `AcademySetpiece` node in `harbor_valley_world.tscn`):
+- Static helpers:
+  - `dress_screens(node)` swaps `screen_news` / `screen_arcade` for the shader;
+  - `set_origin_variant(node, 0|1|2 or origin id)` shifts the trim atlas;
+  - `add_booth_light(node)` adds a warm top SpotLight (#FFB25E, shadowed) plus a shade-spill omni.
+- Builds:
+  - a café-corner TV on the Main St café flank (x≈60.9, z≈133.6) facing Marquee Alley. It is placed only when the town shells exist;
+  - the backroom nook off Marquee Alley (x 46..54.5, z 139..147.5): a brick and walnut room with a venetian-blind window, the booth, the arcade cabinet, a news TV and a Runner trunk. Markers are `SpeakerA`, `SpeakerB` and `DoorwayCam`. It also holds a `GodfatherCutsceneRig`;
+  - the Flats and Scholar origin trunks, placed from the seeds.
+- Toggle: the root export `use_academy_kit` (default on). Off frees the node and gives the exact Dec 10 town kit.
+- Foliage is unchanged with it on: 12,742 trees either way.
+
+**Seeded origins** `districts/origin_seeds.json` (from `tools/origin_seeds_build.py`). Each origin has a spawn (checked against the heightmap and district), yaw, mood, camera_open, clothing accent, opening room, trunk position and callbacks in all 6 districts:
+
+| Origin | Spawn (x, y, z) | District | Mood |
+|---|---|---|---|
+| `harbor_flats_local` | (-14, -2.37, -431) | industrial_flats | overcast |
+| `campus_hill_scholar` | (708, 42.67, 85) | campus_hill | golden |
+| `arcade_backroom_runner` | (52.6, 0.05, 145.4) | main_st (the nook) | sodium night |
+
+**Cutscene rig** `scripts/godfather_cutscene_rig.gd` (`WKGodfatherCutsceneRig`):
+- API: `play_shot(preset, speaker_a, speaker_b, blend=-1.0) -> bool` and `stop()`. `stop()` restores the previous camera and the practical's energy. Signal: `shot_started`.
+- Presets:
+  - `over_shoulder_a` / `over_shoulder_b`: fov 38, shot from the open side;
+  - `table_two_shot`: fov 40;
+  - `doorway_reveal`: from outside the door, fov 50→42 with a 0.9 m push over 4 s.
+- Lighting is the Willis look: a warm amber top key (the pendant practical, boosted x1.25) and a cool blind-striped window fill (#8FB0FF). There is a small handheld sway.
+
+**Verification** (Godot 4.7.2 Forward+, Vulkan on lavapipe, scratch project `/workspace/world-kit-check`):
+- 0 ERROR / 0 WARNING lines across import, `wk_academy_test`, `wk_town_test`, `wk_backcompat` and `wk_district_test` (headless).
+- The catalog has 30 props, none with a bad license. All 4 props have min_y 0, scale 1 and convex colliders.
+- The rig handles all 4 presets and faces the pair. A bad preset returns false. `stop()` restores the camera and energy.
+- Rays hit the booth table (y 0.81), the seat back top (y 1.21) and the nook floor (y 0.05).
+- Toggles:
+  - `use_academy_kit=false` removes the node;
+  - `use_town_kit=false` or `placeholder_town=false` gives no café TV, but the nook stays;
+  - `use_districts=false` is fine.
+- Town checks are unchanged: 40 buildings, 112 town colliders, window energy 0.08 / 0.25 / 1.10.
+- VRAM (sodium night): 527.4 MB with the academy vs 478.7 MB without, so **+48.7 MB**. That stays under 0.6 GB for the whole kit.
+- Draw calls: town view 856 vs 662; nook view 1,327 vs 1,244.
+
+**Previews:** `previews/godot_academy_news_arcade_props.png` (labelled lineup) and `previews/godot_godfather_backroom_cutscene.png` (table two-shot plus the 3 other presets and the café TV). The actors are our own Jules and Mara sit poses, used for the render only.
+
+**Gaps (academy):**
+- Spirewater is not on the horizon yet (it needs a skyline card).
+- Faction territory-tell props and the callback decals are designed but not modelled.
+- The nook is a stand-in until a real Pixel Arcade interior exists.
+- Respect tiers are a design hook, not code.
+- The doorway-reveal jamb is slightly asymmetric.
+- No real-GPU timing yet.
+
+## Harbor build status - paused Dec 11 (1:50 PM PST, Graphy 2)
+**State:** art-work/world_kit is MID-CHANGE. Its terrain and data now carry the bay. It imports in /workspace/world-kit-check with no errors in the import log, but harbor_valley_world.tscn has NOT been run or rendered with the new HarborBuilder yet. studio/handoff/codet/world_graphics_kit has NOT been synced, so it is still the pre-harbor kit and loads as before.
+**Done (in art-work/world_kit/):**
+- tools/harbor_build.py: carves the bay at sea y = -3. Lays out organic roads from our heightmap using rules R1-R8:
+  - R1: shore arterial
+  - R1c: a bluff road cut into the west shore's toe, running to the spit root
+  - R2: flat grid with cross streets and alleys
+  - R3: east contour streets plus connectors
+  - the wharf road
+  - a bridge over the tidal inlet
+- Placements from harbor_build.py: pier, plaza, ferry, marina, lots, and mixed-bulb lamps. It writes terrain/valley_heightmap.r16, heightmap_meta.json, terrain_masks.png, data/features.json and districts/harbor_layout.json. There are 0 test-box violations.
+- The old carved mill terrace is replaced by the east wharf fill.
+- Rebuilt: terrain_valley.glb, water.glb (creek points below sea are skipped) and scatter_fields.png.
+- tools/harbor_districts.py writes district_map.json:
+  - industrial_flats becomes East Wharf & Works
+  - wetland_basin becomes Inlet Marsh, with the boardwalk regenerated
+  - new districts harbor_front and strait_spit
+- tools/gen_harbor_textures.py writes textures/harbor/ (signs: Gull & Grind, Hookline Auto; menu board, ferry name, floors).
+- tools/harbor_props_build.py builds 16 props in props/ with stats: pier_deck_segment, gull_tower, plaza_skate_ledge, promenade_rail, harbor_bench, pier_lamp, ferry_terminal, ferry_slip, strait_ferry, marina_float, small_boat, driftwood_log_a/b, hookline_light, job_corner_cafe, job_auto_shop.
+  - The two job buildings are walk-in: door gaps, per-wall colliders, interiors, interior-light anchors and work-station anchors.
+  - Their .import files use light_baking=2 (UV2 on import).
+- tools/harbor_catalog.py logs those props in prop_catalog.json (46 props, licenses only original or CC0) and appends 42 harbor shells to districts/town_layout.json (harbor: true).
+- shaders/harbor_water.gdshader: grey-green water, chop, depth fade, shore foam. Cheap enough for a GTX 1660 Ti.
+- scripts/harbor_builder.gd (new): water, road ribbons with colliders, sidewalks, bridges, pier, plaza, ferry, marina, spit, jobs (Marker3D in group wk_job_station), lamps by bulb, skyline, LightmapGI.
+- Wired into harbor_valley_world.gd (use_harbor_kit) and scenes/harbor_valley_world.tscn.
+- world_lighting.gd night: moon is yellow-white Color(1.0,0.94,0.80) and fog is neutral, no blue.
+- foliage_scatter.gd: no foliage below sea + 1.2 m.
+- tools/harbor_preview.py makes the top-down eye-check previews/harbor_layout_topdown_v2.png.
+**Half-done / unverified:**
+- harbor_builder.gd has never run, so expect GDScript fixes.
+- Gaps:
+  - The marina dir is [0,0] in the layout (the builder works around it).
+  - Hookline Light has no ladder; the heron-blind ladder sits slightly in the water.
+  - There are no R5 stairs (the terrain is too steep or too far from the grid).
+  - There is no LICENSES.md yet; licenses are logged in prop_catalog.json only.
+  - The six renders, the VRAM numbers and the handoff sync are not done.
+  - PA_SCALE_MAP_DEC11.md still needs its "how roads work" principles section.
+**Rebuild order:**
+1. harbor_build.py
+2. harbor_districts.py
+3. terrain_glb.py
+4. water_glb.py
+5. scatter_fields.py
+6. gen_harbor_textures.py
+7. blender -b -P harbor_props_build.py
+8. harbor_catalog.py
+**Rollback:** copy terrain/backup_pre_harbor_dec11/* back (heightmap, masks, glbs, features, district_map, town_layout, prop_catalog).
+**Next step to resume:**
+1. In world-kit-check, load the scene headless and fix any errors in harbor_builder.gd.
+2. Do the renders (harbor aerial golden, pier plaza, spit sunset at skate height, cafe interior, auto shop interior, downtown night) and eye-check each.
+3. Collect the VRAM numbers.
+4. Sync to the handoff kit without --delete, keeping night_lighting_p2_proposal.md.

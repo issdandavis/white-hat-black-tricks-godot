@@ -4,6 +4,12 @@
 ## Keys: 1/2/3 = overcast / golden hour / sodium night (WorldLighting), F = fly/walk (camera).
 ## Districts (Dec 9): district_map (WKDistrictMap) is loaded here and shared; DistrictDressing / DistrictZoneManager /
 ## RouteGlint children build the six-district identity layer. Set use_districts = false for the pre-district kit.
+## Town (Dec 10): TownBuilder builds Main St with real PBR shells (they replace the grey placeholder blocks while
+## placeholder_town is on) plus five PNW micro-paths (alley, street-end stairs, dead end + desire path, sidewalk that
+## ends, creek cut-through). Set use_town_kit = false for the exact Dec 9 behaviour.
+## Academy (Dec 10, evening): AcademySetpiece adds the 007-style news screens, the Godfather backroom nook off Marquee
+## Alley (booth + pendant, spy arcade cabinet, cutscene rig) and the seeded-origin trunks (districts/origin_seeds.json).
+## Set use_academy_kit = false for the exact Dec 10 town behaviour.
 extends Node3D
 
 const KIT := "res://world_kit"
@@ -13,6 +19,8 @@ const KIT := "res://world_kit"
 @export var lamp_range := 26.0
 
 @export var use_districts := true
+@export var use_town_kit := true
+@export var use_academy_kit := true
 
 var heightmap: WKHeightmap
 var features := {}
@@ -36,6 +44,24 @@ func _enter_tree() -> void:
 		for n in ["DistrictDressing", "DistrictZoneManager", "RouteGlint"]:
 			var c := get_node_or_null(n)
 			if c: c.queue_free()
+	var tb := get_node_or_null("TownBuilder")
+	if use_town_kit and tb:
+		var tbs: GDScript = load(KIT + "/scripts/town_builder.gd")
+		var keep: Array = tbs.clearings_from(tbs.load_layout(), placeholder_town)
+		if fol and not keep.is_empty():
+			var ko: Array = fol.get("extra_keep_out")
+			fol.set("extra_keep_out", ko + keep)
+	elif tb:
+		tb.queue_free()
+	var ac := get_node_or_null("AcademySetpiece")
+	if use_academy_kit and ac:
+		var acs: GDScript = load(KIT + "/scripts/academy_setpiece.gd")
+		var keep2: Array = acs.clearings_from(acs.load_seeds())
+		if fol and not keep2.is_empty():
+			var ko2: Array = fol.get("extra_keep_out")
+			fol.set("extra_keep_out", ko2 + keep2)
+	elif ac:
+		ac.queue_free()
 
 func _ready() -> void:
 	var lighting := get_node_or_null("WorldLighting")
@@ -43,7 +69,7 @@ func _ready() -> void:
 	if lighting and terrain: lighting.terrain_material = terrain.material
 	_build_water()
 	if spawn_props: _place_props(lighting)
-	if placeholder_town: _build_town()
+	if placeholder_town and not (use_town_kit and get_node_or_null("TownBuilder")): _build_town()
 	if lighting: lighting.apply()
 
 func y_at(x: float, z: float) -> float:
