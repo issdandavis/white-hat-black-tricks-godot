@@ -103,3 +103,11 @@ __pycache__/
 
 # Full-text copies of Issac's copyrighted books ("no part of this book may be reproduced")
 docs/lore/source_notes/
+
+# Dec 11, 2026: keep exports, backups, and duplicate snapshots out of git
+web-export/
+web-export-prev-*/
+*.pck
+*.wasm
+*.tgz
+**/pass1_snapshot/
