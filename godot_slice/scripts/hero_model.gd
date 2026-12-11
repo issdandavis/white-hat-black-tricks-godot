@@ -53,6 +53,7 @@ var _idle_t := 0.0
 var _fidget_at := 11.0
 var _rng := RandomNumberGenerator.new()
 var log_clips: Array = []       # tests: one-shots and loops that started
+var skate_clips: SkateClipPlayer  # Dec 9 skate hooks: baked skate clips (empty until skate_clips.json exists)
 # v11 Step B: meter posture + wear toggles (Jules only; see meter_pose.gd, CORE_LOOP_VISUAL_NOTES §1.2)
 var meter_pose: MeterPose
 var _zip: Node3D
@@ -109,6 +110,9 @@ func build() -> PersonModel:
 	_ap.root_motion_track = NodePath(String(_ap.get_node(_ap.root_node).get_path_to(_skel)) + ":Root")
 	_load_speeds()
 	_cache_grips()
+	if hero == "jules":
+		skate_clips = SkateClipPlayer.new()
+		skate_clips.setup(_ap, hero)
 	_rng.seed = hash(hero + str(get_instance_id()))
 	_fidget_at = _rng.randf_range(8.0, 15.0)
 	for b in ["pelvis", "spine_01", "spine_03", "head", "clavicle_l", "thigh_l", "thigh_r", "calf_l", "calf_r", "upperarm_l", "upperarm_r", "lowerarm_l", "lowerarm_r", "clavicle_r"]:
@@ -567,13 +571,18 @@ func skate_pose(delta: float, crouch: float, lean: float, push: float) -> void:
 		return
 	_pivot.rotation.y = SKATE_YAW
 	_pivot.position.y = -0.10
-	_play("%s_skate_push" % hero, 0.15)
-	var an := _ap.get_animation(_clip)
-	_ap.speed_scale = 1.0
-	if push > 0.0:
-		_ap.seek(clampf(push, 0.0, 0.999) * an.length, true)
+	if skate_clips and skate_clips.is_playing():
+		# Dec 9: a baked trick clip owns the base pose; the overlays below still apply on top
+		_clip = skate_clips.anim_name()
+		skate_clips.tick(delta)
 	else:
-		_ap.seek(0.05, true)
+		_play("%s_skate_push" % hero, 0.15)
+		var an := _ap.get_animation(_clip)
+		_ap.speed_scale = 1.0
+		if push > 0.0:
+			_ap.seek(clampf(push, 0.0, 0.999) * an.length, true)
+		else:
+			_ap.seek(0.05, true)
 	_turn("thigh_l", Vector3.RIGHT, -0.35 * crouch)
 	_turn("thigh_r", Vector3.RIGHT, -0.35 * crouch)
 	_turn("calf_l", Vector3.RIGHT, 0.6 * crouch)
@@ -582,8 +591,17 @@ func skate_pose(delta: float, crouch: float, lean: float, push: float) -> void:
 	_arm_overrides()
 	_face_tick(delta)
 
+## Dec 9 skate hooks: start a baked trick clip (ollie, land, manual, grind_50, ...). Returns false (and changes
+## nothing) when no clip of that name is baked yet, so skate_pose() keeps its procedural pose.
+func play_trick(name: String, params := {}) -> bool:
+	if skate_clips == null or _far:
+		return false
+	return skate_clips.play_trick(name, params)
+
 func clear_skate_pose() -> void:
 	_skating = false
+	if skate_clips:
+		skate_clips.stop()
 	_pivot.rotation.y = 0.0
 	_pivot.position.y = 0.0
 	if _twin:

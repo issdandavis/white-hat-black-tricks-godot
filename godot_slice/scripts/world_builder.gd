@@ -607,7 +607,8 @@ func _cafe_details(w: Node3D) -> void:
 
 func _street_details(w: Node3D) -> void:
 	# parked cars on the far side (the bus lane stays clear)
-	var cars := [[Vector3(-22, 0, 7.6), Color(0.95, 0.35, 0.45)], [Vector3(-2, 0, 7.6), Color(0.3, 0.75, 0.95)], [Vector3(24, 0, 7.6), Color(0.95, 0.85, 0.3)]]
+	# Dec 11: 0.3 m closer to the kerb so the eastbound traffic lane (z 5.6) clears them
+	var cars := [[Vector3(-22, 0, 7.9), Color(0.95, 0.35, 0.45)], [Vector3(-2, 0, 7.9), Color(0.3, 0.75, 0.95)], [Vector3(24, 0, 7.9), Color(0.95, 0.85, 0.3)]]
 	for c in cars:
 		var car := Node3D.new()
 		car.position = c[0]

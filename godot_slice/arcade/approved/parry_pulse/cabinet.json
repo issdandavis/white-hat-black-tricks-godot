@@ -1,0 +1,31 @@
+{
+  "id": "parry_pulse",
+  "title": "PARRY PULSE",
+  "version": 1,
+  "seed_default": 1,
+  "tick_hz": 60,
+  "view": "view.tscn",
+  "owner": "Gamer Grok (game copy) / arcade_lab authors",
+  "mechanic": "dive_melee",
+  "tunables": {
+    "parry_window_s": "seconds the window stays open after PARRY (mid Dive Focus tier); game 0.22",
+    "parry_window_low_s": "Focus < 40 tier; game 0.18",
+    "parry_window_high_s": "Focus >= 80 tier; game 0.25",
+    "focus_tier": "which window this run uses: low | mid | high",
+    "perfect_s": "press this close to the strike = perfect (game 0.11)",
+    "dodge_i_s": "dodge i-frames (game 0.28)",
+    "dodge_cooldown_s": "dodge cooldown (game 0.60)",
+    "dodge_cooldown_low_extra_s": "extra cooldown at Focus < 40 (game +0.10)",
+    "input_buffer_s": "a press that can't happen yet is retried this long (game 0.15)",
+    "hold_heavy_s": "hold ATTACK this long and release = heavy (game 0.40)",
+    "tell_min_s": "shortest tell (Floor 1: 0.467)", "tell_max_s": "longest tell (Floor 1: 0.60)",
+    "ring_chance": "share of attacks that are rings (dodge only)", "attacks": "attacks per run", "hearts": "hits you can take"
+  },
+  "inputs": {"parry": "button (held bool; press edge = PARRY)", "dodge": "button (held bool)", "attack": "button (tap = light, hold hold_heavy_s then release = heavy)"},
+  "obs_schema": {"phase": "gap|tell|done", "kind": "pulse|ring while telling", "time_to_strike": "s, -1 outside a tell", "tell_progress": "0..1",
+    "hearts": "int", "score": "int", "combo": "int", "parry_open": "bool", "parry_cd": "s", "dodge_cd": "s", "iframe": "s", "stun_left": "s (core open: counter now)", "atk_held": "s held, -1 if not", "heavy_ready": "bool", "buffered": "kind or ''"},
+  "score": {"parry": 100, "perfect_bonus": 50, "dodge_ring": 60, "dodge_pulse": 25, "light_counter": 25, "heavy_counter": 150, "combo": "+10% per streak step, max +100%",
+    "tier": "score / par: S >= 1.0, A >= 0.75, B >= 0.5, C >= 0.25, else D; out of hearts caps at C"},
+  "targets": {"oracle_win": ">= 0.99", "pro_win": ">= 0.85", "humanish_win": "0.50-0.80", "naive_win": "<= 0.25", "random_spammer_win": "<= 0.05"},
+  "palette": {"coral": "#FF3D6B", "gold": "#FFCC40"}
+}

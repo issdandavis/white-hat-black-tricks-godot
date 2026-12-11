@@ -337,6 +337,17 @@ func _flat_runs(a: Vector3, b: Vector3, step := 2.0) -> Array:
 		runs.append([start, b, cur_y])
 	return runs
 
+## How far a flat road slab may reach past p along d (up to want) before it would run out over a ramp.
+func _slab_reach(p: Vector3, d: Vector3, want: float) -> float:
+	var t := 0.0
+	while t < want:
+		var q := p + d * minf(t + 0.25, want)
+		for r in TownData.RAMPS:
+			if q.x > r[0] and q.x < r[2] and q.z > r[1] and q.z < r[3]:
+				return t
+		t += 0.25
+	return want
+
 func _in_block(x: float, z: float, margin := 0.0) -> bool:
 	return x > -70.0 - margin and x < 70.0 + margin and z > -21.0 and z < 14.5
 
@@ -360,8 +371,13 @@ func _roads(p: Node3D) -> void:
 			for sg in segs:
 				var s0: Vector3 = sg[0]
 				var s1: Vector3 = sg[1]
-				var mid := (s0 + s1) * 0.5
-				var len := s0.distance_to(s1) + (w if horiz == false else w)
+				# each end reaches w/2 past the run (covers the crossing), but Dec 11: never out over a ramp,
+				# where the flat slab used to hang 0.5-0.7 m above the ramp top (cars and Jules clipped it)
+				var dd := (s1 - s0).normalized()
+				var e0 := _slab_reach(s0, -dd, w * 0.5)
+				var e1 := _slab_reach(s1, dd, w * 0.5)
+				var mid := (s0 - dd * e0 + s1 + dd * e1) * 0.5
+				var len := s0.distance_to(s1) + e0 + e1
 				var size := Vector3(len, 0.06, w) if horiz else Vector3(w, 0.06, len)
 				var parent := chunk_at(mid.x, mid.z)
 				box(parent, size, Vector3(mid.x, y + 0.0, mid.z), C_ROAD, true, 0.0, "paved")

@@ -16,7 +16,7 @@ godot --path godot_slice [--headless] [--fixed-fps 60] -- --agent-bridge [--port
 | Flag | Meaning |
 |---|---|
 | `--agent-bridge` | turn the bridge on (otherwise the autoload is inert: no socket, no pause) |
-| `--port N` | TCP port, default 8765. Several copies can run at once on different ports. |
+| `--port N` / `--agent-port=N` | TCP port, default 8765 (`--agent-port` wins; Dec 10, for LAN clients). Several copies can run at once on different ports. |
 | `--agent-fast` | fast mode: expects `--headless --fixed-fps 60`; the engine steps as fast as it can, no real-time sync, no rendering. Screenshots are refused. |
 | `--agent-log PATH` | JSONL step log (default `user://agent_runs/port_<N>.jsonl`) |
 | `--agent-seed N` | default seed for `reset` |
@@ -68,6 +68,50 @@ bridge never moves NPCs.
 `low` with any of: `move: [x, y]` (stick, -1..1; y=-1 forward), `look: [yaw_delta, pitch_delta]` (radians),
 `buttons: {jump, sprint, run, interact, punch, board, drop_board, manual, ui_cancel}` (true = held; `ui_cancel` is Escape/cancel: it closes the PC terminal and the inspect view, and the reply carries `terminal_open`), `frames` (physics frames, default 6, max 600).
 
+### Arcade actions (Dec 9: Cafe Row cabinets, spec `studio/design-research/ARCADE_AI_AND_SKATE_PIPELINE_DEC9.md` 3.3)
+Pure-sim lock-step: each request advances the cabinet exactly `frames` ticks of 1/60 s and replies once. **The town does
+not run and the clock does not move** during arcade actions (unlike the high-level actions). Cabinets load only from
+`res://arcade/approved/<id>/` and only ids listed in `arcade/approved/index.json` (today: `parry_pulse`).
+
+| action | args | result |
+|---|---|---|
+| `arcade_list` | | `{cabinets: [{id, title, version, tick_hz, inputs, tunables (default tuning), targets}]}` |
+| `arcade_start` | `cabinet`, `seed` (int, default 1), `tuning` ({tunable: value}, optional), `pay` (bool, optional) | `{cabinet, seed, tuning (effective), ignored_keys, state_hash}`. `pay:true` first charges the machine exactly like `[E]` at the station (Fun +20, Energy -2, $1, 15 min when the clock runs) and adds `paid`; `no_money` if Jules is short |
+| `arcade_step` | `inputs` ({name: bool}, held for every frame; Parry Pulse: `parry`, `dodge`, `attack`), `frames` (1..3600, default 1) | `{frames (ticks actually run; fewer if the run ended), tick, events [{type, tick, ...}], done, state_hash}`; the step that finishes a run records it and adds `new_high` |
+| `arcade_stop` | | `{score, tier, seconds, ticks, done, won, hearts, best_combo, stats, par, cabinet, seed, state_hash}`; an unfinished run with ticks > 0 counts as a play |
+
+Errors: `no_cabinet` (step/stop before a start), `unknown_cabinet` (not approved), `bad_args`, `no_money`, `not_ready` (no `reset` yet).
+Inputs are held booleans; the sim finds the press edges itself (hold `attack` >= `hold_heavy_s`, then send it false = heavy).
+A finished or stopped run is saved once to `flags.arcade = {hi: {cabinet: best score}, plays}` (additive, save stays v4).
+Rendered copies only: `views: ["arcade"]` saves the cabinet's own 480x270 viewport (`user://agent_views/p<port>_s<step>_arcade.png`).
+Same `state_hash` for the same seed + tuning + inputs in any process, and the game copy hashes equal the `arcade_lab/` copy
+(`tools/agent_client/arcade_check.py`). The headless batch runner and the standalone lab bridge are in `arcade_lab/README.md`.
+
+### Build actions (Dec 10: Codet's Player Build Mode, `addons/player_build`)
+All return `{ok:true, result}` or `{ok:false, error:{code, message}}` (codes: `blocked`, `unknown_piece`, `unknown_id`,
+`nothing_to_undo`, `bad_request`, `save_failed`, `not_ready`, and in LAN runs `lan_timeout`).
+
+| action | args | result |
+|---|---|---|
+| `build_mode` | `on` (bool; omit to toggle) | `{active}` |
+| `build_list_pieces` | | `{structures:[{id,label,footprint,height,snap,solid,source}], props:[...], grid, reach}` |
+| `build_place` | `piece` + `pos:[x,y,z]` + `rot` (deg) [+ `snap` (default true), `fine`] **or** `piece` + `cell:[i,k]` + `level` [+ `edge` N/E/S/W for walls] [+ `by`] | `{id, record}`; same validation as the human (no overlaps, never inside a player) |
+| `build_remove` | `id` **or** `aim:true` | `{id, record, by}` |
+| `build_undo` | | `{id, undid: "place"|"remove", record}` |
+| `build_save` | `slot` or `path` (user://, res:// or absolute) | `{path, abs_path, count}` (`user://live_builds/<slot>.json`, schema `player_build/live/1`) |
+| `build_status` | | `{active, category, selected, snap, pieces, undo_depth, last_error, save_path, candidate, grid_origin_y, build_id, ...}` |
+| `lan_status` | `records` (bool, optional) | the `obs.lan` block below (+ `build.records`, full piece records in order); `{role:"off", connected:false}` outside LAN |
+
+AI pieces are tagged `by: "agent:<by or grok>"`. Humans toggle Build Mode with **K** (B stays the soft marker; the InputMap
+is not touched outside Build Mode). Build keys are off while the terminal, photo mode, a cutscene, a menu, the gesture
+wheel, the inspect view, the arcade or a Dive own the keyboard (`main._build_input_owner`), and Build Mode switches off.
+
+**In a LAN session** (`-- --lan-host` / `--lan-join`, see `docs/lan_multiplayer_status.md`) `build_place`, `build_remove`,
+`build_undo` and `build_save` are host-authoritative: a client sends the request to the host, waits (wall clock,
+`lan_timeout_s`, default 5) for the host's answer, and the result adds `lan: {authority:"host", req}` and `lan_pieces`.
+The host re-tags pieces `agent:<bot-name>` (bridge) or `player:<bot-name>` (keyboard). Undo is per peer (each bot undoes
+only its own ops). `build_save` is written once, by the host, to the host's `user://live_builds/<slot>.json` (`saved_by:"host"`).
+
 ## Observation (schema_version 1)
 ```
 {schema_version, step, sim_s, day, clock: "HH:MM", minute, clock_on, place, area,
@@ -81,6 +125,11 @@ bridge never moves NPCs.
  dialogue: {speaker, line} | null, menu: {title, choices:[{index, text}]} | null,
  toast, events: [[kind, ...], ...] since the last step,
  done (FIRST DAY finished), last_bus: {gone, next_bus, minutes_to_last},
+ arcade: {active, cabinet, title, seed, tick, frames, done, score, tier, state_hash, sim: {cabinet observe()}, events (last step, max 64), result | null,
+         hi: {cabinet: best}, plays, at_machine} (Dec 9; idle: {active:false, cabinet:"", result:null, hi, plays, at_machine}),
+ lan: {protocol:"whbt-lan/1", role:"host"|"client", state, connected, peer_id, bot_name, color, host, port, peer_count,
+      peers:[{id, name, color, pos, yaw, anim: idle|walk|run|jump|skate|build, me, host}], avatars,
+      build:{pieces, ids, authority:"host"}, last_error, stats} (Dec 10; ONLY in LAN runs - single-player obs are unchanged),
  screenshot_path (only when requested and rendering is on)}
 ```
 Bearing is degrees clockwise from Jules's facing (0 = ahead).

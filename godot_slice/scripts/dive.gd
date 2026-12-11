@@ -209,7 +209,7 @@ func start_lampwell() -> void:
 	melee.parry_win = float(tm[0])
 	melee.dodge_cd_extra = float(tm[1])
 	log_events.append(["focus", "lampwell", int(round(df)), float(tm[0])])
-	if not main.automation_on():
+	if not main.automation_on() and not TouchControls.is_active():   # Dec 10: no pointer capture with touch controls
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	main.amb.play("res://audio/sfx/lab/lab_hint_oracle.ogg")
 	if melee.party():
@@ -481,7 +481,7 @@ func start(id: String) -> void:
 	_place_cam()
 	hud.visible = true
 	main.hud_clock.get_parent().visible = false
-	if not auto and not main.automation_on():
+	if not auto and not main.automation_on() and not TouchControls.is_active():
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	main.amb.play("res://audio/sfx/lab/lab_hint_oracle.ogg")
 	match id:

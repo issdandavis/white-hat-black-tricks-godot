@@ -14,7 +14,7 @@ const NODES := {
 	"f60": Vector2(60, -163), "f72": Vector2(72, -163), "f107": Vector2(107, -163), "f117": Vector2(117.5, -163),
 	"fe": Vector2(140, -163), "rec": Vector2(8, -186), "bw": Vector2(8, -243), "bmk": Vector2(-4, -243),
 	"bch": Vector2(60, -243), "bm": Vector2(72, -243), "be": Vector2(140, -243), "ebus": Vector2(140, -200),
-	"stairs": Vector2(60, -151), "ramp": Vector2(150, -156),
+	"stairs": Vector2(60, -151), "ramp": Vector2(144, -156),
 }
 const EDGES := [["fw", "f28"], ["f28", "f40"], ["f40", "f52"], ["f52", "f60"], ["f60", "f72"], ["f72", "f107"],
 	["f107", "f117"], ["f117", "fe"], ["fw", "rec"], ["rec", "bw"], ["bmk", "bw"], ["bw", "bch"], ["bch", "bm"],
@@ -24,11 +24,14 @@ const PLACES := {
 	"lecture": [Vector2(28, -187.0), "f28", "door"], "commons": [Vector2(40, -187.5), "f40", "door"],
 	"library": [Vector2(52, -187.0), "f52", "door"], "lab": [Vector2(107, -168.0), "f107", "door"],
 	"counselor": [Vector2(117.5, -168.0), "f117", "door"], "rec": [Vector2(2.5, -186), "rec", "door"],
-	"cedar": [Vector2(60, -266.5), "bch", "door"], "dive": [Vector2(-4, -266.0), "bmk", "door"],
-	"bus": [Vector2(141.5, -200), "ebus", "edge"], "stairs": [Vector2(60, -135), "stairs", "edge"],
-	"ramp": [Vector2(152, -128), "ramp", "edge"], "quad": [Vector2(84, -175), "f72", "hang"],
+	"cedar": [Vector2(60, -266.5), "bch", "door", "Cedar Hall"], "dive": [Vector2(-4, -266.0), "bmk", "door", "Dive Lab"],
+	"bus": [Vector2(157.5, -200), "ebus", "edge", "College Hill stop"], "stairs": [Vector2(60, -135), "stairs", "edge"],
+	"ramp": [Vector2(144, -128), "ramp", "edge"], "quad": [Vector2(84, -175), "f72", "hang"],
 	"quad2": [Vector2(36, -172), "f40", "hang"],
 }
+# Dec 11 systems pass: places across a road (Cedar Hall, the Dive Lab, the College Hill bus stop) are reached
+# over a mid-block crosswalk (PLACES[...][3] = its name in data/traffic_lanes.json); students wait at the kerb
+# until the street says go (Traffic.cross_enter), and the walkway ramp node sits on the sidewalk now.
 const LOOKS := [
 	[Color(0.85, 0.35, 0.3), "bun", Color(0.62, 0.42, 0.3), Color(0.1, 0.07, 0.06), ""],
 	[Color(0.25, 0.55, 0.85), "short", Color(0.9, 0.72, 0.58), Color(0.55, 0.35, 0.15), "glasses"],
@@ -91,7 +94,7 @@ func setup(m: Node) -> CampusCrowd:
 		pm.build()
 		pm.visible = false
 		root.add_child(pm)
-		walkers.append({"m": pm, "on": false, "path": [], "speed": _rng.randf_range(1.2, 1.7), "wait": 0.0, "dest": "", "near": false})
+		walkers.append({"m": pm, "on": false, "path": [], "xw": [], "on_cw": -1, "speed": _rng.randf_range(1.2, 1.7), "wait": 0.0, "dest": "", "near": false, "i": i})
 	_build_polish()
 	return self
 
@@ -151,14 +154,54 @@ func _route(a: String, b: String) -> Array:
 		chain.push_front(c2)
 		c2 = prev.get(c2, "")
 	var pts: Array = []
+	_last_xw = []
+	var ca := _cw_ends(a)
+	if not ca.is_empty():
+		pts.append(_gp(ca[1]))       # door side kerb
+		_last_xw.append(-1)
+		pts.append(_gp(ca[2]))       # campus side kerb, over the crosswalk
+		_last_xw.append(int(ca[0]))
 	for k in chain:
 		var v: Vector2 = NODES[k] + Vector2(_rng.randf_range(-1.2, 1.2), _rng.randf_range(-1.0, 1.0))
 		pts.append(_gp(v))
+		_last_xw.append(-1)
 	var door: Vector2 = PLACES[b][0]
 	if PLACES[b][2] == "hang":
 		door += Vector2(_rng.randf_range(-5, 5), _rng.randf_range(-4, 4))
+	var cb := _cw_ends(b)
+	if not cb.is_empty():
+		pts.append(_gp(cb[2]))
+		_last_xw.append(-1)
+		pts.append(_gp(cb[1]))
+		_last_xw.append(int(cb[0]))
 	pts.append(_gp(door))
+	_last_xw.append(-1)
 	return pts
+
+var _last_xw: Array = []     # crosswalk ids for the path _route() just built (parallel to it)
+
+## [crosswalk id, door-side end, campus-side end] for a place reached over a crosswalk, else [].
+func _cw_ends(place: String) -> Array:
+	var pl: Array = PLACES[place]
+	if pl.size() < 4 or main == null or main.get("traffic") == null or main.traffic.ped == null:
+		return []
+	for cw in main.traffic.ped.crosswalks:
+		if str(cw["name"]) == str(pl[3]):
+			var door: Vector2 = pl[0]
+			var a: Vector2 = cw["a"]
+			var b: Vector2 = cw["b"]
+			return [cw["id"], a, b] if a.distance_to(door) < b.distance_to(door) else [cw["id"], b, a]
+	return []
+
+func _set_path(w: Dictionary, pts: Array) -> void:
+	_release(w)
+	w["path"] = pts
+	w["xw"] = _last_xw.duplicate()
+
+func _release(w: Dictionary) -> void:
+	if int(w.get("on_cw", -1)) >= 0 and main.get("traffic") != null:
+		main.traffic.cross_leave("crowd:%d" % int(w["i"]), int(w["on_cw"]))
+	w["on_cw"] = -1
 
 func _spawn(w: Dictionary, m: float, mid := false) -> void:
 	var keys := PLACES.keys()
@@ -172,7 +215,7 @@ func _spawn(w: Dictionary, m: float, mid := false) -> void:
 		to = "quad"
 	var pm: PersonModel = w["m"]
 	pm.position = _gp(PLACES[from][0])
-	w["path"] = _route(from, to)
+	_set_path(w, _route(from, to))
 	w["dest"] = to
 	w["on"] = true
 	w["wait"] = 0.0
@@ -183,6 +226,12 @@ func _spawn(w: Dictionary, m: float, mid := false) -> void:
 		var b: Vector3 = w["path"][k + 1]
 		pm.position = a.lerp(b, _rng.randf())
 		w["path"] = w["path"].slice(k + 1)
+		w["xw"] = (w["xw"] as Array).slice(k + 1)
+		# don't start in the middle of a road: skip ahead past a crosswalk we'd be standing on
+		if not (w["xw"] as Array).is_empty() and int(w["xw"][0]) >= 0:
+			pm.position = w["path"][0]
+			w["path"] = w["path"].slice(1)
+			w["xw"] = (w["xw"] as Array).slice(1)
 	pm.visible = true
 
 # ------------------------------------------------------------------ tick
@@ -198,6 +247,7 @@ func tick(delta: float, cam_pos: Vector3) -> void:
 		for w in walkers:
 			if w["m"].visible:
 				w["m"].visible = false
+			_release(w)
 		return
 	target_count = density(m)
 	active_count = 0
@@ -237,7 +287,7 @@ func tick(delta: float, cam_pos: Vector3) -> void:
 					active_count -= 1
 				else:
 					var nd := _pick_dest(m, w["dest"])
-					w["path"] = _route(w["dest"], nd)
+					_set_path(w, _route(w["dest"], nd))
 					w["dest"] = nd
 			continue
 		if path.is_empty():
@@ -251,12 +301,28 @@ func tick(delta: float, cam_pos: Vector3) -> void:
 				active_count -= 1
 			continue
 		var nxt: Vector3 = path[0]
+		var xw: Array = w["xw"]
+		if xw.size() != path.size():
+			xw.clear()
+			for _i in path.size():
+				xw.append(-1)
+		var cw: int = xw[0]
+		if cw >= 0 and int(w["on_cw"]) != cw and main.get("traffic") != null:
+			if main.traffic.cross_enter("crowd:%d" % int(w["i"]), cw, float(w["speed"])):
+				w["on_cw"] = cw
+			else:
+				if pm.visible and d < 45.0:
+					pm.animate(delta, 0.0)
+				continue
 		var to := nxt - pm.position
 		to.y = 0.0
 		var step: float = w["speed"] * delta
 		if to.length() <= step:
 			pm.position = nxt
 			path.pop_front()
+			xw.pop_front()
+			if cw >= 0 and int(w["on_cw"]) == cw:
+				_release(w)
 		else:
 			pm.position += to.normalized() * step
 			pm.position.y = lerpf(pm.position.y, TownData.ground_y(pm.position.x, pm.position.z), 0.3)

@@ -82,6 +82,8 @@ func _enter_step(i: int) -> void:
 	log_events.append(["step", STEPS[i]["id"] if i < STEPS.size() else "done"])
 	if i >= STEPS.size():
 		return
+	if main.day_one:
+		main.day_one.teach_t = DayOne.TEACH_S     # pacing P1-1: the NEW: line shows for the first 20 s of each step
 	match STEPS[i]["id"]:
 		"dive":
 			_dive_mark = main.dive.log_events.size()
@@ -425,10 +427,16 @@ func target() -> Vector3:
 			if ac.current == "dive":
 				var dv: Dictionary = ac.rooms["dive"]
 				return dv["origin"] + dv["rigs"][0]
+			if afternoon_free():
+				return Vector3.INF      # pacing P1-5: no beacon on a locked Dive Lab; the card says free time instead
 			return Academy.DOORS["dive"]["door"]
 		"home":
 			return main.world.refs["bed"]
 	return Vector3.INF
+
+## Pacing P1-5: step "dive" before Bram's 17:00 floor is free time, not "go to the Dive Lab and get told no".
+func afternoon_free() -> bool:
+	return step_id() == "dive" and clock.minute < float(Dive.LW_OPEN_MIN)
 
 func hud_lines() -> Array:
 	var s: Dictionary = STEPS[step()]
@@ -437,6 +445,8 @@ func hud_lines() -> Array:
 		goal = "Wren*'s ID is in your pocket. " + ("The Icarus sophomore is by the Rec steps (13:00-19:00)." if str(state.flags.get("id_intent", "")) == "sell" else "Find Wren* (quad bench 13:00, Annex B 16:00) or use the Commons lost-and-found.")
 	if s["id"] == "id" and not held() and clock.minute < 650.0:
 		goal = "Free time until the path clears after class. (Something will turn up.)"
+	if afternoon_free():
+		goal = "Free time until 17:00, when Bram opens the Lampwell floor. Optional: 14:00 Workshop, 16:00 Composition, Mara's counter. [T] skips ahead."
 	return ["DAY TWO %d/%d · %s" % [step() + 1, STEPS.size(), s["title"]], goal, "NEW: " + s["teach"]]
 
 func _hud() -> void:
@@ -448,9 +458,12 @@ func _hud() -> void:
 	var hl := hud_lines()
 	d1.l_title.text = hl[0]
 	d1.l_goal.text = hl[1]
+	d1.goal_cap = 3 if afternoon_free() else 2
 	d1.l_teach.text = hl[2]
 	var t := target()
 	var p := player.global_position
+	if t == Vector3.INF and afternoon_free():
+		d1.l_way.text = "free time · Dive Lab opens 17:00   [B] marker %s" % ("on" if d1.marker_on else "off")
 	if t != Vector3.INF:
 		var dist := Vector2(t.x - p.x, t.z - p.z).length()
 		d1.l_way.text = "%d m · %s   [B] marker %s" % [int(dist), ["Lecture Hall 101", "the path / Wren*", "Dive Lab", "your bed"][step()], "on" if d1.marker_on else "off"]

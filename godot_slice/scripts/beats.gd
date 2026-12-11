@@ -418,7 +418,10 @@ func main_run(m: float) -> int:
 		return -1
 	return best
 
-func _place_bus(b: Node3D, s: float) -> void:
+func _place_bus(b: Node3D, s: float, run := -1) -> void:
+	# Dec 11 systems pass: with traffic on, the bus drives physically (right-hand lane, brakes, catches up)
+	if run >= 0 and main.get("traffic") != null and main.traffic.place_bus(b, run, s):
+		return
 	var smp: Array = loop.sample(s)
 	b.position = smp[0]
 	var d: Vector3 = smp[1]
@@ -433,7 +436,7 @@ func _place_loop_buses(m: float) -> void:
 			continue
 		var s := loop.trip_s(r, m, DWELL)
 		if s >= 0.0 and gi < ghost_buses.size():
-			_place_bus(ghost_buses[gi], s)
+			_place_bus(ghost_buses[gi], s, r)
 			gi += 1
 	for k in range(gi, ghost_buses.size()):
 		ghost_buses[k].visible = false
@@ -481,7 +484,7 @@ func _ride_tick(delta: float) -> void:
 	if s < 0.0:
 		_end_ride()      # the trip ends at the depot shed, right by Cafe Row
 		return
-	_place_bus(bus, s)
+	_place_bus(bus, s, ride_run)
 	ride_cam.global_position = bus.to_global(Vector3(-1.2, 2.4, -4.2))
 	ride_cam.look_at(bus.to_global(Vector3(0.2, 1.6, -0.4)), Vector3.UP)
 	if not _exit_stop.is_empty() and float(_exit_stop["s"]) > 0.0 and s >= float(_exit_stop["s"]) - 6.0:
@@ -1012,7 +1015,7 @@ func tick(delta: float) -> void:
 	if mode != "ride":
 		var mr := main_run(clock.minute)
 		if mr >= 0:
-			_place_bus(bus, loop.trip_s(mr, clock.minute, DWELL))
+			_place_bus(bus, loop.trip_s(mr, clock.minute, DWELL), mr)
 		else:
 			bus.position = Vector3(-500, -50, 2.6)
 	# v6: MELON DIABLO's bus sounds. Arrive when a run pulls in, depart when its dwell

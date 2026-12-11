@@ -19,3 +19,10 @@ Surface textures: Poly Haven (polyhaven.com, CC0) by Rob Tuytel, Charlotte Bagli
 Decals: ambientCG (ambientcg.com, CC0).
 
 Control glyphs and prompt icons: drawn by the White Hat, Black Tricks art team (Graphy 2); letters outlined from Inter (SIL OFL 1.1, Rasmus Andersson).
+
+Player Build Mode addon (addons/player_build) - live Fortnite-style building with an original SAO-style "system" look.
+  100% original code, shaders and piece table, written for this project by Codet (White Hat, Black Tricks team) - MIT License
+  (addons/player_build/LICENSE). HUD text uses Godot's built-in default font (Open Sans, SIL OFL 1.1). No third-party assets.
+LAN multiplayer layer (scripts/lan_multiplayer.gd, scripts/lan_avatar.gd) - original code for this project (Godot ENet, MIT engine).
+Marlow Quince* (data/npcs/marlow_quince.json, opt-in with --agentic-npcs) - original character by Chief of Staff (White Hat, Black Tricks team), Dec 10, 2026; look picked by Gamer Grok from existing PersonModel parts. Original text, no third-party content. Name is a placeholder pending Issac's review.
+Ambient traffic (scripts/traffic/*, data/traffic_lanes.json) - Gamer Grok, Dec 11, 2026. Four vehicle models (sedan, hatchback, delivery van, campus shuttle), signal/stop-sign props and all driving code are original and procedural (built in code, no imported meshes or textures). Car horn audio/sfx/traffic/car_horn.ogg is synthesized by tools/make_traffic_audio.py (original). No third-party assets.

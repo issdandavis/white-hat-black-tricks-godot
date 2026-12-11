@@ -53,6 +53,8 @@ var flags := {
 	# v4 (Phase 1, core_loop.md): the four needs (energy above stays the Energy value) + per-person memory.
 	"needs": {},               # see needs.gd: {hunger, social, fun, at, low_seen, uses}; missing keys = Needs.DEFAULTS
 	"npc_memory": {},          # see npc_memory.gd: id -> {name, talks, last_day, fam, tags, events, ...}
+	# Arcade (Dec 9, additive, no version bump): Cafe Row cabinet scores. See scripts/arcade/arcade_host.gd.
+	"arcade": {"hi": {}, "plays": 0},   # hi: {cabinet_id: best score}
 }
 var money := 20
 var essay := ""

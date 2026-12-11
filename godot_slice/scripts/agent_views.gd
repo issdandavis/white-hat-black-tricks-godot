@@ -114,6 +114,16 @@ func capture(names: Array, step: int, size := DEFAULT_SIZE, focus: Variant = nul
 			fwd = fl.normalized()
 	var want: Array = []
 	for n in names:
+		if n == "arcade":
+			# Dec 9: the running Cafe Row cabinet's own 480x270 viewport (ArcadeHost), rendered once like the others
+			var ah = main.get("arcade_host")
+			if ah != null and is_instance_valid(ah) and (ah as ArcadeHost).view != null:
+				vps["arcade"] = (ah as ArcadeHost).vp
+				vps["arcade"].render_target_update_mode = SubViewport.UPDATE_ONCE
+				want.append(n)
+			else:
+				out[n] = null
+			continue
 		if not vps.has(n):
 			out[n] = null
 			continue
@@ -159,4 +169,5 @@ func capture(names: Array, step: int, size := DEFAULT_SIZE, focus: Variant = nul
 		img.save_png(path)
 		out[n] = path
 		(vps[n] as SubViewport).render_target_update_mode = SubViewport.UPDATE_DISABLED
+	vps.erase("arcade")
 	return out

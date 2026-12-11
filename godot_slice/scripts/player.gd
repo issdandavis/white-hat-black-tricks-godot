@@ -25,7 +25,23 @@ const FALL_MUL := 1.3      # fall a bit faster than you rise = feels heavy, not 
 const PUSH := 1.7          # speed added per push
 const MAX_PUSH := 8.5      # pushing tops out here (hills can go faster)
 const MAX_PUSH_RUN := 10.5
-const OLLIE := 5.4
+# Dec 9 skate hooks (ARCADE_AI_AND_SKATE_PIPELINE_DEC9 §4.3, Issac's "grounded" target): ollie pop is now
+# OLLIE + OLLIE_SPEED * speed. Was 5.4 + 0.05 * speed (apex ~1.4 m standing / ~1.7 m at 8 m/s).
+const OLLIE := 3.4          # standing pop, m/s  -> ~0.62 m apex at 60 Hz (measured by skate_hooks_check.gd)
+const OLLIE_SPEED := 0.06   # extra pop per m/s of roll -> ~0.8 m apex at 8 m/s
+# Wall bail (Dec 9 retune): bail only when the speed INTO the wall (normal component) is above this.
+# Was "total speed > 6.5 m/s", which is exactly the terminal speed on the valley's 5.7 % median grade,
+# so any wall brush while coasting downhill bailed. Seams lower than WALL_LIP above the feet never bail.
+const WALL_BAIL_IMPACT := 7.0
+const WALL_LIP := 0.06
+# Rolling friction per collider `surface` meta (m/s^2, plus 0.008 v^2 drag). Untagged colliders read as
+# "paved". Only town lawns / Heights blocks are tagged "grass" today; "dirt"/"gravel"/"mud" are [O]
+# values ready for the valley kit to tag (nothing in the game uses them yet).
+const SURFACE_FRICTION := {"paved": 0.22, "grass": 5.0, "dirt": 1.2, "gravel": 0.9, "mud": 6.0}
+const BAIL_CAUSES := ["wall", "drop", "sideways", "off_rail", "stairs", "forced"]
+# board wheels in board space (make_board_visual): front = +z (heading), left = +x
+const WHEELS := {"fl": Vector3(0.09, 0.04, 0.28), "fr": Vector3(-0.09, 0.04, 0.28), "bl": Vector3(0.09, 0.04, -0.28), "br": Vector3(-0.09, 0.04, -0.28)}
+const WHEEL_R := 0.035
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity", 9.8)
 
 var model: PersonModel
@@ -57,6 +73,8 @@ var _grind_cd := 0.0
 var _air_t := 0.0
 var _air_spin := 0.0
 var _takeoff_y := 0.0
+var _air_from := ""            # "ground" (ollie) | "grind" (popped/fell off a rail) | "" (rolled off an edge)
+var _airborne := false         # Dec 9: true from take-off until the landing tick (drives _land)
 var _was_floor := true
 var bail_t := 0.0
 var trick_text := ""           # last trick (main shows it)
@@ -66,6 +84,14 @@ var surface := "paved"
 var _cam_idle := 0.0
 var _safe_pos := Vector3(2, 0.1, -1.5)
 var _safe_t := 0.0
+
+# --- Dec 9 skate telemetry (skate_snapshot / skate_event); read-only, never changes feel ---
+signal skate_event(kind: String, info: Dictionary)
+var skate_events: Array = []   # last 64 events: {seq, t_ms, kind, pos, ...}
+var _skate_seq := 0
+var wheels: Array = []         # 4 x {id, grounded, pos, n}, refreshed every physics tick while riding
+var skate_clips                # SkateClipPlayer (set in _ready when the model has an AnimationPlayer)
+var log_skate := false         # tests: print every skate event
 
 # --- v10 gait state ---
 var gait := "walk"             # walk | jog | sprint (what the Run button asks for)
@@ -88,6 +114,7 @@ var _move_tween: Tween
 var climbing := false
 
 func _ready() -> void:
+	collision_mask = 1 | Vehicle.LAYER     # Dec 11: Jules bumps into traffic cars (cars sit on their own layer)
 	var cs := CollisionShape3D.new()
 	var cap := CapsuleShape3D.new()
 	cap.radius = 0.35
@@ -115,6 +142,7 @@ func _ready() -> void:
 	model.brow = "arched"
 	model.build()
 	add_child(model)
+	skate_clips = model.get("skate_clips")     # HeroModel owns one; PersonModel has none (procedural only)
 	cam_pivot = Node3D.new()
 	cam_pivot.top_level = true
 	add_child(cam_pivot)
@@ -325,6 +353,9 @@ func _gait_input(delta: float) -> void:
 				_sprint_toggle = false      # stopping ends a toggled sprint
 			held = _sprint_toggle
 			_sprint_armed = _sprint_toggle
+	if touch_gait != "" and not frozen:
+		held = true
+		_sprint_armed = touch_gait == "sprint"
 	if held:
 		g = "sprint" if _sprint_armed else "jog"
 	else:
@@ -334,6 +365,14 @@ func _gait_input(delta: float) -> void:
 	gait = g
 
 var _sprint_toggle := false
+## Dec 10 mobile: touch_controls.gd sets "jog" (stick fully pushed) or "sprint" (Sprint toggle); "" = keyboard/pad rules.
+var touch_gait := ""
+
+## Dec 10 mobile: camera look from a touch drag (radians already scaled by the overlay).
+func touch_look(d: Vector2) -> void:
+	yaw -= d.x
+	pitch = clampf(pitch - d.y, -1.2, 0.25)
+	_cam_idle = 0.0
 
 ## Tests / clips: force a gait without the keyboard.
 var forced_gait := ""
@@ -506,13 +545,14 @@ func _surface_below() -> String:
 func board_action() -> void:
 	match board_state:
 		"carry":
+			_airborne = false
 			heading = model.rotation.y
 			speed = clampf(Vector2(velocity.x, velocity.z).length(), 0.0, 7.0)
 			_attach_board("ride")
 			_trick("Drop in", 0)
 		"ride":
-			_end_grind()
-			manual = false
+			_end_grind("dismount")
+			_set_manual(false, "dismount")
 			_attach_board("carry")
 			model.clear_skate_pose()
 			model.rotation.y = heading
@@ -542,7 +582,7 @@ func _spawn_loose(pos: Vector3, vel: Vector3, spin: Vector3) -> void:
 	loose_board.add_child(cs)
 	loose_board.add_child(make_board_visual())
 	loose_board.collision_layer = 2
-	loose_board.collision_mask = 1
+	loose_board.collision_mask = 1 | Vehicle.LAYER
 	get_parent().add_child(loose_board)
 	loose_board.global_position = pos
 	loose_board.rotation.y = heading
@@ -573,7 +613,10 @@ func _board_tick(delta: float) -> void:
 	var on_floor := is_on_floor()
 	surface = _surface_below() if on_floor else "air"
 	if on_floor:
-		if not _was_floor:
+		# Dec 9 fix: this used to test `not _was_floor`, but _was_floor is refreshed right after move_and_slide,
+		# so it was already true by the next tick and _land() (drop / sideways bails, trick score) never ran.
+		if _airborne:
+			_airborne = false
 			_land()
 			if board_state != "ride":
 				return
@@ -589,7 +632,7 @@ func _board_tick(delta: float) -> void:
 		if inp.y > 0.3:
 			speed = maxf(speed - 7.0 * delta, 0.0)
 		# friction: smooth on pavement, sticky on grass (like Bully's board)
-		var fr := 0.22 if surface != "grass" else 5.0
+		var fr: float = SURFACE_FRICTION.get(surface, 0.22)
 		if manual:
 			fr *= 0.5
 		speed = maxf(speed - (fr + 0.008 * speed * speed) * delta, 0.0)
@@ -600,26 +643,36 @@ func _board_tick(delta: float) -> void:
 		# manual (hold Ctrl / L3)
 		var want_manual := not frozen and Input.is_action_pressed("manual") and speed > 1.5
 		if want_manual and not manual:
-			manual = true
-			manual_t = 0.0
+			_set_manual(true)
 		elif not want_manual and manual:
-			manual = false
+			_set_manual(false, "released")
 			if manual_t > 0.6:
 				_trick("Manual %.1fs" % manual_t, int(manual_t * 40))
 		if manual:
 			manual_t += delta
 			if manual_t > 5.0:
-				manual = false
+				_set_manual(false, "timeout")
 				_trick("Manual %.1fs" % manual_t, int(manual_t * 40))
 		if not frozen and Input.is_action_just_pressed("jump"):
-			velocity.y = OLLIE + speed * 0.05
+			velocity.y = ollie_v(speed)
 			_takeoff_y = global_position.y
 			_air_t = 0.0
 			_air_spin = 0.0
-			manual = false
+			_air_from = "ground"
+			_airborne = true
+			_set_manual(false, "ollie")
+			_skate_ev("pop", {"from": "ground", "vy": snappedf(velocity.y, 0.001), "speed": snappedf(speed, 0.001)})
+			_clip_trick("ollie", {"speed": speed, "vy": velocity.y})
 		else:
 			velocity.y = -0.5
 	else:
+		if not _airborne:
+			# rolled off an edge (no pop): measure the drop from here, not from the last ollie
+			_airborne = true
+			_takeoff_y = global_position.y
+			_air_t = 0.0
+			_air_spin = 0.0
+			_air_from = ""
 		velocity.y -= gravity * delta
 		_air_t += delta
 		var spin := inp.x * 4.2 * delta
@@ -638,16 +691,19 @@ func _board_tick(delta: float) -> void:
 		# in the air, momentum keeps going where it was going (spins don't steer)
 		velocity.x = hv.x
 		velocity.z = hv.y
-	var before := Vector2(velocity.x, velocity.z).length()
+	var hv_before := Vector2(velocity.x, velocity.z)
 	move_and_slide()
 	_was_floor = is_on_floor()
-	# wall checks
+	# wall checks (Dec 9 retune: impact speed into the wall, not total speed; low seams never bail)
 	for i in get_slide_collision_count():
 		var c := get_slide_collision(i)
 		var nn := c.get_normal()
 		if absf(nn.y) < 0.4 and nn.dot(d) < -0.6:
-			if before > 6.5:
-				bail("Slammed into a wall")
+			var impact := -hv_before.dot(Vector2(nn.x, nn.z).normalized())
+			var lip := c.get_position().y - global_position.y < WALL_LIP
+			if impact > WALL_BAIL_IMPACT and not lip:
+				var hit_car := c.get_collider() is Object and (c.get_collider() as Object).has_meta("vehicle")
+				bail("Slammed into a car" if hit_car else "Slammed into a wall", "wall")
 				return
 			speed *= 0.3
 	# visuals
@@ -660,6 +716,7 @@ func _board_tick(delta: float) -> void:
 			_push_t = 0.0
 	var crouch := 0.25 + (0.4 if not on_floor else 0.0) + (0.2 if speed > 7.0 else 0.0)
 	model.skate_pose(delta, crouch, -inp.x * clampf(speed / 6.0, 0.0, 1.0), _push_t)
+	_wheel_rays()
 
 func _land() -> void:
 	var fall := _takeoff_y - global_position.y
@@ -668,15 +725,21 @@ func _land() -> void:
 	if hv.length() > 0.5:
 		var vel_heading := atan2(hv.x, hv.y)
 		mis = absf(wrapf(heading - vel_heading, -PI, PI))
+	var on_stairs := _surface_below() == "stairs"     # reserved tag: no collider sets it yet
 	if fall > 4.5:
-		bail("Too big a drop")
+		bail("Too big a drop", "stairs" if on_stairs else "drop")
 		return
 	if mis > deg_to_rad(65) and mis < deg_to_rad(125) and hv.length() > 3.0:
-		bail("Landed sideways")
+		bail("Landed sideways", "off_rail" if _air_from == "grind" else ("stairs" if on_stairs else "sideways"))
 		return
-	if mis >= deg_to_rad(125):
+	var switch := mis >= deg_to_rad(125)
+	if switch:
 		heading = wrapf(heading + PI, -PI, PI)     # landed switch: roll away backwards-turned-forwards
 	speed = hv.length()
+	_skate_ev("land", {"air_t": snappedf(_air_t, 0.001), "fall": snappedf(fall, 0.001), "from": _air_from,
+		"spin_deg": int(round(rad_to_deg(absf(_air_spin)))), "switch": switch, "speed": snappedf(speed, 0.001)})
+	_clip_trick("land", {"fall": fall, "air_t": _air_t})
+	_air_from = ""
 	if _air_t > 0.35:
 		var spins := int(round(absf(_air_spin) / PI)) * 180
 		var name := "Ollie" if spins == 0 else "%d" % spins
@@ -705,6 +768,8 @@ func _try_grind() -> void:
 	speed = maxf(hv.length(), 3.5)
 	heading = atan2(dir.x * sgn, dir.z * sgn)
 	sparks.emitting = true
+	_skate_ev("grind_start", {"kind": e["kind"], "len": snappedf(len, 0.001), "speed": snappedf(speed, 0.001)})
+	_clip_trick("grind_50" if e["kind"] == "rail" else "grind_5050_ledge", {"speed": speed})
 
 func _grind_tick(delta: float) -> void:
 	var g := grinding
@@ -720,14 +785,15 @@ func _grind_tick(delta: float) -> void:
 	model.rotation.y = heading + PI / 2
 	model.skate_pose(delta, 0.45, sin(Time.get_ticks_msec() / 160.0) * 0.4, 0.0)
 	var inp := Vector2.ZERO if frozen else Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+	_wheel_rays()
 	if not frozen and Input.is_action_just_pressed("jump"):
-		_leave_grind(Vector3(0, 4.6, 0))
+		_leave_grind(Vector3(0, ollie_v(speed), 0), "pop")      # was a flat 4.6 m/s (~1.1 m); now the same grounded pop as an ollie
 	elif g["s"] >= g["len"] or speed < 1.2:
-		_leave_grind(Vector3(0, 1.2, 0))
+		_leave_grind(Vector3(0, 1.2, 0), "end")
 	elif absf(inp.x) > 0.85:
-		_leave_grind(Vector3(-inp.x * 2.0 * cos(heading), 1.5, inp.x * 2.0 * sin(heading)))
+		_leave_grind(Vector3(-inp.x * 2.0 * cos(heading), 1.5, inp.x * 2.0 * sin(heading)), "steer_off")
 
-func _leave_grind(pop: Vector3) -> void:
+func _leave_grind(pop: Vector3, why := "end") -> void:
 	var g := grinding
 	var name := "50-50 grind" if g["kind"] == "rail" else "5-0 ledge grind"
 	_trick("%s %.1fm" % [name, g["dist"]], int(g["dist"] * 20))
@@ -736,19 +802,33 @@ func _leave_grind(pop: Vector3) -> void:
 	_takeoff_y = global_position.y
 	_air_t = 0.0
 	_air_spin = 0.0
-	_end_grind()
+	_air_from = "grind"
+	_airborne = true
+	_end_grind(why)
+	if why == "pop":
+		_skate_ev("pop", {"from": "grind", "vy": snappedf(pop.y, 0.001), "speed": snappedf(speed, 0.001)})
+		_clip_trick("ollie", {"speed": speed, "vy": pop.y, "from": "grind"})
 	_grind_cd = 0.35
 	_was_floor = false
 
-func _end_grind() -> void:
+func _end_grind(why := "end") -> void:
+	if not grinding.is_empty():
+		_skate_ev("grind_end", {"kind": grinding["kind"], "dist": snappedf(float(grinding["dist"]), 0.001), "why": why})
 	grinding = {}
 	if sparks:
 		sparks.emitting = false
 
 # ---------------- bail ----------------
-func bail(why: String) -> void:
-	_end_grind()
-	manual = false
+func bail(why: String, cause := "") -> void:
+	if cause == "" or not cause in BAIL_CAUSES:
+		var w := why.to_lower()
+		cause = "wall" if (w.contains("wall") or w.contains("curb")) else ("drop" if w.contains("drop") else ("sideways" if w.contains("sideways") else "forced"))
+	_end_grind("bail")
+	_set_manual(false, "bail")
+	_airborne = false
+	_skate_ev("bail", {"cause": cause, "why": why, "speed": snappedf(speed, 0.001)})
+	if skate_clips:
+		skate_clips.stop()
 	var d := heading_dir()
 	_spawn_loose(global_position + Vector3(0, 0.4, 0), d * speed * 0.8 + Vector3(0, 2.5, 0), Vector3(randf_range(-6, 6), randf_range(-4, 4), randf_range(-8, 8)))
 	velocity = d * speed * 0.55 + Vector3(0, 1.5, 0)
@@ -789,7 +869,7 @@ func _water_check(delta: float) -> void:
 		_safe_pos = global_position
 		_safe_t = 1.0
 	if global_position.y < -1.2:
-		_end_grind()
+		_end_grind("water")
 		if board_state == "ride":
 			_attach_board("carry")
 		global_position = _safe_pos + Vector3(0, 0.3, 0)
@@ -811,7 +891,7 @@ func stand_up(pos: Vector3) -> void:
 	seated = false
 	model.sitting = false
 	collision_layer = 1
-	collision_mask = 1
+	collision_mask = 1 | Vehicle.LAYER     # Dec 11: world + traffic cars
 	global_position = pos
 	_safe_pos = pos
 
@@ -819,3 +899,91 @@ func facing() -> Vector3:
 	if board_state == "ride":
 		return heading_dir()
 	return Vector3(sin(model.rotation.y), 0, cos(model.rotation.y))
+
+# ---------------- Dec 9 skate hooks: grounded pop, telemetry, events, baked-clip bridge ----------------
+## Vertical take-off speed for an ollie (or a pop out of a grind) at a given roll speed.
+static func ollie_v(roll_speed: float) -> float:
+	return OLLIE + OLLIE_SPEED * roll_speed
+
+## Predicted apex height (m) for a pop at roll_speed (continuous physics; the 60 Hz sim lands ~2 cm lower).
+func ollie_apex(roll_speed: float) -> float:
+	var v := ollie_v(roll_speed)
+	return v * v / (2.0 * gravity)
+
+func _set_manual(on: bool, why := "") -> void:
+	if on == manual:
+		return
+	manual = on
+	if on:
+		manual_t = 0.0
+		_skate_ev("manual_start", {"speed": snappedf(speed, 0.001)})
+		_clip_trick("manual", {"speed": speed})
+	else:
+		_skate_ev("manual_end", {"t": snappedf(manual_t, 0.001), "why": why})
+
+func _skate_ev(kind: String, info := {}) -> void:
+	_skate_seq += 1
+	var e := info.duplicate()
+	e["seq"] = _skate_seq
+	e["kind"] = kind
+	e["t_ms"] = int(SimTime.ms)
+	var p := global_position
+	e["pos"] = [snappedf(p.x, 0.001), snappedf(p.y, 0.001), snappedf(p.z, 0.001)]
+	skate_events.append(e)
+	if skate_events.size() > 64:
+		skate_events.pop_front()
+	if log_skate:
+		print("SKATE_EV ", JSON.stringify(e))
+	skate_event.emit(kind, e)
+
+## Hand a named trick to the baked-clip player (no-op until skate_clips.json + clips exist).
+func _clip_trick(name: String, params: Dictionary) -> void:
+	if skate_clips and model and model.has_method("play_trick"):
+		model.play_trick(name, params)
+
+## Four wheel ray casts (board space -> world). Off the board every wheel reports grounded=false, pos=null.
+func _wheel_rays() -> void:
+	wheels.clear()
+	if board_state != "ride" or not is_inside_tree():
+		for id in WHEELS:
+			wheels.append({"id": id, "grounded": false, "pos": null, "n": null})
+		return
+	var space := get_world_3d().direct_space_state
+	var bt := Transform3D(Basis.from_euler(Vector3(-0.28 if manual else 0.0, heading, 0)), global_position)
+	for id in WHEELS:
+		var c: Vector3 = bt * (WHEELS[id] as Vector3)
+		var q := PhysicsRayQueryParameters3D.create(c + Vector3(0, 0.3, 0), c + Vector3(0, -0.45, 0), 1)
+		q.exclude = [get_rid()]
+		var hit := space.intersect_ray(q)
+		var w := {"id": id, "grounded": false, "pos": _r3(c - Vector3(0, WHEEL_R, 0)), "n": null}
+		if not hit.is_empty():
+			var gap: float = (c.y - WHEEL_R) - (hit["position"] as Vector3).y
+			w["grounded"] = gap < 0.08 and gap > -0.12
+			w["n"] = _r3(hit["normal"])
+			w["ground_y"] = snappedf((hit["position"] as Vector3).y, 0.001)
+		wheels.append(w)
+
+static func _r3(v: Vector3) -> Array:
+	return [snappedf(v.x, 0.001), snappedf(v.y, 0.001), snappedf(v.z, 0.001)]
+
+## Skate telemetry for the skate suite (spec 4.5). Safe to call any time, on or off the board.
+func skate_snapshot() -> Dictionary:
+	if wheels.size() != 4 or board_state != "ride":
+		_wheel_rays()
+	var st := "bail" if bail_t > 0.0 else ("grind" if not grinding.is_empty() else ("manual" if manual else board_state))
+	if board_state == "ride" and st == "ride" and not is_on_floor():
+		st = "air"
+	var hv := Vector2(velocity.x, velocity.z)
+	var fn := get_floor_normal() if is_on_floor() else Vector3.ZERO
+	return {
+		"pos": _r3(global_position), "vel": _r3(velocity),
+		"speed": snappedf(speed if board_state == "ride" else hv.length(), 0.001),
+		"heading": snappedf(heading, 0.0001), "state": st, "board": board_state,
+		"surface": surface if board_state == "ride" else _surface_below(),
+		"floor_normal": _r3(fn), "wheels": wheels.duplicate(true),
+		"grinding": {} if grinding.is_empty() else {"kind": grinding["kind"], "dist": snappedf(float(grinding["dist"]), 0.001), "len": snappedf(float(grinding["len"]), 0.001)},
+		"manual": manual, "manual_t": snappedf(manual_t, 0.001) if manual else 0.0,
+		"air_t": snappedf(_air_t, 0.001) if st == "air" else 0.0, "takeoff_y": snappedf(_takeoff_y, 0.001),
+		"trick_text": trick_text if trick_timer > 0.0 else "",
+		"clip": skate_clips.current() if skate_clips else "",
+	}

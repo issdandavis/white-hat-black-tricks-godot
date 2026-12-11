@@ -137,7 +137,13 @@ def main():
         # 3. observer near / far, at the first slot they were seen in the open with something to say
         #    (next day: the brain only runs forward in time)
         pools = defn["dialogue"]["lines"]
-        pick = next((x for x in slots_out if x.get("hit_min") and x.get("visible") and pools.get(x["action"])), None) \
+        # (skip slots at the bakery counter when another slot works: the [E] hunger/bakery need takes focus from talk there)
+        def _pick(skip_bakery):
+            return next((x for x in slots_out if x.get("hit_min") and x.get("visible") and pools.get(x["action"])
+                         and not (skip_bakery and x["place"] == "bakery_counter")), None)
+        _cust = {c["id"] for c in defn.get("actions", {}).get("custom", [])}
+        pick = next((x for x in slots_out if x.get("hit_min") and x.get("visible") and pools.get(x["action"]) and x["action"] in _cust
+                     and x["place"] != "bakery_counter"), None) or _pick(True) or _pick(False) \
             or next((x for x in slots_out if x.get("hit_min") and x.get("visible")), None)
         tmin = pick["hit_min"] + 10 if pick else 9 * 60 + 30
         day0 = int((last or {}).get("day", 1))
@@ -223,6 +229,23 @@ def main():
                 if res.get("target_spot") != eng(s["place"]) or res.get("fixed_slot") != sid:
                     off.append("%02d:%02d %s" % (m // 60, m % 60, res.get("target_spot")))
             R.check("fixed slot %s held %s-%s at %s (authored)" % (sid, s["from"], s["to"], s["place"]), not off, off[:4])
+        # 7. unfixed work shifts (custom job actions without an authored fixed slot): the brain alone must hold them
+        #    continuously (10 min steps, no snap), so a nap/drift between shifts shows up here (kit sim vs engine can differ)
+        fixed_ids = set(cast_all.get(cid, {}).get("fixed_slots", []))
+        custom_ids = {c["id"] for c in defn.get("actions", {}).get("custom", [])}
+        for s in defn["schedule"]:
+            if s.get("id") in fixed_ids or s.get("action") not in custom_ids:
+                continue
+            f, t = hm(s["from"]), hm(s["to"])
+            if f >= t:
+                continue
+            off = []
+            for m in range(f + 20, t, 10):
+                r = R.call("char", id=cid, op="step", minute=m, day=day0 + 4, snap=False, frames=2)
+                res = r.get("result", {})
+                if res.get("target_spot") != eng(s["place"]):
+                    off.append("%02d:%02d %s" % (m // 60, m % 60, res.get("target_spot")))
+            R.check("shift %s held %s-%s at %s (brain only, no fixed slot)" % (s["id"], s["from"], s["to"], s["place"]), not off, off[:4])
         R.call("quit")
     finally:
         try:

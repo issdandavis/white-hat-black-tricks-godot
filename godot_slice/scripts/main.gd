@@ -24,6 +24,14 @@ var hud_help: Label
 var fade: ColorRect
 var _talk_timer := 0.0
 var _toast_timer := 0.0
+# Dec 10 pacing P1-2: toasts queue instead of overwriting each other (each stays up >= TOAST_MIN_S)
+const TOAST_MIN_S := 2.0
+const TOAST_LIFE_S := 5.0
+const TOAST_QUEUE_MAX := 4
+var _toast_q: Array[String] = []
+var _toast_age := 0.0
+var _skip_armed := false     # pacing P1-6: the last [T] tap warned about a needed class
+var _skip_hold_t := 0.0
 var _focus := ""
 var _hint_override := ""
 var automation := ""
@@ -78,7 +86,12 @@ var day_one: DayOne             # v10: FIRST DAY mission (day_one.gd)
 var day_two: DayTwo             # v11: DAY TWO (day_two.gd)
 var day_summary: DaySummary     # v11: the night summary card (day_summary.gd)
 var cutscenes: CutscenePlayer   # v10: still-panel cutscenes (cutscene_player.gd)
+var arcade_host: ArcadeHost     # Dec 9: Cafe Row arcade cabinets (scripts/arcade/arcade_host.gd); made on first use
 var needs_hud: HudNeeds         # Phase 1: the four needs strip (needs.gd, hud_needs.gd)
+var player_build: NetBuildController   # Dec 10: Codet's Player Build Mode (addons/player_build) + LAN seam; K toggles
+var lan: LanMultiplayer         # Dec 10: LAN session (/root/LanSession) or null; only with -- --lan-host / --lan-join
+var touch: TouchControls        # Dec 10 mobile: on-screen touch controls (hidden + inert on desktop unless a touch / --touch-ui)
+var traffic: Traffic            # Dec 11: ambient AI traffic (scripts/traffic/); off in scripted runs unless -- --traffic
 var _bd_t := 0.0
 
 func _ready() -> void:
@@ -149,6 +162,8 @@ func _ready() -> void:
 	_build_hud()
 	HudClean.apply(self)     # looks pass: calmer HUD
 	needs_hud = HudNeeds.create(hud_clock.get_parent())   # Phase 1: compact needs strip, bottom-left
+	touch = TouchControls.new().setup(self)   # Dec 10 mobile: touch overlay (scripts/touch_controls.gd)
+	add_child(touch)
 	beats = Beats.new()
 	add_child(beats)
 	beats.setup(self)
@@ -190,6 +205,14 @@ func _ready() -> void:
 	day_summary.woke.connect(_on_woke)
 	cutscenes = CutscenePlayer.new()
 	add_child(cutscenes)
+	# Dec 10: Player Build Mode, after setup_input() + day_one.setup() (the builder reads the finished InputMap).
+	# K toggles it, so B stays the soft marker and the InputMap is untouched outside Build Mode (free_toggle off).
+	player_build = NetBuildController.new()
+	player_build.setup(self, player, player.camera, {"slot": "playtest", "toggle_key": KEY_K, "free_toggle": false})
+	lan = LanMultiplayer.ensure(self)   # null (and no network at all) unless a LAN flag was given
+	traffic = Traffic.new()          # Dec 11: ambient AI traffic, after beats (it yields to the Harbor Transit buses)
+	add_child(traffic)
+	traffic.setup(self)
 	if automation != "":
 		GameState.pending = {}
 		call_deferred({"--shots": "_take_screenshots", "--smoke": "_smoke", "--tour": "_tour_start", "--shots2": "_take_screenshots_town", "--tour2": "_tour2_start", "--shots3": "_take_screenshots_compare", "--shots4": "_take_screenshots_v5", "--bench": "_bench", "--tour4": "_tour4_start", "--shots_art": "_take_screenshots_art", "--shots_chars": "_take_screenshots_chars", "--shots_posters": "_take_screenshots_posters", "--shots_photo": "_take_screenshots_photo", "--shots_gestures": "_take_screenshots_gestures", "--movie_faces": "_movie_faces", "--shots_v7": "_shots_v7", "--movie_v7": "_movie_v7", "--bench_close": "_bench_close", "--shots_theo": "_shots_theo", "--shots_interiors": "_shots_interiors", "--shots_campus": "_shots_campus", "--shots_rooms": "_shots_rooms", "--shots_dive": "_shots_dive", "--bench_campus": "_bench_campus", "--movie_v8": "_movie_v8", "--shots_v9_dive": "_shots_v9_dive", "--shots_v9_outskirts": "_shots_v9_outskirts", "--movie_v9": "_movie_v9", "--bench_v9": "_bench_v9", "--shots_v9_handoff": "_shots_v9_handoff", "--shots_v9_batch2": "_shots_v9_batch2", "--movie_v9b": "_movie_v9b", "--shots_v10": "_shots_v10", "--movie_v10": "_movie_v10", "--movie_v10_loco": "_movie_v10_loco", "--shots_v10_cutscene": "_shots_v10_cutscene", "--shots_looks": "_shots_looks", "--shots_day2": "_shots_day2"}[automation])
@@ -266,9 +289,48 @@ func say(who: String, line: String) -> void:
 func hint(text: String) -> void:
 	_hint_override = text
 
-func toast(text: String) -> void:
+## A short event line under the clock. Dec 10 (pacing P1-2): a new toast never wipes one that has been up for
+## less than TOAST_MIN_S; it waits in a small queue (duplicates dropped, oldest dropped past TOAST_QUEUE_MAX).
+## Timing is frame-delta (sim) time only, so bridge replays stay identical.
+## urgent = direct feedback to a key the player just pressed (e.g. [T]): shown at once, the queue keeps waiting.
+func toast(text: String, urgent := false) -> void:
+	if text == "":
+		clear_toasts()
+		return
+	if urgent:
+		_toast_q.erase(text)
+		_show_toast(text)
+		return
+	if text == hud_toast.text or text in _toast_q:
+		return
+	if hud_toast.text != "" and (_toast_age < TOAST_MIN_S or not _toast_q.is_empty()):
+		_toast_q.append(text)
+		while _toast_q.size() > TOAST_QUEUE_MAX:
+			_toast_q.pop_front()
+		return
+	_show_toast(text)
+
+func _show_toast(text: String) -> void:
 	hud_toast.text = text
-	_toast_timer = 5.0
+	_toast_timer = TOAST_LIFE_S
+	_toast_age = 0.0
+
+func clear_toasts() -> void:
+	_toast_q.clear()
+	hud_toast.text = ""
+	_toast_timer = 0.0
+	_toast_age = 0.0
+
+## Per frame (main._process): age the shown toast, hand over to the next queued one after TOAST_MIN_S.
+func _toast_tick(delta: float) -> void:
+	_toast_age += delta
+	if not _toast_q.is_empty() and (hud_toast.text == "" or _toast_age >= TOAST_MIN_S):
+		_show_toast(_toast_q.pop_front())
+		return
+	if _toast_timer > 0.0:
+		_toast_timer -= delta
+		if _toast_timer <= 0.0:
+			hud_toast.text = ""
 
 func fade_flash() -> void:
 	var tw := create_tween()
@@ -278,6 +340,13 @@ func fade_flash() -> void:
 func save_game() -> void:
 	if state.save(clock, player.global_position, player.yaw):
 		toast("Game saved (F9 loads).")
+
+## Dec 9 arcade: the cabinet host, created lazily so a run that never plays has no extra node.
+func arcade() -> ArcadeHost:
+	if arcade_host == null or not is_instance_valid(arcade_host):
+		arcade_host = ArcadeHost.new().setup(self)
+		add_child(arcade_host)
+	return arcade_host
 
 ## Agent bridge (scripts/agent_bridge.gd, autoload): on only with -- --agent-bridge.
 func agent_bridge_on() -> bool:
@@ -477,6 +546,7 @@ func _pt(k: String, t0: int) -> int:
 
 func _process(delta: float) -> void:
 	SimTime.tick(delta)
+	_build_input_owner()
 	var _t0 := Time.get_ticks_usec() if prof_on else 0
 	if automation == "--tour":
 		_tour_tick(delta)
@@ -556,11 +626,8 @@ func _process(delta: float) -> void:
 		_talk_timer -= delta
 		if _talk_timer <= 0.0:
 			hud_talk.text = ""
-	if _toast_timer > 0.0:
-		_toast_timer -= delta
-		if _toast_timer <= 0.0:
-			hud_toast.text = ""
-	if terminal.is_open or automation in ["--tour", "--tour2", "--tour4"]:
+	_toast_tick(delta)
+	if terminal.is_open or (arcade_host != null and arcade_host.is_open) or automation in ["--tour", "--tour2", "--tour4"]:
 		hud_hint.text = ""
 		return
 	if prof_on: _t0 = _pt("hud_map_music", _t0)
@@ -598,9 +665,18 @@ func _process(delta: float) -> void:
 		_interact()
 	if Input.is_action_just_pressed("punch"):
 		player.model.punch(1.0)
+	# Dec 10 pacing P1-6: [T] snaps to the next event minus 15 min; before a class the day still needs a tap
+	# only warns and holding [T] for SkipClock.HOLD_S (sim time) skips it on purpose
 	if Input.is_action_just_pressed("skip_hour"):
-		clock.advance(60.0)
-		place_npcs()
+		_skip_armed = bool(SkipClock.press(self)["armed"])
+		_skip_hold_t = 0.0
+	elif _skip_armed and Input.is_action_pressed("skip_hour"):
+		_skip_hold_t += delta
+		if _skip_hold_t >= SkipClock.HOLD_S:
+			_skip_armed = false
+			SkipClock.force(self)
+	else:
+		_skip_armed = false
 	if Input.is_action_just_pressed("faster"):
 		clock.min_per_sec = minf(clock.min_per_sec * 2.0, 64.0)
 	if Input.is_action_just_pressed("slower"):
@@ -636,10 +712,20 @@ func _animate_world(delta: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if terminal.is_open:
 		return
-	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT and not TouchControls.is_active():
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED   # (never with touch controls: a captured pointer breaks mobile browsers)
 	if event.is_action_pressed("ui_cancel"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+## Dec 10: Build Mode keys stay off while something else owns the keyboard (the bridge adapter still works).
+func _build_input_owner() -> void:
+	if player_build == null:
+		return
+	var owned: bool = terminal.is_open or photo.active or cutscenes.playing or day_summary.is_open or beats.menu.is_open \
+		or wheel.is_open or inspect.active != "" or (arcade_host != null and arcade_host.is_open) or (dive != null and dive.active != "")
+	player_build.input_enabled = not owned
+	if owned and player_build.active:
+		player_build.set_active(false)
 
 var _focus_prev := ""   # last person focus (stickiness)
 
@@ -738,7 +824,12 @@ func _interact() -> void:
 			say("JULES", "This couch is hideous. It's perfect.")
 			Needs.toast_delta(self, Needs.use_object(state, "couch", Needs.abs_min(clock)))   # Phase 1: Energy +5, Fun +3
 	elif _focus.begins_with("need:"):
-		Needs.use_station(self, _focus.substr(5))
+		var used := Needs.use_station(self, _focus.substr(5))
+		# Dec 9 arcade: a human at the Cafe Row machine also gets to play the cabinet (the flat payout above is
+		# unchanged). Scripted runs and the agent bridge keep the instant payout; agents use arcade_start instead.
+		if _focus == "need:arcade" and bool(used.get("ok", false)) and not automation_on() and not agent_bridge_on():
+			var ap := int(ArcadeHost.save_block(state)["plays"])
+			arcade().open_modal(ArcadeHost.DEFAULT_CABINET, int(Needs.abs_min(clock)) * 7 + ap)
 	elif _focus.begins_with("town:"):
 		for w in town_npcs:
 			if w.npc_name == _focus.substr(5):
@@ -893,6 +984,7 @@ func _smoke() -> void:
 	await _smoke_town(e)
 	await _smoke_board(e)
 	Phase1Smoke.run(self, e)     # Phase 1: needs + per-NPC memory
+	await ArcadeSmoke.run(self, e)   # Dec 9: Cafe Row arcade modal (Parry Pulse)
 	print("SMOKE ", "OK" if e.is_empty() else "FAIL " + str(e), " npcs=", npcs.size(), " spots=", world.spots.size(),
 		" town_npcs=", town_npcs.size(), " town_spots=", town.spots.size(), " route_edges=", route.edges.size(), " bus_loop_m=", int(beats.loop.length))
 	get_tree().quit(0 if e.is_empty() else 1)
@@ -1241,7 +1333,7 @@ func _pose(pos: Vector3, yaw: float, pitch: float, dist: float, board := "", hea
 	player.set_physics_process(false)
 	player.trick_timer = 0.0
 	hud_talk.text = ""
-	hud_toast.text = ""
+	clear_toasts()
 	player.stand_up(pos)
 	player.yaw = yaw
 	player.pitch = pitch
@@ -1621,7 +1713,7 @@ func _take_screenshots_compare() -> void:
 	for sh in SHOTS3:
 		_set_time(sh[1])
 		hud_talk.text = ""
-		hud_toast.text = ""
+		clear_toasts()
 		_aerial(sh[2], sh[3], sh[4])
 		if not sh[5]:
 			clock.env.fog_depth_begin = 140.0

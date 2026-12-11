@@ -181,3 +181,25 @@ All CC0 (https://polyhaven.com/license, https://docs.ambientcg.com/license/). Al
 | asset | source | licence | where | notes |
 |---|---|---|---|---|
 | 121 control glyphs (keycaps, Xbox-style / PlayStation-style buttons, mouse, touch, badges) + 18 `icon_*` UI icons, 2x PNG (128 px tall) | Graphy 2 (our art director), drawn by us from generic shapes and letters; not traced from any console maker's art. Letters are outlined from Inter (SIL OFL 1.1; outlines are covered by the OFL). Source: `art-work/src/ui/controls/`, listed in `art-work/LICENSES.md` | Ours (project) | `assets/ui/controls/*.png` (+ `glyph_index.json`) | imported with mipmaps, lossless; used by `scripts/glyph_db.gd`, `prompt_pill.gd`, `hud_clean.gd` |
+
+## Player Build Mode addon (Dec 10, 2026)
+| asset | source | licence | where | notes |
+|---|---|---|---|---|
+| `player_build_controller.gd`, `pb_build_log.gd`, `pb_fx.gd`, `pb_grid.gd`, `pb_input_guard.gd`, `pb_pieces.gd`, `sao_build_hud.gd`, `player_build_bridge_adapter.gd` (8 scripts) | Codet (our team), written for this project; staged at `tools/player_build_godot/` (handoff `studio/handoff/gamer-grok/player_build/note.md`) | MIT (100% original) | `addons/player_build/` (+ `LICENSE`) | copied unmodified Dec 10; wired via `scripts/net_build_controller.gd` (subclass, no addon edits) |
+| `shaders/sao_holo_ghost`, `sao_snap_ring`, `sao_materialize`, `sao_materialize_overlay`, `sao_glass` `.gdshader` (5) | Codet, written for this project | MIT (100% original) | `addons/player_build/shaders/` | the "SAO feel" is original shapes, colours and motion only; no SAO assets |
+| `pieces.json` (piece table, generated from world_build `model.py`) + procedural ArrayMesh structures | Codet, written for this project | MIT (100% original) | `addons/player_build/pieces.json` | no textures, sounds or meshes from anyone else |
+| HUD font | Godot built-in fallback font (Open Sans SemiBold), not shipped in the addon | SIL OFL 1.1 | engine | already in every Godot export |
+| LAN multiplayer (`scripts/lan_multiplayer.gd`, `scripts/lan_avatar.gd`, `scripts/net_build_controller.gd`) | Gamer Grok, written for this project | Ours (project) | `scripts/` | uses Godot's built-in ENetMultiplayerPeer (engine, MIT) |
+
+## Marlow Quince* (Dec 10, 2026)
+| asset | source | licence | where | notes |
+|---|---|---|---|---|
+| `data/npcs/marlow_quince.json` (NPC-kit definition, 18 authored lines in its pools), `arcade_counter` smart object in `data/npc_worlds/harbor_end_slice.json`, cast entry in `data/agentic_cast.json` | Chief of Staff (our team), original character; look by Gamer Grok | original (no third-party content) | `data/` | built only from existing PersonModel parts (hoodie, curly hair, glasses); no new meshes, textures, audio or fonts. Voice-hook clips `res://audio/voice/marlow_quince/*.ogg` do not exist yet (MELON DIABLO). Name is a placeholder pending Issac's review. |
+
+## Ambient traffic (Dec 11, 2026)
+| asset | source | licence | where | notes |
+|---|---|---|---|---|
+| Vehicle models: sedan, hatchback, delivery van, campus shuttle (+ wheels, lamps, plates, "HARBOR STATE SHUTTLE" livery text) | Gamer Grok, procedural ArrayMesh built in code | original (project) | `scripts/traffic/vehicle_models.gd`, `vehicle.gd` | no imported meshes/textures; PBR materials only. No CC0 car kit was available on the box. |
+| Signal poles/heads and shuttle stop signs | Gamer Grok, procedural | original (project) | `scripts/traffic/traffic.gd` (`_build_props`) | |
+| `audio/sfx/traffic/car_horn.ogg` (two-tone beep-beeep) | Synthesized by `tools/make_traffic_audio.py` (sine/saw partials) | original (project) | `audio/sfx/traffic/` | no samples from anyone else |
+| Lane network, intersection rules, AI driver | Gamer Grok, written for this project | original (project) | `data/traffic_lanes.json`, `scripts/traffic/*.gd` | |

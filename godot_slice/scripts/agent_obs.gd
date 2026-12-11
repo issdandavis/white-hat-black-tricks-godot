@@ -184,11 +184,12 @@ static func _objective_raw(main: Node) -> String:
 		"tour":
 			return "ione"
 		"class":
-			if ac.current == "lab":
+			var room := d1.class_room()     # pacing P1-4: after the 08:30 seat is gone, the next open class
+			if ac.current == room:
 				return "beat:academy:seat"
 			if ac.current != "":
 				return "beat:academy:exit"
-			return "beat:academy:%s:lab" % ("enter" if ac.door_open("lab") else "locked")
+			return "beat:academy:%s:%s" % ["enter" if ac.door_open(room) else "locked", room]
 		"dive":
 			if ac.current == "dive":
 				return "beat:academy:rig"
@@ -263,6 +264,21 @@ static func dive_obs(main: Node) -> Variant:
 		"wave_live": m.wave_live, "cleared": m.cleared, "flickers": m.flickers, "parry_open": m.parry_t <= m.parry_win, "parry_window": m.parry_win, "dive_focus": int(round(m.focus)),
 		"dodge_cd": snappedf(m.dodge_cd, 0.01), "rise_cd": snappedf(m.rise_cd, 0.01), "rise_cooldown": m.rise_cooldown(),
 		"party": w, "enemies": en, "stats": m.stats.duplicate()}
+
+## obs.arcade: the running cabinet (ArcadeSession.obs) + the save's scores + whether Jules stands at the machine.
+static func arcade_obs(main: Node) -> Dictionary:
+	var ah = main.get("arcade_host")
+	var o := {}
+	if ah != null and is_instance_valid(ah) and (ah as ArcadeHost).session.sim != null:
+		o = ArcadeBridgeOps.obs_block((ah as ArcadeHost).session, {})
+	else:
+		o = {"active": false, "cabinet": "", "result": null}
+	var sb := ArcadeHost.save_block(main.state)
+	o["hi"] = sb["hi"]
+	o["plays"] = sb["plays"]
+	var fa := Needs.focus_at(main.player.global_position)
+	o["at_machine"] = not fa.is_empty() and fa[0] == "need:arcade"
+	return o
 
 static func build(main: Node, events: Array, step: int) -> Dictionary:
 	var p: Vector3 = main.player.global_position
@@ -390,6 +406,13 @@ static func build(main: Node, events: Array, step: int) -> Dictionary:
 			nxt = r
 			break
 	var gone: bool = main.beats.last_bus_gone(m)
+	obs["arcade"] = arcade_obs(main)          # Dec 9: Cafe Row cabinets (arcade_* actions); {active:false, hi, plays} when idle
 	obs["last_bus"] = {"gone": gone, "next_bus": ("%02d:%02d" % [nxt / 60, nxt % 60]) if nxt >= 0 and not gone else "06:10",
 		"minutes_to_last": snappedf(Beats.LAST_BUS + Beats.DWELL - m, 0.1) if not gone else 0.0, "last_bus": "23:45"}
+	var tr = main.get("traffic")             # Dec 11: ambient traffic, only when it's on (off by default under the bridge)
+	if tr != null and tr.density != "off":
+		obs["traffic"] = tr.obs()
+	var lan := LanMultiplayer.session(main)   # Dec 10: only in a LAN run (-- --lan-host / --lan-join)
+	if lan != null:
+		obs["lan"] = lan.obs()
 	return obs

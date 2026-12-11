@@ -1,7 +1,7 @@
 class_name HudClean
 extends RefCounted
 ## Looks pass: calmer HUD (Issac's list). One top-left line (day · time · money · credits) on a dark band,
-## one objective card (title + at most 2 lines), bigger subtitles on a dark band, floating name labels
+## one objective card (title + at most 2 lines; 4 on the free-time card, Dec 10 pacing P1-3), bigger subtitles on a dark band, floating name labels
 ## only when you look at someone, and the debug/help text behind F1. Text CONTENT is unchanged where
 ## other code reads it (hud_talk for the agent bridge, DayOne.hud_lines() for the smoke test).
 
@@ -134,8 +134,12 @@ static func tick(main: Node, delta: float) -> void:
 	_glyphs(main, delta)       # may hide hud_hint again when the glyph pill shows the same prompt
 	var d1 = main.get("day_one")
 	if d1 and d1.panel:
-		d1.l_goal.max_lines_visible = 2
-		d1.l_teach.visible = debug
+		d1.l_goal.max_lines_visible = d1.goal_cap     # pacing P1-3: 2, or 4 on the free-time / home card (finds chips row)
+		# pacing P1-1: the NEW: control line shows for the first TEACH_S seconds of each step (counted only while
+		# the card is up, frame delta = sim time), then hides again; F1 still shows it all the time
+		if d1.panel.visible and d1.teach_t > 0.0:
+			d1.teach_t = maxf(d1.teach_t - delta, 0.0)
+		d1.l_teach.visible = debug or (d1.teach_t > 0.0 and d1.l_teach.text != "")
 		d1.l_way.visible = debug or d1.marker_on
 	_t -= delta
 	if _t > 0.0:

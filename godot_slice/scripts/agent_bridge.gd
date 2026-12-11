@@ -40,7 +40,7 @@ func _ready() -> void:
 	active = true
 	SimTime.bridge_on = true
 	fast = "--agent-fast" in args
-	port = int(_arg(args, "--port", "8765"))
+	port = int(_arg(args, "--agent-port", _arg(args, "--port", "8765")))   # Dec 10: --agent-port for LAN clients
 	default_seed = int(_arg(args, "--agent-seed", "0"))
 	GameState.save_path = "user://agent_saves/port_%d.json" % port
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("user://agent_saves"))
@@ -174,6 +174,8 @@ func _handle(line: String) -> void:
 				res = actions.ok({"places": _places()}) if main else actions.err("not_ready", "Send reset first.")
 			"char":
 				res = await _char(req) if main else actions.err("not_ready", "Send reset first.")
+			"arcade_list", "arcade_start", "arcade_step", "arcade_stop":
+				res = _arcade(req) if main != null and is_instance_valid(main) else actions.err("not_ready", "Send reset first.")
 			"quit":
 				_reply(rid, actions.ok({"bye": true}), req, false)
 				await get_tree().process_frame
@@ -205,6 +207,14 @@ func _reply(rid, res: Dictionary, req: Dictionary, want_shot: bool) -> void:
 		if want_shot:
 			obs["screenshot_path"] = await _shot()
 		var vw = req.get("views", [])
+		if typeof(vw) == TYPE_ARRAY and "arcade" in vw:
+			# Dec 9 harness ask 1: juice:false / variant:"no_juice" captures the no-juice arcade frame; otherwise juice on
+			var ah = main.get("arcade_host")
+			var asked := ArcadeBridgeOps.juice_choice(req) != null
+			if ah != null and is_instance_valid(ah):
+				var jr := ArcadeBridgeOps.apply_juice((ah as ArcadeHost).view, req if asked else {"juice": true})
+				if asked and res.get("ok", false) and typeof(res.get("result")) == TYPE_DICTIONARY:
+					(res["result"] as Dictionary).merge(jr)
 		if typeof(vw) == TYPE_ARRAY and not vw.is_empty() and views:
 			var sz := AgentViews.DEFAULT_SIZE
 			var rs = req.get("view_size", null)
@@ -230,6 +240,41 @@ func _reply(rid, res: Dictionary, req: Dictionary, want_shot: bool) -> void:
 		_peer.put_data((JSON.stringify(out, "", true) + "\n").to_utf8_buffer())
 	step += 1
 	_busy = false
+
+## Dec 9 arcade: arcade_list / arcade_start {cabinet, seed, tuning, pay?} / arcade_step {inputs, frames} / arcade_stop.
+## Pure-sim lock-step: the cabinet advances exactly `frames` 1/60 s ticks per request; the town does NOT run and the
+## clock does not move (pay:true charges the machine's flat $1 / 15 min / Fun +20 / Energy -2 first, like [E]).
+## A finished run (done, or stopped) is recorded once in flags.arcade {hi, plays}.
+func _arcade(req: Dictionary) -> Dictionary:
+	var host: ArcadeHost = main.arcade()
+	var act := str(req["action"])
+	var paid := {}
+	if act == "arcade_start" and bool(req.get("pay", false)):
+		paid = Needs.use_station(main, "arcade")
+		if not bool(paid.get("ok", false)):
+			return actions.err("no_money", "The arcade costs $1 and Jules has $%d." % main.state.money)
+	var res := ArcadeBridgeOps.handle(host.session, req)
+	if not res.get("ok", false):
+		return res
+	var r: Dictionary = res["result"]
+	match act:
+		"arcade_start":
+			host.attach_view()
+			if not paid.is_empty():
+				r["paid"] = paid
+		"arcade_step":
+			if host.view and host.view.has_method("show_events"):
+				host.view.show_events(r.get("events", []))
+			if bool(r.get("done", false)) and not host.session.recorded:
+				var fin := host.session.sim.result()
+				fin["cabinet"] = host.session.cabinet
+				host.session.recorded = true
+				r["new_high"] = ArcadeHost.record(main.state, fin)
+		"arcade_stop":
+			if not host.session.recorded and int(r.get("ticks", 0)) > 0:
+				host.session.recorded = true
+				r["new_high"] = ArcadeHost.record(main.state, r)
+	return res
 
 ## Time the game logic for N frames: Godot's monitors + main._process sections (+ other hot nodes).
 func _profile(req: Dictionary) -> Dictionary:
@@ -337,7 +382,7 @@ func _shot() -> String:
 func _hello() -> Dictionary:
 	return {"protocol": PROTOCOL, "schema_version": AgentObs.SCHEMA_VERSION, "port": port, "fast": fast,
 		"headless": DisplayServer.get_name() == "headless", "log": log_path,
-		"session": ["hello", "reset", "observe", "places", "char", "quit"], "high": AgentActions.HIGH, "low": AgentActions.LOW,
+		"session": ["hello", "reset", "observe", "places", "char", "quit"], "high": AgentActions.HIGH, "low": AgentActions.LOW, "arcade": ArcadeBridgeOps.ACTIONS,
 		"notes": "Lock-step NDJSON. reset {seed, start:'day1'} first. Errors come back as ok:false with error.code."}
 
 func _places() -> Array:

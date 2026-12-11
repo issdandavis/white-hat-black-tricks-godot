@@ -40,6 +40,7 @@ func _ready() -> void:
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD
 		v.add_child(l)
 		rows.append(l)
+		l.gui_input.connect(_row_input.bind(i))   # Dec 10 mobile: rows are tappable while touch controls are on
 	panel.visible = false
 
 func open(title: String, opts: Array) -> void:
@@ -56,7 +57,12 @@ func close() -> void:
 	panel.visible = false
 
 func _refresh() -> void:
+	var touch := TouchControls.is_active()
 	for i in rows.size():
+		# Dec 10 mobile: generous tap rows with touch controls; desktop keeps the old click-through labels
+		rows[i].mouse_filter = Control.MOUSE_FILTER_STOP if touch else Control.MOUSE_FILTER_IGNORE
+		rows[i].custom_minimum_size.y = 56.0 if touch else 0.0
+		rows[i].vertical_alignment = VERTICAL_ALIGNMENT_CENTER if touch else VERTICAL_ALIGNMENT_TOP
 		rows[i].visible = i < options.size()
 		if i < options.size():
 			rows[i].text = ("▶ " if i == sel else "   ") + "%d. %s" % [i + 1, options[i]]
@@ -67,6 +73,14 @@ func pick(i: int) -> void:
 		return
 	close()
 	chosen.emit(i)
+
+## Dec 10 mobile: a tap (touch -> emulated left click) on a row picks it. The open() cool-down (0.25 s) keeps one
+## tap from also answering a menu that opens right after.
+func _row_input(ev: InputEvent, i: int) -> void:
+	if is_open and _cool <= 0.0 and TouchControls.is_active() and ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
+		sel = i
+		get_viewport().set_input_as_handled()
+		pick(i)
 
 func _process(delta: float) -> void:
 	_cool -= delta

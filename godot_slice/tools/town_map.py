@@ -197,14 +197,14 @@ rail(-262, 77.6, 160, 77.6, 1.0)
 rail(-155.6, 78, -155.6, 152, 1.0); rail(-144.4, 78, -144.4, 152, 1.0)
 
 # ---------------- bus loop (one line, all districts) ----------------
-BUS_LOOP = [[-13, 2.6], [147, 2.6], [147, -247.4], [-260.4, -247.4], [-260.4, 59.6], [-60.4, 59.6], [-60.4, 2.6]]
+BUS_LOOP = [[-13, 2.6], [152.25, 2.6], [152.25, -252.25], [-265.25, -252.25], [-265.25, 59.25], [-60.75, 59.25], [-60.75, 2.6]]   # Dec 11 systems pass: right-hand lanes (Front St stays a one-way with a kerbside bus lane)
 BUS_STOPS = [   # name, x, z (on the loop), sidewalk spot x, z
     ["Cafe Row", -13, 2.6, -13.5, -2.5],
     ["Old Mill Square", 100, 2.6, 100, -2.0],
-    ["College Hill", 147, -200, 141.5, -200],
-    ["Larkspur Heights", -150, -247.4, -150, -243.0],
-    ["Cedar Spur Yards", -260.4, -60, -267.0, -60],
-    ["Ferry Landing", -150, 59.6, -150, 63.5],
+    ["College Hill", 152.25, -200, 157.5, -200],   # Dec 11: northbound right lane, shelter on the east kerb (mid-block crosswalk to campus)
+    ["Larkspur Heights", -140, -252.25, -140, -257.0],   # Dec 11: westbound right lane, shelter on the north kerb, east of the Larkspur Ave junction
+    ["Cedar Spur Yards", -265.25, -60, -270.0, -60],   # Dec 11: southbound right lane, shelter on the west kerb
+    ["Ferry Landing", -150, 59.25, -150, 63.5],
 ]
 
 # ---------------- town spots for town NPCs ----------------

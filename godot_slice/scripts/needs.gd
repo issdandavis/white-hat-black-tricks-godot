@@ -101,12 +101,13 @@ static func focus(st: GameState) -> float:
 	return s / 4.0
 
 ## Lampwell timings from Dive Focus: [parry window s, extra dodge cooldown s].
+## Values come from TuningDB (data/tuning/dive_melee.json); no file = these defaults, exactly as before.
 static func dive_timings(f: float) -> Array:
 	if f < 40.0:
-		return [0.18, 0.10]
+		return [TuningDB.get_val("dive_melee.parry_window_low", 0.18), TuningDB.get_val("dive_melee.dodge_cooldown_low", 0.10)]
 	if f >= 80.0:
-		return [0.25, 0.0]
-	return [0.22, 0.0]
+		return [TuningDB.get_val("dive_melee.parry_window_high", 0.25), 0.0]
+	return [TuningDB.get_val("dive_melee.parry_window_mid", 0.22), 0.0]
 
 static func mood(st: GameState) -> String:
 	var lw := low(st)

@@ -217,6 +217,8 @@ func _to_game() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not movie and event is InputEventKey and event.pressed and event.keycode in [KEY_ESCAPE, KEY_ENTER, KEY_SPACE]:
 		_to_game()
+	elif not movie and event is InputEventScreenTouch and event.pressed and t > 1.0:   # Dec 10 mobile: tap skips
+		_to_game()
 
 func _apply(time: float, delta: float) -> void:
 	# clock: golden summer afternoon -> neon night

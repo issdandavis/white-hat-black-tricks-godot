@@ -22,6 +22,12 @@ const FINDS := {
 	"gull": "Win (or lose) a staring contest with a gull (boardwalk, Mill Square or the Hill edge)",
 	"lookout": "Walk out to the Cedar Ridge outskirts (east of town)",
 }
+# Dec 10 pacing P1-3: the HUD card shows the finds as one short chips row (the full lines stay in hud_lines() and the planner)
+const FIND_SHORT := {"latte": "Mara's latte bet", "gull": "gull stare-down", "lookout": "Cedar Ridge"}
+# Dec 10 pacing P1-4: the classes the "class" step accepts, in the order the HUD names them
+const DAY1_CLASSES := ["python", "workshop_demo", "comp"]
+# Dec 10 pacing P1-1: the NEW: control line shows on the card for this long (sim seconds) at the start of each step
+const TEACH_S := 20.0
 const START_MIN := 7 * 60 + 30
 const BELL_MIN := 8 * 60 + 15
 const GOLDEN_MIN := 18 * 60 + 30
@@ -60,6 +66,8 @@ var _mara_waved := false
 var _last_bus_warned := false
 var _golden_said := false
 var log_events: Array = []
+var teach_t := 0.0     # pacing P1-1: seconds of NEW: line left on the card (HudClean.tick counts it down)
+var goal_cap := 2      # pacing P1-3: lines the goal label may show (HudClean.tick applies it)
 # HUD
 var panel: PanelContainer
 var l_title: Label
@@ -135,6 +143,7 @@ func _enter_step(i: int) -> void:
 	if i >= STEPS.size():
 		return
 	var s: Dictionary = STEPS[i]
+	teach_t = TEACH_S
 	match s["id"]:
 		"unpack":
 			_placed0 = main.unpack.placed_ids().size()
@@ -419,7 +428,7 @@ func _build_phone() -> void:
 ## Wayfinding signposts (original): a post with arrow boards at the places Day 1 goes.
 func _build_signposts() -> void:
 	var defs := [
-		[Vector2(-15.8, 4.6), 90.0, "◀ COLLEGE HILL BUS\nHarbor State · every 30 min\nLAST BUS 23:45"],
+		[Vector2(-20.2, -0.8), 90.0, "◀ COLLEGE HILL BUS\nHarbor State · every 30 min\nLAST BUS 23:45"],
 		[Vector2(144.5, -203.5), 180.0, "▲ QUAD · ANNEX B ▶\n◀ DIVE LAB · CEDAR HALL\n▼ BUS TO TOWN"],
 		[Vector2(88.5, -177.0), 160.0, "YOU ARE HERE: THE QUAD\n▶ ANNEX B (Computer Lab)\n◀ LEARNING COMMONS · DIVE LAB"],
 		[Vector2(40.0, -205.0), 200.0, "◀ DIVE LAB (Maker Lab)\n▶ QUAD"],
@@ -548,10 +557,11 @@ func target() -> Vector3:
 		"tour":
 			return guide.position
 		"class":
-			if ac.current == "lab":
-				var info: Dictionary = ac.rooms["lab"]
+			var room := class_room()
+			if ac.current == room:
+				var info: Dictionary = ac.rooms[room]
 				return info["origin"] + info["seats"][int(info["player_seat"])]
-			return Academy.DOORS["lab"]["door"]
+			return Academy.DOORS[room]["door"]
 		"dive":
 			if ac.current == "dive":
 				var dv: Dictionary = ac.rooms["dive"]
@@ -582,7 +592,11 @@ func _target_name() -> String:
 		"phone": return "the desk"
 		"bus": return "Cafe Row stop"
 		"tour": return "Ione"
-		"class": return "Computer Lab seat" if main.academy.current == "lab" else "Annex B · Computer Lab"
+		"class":
+			var room := class_room()
+			if room == "lab":
+				return "Computer Lab seat" if main.academy.current == "lab" else "Annex B · Computer Lab"
+			return ("%s seat" if main.academy.current == room else "%s") % Academy.DOORS[room]["title"]
 		"dive": return "a rig" if main.academy.current == "dive" else "Dive Lab"
 		"home": return "your bed"
 	return "nearest find" if finds().size() < 3 else "your bed"
@@ -656,10 +670,26 @@ func way_text() -> String:
 		arrow = ARROWS[posmod(int(round(ang / (PI / 4.0))), 8)]
 	return "%s %d m · %s   [B] marker %s · [J] planner" % [arrow, int(dist), _target_name(), "on" if marker_on else "off"]
 
+## Pacing P1-4: the class the "class" step should send Jules to now: the first of DAY1_CLASSES whose seat
+## is still offered (academy.gd offers it until 10 min before the end). Late in the day: the last one.
+func class_pick() -> Dictionary:
+	for id in DAY1_CLASSES:
+		var c: Dictionary = main.academy.class_by_id(id)
+		if clock.minute < float(c["end"]) - 10.0:
+			return c
+	return main.academy.class_by_id(DAY1_CLASSES[-1])
+
+func class_room() -> String:
+	return str(class_pick().get("room", "lab"))
+
+## The 08:30 Python seat is gone (same cut-off the seat uses, 09:10).
+func lab_missed() -> bool:
+	return clock.minute >= float(main.academy.class_by_id("python")["end"]) - 10.0
+
 func hud_lines() -> Array:
 	var s: Dictionary = STEPS[step()]
 	var goal: String = s["goal"]
-	if s["id"] == "class" and clock.minute > 9 * 60 + 10:
+	if s["id"] == "class" and lab_missed():
 		goal = "Missed 08:30? Any class today counts: 14:00 Workshop demo (Lecture Hall) or 16:00 Composition (Library)."
 	if s["id"] == "roam" or s["id"] == "home":
 		var fl := []
@@ -679,6 +709,14 @@ func _update_hud(delta: float) -> void:
 	var hl := hud_lines()
 	l_title.text = hl[0]
 	l_goal.text = hl[1]
+	goal_cap = 2
+	if step_id() == "roam" or step_id() == "home":
+		# pacing P1-3: the long find lines were cut off by the 2-line card; show them as one chips row
+		var chips := []
+		for k in FINDS:
+			chips.append(("✔ " if k in finds() else "○ ") + FIND_SHORT[k])
+		l_goal.text = str(STEPS[step()]["goal"]) + "\n" + "  ·  ".join(chips)
+		goal_cap = 4
 	l_teach.text = hl[2]
 	l_way.text = way_text()
 	l_plan.visible = planner_open
@@ -687,5 +725,8 @@ func _update_hud(delta: float) -> void:
 		for i in STEPS.size():
 			lines.append(("✔ " if i < step() else ("▶ " if i == step() else "   ")) + STEPS[i]["title"])
 		lines.append("Classes: 08:30 Python (Annex B) · 14:00 Workshop demo (Lecture Hall) · 16:00 Composition (Library)")
+		if step_id() == "roam" or step_id() == "home":
+			for k in FINDS:
+				lines.append(("✔ " if k in finds() else "○ ") + FINDS[k])
 		lines.append("Last bus 23:45 · quiet hours 23:00 · sleep saves")
 		l_plan.text = "\n".join(lines)

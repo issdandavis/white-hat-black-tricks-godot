@@ -805,6 +805,23 @@
           "affordance": "store"
         }
       ]
+    },
+    {
+      "id": "arcade_counter",
+      "place": "arcade",
+      "label": "the Pixel Arcade counter (tokens, the Lyceum Wall behind it)",
+      "kind": "counter",
+      "engine_object": "arcade_counter",
+      "capacity": 2,
+      "hours": [
+        "09:00",
+        "01:00"
+      ],
+      "advertises": [
+        {
+          "affordance": "arcade_counter"
+        }
+      ]
     }
   ]
 }

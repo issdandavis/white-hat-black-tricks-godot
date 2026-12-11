@@ -105,6 +105,8 @@ static func build(town: TownBuilder, q: String) -> void:
 					var p := Vector2(x + float(c.x) * (hw + 0.2 + j * 1.2), z + float(c.y) * hd)
 					lists["bollard"].append(Transform3D(Basis(), Vector3(p.x, TownData.ground_y(p.x, p.y), p.y)))
 			var sp := Vector2(x + hw + 0.3, z + hd + 0.3)
+			if TrafficNet.signal_points().any(func(q): return (q as Vector2).distance_to(Vector2(x, z)) < 1.0):
+				continue      # Dec 11: this crossing has traffic lights (scripts/traffic/traffic.gd)
 			lists["stop"].append(Transform3D(Basis(Vector3.UP, PI * 0.25), Vector3(sp.x, TownData.ground_y(sp.x, sp.y), sp.y)))
 	var meshes := {"pole": _kit_pole(), "meter": _kit_meter(), "bollard": _kit_bollard(), "stop": _kit_stop(), "wire": _wire_mesh()}
 	var vc := ArtKit.vc_mat()

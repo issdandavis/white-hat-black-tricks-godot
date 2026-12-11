@@ -80,6 +80,9 @@ var _mouse := Vector2.ZERO
 # Dec 9 controls: sword input through the InputMap (dive_* actions, keyboard + mouse + pad, see InputConfig)
 const BUFFER_S := 0.15          # a press that lands while busy is retried for this long
 const HEAVY_HOLD_S := 0.40      # hold attack this long and release = heavy (Shift+attack stays a heavy too)
+# Arcade lab port (TuningDB, data/tuning/dive_melee.json): the live values, set in start(); no file = the constants.
+var buffer_s := BUFFER_S
+var heavy_hold_s := HEAVY_HOLD_S
 var _buf_kind := ""
 var _buf_t := 0.0
 var _atk_held := -1.0           # seconds the attack button has been held (-1 = up)
@@ -262,7 +265,9 @@ func start() -> void:
 	hearts = 3
 	iframe = 0.0
 	focus = -1.0
-	parry_win = PARRY_WIN
+	parry_win = TuningDB.get_val("dive_melee.parry_window_mid", PARRY_WIN)
+	buffer_s = TuningDB.get_val("dive_melee.input_buffer", BUFFER_S)
+	heavy_hold_s = TuningDB.get_val("dive_melee.heavy_hold", HEAVY_HOLD_S)
 	dodge_cd_extra = 0.0
 	flickers = 0
 	wave = -1
@@ -579,7 +584,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _press(kind: String) -> bool:
 	var done := _do(kind)
 	_buf_kind = "" if done else kind
-	_buf_t = BUFFER_S
+	_buf_t = buffer_s
 	return done
 
 func _do(kind: String) -> bool:
@@ -607,7 +612,7 @@ func _input_tick(delta: float) -> void:
 			else:
 				_atk_held = 0.0          # tap = light on release; held 0.40 s = heavy on release
 		elif Input.is_action_just_released("dive_attack") and _atk_held >= 0.0:
-			_press("heavy" if _atk_held >= HEAVY_HOLD_S else "light")
+			_press("heavy" if _atk_held >= heavy_hold_s else "light")
 			_atk_held = -1.0
 		if Input.is_action_just_pressed("dive_parry"):
 			_press("parry")

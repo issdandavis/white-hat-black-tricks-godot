@@ -52,9 +52,12 @@ static var last_device := "kbm"  # "kbm" or "pad", for prompts
 ## "hold" (hold Run = sprint, no jog) or "toggle" (press Run to switch sprint on/off; stops when you stop).
 const SETTINGS_PATH := "user://controls_settings.json"
 static var sprint_mode := "double_tap"
+## Dec 10 mobile: on-screen touch controls (touch_controls.gd): "auto" (show on a touchscreen / first touch), "on", "off".
+static var touch_mode := "auto"
 
 static func load_settings() -> void:
 	sprint_mode = "double_tap"
+	touch_mode = "auto"
 	if "--default-input" in OS.get_cmdline_user_args() or not FileAccess.file_exists(SETTINGS_PATH):
 		return
 	var d = JSON.parse_string(FileAccess.get_file_as_string(SETTINGS_PATH))
@@ -62,11 +65,13 @@ static func load_settings() -> void:
 		sprint_mode = str(d["sprint"])
 	if typeof(d) == TYPE_DICTIONARY:
 		GlyphDB.load_settings(d)       # "pad_style": "auto" | "xbox" | "ps" (prompt glyph set)
+		if str(d.get("touch_controls_mode", "")) in ["auto", "on", "off"]:
+			touch_mode = str(d["touch_controls_mode"])
 
 static func save_settings() -> void:
 	var f := FileAccess.open(SETTINGS_PATH, FileAccess.WRITE)
 	if f:
-		f.store_string(JSON.stringify({"sprint": sprint_mode, "pad_style": GlyphDB.pad_style}, "  "))
+		f.store_string(JSON.stringify({"sprint": sprint_mode, "pad_style": GlyphDB.pad_style, "touch_controls_mode": touch_mode}, "  "))
 
 static func make_event(spec: Dictionary) -> InputEvent:
 	if spec.has("key"):
@@ -190,7 +195,7 @@ static func note_event(ev: InputEvent) -> void:
 	if ev is InputEventJoypadButton or (ev is InputEventJoypadMotion and absf((ev as InputEventJoypadMotion).axis_value) > 0.5):
 		last_device = "pad"
 	elif ev is InputEventKey or ev is InputEventMouseButton:
-		last_device = "kbm"
+		last_device = "kbm"    # (touch keeps the keyboard glyphs; the touch buttons carry their own labels)
 
 ## Short label of the first binding for the last-used device: "E", "LMB", "X", "LB"...
 static func glyph(action: String, device := "") -> String:

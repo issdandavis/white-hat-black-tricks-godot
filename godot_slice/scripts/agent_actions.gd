@@ -5,9 +5,10 @@ extends RefCounted
 ## Design: docs/design/agent_bridge.md. NPCs never follow Jules; nothing here moves an NPC.
 
 const SPEEDS := {"walk": 1.5, "jog": 3.3, "sprint": 5.2}
-const HIGH := ["go_to", "interact", "talk", "choose", "board_on", "board_off", "skate_trick", "attack", "parry", "dodge", "wait", "sleep", "close_terminal", "terminal", "save", "load"]
+const HIGH := ["go_to", "interact", "talk", "choose", "board_on", "board_off", "skate_trick", "attack", "parry", "dodge", "wait", "sleep", "close_terminal", "terminal", "save", "load",
+	"build_mode", "build_list_pieces", "build_place", "build_remove", "build_undo", "build_save", "build_status", "lan_status", "traffic_set"]
 const LOW := ["low"]
-const BUTTONS := {"jump": "jump", "run": "run", "interact": "interact", "punch": "punch", "board": "board", "drop_board": "drop_board", "manual": "manual", "ui_cancel": "ui_cancel"}
+const BUTTONS := {"jump": "jump", "run": "run", "interact": "interact", "punch": "punch", "board": "board", "drop_board": "drop_board", "manual": "manual", "ui_cancel": "ui_cancel", "skip_hour": "skip_hour"}
 
 var bridge: Node
 var main: Node
@@ -68,6 +69,26 @@ func run(m: Node, action: String, req: Dictionary) -> Dictionary:
 			return await low(req)
 		"save", "load":
 			return await save_load(action)
+		"build_mode", "build_list_pieces", "build_place", "build_remove", "build_undo", "build_save", "build_status":
+			return await build_cmd(action, req)
+		"traffic_set":
+			# Dec 11: {density: off|low|medium|high}; respawns the cars from the reset seed (not saved to settings)
+			var tr = main.get("traffic")
+			if tr == null:
+				return err("unavailable", "no traffic system in this scene")
+			var d := str(req.get("density", ""))
+			if not d in Traffic.DENSITIES:
+				return err("bad_args", "density must be one of off, low, medium, high")
+			tr.set_density(d)
+			return ok(tr.obs())
+		"lan_status":
+			var ls := LanMultiplayer.session(main)
+			if ls == null:
+				return ok({"role": "off", "connected": false, "peers": [], "peer_count": 0})
+			var lo := ls.obs()
+			if bool(req.get("records", false)):
+				lo["build"]["records"] = ls.build_records()
+			return ok(lo)
 	return err("unknown_action", "Unknown action '%s'. Try: hello, reset, observe, places, quit, %s, low." % [action, ", ".join(HIGH)])
 
 # ------------------------------------------------------------------ helpers
@@ -600,7 +621,7 @@ func low(req: Dictionary) -> Dictionary:
 		elif BUTTONS.has(k):
 			held.append(BUTTONS[k])
 		else:
-			return err("bad_args", "unknown button '%s' (jump, sprint, run, interact, punch, board, drop_board, manual, ui_cancel)" % k)
+			return err("bad_args", "unknown button '%s' (jump, sprint, run, interact, punch, board, drop_board, manual, ui_cancel, skip_hour)" % k)
 	pl.yaw += float(lk[0])
 	pl.pitch = clampf(pl.pitch + float(lk[1]), -1.2, 0.25)
 	var keep: String = pl.forced_gait
@@ -808,3 +829,29 @@ func lw_logout() -> Dictionary:
 		await frame()
 	var how := await settle()
 	return ok({"logged_out": not lampwell(), "then": how, "clock": main.clock.clock_text(), "energy": int(main.state.flags.get("energy", 0)), "last_dive": main.state.flags.get("last_dive", {})})
+
+# ------------------------------------------------------------------ Dec 10: Player Build Mode (+ LAN authority)
+## Codet's PlayerBuildBridgeAdapter (addons/player_build). In a LAN session place / remove / undo / save go to the
+## host (scripts/lan_multiplayer.gd); this waits (wall clock, lan_timeout_s, default 5) for the host's answer.
+func build_cmd(action: String, req: Dictionary) -> Dictionary:
+	var ctl = main.get("player_build")
+	var lan := LanMultiplayer.session(main)
+	var r := req
+	if lan != null and lan.in_session() and not req.has("by"):
+		r = req.duplicate()
+		r["by"] = lan.bot_name
+	var ad := PlayerBuildBridgeAdapter.new(ctl)
+	var res: Dictionary = ad.handle(action, r)
+	if bool(res.get("ok", false)) and typeof(res.get("result")) == TYPE_DICTIONARY and bool(res["result"].get("pending", false)):
+		var seq := int(res["result"]["req"])
+		var hr: Dictionary = await lan.wait_result(seq, float(req.get("lan_timeout_s", 5.0)))
+		await frame()          # let the broadcast op land locally too
+		res = ad._wrap(hr)
+		if bool(res.get("ok", false)):
+			res["result"]["lan"] = {"authority": "host", "req": seq}
+		else:
+			res["error"]["lan"] = {"authority": "host", "req": seq}
+	if lan != null and bool(res.get("ok", false)) and typeof(res.get("result")) == TYPE_DICTIONARY:
+		res["result"]["lan_pieces"] = lan.build_count()
+	return res
+
