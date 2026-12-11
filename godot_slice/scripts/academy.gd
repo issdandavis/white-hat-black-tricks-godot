@@ -90,9 +90,6 @@ func setup(m: Node) -> Academy:
 	state = m.state
 	clock = m.clock
 	player = m.player
-	for k in ["credits", "credit_keys", "classes_done", "studied_day", "counselor_visits", "dives", "dive_best"]:
-		if not state.flags.has(k):
-			state.flags[k] = {"credits": 0, "credit_keys": [], "classes_done": [], "studied_day": 0, "counselor_visits": 0, "dives": 0, "dive_best": {}}[k]
 	math_ui = MathClass.new()
 	add_child(math_ui)
 	root = Node3D.new()
@@ -299,9 +296,10 @@ func award(n: int, reason: String, key: String) -> bool:
 	var before := license_tier()
 	state.flags["credits"] = credits() + n
 	log_events.append(["credit", n, reason, credits()])
-	main.toast("+%d credit%s · %s  (total %d)" % [n, "" if n == 1 else "s", reason, credits()])
 	if license_tier() > before:
 		_license_up()
+	else:
+		main.toast("Credit earned · " + reason)
 	refresh_dive_board()
 	return true
 
@@ -550,6 +548,10 @@ func attend(cid: String) -> void:
 		else:
 			await _say(c["prof"], q[3] if q.size() > 3 else "Not quite: it's \"%s\". Good guess, though. Bold. Wrong, but bold." % opts[0])
 	var passed := right >= (1 if is_math else 2)
+	# The latest marked paper is available in Pause, even after a failed attempt.
+	var scores: Dictionary = state.flags.get("class_scores", {})
+	scores[cid] = {"right": right, "total": nq, "day": clock.day, "passed": passed}
+	state.flags["class_scores"] = scores
 	state.flags["classes_done"].append("%d:%s" % [clock.day, cid])
 	log_events.append(["class_end", cid, right])
 	var prof_name := "Prof. Izack Thorne" if is_math else Meters.nice_name(str(c["prof"]))
@@ -563,7 +565,8 @@ func attend(cid: String) -> void:
 	NpcMemory.tag(state, prof_name, ("class_pass:" if passed else "class_fail:") + cid)
 	if passed:
 		await _say(c["prof"], ("%d out of %d. That's a pass. Credit's on your record. Go, be insufferable about it." % [right, nq]) if not is_math else ("%d of 2. Rise over run, done. Credit's on your record, and Bram gets a note: quick Rise-Step." % right))
-		award(1, c["title"].split(":")[0], "class:%d:%s" % [clock.day, cid])
+		if award(1, c["title"].split(":")[0], "class:%d:%s" % [clock.day, cid]):
+			MacroSkills.record(state, "class_pass", clock.day, cid)
 	else:
 		await _say(c["prof"], "%d out of %d. Not today, but you showed up, and showing up is most of a degree. Same time tomorrow." % [right, nq])
 	if is_math:
@@ -617,6 +620,7 @@ func study() -> void:
 	clock.advance(20.0)
 	main.place_npcs()
 	state.flags["studied_day"] = clock.day
+	MacroSkills.record(state, "study", clock.day)
 	main.toast("Studied for 20 minutes. Next class today, your first wrong answer gets a second try.")
 	main.say("JULES", ["Okay. Loops. Loops are just carousels with opinions.", "Claim, evidence, so what. Claim, evidence, so what."][clock.day % 2])
 

@@ -1,6 +1,6 @@
 class_name DaySummary
 extends CanvasLayer
-## v11 Step F: the night summary card (Graphy 2's DAY_SUMMARY_MOCKUP.png, core_loop.md v2).
+## The wake screen shows one story beat. Pause / Records holds the night summary card (Graphy 2's DAY_SUMMARY_MOCKUP.png, core_loop.md v2).
 ## One column: weekday + "Day N" + turn-in time; TODAY'S SHIFT meter diamond (Kind top, Cold
 ## bottom, Rule-keeper left, Rebel right) with the wake ghost, a gold arrow, the strongest deed's
 ## italic reason line and the day's deltas; PEOPLE YOU SAW; MONEY ledger; TIME bar (Class, Town,
@@ -115,6 +115,7 @@ static func collect(st: GameState, turn_min: float, turn_abs_day: int) -> Dictio
 func open_card(d: Dictionary) -> void:
 	data = d
 	last = d
+	main.state.flags["last_summary"] = d.duplicate(true)
 	is_open = true
 	visible = true
 	main.state.flags["summary_pending"] = true
@@ -151,7 +152,7 @@ func _lab(parent: Control, text: String, font: Font, size: int, c: Color, align 
 	parent.add_child(l)
 	return l
 
-func _card(title: String) -> VBoxContainer:
+func _card(parent: Control, title: String) -> VBoxContainer:
 	var pc := PanelContainer.new()
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = PAPER
@@ -163,7 +164,7 @@ func _card(title: String) -> VBoxContainer:
 	sb.shadow_color = Color(0, 0, 0, 0.35)
 	sb.shadow_size = 6
 	pc.add_theme_stylebox_override("panel", sb)
-	col.add_child(pc)
+	parent.add_child(pc)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 8)
 	pc.add_child(v)
@@ -191,6 +192,7 @@ func _build() -> void:
 	root.add_child(sc)
 	var center := CenterContainer.new()
 	center.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	center.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.add_child(center)
 	col = VBoxContainer.new()
 	col.custom_minimum_size = Vector2(COLUMN, 0)
@@ -215,101 +217,13 @@ func _build() -> void:
 	av.fill = Color("#3A3D44")
 	av.custom_minimum_size = Vector2(84, 84)
 	head.add_child(av)
-	# today's shift
-	var c1 := _card("TODAY'S SHIFT")
-	var dia := _Diamond.new()
-	dia.wake = data["wake"]
-	dia.now = data["now"]
-	dia.f = sans_b
-	dia.custom_minimum_size = Vector2(COLUMN - 36, 170)
-	c1.add_child(dia)
-	var reason: String = data["reason"] if data["reason"] != "" else "A quiet day. Nothing moved."
-	_lab(c1, reason, serif_it, 19, INK, HORIZONTAL_ALIGNMENT_CENTER)
-	var deltas := HBoxContainer.new()
-	deltas.alignment = BoxContainer.ALIGNMENT_CENTER
-	deltas.add_theme_constant_override("separation", 22)
-	c1.add_child(deltas)
-	var dk := int(data["d_kind"])
-	var dr := int(data["d_rebel"])
-	if dk != 0:
-		_lab(deltas, "%s %+d" % ["Kind" if dk > 0 else "Cold", absi(dk)], sans_b, 13, KIND if dk > 0 else COLD)
-	if dr != 0:
-		_lab(deltas, "%s %+d" % ["Rebel" if dr > 0 else "Rule-keeper", absi(dr)], sans_b, 13, REBEL if dr > 0 else RULE)
-	if dk == 0 and dr == 0:
-		_lab(deltas, "no change", sans, 13, SUB)
-	# people
-	var c2 := _card("PEOPLE YOU SAW")
-	var ppl: Array = data["people"]
-	if ppl.is_empty():
-		_lab(c2, "Nobody stopped to talk today. Tomorrow's another bus.", sans, 14, SUB)
-	for p in ppl:
-		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", 14)
-		c2.add_child(row)
-		var pa := _Avatar.new()
-		pa.letter = str(p["name"]).substr(0, 1)
-		pa.ring = Color("#2B2A33")
-		pa.fill = _person_col(str(p["name"]))
-		pa.custom_minimum_size = Vector2(58, 58)
-		row.add_child(pa)
-		var pv := VBoxContainer.new()
-		pv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		pv.add_theme_constant_override("separation", 0)
-		row.add_child(pv)
-		_lab(pv, str(p["name"]), sans_b, 18, INK)
-		_lab(pv, str(p["line"]), sans, 14, SUB)
-	# money + time (two columns)
-	var c3 := _card("")
-	var mt := HBoxContainer.new()
-	mt.add_theme_constant_override("separation", 18)
-	c3.add_child(mt)
-	var mv := VBoxContainer.new()
-	mv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	mv.custom_minimum_size.x = 160
-	mt.add_child(mv)
-	_lab(mv, "MONEY", sans_b, 12, SUB)
-	var mrow := HBoxContainer.new()
-	mrow.add_theme_constant_override("separation", 10)
-	mv.add_child(mrow)
-	_lab(mrow, "$%d" % int(data["money"]), sans_b, 28, INK)
-	_lab(mrow, "from $%d" % int(data["money_start"]), mono, 13, SUB)
-	var led: Array = data["ledger"]
-	if led.is_empty():
-		_lab(mv, "Nothing spent, nothing earned.", sans, 13, SUB)
-	for e in led:
-		var lr := HBoxContainer.new()
-		mv.add_child(lr)
-		var ll := _lab(lr, str(e["label"]), sans, 13, INK)
-		ll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		var a := int(e["amount"])
-		_lab(lr, ("+$%d" % a) if a > 0 else (("-$%d" % -a) if a < 0 else "$0"), sans_b, 13, INK)
-	var tv := VBoxContainer.new()
-	tv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	tv.custom_minimum_size.x = 190
-	mt.add_child(tv)
-	_lab(tv, "TIME", sans_b, 12, SUB)
-	_lab(tv, "%s - %s" % [data["wake_text"], data["turn_text"]], mono, 13, INK)
-	var bar := _Bar.new()
-	bar.slices = data["slices"]
-	bar.span = float(data["span"])
-	bar.custom_minimum_size = Vector2(190, 16)
-	tv.add_child(bar)
-	var grid := GridContainer.new()
-	grid.columns = 2
-	grid.add_theme_constant_override("h_separation", 10)
-	tv.add_child(grid)
-	for k in Meters.TIME_KINDS:
-		var hb := HBoxContainer.new()
-		hb.add_theme_constant_override("separation", 5)
-		grid.add_child(hb)
-		var sw := ColorRect.new()
-		sw.color = TIME_COL[k]
-		sw.custom_minimum_size = Vector2(9, 9)
-		sw.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		hb.add_child(sw)
-		_lab(hb, "%s %s" % [k, hm(float(data["slices"][k]))], sans, 12, INK)
-	if str(data["dive_note"]) != "":
-		_lab(tv, str(data["dive_note"]), mono, 11, SUB)
+	var memory: String = data.get("reason", "")
+	if memory == "" and not data.people.is_empty():
+		memory = str(data.people.back().line)
+	if memory == "":
+		memory = "The last dryer goes quiet downstairs."
+	_lab(col, memory, serif_it, 21, PAPER, HORIZONTAL_ALIGNMENT_CENTER)
+	_lab(col, "Full day recap in Pause / Records", sans, 16, GOLD, HORIZONTAL_ALIGNMENT_CENTER)
 	# wake up
 	btn = Button.new()
 	btn.text = "Wake up"
@@ -331,9 +245,108 @@ func _build() -> void:
 	gap.custom_minimum_size = Vector2(0, 8)
 	col.add_child(gap)
 	col.add_child(btn)
+	btn.grab_focus()
 	var tail := Control.new()
 	tail.custom_minimum_size = Vector2(0, 24)
 	col.add_child(tail)
+
+## Draw the snapshot in Pause without reopening the sleep flow or firing woke.
+func add_report(parent: VBoxContainer, report: Dictionary) -> void:
+	# today's shift
+	var c1 := _card(parent, "TODAY'S SHIFT")
+	var dia := _Diamond.new()
+	dia.wake = report["wake"]
+	dia.now = report["now"]
+	dia.f = sans_b
+	dia.custom_minimum_size = Vector2(COLUMN - 36, 170)
+	c1.add_child(dia)
+	var reason: String = report["reason"] if report["reason"] != "" else "A quiet day. Nothing moved."
+	_lab(c1, reason, serif_it, 19, INK, HORIZONTAL_ALIGNMENT_CENTER)
+	var deltas := HBoxContainer.new()
+	deltas.alignment = BoxContainer.ALIGNMENT_CENTER
+	deltas.add_theme_constant_override("separation", 22)
+	c1.add_child(deltas)
+	var dk := int(report["d_kind"])
+	var dr := int(report["d_rebel"])
+	if dk != 0:
+		_lab(deltas, "%s %+d" % ["Kind" if dk > 0 else "Cold", absi(dk)], sans_b, 13, KIND if dk > 0 else COLD)
+	if dr != 0:
+		_lab(deltas, "%s %+d" % ["Rebel" if dr > 0 else "Rule-keeper", absi(dr)], sans_b, 13, REBEL if dr > 0 else RULE)
+	if dk == 0 and dr == 0:
+		_lab(deltas, "no change", sans, 13, SUB)
+	# people
+	var c2 := _card(parent, "PEOPLE YOU SAW")
+	var ppl: Array = report["people"]
+	if ppl.is_empty():
+		_lab(c2, "Nobody stopped to talk today. Tomorrow's another bus.", sans, 14, SUB)
+	for p in ppl:
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 14)
+		c2.add_child(row)
+		var pa := _Avatar.new()
+		pa.letter = str(p["name"]).substr(0, 1)
+		pa.ring = Color("#2B2A33")
+		pa.fill = _person_col(str(p["name"]))
+		pa.custom_minimum_size = Vector2(58, 58)
+		row.add_child(pa)
+		var pv := VBoxContainer.new()
+		pv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		pv.add_theme_constant_override("separation", 0)
+		row.add_child(pv)
+		_lab(pv, str(p["name"]), sans_b, 18, INK)
+		_lab(pv, str(p["line"]), sans, 14, SUB)
+	# money + time (two columns)
+	var c3 := _card(parent, "")
+	var mt := HBoxContainer.new()
+	mt.add_theme_constant_override("separation", 18)
+	c3.add_child(mt)
+	var mv := VBoxContainer.new()
+	mv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	mv.custom_minimum_size.x = 160
+	mt.add_child(mv)
+	_lab(mv, "MONEY", sans_b, 12, SUB)
+	var mrow := HBoxContainer.new()
+	mrow.add_theme_constant_override("separation", 10)
+	mv.add_child(mrow)
+	_lab(mrow, "$%d" % int(report["money"]), sans_b, 28, INK)
+	_lab(mrow, "from $%d" % int(report["money_start"]), mono, 13, SUB)
+	var led: Array = report["ledger"]
+	if led.is_empty():
+		_lab(mv, "Nothing spent, nothing earned.", sans, 13, SUB)
+	for e in led:
+		var lr := HBoxContainer.new()
+		mv.add_child(lr)
+		var ll := _lab(lr, str(e["label"]), sans, 13, INK)
+		ll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var a := int(e["amount"])
+		_lab(lr, ("+$%d" % a) if a > 0 else (("-$%d" % -a) if a < 0 else "$0"), sans_b, 13, INK)
+	var tv := VBoxContainer.new()
+	tv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tv.custom_minimum_size.x = 190
+	mt.add_child(tv)
+	_lab(tv, "TIME", sans_b, 12, SUB)
+	_lab(tv, "%s - %s" % [report["wake_text"], report["turn_text"]], mono, 13, INK)
+	var bar := _Bar.new()
+	bar.slices = report["slices"]
+	bar.span = float(report["span"])
+	bar.custom_minimum_size = Vector2(190, 16)
+	tv.add_child(bar)
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 10)
+	tv.add_child(grid)
+	for k in Meters.TIME_KINDS:
+		var hb := HBoxContainer.new()
+		hb.add_theme_constant_override("separation", 5)
+		grid.add_child(hb)
+		var sw := ColorRect.new()
+		sw.color = TIME_COL[k]
+		sw.custom_minimum_size = Vector2(9, 9)
+		sw.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		hb.add_child(sw)
+		_lab(hb, "%s %s" % [k, hm(float(report["slices"][k]))], sans, 12, INK)
+	if str(report["dive_note"]) != "":
+		_lab(tv, str(report["dive_note"]), mono, 11, SUB)
 
 static func _person_col(n: String) -> Color:
 	var cols := [Color("#6F7F92"), Color("#8A6A4A"), Color("#4A6B62"), Color("#7A5A7A"), Color("#5A6E80"), Color("#9A7A3A")]

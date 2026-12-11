@@ -5,7 +5,7 @@ extends Node3D
 ## E/X interact · F/Y punch · Q/B skateboard on/off · G drop board · Ctrl/L3
 ## manual · C/R3 low street camera · V/D-pad up HarborNet route view ·
 ## M/D-pad down town map · T skip one hour · [ ] clock speed · F5 save ·
-## F9 load · F8 new game · F1 help.
+## F9 load · F8 new game · F1 help · Esc/Start pause.
 
 var world: WorldBuilder
 var clock: DayNight
@@ -57,7 +57,7 @@ static func setup_input() -> void:
 		"move_forward": [KEY_W], "move_back": [KEY_S], "move_left": [KEY_A], "move_right": [KEY_D],
 		"cam_left": [KEY_LEFT], "cam_right": [KEY_RIGHT], "cam_up": [KEY_UP], "cam_down": [KEY_DOWN],
 		"run": [KEY_SHIFT], "jump": [KEY_SPACE], "interact": [KEY_E], "punch": [KEY_F], "skip_hour": [KEY_T],
-		"slower": [KEY_BRACKETLEFT], "faster": [KEY_BRACKETRIGHT], "help": [KEY_F1],
+		"slower": [KEY_BRACKETLEFT], "faster": [KEY_BRACKETRIGHT], "help": [KEY_F1], "pause_game": [KEY_ESCAPE],
 		"save": [KEY_F5], "load": [KEY_F9], "new_game": [KEY_F8],
 		"board": [KEY_Q], "drop_board": [KEY_G], "manual": [KEY_CTRL], "low_cam": [KEY_C], "route_view": [KEY_V], "map": [KEY_M], "quality": [KEY_F2],
 		"planner": [KEY_J], "marker": [KEY_B],
@@ -87,7 +87,9 @@ var day_two: DayTwo             # v11: DAY TWO (day_two.gd)
 var day_summary: DaySummary     # v11: the night summary card (day_summary.gd)
 var cutscenes: CutscenePlayer   # v10: still-panel cutscenes (cutscene_player.gd)
 var arcade_host: ArcadeHost     # Dec 9: Cafe Row arcade cabinets (scripts/arcade/arcade_host.gd); made on first use
-var needs_hud: HudNeeds         # Phase 1: the four needs strip (needs.gd, hud_needs.gd)
+var needs_hud: HudNeeds         # Inside Pause / Today
+var home_base: HomeBase
+var _notice_chime: AudioStreamPlayer
 var player_build: NetBuildController   # Dec 10: Codet's Player Build Mode (addons/player_build) + LAN seam; K toggles
 var lan: LanMultiplayer         # Dec 10: LAN session (/root/LanSession) or null; only with -- --lan-host / --lan-join
 var touch: TouchControls        # Dec 10 mobile: on-screen touch controls (hidden + inert on desktop unless a touch / --touch-ui)
@@ -137,6 +139,13 @@ func _ready() -> void:
 	add_child(player)
 	player.global_position = Vector3(2, 0.1, -1.5)
 	player.route = route
+	player.skate_event.connect(_on_skate_event)
+	state.skills_improved.connect(_on_skills_improved)
+	_notice_chime = AudioStreamPlayer.new()
+	_notice_chime.bus = "SFX"
+	_notice_chime.stream = preload("res://audio/sfx/ui_notification.ogg")
+	_notice_chime.volume_db = -7.0
+	add_child(_notice_chime)
 	for r in NpcRoster.roster():
 		var n := TownNPC.new().setup(r["name"], r["schedule"], world.spots, r["look"], r["speed"])
 		n.overrides = r.get("overrides", [])
@@ -161,7 +170,7 @@ func _ready() -> void:
 	terminal.closed.connect(func(): player.frozen = false)
 	_build_hud()
 	HudClean.apply(self)     # looks pass: calmer HUD
-	needs_hud = HudNeeds.create(hud_clock.get_parent())   # Phase 1: compact needs strip, bottom-left
+	needs_hud = HudNeeds.new()
 	touch = TouchControls.new().setup(self)   # Dec 10 mobile: touch overlay (scripts/touch_controls.gd)
 	add_child(touch)
 	beats = Beats.new()
@@ -209,10 +218,14 @@ func _ready() -> void:
 	# K toggles it, so B stays the soft marker and the InputMap is untouched outside Build Mode (free_toggle off).
 	player_build = NetBuildController.new()
 	player_build.setup(self, player, player.camera, {"slot": "playtest", "toggle_key": KEY_K, "free_toggle": false})
+	player_build.piece_placed.connect(_on_piece_placed)
 	lan = LanMultiplayer.ensure(self)   # null (and no network at all) unless a LAN flag was given
 	traffic = Traffic.new()          # Dec 11: ambient AI traffic, after beats (it yields to the Harbor Transit buses)
 	add_child(traffic)
 	traffic.setup(self)
+	home_base = HomeBase.new()
+	add_child(home_base)
+	home_base.setup(self)
 	if automation != "":
 		GameState.pending = {}
 		call_deferred({"--shots": "_take_screenshots", "--smoke": "_smoke", "--tour": "_tour_start", "--shots2": "_take_screenshots_town", "--tour2": "_tour2_start", "--shots3": "_take_screenshots_compare", "--shots4": "_take_screenshots_v5", "--bench": "_bench", "--tour4": "_tour4_start", "--shots_art": "_take_screenshots_art", "--shots_chars": "_take_screenshots_chars", "--shots_posters": "_take_screenshots_posters", "--shots_photo": "_take_screenshots_photo", "--shots_gestures": "_take_screenshots_gestures", "--movie_faces": "_movie_faces", "--shots_v7": "_shots_v7", "--movie_v7": "_movie_v7", "--bench_close": "_bench_close", "--shots_theo": "_shots_theo", "--shots_interiors": "_shots_interiors", "--shots_campus": "_shots_campus", "--shots_rooms": "_shots_rooms", "--shots_dive": "_shots_dive", "--bench_campus": "_bench_campus", "--movie_v8": "_movie_v8", "--shots_v9_dive": "_shots_v9_dive", "--shots_v9_outskirts": "_shots_v9_outskirts", "--movie_v9": "_movie_v9", "--bench_v9": "_bench_v9", "--shots_v9_handoff": "_shots_v9_handoff", "--shots_v9_batch2": "_shots_v9_batch2", "--movie_v9b": "_movie_v9b", "--shots_v10": "_shots_v10", "--movie_v10": "_movie_v10", "--movie_v10_loco": "_movie_v10_loco", "--shots_v10_cutscene": "_shots_v10_cutscene", "--shots_looks": "_shots_looks", "--shots_day2": "_shots_day2"}[automation])
@@ -289,7 +302,37 @@ func say(who: String, line: String) -> void:
 func hint(text: String) -> void:
 	_hint_override = text
 
-## A short event line under the clock. Dec 10 (pacing P1-2): a new toast never wipes one that has been up for
+func _on_skate_event(kind: String, info: Dictionary) -> void:
+	MacroSkills.skate(state, clock.day, kind, info)
+
+func _on_piece_placed(_id: String, record: Dictionary) -> void:
+	if not player_build.applying and record.get("by", "") == "player":
+		MacroSkills.record(state, "build", clock.day)
+
+func _apply_skills() -> void:
+	player.manual_limit = 5.0 + 0.15 * MacroSkills.rank_of(state, "coordination")
+
+func _on_skills_improved(skills: Array) -> void:
+	_apply_skills()
+	var names := PackedStringArray()
+	for skill in skills:
+		names.append(str(skill).capitalize())
+	_notice_chime.play()
+	toast("Practice paid off  ·  " + " + ".join(names))
+
+func _log_notice(text: String) -> void:
+	var logbook: Array = state.flags.get("notice_log", [])
+	var day := int(state.flags.get("story_day", 0))
+	if day <= 0:
+		day = clock.day
+	if not logbook.is_empty() and logbook.back().text == text and int(logbook.back().day) == day:
+		return
+	logbook.append({"day": day, "time": clock.clock_text(), "text": text})
+	while logbook.size() > 24:
+		logbook.pop_front()
+	state.flags["notice_log"] = logbook
+
+## A short event line for the HUD. Dec 10 (pacing P1-2): a new toast never wipes one that has been up for
 ## less than TOAST_MIN_S; it waits in a small queue (duplicates dropped, oldest dropped past TOAST_QUEUE_MAX).
 ## Timing is frame-delta (sim) time only, so bridge replays stay identical.
 ## urgent = direct feedback to a key the player just pressed (e.g. [T]): shown at once, the queue keeps waiting.
@@ -297,6 +340,7 @@ func toast(text: String, urgent := false) -> void:
 	if text == "":
 		clear_toasts()
 		return
+	_log_notice(text)
 	if urgent:
 		_toast_q.erase(text)
 		_show_toast(text)
@@ -338,7 +382,8 @@ func fade_flash() -> void:
 	tw.tween_property(fade, "color:a", 0.0, 0.8)
 
 func save_game() -> void:
-	if state.save(clock, player.global_position, player.yaw):
+	var pos: Vector3 = HomeBase.EXIT if beats.mode == "home_visit" else player.global_position
+	if state.save(clock, pos, player.yaw):
 		toast("Game saved (F9 loads).")
 
 ## Dec 9 arcade: the cabinet host, created lazily so a run that never plays has no extra node.
@@ -386,11 +431,14 @@ func load_game() -> void:
 	beats.mode = ""
 	beats.apply_couch_state()
 	unpack.sync()
+	home_base.reset_after_load()
+	_apply_skills()
+	clear_toasts()
 	academy.sync_after_load()
 	day_one.sync_after_load()
 	day_two.sync_after_load()
 	amb.set_radio(state.flags["radio_on"])
-	toast("Loaded: Day %d, %s." % [clock.day, clock.clock_text()])
+	toast("Loaded  ·  " + HudClean.clock_line(self, ""))
 
 # ---------- HUD ----------
 func _build_hud() -> void:
@@ -399,7 +447,7 @@ func _build_hud() -> void:
 	hud_clock = _hud_label(c, Vector2(18, 12), 26, Color(0.2, 0.95, 1.0))
 	hud_info = _hud_label(c, Vector2(18, 46), 17, Color(1.0, 0.85, 0.3))
 	hud_help = _hud_label(c, Vector2(18, 72), 15, Color(0.95, 0.9, 1.0))
-	hud_help.text = "WASD/stick move · Shift run · Space jump / climb / ollie · click+mouse / arrows: camera · E talk/use · F punch\nQ skateboard on/off · G put board down · Ctrl manual · C low street cam · V HarborNet route view · M town map\nT +1 hour · [ ] clock speed · F2 graphics quality · P photo mode · R gestures · J day planner · B soft marker · F5 save · F9 load · F8 new game · F1 hide help · Esc free mouse"
+	hud_help.text = "WASD/stick move · Shift run · Space jump / climb / ollie · click+mouse / arrows: camera · E talk/use · F punch\nQ skateboard on/off · G put board down · Ctrl manual · C low street cam · V HarborNet route view · M town map\nT +1 hour · [ ] clock speed · F2 graphics quality · P photo mode · R gestures · J day planner · B soft marker · F5 save · F9 load · F8 new game · F1 hide help · Esc / Start pause"
 	hud_hint = _bottom(c, -64, 22, Color(1, 0.85, 0.3))
 	hud_talk = _bottom(c, -128, 22, Color(1, 1, 1))
 	hud_toast = _hud_label(c, Vector2(0, 0), 19, Color(0.6, 1.0, 0.7))
@@ -523,7 +571,7 @@ func _hud_label(c: CanvasLayer, pos: Vector2, size: int, col: Color) -> Label:
 	return l
 
 func _info_text() -> String:
-	var s := "$%d · Mara: %s (%d visits)" % [state.money, state.tier("Mara"), state.r("Mara")["visits"]]
+	var s := ""
 	if state.withdrawn("Mara", beats.abs_min()):
 		s += " · Mara is withdrawn today"
 	var m := clock.minute
@@ -532,7 +580,7 @@ func _info_text() -> String:
 		s += " · LAST BUS leaves 23:45 (in %d:%02d)" % [left / 60, left % 60]
 	elif beats.last_bus_gone(m) and m >= Beats.LAST_BUS:
 		s += " · last bus: gone"
-	return s
+	return s.trim_prefix(" · ")
 
 # ---------- frame ----------
 ## Agent bridge profiling: per-section microseconds in _process (off unless the bridge's profile action turns it on).
@@ -609,8 +657,7 @@ func _process(delta: float) -> void:
 	if prof_on: _t0 = _pt("animate_world", _t0)
 	hud_trick.text = player.trick_text if player.trick_timer > 0.0 else ""
 	hud_where.text = district_at(player.global_position) + ("  ·  on the board" if player.board_state == "ride" else "")
-	if academy:
-		hud_where.text += "\n" + academy.hud_text()
+
 	HudClean.tick(self, delta)     # looks pass: debug text behind F1, labels only when looked at
 	var tc: Array = town.refs.get("tide_clock", [])
 	for l in tc:
@@ -682,14 +729,14 @@ func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("slower"):
 		clock.min_per_sec = maxf(clock.min_per_sec / 2.0, 0.5)
 
-## Phase 1: needs decay on the game clock (needs.gd), heavy legs, the HUD strip, one nudge per low need per day.
+## Phase 1: needs decay on the game clock (needs.gd), heavy legs, one nudge per low need per day.
 func _needs_tick() -> void:
 	var fresh: Array = Needs.tick(state, clock)
+	if not fresh.is_empty():
+		_notice_chime.play()
 	for k in fresh:
 		toast(str(Needs.LOW_TIP[k]))
 	player.sprint_mul = Needs.sprint_mul(state)
-	if needs_hud:
-		needs_hud.set_values(state)
 
 func _animate_world(delta: float) -> void:
 	for d in world.spinners:
@@ -803,9 +850,6 @@ func _update_focus() -> void:
 		_focus = "board"
 		hud_hint.text = "[E] pick up your board"
 		return
-	if player.board_state == "carry" and p.distance_to(world.refs["pc"]) > 30.0 and fmod(Time.get_ticks_msec() / 1000.0, 20.0) < 3.0:
-		hud_hint.text = "[Q] drop the board and skate"
-		return
 	hud_hint.text = ""
 
 func _interact() -> void:
@@ -834,6 +878,7 @@ func _interact() -> void:
 		for w in town_npcs:
 			if w.npc_name == _focus.substr(5):
 				w.say_anim(2.5)
+				MacroSkills.record(state, "meet", clock.day, NpcMemory.id_of(w.npc_name))
 				if w.has_meta("agentic_id"):   # Dec 9: kit-built cast speak from their JSON pools + voice hook
 					say(w.npc_name, AgenticCast.talk_line(self, w))
 					Needs.social_from_talk(state, NpcMemory.met(state, w.npc_name))   # Phase 1

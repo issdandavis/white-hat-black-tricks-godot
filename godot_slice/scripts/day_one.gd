@@ -26,8 +26,8 @@ const FINDS := {
 const FIND_SHORT := {"latte": "Mara's latte bet", "gull": "gull stare-down", "lookout": "Cedar Ridge"}
 # Dec 10 pacing P1-4: the classes the "class" step accepts, in the order the HUD names them
 const DAY1_CLASSES := ["python", "workshop_demo", "comp"]
-# Dec 10 pacing P1-1: the NEW: control line shows on the card for this long (sim seconds) at the start of each step
-const TEACH_S := 20.0
+# Show each new task briefly. The planner can reopen the card at any time.
+const TEACH_S := 8.0
 const START_MIN := 7 * 60 + 30
 const BELL_MIN := 8 * 60 + 15
 const GOLDEN_MIN := 18 * 60 + 30
@@ -66,8 +66,9 @@ var _mara_waved := false
 var _last_bus_warned := false
 var _golden_said := false
 var log_events: Array = []
-var teach_t := 0.0     # pacing P1-1: seconds of NEW: line left on the card (HudClean.tick counts it down)
-var goal_cap := 2      # pacing P1-3: lines the goal label may show (HudClean.tick applies it)
+var teach_t := 0.0
+var goal_cap := 2
+var _last_goal := ""
 # HUD
 var panel: PanelContainer
 var l_title: Label
@@ -165,7 +166,7 @@ func _enter_step(i: int) -> void:
 func advance() -> void:
 	var i := step() + 1
 	if i < STEPS.size():
-		main.toast("✔ %s  ·  NEXT: %s  ·  NEW: %s" % [STEPS[i - 1]["title"], STEPS[i]["title"], STEPS[i]["teach"]])
+		main.toast("NEXT: %s" % STEPS[i]["title"])
 	_enter_step(i)
 
 func complete() -> void:
@@ -174,7 +175,8 @@ func complete() -> void:
 	guide.visible = false
 	beacon.visible = false
 	log_events.append(["done", finds().size()])
-	main.toast("FIRST DAY ✔  ·  %d credit%s · %d/3 first-day finds · one couch with a backstory. Day two starts at 07:00." % [main.academy.credits(), "" if main.academy.credits() == 1 else "s", finds().size()])
+	set_planner(false)
+	main.toast("First day done. Day two starts at 07:00.")
 
 ## Beats calls this when Jules sleeps (before the save).
 func on_slept() -> void:
@@ -184,6 +186,8 @@ func on_slept() -> void:
 		begin()
 
 func sync_after_load() -> void:
+	set_planner(false)
+	_last_goal = ""
 	guide.visible = active() and step_id() == "tour"
 	if guide.visible:
 		_place_guide(TOUR_PTS[_g_idx])
@@ -244,6 +248,7 @@ func settle_latte() -> void:
 		Meters.money(state, "First latte of term", -4)
 		main.say("MARA", "First latte of term. That's practically a tradition. It is now, anyway.")
 	Meters.saw(state, "Mara", "Cafe counter. The latte bet, settled.")
+	MacroSkills.record(state, "meet", clock.day, "mara")
 	NpcMemory.tag(state, "Mara", "latte_bet")
 	Needs.apply(state, {"energy": 8.0, "hunger": 4.0})     # Phase 1: a latte is a latte
 	_find("latte")
@@ -256,7 +261,7 @@ func _find(id: String) -> void:
 	var lines := {"latte": "FIRST-DAY FIND: the latte bet is settled. Mara remembers. Mara always remembers.",
 		"gull": "FIRST-DAY FIND: staring contest with a gull. You lost, with dignity. It now considers you a rival.",
 		"lookout": "FIRST-DAY FIND: Cedar Ridge. From out here the whole town fits behind your thumb."}
-	main.toast("%s  (%d/3)" % [lines[id], finds().size()])
+	main.toast(lines[id])
 	main.amb.play("res://audio/ui_blip.wav")
 
 # ------------------------------------------------------------------ per-frame
@@ -299,7 +304,7 @@ func tick(delta: float) -> void:
 				_last_bus_warned = true
 				main.toast("The 23:45 left without you. Harbor End's a walking town. Your bed's over the laundromat (no penalty, just sore feet).")
 	_update_beacon()
-	_update_hud(delta)
+	_update_hud()
 
 func _keys() -> void:
 	if main.photo and main.photo.active:
@@ -317,7 +322,9 @@ func set_planner(on: bool, secs := 0.0) -> void:
 
 func set_marker(on: bool) -> void:
 	marker_on = on
-	main.toast("Soft marker %s ([B]). Signposts and landmarks still point the way." % ("ON" if on else "OFF"))
+	if on:
+		teach_t = TEACH_S
+	main.toast("Marker on." if on else "Marker off.")
 
 func _any_class_done() -> bool:
 	for c in Academy.CLASSES:
@@ -407,7 +414,7 @@ func _bell() -> void:
 	main.place_npcs()
 	if ResourceLoader.exists("res://audio/sfx/lab/lab_check_pass_soft.ogg"):
 		main.amb.play("res://audio/sfx/lab/lab_check_pass_soft.ogg")
-	main.toast("BELL · The clock is ON now (top left). Intro to Python at 08:30, Computer Lab, right behind Ione.")
+	main.toast("BELL · Intro to Python at 08:30. Check the planner for the time.")
 	log_events.append(["bell", clock.minute])
 	guide.visible = false
 	advance()
@@ -698,11 +705,7 @@ func hud_lines() -> Array:
 		goal += "\n" + "\n".join(fl)
 	return ["FIRST DAY %d/%d · %s" % [step() + 1, STEPS.size(), s["title"]], goal, "NEW: " + s["teach"]]
 
-func _update_hud(delta: float) -> void:
-	if _planner_t > 0.0:
-		_planner_t -= delta
-		if _planner_t <= 0.0:
-			planner_open = false
+func _update_hud() -> void:
 	panel.visible = not main.beats.busy() or main.academy.in_class == ""
 	if demo_hidden or main.dive.active != "" or (main.photo and main.photo.active) or main.automation in ["--tour", "--tour2", "--tour4"]:
 		panel.visible = false
@@ -719,14 +722,39 @@ func _update_hud(delta: float) -> void:
 		goal_cap = 4
 	l_teach.text = hl[2]
 	l_way.text = way_text()
+
+## HudClean calls this after both days have written to the same card. The goal can
+## change within a step, such as when Bram opens the floor at 17:00 on Day Two.
+func present_objective(delta: float, debug: bool) -> void:
+	if not panel.visible:
+		return
+	if _last_goal != l_goal.text:
+		_last_goal = l_goal.text
+		teach_t = TEACH_S
+	if _planner_t > 0.0:
+		_planner_t = maxf(0.0, _planner_t - delta)
+		if _planner_t <= 0.0:
+			planner_open = false
+	teach_t = maxf(0.0, teach_t - delta)
+	panel.visible = debug or planner_open or teach_t > 0.0
+	l_goal.max_lines_visible = -1 if planner_open else goal_cap
+	l_teach.visible = panel.visible and l_teach.text != ""
+	l_way.visible = panel.visible and (debug or marker_on)
 	l_plan.visible = planner_open
-	if planner_open:
-		var lines := ["DAY PLANNER"]
-		for i in STEPS.size():
-			lines.append(("✔ " if i < step() else ("▶ " if i == step() else "   ")) + STEPS[i]["title"])
+	if not planner_open:
+		return
+	var lines := ["DAY PLANNER · " + clock.clock_text()]
+	var first_day := active()
+	var steps: Array = STEPS if first_day else DayTwo.STEPS
+	var current: int = step() if first_day else main.day_two.step()
+	for i in steps.size():
+		lines.append(("✔ " if i < current else ("▶ " if i == current else "   ")) + steps[i]["title"])
+	if first_day:
 		lines.append("Classes: 08:30 Python (Annex B) · 14:00 Workshop demo (Lecture Hall) · 16:00 Composition (Library)")
 		if step_id() == "roam" or step_id() == "home":
 			for k in FINDS:
 				lines.append(("✔ " if k in finds() else "○ ") + FINDS[k])
-		lines.append("Last bus 23:45 · quiet hours 23:00 · sleep saves")
-		l_plan.text = "\n".join(lines)
+	else:
+		lines.append("10:00 MATH 98 · 14:00 Workshop · 16:00 Composition · 17:00 Lampwell opens")
+	lines.append("Last bus 23:45 · quiet hours 23:00 · sleep saves")
+	l_plan.text = "\n".join(lines)

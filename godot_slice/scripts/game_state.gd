@@ -3,11 +3,19 @@ extends RefCounted
 ## Everything that should survive a save: clock, where Jules is, story flags,
 ## relationships (doc: Scripted -> Familiar tiers), money, the essay draft.
 
+signal skills_improved(skills: Array)
+
 const SAVE_PATH := "user://savegame.json"
 static var save_path := SAVE_PATH   # agent bridge: per-port saves (user://agent_saves/)
 static var pending := {}      # hand-off between scenes (e.g. {"post_intro": true})
 
 var flags := {
+	"macro_skills": {},
+	"class_scores": {},
+	"credits": 0, "credit_keys": [], "classes_done": [], "studied_day": 0,
+	"counselor_visits": 0, "dives": 0, "dive_best": {},
+	"home_visits": {}, "last_summary": {},
+	"notice_log": [],
 	"couch_choice": "",        # "" (not decided yet) | "wrestle" | "sit"
 	"latte_bet": "",           # "mara_owes" | "jules_owes" | "settled"
 	"railing": "",             # "" | "punch_up" | "walk_away" | "pile_on"
@@ -77,6 +85,7 @@ func qualify(npc: String, kind: String, shift_key: String) -> bool:
 	d["last_shift"] = shift_key
 	d["visits"] += 1
 	d["rapport"] += 1
+	MacroSkills.record(self, "meet", int(shift_key.get_slice(":", 0)), NpcMemory.id_of(npc))
 	return true
 
 func tier(npc: String) -> String:
@@ -113,8 +122,10 @@ func load_save() -> Dictionary:
 	if not has_save():
 		return {}
 	var d = JSON.parse_string(FileAccess.get_file_as_string(save_path))
-	if typeof(d) != TYPE_DICTIONARY:
+	if not d is Dictionary or not d.get("flags", {}) is Dictionary:
 		return {}
+	# Fresh defaults keep progress from a newer run out of a legacy save.
+	flags = GameState.new().flags
 	for k in d.get("flags", {}):
 		flags[k] = d["flags"][k]
 	money = int(d.get("money", 20))

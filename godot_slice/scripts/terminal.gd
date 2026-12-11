@@ -245,7 +245,7 @@ func _workshop() -> void:
 	editor_box.visible = true
 	editor_label.text = "essay_draft.txt  —  workshop 10:00-11:00 · clock is FIXED, take your time · type `done`"
 	var e: String = host.state.essay
-	editor.text = e if e != "" else "Should Harbor State cut the last bus?\n\nMy claim:\n\nMy evidence (who did the count leave out? how do I know?):\n\n"
+	editor.text = e if e != "" else Beats.ESSAY_PROMPT
 	_println("[color=#ff4fd8]Summer Writing Workshop[/color] is live. Prompt: [i]Should Harbor State cut the last bus?[/i]")
 	_println("Fixed-clock rule: the workshop ends at 11:00 no matter how long you sit here. Lunch is safe.")
 
@@ -338,8 +338,8 @@ func _on_bridge(tag: String, ok: bool, data: Dictionary) -> void:
 				_println("[color=#ff4fd8]★ NEW ARTIFACT ACQUIRED ★[/color]  [b]Hermes' Ledger[/b]  [color=#888](a.k.a. harbornet_transit_log_parser)[/color]")
 				_println("[color=#ff4fd8]TOOL UNLOCKED: harbornet_transit_log_parser[/color]  (type transit)")
 				_sfx("lab_artifact_acquired", -2.0)
-				if host and host.academy:
-					host.academy.award(2, "Intro to Python lab (green suite)", "python_lab")
+				if host and host.academy and host.academy.award(2, "Intro to Python lab (green suite)", "python_lab"):
+					MacroSkills.record(host.state, "python_lab", host.clock.day)
 			else:
 				_sfx("lab_fail_funny", -5.0)
 				if hints_used < HINTS.size():

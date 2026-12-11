@@ -27,7 +27,7 @@ const DEFAULTS := {
 	"route_view": [{"key": "V"}, {"pad": "DUP"}], "map": [{"key": "M"}, {"pad": "DDOWN"}],
 	# clock / system / debug
 	"skip_hour": [{"key": "T"}, {"pad": "LB"}], "slower": [{"key": "BracketLeft"}], "faster": [{"key": "BracketRight"}],
-	"help": [{"key": "F1"}, {"pad": "START"}], "quality": [{"key": "F2"}],
+	"help": [{"key": "F1"}], "pause_game": [{"key": "Escape"}, {"pad": "START"}], "quality": [{"key": "F2"}],
 	"save": [{"key": "F5"}, {"pad": "BACK"}], "load": [{"key": "F9"}], "new_game": [{"key": "F8"}],
 	"planner": [{"key": "J"}], "marker": [{"key": "B"}],
 	# Lampwell Threshold sword (was raw keys + mouse buttons in dive_melee.gd: no pad, no rebinding)

@@ -177,7 +177,7 @@ func _wrestle_tick(delta: float) -> void:
 		player.model.carry = false
 		state.flags["couch_choice"] = "wrestle"
 		state.flags["latte_bet"] = "mara_owes"
-		state.flags["athletic"] = int(state.flags["athletic"]) + 1
+		MacroSkills.record(state, "couch", clock.day)
 		jam.rotation_degrees = Vector3(0, 90, 9)
 		main.fade_flash()
 		apply_couch_state()
@@ -186,7 +186,6 @@ func _wrestle_tick(delta: float) -> void:
 		main.npc("Mara").release()
 		main.npc("Theo* (3A)").release()
 		main.say("MARA", "It's IN. ...Fine. I owe you a latte. Shift's calling!")
-		main.toast("HERCULES' 13th LABOR: THE COUCH. Wrestled upstairs. Athletic habit +1. Mara owes you a latte.")
 		amb.play("res://audio/sfx/moving_day/couch_labor_sting.ogg", -4.0)
 
 func _hang_landing_tick(delta: float) -> void:
@@ -383,7 +382,7 @@ func _resolve_railing(i: int) -> void:
 			state.flags["free_drink"] = true
 			state.r("Mara")["rapport"] += 1
 			main.say("PIP* (first-year)", "You got it down! Thank you. I owe you one.")
-			main.toast("Punch-up: you stood up to the senior. First-years +1 · Seniors -1 · Mara saw it (next drink's free)." + (" He yielded like a knight: Mara +1 more." if _yielded else ""))
+			main.toast("Mara saw you stick up for Pip. Your next drink’s free.")
 			amb.play("res://audio/sfx/fight/pigeons_scatter.ogg", -4.0)
 		1:
 			state.flags["railing"] = "walk_away"
@@ -396,7 +395,7 @@ func _resolve_railing(i: int) -> void:
 			state.r("Mara")["boundary_until"] = abs_min() + 1440.0
 			state.r("Mara")["rapport"] -= 2
 			main.say("TANNER* (senior)", "Ha! You're alright, new kid.")
-			main.toast("You piled on. Seniors +1 · First-years -1 · Mara saw it through the window (she's done with you for a day).")
+			main.toast("Mara saw you pile on. She won't talk to you for a day.")
 	_railing_leave_t = 4.0
 
 # ---------------- the bus ----------------
@@ -620,7 +619,7 @@ func _open_counter() -> void:
 	else:
 		opts.append("Just chat")
 	var greet := "Jules! The usual?" if fam else "What can I get you?"
-	_ask("counter", "MARA: \"%s\"   ·   you have $%d   ·   Mara: %s" % [greet, state.money, state.tier("Mara")], opts)
+	_ask("counter", "MARA: \"%s\"" % greet, opts)
 
 func _counter_choice(i: int) -> void:
 	var r := state.r("Mara")
@@ -781,7 +780,6 @@ func _hangout_choice(i: int) -> void:
 
 func _hangout_counted(kind: String) -> void:
 	if state.qualify("Mara", kind, shift_key("Mara")):
-		main.toast("Mara: +1 rapport (once per shift)")
 		Needs.apply(state, {"fun": 8.0, "social": 5.0})     # Phase 1: hanging out is Fun + Social
 	else:
 		Needs.apply(state, {"fun": 2.0})
@@ -805,6 +803,8 @@ func _judge_choice(i: int) -> void:
 	_hangout_counted("gesture")
 
 # ---------------- fixed-clock workshop (called from the PC terminal) ----------------
+const ESSAY_PROMPT := "Should Harbor State cut the last bus?\n\nMy claim:\n\nMy evidence (who did the count leave out? how do I know?):\n\n"
+
 func workshop_start() -> String:
 	var m := clock.minute
 	if int(state.flags["workshop_day"]) == clock.day:
@@ -819,11 +819,15 @@ func workshop_start() -> String:
 	return ""
 
 func workshop_done(text: String) -> String:
+	var changed := text.strip_edges() != state.essay.strip_edges()
 	state.essay = text
 	state.flags["workshops"] = int(state.flags["workshops"]) + 1
 	state.flags["workshop_day"] = clock.day
 	if main.academy:
-		main.academy.award(1, "Summer Writing Workshop", "workshop:%d" % clock.day)
+		var credited: bool = main.academy.award(1, "Summer Writing Workshop", "workshop:%d" % clock.day)
+		# Closing the editor submits the draft too. Only practice written by the player counts.
+		if credited and changed and not text.strip_edges().is_empty() and text.strip_edges() != ESSAY_PROMPT.strip_edges():
+			MacroSkills.record(state, "workshop", clock.day)
 	clock.paused = false
 	clock.minute = 11 * 60
 	clock.apply()
@@ -879,6 +883,8 @@ func _on_choice(i: int) -> void:
 	player.frozen = false
 	amb.play("res://audio/ui_blip.wav")
 	match _menu_kind:
+		"home_visit":
+			main.home_base.choose(i)
 		"day_two":
 			main.day_two.on_choice(i)
 		"couch":
@@ -939,6 +945,10 @@ func focus() -> Array:
 		var hf: Array = main.hearing.focus(p)
 		if not hf.is_empty():
 			return hf
+	if main.home_base:
+		var home: Array = main.home_base.focus(p)
+		if not home.is_empty():
+			return home
 	var run := dwelling_run(m)
 	if run >= 0 and p.distance_to(Vector3(-11.5, 0, -0.5)) < 3.2:
 		return ["bus", "[E] ride the %s" % ("LAST BUS (leaves 23:45)" if run == LAST_BUS else "bus around the Harbor loop")]
@@ -978,6 +988,8 @@ func interact(key: String) -> void:
 		main.inspect.interact(key)
 		return
 	match key:
+		"home_visit":
+			main.home_base.invite()
 		"bus":
 			_start_ride(dwelling_run(clock.minute))
 		"stop":
@@ -1036,6 +1048,8 @@ func tick(delta: float) -> void:
 				main.toast("The last bus just left. It's gone until 06:10.")
 	_railing_tick(delta)
 	match mode:
+		"home_visit":
+			main.home_base.tick_visit(delta)
 		"wrestle":
 			_wrestle_tick(delta)
 		"hang_landing":

@@ -452,6 +452,7 @@ func place_held() -> void:
 	_sfx("res://audio/sfx/unpack/place_%d.ogg" % randi_range(1, 2), -3.0)
 	_refresh_boxes()
 	if all_done():
+		MacroSkills.record(state, "unpack", main.clock.day)
 		state.flags["moved_in"] = true
 		main.toast("%s  ·  All unpacked. Jules has moved in. (Nothing was timed.)" % d[4])
 	else:

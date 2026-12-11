@@ -59,8 +59,8 @@ var _btn_t := {}              # button id -> seconds held
 var _stripped := {}           # action -> [InputEvent] mouse events lifted while touch is on
 var _flash := {}              # button id -> pressed flash time
 var paint: Control
-var menu_root: Control
-var menu_mode_btn: Button
+var menu_root: PauseMenu
+var _previous_mouse := Input.MOUSE_MODE_VISIBLE
 var _font: Font
 
 static func is_active() -> bool:
@@ -81,7 +81,9 @@ func setup(m: Node) -> TouchControls:
 	paint.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	paint.draw.connect(_paint)
 	add_child(paint)
-	_build_menu()
+	menu_root = PauseMenu.new()
+	add_child(menu_root)
+	menu_root.setup(self)
 	visible = false
 	return self
 
@@ -111,8 +113,7 @@ func set_mode(mode: String) -> void:
 	InputConfig.touch_mode = mode
 	InputConfig.save_settings()
 	_refresh_active()
-	if menu_mode_btn:
-		menu_mode_btn.text = "Touch controls: %s" % mode.capitalize()
+
 
 func cycle_mode() -> void:
 	set_mode(MODES[(MODES.find(InputConfig.touch_mode) + 1) % MODES.size()])
@@ -252,7 +253,7 @@ func _layout() -> void:
 	buttons.clear()
 	var C := Vector2(W - inset.x, H - inset.y)       # bottom-right corner (inside safe area)
 	var L := Vector2(inset.x, H - inset.y)            # bottom-left
-	stick_rest = L + Vector2(STICK_R + 36, -STICK_R - 92)   # clear of the needs strip (bottom-left)
+	stick_rest = L + Vector2(STICK_R + 36, -STICK_R - 92)
 	if stick_index < 0:
 		stick_center = stick_rest
 	var gold := Color(1.0, 0.8, 0.3)
@@ -268,7 +269,10 @@ func _layout() -> void:
 			buttons.append(_btn("interact", interact_label(), "interact", C + Vector2(-205, -70), 50, "hold", gold))
 			buttons.append(_btn("jump", "Jump", "jump", C + Vector2(-78, -86), 54, "hold", teal, "ollie"))
 			buttons.append(_btn("board", "Board", "board", C + Vector2(-92, -222), 42, "hold", lime))
-			buttons.append(_btn("punch", "Punch", "punch", C + Vector2(-212, -196), 36, "hold", rose))
+			if main.player.board_state == "ride":
+				buttons.append(_btn("manual", "Manual", "manual", C + Vector2(-212, -196), 42, "hold", teal))
+			else:
+				buttons.append(_btn("punch", "Punch", "punch", C + Vector2(-212, -196), 36, "hold", rose))
 			buttons.append(_btn("sprint", "Sprint", "", stick_rest + Vector2(STICK_R + 70, -STICK_R + 6), 38, "toggle", lime))
 		"dive":
 			buttons.append(_btn("attack", "Attack", "dive_attack", C + Vector2(-84, -92), 60, "hold", gold, "hold = heavy"))
@@ -316,6 +320,21 @@ func button(id: String) -> Dictionary:
 
 # ------------------------------------------------------------------ input
 func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("pause_game"):
+		if menu_open:
+			close_menu()
+		elif _context() in ["town", "dive", "sim"] and not get_tree().paused \
+				and not (main.photo and main.photo.active) and not (main.wheel and main.wheel.is_open) \
+				and not (main.player_build and main.player_build.active):
+			open_menu()
+		else:
+			return  # The terminal, photo mode, choices and cabinets own their exit keys.
+		get_viewport().set_input_as_handled()
+		return
+	if menu_open and event is InputEventKey and event.keycode == KEY_P:
+		# PhotoMode runs while paused. Keep its shortcut out of this modal.
+		get_viewport().set_input_as_handled()
+		return
 	if not (event is InputEventScreenTouch or event is InputEventScreenDrag):
 		return
 	if not seen_touch:
@@ -494,85 +513,26 @@ func _switch(c: String) -> void:
 
 # ------------------------------------------------------------------ menu
 func open_menu() -> void:
+	if menu_open or get_tree().paused:
+		return
 	release_all()
+	_previous_mouse = Input.mouse_mode
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	menu_open = true
-	menu_root.visible = true
 	visible = true
-	if menu_mode_btn:
-		menu_mode_btn.text = "Touch controls: %s" % InputConfig.touch_mode.capitalize()
 	get_tree().paused = true
+	menu_root.open()
 	paint.queue_redraw()
 
 func close_menu() -> void:
+	if not menu_open:
+		return
 	menu_open = false
-	menu_root.visible = false
+	menu_root.hide()
 	get_tree().paused = false
+	if not active:
+		Input.mouse_mode = _previous_mouse
 	_show_chip_or_hide()
-
-func _build_menu() -> void:
-	menu_root = Control.new()
-	menu_root.set_anchors_preset(Control.PRESET_FULL_RECT)
-	menu_root.mouse_filter = Control.MOUSE_FILTER_STOP
-	menu_root.visible = false
-	add_child(menu_root)
-	var dim := ColorRect.new()
-	dim.color = Color(0.02, 0.02, 0.05, 0.6)
-	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
-	menu_root.add_child(dim)
-	var panel := PanelContainer.new()
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.06, 0.07, 0.12, 0.94)
-	sb.border_color = Color(0.35, 0.9, 1.0, 0.9)
-	sb.set_border_width_all(2)
-	sb.set_corner_radius_all(18)
-	sb.set_content_margin_all(22)
-	panel.add_theme_stylebox_override("panel", sb)
-	panel.position = Vector2(W * 0.5 - 230, 70)
-	panel.custom_minimum_size = Vector2(460, 0)
-	menu_root.add_child(panel)
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 10)
-	panel.add_child(v)
-	var title := Label.new()
-	title.text = "Paused"
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_font_size_override("font_size", 28)
-	title.add_theme_color_override("font_color", Color(1.0, 0.85, 0.35))
-	v.add_child(title)
-	_menu_btn(v, "Resume", close_menu)
-	menu_mode_btn = _menu_btn(v, "Touch controls: Auto", cycle_mode)
-	_menu_btn(v, "Town map", func(): main.map_layer.visible = not main.map_layer.visible; close_menu())
-	_menu_btn(v, "Help + debug lines", func(): HudClean.toggle_debug(main); close_menu())
-	if OS.has_feature("web") or OS.has_feature("mobile"):
-		_menu_btn(v, "Full screen on / off", func():
-			var fs := DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
-			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if fs else DisplayServer.WINDOW_MODE_FULLSCREEN))
-	_menu_btn(v, "Graphics quality", func(): main.toast("Graphics: %s" % main.clock.cycle_quality()))
-	if main.get("traffic") != null:
-		_menu_btn(v, "Traffic density", func(): main.toast("Traffic: %s" % main.traffic.cycle_density()))
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 10)
-	v.add_child(row)
-	var s := _menu_btn(row, "Save", func(): main.save_game(); close_menu())
-	s.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var l := _menu_btn(row, "Load", func(): close_menu(); main.load_game())
-	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-
-func _menu_btn(parent: Control, text: String, cb: Callable) -> Button:
-	var b := Button.new()
-	b.text = text
-	b.custom_minimum_size = Vector2(0, 62)
-	b.add_theme_font_size_override("font_size", 24)
-	for st in ["normal", "hover", "pressed", "focus"]:
-		var f := StyleBoxFlat.new()
-		f.bg_color = Color(0.12, 0.16, 0.26, 0.95) if st != "pressed" else Color(0.35, 0.9, 1.0, 0.9)
-		f.border_color = Color(0.35, 0.9, 1.0, 0.55 if st == "normal" else 0.95)
-		f.set_border_width_all(2)
-		f.set_corner_radius_all(14)
-		b.add_theme_stylebox_override(st, f)
-	b.pressed.connect(cb)
-	parent.add_child(b)
-	return b
 
 # ------------------------------------------------------------------ drawing
 func _chip_pos() -> Vector2:

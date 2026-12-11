@@ -187,8 +187,8 @@ func react(g: String) -> String:
 		m.mood = 1.0
 		m.play_gesture("Thumbs Up" if g != "Heroic Salute" else "Heroic Salute")
 		main.amb.play("res://audio/sfx/gestures/reaction_delighted.ogg", -4.0)
-		if main.state.qualify(nm, "gesture", main.beats.shift_key(nm)):
-			main.toast("%s liked that  (+1 rapport, once per shift)" % nm.replace("*", ""))
+		# The reply, gesture and sound already communicate the reaction.
+		main.state.qualify(nm, "gesture", main.beats.shift_key(nm))
 	elif disliked:
 		m.mood = -0.8
 		m.play_gesture("Shrug")

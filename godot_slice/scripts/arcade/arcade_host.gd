@@ -119,6 +119,9 @@ func _physics_process(_d: float) -> void:
 func _finish() -> Dictionary:
 	var r := session.stop()
 	var best := record(main.state, r)
+	# Walking away still saves the high score. Only a completed, scoring round trains timing.
+	if r.get("done", false) and int(r["score"]) > 0:
+		MacroSkills.record(main.state, "arcade", main.clock.day, session.cabinet)
 	main.toast("%s: %d · tier %s%s" % [str(session.manifest.get("title", session.cabinet)), int(r["score"]), str(r["tier"]), "  ·  NEW HIGH SCORE" if best else ""])
 	return r
 

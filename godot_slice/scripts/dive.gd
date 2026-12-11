@@ -109,7 +109,7 @@ func open_menu() -> void:
 		var why := lampwell_gate()
 		opts.append("Aethermoor · Floor 1: Lampwell Threshold (Bram's supervised floor)  " + ("(✔ supervised)" if why == "" else "(locked: %s)" % why))
 		_menu_ids.append("lampwell")
-	opts.append("Pixel Arcade: Neon Joust · 90 s  " + ("(CADET ✔)" if tier >= 1 else "(locked: CADET needs %d credits, you have %d)" % [ac.CADET_AT, ac.credits()]))
+	opts.append("Pixel Arcade: Neon Joust · 90 s  " + ("(CADET ✔)" if tier >= 1 else "(locked: CADET needs %d credits)" % ac.CADET_AT))
 	_menu_ids.append("arcade")
 	opts.append("Aethermoor · full Dive · 120 s  " + ("(FULL DIVER ✔)" if tier >= 2 else "(locked: FULL DIVER needs %d credits)" % ac.FULL_AT))
 	_menu_ids.append("aethermoor")
@@ -119,7 +119,7 @@ func open_menu() -> void:
 	_menu_ids.append("spirewater")
 	opts.append("Not now")
 	_menu_ids.append("")
-	ac._ask("dive", "RIG · Dive license: %s · %d credits" % [ac.license_name(), ac.credits()], opts)
+	ac._ask("dive", "RIG · Dive license: %s" % ac.license_name(), opts)
 
 ## "" when Lampwell Threshold may start: Day 2+, >= 1 credit, and the morning class today.
 const LW_OPEN_MIN := 17 * 60       # the evening Dive: Bram runs the supervised floor after 5 PM
@@ -135,7 +135,7 @@ func lampwell_gate(check_time := true) -> String:
 	if check_time and main.clock.minute < LW_OPEN_MIN:
 		return "Bram's floor opens at 5:00 PM"
 	if check_time and Needs.get_need(main.state, "energy") < float(Needs.LOW["energy"]):   # a wait (eat / sleep), not a lock for the day
-		return "needs Energy 20 (eat something that didn't come from a headset, or sleep)"
+		return "needs Energy (eat something that didn't come from a headset, or sleep)"
 	return ""
 
 func on_choice(i: int) -> void:
@@ -151,7 +151,7 @@ func on_choice(i: int) -> void:
 				start_lampwell()
 				var nv := Needs.values(main.state)
 				if nv["hunger"] < 30.0 or nv["social"] < 20.0:   # core_loop.md: warn only
-					main.toast("Bram: \"You look hollow. Floor's still yours, but eat something after.\" (Dive Focus %d)" % int(round(Needs.focus(main.state))))
+					main.toast("Bram: \"You look hollow. Floor's still yours, but eat something after.\"")
 			elif why.begins_with("needs Energy"):
 				log_events.append(["gate", "lampwell", why])
 				main.amb.play("res://audio/sfx/lab/lab_check_fail_soft.ogg")
@@ -232,6 +232,8 @@ func request_lampwell_exit() -> void:
 func _finish_lampwell(reason: String) -> void:
 	var st: GameState = main.state
 	var cleared: bool = melee.cleared
+	if cleared:
+		MacroSkills.record(st, "dive_clear", main.clock.day, "lampwell")
 	log_events.append(["end", "lampwell", melee.stats["defeated"], reason, 0])
 	log_events.append(["result", "lampwell", int(cleared), melee.stats["hits"], ""])
 	st.flags["dives"] = int(st.flags.get("dives", 0)) + 1
@@ -263,7 +265,7 @@ func _finish_lampwell(reason: String) -> void:
 	st.flags["last_dive"] = {"world": "lampwell", "cleared": cleared, "party": melee.party(), "minutes": 45}
 	if not main.automation_on():
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	main.toast("Logged out of Lampwell Threshold · %s · %d defeated · %d parries · %d flicker-outs · -30 energy (+45 min)." % ["CLEARED" if cleared else reason, melee.stats["defeated"], melee.stats["parries"], melee.flickers])
+	main.toast("Lampwell Threshold · %s · %d defeated · %d parries · %d flicker-outs" % ["CLEARED" if cleared else reason, melee.stats["defeated"], melee.stats["parries"], melee.flickers])
 	main.say("BRAM", "Supervised floor, logged. %s Nothing else unlocks, before you ask. Drink water." % ("Clean clear." if cleared else "You'll get it next time."))
 	main.academy.refresh_dive_board()
 
@@ -276,7 +278,6 @@ func _gate_line(need: int, tier_name: String, world_name: String) -> void:
 	]
 	var l: String = lines[main.clock.day % 2]
 	main.say("BRAM", l % [world_name, tier_name, need, "" if need == 1 else "s"])
-	main.toast("%s locked · %d more credit%s (classes, workshop, Python lab, hearing). Try 'license' on CampusOS." % [world_name, need, "" if need == 1 else "s"])
 
 # ------------------------------------------------------------------ arenas
 func _arena_origin(id: String) -> Vector3:
@@ -537,6 +538,9 @@ func log_out(reason := "log out") -> void:
 		return
 	var id := active
 	var ac = main.academy
+	# Timed practice only counts after a full round with at least one successful tag.
+	if reason == "time" and score > 0 and hearts > 0:
+		MacroSkills.record(main.state, "dive_clear", main.clock.day, id)
 	log_events.append(["end", id, score, reason, points])
 	main.state.flags["dives"] = int(main.state.flags.get("dives", 0)) + 1
 	var best: Dictionary = main.state.flags.get("dive_best", {})
@@ -570,7 +574,7 @@ func log_out(reason := "log out") -> void:
 				grade = " · grade " + str(g[1])
 				break
 	log_events.append(["result", id, points, acc, grade])
-	main.toast("Logged out of %s · %s · %d tags · %d pts · %d%% on target%s.%s (+15 min)" % [WORLDS[id]["title"], reason, score, points, acc, grade, tail])
+	main.toast("%s · %d tags · %d pts · %d%% on target%s.%s" % [WORLDS[id]["title"], score, points, acc, grade, tail])
 	main.say("BRAM", ["Welcome back. Pupils look fine. Mostly pupil-shaped.", "Back already? Drink some water. Real water. Not sim water.", "Nice run. Rig %d says hi. Rig %d is shy." % [(score % 4) + 1, ((score + 1) % 4) + 1]][score % 3])
 	ac.refresh_dive_board()
 

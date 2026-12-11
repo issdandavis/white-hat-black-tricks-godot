@@ -107,7 +107,7 @@ static func run(main: Node, e: Array[String]) -> void:
 	chk.call(typeof(o.get("needs")) == TYPE_DICTIONARY and o["needs"].has("hunger") and o["needs"].has("low") and o["needs"].has("dive_focus"), "obs.needs")
 	chk.call(typeof(o.get("npc_memory")) == TYPE_DICTIONARY and o["npc_memory"].has("wren") and int(o["npc_memory"]["wren"]["talks"]) == 1, "obs.npc_memory")
 	chk.call(not AgentObs.find(main, "need:noodles").is_empty(), "stations in the bridge catalog")
-	chk.call(main.needs_hud != null and main.needs_hud.is_inside_tree(), "needs HUD strip")
+	chk.call(main.needs_hud != null and main.touch.menu_root.is_ancestor_of(main.needs_hud) and not main.needs_hud.is_visible_in_tree(), "needs are only shown inside Pause")
 	# restore
 	main.state.flags = snap
 	main.state.money = money0
