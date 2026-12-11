@@ -15,7 +15,10 @@ const ROUTE_GOLD := Color(1.0, 0.8, 0.25)
 const ROOF_COLS := [Color(0.95, 0.45, 0.42), Color(0.25, 0.62, 0.72), Color(0.52, 0.38, 0.66), Color(0.38, 0.42, 0.58), Color(0.96, 0.62, 0.3)]
 const FH := 3.2                              # floor height
 
-var tb: TownBuilder
+# TownBuilder owns this art pass. Its back-reference must not pin the world.
+var _builder: WeakRef
+var tb: TownBuilder:
+	get: return _builder.get_ref()
 var win_mat: StandardMaterial3D               # lit windows (night boost via DayNight neon list)
 var glow_mat: StandardMaterial3D              # vertex-coloured emissive (lightboxes, fascia glow)
 var gk: ArtKit                                # v5: glass kit (reflective dark panes)
@@ -26,7 +29,7 @@ var _roof_cols: Array = []                    # v5: [local pos, size] of solid r
 const VIS_FAR := 460.0                        # v5: beyond the fog, don't draw at all
 
 func _init(builder: TownBuilder) -> void:
-	tb = builder
+	_builder = weakref(builder)
 	win_mat = StandardMaterial3D.new()
 	win_mat.albedo_color = Color(0.92, 0.9, 0.84)
 	win_mat.roughness = 0.25

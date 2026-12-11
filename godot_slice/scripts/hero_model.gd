@@ -61,9 +61,11 @@ var _zip_base := Transform3D.IDENTITY
 var _bead: Node3D
 var wear := {"kind_cold": 0, "rule_rebel": 0, "zip_step": 0, "pack_half_open": false, "bead_strap_l": false}
 
-## true when the detailed models may be used (not on low quality / web / compatibility renderer)
+## Compatibility desktop can opt into the detailed cast. Keep web and low lightweight.
 static func allowed() -> bool:
-	if OS.has_feature("web") or RenderingServer.get_current_rendering_method() != "forward_plus":
+	if OS.has_feature("web"):
+		return false
+	if RenderingServer.get_current_rendering_method() != "forward_plus" and "--detailed-cast" not in OS.get_cmdline_user_args():
 		return false
 	var args := OS.get_cmdline_user_args()
 	if "--no-hero" in args or "--quality=low" in args:

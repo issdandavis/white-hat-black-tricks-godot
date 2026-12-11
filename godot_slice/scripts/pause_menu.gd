@@ -2,7 +2,7 @@ class_name PauseMenu
 extends Control
 ## Shared keyboard, controller and touch pause screen. Only refresh on open or
 ## page change. The world and all practice clocks are frozen by TouchControls.
-const PAGES := ["Today", "Home", "Skills", "School", "Records", "Notices", "Settings"]
+const PAGES := ["Today", "HarborNet", "Home", "Skills", "School", "Records", "Notices", "Settings"]
 const INK := Color("#101C2B")
 const PAPER := Color("#F4EFE6")
 const MUTED := Color("#B2C7D8")
@@ -11,6 +11,7 @@ const MINT := Color("#79E3D2")
 const SLATE := Color("#213347")
 const FILL := Control.SIZE_EXPAND_FILL
 
+var web := preload("res://scripts/harbor_web.gd").new()
 var host: TouchControls
 var main: Node
 var page := "Today"
@@ -44,7 +45,7 @@ func _label(parent: Control, value: String, px := 19, tint := PAPER, wrap := fal
 func _button(parent: Control, text: String, action: Callable) -> Button:
 	var b := Button.new()
 	b.text = text
-	b.custom_minimum_size = Vector2(0, 54)
+	b.custom_minimum_size = Vector2(0, 48)
 	b.size_flags_horizontal = FILL
 	b.add_theme_font_size_override("font_size", 21)
 	b.add_theme_stylebox_override("normal", _style(SLATE))
@@ -83,7 +84,7 @@ func setup(owner_layer: TouchControls) -> void:
 	split.add_theme_constant_override("separation", 32)
 	var rail := VBoxContainer.new()
 	rail.custom_minimum_size.x = 220
-	rail.add_theme_constant_override("separation", 10)
+	rail.add_theme_constant_override("separation", 8)
 	split.add_child(rail)
 	_label(rail, "HARBOR STATE", 21, GOLD)
 	_label(rail, "Jules   /   Year one", 17, MUTED)
@@ -123,7 +124,7 @@ func setup(owner_layer: TouchControls) -> void:
 # Long journals can be read without a pointer. Keep the left rail reachable
 # and let the settings buttons use ordinary focus traversal.
 func _input(event: InputEvent) -> void:
-	if not is_visible_in_tree() or page == "Settings":
+	if not is_visible_in_tree() or page in ["Settings", "HarborNet"]:
 		return
 	if event.is_action_pressed("ui_right", true) or event.is_action_pressed("ui_left", true):
 		var direction := 1 if event.is_action_pressed("ui_right", true) else -1
@@ -134,6 +135,7 @@ func open() -> void:
 	show()
 	var credits: int = main.academy.credits()
 	clock_line.text = "%s     /     $%d     /     %d credit%s" % [HudClean.clock_line(main, ""), main.state.money, credits, "" if credits == 1 else "s"]
+	web.site = 0
 	select("Today")
 	nav.Today.grab_focus()
 
@@ -154,6 +156,7 @@ func select(tab: String) -> void:
 	var st: GameState = main.state
 	match tab:
 		"Today": _today(st)
+		"HarborNet": web.render(self)
 		"Home": _home(st)
 		"Skills": _skills(st)
 		"School": _school(st)

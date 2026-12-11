@@ -611,6 +611,7 @@ func _street_details(w: Node3D) -> void:
 	var cars := [[Vector3(-22, 0, 7.9), Color(0.95, 0.35, 0.45)], [Vector3(-2, 0, 7.9), Color(0.3, 0.75, 0.95)], [Vector3(24, 0, 7.9), Color(0.95, 0.85, 0.3)]]
 	for c in cars:
 		var car := Node3D.new()
+		car.add_to_group("cafe_row_parked")
 		car.position = c[0]
 		w.add_child(car)
 		box(car, Vector3(4.0, 0.8, 1.8), Vector3(0, 0.65, 0), c[1])

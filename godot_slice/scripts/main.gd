@@ -37,6 +37,7 @@ var _hint_override := ""
 var automation := ""
 var route: RouteNet
 var town: TownBuilder
+var club_quad := preload("res://scripts/club_quad.gd").new()
 var extras: BlockExtras
 var town_npcs: Array[TownWalker] = []
 var agentic_drivers: Array = []   # v10: Codet's in-engine NPC brain, opt-in with -- --agentic-npcs (theo, ines)
@@ -226,6 +227,7 @@ func _ready() -> void:
 	home_base = HomeBase.new()
 	add_child(home_base)
 	home_base.setup(self)
+	club_quad.setup(self)
 	if automation != "":
 		GameState.pending = {}
 		call_deferred({"--shots": "_take_screenshots", "--smoke": "_smoke", "--tour": "_tour_start", "--shots2": "_take_screenshots_town", "--tour2": "_tour2_start", "--shots3": "_take_screenshots_compare", "--shots4": "_take_screenshots_v5", "--bench": "_bench", "--tour4": "_tour4_start", "--shots_art": "_take_screenshots_art", "--shots_chars": "_take_screenshots_chars", "--shots_posters": "_take_screenshots_posters", "--shots_photo": "_take_screenshots_photo", "--shots_gestures": "_take_screenshots_gestures", "--movie_faces": "_movie_faces", "--shots_v7": "_shots_v7", "--movie_v7": "_movie_v7", "--bench_close": "_bench_close", "--shots_theo": "_shots_theo", "--shots_interiors": "_shots_interiors", "--shots_campus": "_shots_campus", "--shots_rooms": "_shots_rooms", "--shots_dive": "_shots_dive", "--bench_campus": "_bench_campus", "--movie_v8": "_movie_v8", "--shots_v9_dive": "_shots_v9_dive", "--shots_v9_outskirts": "_shots_v9_outskirts", "--movie_v9": "_movie_v9", "--bench_v9": "_bench_v9", "--shots_v9_handoff": "_shots_v9_handoff", "--shots_v9_batch2": "_shots_v9_batch2", "--movie_v9b": "_movie_v9b", "--shots_v10": "_shots_v10", "--movie_v10": "_movie_v10", "--movie_v10_loco": "_movie_v10_loco", "--shots_v10_cutscene": "_shots_v10_cutscene", "--shots_looks": "_shots_looks", "--shots_day2": "_shots_day2"}[automation])
@@ -432,6 +434,7 @@ func load_game() -> void:
 	beats.apply_couch_state()
 	unpack.sync()
 	home_base.reset_after_load()
+	club_quad.refresh(state)
 	_apply_skills()
 	clear_toasts()
 	academy.sync_after_load()

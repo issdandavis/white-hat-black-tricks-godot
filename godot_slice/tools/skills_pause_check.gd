@@ -243,5 +243,10 @@ func _run() -> void:
 		m.touch.close_menu()
 	GameState.delete_save()
 	GameState.save_path = GameState.SAVE_PATH
+	unload_current_scene()
+	# Allow the asynchronous audio driver to release stopped playbacks.
+	for i in 12:
+		OS.delay_msec(12)
+		await process_frame
 	print("SKILLS_PAUSE_CHECK ", "PASS" if failed == 0 else "FAIL", " ", passed, "/", passed + failed)
 	quit(0 if failed == 0 else 1)

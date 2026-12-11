@@ -22,6 +22,14 @@ check_scene() {
 }
 check_scene skills_activity_check SKILLS_ACTIVITY_CHECK
 check_scene skills_pause_check SKILLS_PAUSE_CHECK --day1
+# This input replay uses a 15 fps decision cadence and 60 Hz vehicle physics.
+if ! play=$("$GODOT" --headless --path . --fixed-fps 15 --quit-after 1500 -s res://tools/harbornet_play.gd -- --default-input --day1 2>&1) ||
+   grep -Eq 'SCRIPT ERROR|ObjectDB instances were leaked|resources still in use|RID allocations' <<< "$play" ||
+   ! grep -q '^HARBORNET PASS ' <<< "$play"; then
+    echo "$play"
+    exit 1
+fi
+grep '^HARBORNET PASS ' <<< "$play"
 check_scene skate_slopes_check SKATE_SLOPES_CHECK --no-hero
 check_scene agent_client/skate_hooks_check SKATE_HOOKS_CHECK
 python3 tools/scale_audit.py   # v6: real-world scale spec (scripts/art_direction.gd)

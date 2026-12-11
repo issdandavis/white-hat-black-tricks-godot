@@ -3,7 +3,10 @@
 // a thin warm haze band on the horizon, and stars at night.
 // Heavy work runs only in the half-resolution pass.
 shader_type sky;
+// Compatibility has no half-resolution sky buffer. Shade the same sky in one pass.
+#if CURRENT_RENDERER != RENDERER_COMPATIBILITY
 render_mode use_half_res_pass;
+#endif
 
 uniform vec3 top_color : source_color = vec3(0.25, 0.5, 0.85);
 uniform vec3 horizon_color : source_color = vec3(0.7, 0.82, 0.92);
@@ -31,6 +34,7 @@ float fbm(vec2 p) {
 }
 
 void sky() {
+#if CURRENT_RENDERER != RENDERER_COMPATIBILITY
 	if (!AT_HALF_RES_PASS && !AT_CUBEMAP_PASS) {
 		vec3 c0 = HALF_RES_COLOR.rgb;
 		if (LIGHT0_ENABLED) {
@@ -39,7 +43,9 @@ void sky() {
 			c0 = mix(c0, sun_tint * mix(6.0, 1.6, night), disc0 * HALF_RES_COLOR.a);
 		}
 		COLOR = c0;
-	} else {
+	} else
+#endif
+	{
 	vec3 d = EYEDIR;
 	float h = d.y;
 	vec3 col;
@@ -72,7 +78,7 @@ void sky() {
 			float mx = max(pc.r, max(pc.g, pc.b));
 			float sat = (mx - min(pc.r, min(pc.g, pc.b))) / max(mx, 0.001);
 			float lum = dot(pc, vec3(0.2126, 0.7152, 0.0722));
-			cov = smoothstep(0.42, 0.16, sat) * smoothstep(0.03, 0.12, lum) * clamp(cloud_cover * 1.6, 0.0, 1.0);
+			cov = (1.0 - smoothstep(0.16, 0.42, sat)) * smoothstep(0.03, 0.12, lum) * clamp(cloud_cover * 1.6, 0.0, 1.0);
 			shade = clamp(lum * 1.6, 0.0, 1.0);
 		} else {
 			float c = fbm(uv * 0.55 + drift);

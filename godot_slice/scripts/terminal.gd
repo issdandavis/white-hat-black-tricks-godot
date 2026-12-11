@@ -160,6 +160,14 @@ func _on_command(raw: String) -> void:
 	_println("[color=#ffd84a]jules@harbor:~$[/color] " + cmd)
 	var parts := cmd.split(" ", false)
 	match parts[0].to_lower():
+		"net":
+			if host and is_open and not essay_mode and not revise_mode and not get_tree().paused:
+				close()
+				host.touch.open_menu()
+				host.touch.menu_root.select("HarborNet")
+				host.touch.menu_root.nav.HarborNet.grab_focus()
+			else:
+				_println("Finish your current activity before opening HarborNet.")
 		"today":
 			if not host:
 				_println("Open your student profile first.")
@@ -173,6 +181,7 @@ func _on_command(raw: String) -> void:
 				if line != "":
 					output.add_text(str(line) + "\n")
 		"help":
+			_println("  [b]net[/b]       open HarborNet student sites")
 			_println("  [b]today[/b]     current goal, needs and latest notice (works offline)")
 			_println("  [b]status[/b]    is CampusOS (the Python backend) running?")
 			_println("  [b]mail[/b]      read Prof. Ada*'s lab brief")
