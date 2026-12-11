@@ -1,0 +1,8 @@
+bag_on_the_railing stem WER 0.1 mix WER 0.184 lines<0.85 stem/mix: 8 13
+cafe_counter stem WER 0.077 mix WER 0.201 lines<0.85 stem/mix: 8 18
+izack_office_hours stem WER 0.034 mix WER 0.034 lines<0.85 stem/mix: 2 3
+Traceback (most recent call last):
+  File "/workspace/college-hacker-game/audio-work/tools/scene_qa.py", line 41, in <module>
+    od = os.path.join(OUT, sid); J = json.load(open(os.path.join(od, sid + "_timing.json")))
+                                               ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/college-hacker-game/audio-work/scenes/mock_cafe_door/mock_cafe_door_timing.json'

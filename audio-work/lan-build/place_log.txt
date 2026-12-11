@@ -1,0 +1,19 @@
+OK   alcove west wall (lvl1)      p0054 wall pos=(24.10,4.00,2.00) rot=90.0 in_zone=True
+OK   alcove south doorway (lvl1)  p0055 doorway pos=(26.00,4.00,3.90) rot=180.0 in_zone=True
+OK   alcove bench                 p0056 bench pos=(26.00,4.00,1.00) rot=90.0 in_zone=True
+OK   alcove table crate           p0057 crate pos=(25.00,4.00,3.00) rot=0.0 in_zone=True
+OK   alcove lamp                  p0058 sodium_streetlamp pos=(27.00,4.00,1.00) rot=0.0 in_zone=True
+FAIL news corner TV crate         {'piece': 'crate', 'pos': [8.9, 0, 18.3], 'rot': 0} -> {"code": "blocked", "message": "overlaps bench p0061"}
+OK   news corner TV crate top     p0064 crate pos=(9.00,1.00,18.50) rot=0.0 in_zone=True
+FAIL news corner radio crate      {'piece': 'crate', 'pos': [8.9, 0, 17.2], 'rot': 0} -> {"code": "blocked", "message": "overlaps bench p0061"}
+FAIL news corner bench            {'piece': 'bench', 'pos': [11.0, 0, 18.0], 'rot': 90} -> {"code": "blocked", "message": "overlaps bench p0062"}
+OK   news stand crate A           p0074 crate pos=(9.00,0.00,13.00) rot=0.0 in_zone=True
+OK   news stand crate B (TV)      p0075 crate pos=(9.00,0.00,14.00) rot=0.0 in_zone=True
+OK   news stand crate B top       p0076 crate pos=(9.00,1.00,14.00) rot=0.0 in_zone=True
+OK   news bench                   p0077 bench pos=(11.00,0.00,13.50) rot=90.0 in_zone=True
+FAIL news corner canopy           {'piece': 'roof', 'cell': [2, 3], 'level': 1} -> {"code": "blocked", "message": "overlaps sodium_streetlamp p0065"}
+FAIL cafe/arcade frame canopy W   {'piece': 'roof', 'cell': [3, 1], 'level': 1} -> {"code": "blocked", "message": "overlaps sodium_streetlamp p0040"}
+FAIL cafe/arcade frame canopy E   {'piece': 'roof', 'cell': [5, 1], 'level': 1} -> {"code": "blocked", "message": "overlaps sodium_streetlamp p0052"}
+OK   news corner canopy lvl2      p0081 roof pos=(10.00,7.80,14.00) rot=0.0 in_zone=True
+OK   central acoustic canopy A    p0082 roof pos=(14.00,7.80,10.00) rot=0.0 in_zone=True
+OK   central acoustic canopy B    p0083 roof pos=(18.00,7.80,10.00) rot=0.0 in_zone=True
