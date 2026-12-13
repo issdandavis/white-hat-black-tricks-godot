@@ -34,7 +34,7 @@ func _init() -> void:
 	for a in no_kbm: bad += 1
 	# spot checks: names
 	var want := {"interact": ["kbd_e", "xbox_x"], "dive_attack": ["kbd_f", "xbox_x"], "dive_parry": ["kbd_c", "xbox_lb"],
-		"help": ["kbd_f1", "xbox_menu"], "run": ["kbd_shift", "xbox_rb"], "jump": ["kbd_space", "xbox_a"], "move_forward": ["kbd_w", "pad_ls_move"]}
+		"pause_game": ["kbd_esc", "xbox_menu"], "run": ["kbd_shift", "xbox_rb"], "jump": ["kbd_space", "xbox_a"], "move_forward": ["kbd_w", "pad_ls_move"]}
 	for a in want:
 		var g1 := GlyphDB.name_for_action(a, "kbm"); var g2 := GlyphDB.name_for_action(a, "pad")
 		if g1 != want[a][0] or g2 != want[a][1]: bad += 1; print("WRONG ", a, " ", g1, " ", g2, " want ", want[a])

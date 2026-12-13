@@ -400,6 +400,7 @@ func _finish_hearing(kind: String, score := 0) -> void:
 		state.flags["hearing_done"] = true
 		state.flags["hearing_result"] = "saved"
 		state.flags["bus_saved"] = true
+		MacroSkills.record(state, "hearing", main.clock.day)
 		if main.academy:
 			main.academy.award(2, "The hearing: the last bus stays", "hearing_saved")
 		await _end_scene()
@@ -419,6 +420,7 @@ func _finish_hearing(kind: String, score := 0) -> void:
 	if res == "partial" and main.academy:
 		main.academy.award(1, "The hearing: one rebuttal", "hearing_partial")
 	if res == "partial":
+		MacroSkills.record(state, "hearing", main.clock.day)
 		await _say("DEAN", "One rebuttal. The last bus is kept on probation, reviewed in the fall. Do ride it, Jules.", 3.8)
 	else:
 		await _say("DEAN", "The committee will table this until fall. Nothing is cut yet. Go enjoy your summer.", 3.4)

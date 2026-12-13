@@ -325,6 +325,7 @@ func _resolve(choice: String) -> void:
 	state.flags["id_held"] = false
 	match choice:
 		"return":
+			MacroSkills.record(state, "return_id", clock.day)
 			Meters.deed(state, "id_return", 1, -1, "You walked Wren*'s ID back to her.")
 			NpcMemory.tag(state, "Wren*", "id_returned")
 			var pe: Array = state.flags.get("party_eligible", [])

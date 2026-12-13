@@ -36,7 +36,7 @@ const STATIONS := {
 	"noodles": {"name": "Cafe Row noodle bar", "pos": [-6.0, 11.6], "cost": 5, "minutes": 20, "needs": {"hunger": 40.0, "social": 3.0},
 		"hint": "[E] slurp a bowl of noodles ($5, 20 min)", "line": "Hot broth, too many noodles. Exactly enough noodles."},
 	"arcade": {"name": "Cafe Row arcade cabinet", "pos": [-16.0, 11.6], "cost": 1, "minutes": 15, "needs": {"fun": 20.0, "energy": -2.0},
-		"hint": "[E] play a round at the arcade ($1, 15 min)", "line": "New high score. Three letters: J, U, L. The machine only takes three."},
+		"hint": "[E] play a round at the arcade ($1, 15 min)", "line": "Three letters if I make the board. J, U, L."},
 	"bakery": {"name": "Harbor Bakery counter", "pos": [63.5, 11.0], "cost": 3, "minutes": 5, "needs": {"hunger": 25.0, "fun": 3.0},
 		"hint": "[E] buy a warm roll at Harbor Bakery ($3)", "line": "Still warm. Butter's doing heroic work."},
 	"vending": {"name": "Commons snack machine", "pos": [52.0, -186.5], "cost": 2, "minutes": 2, "needs": {"hunger": 12.0},
@@ -233,22 +233,24 @@ static func use_station(main: Node, key: String) -> Dictionary:
 	sync(st, main.clock)      # the station's own minutes are covered by its refill, not decayed
 	main.say("JULES", str(s["line"]))
 	main.amb.play("res://audio/ui_blip.wav")
-	main.toast(_delta_text(got) + "  ·  -$%d" % cost)
+	toast_delta(main, got)
 	return {"ok": true, "needs": got, "minutes": mins}
 
-static func _delta_text(got: Dictionary) -> String:
-	var parts: Array = []
-	for k in KEYS:
-		if got.has(k) and absf(float(got[k])) >= 0.5:
-			parts.append("%s %+d" % [LABEL[k], int(round(float(got[k])))])
-	return " · ".join(parts) if not parts.is_empty() else "(already full)"
+const RECOVERED := {
+	"energy": "Back on your feet.", "hunger": "That hit the spot.",
+	"social": "Good to have company.", "fun": "Just the break you needed.",
+}
 
+## A low need recovering merits one cue. Routine refills stay in the pause menu.
 static func toast_delta(main: Node, got: Dictionary, prefix := "") -> void:
-	if got.is_empty():
-		return
-	var t := _delta_text(got)
-	if t != "(already full)":
-		main.toast(prefix + t)
+	for k in KEYS:
+		var gain := float(got.get(k, 0.0))
+		if gain <= 0.0:
+			continue
+		var current := get_need(main.state, k)
+		if current >= float(LOW[k]) and current - gain < float(LOW[k]):
+			main.toast(prefix + RECOVERED[k])
+			return
 
 # ------------------------------------------------------------------ agent bridge
 static func obs(st: GameState) -> Dictionary:
