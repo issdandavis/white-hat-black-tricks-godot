@@ -910,11 +910,21 @@ func _on_choice(i: int) -> void:
 			main.academy.on_choice(i)
 		"gus":
 			_gus_choice(i)
+		"loop":
+			main.free_loop.on_choice(i)
 
 ## What can Jules do right here? Returns [key, hint] or [] (main falls back to PC/NPC talk).
 func focus() -> Array:
 	var p := player.global_position
 	var m := clock.minute
+	if main.get("interiors") and main.interiors:     # Dec 12: interior doors + the free-play loop
+		var itf: Array = main.interiors.focus(p)
+		if not itf.is_empty():
+			return itf
+	if main.get("free_loop") and main.free_loop:
+		var lpf: Array = main.free_loop.focus(p)
+		if not lpf.is_empty():
+			return lpf
 	if main.day_one:
 		var df: Array = main.day_one.focus(p)
 		if not df.is_empty():
@@ -959,6 +969,12 @@ func focus() -> Array:
 	return []
 
 func interact(key: String) -> void:
+	if key.begins_with("interior:"):
+		main.interiors.interact(key)
+		return
+	if key.begins_with("loop:"):
+		main.free_loop.interact(key)
+		return
 	if key.begins_with("day1:"):
 		main.day_one.interact(key)
 		return

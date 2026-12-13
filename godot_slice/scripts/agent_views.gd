@@ -132,8 +132,22 @@ func capture(names: Array, step: int, size := DEFAULT_SIZE, focus: Variant = nul
 		var cam: Camera3D = cams[n]
 		match n:
 			"first":
-				var eye := eye0 + fwd * 0.12
-				var look: Vector3 = focus if aim else eye0 + fwd * 10.0 + Vector3(0, -0.6, 0)
+				# Dec 12 (roadmap 0.5): standing nose-to-a-wall gave a full-frame brick still. Keep the eye inside
+				# the head, a short near plane, and when nothing is being aimed at and a wall is right in front,
+				# look along the most open nearby direction instead (deterministic: 16 fixed yaws, nearest wins ties).
+				cam.near = 0.05
+				var fv := fwd
+				if not aim and _clear(eye0, fwd, pl) < 1.4:
+					var best := -1.0
+					for i in 16:
+						var a := TAU * float(i) / 16.0
+						var d := fwd.rotated(Vector3.UP, a if i <= 8 else a - TAU)
+						var room := _clear(eye0, d, pl) - 0.15 * absf(a if i <= 8 else a - TAU)
+						if room > best + 0.01:
+							best = room
+							fv = d
+				var eye := eye0 + fv * 0.02
+				var look: Vector3 = focus if aim else eye0 + fv * 10.0 + Vector3(0, -0.6, 0)
 				cam.global_transform = Transform3D(Basis.IDENTITY, eye).looking_at(look, Vector3.UP)
 			"second":
 				if aim:
@@ -171,3 +185,11 @@ func capture(names: Array, step: int, size := DEFAULT_SIZE, focus: Variant = nul
 		(vps[n] as SubViewport).render_target_update_mode = SubViewport.UPDATE_DISABLED
 	vps.erase("arcade")
 	return out
+
+## Free distance (m, capped at 6) from p along d, ignoring the player's own body.
+func _clear(p: Vector3, d: Vector3, pl) -> float:
+	var space: PhysicsDirectSpaceState3D = (main as Node3D).get_world_3d().direct_space_state
+	var q := PhysicsRayQueryParameters3D.create(p, p + d * 6.0)
+	q.exclude = [pl.get_rid()]
+	var hit := space.intersect_ray(q)
+	return 6.0 if hit.is_empty() else p.distance_to(hit["position"])

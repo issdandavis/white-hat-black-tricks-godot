@@ -231,7 +231,7 @@ SPOTS = {
     "porch_b": [-98, -82, False, [-86, -82, "sit"]],
     "home_a": [-192, -35, True, None],
     "home_b": [-86, -82, True, None],
-    "ct_mailbox": [-104, -95, False, [-104, -100, "gesture"]],
+    "ct_mailbox": [-104, -99.4, False, [-104, -101, "gesture"]],
     "yard_dock": [-288, -22, False, [-315, -22, "gesture"]],
     "dc_gate": [-292, -78, False, [-315, -78, "watch"]],
     "salvage_pile": [-288, -150, False, [-315, -150, "gesture"]],

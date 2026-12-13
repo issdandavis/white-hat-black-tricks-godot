@@ -31,3 +31,11 @@ Cars, a delivery van and a campus shuttle drive around Harbor End on their own. 
 - Harbor Transit bus loop drives its own lane side, so cars use one-way stretches where it runs; Ferry Way (depot shed) has no traffic.
 - Campus crowd and LAN avatars are not obstacles; traffic is not networked (off in LAN).
 - Shuttle stops in its lane, not at the kerb. Procedural low-poly cars, no interiors.
+
+## Dec 12 close-out (Phase 0.1)
+- `traffic_check` PASS 54/54 twice. TRAFFIC_HASH `5c827df5…` on both runs; offline seed hashes match.
+- Fixes since the WIP:
+  - Cars: only the front car in a lane may take a junction grant. This removed a deadlock at signals (0 watchdog respawns, longest wait about 18 s).
+  - Buses: the obstacle sweep now covers the front half of the body along the loop, so buses no longer clip cars inside square corners (0 car–bus overlaps).
+  - Bus timetable snap: buses that fall more than 160 m behind still jump to the timetable, but only when they are more than 120 m from the camera (or more than 420 m behind). They never pop in view. `catch_up` raised 1.5 → 1.8.
+- Known: buses still run late at busy all-way stops (about 29 out-of-sight catch-ups per 2-minute high-density soak).

@@ -59,7 +59,7 @@ static func setup_input() -> void:
 		"run": [KEY_SHIFT], "jump": [KEY_SPACE], "interact": [KEY_E], "punch": [KEY_F], "skip_hour": [KEY_T],
 		"slower": [KEY_BRACKETLEFT], "faster": [KEY_BRACKETRIGHT], "help": [KEY_F1],
 		"save": [KEY_F5], "load": [KEY_F9], "new_game": [KEY_F8],
-		"board": [KEY_Q], "drop_board": [KEY_G], "manual": [KEY_CTRL], "low_cam": [KEY_C], "route_view": [KEY_V], "map": [KEY_M], "quality": [KEY_F2],
+		"board": [KEY_Q], "drop_board": [KEY_G], "trick_flip": [KEY_Z], "grab": [KEY_X], "manual": [KEY_CTRL], "low_cam": [KEY_C], "route_view": [KEY_V], "map": [KEY_M], "quality": [KEY_F2],
 		"planner": [KEY_J], "marker": [KEY_B],
 		"dive_attack": [KEY_F], "dive_heavy_mod": [KEY_SHIFT], "dive_parry": [KEY_C], "dive_dodge": [KEY_SPACE], "dive_rise_step": [KEY_R], "dive_logout": [KEY_E]}
 	var pads: Dictionary = InputConfig.DEFAULTS   # gamepad / mouse / stick bindings per action
@@ -91,6 +91,8 @@ var needs_hud: HudNeeds         # Phase 1: the four needs strip (needs.gd, hud_n
 var player_build: NetBuildController   # Dec 10: Codet's Player Build Mode (addons/player_build) + LAN seam; K toggles
 var lan: LanMultiplayer         # Dec 10: LAN session (/root/LanSession) or null; only with -- --lan-host / --lan-join
 var touch: TouchControls        # Dec 10 mobile: on-screen touch controls (hidden + inert on desktop unless a touch / --touch-ui)
+var interiors: Interiors        # Dec 12: loaded interior scenes (scripts/interiors/interiors.gd)
+var free_loop: FreeLoop         # Dec 12: the free-play loop (scripts/free_loop.gd); -- --loop or after DAY TWO
 var traffic: Traffic            # Dec 11: ambient AI traffic (scripts/traffic/); off in scripted runs unless -- --traffic
 var _bd_t := 0.0
 
@@ -203,6 +205,10 @@ func _ready() -> void:
 	add_child(day_summary)
 	day_summary.setup(self)
 	day_summary.woke.connect(_on_woke)
+	interiors = Interiors.new().setup(self)
+	add_child(interiors)
+	free_loop = FreeLoop.new().setup(self)
+	add_child(free_loop)
 	cutscenes = CutscenePlayer.new()
 	add_child(cutscenes)
 	# Dec 10: Player Build Mode, after setup_input() + day_one.setup() (the builder reads the finished InputMap).
@@ -216,6 +222,9 @@ func _ready() -> void:
 	if automation != "":
 		GameState.pending = {}
 		call_deferred({"--shots": "_take_screenshots", "--smoke": "_smoke", "--tour": "_tour_start", "--shots2": "_take_screenshots_town", "--tour2": "_tour2_start", "--shots3": "_take_screenshots_compare", "--shots4": "_take_screenshots_v5", "--bench": "_bench", "--tour4": "_tour4_start", "--shots_art": "_take_screenshots_art", "--shots_chars": "_take_screenshots_chars", "--shots_posters": "_take_screenshots_posters", "--shots_photo": "_take_screenshots_photo", "--shots_gestures": "_take_screenshots_gestures", "--movie_faces": "_movie_faces", "--shots_v7": "_shots_v7", "--movie_v7": "_movie_v7", "--bench_close": "_bench_close", "--shots_theo": "_shots_theo", "--shots_interiors": "_shots_interiors", "--shots_campus": "_shots_campus", "--shots_rooms": "_shots_rooms", "--shots_dive": "_shots_dive", "--bench_campus": "_bench_campus", "--movie_v8": "_movie_v8", "--shots_v9_dive": "_shots_v9_dive", "--shots_v9_outskirts": "_shots_v9_outskirts", "--movie_v9": "_movie_v9", "--bench_v9": "_bench_v9", "--shots_v9_handoff": "_shots_v9_handoff", "--shots_v9_batch2": "_shots_v9_batch2", "--movie_v9b": "_movie_v9b", "--shots_v10": "_shots_v10", "--movie_v10": "_movie_v10", "--movie_v10_loco": "_movie_v10_loco", "--shots_v10_cutscene": "_shots_v10_cutscene", "--shots_looks": "_shots_looks", "--shots_day2": "_shots_day2"}[automation])
+	elif "--loop" in args:
+		GameState.pending = {}    # Dec 12: straight into the free-play loop (Day 3 morning, in 3A)
+		call_deferred("_start_loop")
 	elif agent_bridge_on():
 		GameState.pending = {}    # agent bridge: no intro, no cutscene, no player save; FIRST DAY at 07:30
 		call_deferred("_start_day1")
@@ -389,6 +398,7 @@ func load_game() -> void:
 	academy.sync_after_load()
 	day_one.sync_after_load()
 	day_two.sync_after_load()
+	interiors.sync_after_load()
 	amb.set_radio(state.flags["radio_on"])
 	toast("Loaded: Day %d, %s." % [clock.day, clock.clock_text()])
 
@@ -592,6 +602,8 @@ func _process(delta: float) -> void:
 	academy.tick(delta)
 	day_one.tick(delta)
 	day_two.tick(delta)
+	interiors.tick(delta)
+	free_loop.tick(delta)
 	if player.model is HeroModel:
 		(player.model as HeroModel).set_meters(Meters.kc(state), Meters.rr(state))
 	_needs_tick()
@@ -739,6 +751,11 @@ func _update_focus() -> void:
 		return
 	var p := player.global_position
 	if player.seated:
+		var lf: Array = free_loop.seated_focus() if free_loop else []
+		if not lf.is_empty():
+			_focus = "beat:" + str(lf[0])
+			hud_hint.text = lf[1]
+			return
 		hud_hint.text = "[E] get up"
 		_focus = "couch"
 		return
@@ -2746,6 +2763,9 @@ func _movie_v10_loco() -> void:
 
 func _shots_v10_cutscene() -> void:
 	await V10Demo.shots_cutscene(self)
+
+func _start_loop() -> void:
+	free_loop.start_loop()
 
 func _start_day1() -> void:
 	clock.day = maxi(clock.day, 2)

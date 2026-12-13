@@ -25,3 +25,15 @@ Logs: `/workspace/gamer_grok_tools/systems_pass/` (tc1..tc6.log; tc6 = latest, P
 - Half-done: `tools/pedestrian_check.gd` NOT written yet. Plan: boot main --day1, clock unpaused, density medium, ~90 s sampling every 6 frames:
   sidewalk adherence (moving walker with `ped.on_road(p)` and `crosswalk_at(p) < 0`, target ~0 %), signal starts only on walk phase + forced `cross_enter` red/green unit test, ped-car/bus contact (rect vs r 0.35) = 0, town-walker ped-ped and ped-Jules min distance (Jules placed on a walker's sidewalk line), schedule drift (walkers arrived at `target_spot` when expected), hash over two runs.
 - NEXT (chunk 2): write `tools/pedestrian_check.gd`, run, fix; then test_character.py (Marlow seeds 1/7/11, Odessa, Dez, Hollis), replay_check Day1/Day2; stills (peds waiting at signal, crossing while car waits) + optional mp4; write `docs/pedestrians_status.md`; board row via board_gg.py.
+
+## Dec 12 update — loop pass (see docs/loop_status.md, docs/pedestrians_status.md)
+- Chunk 2 pedestrians: now TESTED. `tools/pedestrian_check.gd` passes 15/15 with a deterministic hash (Cafe Row: 0 off-road samples, 0 contacts).
+- Traffic: lead-car-only signal grants (fixes the deadlock), bus clipping fixed, bus snaps only when out of sight. traffic_check passes 54/54 with a stable hash.
+- Done: the free-play loop (cafe interior → gig → pawnshop laptop → home event → HarborNet on the laptop), the reusable Interiors system, inventory, and fatigue.
+- First-person clip fix in `agent_views.gd` ("first" view chooses an open yaw when a wall is closer than 1.4 m). Written, but no rendered check yet.
+- Peyton's cafe spec: menu and till Tap done. Banter, ambient customers and the laundry note were skipped (listed in loop_status.md).
+### Still open
+- Skate slopes part 1: NOT started. Next.
+- test_character: Odessa 1/37 (nap drift during roster_check 17:15–18:30) and Hollis 2/44 (section 7 ignores the schedule `days` field, so the weekday and weekend blocks overlap). Both are test or brain issues, not caused by the loop.
+- Crowd sampling only happens on campus. Walkers ignore props. Block NPCs use the old exits. The bus can run late because of out-of-sight catch-ups.
+- The COPY + PRINT doorway overlap is untouched (needs Issac's OK).

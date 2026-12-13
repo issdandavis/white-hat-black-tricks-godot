@@ -23,6 +23,7 @@ const DEFAULTS := {
 	"run": [{"key": "Shift"}, {"pad": "RB"}], "jump": [{"key": "Space"}, {"pad": "A"}],
 	"interact": [{"key": "E"}, {"pad": "X"}], "punch": [{"key": "F"}, {"pad": "Y"}],
 	"board": [{"key": "Q"}, {"pad": "B"}], "drop_board": [{"key": "G"}, {"pad": "DLEFT"}],
+	"trick_flip": [{"key": "Z"}, {"axis": "RT+"}], "grab": [{"key": "X"}, {"axis": "LT+"}],     # Dec 12 skatepark air tricks
 	"manual": [{"key": "Ctrl"}, {"pad": "L3"}], "low_cam": [{"key": "C"}, {"pad": "R3"}],
 	"route_view": [{"key": "V"}, {"pad": "DUP"}], "map": [{"key": "M"}, {"pad": "DDOWN"}],
 	# clock / system / debug

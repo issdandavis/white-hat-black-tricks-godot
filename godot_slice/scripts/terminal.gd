@@ -172,6 +172,7 @@ func _on_command(raw: String) -> void:
 			_println("  [b]done[/b]      hand in your workshop draft")
 			_println("  [b]evidence[/b]  your evidence notebook (cards for the hearing)")
 			_println("  [b]schedule[/b]  today's classes      [b]license[/b]  your credits + Dive license")
+			_println("  [b]web[/b]       HarborNet browser (offline, in-game sites only)   [b]web N[/b] open site N")
 			_println("  [b]clear[/b]     clear the screen      [b]exit[/b]  close the PC")
 		"status":
 			bridge.request("health", "/health")
@@ -225,6 +226,8 @@ func _on_command(raw: String) -> void:
 		"run":
 			var expr := cmd.substr(4)
 			bridge.request("run", "/run", {"code": "def f():\n    return " + expr + "\n", "entry": "f", "args": []})
+		"web", "surf", "browse", "go":
+			web(parts[1] if parts.size() > 1 else "")
 		"clear":
 			output.clear()
 		"exit", "quit", "logout":
@@ -356,3 +359,43 @@ func _on_bridge(tag: String, ok: bool, data: Dictionary) -> void:
 				_println("  => %s" % str(data.get("result")))
 			else:
 				_println("  [color=#ff7a7a]%s[/color] %s" % [data.get("error", "error"), data.get("detail", "")])
+
+# ------------------------------------------------------------------ HarborNet (Dec 12)
+## The in-game web: a handful of fictional Harbor End sites, all text baked in here. No network access at
+## all (it never touches the CampusOS bridge either). Opened from the PC or from Jules's laptop ([L]).
+const SITES := [
+	["harbornet.home", "HarborNet · home", ["Good morning, Harbor End. 61°F, fog lifting by noon.", "Trending: SAVE THE LAST BUS petition passes 400 names.", "Sites: type [b]web 1[/b] .. [b]web 6[/b]"]],
+	["cafe-row.coffee", "Cafe Row Coffee", ["Open 06:00-23:00 · latte 4 · drip 3 · Mara's mystery muffin ?", "\"The window table is reserved for Rook. It has always been reserved for Rook.\""]],
+	["pixelarcade.gg", "Pixel Arcade · high scores", ["NEON JOUST  1. JUL 48,200   2. KIP 47,950   3. ??? 12", "Wi-Fi status: [color=#7dff7d]UP[/color] (thanks, whoever swapped the amber cable)"]],
+	["harborstate.edu/board", "Harbor State · student board", ["SELLING: mini fridge, smells fine now.", "LOST: one (1) ferret named Professor. Answers to 'Professor'.", "Band needs drummer (no drums pls)."]],
+	["transit.harbor", "Harbor Transit", ["Loop: Cafe Row · College Hill · Larkspur · Cedar Spur · Ferry Landing", "Last bus from Cafe Row 23:45. Buses now drive on the right. You're welcome."]],
+	["pawnbook.harbor", "Harbor Pawn & Loan · listings", ["Electric guitar, 3 strings, character: $25", "Trophy: 'Most Improved 2009' (whose? unknown): $4", "Laptops: SOLD OUT (one lucky first-year got the last one)"]],
+	["gigs.harbor", "Harbor Gigs", ["ROOK*: fix arcade router · $20 · [color=#7dff7d]DONE[/color]", "NOODLE BAR: tablet keeps rebooting mid-order · $25 · open", "COPY + PRINT 24H: printer 'possessed' · $15 · open"]],
+]
+var web_visits: Array = []
+
+func web(which: String) -> void:
+	var i := 0
+	if which != "":
+		if which.is_valid_int():
+			i = clampi(int(which), 0, SITES.size() - 1)
+		else:
+			for k in SITES.size():
+				if str(SITES[k][0]).begins_with(which.to_lower()):
+					i = k
+	var site: Array = SITES[i]
+	_println("[color=#9fe8ff]━━ %s ━━[/color]  [color=#888]harbornet://%s[/color]" % [site[1], site[0]])
+	for l in site[2]:
+		_println("  " + str(l))
+	if i == 0:
+		for k in range(1, SITES.size()):
+			_println("  [b]%d[/b]  %s  [color=#888]%s[/color]" % [k, SITES[k][1], SITES[k][0]])
+	web_visits.append(str(site[0]))
+	if host and host.get("free_loop") and host.free_loop:
+		host.free_loop.on_surf(str(site[0]))
+
+## Open straight onto HarborNet (Jules's laptop).
+func open_web() -> void:
+	open()
+	_println("[color=#ff4fd8]laptop[/color] · HarborNet (in-game web, offline)")
+	web("")

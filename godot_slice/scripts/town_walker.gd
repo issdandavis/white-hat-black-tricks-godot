@@ -19,6 +19,8 @@ var _owed := 0.0                     # metres of walking lost to waits, made up 
 var waited_s := 0.0                  # stats: total seconds held at kerbs / by people
 var cross_count := 0
 var _key := ""
+var _base := Vector3.ZERO            # the walker's point on the route line (position = _base + side offset)
+var _base_ok := false
 
 func setup_town(t: TownBuilder) -> void:
 	town = t
@@ -27,6 +29,7 @@ func _plan_route(from: String, to: String) -> void:
 	_path.clear()
 	_path_cw.clear()
 	_leave_cw()
+	_base_ok = false
 	var a: Vector3 = position if from == "" or not spots.has(from) else spots[from]["pos"]
 	var b: Vector3 = spots[to]["pos"]
 	if streets != null and streets.ped != null:
@@ -49,12 +52,14 @@ func place_at(minute: float) -> void:
 	_path_cw.clear()
 	_side = 0.0
 	_owed = 0.0
+	_base_ok = false
 	super.place_at(minute)
 
 func scene_place(pos: Vector3, spot_name: String, face := 0.0) -> void:
 	_leave_cw()
 	_path_cw.clear()
 	_side = 0.0
+	_base_ok = false
 	super.scene_place(pos, spot_name, face)
 
 func _leave_cw() -> void:
@@ -108,17 +113,18 @@ func _walk(delta: float, minute: float) -> float:
 			waited_s += delta
 			_face(next - position, delta)
 			return 0.0
-	# base point on the route line (without the step-aside offset)
-	var dir3 := next - position
-	dir3.y = 0.0
-	var d2 := Vector2(dir3.x, dir3.z)
-	var rt := Vector2(-d2.y, d2.x).normalized() if d2.length() > 0.001 else Vector2.ZERO
-	var base := position - Vector3(rt.x, 0, rt.y) * _side
+	# base point on the route line (without the step-aside offset); kept explicitly so turning corners
+	# with a side offset can't drift the walker off its line
+	if not _base_ok:
+		_base = position
+		_side = 0.0
+		_base_ok = true
+	var base := _base
 	var to := next - base
 	to.y = 0.0
 	var spd := speed
 	if _owed > 0.0:
-		spd = speed * float(_ped_cfg("hurry", 1.3))
+		spd = speed * float(_ped_cfg("hurry", 1.4))
 	# people ahead (other walkers, Jules): step aside, slow or wait
 	var avoid := _avoid(base, Vector2(to.x, to.z), delta)
 	spd *= float(avoid)
@@ -146,8 +152,11 @@ func _walk(delta: float, minute: float) -> float:
 			return spd
 	elif step > 0.0:
 		base += to.normalized() * step
+	_base = base
 	var nd := Vector2(to.x, to.z).normalized()
 	var nrt := Vector2(-nd.y, nd.x)
+	if _path.is_empty():
+		nrt = Vector2.ZERO
 	position = base + Vector3(nrt.x, 0, nrt.y) * _side
 	position.y = TownData.ground_y(position.x, position.z) if absf(position.y - TownData.ground_y(position.x, position.z)) < 1.2 else position.y
 	if step > 0.0:
@@ -170,7 +179,7 @@ func _avoid(base: Vector3, dir: Vector2, delta: float) -> float:
 		_side = move_toward(_side, 0.0, delta * 1.2)
 		return 1.0
 	var look := float(_ped_cfg("avoid_look_m", 3.2))
-	var max_off := float(_ped_cfg("avoid_offset_m", 0.7))
+	var max_off := float(_ped_cfg("avoid_offset_m", 1.2))
 	var d := dir.normalized()
 	var rt := Vector2(-d.y, d.x)
 	var me := Vector2(base.x, base.z)
@@ -188,21 +197,27 @@ func _avoid(base: Vector3, dir: Vector2, delta: float) -> float:
 	if blockers.is_empty():
 		_side = move_toward(_side, 0.0, delta * 0.8)
 		return 1.0
-	# room on each side: the smallest sideways clearance to a blocker if we stood at that offset
+	# room at each candidate offset: the smallest sideways clearance to a blocker if we stood there.
+	# Keep the current side unless another is clearly better (no flip-flopping between two people).
 	var best_off := _side
 	var best_room := -1e9
-	for cand in [max_off, -max_off, 0.0]:
+	var cur_room := 1e9
+	for b in blockers:
+		cur_room = minf(cur_room, absf(float(b[1]) - _side) - float(b[2]))
+	for cand in [max_off, -max_off, max_off * 0.5, -max_off * 0.5, 0.0]:
 		var room := 1e9
 		for b in blockers:
 			room = minf(room, absf(float(b[1]) - cand) - float(b[2]))
 		if room > best_room + 0.05:
 			best_room = room
 			best_off = cand
+	if best_room < cur_room + 0.2 and cur_room > 0.45:
+		best_off = _side
 	_side = move_toward(_side, best_off, delta * 1.4)
 	var f := 1.0
 	for b in blockers:
 		var lat := absf(float(b[1]) - _side)
-		if lat < 0.4 + float(b[2]) + 0.25:
+		if lat < 0.3 + float(b[2]) + 0.15:
 			var along: float = b[0]
 			f = minf(f, clampf((along - 0.75) / 1.25, 0.0, 1.0))
 	return f

@@ -1052,7 +1052,10 @@ func _step_buses(dt: float) -> void:
 		var v_sched := v_nom if moved else 0.0
 		var s: float = st["s"]
 		var gap := _wrap(sched - s)
-		if absf(gap) > float(bus_cfg.get("snap_lag_m", 160.0)):
+		# timetable catch-up snap: only out of sight (a bus never pops in front of the camera) unless it's hopeless
+		var bp3: Vector3 = _bus_loop.sample(s)[0]
+		var unseen := Vector2(bp3.x - cam_pos.x, bp3.z - cam_pos.z).length() > float(bus_cfg.get("snap_unseen_m", 120.0))
+		if absf(gap) > float(bus_cfg.get("snap_lag_m", 160.0)) and (unseen or absf(gap) > float(bus_cfg.get("snap_hard_m", 420.0))):
 			st["s"] = sched
 			st["v"] = v_sched
 			stats["bus_snaps"] += 1

@@ -203,3 +203,10 @@ All CC0 (https://polyhaven.com/license, https://docs.ambientcg.com/license/). Al
 | Signal poles/heads and shuttle stop signs | Gamer Grok, procedural | original (project) | `scripts/traffic/traffic.gd` (`_build_props`) | |
 | `audio/sfx/traffic/car_horn.ogg` (two-tone beep-beeep) | Synthesized by `tools/make_traffic_audio.py` (sine/saw partials) | original (project) | `audio/sfx/traffic/` | no samples from anyone else |
 | Lane network, intersection rules, AI driver | Gamer Grok, written for this project | original (project) | `data/traffic_lanes.json`, `scripts/traffic/*.gd` | |
+
+## Cafe Row Skatepark (Dec 12, 2026)
+| asset | source | licence | where | notes |
+|---|---|---|---|---|
+| Quarter pipe, half-pipe, bowl, kicker, funbox, stair set, fence, rails (greybox) | Gamer Grok, procedural meshes + trimesh collision built in code | original (project) | scripts/skatepark/skatepark.gd | no imported meshes/textures; flat colours only |
+| Bail ragdoll-lite tumble, board tilt, flip roll | Gamer Grok, procedural (transform animation in player.gd) | original (project) | scripts/player.gd (_bail_tick, _park_visuals) | no baked clips, no Mixamo |
+| Skatepark HUD (score, combo, balance bar) | Gamer Grok, Godot Label / ColorRect | original (project) | scripts/skatepark/skatepark.gd | default Godot font |

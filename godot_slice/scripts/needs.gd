@@ -122,7 +122,11 @@ static func mood(st: GameState) -> String:
 
 ## Sprint multiplier for the player (heavy legs when Energy < 20).
 static func sprint_mul(st: GameState) -> float:
-	return 0.85 if get_need(st, "energy") < float(LOW["energy"]) else 1.0
+	return 0.85 if get_need(st, "energy") < float(LOW["energy"]) or fatigued(st) else 1.0
+
+## Dec 12: the fatigue debuff (a bad night; roadmap 3.4 late nights reuse it). Coffee (FreeLoop.drink) or sleep clears it.
+static func fatigued(st: GameState) -> bool:
+	return bool(st.flags.get("fatigue", false))
 
 # ------------------------------------------------------------------ the clock
 static func abs_min(clock: DayNight) -> float:
@@ -167,6 +171,7 @@ static func tick(st: GameState, clock: DayNight) -> Array:
 ## Sleep: Energy back to 100, and you wake up a little hungry. Call after the clock jump.
 static func slept(st: GameState, clock: DayNight) -> void:
 	set_need(st, "energy", 100.0)
+	st.flags["fatigue"] = false
 	add(st, "hunger", -10.0)
 	sync(st, clock)
 
@@ -258,4 +263,5 @@ static func obs(st: GameState) -> Dictionary:
 	var tm := dive_timings(f)
 	o["dive_parry_window"] = tm[0]
 	o["heavy_legs"] = sprint_mul(st) < 1.0
+	o["fatigued"] = fatigued(st)
 	return o

@@ -150,9 +150,9 @@
     "_doc": "Harbor Transit buses while traffic is on: they track the beats.gd timetable but drive physically (brake for cars, buses, Jules, people, red lights and stop signs) and catch up afterwards.",
     "accel": 1.4,
     "brake": 3.0,
-    "catch_up": 1.5,
+    "catch_up": 1.8,
     "stand_at_cafe_row_s": 2.0,
-    "snap_lag_m": 160.0,
+    "snap_unseen_m": 120, "snap_hard_m": 420, "snap_lag_m": 160.0,
     "half_len": 4.6,
     "half_w": 1.3
   },
@@ -161,9 +161,9 @@
     "sidewalk_m": 1.5,
     "crosswalk_m": 2.2,
     "walk_speed_margin_s": 1.5,
-    "hurry": 1.3,
+    "hurry": 1.4,
     "avoid_look_m": 3.2,
-    "avoid_offset_m": 0.7,
+    "avoid_offset_m": 1.2,
     "midblock": [
       {
         "name": "Cafe Row",
