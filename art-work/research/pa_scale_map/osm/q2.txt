@@ -1,0 +1,8 @@
+[out:json][timeout:90];
+(
+ way["natural"="coastline"](48.08,-123.54,48.16,-123.37);
+ way["highway"~"^(primary|secondary|tertiary|trunk)$"](48.08,-123.54,48.16,-123.37);
+ way["waterway"="stream"](48.07,-123.50,48.13,-123.39);
+ nwr["amenity"="ferry_terminal"](48.11,-123.45,48.13,-123.41);
+);
+out geom;

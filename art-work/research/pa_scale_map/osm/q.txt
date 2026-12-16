@@ -1,0 +1,11 @@
+[out:json][timeout:120];
+(
+ way["natural"="coastline"](48.08,-123.54,48.16,-123.37);
+ way["highway"~"^(primary|secondary|tertiary|trunk|residential|unclassified)$"](48.08,-123.54,48.16,-123.37);
+ way["waterway"~"^(stream|river)$"](48.06,-123.54,48.16,-123.37);
+ nwr["amenity"="ferry_terminal"](48.11,-123.45,48.13,-123.41);
+ way["landuse"="industrial"](48.08,-123.54,48.16,-123.37);
+ way["highway"="cycleway"](48.08,-123.54,48.16,-123.37);
+ way["name"~"Olympic Discovery Trail|Waterfront Trail"](48.08,-123.54,48.16,-123.37);
+);
+out geom;
