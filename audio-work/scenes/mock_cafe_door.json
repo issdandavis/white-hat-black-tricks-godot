@@ -1,0 +1,27 @@
+{
+  "name": "mock_cafe_door",
+  "sample_rate": 44100,
+  "description": "Quick mock used to test the Ardour session builder: a cafe door, a short Izack and Mara exchange, then the door again. Stand-in lines from spoken_samples, not a final scene.",
+  "tracks": {
+    "Ambience": {"gain_db": -8},
+    "Music": {"gain_db": -20}
+  },
+  "ambience": {
+    "file": "../ambience/amb_cafe_interior.ogg",
+    "start": 0.0
+  },
+  "music": {
+    "file": "../music/harbor_end_jaunt.ogg",
+    "start": 0.0
+  },
+  "lines": [
+    {"file": "../voice/spoken_samples/izack_1.ogg", "start": 1.40, "track": "Izack"},
+    {"file": "../voice/spoken_samples/mara_1.ogg",  "start": 7.80, "track": "Mara"},
+    {"file": "../voice/spoken_samples/izack_2.ogg", "start": 11.50, "track": "Izack"},
+    {"file": "../voice/spoken_samples/mara_2.ogg",  "start": 16.30, "track": "Mara"}
+  ],
+  "sfx": [
+    {"file": "../sfx/doors/door_cafe_open_1.ogg",  "start": 0.60},
+    {"file": "../sfx/doors/door_cafe_close_1.ogg", "start": 21.00}
+  ]
+}
