@@ -1,0 +1,68 @@
+{
+ "note": "overlay frames are RGBA PNGs the size of the changed box; place each at (x, y) in the 2208x1242 master space, scaled with the panel",
+ "loops": {
+  "md25_breath": {
+   "panel": "Moving Day 25 landing hold (md_r3_25_landing_hold)",
+   "base": "p8b",
+   "frames": [
+    {
+     "name": "up",
+     "file": "loops/md25_breath_up.png",
+     "x": 723,
+     "y": 359,
+     "w": 899,
+     "h": 457
+    }
+   ],
+   "kind": "breath",
+   "seq": [
+    [
+     "rest",
+     2.4
+    ],
+    [
+     "up",
+     1.2
+    ],
+    [
+     "rest",
+     1.0
+    ]
+   ],
+   "fade": 0.7,
+   "loop": "crossfade 0.7 s in / 0.7 s out; pause 0.8 s between cycles; keep running under the choice card, never during a spoken line",
+   "blink": "NOT exported: at this 28mm framing the eyes are ~3 px, the rendered blink differs from the base by <35/255 on a handful of pixels, so it cannot be seen. Breath carries the hold."
+  },
+  "md02_strap": {
+   "panel": "Moving Day 2 doorway (md_r3_02_bus_doorway)",
+   "base": "p1b",
+   "frames": [
+    {
+     "name": "shift",
+     "file": "loops/md02_strap_shift.png",
+     "x": 685,
+     "y": 607,
+     "w": 647,
+     "h": 480
+    }
+   ],
+   "kind": "strap",
+   "seq": [
+    [
+     "rest",
+     2.0
+    ],
+    [
+     "shift",
+     0.35
+    ],
+    [
+     "rest",
+     0.0
+    ]
+   ],
+   "fade": 0.12,
+   "loop": "once on the silent hold: backpack/shoulder hitch; a second hitch only if the player lingers"
+  }
+ }
+}

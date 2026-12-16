@@ -1,0 +1,68 @@
+{
+ "note": "overlay frames are RGBA PNGs the size of the changed box; place each at (x, y) in the 2208x1242 master space, scaled with the panel",
+ "loops": {
+  "lb17_breath": {
+   "panel": "Last Bus 17 'eleven minutes' (lb_r3_17_eleven_minutes)",
+   "base": "lb4",
+   "frames": [
+    {
+     "name": "up",
+     "file": "loops/lb17_breath_up.png",
+     "x": 473,
+     "y": 450,
+     "w": 1171,
+     "h": 397
+    }
+   ],
+   "kind": "breath",
+   "seq": [
+    [
+     "rest",
+     3.0
+    ],
+    [
+     "up",
+     1.6
+    ],
+    [
+     "rest",
+     1.2
+    ]
+   ],
+   "fade": 1.0,
+   "loop": "slower than Moving Day: crossfade 1.0 s, pause 1.2 s between cycles",
+   "blink": "NOT exported: through the bus glass the eyes are sub-pixel; the rendered blink is below the grain. Breath only."
+  },
+  "lb19_eyes": {
+   "panel": "Last Bus 19 'keep doing that' (lb_r3_19_keep_doing_that)",
+   "base": "lb4b",
+   "frames": [
+    {
+     "name": "open",
+     "file": "loops/lb19_eyes_open.png",
+     "x": 1412,
+     "y": 448,
+     "w": 274,
+     "h": 272
+    }
+   ],
+   "kind": "eyes_lift_once",
+   "seq": [
+    [
+     "rest",
+     1.6
+    ],
+    [
+     "open",
+     1.1
+    ],
+    [
+     "rest",
+     0.0
+    ]
+   ],
+   "fade": 0.25,
+   "loop": "the base has her lids low and dreamy; play ONCE after 'You weren't talking.': lids lift (open) for ~1.1 s then settle back. Half-blink render was within render grain of the base, so 2 states only. No cycle, never auto-advance"
+  }
+ }
+}
