@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://skate_gen/skate_rig.gd" id="1_rig"]
+[ext_resource type="AnimationLibrary" path="res://skate_gen/skate_gen.tres" id="2_lib"]
+[ext_resource type="AnimationLibrary" path="res://skate_gen/skate_gen_bone.tres" id="3_bone"]
+
+[node name="SkateRig" type="Node3D"]
+script = ExtResource("1_rig")
+
+[node name="RootMotion" type="Node3D" parent="."]
+
+[node name="Board" type="Node3D" parent="RootMotion"]
+
+[node name="FootSocket_L" type="Marker3D" parent="RootMotion/Board"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13, 0.17)
+
+[node name="FootSocket_R" type="Marker3D" parent="RootMotion/Board"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13, -0.2)
+
+[node name="Rider" type="Node3D" parent="RootMotion"]
+
+[node name="Skeleton3D" type="Skeleton3D" parent="RootMotion"]
+bones/0/name = "prop_board"
+bones/0/parent = -1
+bones/0/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+bones/0/enabled = true
+bones/0/position = Vector3(0, 0, 0)
+bones/0/rotation = Quaternion(0, 0, 0, 1)
+bones/0/scale = Vector3(1, 1, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"skate_gen": ExtResource("2_lib"),
+&"skate_gen_bone": ExtResource("3_bone")
+}

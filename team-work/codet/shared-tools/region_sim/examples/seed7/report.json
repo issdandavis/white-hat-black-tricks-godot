@@ -1,0 +1,239 @@
+{
+ "checks": [
+  {
+   "check": "rivers_flow_downhill",
+   "detail": "0 uphill steps in 88 waterways",
+   "ok": true
+  },
+  {
+   "check": "rivers_reach_an_outlet",
+   "detail": "0 waterways end on dry land (ocean/lake/river/edge are fine)",
+   "ok": true
+  },
+  {
+   "check": "some_river_reaches_the_sea",
+   "detail": "14 waterways reach the ocean",
+   "ok": true
+  },
+  {
+   "check": "every_town_linked_by_road",
+   "detail": "unlinked: none",
+   "ok": true
+  },
+  {
+   "check": "no_zones_on_water",
+   "detail": "0 zoned water cells",
+   "ok": true
+  },
+  {
+   "check": "zones_have_street_frontage",
+   "detail": "0 zoned cells without a street/arterial next to them (0 roadside homesteads allowed)",
+   "ok": true
+  },
+  {
+   "check": "satellites_2_to_4_distinct",
+   "detail": "4 satellites: Gantry Ridge, Coldwater Bend, Hemlock Hollow, Saltgrass Landing",
+   "ok": true
+  },
+  {
+   "check": "every_town_has_people",
+   "detail": "empty: none",
+   "ok": true
+  },
+  {
+   "check": "highways_link_satellites",
+   "detail": "6 highway links",
+   "ok": true
+  }
+ ],
+ "days": 30,
+ "digest": "5251315184b4b407",
+ "files": {
+  "decisions": "/workspace/shared-tools/region_sim/examples/seed7/decisions.jsonl",
+  "growth_log_jsonl": "/workspace/shared-tools/region_sim/examples/seed7/growth_log.jsonl",
+  "growth_log_md": "/workspace/shared-tools/region_sim/examples/seed7/growth_log.md",
+  "heightmap_meta": "/workspace/shared-tools/region_sim/examples/seed7/heightmap/heightmap_meta.json",
+  "heightmap_r16": "/workspace/shared-tools/region_sim/examples/seed7/heightmap/region.r16",
+  "map_height": "/workspace/shared-tools/region_sim/examples/seed7/maps/height.png",
+  "map_overview": "/workspace/shared-tools/region_sim/examples/seed7/maps/overview.png",
+  "map_rivers": "/workspace/shared-tools/region_sim/examples/seed7/maps/rivers.png",
+  "map_roads": "/workspace/shared-tools/region_sim/examples/seed7/maps/roads.png",
+  "map_wb_preview": "/workspace/shared-tools/region_sim/examples/seed7/maps/wb_preview.png",
+  "map_zones": "/workspace/shared-tools/region_sim/examples/seed7/maps/zones.png",
+  "region_json": "/workspace/shared-tools/region_sim/examples/seed7/region.json",
+  "wb_world": "/workspace/shared-tools/region_sim/examples/seed7/wb_world"
+ },
+ "grid": {
+  "axes": "metres, +x east, +z south, +y up (Godot / world_build convention)",
+  "bounds_xz": [
+   -2560.0,
+   -2560.0,
+   2560.0,
+   2560.0
+  ],
+  "cell_m": 32.0,
+  "height": 160,
+  "origin_xz": [
+   -2560.0,
+   -2560.0
+  ],
+  "width": 160
+ },
+ "llm_usage": null,
+ "policy": {
+  "policy": "rule"
+ },
+ "policy_stats": {
+  "decisions": 219
+ },
+ "population": 838,
+ "schema": "region-sim-report/1",
+ "seed": 7,
+ "settlements": [
+  {
+   "exports": [
+    "goods",
+    "knowledge"
+   ],
+   "id": "harbor_end",
+   "imports": [
+    "food",
+    "fuel"
+   ],
+   "kind": "college_town",
+   "name": "Harbor End",
+   "popularity": 82.86,
+   "population": 243,
+   "street_layout": "organic"
+  },
+  {
+   "exports": [
+    "goods",
+    "knowledge",
+    "stone"
+   ],
+   "id": "spirewater",
+   "imports": [
+    "food",
+    "fuel"
+   ],
+   "kind": "big_city",
+   "name": "Spirewater",
+   "popularity": 65.07,
+   "population": 384,
+   "street_layout": "organic"
+  },
+  {
+   "exports": [
+    "fuel",
+    "goods",
+    "stone"
+   ],
+   "id": "gantry_ridge",
+   "imports": [
+    "food"
+   ],
+   "kind": "crossroads",
+   "name": "Gantry Ridge",
+   "popularity": 64.91,
+   "population": 63,
+   "street_layout": "strip"
+  },
+  {
+   "exports": [
+    "food",
+    "fuel"
+   ],
+   "id": "coldwater_bend",
+   "imports": [],
+   "kind": "river_highway_town",
+   "name": "Coldwater Bend",
+   "popularity": 81.41,
+   "population": 48,
+   "street_layout": "main_street"
+  },
+  {
+   "exports": [
+    "goods",
+    "stone",
+    "wood"
+   ],
+   "id": "hemlock_hollow",
+   "imports": [
+    "food",
+    "fuel"
+   ],
+   "kind": "logging_town",
+   "name": "Hemlock Hollow",
+   "popularity": 83.3,
+   "population": 52,
+   "street_layout": "main_street"
+  },
+  {
+   "exports": [
+    "food",
+    "goods"
+   ],
+   "id": "saltgrass_landing",
+   "imports": [
+    "fuel"
+   ],
+   "kind": "fishing_hamlet",
+   "name": "Saltgrass Landing",
+   "popularity": 83.38,
+   "population": 48,
+   "street_layout": "main_street"
+  }
+ ],
+ "terrain": {
+  "bay_u": 0.5839,
+  "eroded_m3_proxy": 167624.9,
+  "erosion": "medium",
+  "forest": "normal",
+  "lakes": "some",
+  "lowest_m": -64.1,
+  "mountain_flank_u": 0.88,
+  "peak_m": 824.6,
+  "ridge": "cascade",
+  "river_threshold_cells": 608.7,
+  "rivers": "normal",
+  "stream_threshold_cells": 101.5,
+  "valley_head_u": 0.5667
+ },
+ "timing_s": {
+  "days_s": 1.46,
+  "founding_s": 0.84,
+  "maps_s": 1.01,
+  "terrain_s": 1.43,
+  "total_s": 3.73,
+  "wb_s": 23.15
+ },
+ "verdict": "PASS",
+ "world_build": {
+  "counts": {
+   "buildings": 365,
+   "npc_spawns": 24,
+   "paths": 388,
+   "trees": 1500,
+   "zone_rects": 1542
+  },
+  "export_dir": "/workspace/shared-tools/region_sim/examples/seed7/wb_export/world_build",
+  "export_exit": 0,
+  "ok": true,
+  "ops_refused": 0,
+  "ops_submitted": 3819,
+  "preview_exit": 0,
+  "refused_examples": [],
+  "regions": "10x10 of 512 m",
+  "validate": {
+   "by_rule": {
+    "warning:path_kind": 6
+   },
+   "error_examples": [],
+   "errors": 0,
+   "exit": 0,
+   "warnings": 6
+  },
+  "world": "/workspace/shared-tools/region_sim/examples/seed7/wb_world"
+ }
+}

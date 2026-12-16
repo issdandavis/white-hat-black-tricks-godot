@@ -1,0 +1,98 @@
+{
+  "schema": "world_build/chunk_manifest/1",
+  "region": "r4_3",
+  "bounds": [
+    -512.0,
+    -1024.0,
+    0.0,
+    -512.0
+  ],
+  "ops_hash": "90fa7ca7bf52b13e168c4ede80c25344f7e156c4a3bccd6bf69105d848f180cc",
+  "head_seq": 60,
+  "counts": {
+    "entities": 28,
+    "zones": 24,
+    "paths": 8,
+    "npcs": 0,
+    "npc_total": 0,
+    "multimeshes": 1,
+    "instanced": 2
+  },
+  "multimeshes": [
+    {
+      "node": "mm_builtin_tree",
+      "asset": "builtin:tree",
+      "count": 26,
+      "entity_ids": [
+        "e-r4_3-35",
+        "e-r4_3-36",
+        "e-r4_3-37",
+        "e-r4_3-38",
+        "e-r4_3-39",
+        "e-r4_3-40",
+        "e-r4_3-41",
+        "e-r4_3-42",
+        "e-r4_3-43",
+        "e-r4_3-44",
+        "e-r4_3-45",
+        "e-r4_3-46",
+        "e-r4_3-47",
+        "e-r4_3-48",
+        "e-r4_3-49",
+        "e-r4_3-50",
+        "e-r4_3-51",
+        "e-r4_3-52",
+        "e-r4_3-53",
+        "e-r4_3-54",
+        "e-r4_3-55",
+        "e-r4_3-56",
+        "e-r4_3-57",
+        "e-r4_3-58",
+        "e-r4_3-59",
+        "e-r4_3-60"
+      ],
+      "class": "tree",
+      "visibility_range": [
+        0.0,
+        220.0,
+        30.0
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "path": "builtin:house",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    },
+    {
+      "path": "builtin:tree",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    }
+  ],
+  "scene": "res://world_build/chunks/r4_3.tscn",
+  "terrain": {
+    "heightmap": "/workspace/shared-tools/region_sim/examples/seed7/wb_world/terrain/region.r16",
+    "grid": [
+      160,
+      160
+    ],
+    "snapped": {
+      "entities": 28,
+      "npcs": 0,
+      "path_points": 44
+    },
+    "entity_y_range": [
+      62.44170079222634,
+      143.03231770650234
+    ],
+    "npc_y_range": null
+  }
+}

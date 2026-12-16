@@ -1,0 +1,16 @@
+{
+ "format": "r16, unsigned 16-bit little-endian, row-major; row 0 = min_z (north), col 0 = min_x (west)",
+ "width": 160,
+ "height": 160,
+ "min_x": -2544.0,
+ "max_x": 2544.0,
+ "min_z": -2544.0,
+ "max_z": 2544.0,
+ "spacing_m": 32.0,
+ "min_elevation_m": -64.07789279723578,
+ "max_elevation_m": 824.5598928357646,
+ "decode": "y = min_elevation_m + v / 65535 * (max_elevation_m - min_elevation_m); x = min_x + col * spacing_m; z = min_z + row * spacing_m",
+ "axes": "metres, +x east, +z south, +y up",
+ "sea_level_m": 0.0,
+ "source": "region_sim 1.0.0 seed 7 (original, procedurally generated; CC0-compatible)"
+}

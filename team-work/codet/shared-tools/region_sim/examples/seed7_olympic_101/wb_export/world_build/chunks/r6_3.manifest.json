@@ -1,0 +1,99 @@
+{
+  "schema": "world_build/chunk_manifest/1",
+  "region": "r6_3",
+  "bounds": [
+    512.0,
+    -1024.0,
+    1024.0,
+    -512.0
+  ],
+  "ops_hash": "e068d0bcb3fb2a17b9c60c54ae1b55d71f78d30e35c83b4d6b62c530ce7f2c8b",
+  "head_seq": 62,
+  "counts": {
+    "entities": 35,
+    "zones": 24,
+    "paths": 3,
+    "npcs": 0,
+    "npc_total": 0,
+    "multimeshes": 1,
+    "instanced": 0
+  },
+  "multimeshes": [
+    {
+      "node": "mm_builtin_tree",
+      "asset": "builtin:tree",
+      "count": 35,
+      "entity_ids": [
+        "e-r6_3-28",
+        "e-r6_3-29",
+        "e-r6_3-30",
+        "e-r6_3-31",
+        "e-r6_3-32",
+        "e-r6_3-33",
+        "e-r6_3-34",
+        "e-r6_3-35",
+        "e-r6_3-36",
+        "e-r6_3-37",
+        "e-r6_3-38",
+        "e-r6_3-39",
+        "e-r6_3-40",
+        "e-r6_3-41",
+        "e-r6_3-42",
+        "e-r6_3-43",
+        "e-r6_3-44",
+        "e-r6_3-45",
+        "e-r6_3-46",
+        "e-r6_3-47",
+        "e-r6_3-48",
+        "e-r6_3-49",
+        "e-r6_3-50",
+        "e-r6_3-51",
+        "e-r6_3-52",
+        "e-r6_3-53",
+        "e-r6_3-54",
+        "e-r6_3-55",
+        "e-r6_3-56",
+        "e-r6_3-57",
+        "e-r6_3-58",
+        "e-r6_3-59",
+        "e-r6_3-60",
+        "e-r6_3-61",
+        "e-r6_3-62"
+      ],
+      "class": "tree",
+      "visibility_range": [
+        0.0,
+        220.0,
+        30.0
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "path": "builtin:tree",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    }
+  ],
+  "scene": "res://world_build/chunks/r6_3.tscn",
+  "terrain": {
+    "heightmap": "/workspace/shared-tools/region_sim/examples/seed7_olympic_101/wb_world/terrain/region.r16",
+    "grid": [
+      160,
+      160
+    ],
+    "snapped": {
+      "entities": 35,
+      "npcs": 0,
+      "path_points": 45
+    },
+    "entity_y_range": [
+      25.357658766745118,
+      148.74631699620642
+    ],
+    "npc_y_range": null
+  }
+}

@@ -1,0 +1,623 @@
+{
+  "schema": "llm-playtest-report/1",
+  "tool": "llm_playtest",
+  "version": "1.0.0",
+  "protocol": "wbt-agent/1",
+  "started": "2026-12-09T15:16:46-0800",
+  "wall_s": 4.35,
+  "verdict": "fail",
+  "exit_code": 1,
+  "stop_reason": "error_streak",
+  "goal": {
+    "id": "explore_room",
+    "title": "Explore the starting area",
+    "text": "Look around the starting area: walk to at least three different named places or objects, check what is nearby at each, and note anything that looks wrong.",
+    "persona": "A curious first-time player who looks around before doing anything.",
+    "model_claimed_done": false,
+    "model_goal_met": null,
+    "conditions_met": false,
+    "success_conditions": {
+      "min_places": 3
+    }
+  },
+  "run": {
+    "seed": 1,
+    "start": "day1",
+    "max_steps": 40,
+    "steps_taken": 18,
+    "vision": false,
+    "fail_on": "major",
+    "allowed_actions": [
+      "go_to",
+      "interact",
+      "talk",
+      "choose",
+      "wait",
+      "low",
+      "board_on",
+      "board_off",
+      "skate_trick",
+      "sleep",
+      "observe",
+      "places"
+    ],
+    "thresholds": {
+      "stuck_window": 6,
+      "stuck_eps_m": 0.5,
+      "loop_repeat": 4,
+      "loop_cycles": 3,
+      "patience": 3
+    }
+  },
+  "meta": {
+    "provider": "mock",
+    "model": "mock-playtester",
+    "scenario": "explore",
+    "base_url": "mock://offline",
+    "target": "snapshot of /workspace/college-hacker-game/godot_slice (setup 5.5s, headless fast)"
+  },
+  "bridge": {
+    "hello": {
+      "protocol": "wbt-agent/1",
+      "schema_version": 1,
+      "fast": true,
+      "headless": true
+    },
+    "calls": 21,
+    "latency_s": {
+      "n": 21,
+      "mean": 0.207,
+      "p50": 0.01,
+      "p95": 1.214,
+      "max": 2.218
+    }
+  },
+  "llm": {
+    "latency_s": {
+      "n": 18,
+      "mean": 0.0,
+      "p50": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+    },
+    "tokens": {
+      "prompt": 75993,
+      "completion": 662,
+      "total": 76655
+    },
+    "calls": 18,
+    "retries": 0,
+    "malformed_replies": 0,
+    "repaired": 0,
+    "fallbacks": 0,
+    "dropped_args": 0,
+    "llm_errors": 0,
+    "frames_sent": 0,
+    "frames_missing": 0
+  },
+  "failures": [
+    {
+      "kind": "error_streak",
+      "severity": "major",
+      "step": 15,
+      "detail": "the last 5 bridge calls all failed ({'busy': 5}) (persisted 3 more steps)",
+      "count": 1
+    }
+  ],
+  "anomalies": [
+    {
+      "kind": "error_streak",
+      "severity": "major",
+      "step": 15,
+      "detail": "the last 5 bridge calls all failed ({'busy': 5}) (persisted 3 more steps)",
+      "source": "detector",
+      "recovered": false,
+      "escalated": true
+    }
+  ],
+  "bugs": [],
+  "coverage": {
+    "places_visited": [
+      "place:laundry_counter"
+    ],
+    "areas_visited": [
+      "Cafe Row"
+    ],
+    "n_places": 1,
+    "interactables_seen": 16,
+    "interacted": [
+      "beat:unpack_box:C",
+      "beat:unpack_place",
+      "pc"
+    ],
+    "talked_to": [
+      "npc:Dot*"
+    ],
+    "menus_seen": [
+      "The 'SOMEDAY' box. Nothing here is timed."
+    ],
+    "speakers": [
+      "Dot*"
+    ],
+    "actions_used": {
+      "go_to": 8,
+      "talk": 1,
+      "interact": 8,
+      "choose": 1
+    },
+    "bridge_errors_by_code": {
+      "not_in_focus": 3,
+      "busy": 8
+    },
+    "distance_m": 8.2,
+    "bounds_xz": [
+      -4.6,
+      -11.7,
+      -2.1,
+      -8.3
+    ]
+  },
+  "steps": [
+    {
+      "n": 1,
+      "action": "go_to",
+      "args": {
+        "target": "npc:Dot*",
+        "gait": "walk"
+      },
+      "thought": "walk up to Dot*",
+      "note": "",
+      "bug_flag": null,
+      "fallback": false,
+      "repaired": false,
+      "llm_s": 0.0,
+      "tokens": 1662,
+      "raw": "{\"action\": \"go_to\", \"args\": {\"target\": \"npc:Dot*\", \"gait\": \"walk\"}, \"thought\": \"walk up to Dot*\", \"observation_note\": \"\", \"bug_flag\": null, \"done\": false}",
+      "bridge_ok": true,
+      "bridge_s": 1.214,
+      "clock": "07:30",
+      "place": "place:laundry_counter",
+      "pos": [
+        -2.051,
+        -8.251
+      ]
+    },
+    {
+      "n": 2,
+      "action": "talk",
+      "args": {
+        "id": "npc:Dot*"
+      },
+      "thought": "say hi",
+      "note": "",
+      "bug_flag": null,
+      "fallback": false,
+      "repaired": false,
+      "llm_s": 0.0,
+      "tokens": 2154,
+      "raw": "{\"action\": \"talk\", \"args\": {\"id\": \"npc:Dot*\"}, \"thought\": \"say hi\", \"observation_note\": \"\", \"bug_flag\": null, \"done\": false}",
+      "bridge_ok": true,
+      "bridge_s": 0.013,
+      "clock": "07:30",
+      "place": "place:laundry_counter",
+      "pos": [
+        -2.051,
+        -8.251
+      ]
+    },
+    {
+      "n": 3,
+      "action": "interact",
+      "args": {
+        "id": "place:laundry_counter"
+      },
+      "thought": "use laundry counter",
+      "note": "",
+      "bug_flag": null,
+      "fallback": false,
+      "repaired": false,
+      "llm_s": 0.0,
+      "tokens": 2677,
+      "raw": "{\"action\": \"interact\", \"args\": {\"id\": \"place:laundry_counter\"}, \"thought\": \"use laundry counter\", \"observation_note\": \"\", \"bug_flag\": null, \"done\": false}",
+      "bridge_ok": false,
+      "bridge_s": 0.025,
+      "clock": "07:30",
+      "place": "place:laundry_counter",
+      "pos": [
+        -2.569,
+        -8.332
+      ],
+      "error": {
+        "code": "not_in_focus",
+        "message": "Standing by 'place:laundry_counter' but [E] would do 'npc:Dot*' here."
+      }
+    },
+    {
+      "n": 4,
+      "action": "go_to",
+      "args": {
+        "target": "beat:unpack_box:C",
+        "gait": "jog"
+      },
+      "thought": "approach the 'SOMEDAY' box",
+      "note": "",
+      "bug_flag": null,
+      "fallback": false,
+      "repaired": false,
+      "llm_s": 0.0,
+      "tokens": 3211,
+      "raw": "{\"action\": \"go_to\", \"args\": {\"target\": \"beat:unpack_box:C\", \"gait\": \"jog\"}, \"thought\": \"approach the 'SOMEDAY' box\", \"observation_note\": \"\", \"bug_flag\": null, \"done\": false}",
+      "bridge_ok": true,
+      "bridge_s": 0.642,
+      "clock": "07:30",
+      "place": "place:laundry_counter",
+      "pos": [
+        -3.55,
+        -10.278
+      ]
+    },
+    {
+      "n": 5,
+      "action": "interact",
+      "args": {
+        "id": "beat:unpack_box:C"
+      },
+      "thought": "use the 'SOMEDAY' box",
+      "note": "",
+      "bug_flag": null,
+      "fallback": false,
+      "repaired": false,
+      "llm_s": 0.0,
+      "tokens": 3728,
+      "raw": "{\"action\": \"interact\", \"args\": {\"id\": \"beat:unpack_box:C\"}, \"thought\": \"use the 'SOMEDAY' box\", \"observation_note\": \"\", \"bug_flag\": null, \"done\": false}",
+      "bridge_ok": true,
+      "bridge_s": 0.016,
+      "clock": "07:30",
+      "place": "place:laundry_counter",
+      "pos": [
+        -3.55,
+        -10.278
+      ]
+    },
+    {
+      "n": 6,
+      "action": "choose",
+      "args": {
+        "index": 0
+      },
+      "thought": "answer the menu",
+      "note": "",
+      "bug_flag": null,
+      "fallback": false,
+      "repaired": false,
+      "llm_s": 0.0,
+      "tokens": 4268,
+      "raw": "{\"action\": \"choose\", \"args\": {\"index\": 0}, \"thought\": \"answer the menu\", \"observation_note\": \"\", \"bug_flag\": null, \"done\": false}",
+      "bridge_ok": true,
+      "bridge_s": 0.014,
+      "clock": "07:30",
+      "place": "place:laundry_counter",
+      "pos": [
+        -3.55,
+        -10.278
+      ]
+    },
+    {
+      "n": 7,
+      "action": "interact",
+      "args": {
+        "id": "beat:bed"
+      },
+      "thought": "use your bed",
+      "note": "",
+      "bug_flag": null,
+      "fallback": false,
+      "repaired": false,
+      "llm_s": 0.0,
+      "tokens": 4815,
+      "raw": "{\"action\": \"interact\", \"args\": {\"id\": \"beat:bed\"}, \"thought\": \"use your bed\", \"observation_note\": \"\", \"bug_flag\": null, \"done\": false}",
+      "bridge_ok": false,
+      "bridge_s": 0.03,
+      "clock": "07:30",
+      "place": "place:laundry_counter",
+      "pos": [
+        -3.035,
+        -10.599
+      ],
+      "error": {
+        "code": "not_in_focus",
+        "message": "Standing by 'beat:bed' but [E] would do 'beat:unpack_box:C' here."
+      }
+    },
+    {
+      "n": 8,
+      "action": "interact",
+      "args": {
+        "id": "beat:unpack_box:A"
+      },
+      "thought": "use the 'STUFF (fragile)' box",
+      "note": "",
+      "bug_flag": null,
+      "fallback": false,
+      "repaired": false,
+      "llm_s": 0.0,
+      "tokens": 4905,
+      "raw": "{\"action\": \"interact\", \"args\": {\"id\": \"beat:unpack_box:A\"}, \"thought\": \"use the 'STUFF (fragile)' box\", \"observation_note\": \"\", \"bug_flag\": null, \"done\": false}",
+      "bridge_ok": false,
+      "bridge_s": 0.062,
+      "clock": "07:30",
+      "place": "place:laundry_counter",
+      "pos": [
+        -4.571,
+        -10.248
+      ],
+      "error": {
+        "code": "not_in_focus",
+        "message": "Standing by 'beat:unpack_box:A' but [E] would do 'beat:unpack_place' here."
+      }
+    },
+    {
+      "n": 9,
+      "action": "interact",
+      "args": {
+        "id": "beat:unpack_place"
+      },
+      "thought": "use the gold outline for what you're holding",
+      "note": "",
+      "bug_flag": null,
+      "fallback": false,
+      "repaired": false,
+      "llm_s": 0.0,
+      "tokens": 4976,
+      "raw": "{\"action\": \"interact\", \"args\": {\"id\": \"beat:unpack_place\"}, \"thought\": \"use the gold outline for what you're holding\", \"observation_note\": \"\", \"bug_flag\": null, \"done\": false}",
+      "bridge_ok": true,
+      "bridge_s": 0.01,
+      "clock": "07:30",
+      "place": "place:laundry_counter",
+      "pos": [
+        -4.571,
+        -10.248
+      ]
+    },
+    {
+      "n": 10,
+      "action": "interact",
+      "args": {
+        "id": "pc"
+      },
+      "thought": "use your PC (CampusOS)",
+      "note": "",
+      "bug_flag": null,
+      "fallback": false,
+      "repaired": false,
+      "llm_s": 0.0,
+      "tokens": 4991,
+      "raw": "{\"action\": \"interact\", \"args\": {\"id\": \"pc\"}, \"thought\": \"use your PC (CampusOS)\", \"observation_note\": \"\", \"bug_flag\": null, \"done\": false}",
+      "bridge_ok": true,
+      "bridge_s": 0.066,
+      "clock": "07:30",
+      "place": "place:laundry_counter",
+      "pos": [
+        -4.594,
+        -11.699
+      ]
+    },
+    {
+      "n": 11,
+      "action": "interact",
+      "args": {
+        "id": "beat:day1:phone"
+      },
+      "thought": "use phone + student ID",
+      "note": "",
+      "bug_flag": null,
+      "fallback": false,
+      "repaired": false,
+      "llm_s": 0.0,
+      "tokens": 4967,
+      "raw": "{\"action\": \"interact\", \"args\": {\"id\": \"beat:day1:phone\"}, \"thought\": \"use phone + student ID\", \"observation_note\": \"\", \"bug_flag\": null, \"done\": false}",
+      "bridge_ok": false,
+      "bridge_s": 0.004,
+      "clock": "07:30",
+      "place": "place:laundry_counter",
+      "pos": [
+        -4.594,
+        -11.699
+      ],
+      "error": {
+        "code": "busy",
+        "message": "the PC terminal is open"
+      }
+    },
+    {
+      "n": 12,
+      "action": "go_to",
+      "args": {
+        "target": "beat:radio",
+        "gait": "jog"
+      },
+      "thought": "approach the radio",
+      "note": "",
+      "bug_flag": null,
+      "fallback": false,
+      "repaired": false,
+      "llm_s": 0.0,
+      "tokens": 4972,
+      "raw": "{\"action\": \"go_to\", \"args\": {\"target\": \"beat:radio\", \"gait\": \"jog\"}, \"thought\": \"approach the radio\", \"observation_note\": \"\", \"bug_flag\": null, \"done\": false}",
+      "bridge_ok": false,
+      "bridge_s": 0.004,
+      "clock": "07:30",
+      "place": "place:laundry_counter",
+      "pos": [
+        -4.594,
+        -11.699
+      ],
+      "error": {
+        "code": "busy",
+        "message": "the PC terminal is open"
+      }
+    },
+    {
+      "n": 13,
+      "action": "interact",
+      "args": {
+        "id": "beat:radio"
+      },
+      "thought": "use the radio",
+      "note": "",
+      "bug_flag": null,
+      "fallback": false,
+      "repaired": false,
+      "llm_s": 0.0,
+      "tokens": 4951,
+      "raw": "{\"action\": \"interact\", \"args\": {\"id\": \"beat:radio\"}, \"thought\": \"use the radio\", \"observation_note\": \"\", \"bug_flag\": null, \"done\": false}",
+      "bridge_ok": false,
+      "bridge_s": 0.004,
+      "clock": "07:30",
+      "place": "place:laundry_counter",
+      "pos": [
+        -4.594,
+        -11.699
+      ],
+      "error": {
+        "code": "busy",
+        "message": "the PC terminal is open"
+      }
+    },
+    {
+      "n": 14,
+      "action": "go_to",
+      "args": {
+        "target": "place:cafe_counter"
+      },
+      "thought": "visit cafe counter",
+      "note": "",
+      "bug_flag": null,
+      "fallback": false,
+      "repaired": false,
+      "llm_s": 0.0,
+      "tokens": 4923,
+      "raw": "{\"action\": \"go_to\", \"args\": {\"target\": \"place:cafe_counter\"}, \"thought\": \"visit cafe counter\", \"observation_note\": \"\", \"bug_flag\": null, \"done\": false}",
+      "bridge_ok": false,
+      "bridge_s": 0.004,
+      "clock": "07:30",
+      "place": "place:laundry_counter",
+      "pos": [
+        -4.594,
+        -11.699
+      ],
+      "error": {
+        "code": "busy",
+        "message": "the PC terminal is open"
+      }
+    },
+    {
+      "n": 15,
+      "action": "go_to",
+      "args": {
+        "target": "place:bench"
+      },
+      "thought": "visit bench",
+      "note": "",
+      "bug_flag": null,
+      "fallback": false,
+      "repaired": false,
+      "llm_s": 0.0,
+      "tokens": 4885,
+      "raw": "{\"action\": \"go_to\", \"args\": {\"target\": \"place:bench\"}, \"thought\": \"visit bench\", \"observation_note\": \"\", \"bug_flag\": null, \"done\": false}",
+      "bridge_ok": false,
+      "bridge_s": 0.004,
+      "clock": "07:30",
+      "place": "place:laundry_counter",
+      "pos": [
+        -4.594,
+        -11.699
+      ],
+      "error": {
+        "code": "busy",
+        "message": "the PC terminal is open"
+      }
+    },
+    {
+      "n": 16,
+      "action": "go_to",
+      "args": {
+        "target": "place:cafe_counter"
+      },
+      "thought": "visit cafe counter",
+      "note": "",
+      "bug_flag": null,
+      "fallback": false,
+      "repaired": false,
+      "llm_s": 0.0,
+      "tokens": 4864,
+      "raw": "{\"action\": \"go_to\", \"args\": {\"target\": \"place:cafe_counter\"}, \"thought\": \"visit cafe counter\", \"observation_note\": \"\", \"bug_flag\": null, \"done\": false}",
+      "bridge_ok": false,
+      "bridge_s": 0.004,
+      "clock": "07:30",
+      "place": "place:laundry_counter",
+      "pos": [
+        -4.594,
+        -11.699
+      ],
+      "error": {
+        "code": "busy",
+        "message": "the PC terminal is open"
+      }
+    },
+    {
+      "n": 17,
+      "action": "go_to",
+      "args": {
+        "target": "place:cafe_counter"
+      },
+      "thought": "visit cafe counter",
+      "note": "",
+      "bug_flag": null,
+      "fallback": false,
+      "repaired": false,
+      "llm_s": 0.0,
+      "tokens": 4847,
+      "raw": "{\"action\": \"go_to\", \"args\": {\"target\": \"place:cafe_counter\"}, \"thought\": \"visit cafe counter\", \"observation_note\": \"\", \"bug_flag\": null, \"done\": false}",
+      "bridge_ok": false,
+      "bridge_s": 0.004,
+      "clock": "07:30",
+      "place": "place:laundry_counter",
+      "pos": [
+        -4.594,
+        -11.699
+      ],
+      "error": {
+        "code": "busy",
+        "message": "the PC terminal is open"
+      }
+    },
+    {
+      "n": 18,
+      "action": "go_to",
+      "args": {
+        "target": "place:cafe_counter"
+      },
+      "thought": "visit cafe counter",
+      "note": "",
+      "bug_flag": null,
+      "fallback": false,
+      "repaired": false,
+      "llm_s": 0.0,
+      "tokens": 4859,
+      "raw": "{\"action\": \"go_to\", \"args\": {\"target\": \"place:cafe_counter\"}, \"thought\": \"visit cafe counter\", \"observation_note\": \"\", \"bug_flag\": null, \"done\": false}",
+      "bridge_ok": false,
+      "bridge_s": 0.004,
+      "clock": "07:30",
+      "place": "place:laundry_counter",
+      "pos": [
+        -4.594,
+        -11.699
+      ],
+      "error": {
+        "code": "busy",
+        "message": "the PC terminal is open"
+      }
+    }
+  ]
+}

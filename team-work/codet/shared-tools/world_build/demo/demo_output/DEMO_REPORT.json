@@ -1,0 +1,675 @@
+{
+  "ok": true,
+  "elapsed_s": 3.74,
+  "checks": {
+    "all_agents_finished": true,
+    "hash_chains_verify": true,
+    "no_duplicate_ops": true,
+    "no_lost_ops": true,
+    "ops_attributed_to_right_agent": true,
+    "every_planned_op_landed": true,
+    "intruder_refused": true,
+    "dead_lease_taken_over": true,
+    "seam_contention_happened_and_resolved": true,
+    "crash_retry_not_duplicated": true,
+    "world_validates_with_0_errors": true,
+    "diff_sees_oops": true,
+    "rollback_restores_state": true
+  },
+  "validation": {
+    "errors": 0,
+    "warnings": 0,
+    "ok": true
+  },
+  "issues": [],
+  "ops_in_logs": 101,
+  "planned_ops": 101,
+  "heads": {
+    "r0_0": 28,
+    "r1_0": 22,
+    "r2_0": 17,
+    "r0_1": 11,
+    "r1_1": 14,
+    "r2_1": 9
+  },
+  "seam_conflicts": 9,
+  "agents": {
+    "intruder": {
+      "ok": true,
+      "committed": 0,
+      "stats": null,
+      "error": null
+    },
+    "cafe_builder": {
+      "ok": true,
+      "committed": 39,
+      "stats": {
+        "seam_conflicts": 0,
+        "lease_conflicts": 0,
+        "batches": 10
+      },
+      "error": null
+    },
+    "plaza_builder": {
+      "ok": true,
+      "committed": 36,
+      "stats": {
+        "seam_conflicts": 9,
+        "lease_conflicts": 0,
+        "batches": 9
+      },
+      "error": null
+    },
+    "campus_builder": {
+      "ok": true,
+      "committed": 26,
+      "stats": {
+        "seam_conflicts": 0,
+        "lease_conflicts": 16,
+        "batches": 7
+      },
+      "error": null
+    }
+  },
+  "events": [
+    {
+      "t": 1796502419.77,
+      "agent": "director",
+      "msg": "ghost_builder holds r2_1 for 1.5 s and then dies (no heartbeat)"
+    },
+    {
+      "t": 1796502419.779,
+      "agent": "cafe_builder",
+      "msg": "claimed r0_0",
+      "tries": 1
+    },
+    {
+      "t": 1796502419.779,
+      "agent": "campus_builder",
+      "msg": "probe: r2_1 refused (region r2_1 is held by ghost_builder for another 1s)",
+      "conflict": "lease"
+    },
+    {
+      "t": 1796502419.785,
+      "agent": "campus_builder",
+      "msg": "claimed r2_0",
+      "tries": 1
+    },
+    {
+      "t": 1796502419.795,
+      "agent": "campus_builder",
+      "msg": "r2_0 zones: 5 ops -> seq 5 (seams r1_0|r2_0, r1_1|r2_0, r2_0|r2_1)"
+    },
+    {
+      "t": 1796502419.798,
+      "agent": "campus_builder",
+      "msg": "r2_0 halls: 2 ops -> seq 7"
+    },
+    {
+      "t": 1796502419.803,
+      "agent": "campus_builder",
+      "msg": "r2_0 quad: 9 ops -> seq 16"
+    },
+    {
+      "t": 1796502419.806,
+      "agent": "cafe_builder",
+      "msg": "r0_0 zones: 4 ops -> seq 4 (seams r0_0|r0_1, r0_0|r1_0, r0_0|r1_1)"
+    },
+    {
+      "t": 1796502419.81,
+      "agent": "cafe_builder",
+      "msg": "r0_0 shops: 3 ops -> seq 7"
+    },
+    {
+      "t": 1796502419.81,
+      "agent": "plaza_builder",
+      "msg": "claimed r1_0",
+      "tries": 1
+    },
+    {
+      "t": 1796502419.816,
+      "agent": "plaza_builder",
+      "msg": "r1_0 zones: 5 ops -> seq 5 (seams r0_0|r1_0, r0_1|r1_0, r1_0|r1_1, r1_0|r2_0, r1_0|r2_1)"
+    },
+    {
+      "t": 1796502419.817,
+      "agent": "plaza_builder",
+      "msg": "r1_0 civic: 1 ops -> seq 6"
+    },
+    {
+      "t": 1796502419.82,
+      "agent": "plaza_builder",
+      "msg": "r1_0 skate_plaza: 9 ops -> seq 15"
+    },
+    {
+      "t": 1796502419.822,
+      "agent": "plaza_builder",
+      "msg": "r1_0 busker: 4 ops -> seq 19"
+    },
+    {
+      "t": 1796502419.828,
+      "agent": "campus_builder",
+      "msg": "r2_0 front_st_east: 1 ops -> seq 17 (seams r1_0|r2_0, r1_1|r2_0, r2_0|r2_1)"
+    },
+    {
+      "t": 1796502419.828,
+      "agent": "campus_builder",
+      "msg": "r2_1 busy (region r2_1 is held by ghost_builder for another 1s); waiting",
+      "conflict": "lease"
+    },
+    {
+      "t": 1796502419.832,
+      "agent": "cafe_builder",
+      "msg": "r0_0 cafe_terrace: 9 ops -> seq 16"
+    },
+    {
+      "t": 1796502419.838,
+      "agent": "plaza_builder",
+      "msg": "r1_0 front_st_mid: 2 ops -> seq 21 (seams r0_0|r1_0, r0_1|r1_0, r1_0|r1_1, r1_0|r2_0, r1_0|r2_1)"
+    },
+    {
+      "t": 1796502419.839,
+      "agent": "plaza_builder",
+      "msg": "waiting at barrier 'bus_stop' to race the neighbour"
+    },
+    {
+      "t": 1796502419.841,
+      "agent": "intruder",
+      "msg": "claim r1_0 refused: region r1_0 is held by plaza_builder for another 300s"
+    },
+    {
+      "t": 1796502419.842,
+      "agent": "intruder",
+      "msg": "write to r1_0 refused: intruder does not hold region r1_0 (held by plaza_builder); run `wb claim r1_0` first"
+    },
+    {
+      "t": 1796502419.844,
+      "agent": "cafe_builder",
+      "msg": "r0_0 street_kit: 7 ops -> seq 23"
+    },
+    {
+      "t": 1796502419.847,
+      "agent": "cafe_builder",
+      "msg": "r0_0 npcs: 3 ops -> seq 26"
+    },
+    {
+      "t": 1796502419.851,
+      "agent": "cafe_builder",
+      "msg": "r0_0 front_st_west: 1 ops -> seq 27 (seams r0_0|r0_1, r0_0|r1_0, r0_0|r1_1)"
+    },
+    {
+      "t": 1796502419.852,
+      "agent": "cafe_builder",
+      "msg": "waiting at barrier 'bus_stop' to race the neighbour"
+    },
+    {
+      "t": 1796502419.854,
+      "agent": "plaza_builder",
+      "msg": "bus_shelter_east: seam r0_0|r1_0 is held by cafe_builder for another 10s; backing off",
+      "conflict": "seam"
+    },
+    {
+      "t": 1796502419.855,
+      "agent": "cafe_builder",
+      "msg": "r0_0 bus_shelter_west: 1 ops -> seq 28 (seams r0_0|r1_0)"
+    },
+    {
+      "t": 1796502420.259,
+      "agent": "cafe_builder",
+      "msg": "claimed r0_1",
+      "tries": 1
+    },
+    {
+      "t": 1796502420.265,
+      "agent": "cafe_builder",
+      "msg": "r0_1 zones: 4 ops -> seq 4 (seams r0_0|r0_1, r0_1|r1_0, r0_1|r1_1)"
+    },
+    {
+      "t": 1796502420.268,
+      "agent": "cafe_builder",
+      "msg": "r0_1 shore_dr_west: 1 ops -> seq 5 (seams r0_1|r1_1)"
+    },
+    {
+      "t": 1796502420.271,
+      "agent": "cafe_builder",
+      "msg": "r0_1 yard: 6 ops -> seq 11"
+    },
+    {
+      "t": 1796502420.272,
+      "agent": "cafe_builder",
+      "msg": "done; released r0_0, r0_1"
+    },
+    {
+      "t": 1796502420.304,
+      "agent": "plaza_builder",
+      "msg": "r1_0 bus_shelter_east: 1 ops -> seq 22 (seams r0_0|r1_0) after 10 tries"
+    },
+    {
+      "t": 1796502420.707,
+      "agent": "plaza_builder",
+      "msg": "claimed r1_1",
+      "tries": 1
+    },
+    {
+      "t": 1796502420.713,
+      "agent": "plaza_builder",
+      "msg": "r1_1 zones: 5 ops -> seq 5 (seams r0_0|r1_1, r0_1|r1_1, r1_0|r1_1, r1_1|r2_0, r1_1|r2_1)"
+    },
+    {
+      "t": 1796502420.72,
+      "agent": "plaza_builder",
+      "msg": "r1_1 roads: 3 ops -> seq 8 (seams r0_1|r1_1, r1_0|r1_1, r1_1|r2_1)"
+    },
+    {
+      "t": 1796502420.723,
+      "agent": "plaza_builder",
+      "msg": "r1_1 pier: 6 ops -> seq 14"
+    },
+    {
+      "t": 1796502420.725,
+      "agent": "plaza_builder",
+      "msg": "done; released r1_0, r1_1"
+    },
+    {
+      "t": 1796502421.336,
+      "agent": "campus_builder",
+      "msg": "claimed r2_1 after 16 tries",
+      "tries": 16
+    },
+    {
+      "t": 1796502421.349,
+      "agent": "campus_builder",
+      "msg": "r2_1 zones: 4 ops -> seq 4 (seams r1_0|r2_1, r1_1|r2_1, r2_0|r2_1)"
+    },
+    {
+      "t": 1796502421.354,
+      "agent": "campus_builder",
+      "msg": "r2_1 shore_dr_east: 1 ops -> seq 5 (seams r1_1|r2_1)"
+    },
+    {
+      "t": 1796502421.356,
+      "agent": "campus_builder",
+      "msg": "r2_1 transit: 4 ops -> seq 9"
+    },
+    {
+      "t": 1796502421.358,
+      "agent": "campus_builder",
+      "msg": "crash-retry of 'transit': 4/4 ops already applied, nothing duplicated",
+      "replay": true
+    },
+    {
+      "t": 1796502421.358,
+      "agent": "campus_builder",
+      "msg": "done; released r2_0, r2_1"
+    }
+  ],
+  "preview": {
+    "path": "/workspace/shared-tools/world_build/demo/demo_output/test_town_preview.png",
+    "width": 960,
+    "height": 688,
+    "px_per_m": 8
+  },
+  "export": {
+    "schema": "world_build/export_manifest/2",
+    "world": "harbor_mini",
+    "snapshot": "demo_final",
+    "heads": {
+      "r0_0": 28,
+      "r1_0": 24,
+      "r2_0": 17,
+      "r0_1": 11,
+      "r1_1": 14,
+      "r2_1": 9
+    },
+    "ops_hashes": {
+      "r0_0": "60afbc31620bf37354b63fb5a29efc766aa9ab6f3dd6543b54c21406e7600675",
+      "r1_0": "1e041d6d70793d26681fbac43e8ac88e8d59e84d28770564049165599dbd445b",
+      "r2_0": "e41d54055de799240964cfe90f48d1d738681dddac5a318d6adf30f43c07f150",
+      "r0_1": "0487a9c81def92b82f7555e3c019b95fa1cdb74de8b2098efd7c7d286ba4da56",
+      "r1_1": "d4d122cf602fe793a07536519924c6cc92de313bf4bb6e48e6db5f45e3c3887a",
+      "r2_1": "b5831b8cbcf785cf1f1f527afadbb1345bc835d5ecda90bd01ea2aa294eb91f1"
+    },
+    "counts": {
+      "entities": 53,
+      "zones": 27,
+      "paths": 10,
+      "npcs": 11
+    },
+    "npc_total": 17,
+    "format": [
+      "chunks"
+    ],
+    "multimesh_threshold": 4,
+    "chunks": [
+      {
+        "region": "r0_0",
+        "scene": "world_build/chunks/r0_0.tscn",
+        "manifest": "world_build/chunks/r0_0.manifest.json",
+        "ops_hash": "60afbc31620bf37354b63fb5a29efc766aa9ab6f3dd6543b54c21406e7600675",
+        "head_seq": 28,
+        "bounds": [
+          0.0,
+          0.0,
+          40.0,
+          40.0
+        ],
+        "multimeshes": [],
+        "tscn": {
+          "ext_resources": 8,
+          "sub_resources": 23,
+          "nodes": 49
+        }
+      },
+      {
+        "region": "r0_1",
+        "scene": "world_build/chunks/r0_1.tscn",
+        "manifest": "world_build/chunks/r0_1.manifest.json",
+        "ops_hash": "0487a9c81def92b82f7555e3c019b95fa1cdb74de8b2098efd7c7d286ba4da56",
+        "head_seq": 11,
+        "bounds": [
+          0.0,
+          40.0,
+          40.0,
+          80.0
+        ],
+        "multimeshes": [],
+        "tscn": {
+          "ext_resources": 3,
+          "sub_resources": 16,
+          "nodes": 22
+        }
+      },
+      {
+        "region": "r1_0",
+        "scene": "world_build/chunks/r1_0.tscn",
+        "manifest": "world_build/chunks/r1_0.manifest.json",
+        "ops_hash": "1e041d6d70793d26681fbac43e8ac88e8d59e84d28770564049165599dbd445b",
+        "head_seq": 24,
+        "bounds": [
+          40.0,
+          0.0,
+          80.0,
+          40.0
+        ],
+        "multimeshes": [],
+        "tscn": {
+          "ext_resources": 4,
+          "sub_resources": 27,
+          "nodes": 41
+        }
+      },
+      {
+        "region": "r1_1",
+        "scene": "world_build/chunks/r1_1.tscn",
+        "manifest": "world_build/chunks/r1_1.manifest.json",
+        "ops_hash": "d4d122cf602fe793a07536519924c6cc92de313bf4bb6e48e6db5f45e3c3887a",
+        "head_seq": 14,
+        "bounds": [
+          40.0,
+          40.0,
+          80.0,
+          80.0
+        ],
+        "multimeshes": [],
+        "tscn": {
+          "ext_resources": 3,
+          "sub_resources": 19,
+          "nodes": 25
+        }
+      },
+      {
+        "region": "r2_0",
+        "scene": "world_build/chunks/r2_0.tscn",
+        "manifest": "world_build/chunks/r2_0.manifest.json",
+        "ops_hash": "e41d54055de799240964cfe90f48d1d738681dddac5a318d6adf30f43c07f150",
+        "head_seq": 17,
+        "bounds": [
+          80.0,
+          0.0,
+          120.0,
+          40.0
+        ],
+        "multimeshes": [
+          {
+            "node": "mm_builtin_tree",
+            "asset": "builtin:tree",
+            "count": 4,
+            "entity_ids": [
+              "e-r2_0-8",
+              "e-r2_0-9",
+              "e-r2_0-10",
+              "e-r2_0-11"
+            ],
+            "class": "tree"
+          }
+        ],
+        "tscn": {
+          "ext_resources": 2,
+          "sub_resources": 22,
+          "nodes": 26
+        }
+      },
+      {
+        "region": "r2_1",
+        "scene": "world_build/chunks/r2_1.tscn",
+        "manifest": "world_build/chunks/r2_1.manifest.json",
+        "ops_hash": "b5831b8cbcf785cf1f1f527afadbb1345bc835d5ecda90bd01ea2aa294eb91f1",
+        "head_seq": 9,
+        "bounds": [
+          80.0,
+          40.0,
+          120.0,
+          80.0
+        ],
+        "multimeshes": [],
+        "tscn": {
+          "ext_resources": 2,
+          "sub_resources": 16,
+          "nodes": 19
+        }
+      }
+    ],
+    "combined": null,
+    "assets": [
+      {
+        "path": "builtin:shop",
+        "license": "placeholder (generated primitive, not a shipped art asset)",
+        "source": "world_build builtin kit",
+        "kind": "placeholder",
+        "allowed": true,
+        "placeholder": true
+      },
+      {
+        "path": "builtin:table",
+        "license": "placeholder (generated primitive, not a shipped art asset)",
+        "source": "world_build builtin kit",
+        "kind": "placeholder",
+        "allowed": true,
+        "placeholder": true
+      },
+      {
+        "path": "props/cafe/cafe_cup_saucer.glb",
+        "license": "Ours (project)",
+        "source": "## Props (Dec 4, evening): Mara's cafe set and the dorm rig corner",
+        "kind": "original",
+        "allowed": true,
+        "placeholder": false
+      },
+      {
+        "path": "props/cafe/cafe_sugar_jar.glb",
+        "license": "Ours (project)",
+        "source": "## Props (Dec 4, evening): Mara's cafe set and the dorm rig corner",
+        "kind": "original",
+        "allowed": true,
+        "placeholder": false
+      },
+      {
+        "path": "props/cafe/cafe_togo_cup.glb",
+        "license": "Ours (project)",
+        "source": "## Props (Dec 4, evening): Mara's cafe set and the dorm rig corner",
+        "kind": "original",
+        "allowed": true,
+        "placeholder": false
+      },
+      {
+        "path": "props/cafe/cafe_napkin_holder.glb",
+        "license": "Ours (project)",
+        "source": "## Props (Dec 4, evening): Mara's cafe set and the dorm rig corner",
+        "kind": "original",
+        "allowed": true,
+        "placeholder": false
+      },
+      {
+        "path": "props/cafe/cafe_menu_card.glb",
+        "license": "Ours (project)",
+        "source": "## Props (Dec 4, evening): Mara's cafe set and the dorm rig corner",
+        "kind": "original",
+        "allowed": true,
+        "placeholder": false
+      },
+      {
+        "path": "props/cafe/cafe_tip_jar.glb",
+        "license": "Ours (project)",
+        "source": "## Props (Dec 4, evening): Mara's cafe set and the dorm rig corner",
+        "kind": "original",
+        "allowed": true,
+        "placeholder": false
+      },
+      {
+        "path": "builtin:lamp",
+        "license": "placeholder (generated primitive, not a shipped art asset)",
+        "source": "world_build builtin kit",
+        "kind": "placeholder",
+        "allowed": true,
+        "placeholder": true
+      },
+      {
+        "path": "builtin:bench",
+        "license": "placeholder (generated primitive, not a shipped art asset)",
+        "source": "world_build builtin kit",
+        "kind": "placeholder",
+        "allowed": true,
+        "placeholder": true
+      },
+      {
+        "path": "builtin:planter",
+        "license": "placeholder (generated primitive, not a shipped art asset)",
+        "source": "world_build builtin kit",
+        "kind": "placeholder",
+        "allowed": true,
+        "placeholder": true
+      },
+      {
+        "path": "builtin:tree",
+        "license": "placeholder (generated primitive, not a shipped art asset)",
+        "source": "world_build builtin kit",
+        "kind": "placeholder",
+        "allowed": true,
+        "placeholder": true
+      },
+      {
+        "path": "builtin:bus_shelter",
+        "license": "placeholder (generated primitive, not a shipped art asset)",
+        "source": "world_build builtin kit",
+        "kind": "placeholder",
+        "allowed": true,
+        "placeholder": true
+      },
+      {
+        "path": "builtin:container",
+        "license": "placeholder (generated primitive, not a shipped art asset)",
+        "source": "world_build builtin kit",
+        "kind": "placeholder",
+        "allowed": true,
+        "placeholder": true
+      },
+      {
+        "path": "builtin:crate",
+        "license": "placeholder (generated primitive, not a shipped art asset)",
+        "source": "world_build builtin kit",
+        "kind": "placeholder",
+        "allowed": true,
+        "placeholder": true
+      },
+      {
+        "path": "props/gull/gull.glb",
+        "license": "CC0",
+        "source": "## Dec 5, 2026, second batch (Graphy 2)",
+        "kind": "cc0",
+        "allowed": true,
+        "placeholder": false
+      },
+      {
+        "path": "builtin:building",
+        "license": "placeholder (generated primitive, not a shipped art asset)",
+        "source": "world_build builtin kit",
+        "kind": "placeholder",
+        "allowed": true,
+        "placeholder": true
+      },
+      {
+        "path": "builtin:ledge",
+        "license": "placeholder (generated primitive, not a shipped art asset)",
+        "source": "world_build builtin kit",
+        "kind": "placeholder",
+        "allowed": true,
+        "placeholder": true
+      },
+      {
+        "path": "builtin:rail",
+        "license": "placeholder (generated primitive, not a shipped art asset)",
+        "source": "world_build builtin kit",
+        "kind": "placeholder",
+        "allowed": true,
+        "placeholder": true
+      },
+      {
+        "path": "props/hobby/practice_amp.glb",
+        "license": "Ours (project)",
+        "source": "- `props/hobby/` (two guitar cases, a STORMFRONT practice amp, a stack of five work caps, a knight figurine, three model-kit boxes, a built Starhawk on a stand): our own Blender models (`src/props/hob",
+        "kind": "original",
+        "allowed": true,
+        "placeholder": false
+      },
+      {
+        "path": "props/hobby/guitar_case_electric.glb",
+        "license": "Ours (project)",
+        "source": "- `props/hobby/` (two guitar cases, a STORMFRONT practice amp, a stack of five work caps, a knight figurine, three model-kit boxes, a built Starhawk on a stand): our own Blender models (`src/props/hob",
+        "kind": "original",
+        "allowed": true,
+        "placeholder": false
+      }
+    ],
+    "assets_copied": [
+      "props/cafe/cafe_cup_saucer.glb",
+      "props/cafe/cafe_menu_card.glb",
+      "props/cafe/cafe_napkin_holder.glb",
+      "props/cafe/cafe_sugar_jar.glb",
+      "props/cafe/cafe_tip_jar.glb",
+      "props/cafe/cafe_togo_cup.glb",
+      "props/gull/gull.glb",
+      "props/hobby/guitar_case_electric.glb",
+      "props/hobby/practice_amp.glb"
+    ],
+    "assets_missing": [],
+    "asset_res_prefix": "res://world_build/assets/",
+    "license_issues": [],
+    "files": [
+      "world_build/world_build_chunk.gd",
+      "world_build/world_build_multimesh.gd",
+      "world_build/chunks/r0_0.tscn",
+      "world_build/chunks/r0_0.manifest.json",
+      "world_build/chunks/r0_1.tscn",
+      "world_build/chunks/r0_1.manifest.json",
+      "world_build/chunks/r1_0.tscn",
+      "world_build/chunks/r1_0.manifest.json",
+      "world_build/chunks/r1_1.tscn",
+      "world_build/chunks/r1_1.manifest.json",
+      "world_build/chunks/r2_0.tscn",
+      "world_build/chunks/r2_0.manifest.json",
+      "world_build/chunks/r2_1.tscn",
+      "world_build/chunks/r2_1.manifest.json"
+    ]
+  },
+  "world_dir": "/workspace/shared-tools/world_build/demo/demo_output/world"
+}

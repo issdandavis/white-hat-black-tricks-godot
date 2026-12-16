@@ -1,0 +1,756 @@
+{
+  "schema": "llm-playtest-report/1",
+  "tool": "llm_playtest",
+  "version": "1.0.0",
+  "protocol": "wbt-agent/1",
+  "started": "2026-12-09T19:15:16-0800",
+  "wall_s": 35.6,
+  "verdict": "pass",
+  "exit_code": 0,
+  "stop_reason": "max_steps",
+  "goal": {
+    "id": "first_day",
+    "title": "Play FIRST DAY",
+    "text": "Follow obs.objective step by step (go_to \"objective\", interact or talk with its target, answer menus) until obs.done is true. Flag any step where the objective cannot be completed.",
+    "persona": "A new student who follows the on-screen objective carefully and answers questions honestly.",
+    "model_claimed_done": false,
+    "model_goal_met": null,
+    "conditions_met": false,
+    "success_conditions": {
+      "obs_done": true
+    }
+  },
+  "run": {
+    "seed": 1,
+    "start": "day1",
+    "max_steps": 25,
+    "steps_taken": 25,
+    "vision": false,
+    "fail_on": "major",
+    "allowed_actions": [
+      "go_to",
+      "interact",
+      "talk",
+      "choose",
+      "wait",
+      "low",
+      "board_on",
+      "board_off",
+      "skate_trick",
+      "sleep",
+      "observe",
+      "places"
+    ],
+    "thresholds": {
+      "stuck_window": 6,
+      "stuck_eps_m": 0.5,
+      "loop_repeat": 4,
+      "loop_cycles": 3,
+      "patience": 3
+    }
+  },
+  "meta": {
+    "provider": "grok",
+    "base_url": "https://api.x.ai/v1",
+    "model": "grok-4-1-fast-non-reasoning",
+    "key_source": "XAI_API_KEY",
+    "target": "snapshot of /workspace/college-hacker-game/godot_slice (setup 10.6s, headless fast)"
+  },
+  "bridge": {
+    "hello": {
+      "protocol": "wbt-agent/1",
+      "schema_version": 1,
+      "fast": true,
+      "headless": true
+    },
+    "calls": 28,
+    "latency_s": {
+      "n": 28,
+      "mean": 0.159,
+      "p50": 0.024,
+      "p95": 1.229,
+      "max": 2.353
+    }
+  },
+  "llm": {
+    "latency_s": {
+      "n": 25,
+      "mean": 1.245,
+      "p50": 1.138,
+      "p95": 2.196,
+      "max": 2.363
+    },
+    "tokens": {
+      "prompt": 137114,
+      "completion": 1762,
+      "total": 138876
+    },
+    "calls": 25,
+    "retries": 0,
+    "malformed_replies": 0,
+    "repaired": 0,
+    "fallbacks": 0,
+    "dropped_args": 0,
+    "llm_errors": 0,
+    "frames_sent": 0,
+    "frames_missing": 0
+  },
+  "failures": [],
+  "anomalies": [
+    {
+      "kind": "stuck",
+      "severity": "minor",
+      "step": 21,
+      "detail": "6 movement actions in a row moved Jules only 0.41 m (limit 0.5 m) around (141.0, -199.5) in ''",
+      "source": "detector",
+      "recovered": true,
+      "escalated": false
+    }
+  ],
+  "bugs": [],
+  "coverage": {
+    "places_visited": [
+      "place:cafe_row_stop",
+      "place:laundry_counter"
+    ],
+    "areas_visited": [
+      "Cafe Row",
+      "College Hill"
+    ],
+    "n_places": 2,
+    "interactables_seen": 24,
+    "interacted": [
+      "beat:day1:bus",
+      "beat:day1:phone",
+      "beat:unpack_box:A",
+      "beat:unpack_place"
+    ],
+    "talked_to": [],
+    "menus_seen": [
+      "The 'STUFF (fragile)' box. Nothing here is timed."
+    ],
+    "speakers": [
+      "IONE",
+      "JULES",
+      "PHONE"
+    ],
+    "actions_used": {
+      "go_to": 16,
+      "interact": 6,
+      "choose": 2,
+      "low": 1
+    },
+    "bridge_errors_by_code": {},
+    "distance_m": 30.0,
+    "bounds_xz": [
+      -14.9,
+      -200.0,
+      141.5,
+      2.0
+    ]
+  },
+  "steps": [
+    {
+      "n": 1,
+      "action": "go_to",
+      "args": {
+        "target": "beat:unpack_box:A",
+        "gait": "walk"
+      },
+      "thought": "Moving to the first box to unpack as per objective.",
+      "note": "Objective target is 2.6m away; bed and other objects nearby.",
+      "bug_flag": null,
+      "fallback": false,
+      "repaired": false,
+      "llm_s": 1.342,
+      "tokens": 2138,
+      "raw": "{\"action\": \"go_to\", \"args\": {\"target\": \"beat:unpack_box:A\", \"gait\": \"walk\"}, \"thought\": \"Moving to the first box to unpack as per objective.\", \"observation_note\": \"Objective target is 2.6m away; bed and other objects nearby.\", \"bug_flag\": null, \"done\": false}",
+      "bridge_ok": true,
+      "bridge_s": 0.078,
+      "clock": "07:30",
+      "place": "place:laundry_counter",
+      "pos": [
+        -4.225,
+        -10.135
+      ]
+    },
+    {
+      "n": 2,
+      "action": "interact",
+      "args": {
+        "id": "beat:unpack_box:A"
+      },
+      "thought": "Interacting with the target box to unpack items.",
+      "note": "Focus shows [E] open the 'STUFF (fragile)' box (3 left).",
+      "bug_flag": null,
+      "fallback": false,
+      "repaired": false,
+      "llm_s": 1.206,
+      "tokens": 2861,
+      "raw": "{\"action\": \"interact\", \"args\": {\"id\": \"beat:unpack_box:A\"}, \"thought\": \"Interacting with the target box to unpack items.\", \"observation_note\": \"Focus shows [E] open the 'STUFF (fragile)' box (3 left).\", \"bug_flag\": null, \"done\": false}",
+      "bridge_ok": true,
+      "bridge_s": 0.026,
+      "clock": "07:30",
+      "place": "place:laundry_counter",
+      "pos": [
+        -4.225,
+        -10.135
+      ]
+    },
+    {
+      "n": 3,
+      "action": "choose",
+      "args": {
+        "index": 0
+      },
+      "thought": "Selecting first item to unpack from the box.",
+      "note": "Menu open with 4 choices; need to unpack 2 items total.",
+      "bug_flag": null,
+      "fallback": false,
+      "repaired": false,
+      "llm_s": 1.096,
+      "tokens": 3600,
+      "raw": "{\"action\": \"choose\", \"args\": {\"index\": 0}, \"thought\": \"Selecting first item to unpack from the box.\", \"observation_note\": \"Menu open with 4 choices; need to unpack 2 items total.\", \"bug_flag\": null, \"done\": false}",
+      "bridge_ok": true,
+      "bridge_s": 0.031,
+      "clock": "07:30",
+      "place": "place:laundry_counter",
+      "pos": [
+        -4.225,
+        -10.135
+      ]
+    },
+    {
+      "n": 4,
+      "action": "go_to",
+      "args": {
+        "target": "beat:unpack_place",
+        "gait": "walk"
+      },
+      "thought": "Moving to the gold outline to place the RAM.",
+      "note": "Holding Crucial 16GB laptop RAM; gold outline 3.16m away.",
+      "bug_flag": null,
+      "fallback": false,
+      "repaired": false,
+      "llm_s": 1.104,
+      "tokens": 4340,
+      "raw": "{\"action\": \"go_to\", \"args\": {\"target\": \"beat:unpack_place\", \"gait\": \"walk\"}, \"thought\": \"Moving to the gold outline to place the RAM.\", \"observation_note\": \"Holding Crucial 16GB laptop RAM; gold outline 3.16m away.\", \"bug_flag\": null, \"done\": false}",
+      "bridge_ok": true,
+      "bridge_s": 0.117,
+      "clock": "07:30",
+      "place": "",
+      "pos": [
+        -4.974,
+        -12.494
+      ]
+    },
+    {
+      "n": 5,
+      "action": "interact",
+      "args": {
+        "id": "beat:unpack_place"
+      },
+      "thought": "Placing the RAM on the gold outline to complete first unpack.",
+      "note": "Holding Crucial 16GB laptop RAM; focus shows [E] put on the desk.",
+      "bug_flag": null,
+      "fallback": false,
+      "repaired": false,
+      "llm_s": 1.07,
+      "tokens": 5070,
+      "raw": "{\"action\": \"interact\", \"args\": {\"id\": \"beat:unpack_place\"}, \"thought\": \"Placing the RAM on the gold outline to complete first unpack.\", \"observation_note\": \"Holding Crucial 16GB laptop RAM; focus shows [E] put on the desk.\", \"bug_flag\": null, \"done\": false}",
+      "bridge_ok": true,
+      "bridge_s": 0.021,
+      "clock": "07:30",
+      "place": "",
+      "pos": [
+        -4.974,
+        -12.494
+      ]
+    },
+    {
+      "n": 6,
+      "action": "go_to",
+      "args": {
+        "target": "beat:unpack_box:A",
+        "gait": "walk"
+      },
+      "thought": "Returning to the box to unpack the second item.",
+      "note": "Objective now targets beat:unpack_box:A again; 2.46m away.",
+      "bug_flag": null,
+      "fallback": false,
+      "repaired": false,
+      "llm_s": 1.092,
+      "tokens": 5783,
+      "raw": "{\"action\": \"go_to\", \"args\": {\"target\": \"beat:unpack_box:A\", \"gait\": \"walk\"}, \"thought\": \"Returning to the box to unpack the second item.\", \"observation_note\": \"Objective now targets beat:unpack_box:A again; 2.46m away.\", \"bug_flag\": null, \"done\": false}",
+      "bridge_ok": true,
+      "bridge_s": 0.077,
+      "clock": "07:30",
+      "place": "place:laundry_counter",
+      "pos": [
+        -4.991,
+        -10.944
+      ]
+    },
+    {
+      "n": 7,
+      "action": "interact",
+      "args": {
+        "id": "beat:unpack_box:A"
+      },
+      "thought": "Opening the box again to unpack the second item.",
+      "note": "Focus shows [E] open the 'STUFF (fragile)' box (2 left).",
+      "bug_flag": null,
+      "fallback": false,
+      "repaired": false,
+      "llm_s": 0.964,
+      "tokens": 6511,
+      "raw": "{\"action\": \"interact\", \"args\": {\"id\": \"beat:unpack_box:A\"}, \"thought\": \"Opening the box again to unpack the second item.\", \"observation_note\": \"Focus shows [E] open the 'STUFF (fragile)' box (2 left).\", \"bug_flag\": null, \"done\": false}",
+      "bridge_ok": true,
+      "bridge_s": 0.024,
+      "clock": "07:30",
+      "place": "place:laundry_counter",
+      "pos": [
+        -4.991,
+        -10.944
+      ]
+    },
+    {
+      "n": 8,
+      "action": "choose",
+      "args": {
+        "index": 0
+      },
+      "thought": "Selecting the second item to unpack.",
+      "note": "Menu shows two remaining items; choosing SanDisk 2TB backup drive.",
+      "bug_flag": null,
+      "fallback": false,
+      "repaired": false,
+      "llm_s": 0.919,
+      "tokens": 6601,
+      "raw": "{\"action\": \"choose\", \"args\": {\"index\": 0}, \"thought\": \"Selecting the second item to unpack.\", \"observation_note\": \"Menu shows two remaining items; choosing SanDisk 2TB backup drive.\", \"bug_flag\": null, \"done\": false}",
+      "bridge_ok": true,
+      "bridge_s": 0.022,
+      "clock": "07:30",
+      "place": "place:laundry_counter",
+      "pos": [
+        -4.991,
+        -10.944
+      ]
+    },
+    {
+      "n": 9,
+      "action": "go_to",
+      "args": {
+        "target": "beat:unpack_place",
+        "gait": "walk"
+      },
+      "thought": "Moving to the gold outline to place the backup drive.",
+      "note": "Holding SanDisk 2TB backup drive; gold outline 2.39m away.",
+      "bug_flag": null,
+      "fallback": false,
+      "repaired": false,
+      "llm_s": 1.041,
+      "tokens": 6619,
+      "raw": "{\"action\": \"go_to\", \"args\": {\"target\": \"beat:unpack_place\", \"gait\": \"walk\"}, \"thought\": \"Moving to the gold outline to place the backup drive.\", \"observation_note\": \"Holding SanDisk 2TB backup drive; gold outline 2.39m away.\", \"bug_flag\": null, \"done\": false}",
+      "bridge_ok": true,
+      "bridge_s": 0.068,
+      "clock": "07:30",
+      "place": "",
+      "pos": [
+        -5.543,
+        -12.312
+      ]
+    },
+    {
+      "n": 10,
+      "action": "interact",
+      "args": {
+        "id": "beat:unpack_place"
+      },
+      "thought": "Placing the backup drive on the shelf to finish the unpack objective.",
+      "note": "Holding SanDisk 2TB backup drive; focus shows [E] put on the shelf.",
+      "bug_flag": null,
+      "fallback": false,
+      "repaired": false,
+      "llm_s": 1.097,
+      "tokens": 6611,
+      "raw": "{\"action\": \"interact\", \"args\": {\"id\": \"beat:unpack_place\"}, \"thought\": \"Placing the backup drive on the shelf to finish the unpack objective.\", \"observation_note\": \"Holding SanDisk 2TB backup drive; focus shows [E] put on the shelf.\", \"bug_flag\": null, \"done\": false}",
+      "bridge_ok": true,
+      "bridge_s": 0.022,
+      "clock": "07:30",
+      "place": "",
+      "pos": [
+        -5.543,
+        -12.312
+      ]
+    },
+    {
+      "n": 11,
+      "action": "go_to",
+      "args": {
+        "target": "beat:day1:phone",
+        "gait": "walk"
+      },
+      "thought": "Heading to the desk to pick up the phone and student ID.",
+      "note": "Objective now targets beat:day1:phone; 1.7m away.",
+      "bug_flag": null,
+      "fallback": false,
+      "repaired": false,
+      "llm_s": 1.138,
+      "tokens": 6644,
+      "raw": "{\"action\": \"go_to\", \"args\": {\"target\": \"beat:day1:phone\", \"gait\": \"walk\"}, \"thought\": \"Heading to the desk to pick up the phone and student ID.\", \"observation_note\": \"Objective now targets beat:day1:phone; 1.7m away.\", \"bug_flag\": null, \"done\": false}",
+      "bridge_ok": true,
+      "bridge_s": 0.042,
+      "clock": "07:30",
+      "place": "",
+      "pos": [
+        -4.827,
+        -12.608
+      ]
+    },
+    {
+      "n": 12,
+      "action": "interact",
+      "args": {
+        "id": "beat:day1:phone"
+      },
+      "thought": "Picking up the phone and student ID to complete the objective.",
+      "note": "Focus shows [E] grab your phone + student ID.",
+      "bug_flag": null,
+      "fallback": false,
+      "repaired": false,
+      "llm_s": 1.128,
+      "tokens": 6642,
+      "raw": "{\"action\": \"interact\", \"args\": {\"id\": \"beat:day1:phone\"}, \"thought\": \"Picking up the phone and student ID to complete the objective.\", \"observation_note\": \"Focus shows [E] grab your phone + student ID.\", \"bug_flag\": null, \"done\": false}",
+      "bridge_ok": true,
+      "bridge_s": 0.037,
+      "clock": "07:30",
+      "place": "",
+      "pos": [
+        -4.827,
+        -12.608
+      ]
+    },
+    {
+      "n": 13,
+      "action": "go_to",
+      "args": {
+        "target": "place:cafe_row_stop",
+        "gait": "jog"
+      },
+      "thought": "Heading downstairs and left to the Cafe Row bus stop to catch the 07:40.",
+      "note": "Objective now targets beat:day1:bus; next bus at 07:40.",
+      "bug_flag": null,
+      "fallback": false,
+      "repaired": false,
+      "llm_s": 1.319,
+      "tokens": 6746,
+      "raw": "{\"action\": \"go_to\", \"args\": {\"target\": \"place:cafe_row_stop\", \"gait\": \"jog\"}, \"thought\": \"Heading downstairs and left to the Cafe Row bus stop to catch the 07:40.\", \"observation_note\": \"Objective now targets beat:day1:bus; next bus at 07:40.\", \"bug_flag\": null, \"done\": false}",
+      "bridge_ok": true,
+      "bridge_s": 1.229,
+      "clock": "07:30",
+      "place": "place:cafe_row_stop",
+      "pos": [
+        -14.87,
+        2.009
+      ]
+    },
+    {
+      "n": 14,
+      "action": "interact",
+      "args": {
+        "id": "beat:day1:bus"
+      },
+      "thought": "Boarding the 07:40 bus to College Hill.",
+      "note": "Focus shows [E] hop on the 07:40 to College Hill.",
+      "bug_flag": null,
+      "fallback": false,
+      "repaired": false,
+      "llm_s": 0.977,
+      "tokens": 6749,
+      "raw": "{\"action\": \"interact\", \"args\": {\"id\": \"beat:day1:bus\"}, \"thought\": \"Boarding the 07:40 bus to College Hill.\", \"observation_note\": \"Focus shows [E] hop on the 07:40 to College Hill.\", \"bug_flag\": null, \"done\": false}",
+      "bridge_ok": true,
+      "bridge_s": 0.035,
+      "clock": "07:30",
+      "place": "",
+      "pos": [
+        141.5,
+        -200.0
+      ]
+    },
+    {
+      "n": 15,
+      "action": "go_to",
+      "args": {
+        "target": "ione",
+        "gait": "jog"
+      },
+      "thought": "Catching up to Ione to start the campus tour.",
+      "note": "Ione is 3.95m away; objective targets her.",
+      "bug_flag": null,
+      "fallback": false,
+      "repaired": false,
+      "llm_s": 1.097,
+      "tokens": 6643,
+      "raw": "{\"action\": \"go_to\", \"args\": {\"target\": \"ione\", \"gait\": \"jog\"}, \"thought\": \"Catching up to Ione to start the campus tour.\", \"observation_note\": \"Ione is 3.95m away; objective targets her.\", \"bug_flag\": null, \"done\": false}",
+      "bridge_ok": true,
+      "bridge_s": 0.034,
+      "clock": "07:30",
+      "place": "",
+      "pos": [
+        141.181,
+        -199.622
+      ]
+    },
+    {
+      "n": 16,
+      "action": "go_to",
+      "args": {
+        "target": "ione",
+        "gait": "jog"
+      },
+      "thought": "Still need to close the remaining 3.7 m gap to Ione.",
+      "note": "Ione is 3.7 m away; no other nearby targets.",
+      "bug_flag": null,
+      "fallback": false,
+      "repaired": false,
+      "llm_s": 1.448,
+      "tokens": 6417,
+      "raw": "{\"action\": \"go_to\", \"args\": {\"target\": \"ione\", \"gait\": \"jog\"}, \"thought\": \"Still need to close the remaining 3.7 m gap to Ione.\", \"observation_note\": \"Ione is 3.7 m away; no other nearby targets.\", \"bug_flag\": null, \"done\": false}",
+      "bridge_ok": true,
+      "bridge_s": 0.022,
+      "clock": "07:30",
+      "place": "",
+      "pos": [
+        141.034,
+        -199.458
+      ]
+    },
+    {
+      "n": 17,
+      "action": "go_to",
+      "args": {
+        "target": "ione",
+        "gait": "jog"
+      },
+      "thought": "Still 3.61 m away; need to close the gap.",
+      "note": "Ione remains 3.61 m away.",
+      "bug_flag": null,
+      "fallback": false,
+      "repaired": false,
+      "llm_s": 2.363,
+      "tokens": 6194,
+      "raw": "{\"action\": \"go_to\", \"args\": {\"target\": \"ione\", \"gait\": \"jog\"}, \"thought\": \"Still 3.61 m away; need to close the gap.\", \"observation_note\": \"Ione remains 3.61 m away.\", \"bug_flag\": null, \"done\": false}",
+      "bridge_ok": true,
+      "bridge_s": 0.018,
+      "clock": "07:30",
+      "place": "",
+      "pos": [
+        140.959,
+        -199.378
+      ]
+    },
+    {
+      "n": 18,
+      "action": "go_to",
+      "args": {
+        "target": "ione",
+        "gait": "jog"
+      },
+      "thought": "Still 3.58 m away; need to close the gap.",
+      "note": "Ione remains 3.58 m away.",
+      "bug_flag": null,
+      "fallback": false,
+      "repaired": false,
+      "llm_s": 1.173,
+      "tokens": 5929,
+      "raw": "{\"action\": \"go_to\", \"args\": {\"target\": \"ione\", \"gait\": \"jog\"}, \"thought\": \"Still 3.58 m away; need to close the gap.\", \"observation_note\": \"Ione remains 3.58 m away.\", \"bug_flag\": null, \"done\": false}",
+      "bridge_ok": true,
+      "bridge_s": 0.015,
+      "clock": "07:30",
+      "place": "",
+      "pos": [
+        140.951,
+        -199.298
+      ]
+    },
+    {
+      "n": 19,
+      "action": "go_to",
+      "args": {
+        "target": "ione",
+        "gait": "sprint"
+      },
+      "thought": "Switching to sprint to close the 3.6 m gap faster.",
+      "note": "Ione still 3.6 m away; objective unchanged.",
+      "bug_flag": null,
+      "fallback": false,
+      "repaired": false,
+      "llm_s": 1.471,
+      "tokens": 5713,
+      "raw": "{\"action\": \"go_to\", \"args\": {\"target\": \"ione\", \"gait\": \"sprint\"}, \"thought\": \"Switching to sprint to close the 3.6 m gap faster.\", \"observation_note\": \"Ione still 3.6 m away; objective unchanged.\", \"bug_flag\": null, \"done\": false}",
+      "bridge_ok": true,
+      "bridge_s": 0.013,
+      "clock": "07:30",
+      "place": "",
+      "pos": [
+        140.951,
+        -199.236
+      ]
+    },
+    {
+      "n": 20,
+      "action": "go_to",
+      "args": {
+        "target": "ione",
+        "gait": "sprint"
+      },
+      "thought": "Still 3.62 m away; sprint again to close the gap.",
+      "note": "Ione remains 3.62 m away.",
+      "bug_flag": null,
+      "fallback": false,
+      "repaired": false,
+      "llm_s": 1.213,
+      "tokens": 5405,
+      "raw": "{\"action\": \"go_to\", \"args\": {\"target\": \"ione\", \"gait\": \"sprint\"}, \"thought\": \"Still 3.62 m away; sprint again to close the gap.\", \"observation_note\": \"Ione remains 3.62 m away.\", \"bug_flag\": null, \"done\": false}",
+      "bridge_ok": true,
+      "bridge_s": 0.012,
+      "clock": "07:30",
+      "place": "",
+      "pos": [
+        140.951,
+        -199.175
+      ]
+    },
+    {
+      "n": 21,
+      "action": "go_to",
+      "args": {
+        "target": "ione",
+        "gait": "sprint"
+      },
+      "thought": "Still 3.64 m away; sprint again to close the gap.",
+      "note": "Ione remains 3.64 m away.",
+      "bug_flag": null,
+      "fallback": false,
+      "repaired": false,
+      "llm_s": 2.196,
+      "tokens": 5183,
+      "raw": "{\"action\": \"go_to\", \"args\": {\"target\": \"ione\", \"gait\": \"sprint\"}, \"thought\": \"Still 3.64 m away; sprint again to close the gap.\", \"observation_note\": \"Ione remains 3.64 m away.\", \"bug_flag\": null, \"done\": false}",
+      "bridge_ok": true,
+      "bridge_s": 0.014,
+      "clock": "07:30",
+      "place": "",
+      "pos": [
+        140.951,
+        -199.056
+      ]
+    },
+    {
+      "n": 22,
+      "action": "low",
+      "args": {
+        "move": [
+          0,
+          -1
+        ],
+        "look": [
+          0,
+          0
+        ],
+        "buttons": {
+          "sprint": true
+        },
+        "frames": 60
+      },
+      "thought": "Trying direct sprint forward to break the stall.",
+      "note": "Movement stalled; attempting manual sprint.",
+      "bug_flag": null,
+      "fallback": false,
+      "repaired": false,
+      "llm_s": 1.285,
+      "tokens": 5118,
+      "raw": "{\"action\": \"low\", \"args\": {\"move\": [0, -1], \"look\": [0, 0], \"buttons\": {\"sprint\": true}, \"frames\": 60}, \"thought\": \"Trying direct sprint forward to break the stall.\", \"observation_note\": \"Movement stalled; attempting manual sprint.\", \"bug_flag\": null, \"done\": false}",
+      "bridge_ok": true,
+      "bridge_s": 0.088,
+      "clock": "07:30",
+      "place": "",
+      "pos": [
+        140.659,
+        -196.86
+      ]
+    },
+    {
+      "n": 23,
+      "action": "go_to",
+      "args": {
+        "target": "ione",
+        "gait": "sprint"
+      },
+      "thought": "Position improved; now 3.95 m away—sprint to close.",
+      "note": "Ione now 3.95 m away.",
+      "bug_flag": null,
+      "fallback": false,
+      "repaired": false,
+      "llm_s": 1.076,
+      "tokens": 5122,
+      "raw": "{\"action\": \"go_to\", \"args\": {\"target\": \"ione\", \"gait\": \"sprint\"}, \"thought\": \"Position improved; now 3.95 m away—sprint to close.\", \"observation_note\": \"Ione now 3.95 m away.\", \"bug_flag\": null, \"done\": false}",
+      "bridge_ok": true,
+      "bridge_s": 0.019,
+      "clock": "07:30",
+      "place": "",
+      "pos": [
+        140.151,
+        -196.753
+      ]
+    },
+    {
+      "n": 24,
+      "action": "go_to",
+      "args": {
+        "target": "ione",
+        "gait": "sprint"
+      },
+      "thought": "Distance now 3.61 m; sprint again to close.",
+      "note": "Ione 3.61 m away.",
+      "bug_flag": null,
+      "fallback": false,
+      "repaired": false,
+      "llm_s": 1.165,
+      "tokens": 5120,
+      "raw": "{\"action\": \"go_to\", \"args\": {\"target\": \"ione\", \"gait\": \"sprint\"}, \"thought\": \"Distance now 3.61 m; sprint again to close.\", \"observation_note\": \"Ione 3.61 m away.\", \"bug_flag\": null, \"done\": false}",
+      "bridge_ok": true,
+      "bridge_s": 0.014,
+      "clock": "07:30",
+      "place": "",
+      "pos": [
+        139.981,
+        -196.715
+      ]
+    },
+    {
+      "n": 25,
+      "action": "go_to",
+      "args": {
+        "target": "ione",
+        "gait": "sprint"
+      },
+      "thought": "Still 3.51 m away; sprint once more.",
+      "note": "Ione 3.51 m away.",
+      "bug_flag": null,
+      "fallback": false,
+      "repaired": false,
+      "llm_s": 1.145,
+      "tokens": 5117,
+      "raw": "{\"action\": \"go_to\", \"args\": {\"target\": \"ione\", \"gait\": \"sprint\"}, \"thought\": \"Still 3.51 m away; sprint once more.\", \"observation_note\": \"Ione 3.51 m away.\", \"bug_flag\": null, \"done\": false}",
+      "bridge_ok": true,
+      "bridge_s": 0.017,
+      "clock": "07:30",
+      "place": "",
+      "pos": [
+        139.897,
+        -196.696
+      ]
+    }
+  ]
+}

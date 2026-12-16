@@ -1,0 +1,69 @@
+{
+  "schema": "world_build/chunk_manifest/1",
+  "region": "r5_6",
+  "bounds": [
+    0.0,
+    512.0,
+    512.0,
+    1024.0
+  ],
+  "ops_hash": "2d5bdd63721cf9e5d0afa5218c732b620a631bab75eed559306438c18b0e7440",
+  "head_seq": 29,
+  "counts": {
+    "entities": 8,
+    "zones": 7,
+    "paths": 12,
+    "npcs": 2,
+    "npc_total": 2,
+    "multimeshes": 0,
+    "instanced": 8
+  },
+  "multimeshes": [],
+  "assets": [
+    {
+      "path": "builtin:house",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    },
+    {
+      "path": "builtin:building",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    },
+    {
+      "path": "builtin:tree",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    }
+  ],
+  "scene": "res://world_build/chunks/r5_6.tscn",
+  "terrain": {
+    "heightmap": "/workspace/shared-tools/region_sim/examples/seed7/wb_world/terrain/region.r16",
+    "grid": [
+      160,
+      160
+    ],
+    "snapped": {
+      "entities": 8,
+      "npcs": 2,
+      "path_points": 81
+    },
+    "entity_y_range": [
+      0.49360541264212543,
+      18.30130262431257
+    ],
+    "npc_y_range": [
+      0.751240537797031,
+      0.751240537797031
+    ]
+  }
+}

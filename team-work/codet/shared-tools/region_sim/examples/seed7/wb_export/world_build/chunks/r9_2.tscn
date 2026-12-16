@@ -1,0 +1,794 @@
+[gd_scene load_steps=66 format=3]
+
+[ext_resource type="Script" path="res://world_build/world_build_chunk.gd" id="1_wb"]
+
+[ext_resource type="Script" path="res://world_build/world_build_multimesh.gd" id="2_wb"]
+
+[sub_resource type="PlaneMesh" id="wb_1"]
+size = Vector2(224, 64)
+
+[sub_resource type="StandardMaterial3D" id="wb_2"]
+albedo_color = Color(0.184314, 0.419608, 0.227451, 1)
+
+[sub_resource type="PlaneMesh" id="wb_3"]
+size = Vector2(192, 160)
+
+[sub_resource type="PlaneMesh" id="wb_4"]
+size = Vector2(32, 480)
+
+[sub_resource type="PlaneMesh" id="wb_5"]
+size = Vector2(192, 32)
+
+[sub_resource type="PlaneMesh" id="wb_6"]
+size = Vector2(32, 416)
+
+[sub_resource type="PlaneMesh" id="wb_7"]
+size = Vector2(160, 32)
+
+[sub_resource type="PlaneMesh" id="wb_8"]
+size = Vector2(32, 384)
+
+[sub_resource type="PlaneMesh" id="wb_9"]
+size = Vector2(128, 32)
+
+[sub_resource type="PlaneMesh" id="wb_10"]
+size = Vector2(32, 352)
+
+[sub_resource type="PlaneMesh" id="wb_11"]
+size = Vector2(64, 32)
+
+[sub_resource type="PlaneMesh" id="wb_12"]
+size = Vector2(160, 128)
+
+[sub_resource type="PlaneMesh" id="wb_13"]
+size = Vector2(32, 128)
+
+[sub_resource type="PlaneMesh" id="wb_14"]
+size = Vector2(32, 320)
+
+[sub_resource type="PlaneMesh" id="wb_15"]
+size = Vector2(32, 32)
+
+[sub_resource type="PlaneMesh" id="wb_16"]
+size = Vector2(32, 288)
+
+[sub_resource type="PlaneMesh" id="wb_17"]
+size = Vector2(32, 256)
+
+[sub_resource type="PlaneMesh" id="wb_18"]
+size = Vector2(32, 224)
+
+[sub_resource type="PlaneMesh" id="wb_19"]
+size = Vector2(160, 96)
+
+[sub_resource type="PlaneMesh" id="wb_20"]
+size = Vector2(128, 64)
+
+[sub_resource type="PlaneMesh" id="wb_21"]
+size = Vector2(32, 64)
+
+[sub_resource type="PlaneMesh" id="wb_22"]
+size = Vector2(96, 64)
+
+[sub_resource type="Curve3D" id="wb_23"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 2048, 366.385483, -1472, 0, 0, 0, 0, 0, 0, 2064, 360.988705, -1456, 0, 0, 0, 0, 0, 0, 2096, 350.439225, -1424, 0, 0, 0, 0, 0, 0, 2128, 335.821821, -1392, 0, 0, 0, 0, 0, 0, 2160, 327.116466, -1360, 0, 0, 0, 0, 0, 0, 2192, 308.41758, -1328, 0, 0, 0, 0, 0, 0, 2224, 301.691947, -1296, 0, 0, 0, 0, 0, 0, 2256, 293.040831, -1264, 0, 0, 0, 0, 0, 0, 2288, 286.288079, -1232, 0, 0, 0, 0, 0, 0, 2288, 285.108381, -1200, 0, 0, 0, 0, 0, 0, 2288, 276.091152, -1168, 0, 0, 0, 0, 0, 0, 2320, 268.307859, -1136, 0, 0, 0, 0, 0, 0, 2320, 255.737977, -1104, 0, 0, 0, 0, 0, 0, 2352, 246.191917, -1072, 0, 0, 0, 0, 0, 0, 2352, 232.428778, -1040, 0, 0, 0, 0, 0, 0, 2352, 229.960904, -1024),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 16
+
+[sub_resource type="BoxMesh" id="wb_24"]
+size = Vector3(23.262098, 0.04, 17)
+
+[sub_resource type="StandardMaterial3D" id="wb_25"]
+albedo_color = Color(1, 0.239216, 0.419608, 1)
+
+[sub_resource type="BoxMesh" id="wb_26"]
+size = Vector3(46.468178, 0.04, 17)
+
+[sub_resource type="BoxMesh" id="wb_27"]
+size = Vector3(47.557002, 0.04, 17)
+
+[sub_resource type="BoxMesh" id="wb_28"]
+size = Vector3(46.084522, 0.04, 17)
+
+[sub_resource type="BoxMesh" id="wb_29"]
+size = Vector3(48.965787, 0.04, 17)
+
+[sub_resource type="BoxMesh" id="wb_30"]
+size = Vector3(45.751876, 0.04, 17)
+
+[sub_resource type="BoxMesh" id="wb_31"]
+size = Vector3(46.074308, 0.04, 17)
+
+[sub_resource type="BoxMesh" id="wb_32"]
+size = Vector3(45.75587, 0.04, 17)
+
+[sub_resource type="BoxMesh" id="wb_33"]
+size = Vector3(32.021738, 0.04, 17)
+
+[sub_resource type="BoxMesh" id="wb_34"]
+size = Vector3(33.246209, 0.04, 17)
+
+[sub_resource type="BoxMesh" id="wb_35"]
+size = Vector3(45.919273, 0.04, 17)
+
+[sub_resource type="BoxMesh" id="wb_36"]
+size = Vector3(34.380255, 0.04, 17)
+
+[sub_resource type="BoxMesh" id="wb_37"]
+size = Vector3(46.2507, 0.04, 17)
+
+[sub_resource type="BoxMesh" id="wb_38"]
+size = Vector3(34.834236, 0.04, 17)
+
+[sub_resource type="BoxMesh" id="wb_39"]
+size = Vector3(16.189206, 0.04, 17)
+
+[sub_resource type="Curve3D" id="wb_40"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 2288, 385.355564, -1520, 0, 0, 0, 0, 0, 0, 2288, 373.246713, -1488, 0, 0, 0, 0, 0, 0, 2288, 362.520956, -1456, 0, 0, 0, 0, 0, 0, 2288, 349.964634, -1424, 0, 0, 0, 0, 0, 0, 2288, 339.103279, -1392, 0, 0, 0, 0, 0, 0, 2256, 323.441776, -1360, 0, 0, 0, 0, 0, 0, 2256, 307.319241, -1328, 0, 0, 0, 0, 0, 0, 2256, 304.539493, -1296, 0, 0, 0, 0, 0, 0, 2256, 293.040831, -1264),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 9
+
+[sub_resource type="BoxMesh" id="wb_41"]
+size = Vector3(34.214387, 0.04, 2.1)
+
+[sub_resource type="BoxMesh" id="wb_42"]
+size = Vector3(33.749694, 0.04, 2.1)
+
+[sub_resource type="BoxMesh" id="wb_43"]
+size = Vector3(34.3753, 0.04, 2.1)
+
+[sub_resource type="BoxMesh" id="wb_44"]
+size = Vector3(33.793032, 0.04, 2.1)
+
+[sub_resource type="BoxMesh" id="wb_45"]
+size = Vector3(47.888231, 0.04, 2.1)
+
+[sub_resource type="BoxMesh" id="wb_46"]
+size = Vector3(35.832055, 0.04, 2.1)
+
+[sub_resource type="BoxMesh" id="wb_47"]
+size = Vector3(32.120507, 0.04, 2.1)
+
+[sub_resource type="BoxMesh" id="wb_48"]
+size = Vector3(34.003224, 0.04, 2.1)
+
+[sub_resource type="Curve3D" id="wb_49"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 2448, 323.957046, -1360, 0, 0, 0, 0, 0, 0, 2448, 309.854913, -1328, 0, 0, 0, 0, 0, 0, 2448, 303.983544, -1296, 0, 0, 0, 0, 0, 0, 2448, 299.400351, -1264, 0, 0, 0, 0, 0, 0, 2480, 293.976453, -1232, 0, 0, 0, 0, 0, 0, 2480, 289.705134, -1200, 0, 0, 0, 0, 0, 0, 2480, 287.80677, -1168, 0, 0, 0, 0, 0, 0, 2480, 285.854167, -1136, 0, 0, 0, 0, 0, 0, 2480, 270.043506, -1104, 0, 0, 0, 0, 0, 0, 2480, 259.494026, -1072, 0, 0, 0, 0, 0, 0, 2480, 249.541174, -1040, 0, 0, 0, 0, 0, 0, 2480, 245.446131, -1024),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 12
+
+[sub_resource type="BoxMesh" id="wb_50"]
+size = Vector3(34.96956, 0.04, 2.5)
+
+[sub_resource type="BoxMesh" id="wb_51"]
+size = Vector3(32.534182, 0.04, 2.5)
+
+[sub_resource type="BoxMesh" id="wb_52"]
+size = Vector3(32.326547, 0.04, 2.5)
+
+[sub_resource type="BoxMesh" id="wb_53"]
+size = Vector3(45.578708, 0.04, 2.5)
+
+[sub_resource type="BoxMesh" id="wb_54"]
+size = Vector3(32.283807, 0.04, 2.5)
+
+[sub_resource type="BoxMesh" id="wb_55"]
+size = Vector3(32.05626, 0.04, 2.5)
+
+[sub_resource type="BoxMesh" id="wb_56"]
+size = Vector3(32.059517, 0.04, 2.5)
+
+[sub_resource type="BoxMesh" id="wb_57"]
+size = Vector3(35.692814, 0.04, 2.5)
+
+[sub_resource type="BoxMesh" id="wb_58"]
+size = Vector3(33.694088, 0.04, 2.5)
+
+[sub_resource type="BoxMesh" id="wb_59"]
+size = Vector3(33.512076, 0.04, 2.5)
+
+[sub_resource type="BoxMesh" id="wb_60"]
+size = Vector3(16.515731, 0.04, 2.5)
+
+[sub_resource type="CylinderMesh" id="wb_61"]
+top_radius = 0.8
+bottom_radius = 0.8
+height = 5
+
+[sub_resource type="MultiMesh" id="wb_62"]
+transform_format = 1
+mesh = SubResource("wb_61")
+instance_count = 22
+buffer = PackedFloat32Array(1, 0, 0, 2324.18, 0, 1, 0, 389.874478, 0, 0, 1, -1480.33, 1, 0, 0, 2383.04, 0, 1, 0, 406.999166, 0, 0, 1, -1464.16, 1, 0, 0, 2474, 0, 1, 0, 385.264619, 0, 0, 1, -1447.38, 1, 0, 0, 2155.74, 0, 1, 0, 359.045596, 0, 0, 1, -1419.33, 1, 0, 0, 2248.9, 0, 1, 0, 361.871601, 0, 0, 1, -1429.12, 1, 0, 0, 2186.66, 0, 1, 0, 355.312347, 0, 0, 1, -1397.43, 1, 0, 0, 2320.76, 0, 1, 0, 363.86998, 0, 0, 1, -1392.83, 1, 0, 0, 2414.69, 0, 1, 0, 354.534184, 0, 0, 1, -1383.51, 1, 0, 0, 2375.46, 0, 1, 0, 348.833415, 0, 0, 1, -1329.49, 1, 0, 0, 2551.93, 0, 1, 0, 339.565023, 0, 0, 1, -1323.21, 1, 0, 0, 2360.56, 0, 1, 0, 340.237403, 0, 0, 1, -1287.82, 1, 0, 0, 2159.42, 0, 1, 0, 347.058265, 0, 0, 1, -1258.8, 1, 0, 0, 2514.7, 0, 1, 0, 314.552791, 0, 0, 1, -1271.64, 1, 0, 0, 2537.24, 0, 1, 0, 319.670389, 0, 0, 1, -1265.78, 1, 0, 0, 2166.28, 0, 1, 0, 338.480741, 0, 0, 1, -1229.85, 1, 0, 0, 2133, 0, 1, 0, 332.409822, 0, 0, 1, -1199.86, 1, 0, 0, 2200.07, 0, 1, 0, 326.40513, 0, 0, 1, -1197.02, 1, 0, 0, 2408.32, 0, 1, 0, 319.108073, 0, 0, 1, -1209.45, 1, 0, 0, 2415.26, 0, 1, 0, 311.194149, 0, 0, 1, -1162.96, 1, 0, 0, 2438.72, 0, 1, 0, 290.08154, 0, 0, 1, -1106.14, 1, 0, 0, 2184.5, 0, 1, 0, 295.075007, 0, 0, 1, -1074.9, 1, 0, 0, 2326.52, 0, 1, 0, 258.279282, 0, 0, 1, -1077.58)
+
+[sub_resource type="StandardMaterial3D" id="wb_63"]
+albedo_color = Color(0.247059, 0.560784, 0.227451, 1)
+
+[node name="WB_r9_2" type="Node3D"]
+script = ExtResource("1_wb")
+metadata/wb_region = "r9_2"
+metadata/wb_ops_hash = "e223bf68bbfc3c8281b6e893cd0bce746a4ca6c5691d41f276d88a097bcc5c3e"
+metadata/wb_head_seq = 48
+
+[node name="Zones" type="Node3D" parent="."]
+
+[node name="Paths" type="Node3D" parent="."]
+
+[node name="Entities" type="Node3D" parent="."]
+
+[node name="MultiMeshes" type="Node3D" parent="."]
+
+[node name="NPCSpawns" type="Node3D" parent="."]
+
+[node name="z-r9_2-1" type="MeshInstance3D" parent="Zones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2160, 0.01, -1504)
+mesh = SubResource("wb_1")
+material_override = SubResource("wb_2")
+visibility_range_begin = 0
+visibility_range_end = 500
+visibility_range_end_margin = 50
+visibility_range_fade_mode = 0
+metadata/wb_zone = "forest"
+
+[node name="z-r9_2-2" type="MeshInstance3D" parent="Zones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2400, 0.012, -1456)
+mesh = SubResource("wb_3")
+material_override = SubResource("wb_2")
+visibility_range_begin = 0
+visibility_range_end = 500
+visibility_range_end_margin = 50
+visibility_range_fade_mode = 0
+metadata/wb_zone = "forest"
+
+[node name="z-r9_2-3" type="MeshInstance3D" parent="Zones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2512, 0.014, -1264)
+mesh = SubResource("wb_4")
+material_override = SubResource("wb_2")
+visibility_range_begin = 0
+visibility_range_end = 500
+visibility_range_end_margin = 50
+visibility_range_fade_mode = 0
+metadata/wb_zone = "forest"
+
+[node name="z-r9_2-4" type="MeshInstance3D" parent="Zones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2176, 0.016, -1456)
+mesh = SubResource("wb_5")
+material_override = SubResource("wb_2")
+visibility_range_begin = 0
+visibility_range_end = 500
+visibility_range_end_margin = 50
+visibility_range_fade_mode = 0
+metadata/wb_zone = "forest"
+
+[node name="z-r9_2-5" type="MeshInstance3D" parent="Zones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2064, 0.018, -1232)
+mesh = SubResource("wb_6")
+material_override = SubResource("wb_2")
+visibility_range_begin = 0
+visibility_range_end = 500
+visibility_range_end_margin = 50
+visibility_range_fade_mode = 0
+metadata/wb_zone = "forest"
+
+[node name="z-r9_2-6" type="MeshInstance3D" parent="Zones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2192, 0.02, -1424)
+mesh = SubResource("wb_7")
+material_override = SubResource("wb_2")
+visibility_range_begin = 0
+visibility_range_end = 500
+visibility_range_end_margin = 50
+visibility_range_fade_mode = 0
+metadata/wb_zone = "forest"
+
+[node name="z-r9_2-7" type="MeshInstance3D" parent="Zones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2544, 0.022, -1232)
+mesh = SubResource("wb_6")
+material_override = SubResource("wb_2")
+visibility_range_begin = 0
+visibility_range_end = 500
+visibility_range_end_margin = 50
+visibility_range_fade_mode = 0
+metadata/wb_zone = "forest"
+
+[node name="z-r9_2-8" type="MeshInstance3D" parent="Zones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2096, 0.024, -1216)
+mesh = SubResource("wb_8")
+material_override = SubResource("wb_2")
+visibility_range_begin = 0
+visibility_range_end = 500
+visibility_range_end_margin = 50
+visibility_range_fade_mode = 0
+metadata/wb_zone = "forest"
+
+[node name="z-r9_2-9" type="MeshInstance3D" parent="Zones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2208, 0.026, -1392)
+mesh = SubResource("wb_9")
+material_override = SubResource("wb_2")
+visibility_range_begin = 0
+visibility_range_end = 500
+visibility_range_end_margin = 50
+visibility_range_fade_mode = 0
+metadata/wb_zone = "forest"
+
+[node name="z-r9_2-10" type="MeshInstance3D" parent="Zones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2128, 0.028, -1200)
+mesh = SubResource("wb_10")
+material_override = SubResource("wb_2")
+visibility_range_begin = 0
+visibility_range_end = 500
+visibility_range_end_margin = 50
+visibility_range_fade_mode = 0
+metadata/wb_zone = "forest"
+
+[node name="z-r9_2-11" type="MeshInstance3D" parent="Zones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2208, 0.03, -1360)
+mesh = SubResource("wb_11")
+material_override = SubResource("wb_2")
+visibility_range_begin = 0
+visibility_range_end = 500
+visibility_range_end_margin = 50
+visibility_range_fade_mode = 0
+metadata/wb_zone = "forest"
+
+[node name="z-r9_2-12" type="MeshInstance3D" parent="Zones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2352, 0.032, -1312)
+mesh = SubResource("wb_12")
+material_override = SubResource("wb_2")
+visibility_range_begin = 0
+visibility_range_end = 500
+visibility_range_end_margin = 50
+visibility_range_fade_mode = 0
+metadata/wb_zone = "forest"
+
+[node name="z-r9_2-13" type="MeshInstance3D" parent="Zones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2480, 0.034, -1312)
+mesh = SubResource("wb_13")
+material_override = SubResource("wb_2")
+visibility_range_begin = 0
+visibility_range_end = 500
+visibility_range_end_margin = 50
+visibility_range_fade_mode = 0
+metadata/wb_zone = "forest"
+
+[node name="z-r9_2-14" type="MeshInstance3D" parent="Zones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2160, 0.036, -1184)
+mesh = SubResource("wb_14")
+material_override = SubResource("wb_2")
+visibility_range_begin = 0
+visibility_range_end = 500
+visibility_range_end_margin = 50
+visibility_range_fade_mode = 0
+metadata/wb_zone = "forest"
+
+[node name="z-r9_2-15" type="MeshInstance3D" parent="Zones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2224, 0.038, -1328)
+mesh = SubResource("wb_15")
+material_override = SubResource("wb_2")
+visibility_range_begin = 0
+visibility_range_end = 500
+visibility_range_end_margin = 50
+visibility_range_fade_mode = 0
+metadata/wb_zone = "forest"
+
+[node name="z-r9_2-16" type="MeshInstance3D" parent="Zones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2192, 0.04, -1168)
+mesh = SubResource("wb_16")
+material_override = SubResource("wb_2")
+visibility_range_begin = 0
+visibility_range_end = 500
+visibility_range_end_margin = 50
+visibility_range_fade_mode = 0
+metadata/wb_zone = "forest"
+
+[node name="z-r9_2-17" type="MeshInstance3D" parent="Zones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2224, 0.042, -1152)
+mesh = SubResource("wb_17")
+material_override = SubResource("wb_2")
+visibility_range_begin = 0
+visibility_range_end = 500
+visibility_range_end_margin = 50
+visibility_range_fade_mode = 0
+metadata/wb_zone = "forest"
+
+[node name="z-r9_2-18" type="MeshInstance3D" parent="Zones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2256, 0.044, -1136)
+mesh = SubResource("wb_18")
+material_override = SubResource("wb_2")
+visibility_range_begin = 0
+visibility_range_end = 500
+visibility_range_end_margin = 50
+visibility_range_fade_mode = 0
+metadata/wb_zone = "forest"
+
+[node name="z-r9_2-19" type="MeshInstance3D" parent="Zones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2384, 0.046, -1200)
+mesh = SubResource("wb_19")
+material_override = SubResource("wb_2")
+visibility_range_begin = 0
+visibility_range_end = 500
+visibility_range_end_margin = 50
+visibility_range_fade_mode = 0
+metadata/wb_zone = "forest"
+
+[node name="z-r9_2-20" type="MeshInstance3D" parent="Zones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2288, 0.048, -1088)
+mesh = SubResource("wb_13")
+material_override = SubResource("wb_2")
+visibility_range_begin = 0
+visibility_range_end = 500
+visibility_range_end_margin = 50
+visibility_range_fade_mode = 0
+metadata/wb_zone = "forest"
+
+[node name="z-r9_2-21" type="MeshInstance3D" parent="Zones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2400, 0.05, -1120)
+mesh = SubResource("wb_20")
+material_override = SubResource("wb_2")
+visibility_range_begin = 0
+visibility_range_end = 500
+visibility_range_end_margin = 50
+visibility_range_fade_mode = 0
+metadata/wb_zone = "forest"
+
+[node name="z-r9_2-22" type="MeshInstance3D" parent="Zones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2320, 0.052, -1056)
+mesh = SubResource("wb_21")
+material_override = SubResource("wb_2")
+visibility_range_begin = 0
+visibility_range_end = 500
+visibility_range_end_margin = 50
+visibility_range_fade_mode = 0
+metadata/wb_zone = "forest"
+
+[node name="z-r9_2-23" type="MeshInstance3D" parent="Zones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2416, 0.054, -1056)
+mesh = SubResource("wb_22")
+material_override = SubResource("wb_2")
+visibility_range_begin = 0
+visibility_range_end = 500
+visibility_range_end_margin = 50
+visibility_range_fade_mode = 0
+metadata/wb_zone = "forest"
+
+[node name="p-r9_2-24" type="Path3D" parent="Paths"]
+curve = SubResource("wb_23")
+metadata/wb_kind = "river"
+metadata/wb_width = 17
+
+[node name="seg0" type="MeshInstance3D" parent="Paths/p-r9_2-24"]
+transform = Transform3D(0.687814, 0.164048, -0.707107, -0.231999, 0.972716, 0, 0.687814, 0.164048, 0.707107, 2056, 363.667094, -1464)
+mesh = SubResource("wb_24")
+material_override = SubResource("wb_25")
+visibility_range_begin = 0
+visibility_range_end = 300
+visibility_range_end_margin = 30
+visibility_range_fade_mode = 0
+
+[node name="seg1" type="MeshInstance3D" parent="Paths/p-r9_2-24"]
+transform = Transform3D(0.688643, 0.160532, -0.707107, -0.227026, 0.973889, 0, 0.688643, 0.160532, 0.707107, 2080, 355.693965, -1440)
+mesh = SubResource("wb_26")
+material_override = SubResource("wb_25")
+visibility_range_begin = 0
+visibility_range_end = 300
+visibility_range_end_margin = 30
+visibility_range_fade_mode = 0
+
+[node name="seg2" type="MeshInstance3D" parent="Paths/p-r9_2-24"]
+transform = Transform3D(0.672877, 0.217341, -0.707107, -0.307366, 0.951591, 0, 0.672877, 0.217341, 0.707107, 2112, 343.110523, -1408)
+mesh = SubResource("wb_27")
+material_override = SubResource("wb_25")
+visibility_range_begin = 0
+visibility_range_end = 300
+visibility_range_end_margin = 30
+visibility_range_fade_mode = 0
+
+[node name="seg3" type="MeshInstance3D" parent="Paths/p-r9_2-24"]
+transform = Transform3D(0.694376, 0.133572, -0.707107, -0.1889, 0.981996, 0, 0.694376, 0.133572, 0.707107, 2144, 331.449144, -1376)
+mesh = SubResource("wb_28")
+material_override = SubResource("wb_25")
+visibility_range_begin = 0
+visibility_range_end = 300
+visibility_range_end_margin = 30
+visibility_range_fade_mode = 0
+
+[node name="seg4" type="MeshInstance3D" parent="Paths/p-r9_2-24"]
+transform = Transform3D(0.653518, 0.270028, -0.707107, -0.381877, 0.924213, 0, 0.653518, 0.270028, 0.707107, 2176, 317.747023, -1344)
+mesh = SubResource("wb_29")
+material_override = SubResource("wb_25")
+visibility_range_begin = 0
+visibility_range_end = 300
+visibility_range_end_margin = 30
+visibility_range_fade_mode = 0
+
+[node name="seg5" type="MeshInstance3D" parent="Paths/p-r9_2-24"]
+transform = Transform3D(0.699425, 0.103946, -0.707107, -0.147002, 0.989136, 0, 0.699425, 0.103946, 0.707107, 2208, 305.034764, -1312)
+mesh = SubResource("wb_30")
+material_override = SubResource("wb_25")
+visibility_range_begin = 0
+visibility_range_end = 300
+visibility_range_end_margin = 30
+visibility_range_fade_mode = 0
+
+[node name="seg6" type="MeshInstance3D" parent="Paths/p-r9_2-24"]
+transform = Transform3D(0.69453, 0.13277, -0.707107, -0.187764, 0.982214, 0, 0.69453, 0.13277, 0.707107, 2240, 297.346389, -1280)
+mesh = SubResource("wb_31")
+material_override = SubResource("wb_25")
+visibility_range_begin = 0
+visibility_range_end = 300
+visibility_range_end_margin = 30
+visibility_range_fade_mode = 0
+
+[node name="seg7" type="MeshInstance3D" parent="Paths/p-r9_2-24"]
+transform = Transform3D(0.699364, 0.104356, -0.707107, -0.147582, 0.98905, 0, 0.699364, 0.104356, 0.707107, 2272, 289.644455, -1248)
+mesh = SubResource("wb_32")
+material_override = SubResource("wb_25")
+visibility_range_begin = 0
+visibility_range_end = 300
+visibility_range_end_margin = 30
+visibility_range_fade_mode = 0
+
+[node name="seg8" type="MeshInstance3D" parent="Paths/p-r9_2-24"]
+transform = Transform3D(0, 0, -1, -0.036841, 0.999321, 0, 0.999321, 0.036841, 0, 2288, 285.67823, -1216)
+mesh = SubResource("wb_33")
+material_override = SubResource("wb_25")
+visibility_range_begin = 0
+visibility_range_end = 300
+visibility_range_end_margin = 30
+visibility_range_fade_mode = 0
+
+[node name="seg9" type="MeshInstance3D" parent="Paths/p-r9_2-24"]
+transform = Transform3D(0, 0, -1, -0.271226, 0.962516, 0, 0.962516, 0.271226, 0, 2288, 280.579766, -1184)
+mesh = SubResource("wb_34")
+material_override = SubResource("wb_25")
+visibility_range_begin = 0
+visibility_range_end = 300
+visibility_range_end_margin = 30
+visibility_range_fade_mode = 0
+
+[node name="seg10" type="MeshInstance3D" parent="Paths/p-r9_2-24"]
+transform = Transform3D(0.696875, 0.119854, -0.707107, -0.169499, 0.98553, 0, 0.696875, 0.119854, 0.707107, 2304, 272.179505, -1152)
+mesh = SubResource("wb_35")
+material_override = SubResource("wb_25")
+visibility_range_begin = 0
+visibility_range_end = 300
+visibility_range_end_margin = 30
+visibility_range_fade_mode = 0
+
+[node name="seg11" type="MeshInstance3D" parent="Paths/p-r9_2-24"]
+transform = Transform3D(0, 0, -1, -0.365613, 0.930767, 0, 0.930767, 0.365613, 0, 2320, 262.002918, -1120)
+mesh = SubResource("wb_36")
+material_override = SubResource("wb_25")
+visibility_range_begin = 0
+visibility_range_end = 300
+visibility_range_end_margin = 30
+visibility_range_fade_mode = 0
+
+[node name="seg12" type="MeshInstance3D" parent="Paths/p-r9_2-24"]
+transform = Transform3D(0.691881, 0.145946, -0.707107, -0.206398, 0.978468, 0, 0.691881, 0.145946, 0.707107, 2336, 250.944947, -1088)
+mesh = SubResource("wb_37")
+material_override = SubResource("wb_25")
+visibility_range_begin = 0
+visibility_range_end = 300
+visibility_range_end_margin = 30
+visibility_range_fade_mode = 0
+
+[node name="seg13" type="MeshInstance3D" parent="Paths/p-r9_2-24"]
+transform = Transform3D(0, 0, -1, -0.395104, 0.918636, 0, 0.918636, 0.395104, 0, 2352, 239.290348, -1056)
+mesh = SubResource("wb_38")
+material_override = SubResource("wb_25")
+visibility_range_begin = 0
+visibility_range_end = 300
+visibility_range_end_margin = 30
+visibility_range_fade_mode = 0
+
+[node name="seg14" type="MeshInstance3D" parent="Paths/p-r9_2-24"]
+transform = Transform3D(0, 0, -1, -0.152439, 0.988313, 0, 0.988313, 0.152439, 0, 2352, 231.174841, -1032)
+mesh = SubResource("wb_39")
+material_override = SubResource("wb_25")
+visibility_range_begin = 0
+visibility_range_end = 300
+visibility_range_end_margin = 30
+visibility_range_fade_mode = 0
+
+[node name="p-r9_2-25" type="Path3D" parent="Paths"]
+curve = SubResource("wb_40")
+metadata/wb_kind = "river"
+metadata/wb_width = 2.1
+
+[node name="seg0" type="MeshInstance3D" parent="Paths/p-r9_2-25"]
+transform = Transform3D(0, 0, -1, -0.353911, 0.935279, 0, 0.935279, 0.353911, 0, 2288, 379.281139, -1504)
+mesh = SubResource("wb_41")
+material_override = SubResource("wb_25")
+visibility_range_begin = 0
+visibility_range_end = 300
+visibility_range_end_margin = 30
+visibility_range_fade_mode = 0
+
+[node name="seg1" type="MeshInstance3D" parent="Paths/p-r9_2-25"]
+transform = Transform3D(0, 0, -1, -0.317803, 0.948157, 0, 0.948157, 0.317803, 0, 2288, 367.863835, -1472)
+mesh = SubResource("wb_42")
+material_override = SubResource("wb_25")
+visibility_range_begin = 0
+visibility_range_end = 300
+visibility_range_end_margin = 30
+visibility_range_fade_mode = 0
+
+[node name="seg2" type="MeshInstance3D" parent="Paths/p-r9_2-25"]
+transform = Transform3D(0, 0, -1, -0.365272, 0.930901, 0, 0.930901, 0.365272, 0, 2288, 356.222795, -1440)
+mesh = SubResource("wb_43")
+material_override = SubResource("wb_25")
+visibility_range_begin = 0
+visibility_range_end = 300
+visibility_range_end_margin = 30
+visibility_range_fade_mode = 0
+
+[node name="seg3" type="MeshInstance3D" parent="Paths/p-r9_2-25"]
+transform = Transform3D(0, 0, -1, -0.321408, 0.946941, 0, 0.946941, 0.321408, 0, 2288, 344.513957, -1408)
+mesh = SubResource("wb_44")
+material_override = SubResource("wb_25")
+visibility_range_begin = 0
+visibility_range_end = 300
+visibility_range_end_margin = 30
+visibility_range_fade_mode = 0
+
+[node name="seg4" type="MeshInstance3D" parent="Paths/p-r9_2-25"]
+transform = Transform3D(-0.668223, -0.231254, -0.707107, -0.327043, 0.94501, 0, 0.668223, 0.231254, -0.707107, 2272, 331.252528, -1376)
+mesh = SubResource("wb_45")
+material_override = SubResource("wb_25")
+visibility_range_begin = 0
+visibility_range_end = 300
+visibility_range_end_margin = 30
+visibility_range_fade_mode = 0
+
+[node name="seg5" type="MeshInstance3D" parent="Paths/p-r9_2-25"]
+transform = Transform3D(0, 0, -1, -0.449947, 0.893055, 0, 0.893055, 0.449947, 0, 2256, 315.360508, -1344)
+mesh = SubResource("wb_46")
+material_override = SubResource("wb_25")
+visibility_range_begin = 0
+visibility_range_end = 300
+visibility_range_end_margin = 30
+visibility_range_fade_mode = 0
+
+[node name="seg6" type="MeshInstance3D" parent="Paths/p-r9_2-25"]
+transform = Transform3D(0, 0, -1, -0.086541, 0.996248, 0, 0.996248, 0.086541, 0, 2256, 305.909367, -1312)
+mesh = SubResource("wb_47")
+material_override = SubResource("wb_25")
+visibility_range_begin = 0
+visibility_range_end = 300
+visibility_range_end_margin = 30
+visibility_range_fade_mode = 0
+
+[node name="seg7" type="MeshInstance3D" parent="Paths/p-r9_2-25"]
+transform = Transform3D(0, 0, -1, -0.338164, 0.941087, 0, 0.941087, 0.338164, 0, 2256, 298.770162, -1280)
+mesh = SubResource("wb_48")
+material_override = SubResource("wb_25")
+visibility_range_begin = 0
+visibility_range_end = 300
+visibility_range_end_margin = 30
+visibility_range_fade_mode = 0
+
+[node name="p-r9_2-26" type="Path3D" parent="Paths"]
+curve = SubResource("wb_49")
+metadata/wb_kind = "river"
+metadata/wb_width = 2.5
+
+[node name="seg0" type="MeshInstance3D" parent="Paths/p-r9_2-26"]
+transform = Transform3D(0, 0, -1, -0.403269, 0.915082, 0, 0.915082, 0.403269, 0, 2448, 316.885979, -1344)
+mesh = SubResource("wb_50")
+material_override = SubResource("wb_25")
+visibility_range_begin = 0
+visibility_range_end = 300
+visibility_range_end_margin = 30
+visibility_range_fade_mode = 0
+
+[node name="seg1" type="MeshInstance3D" parent="Paths/p-r9_2-26"]
+transform = Transform3D(0, 0, -1, -0.180468, 0.983581, 0, 0.983581, 0.180468, 0, 2448, 306.899228, -1312)
+mesh = SubResource("wb_51")
+material_override = SubResource("wb_25")
+visibility_range_begin = 0
+visibility_range_end = 300
+visibility_range_end_margin = 30
+visibility_range_fade_mode = 0
+
+[node name="seg2" type="MeshInstance3D" parent="Paths/p-r9_2-26"]
+transform = Transform3D(0, 0, -1, -0.141778, 0.989898, 0, 0.989898, 0.141778, 0, 2448, 301.671947, -1280)
+mesh = SubResource("wb_52")
+material_override = SubResource("wb_25")
+visibility_range_begin = 0
+visibility_range_end = 300
+visibility_range_end_margin = 30
+visibility_range_fade_mode = 0
+
+[node name="seg3" type="MeshInstance3D" parent="Paths/p-r9_2-26"]
+transform = Transform3D(0.702082, 0.084146, -0.707107, -0.119001, 0.992894, 0, 0.702082, 0.084146, 0.707107, 2464, 296.668402, -1248)
+mesh = SubResource("wb_53")
+material_override = SubResource("wb_25")
+visibility_range_begin = 0
+visibility_range_end = 300
+visibility_range_end_margin = 30
+visibility_range_fade_mode = 0
+
+[node name="seg4" type="MeshInstance3D" parent="Paths/p-r9_2-26"]
+transform = Transform3D(0, 0, -1, -0.132305, 0.991209, 0, 0.991209, 0.132305, 0, 2480, 291.820794, -1216)
+mesh = SubResource("wb_54")
+material_override = SubResource("wb_25")
+visibility_range_begin = 0
+visibility_range_end = 300
+visibility_range_end_margin = 30
+visibility_range_fade_mode = 0
+
+[node name="seg5" type="MeshInstance3D" parent="Paths/p-r9_2-26"]
+transform = Transform3D(0, 0, -1, -0.05922, 0.998245, 0, 0.998245, 0.05922, 0, 2480, 288.735952, -1184)
+mesh = SubResource("wb_55")
+material_override = SubResource("wb_25")
+visibility_range_begin = 0
+visibility_range_end = 300
+visibility_range_end_margin = 30
+visibility_range_fade_mode = 0
+
+[node name="seg6" type="MeshInstance3D" parent="Paths/p-r9_2-26"]
+transform = Transform3D(0, 0, -1, -0.060906, 0.998144, 0, 0.998144, 0.060906, 0, 2480, 286.810468, -1152)
+mesh = SubResource("wb_56")
+material_override = SubResource("wb_25")
+visibility_range_begin = 0
+visibility_range_end = 300
+visibility_range_end_margin = 30
+visibility_range_fade_mode = 0
+
+[node name="seg7" type="MeshInstance3D" parent="Paths/p-r9_2-26"]
+transform = Transform3D(0, 0, -1, -0.442965, 0.896539, 0, 0.896539, 0.442965, 0, 2480, 277.928836, -1120)
+mesh = SubResource("wb_57")
+material_override = SubResource("wb_25")
+visibility_range_begin = 0
+visibility_range_end = 300
+visibility_range_end_margin = 30
+visibility_range_fade_mode = 0
+
+[node name="seg8" type="MeshInstance3D" parent="Paths/p-r9_2-26"]
+transform = Transform3D(0, 0, -1, -0.313096, 0.949722, 0, 0.949722, 0.313096, 0, 2480, 264.748766, -1088)
+mesh = SubResource("wb_58")
+material_override = SubResource("wb_25")
+visibility_range_begin = 0
+visibility_range_end = 300
+visibility_range_end_margin = 30
+visibility_range_fade_mode = 0
+
+[node name="seg9" type="MeshInstance3D" parent="Paths/p-r9_2-26"]
+transform = Transform3D(0, 0, -1, -0.296993, 0.95488, 0, 0.95488, 0.296993, 0, 2480, 254.4976, -1056)
+mesh = SubResource("wb_59")
+material_override = SubResource("wb_25")
+visibility_range_begin = 0
+visibility_range_end = 300
+visibility_range_end_margin = 30
+visibility_range_fade_mode = 0
+
+[node name="seg10" type="MeshInstance3D" parent="Paths/p-r9_2-26"]
+transform = Transform3D(0, 0, -1, -0.247948, 0.968773, 0, 0.968773, 0.247948, 0, 2480, 247.473653, -1032)
+mesh = SubResource("wb_60")
+material_override = SubResource("wb_25")
+visibility_range_begin = 0
+visibility_range_end = 300
+visibility_range_end_margin = 30
+visibility_range_fade_mode = 0
+
+[node name="mm_builtin_tree" type="MultiMeshInstance3D" parent="MultiMeshes"]
+script = ExtResource("2_wb")
+multimesh = SubResource("wb_62")
+instance_xforms = PackedFloat32Array(1, 0, 0, 0, 1, 0, 0, 0, 1, 2324.18, 389.874478, -1480.33, 1, 0, 0, 0, 1, 0, 0, 0, 1, 2383.04, 406.999166, -1464.16, 1, 0, 0, 0, 1, 0, 0, 0, 1, 2474, 385.264619, -1447.38, 1, 0, 0, 0, 1, 0, 0, 0, 1, 2155.74, 359.045596, -1419.33, 1, 0, 0, 0, 1, 0, 0, 0, 1, 2248.9, 361.871601, -1429.12, 1, 0, 0, 0, 1, 0, 0, 0, 1, 2186.66, 355.312347, -1397.43, 1, 0, 0, 0, 1, 0, 0, 0, 1, 2320.76, 363.86998, -1392.83, 1, 0, 0, 0, 1, 0, 0, 0, 1, 2414.69, 354.534184, -1383.51, 1, 0, 0, 0, 1, 0, 0, 0, 1, 2375.46, 348.833415, -1329.49, 1, 0, 0, 0, 1, 0, 0, 0, 1, 2551.93, 339.565023, -1323.21, 1, 0, 0, 0, 1, 0, 0, 0, 1, 2360.56, 340.237403, -1287.82, 1, 0, 0, 0, 1, 0, 0, 0, 1, 2159.42, 347.058265, -1258.8, 1, 0, 0, 0, 1, 0, 0, 0, 1, 2514.7, 314.552791, -1271.64, 1, 0, 0, 0, 1, 0, 0, 0, 1, 2537.24, 319.670389, -1265.78, 1, 0, 0, 0, 1, 0, 0, 0, 1, 2166.28, 338.480741, -1229.85, 1, 0, 0, 0, 1, 0, 0, 0, 1, 2133, 332.409822, -1199.86, 1, 0, 0, 0, 1, 0, 0, 0, 1, 2200.07, 326.40513, -1197.02, 1, 0, 0, 0, 1, 0, 0, 0, 1, 2408.32, 319.108073, -1209.45, 1, 0, 0, 0, 1, 0, 0, 0, 1, 2415.26, 311.194149, -1162.96, 1, 0, 0, 0, 1, 0, 0, 0, 1, 2438.72, 290.08154, -1106.14, 1, 0, 0, 0, 1, 0, 0, 0, 1, 2184.5, 295.075007, -1074.9, 1, 0, 0, 0, 1, 0, 0, 0, 1, 2326.52, 258.279282, -1077.58)
+material_override = SubResource("wb_63")
+visibility_range_begin = 0
+visibility_range_end = 220
+visibility_range_end_margin = 30
+visibility_range_fade_mode = 0
+metadata/wb_asset = "builtin:tree"
+metadata/wb_count = 22
+metadata/wb_vis_begin = 0
+metadata/wb_vis_end = 220
+metadata/wb_vis_end_margin = 30
+metadata/wb_vis_fade_mode = 0

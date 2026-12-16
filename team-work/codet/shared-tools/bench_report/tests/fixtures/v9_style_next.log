@@ -1,0 +1,11 @@
+bench  start 03:00:00 load 1.00 1.00 1.00
+BENCH_V9 out_on low crossroads_1100 mean=90.0ms p95=130.0ms draws=453 walkers=0
+BENCH_V9 out_on low aerial_1100 mean=92.0ms p95=110.0ms draws=519 walkers=0
+BENCH_V9 out_on medium crossroads_1100 mean=137.1ms p95=244.5ms draws=523 walkers=9
+BENCH_V9 out_on medium aerial_1100 mean=150.0ms p95=180.0ms draws=551 walkers=9
+BENCH_V9 out_on high crossroads_1100 mean=500.0ms p95=800.0ms draws=623 walkers=9
+BENCH_V9 out_on medium pond_2100 mean=100.0ms p95=120.0ms draws=364 walkers=9
+bench --no-outskirts start 03:10:00 load 1.00 1.00 1.00
+BENCH_V9 out_off low crossroads_1100 mean=69.9ms p95=134.0ms draws=26 walkers=0
+BENCH_V9 out_off medium crossroads_1100 mean=80.0ms p95=90.0ms draws=26 walkers=9
+BENCH_DONE 03:11:00

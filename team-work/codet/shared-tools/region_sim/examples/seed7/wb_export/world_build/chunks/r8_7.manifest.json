@@ -1,0 +1,94 @@
+{
+  "schema": "world_build/chunk_manifest/1",
+  "region": "r8_7",
+  "bounds": [
+    1536.0,
+    1024.0,
+    2048.0,
+    1536.0
+  ],
+  "ops_hash": "f1f01ed92e12bc1b21b949828d2b28174990c2a7ee26fac2c6226b171d49ce68",
+  "head_seq": 39,
+  "counts": {
+    "entities": 21,
+    "zones": 15,
+    "paths": 3,
+    "npcs": 0,
+    "npc_total": 0,
+    "multimeshes": 1,
+    "instanced": 7
+  },
+  "multimeshes": [
+    {
+      "node": "mm_builtin_building",
+      "asset": "builtin:building",
+      "count": 14,
+      "entity_ids": [
+        "e-r8_7-19",
+        "e-r8_7-20",
+        "e-r8_7-21",
+        "e-r8_7-22",
+        "e-r8_7-24",
+        "e-r8_7-25",
+        "e-r8_7-26",
+        "e-r8_7-27",
+        "e-r8_7-28",
+        "e-r8_7-29",
+        "e-r8_7-33",
+        "e-r8_7-36",
+        "e-r8_7-38",
+        "e-r8_7-39"
+      ],
+      "class": "building",
+      "visibility_range": [
+        0.0,
+        400.0,
+        40.0
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "path": "builtin:building",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    },
+    {
+      "path": "builtin:shop",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    },
+    {
+      "path": "builtin:house",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    }
+  ],
+  "scene": "res://world_build/chunks/r8_7.tscn",
+  "terrain": {
+    "heightmap": "/workspace/shared-tools/region_sim/examples/seed7/wb_world/terrain/region.r16",
+    "grid": [
+      160,
+      160
+    ],
+    "snapped": {
+      "entities": 21,
+      "npcs": 0,
+      "path_points": 16
+    },
+    "entity_y_range": [
+      11.35495989943594,
+      20.25015158899494
+    ],
+    "npc_y_range": null
+  }
+}

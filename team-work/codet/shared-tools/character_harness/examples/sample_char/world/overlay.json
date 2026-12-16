@@ -1,0 +1,40 @@
+{
+  "format": "wbt-world-overlay/1",
+  "places": [],
+  "objects": [
+    {
+      "id": "landing_lamp",
+      "place": "landing",
+      "label": "the landing lamp",
+      "capacity": 1,
+      "hours": [
+        "16:00",
+        "23:00"
+      ],
+      "uses_per_day": 4,
+      "advertises": [
+        {
+          "affordance": "lamp_service"
+        }
+      ]
+    },
+    {
+      "id": "landing_chair",
+      "place": "landing",
+      "label": "a folding chair",
+      "kind": "bench",
+      "capacity": 2,
+      "advertises": [
+        {
+          "affordance": "seat",
+          "needs": {
+            "comfort": 0.2
+          },
+          "mult": {
+            "comfort": 1.5
+          }
+        }
+      ]
+    }
+  ]
+}

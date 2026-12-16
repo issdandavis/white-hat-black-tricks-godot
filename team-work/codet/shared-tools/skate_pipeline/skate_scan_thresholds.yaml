@@ -1,0 +1,28 @@
+# Skate scan thresholds: [O] starting values from ARCADE_AI_AND_SKATE_PIPELINE_DEC9.md section 4.2.
+# Review with Gamer Grok and Graphy 2 against the real greybox. Flat keys only (no nesting) so a
+# tiny fallback parser can read it when PyYAML is missing.
+curb_min: 0.08            # m, smallest step that counts as a curb / lip
+curb_max: 0.25
+ledge_min: 0.30           # m, ledge / bench / planter height band
+ledge_max: 0.65
+rail_height_min: 0.6      # m above the ground under the rail (Harbor End uses 0.18..1.0 grind rails too)
+rail_height_max: 1.2
+rail_thin_max: 0.20       # m, collider cross-section below this = rail, above = ledge/deck
+roll_max_grade: 0.20      # rise/run; steeper is not rollable
+flat_max_grade: 0.02
+gentle_max_grade: 0.08
+stair_min_steps: 3
+manual_pad_min_length: 3.0
+seam_step: 0.06           # m, steps smaller than this roll smoothly (sidewalk seams)
+floor_snap: 0.40          # m, player.gd floor_snap_length: drops below this snap instead of going airborne
+drop_bail: 4.5            # m, player.gd: fall over 4.5 m = "Too big a drop"
+wall_bail_speed: 6.5      # m/s, player.gd wall bail
+grind_snap_h: 0.65        # m, player.gd _try_grind horizontal reach
+grind_dy_min: -0.35
+grind_dy_max: 0.55
+rider_height: 1.6         # m, clearance needed above a rideable surface
+min_width: 0.9            # m, narrowest rideable path
+segment_len_valley: 24.0  # m, roll-segment length when cutting the trail / road
+cliff_grade: 0.70         # heightfield grade treated as a drop / cliff cell
+bank_cross_min: 0.08      # cross-slope band along a road / trail that reads as a bank
+bank_cross_max: 0.35

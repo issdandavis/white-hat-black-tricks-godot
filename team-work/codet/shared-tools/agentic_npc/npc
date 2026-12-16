@@ -1,0 +1,9 @@
+#!/usr/bin/env python3
+"""Launcher: /workspace/shared-tools/agentic_npc/npc <command> ... (same as python3 -m agentic_npc)."""
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
+from agentic_npc.cli import main  # noqa: E402
+
+sys.exit(main())

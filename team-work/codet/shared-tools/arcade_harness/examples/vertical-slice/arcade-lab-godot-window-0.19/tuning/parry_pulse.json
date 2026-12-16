@@ -1,0 +1,101 @@
+{
+  "status": "candidate (blocked on P4 human check)",
+  "entries": [
+    {
+      "key": "parry_window_s",
+      "value": 0.19,
+      "default": 0.22,
+      "cabinet_id": "parry_pulse",
+      "run_id": "arcade-lab-godot-s7-window019",
+      "seed_set": {
+        "seed": 7,
+        "episodes": 500,
+        "rule": "derive_seed(seed, 'episode', i) for i < episodes"
+      },
+      "bot": "HUMAN-ISH",
+      "confidence": "high",
+      "why": "HUMAN-ISH 67% at this run's tuning is inside the band; keep it",
+      "sweep": "parry_window_s"
+    },
+    {
+      "key": "tell_min_s",
+      "value": 0.467,
+      "default": 0.467,
+      "cabinet_id": "parry_pulse",
+      "run_id": "arcade-lab-godot-s7-window019",
+      "seed_set": {
+        "seed": 7,
+        "episodes": 500,
+        "rule": "derive_seed(seed, 'episode', i) for i < episodes"
+      },
+      "bot": "HUMAN-ISH",
+      "confidence": "high",
+      "why": "HUMAN-ISH 67% at this run's tuning is inside the band; keep it",
+      "sweep": "tell_s"
+    },
+    {
+      "key": "tell_max_s",
+      "value": 0.6,
+      "default": 0.6,
+      "cabinet_id": "parry_pulse",
+      "run_id": "arcade-lab-godot-s7-window019",
+      "seed_set": {
+        "seed": 7,
+        "episodes": 500,
+        "rule": "derive_seed(seed, 'episode', i) for i < episodes"
+      },
+      "bot": "HUMAN-ISH",
+      "confidence": "high",
+      "why": "HUMAN-ISH 67% at this run's tuning is inside the band; keep it",
+      "sweep": "tell_s"
+    },
+    {
+      "key": "input_buffer_s",
+      "value": 0.15,
+      "default": 0.15,
+      "cabinet_id": "parry_pulse",
+      "run_id": "arcade-lab-godot-s7-window019",
+      "seed_set": {
+        "seed": 7,
+        "episodes": 500,
+        "rule": "derive_seed(seed, 'episode', i) for i < episodes"
+      },
+      "bot": "HUMAN-ISH",
+      "confidence": "high",
+      "why": "win-rate neutral for HUMAN-ISH over the sweep; keep today's value (tune it for feel)",
+      "sweep": "input_buffer_s"
+    },
+    {
+      "key": "dodge_cooldown_s",
+      "value": 0.6,
+      "default": 0.6,
+      "cabinet_id": "parry_pulse",
+      "run_id": "arcade-lab-godot-s7-window019",
+      "seed_set": {
+        "seed": 7,
+        "episodes": 500,
+        "rule": "derive_seed(seed, 'episode', i) for i < episodes"
+      },
+      "bot": "HUMAN-ISH",
+      "confidence": "high",
+      "why": "win-rate neutral for HUMAN-ISH over the sweep; keep today's value (tune it for feel)",
+      "sweep": "dodge_cooldown_s"
+    },
+    {
+      "key": "hold_heavy_s",
+      "value": 0.4,
+      "default": 0.4,
+      "cabinet_id": "parry_pulse",
+      "run_id": "arcade-lab-godot-s7-window019",
+      "seed_set": {
+        "seed": 7,
+        "episodes": 500,
+        "rule": "derive_seed(seed, 'episode', i) for i < episodes"
+      },
+      "bot": "HUMAN-ISH",
+      "confidence": "high",
+      "why": "HUMAN-ISH 67% at this run's tuning is inside the band; keep it",
+      "sweep": "hold_heavy_s"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{"id": "first_day", "title": "Play FIRST DAY", "persona": "A new student who follows the on-screen objective carefully and answers questions honestly.",
+ "goal": "Follow obs.objective step by step (go_to \"objective\", interact or talk with its target, answer menus) until obs.done is true. Flag any step where the objective cannot be completed.",
+ "max_steps": 120, "success": {"obs_done": true},
+ "tips": ["go_to accepts the literal target \"objective\".", "If a menu is open answer it with choose first.", "Do not skip the sleep/bed step at the end of the day."]}

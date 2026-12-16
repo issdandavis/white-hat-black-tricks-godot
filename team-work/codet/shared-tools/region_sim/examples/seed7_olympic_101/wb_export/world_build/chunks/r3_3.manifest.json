@@ -1,0 +1,151 @@
+{
+  "schema": "world_build/chunk_manifest/1",
+  "region": "r3_3",
+  "bounds": [
+    -1024.0,
+    -1024.0,
+    -512.0,
+    -512.0
+  ],
+  "ops_hash": "a93278f24e576e0d3ec746b480dc8cbd39ebb4c1e8f5b399403e9487068941ea",
+  "head_seq": 111,
+  "counts": {
+    "entities": 30,
+    "zones": 51,
+    "paths": 26,
+    "npcs": 4,
+    "npc_total": 4,
+    "multimeshes": 3,
+    "instanced": 4
+  },
+  "multimeshes": [
+    {
+      "node": "mm_builtin_house",
+      "asset": "builtin:house",
+      "count": 12,
+      "entity_ids": [
+        "e-r3_3-87",
+        "e-r3_3-88",
+        "e-r3_3-89",
+        "e-r3_3-90",
+        "e-r3_3-92",
+        "e-r3_3-93",
+        "e-r3_3-94",
+        "e-r3_3-95",
+        "e-r3_3-96",
+        "e-r3_3-97",
+        "e-r3_3-98",
+        "e-r3_3-99"
+      ],
+      "class": "house",
+      "visibility_range": [
+        0.0,
+        400.0,
+        40.0
+      ]
+    },
+    {
+      "node": "mm_builtin_shop",
+      "asset": "builtin:shop",
+      "count": 6,
+      "entity_ids": [
+        "e-r3_3-79",
+        "e-r3_3-80",
+        "e-r3_3-83",
+        "e-r3_3-84",
+        "e-r3_3-86",
+        "e-r3_3-91"
+      ],
+      "class": "shop",
+      "visibility_range": [
+        0.0,
+        400.0,
+        40.0
+      ]
+    },
+    {
+      "node": "mm_builtin_tree",
+      "asset": "builtin:tree",
+      "count": 8,
+      "entity_ids": [
+        "e-r3_3-100",
+        "e-r3_3-101",
+        "e-r3_3-102",
+        "e-r3_3-103",
+        "e-r3_3-104",
+        "e-r3_3-105",
+        "e-r3_3-106",
+        "e-r3_3-107"
+      ],
+      "class": "tree",
+      "visibility_range": [
+        0.0,
+        220.0,
+        30.0
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "path": "builtin:bench",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    },
+    {
+      "path": "builtin:shop",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    },
+    {
+      "path": "builtin:building",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    },
+    {
+      "path": "builtin:house",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    },
+    {
+      "path": "builtin:tree",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    }
+  ],
+  "scene": "res://world_build/chunks/r3_3.tscn",
+  "terrain": {
+    "heightmap": "/workspace/shared-tools/region_sim/examples/seed7_olympic_101/wb_world/terrain/region.r16",
+    "grid": [
+      160,
+      160
+    ],
+    "snapped": {
+      "entities": 30,
+      "npcs": 4,
+      "path_points": 109
+    },
+    "entity_y_range": [
+      108.8746856542789,
+      141.50137733295298
+    ],
+    "npc_y_range": [
+      123.9957485658483,
+      127.92807416031799
+    ]
+  }
+}

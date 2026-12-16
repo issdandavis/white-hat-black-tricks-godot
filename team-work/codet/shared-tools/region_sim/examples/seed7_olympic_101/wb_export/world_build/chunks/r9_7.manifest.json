@@ -1,0 +1,79 @@
+{
+  "schema": "world_build/chunk_manifest/1",
+  "region": "r9_7",
+  "bounds": [
+    2048.0,
+    1024.0,
+    2560.0,
+    1536.0
+  ],
+  "ops_hash": "c1b39c4dd678ab6df8b306c868a658db25c89896896a3b1b19fcaaab4bb10697",
+  "head_seq": 21,
+  "counts": {
+    "entities": 8,
+    "zones": 6,
+    "paths": 7,
+    "npcs": 0,
+    "npc_total": 0,
+    "multimeshes": 1,
+    "instanced": 1
+  },
+  "multimeshes": [
+    {
+      "node": "mm_builtin_building",
+      "asset": "builtin:building",
+      "count": 7,
+      "entity_ids": [
+        "e-r9_7-15",
+        "e-r9_7-16",
+        "e-r9_7-17",
+        "e-r9_7-18",
+        "e-r9_7-19",
+        "e-r9_7-20",
+        "e-r9_7-21"
+      ],
+      "class": "building",
+      "visibility_range": [
+        0.0,
+        400.0,
+        40.0
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "path": "builtin:shop",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    },
+    {
+      "path": "builtin:building",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    }
+  ],
+  "scene": "res://world_build/chunks/r9_7.tscn",
+  "terrain": {
+    "heightmap": "/workspace/shared-tools/region_sim/examples/seed7_olympic_101/wb_world/terrain/region.r16",
+    "grid": [
+      160,
+      160
+    ],
+    "snapped": {
+      "entities": 8,
+      "npcs": 0,
+      "path_points": 57
+    },
+    "entity_y_range": [
+      8.20909942386021,
+      15.816115487644652
+    ],
+    "npc_y_range": null
+  }
+}

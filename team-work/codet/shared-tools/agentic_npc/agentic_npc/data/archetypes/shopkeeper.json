@@ -1,0 +1,121 @@
+{
+  "archetype_id": "shopkeeper",
+  "title": "Shopkeeper",
+  "description": "Owns a counter, a grudge against gulls, and a story for every lot.",
+  "params": {
+    "home": {
+      "default": "home",
+      "description": "home place id"
+    },
+    "work_place": {
+      "default": "cafe_counter",
+      "description": "shop place"
+    },
+    "job": {
+      "default": "shop",
+      "description": "job key"
+    }
+  },
+  "template": {
+    "identity": {
+      "role": "shopkeeper",
+      "job": "${job}",
+      "home": "${home}",
+      "age_band": "adult",
+      "speed": 1.8,
+      "bio": "${name} remembers what this lot was before it was this lot."
+    },
+    "personality": {
+      "traits": {
+        "openness": 0.5,
+        "conscientiousness": 0.8,
+        "extraversion": 0.6,
+        "agreeableness": 0.6,
+        "neuroticism": 0.4
+      },
+      "quirks": [
+        "names the oldest business they knew"
+      ]
+    },
+    "needs": {
+      "energy": {
+        "start": 0.85,
+        "decay_per_hour": 0.045,
+        "weight": 1.2
+      },
+      "hunger": {
+        "start": 0.7,
+        "decay_per_hour": 0.09,
+        "weight": 1.1
+      },
+      "social": {
+        "start": 0.6,
+        "decay_per_hour": 0.06,
+        "weight": 0.9
+      },
+      "fun": {
+        "start": 0.6,
+        "decay_per_hour": 0.05,
+        "weight": 0.8
+      },
+      "duty": {
+        "start": 0.5,
+        "decay_per_hour": 0.05,
+        "weight": 0.9
+      },
+      "comfort": {
+        "start": 0.7,
+        "decay_per_hour": 0.04,
+        "weight": 0.7
+      }
+    },
+    "drives": [
+      {
+        "id": "keep_the_lights_on",
+        "need": "duty",
+        "multiplier": 1.2
+      }
+    ],
+    "schedule": [
+      {
+        "id": "open",
+        "from": "09:00",
+        "to": "17:00",
+        "place": "${work_place}",
+        "action": "work_shift"
+      }
+    ],
+    "relationships": [],
+    "knowledge": [],
+    "dialogue": {
+      "style": {
+        "voice": "gruff but fond",
+        "humor": "deadpan",
+        "max_words": 22
+      },
+      "lines": {
+        "work_shift": [
+          "We're open. The gulls are not invited."
+        ],
+        "idle": [
+          "Used to be a video store here. Everyone still says so."
+        ]
+      }
+    },
+    "actions": {
+      "allowed": [
+        "idle",
+        "sleep",
+        "buy_food",
+        "cook",
+        "eat",
+        "chat",
+        "people_watch",
+        "take_break",
+        "shelter",
+        "work_shift",
+        "tidy"
+      ]
+    }
+  }
+}

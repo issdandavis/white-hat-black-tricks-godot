@@ -1,0 +1,98 @@
+{
+  "schema": "world_build/chunk_manifest/1",
+  "region": "r4_0",
+  "bounds": [
+    -512.0,
+    -2560.0,
+    0.0,
+    -2048.0
+  ],
+  "ops_hash": "36a1498cc5c48b7248291ecc4522f173794bebd06aac1db3ab01395c261e58ee",
+  "head_seq": 43,
+  "counts": {
+    "entities": 34,
+    "zones": 8,
+    "paths": 1,
+    "npcs": 0,
+    "npc_total": 0,
+    "multimeshes": 1,
+    "instanced": 0
+  },
+  "multimeshes": [
+    {
+      "node": "mm_builtin_tree",
+      "asset": "builtin:tree",
+      "count": 34,
+      "entity_ids": [
+        "e-r4_0-10",
+        "e-r4_0-11",
+        "e-r4_0-12",
+        "e-r4_0-13",
+        "e-r4_0-14",
+        "e-r4_0-15",
+        "e-r4_0-16",
+        "e-r4_0-17",
+        "e-r4_0-18",
+        "e-r4_0-19",
+        "e-r4_0-20",
+        "e-r4_0-21",
+        "e-r4_0-22",
+        "e-r4_0-23",
+        "e-r4_0-24",
+        "e-r4_0-25",
+        "e-r4_0-26",
+        "e-r4_0-27",
+        "e-r4_0-28",
+        "e-r4_0-29",
+        "e-r4_0-30",
+        "e-r4_0-31",
+        "e-r4_0-32",
+        "e-r4_0-33",
+        "e-r4_0-34",
+        "e-r4_0-35",
+        "e-r4_0-36",
+        "e-r4_0-37",
+        "e-r4_0-38",
+        "e-r4_0-39",
+        "e-r4_0-40",
+        "e-r4_0-41",
+        "e-r4_0-42",
+        "e-r4_0-43"
+      ],
+      "class": "tree",
+      "visibility_range": [
+        0.0,
+        220.0,
+        30.0
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "path": "builtin:tree",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    }
+  ],
+  "scene": "res://world_build/chunks/r4_0.tscn",
+  "terrain": {
+    "heightmap": "/workspace/shared-tools/region_sim/examples/seed7_olympic_101/wb_world/terrain/region.r16",
+    "grid": [
+      160,
+      160
+    ],
+    "snapped": {
+      "entities": 34,
+      "npcs": 0,
+      "path_points": 4
+    },
+    "entity_y_range": [
+      274.46821362010667,
+      553.9903307208062
+    ],
+    "npc_y_range": null
+  }
+}

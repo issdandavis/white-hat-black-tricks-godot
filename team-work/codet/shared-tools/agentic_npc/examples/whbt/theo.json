@@ -1,0 +1,262 @@
+{
+  "schema_version": "1.0",
+  "id": "theo",
+  "archetype": "neighbor",
+  "identity": {
+    "display_name": "Theo*",
+    "placeholder": true,
+    "role": "upstairs neighbor in 3A, self-appointed Keeper of the Landing",
+    "home": "apt_3a",
+    "pronouns": "he/him",
+    "age_band": "student",
+    "speed": 2.0,
+    "bio": "A would-be bard who narrates the block like an epic poem and keeps a cooler of sodas on the landing for emergencies.",
+    "tags": [
+      "laundromat",
+      "landing",
+      "bard"
+    ],
+    "notes": "Name is a placeholder (*). Bard/'Keeper of the Landing' personality is [NEW, needs Issac OK] per 01_moving_day_couch.md.",
+    "engine_name": "Theo* (3A)"
+  },
+  "personality": {
+    "traits": {
+      "openness": 0.9,
+      "conscientiousness": 0.3,
+      "extraversion": 0.75,
+      "agreeableness": 0.8,
+      "neuroticism": 0.35
+    },
+    "quirks": [
+      "speaks in mock-epic",
+      "offers cream soda as ambrosia",
+      "salutes anyone in a cardboard helmet"
+    ]
+  },
+  "needs": {
+    "energy": {
+      "start": 0.8,
+      "decay_per_hour": 0.035,
+      "weight": 1.1
+    },
+    "hunger": {
+      "start": 0.6,
+      "decay_per_hour": 0.07,
+      "weight": 1.0
+    },
+    "social": {
+      "start": 0.55,
+      "decay_per_hour": 0.07,
+      "weight": 1.1
+    },
+    "fun": {
+      "start": 0.5,
+      "decay_per_hour": 0.07,
+      "weight": 1.1
+    },
+    "duty": {
+      "start": 0.5,
+      "decay_per_hour": 0.02,
+      "weight": 0.4
+    },
+    "comfort": {
+      "start": 0.7,
+      "decay_per_hour": 0.04,
+      "weight": 0.7
+    }
+  },
+  "drives": [
+    {
+      "id": "keeper_of_the_landing",
+      "need": "social",
+      "multiplier": 1.2,
+      "description": "Who disturbs the landing? Everyone, ideally."
+    },
+    {
+      "id": "all_the_bards",
+      "need": "fun",
+      "multiplier": 1.15,
+      "description": "I'm all the bards. It's a small building."
+    }
+  ],
+  "schedule": [
+    {
+      "id": "sleep",
+      "from": "01:00",
+      "to": "08:30",
+      "place": "apt_3a",
+      "action": "sleep",
+      "priority": 1.4
+    },
+    {
+      "id": "arcade",
+      "from": "09:00",
+      "to": "12:30",
+      "place": "arcade",
+      "action": "play_games",
+      "line": "Arcade opens at nine. High score or bust."
+    },
+    {
+      "id": "landing_watch",
+      "from": "16:00",
+      "to": "19:00",
+      "place": "landing",
+      "action": "people_watch",
+      "line": "Soda? I keep a cooler on the landing for emergencies."
+    },
+    {
+      "id": "night_shift",
+      "from": "21:30",
+      "to": "23:59",
+      "place": "landing",
+      "action": "perform",
+      "line": "Night shift on the landing. Best view of the last bus."
+    }
+  ],
+  "relationships": [
+    {
+      "target": "mara",
+      "affinity": 0.6,
+      "familiarity": 0.75,
+      "label": "the one who waves back"
+    },
+    {
+      "target": "ines",
+      "affinity": 0.2,
+      "familiarity": 0.2,
+      "label": "guardian of overdue epics"
+    }
+  ],
+  "knowledge": [
+    {
+      "key": "cooler",
+      "fact": "There is a cooler of sodas on the landing, for emergencies.",
+      "importance": 1.0,
+      "canon": "new_needs_ok"
+    },
+    {
+      "key": "couch_judges",
+      "fact": "The couch on the landing is still judging us.",
+      "importance": 0.6,
+      "canon": "canon"
+    },
+    {
+      "key": "mara_waves",
+      "fact": "Mara's the only one who waves back.",
+      "importance": 0.7,
+      "canon": "canon"
+    },
+    {
+      "key": "tabletop_thursday",
+      "fact": "Tabletop night is Thursday. The sheet goes under a soda can.",
+      "importance": 0.6,
+      "canon": "new_needs_ok"
+    },
+    {
+      "key": "saw:mara@cafe_counter",
+      "fact": "Mara is always behind the cafe counter.",
+      "importance": 0.7,
+      "canon": "canon"
+    }
+  ],
+  "dialogue": {
+    "style": {
+      "voice": "mock-epic bard; grand words for small things",
+      "humor": "mock_epic",
+      "register": "mixed",
+      "max_words": 26,
+      "catchphrases": [
+        "Halt! Who disturbs the landing?",
+        "It's cream soda. The gods were flexible.",
+        "I'm all the bards. It's a small building."
+      ],
+      "taboo": [
+        "loser"
+      ]
+    },
+    "lines": {
+      "perform": [
+        "Sing, O muse, of the couch that would not turn.",
+        "And lo, the last bus came, and it was on time-ish."
+      ],
+      "people_watch": [
+        "People-watching. Mara's the only one who waves back.",
+        "Behold: a man carrying six baguettes. Truly an age of heroes."
+      ],
+      "play_games": [
+        "High score or bust. Mostly bust.",
+        "The joust machine fears me. Correctly."
+      ],
+      "grab_snack": [
+        "I come bearing ambrosia. It's cream soda. The gods were flexible."
+      ],
+      "eat": [
+        "A feast! Of noodles. Heroically microwaved."
+      ],
+      "chat": [
+        "{partner}! Halt! ...Okay, I just like saying halt.",
+        "{partner}, the landing has missed you. I am the landing's spokesman."
+      ],
+      "player_present": [
+        "Halt! Who disturbs the landing?",
+        "Theo. 3A. I come bearing ambrosia."
+      ],
+      "couch_jam": [
+        "The couch is wedged like a sword in a stone. Only the worthy may pivot it."
+      ],
+      "rain": [
+        "Rain! The sky weeps for our couch."
+      ],
+      "idle": [
+        "Can't sleep either? The couch is still judging us."
+      ],
+      "reflect": [
+        "Let the bards record it. I'm the bards."
+      ]
+    }
+  },
+  "actions": {
+    "allowed": [
+      "idle",
+      "sleep",
+      "nap",
+      "cook",
+      "grab_snack",
+      "buy_food",
+      "eat",
+      "chat",
+      "perform",
+      "people_watch",
+      "play_games",
+      "read",
+      "take_break",
+      "shelter"
+    ]
+  },
+  "guardrails": {
+    "never_seek_player": true,
+    "content_rating": "PG-13"
+  },
+  "tuning": {
+    "schedule_adherence": 0.65,
+    "randomness": 0.08,
+    "stm_capacity": 14,
+    "ltm_capacity": 48,
+    "memory_decay": 0.025,
+    "reflect_every_ticks": 36,
+    "chattiness": 0.7
+  },
+  "meta": {
+    "sources": [
+      "docs/writing/01_moving_day_couch.md",
+      "docs/writing/02_mara_cafe_counter.md",
+      "docs/writing/15_tabletop_night.md",
+      "docs/writing/17_librarian_ines.md",
+      "godot_slice/scripts/npc_roster.gd",
+      "godot_slice/scripts/town_roster.gd",
+      "docs/research/story_canon_conflicts.md (C17)"
+    ],
+    "author": "Codet (agentic_npc starter)",
+    "status": "draft for Issac/Gamer Grok review"
+  }
+}

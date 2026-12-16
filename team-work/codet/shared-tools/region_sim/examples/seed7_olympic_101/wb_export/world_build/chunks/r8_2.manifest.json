@@ -1,0 +1,96 @@
+{
+  "schema": "world_build/chunk_manifest/1",
+  "region": "r8_2",
+  "bounds": [
+    1536.0,
+    -1536.0,
+    2048.0,
+    -1024.0
+  ],
+  "ops_hash": "330900e4ed603884bc07b064ae3ebc22d52a43ae87ab33ddfff944198b9955df",
+  "head_seq": 45,
+  "counts": {
+    "entities": 32,
+    "zones": 10,
+    "paths": 3,
+    "npcs": 0,
+    "npc_total": 0,
+    "multimeshes": 1,
+    "instanced": 0
+  },
+  "multimeshes": [
+    {
+      "node": "mm_builtin_tree",
+      "asset": "builtin:tree",
+      "count": 32,
+      "entity_ids": [
+        "e-r8_2-14",
+        "e-r8_2-15",
+        "e-r8_2-16",
+        "e-r8_2-17",
+        "e-r8_2-18",
+        "e-r8_2-19",
+        "e-r8_2-20",
+        "e-r8_2-21",
+        "e-r8_2-22",
+        "e-r8_2-23",
+        "e-r8_2-24",
+        "e-r8_2-25",
+        "e-r8_2-26",
+        "e-r8_2-27",
+        "e-r8_2-28",
+        "e-r8_2-29",
+        "e-r8_2-30",
+        "e-r8_2-31",
+        "e-r8_2-32",
+        "e-r8_2-33",
+        "e-r8_2-34",
+        "e-r8_2-35",
+        "e-r8_2-36",
+        "e-r8_2-37",
+        "e-r8_2-38",
+        "e-r8_2-39",
+        "e-r8_2-40",
+        "e-r8_2-41",
+        "e-r8_2-42",
+        "e-r8_2-43",
+        "e-r8_2-44",
+        "e-r8_2-45"
+      ],
+      "class": "tree",
+      "visibility_range": [
+        0.0,
+        220.0,
+        30.0
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "path": "builtin:tree",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    }
+  ],
+  "scene": "res://world_build/chunks/r8_2.tscn",
+  "terrain": {
+    "heightmap": "/workspace/shared-tools/region_sim/examples/seed7_olympic_101/wb_world/terrain/region.r16",
+    "grid": [
+      160,
+      160
+    ],
+    "snapped": {
+      "entities": 32,
+      "npcs": 0,
+      "path_points": 23
+    },
+    "entity_y_range": [
+      239.44628258814907,
+      455.7823291405472
+    ],
+    "npc_y_range": null
+  }
+}

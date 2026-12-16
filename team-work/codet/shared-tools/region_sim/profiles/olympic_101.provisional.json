@@ -1,0 +1,169 @@
+{
+ "schema": "region-sim-corridor/1",
+ "id": "olympic_101",
+ "name": "PROVISIONAL (hand-made for development)",
+ "highway": {
+  "gap_m": {
+   "open": {
+    "p10": 55,
+    "p25": 135,
+    "p50": 263,
+    "p75": 713,
+    "p90": 2500
+   },
+   "approach": {
+    "p10": 28,
+    "p25": 39,
+    "p50": 87,
+    "p75": 195,
+    "p90": 383
+   }
+  },
+  "gap_max_m": 3500,
+  "kind_mix": {
+   "open": {
+    "driveway": 0.35,
+    "farm_lane": 0.25,
+    "logging_spur": 0.12,
+    "trailhead_road": 0.04,
+    "resort_lane": 0.03,
+    "connector": 0.08,
+    "subdivision": 0.13
+   },
+   "approach": {
+    "driveway": 0.35,
+    "farm_lane": 0.15,
+    "logging_spur": 0.02,
+    "trailhead_road": 0.0,
+    "resort_lane": 0.0,
+    "connector": 0.15,
+    "subdivision": 0.33
+   }
+  },
+  "kinds": {
+   "driveway": {
+    "length_m": {
+     "p10": 50,
+     "p25": 70,
+     "p50": 120,
+     "p75": 175,
+     "p90": 190
+    },
+    "dead_end_share": 0.9,
+    "loop_share": 0.05,
+    "fork_share": 0.4,
+    "side_left_share": 0.5
+   },
+   "farm_lane": {
+    "length_m": {
+     "p10": 380,
+     "p25": 450,
+     "p50": 610,
+     "p75": 1700,
+     "p90": 2800
+    },
+    "dead_end_share": 0.9,
+    "loop_share": 0.05,
+    "fork_share": 0.4,
+    "side_left_share": 0.5
+   },
+   "logging_spur": {
+    "length_m": {
+     "p10": 700,
+     "p25": 1000,
+     "p50": 1130,
+     "p75": 1700,
+     "p90": 4000
+    },
+    "dead_end_share": 0.9,
+    "loop_share": 0.05,
+    "fork_share": 0.4,
+    "side_left_share": 0.5
+   },
+   "trailhead_road": {
+    "length_m": {
+     "p10": 300,
+     "p25": 500,
+     "p50": 900,
+     "p75": 1500,
+     "p90": 2500
+    },
+    "dead_end_share": 0.9,
+    "loop_share": 0.05,
+    "fork_share": 0.4,
+    "side_left_share": 0.5
+   },
+   "resort_lane": {
+    "length_m": {
+     "p10": 200,
+     "p25": 300,
+     "p50": 500,
+     "p75": 900,
+     "p90": 1500
+    },
+    "dead_end_share": 0.9,
+    "loop_share": 0.05,
+    "fork_share": 0.4,
+    "side_left_share": 0.5
+   },
+   "connector": {
+    "length_m": {
+     "p10": 800,
+     "p25": 1500,
+     "p50": 2500,
+     "p75": 4000,
+     "p90": 5000
+    },
+    "dead_end_share": 0.9,
+    "loop_share": 0.05,
+    "fork_share": 0.4,
+    "side_left_share": 0.5
+   },
+   "subdivision": {
+    "length_m": {
+     "p10": 700,
+     "p25": 900,
+     "p50": 1300,
+     "p75": 2000,
+     "p90": 3000
+    },
+    "dead_end_share": 0.9,
+    "loop_share": 0.05,
+    "fork_share": 0.4,
+    "side_left_share": 0.5
+   }
+  },
+  "gas_stop": {
+   "gap_km": {
+    "p10": 8,
+    "p25": 14,
+    "p50": 28,
+    "p75": 45,
+    "p90": 70
+   }
+  },
+  "hamlet": {
+   "per_100km": 6.0,
+   "cells": [
+    6,
+    10
+   ]
+  },
+  "macro_compress": 8.0
+ },
+ "town_presets": {
+  "grid_city": {},
+  "highway_strip": {},
+  "lake_hamlet": {},
+  "river_mill_town": {}
+ },
+ "settlement_kind_map": {
+  "big_city": "grid_city",
+  "college_town": "river_mill_town",
+  "crossroads": "highway_strip",
+  "river_highway_town": "highway_strip",
+  "logging_town": "lake_hamlet",
+  "fishing_hamlet": "lake_hamlet"
+ },
+ "targets": {}
+}

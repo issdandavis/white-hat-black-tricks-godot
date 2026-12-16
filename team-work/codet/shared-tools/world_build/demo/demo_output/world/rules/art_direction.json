@@ -1,0 +1,63 @@
+{
+  "rules": [
+    {
+      "id": "trees_on_soft_ground",
+      "type": "tag_allowed_zones",
+      "tag": "tree",
+      "zones": [
+        "grass",
+        "park",
+        "plaza",
+        "caferow",
+        "college",
+        "downtown"
+      ]
+    },
+    {
+      "id": "nothing_solid_in_water",
+      "type": "zone_forbids_tags",
+      "zone": "water",
+      "tags": [
+        "building",
+        "bench",
+        "shop"
+      ],
+      "severity": "error"
+    },
+    {
+      "id": "lamp_spacing",
+      "type": "min_spacing",
+      "tag": "lamp",
+      "meters": 5
+    },
+    {
+      "id": "everything_tagged",
+      "type": "require_any_tag",
+      "tags": [
+        "prop",
+        "building",
+        "shop",
+        "street",
+        "nature",
+        "skate",
+        "lamp",
+        "bench",
+        "tree"
+      ]
+    },
+    {
+      "id": "npcs_on_walkable",
+      "type": "npc_allowed_zones",
+      "zones": [
+        "sidewalk",
+        "plaza",
+        "caferow",
+        "downtown",
+        "college",
+        "grass",
+        "waterfront",
+        "park"
+      ]
+    }
+  ]
+}

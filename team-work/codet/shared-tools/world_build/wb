@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# world_build CLI wrapper: works from anywhere.
+HERE="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
+PYTHONPATH="$HERE${PYTHONPATH:+:$PYTHONPATH}" exec python3 -m world_build "$@"

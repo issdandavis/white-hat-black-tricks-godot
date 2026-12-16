@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# lan-bots CLI wrapper: works from anywhere (MIT).
+HERE="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
+PYTHONPATH="$HERE${PYTHONPATH:+:$PYTHONPATH}" exec python3 -m lan_multiplayer.launcher "$@"

@@ -1,0 +1,101 @@
+{
+  "schema": "world_build/chunk_manifest/1",
+  "region": "r1_5",
+  "bounds": [
+    -2048.0,
+    0.0,
+    -1536.0,
+    512.0
+  ],
+  "ops_hash": "43db68ec0f4e6f05aa6605db54891ddb3a3ac7483c520452779512001bc1937e",
+  "head_seq": 75,
+  "counts": {
+    "entities": 30,
+    "zones": 35,
+    "paths": 10,
+    "npcs": 0,
+    "npc_total": 0,
+    "multimeshes": 1,
+    "instanced": 9
+  },
+  "multimeshes": [
+    {
+      "node": "mm_builtin_tree",
+      "asset": "builtin:tree",
+      "count": 21,
+      "entity_ids": [
+        "e-r1_5-55",
+        "e-r1_5-56",
+        "e-r1_5-57",
+        "e-r1_5-58",
+        "e-r1_5-59",
+        "e-r1_5-60",
+        "e-r1_5-61",
+        "e-r1_5-62",
+        "e-r1_5-63",
+        "e-r1_5-64",
+        "e-r1_5-65",
+        "e-r1_5-66",
+        "e-r1_5-67",
+        "e-r1_5-68",
+        "e-r1_5-69",
+        "e-r1_5-70",
+        "e-r1_5-71",
+        "e-r1_5-72",
+        "e-r1_5-73",
+        "e-r1_5-74",
+        "e-r1_5-75"
+      ],
+      "class": "tree",
+      "visibility_range": [
+        0.0,
+        220.0,
+        30.0
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "path": "builtin:shop",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    },
+    {
+      "path": "builtin:house",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    },
+    {
+      "path": "builtin:tree",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    }
+  ],
+  "scene": "res://world_build/chunks/r1_5.tscn",
+  "terrain": {
+    "heightmap": "/workspace/shared-tools/region_sim/examples/seed7/wb_world/terrain/region.r16",
+    "grid": [
+      160,
+      160
+    ],
+    "snapped": {
+      "entities": 30,
+      "npcs": 0,
+      "path_points": 60
+    },
+    "entity_y_range": [
+      23.208063734305256,
+      43.05026206399016
+    ],
+    "npc_y_range": null
+  }
+}
