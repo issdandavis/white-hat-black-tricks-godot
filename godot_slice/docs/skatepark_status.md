@@ -130,3 +130,24 @@ Connected Harbor End Skatepark smoothly out onto **Front St & Cafe Row** with li
    - `tools/skatepark_door_check.gd`: **PASS 7/7**
    - `tools/loop_check.gd -- --loop`: **PASS 71/71** (`LOOP_HASH e3ebedc6a62d512496a9c32718a8a3fe`, solo)
    - *Pending next pass:* Vulkan Forward+ M1 stills (deferred while shared box load clears) and integrating incoming Milestone 1 team handoffs (Codet `milestone1_npc_integration/`, Graphy 2, MELON DIABLO).
+
+## Milestone 1 Team Handoffs Integration — Art, 13-NPC Schedules & Street Audio (Dec 18, 2026)
+
+Integrated all three Milestone 1 team handoffs cleanly into `godot_slice/` on top of `d21a354`:
+
+1. **Graphy 2 — Cafe Row Street-Skate PBR Assets (`assets/models/street_skate/`, `data/skatepark/cafe_row_street_skate_specs.json`, `scripts/street_skate_spots.gd`):**
+   - Installed and wired all 6 verified CC0 PBR GLBs: `skatepark_exit_arch_sign.glb` (straddling the Harbor End Skatepark exit at `x=40, z=-2.65` with 4.4 m clear span, 3-box portal collider, and dual warm 2650K `OmniLight3D` lanterns), `harbor_wayfinding_signpost.glb` (park gate + Cafe Row plaza), `cafe_row_curb_straight.glb` (Park Curb Apron + tiled West Slappy Curb), `cafe_row_curb_corner.glb` (south plaza corner curb), `cafe_row_waxed_ledge.glb` (mossy stacked-stone waxed planter ledge against north facade at `x=23.5, z=-2.55`, leaving `z=-1.5` ride/walk corridor >1.85 m clear), and `cafe_row_stair_rail_set.glb` (5-step concrete stair set + center galvanized handrail + ramp proxy collider on south plaza edge).
+   - Transformed `rails_local` / `lips_local` splines from `cafe_row_street_skate_specs.json` into `RouteNet` (18 registered street grind/ledge segments).
+2. **Codet — 13-NPC / 4-Slot Schedules & Unified Gate (`data/skatepark/milestone1_town_schedules.json`, `scripts/skatepark/milestone1_npc_schedule_bridge.gd`, `scripts/living_town_routine.gd`, `tools/m1_living_town_check.gd`):**
+   - Wired `Milestone1NpcScheduleBridge` (8 skaters + 5 locals) into `LivingTownRoutine` and aligned all 4 canonical gate slots (`morning_pre_class`, `midday_class_bell_rush`, `afternoon_cafe_row_hangout`, `dusk_string_lights`) with live traffic snapshots and dusk arch lantern control.
+   - Merged all 34 Codet schedule/lane/crosswalk/interior/Python-parity assertions with our HUSKY/rig/PBR/spots/audio/Needs/mount-dismount assertions into one unified 61-assertion `tools/m1_living_town_check.gd`.
+3. **MELON DIABLO — 11-Clip Street-Skate & Town Continuity Audio (`assets/audio/skatepark/`, `scripts/skatepark/skatepark_audio.gd`, `scripts/living_town_routine.gd`):**
+   - Added all 11 CC0 Ogg Vorbis clips (42 streams total: 31 core + 11 M1 street): `skate_roll_asphalt_loop.ogg` (120 ms surface crossfade alongside concrete/wood), `skate_curb_drop_01..02.ogg`, `skate_stair_clatter_01..02.ogg` (-3 dB roll duck), `skate_board_toss_01..02.ogg` & `skate_board_pickup_01..02.ogg` on mount/dismount/toss, `amb_cafe_row_front_st_loop.ogg` (2.5 s equal-power zone crossfade Park ↔ Cafe Row), and `sfx_campus_class_bell.ogg` (-3 dB on schedule slot transitions).
+4. **Full Verification Suite (0 Script Errors):**
+   - `tools/m1_living_town_check.gd -- --loop --traffic`: **PASS 61/61** × 2 (identical deterministic `M1_HASH 28dc057f3811b12eafe04600edde436f`; Python parity `ce33d74d73a55034bfc367186846f2eb`; 15,652 lane samples / 0 violations; continuous park→Cafe Row ride 0.74 m from door, 0 bails)
+   - `tools/moldable_tricks_check.gd`: **PASS 36/36** (`MOLDABLE_TRICKS_HASH=7576e605dc7aa01e793f055a769d026e`)
+   - `tools/husky_skate_check.gd`: **PASS 31/31**
+   - `tools/skatepark_check.gd`: **PASS 60/60** (`SKATEPARK_HASH 0ad4eb4a6f49f94ead8ad937167824f8`)
+   - `tools/skatepark_door_check.gd`: **PASS 7/7**
+   - `tools/loop_check.gd -- --loop`: **PASS 71/71** (`LOOP_HASH e3ebedc6a62d512496a9c32718a8a3fe`, solo)
+   - *Visual proof stills:* `tools/m1_proof_renders.gd` is ready and committed; software `llvmpipe` rendering timed out under shared box load (~84–90) and will be captured once load drops for Peyton's 7-still M1 scorecard gate.

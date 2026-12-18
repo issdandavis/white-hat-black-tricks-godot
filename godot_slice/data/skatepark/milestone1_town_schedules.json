@@ -1,0 +1,899 @@
+{
+ "blocks": {
+  "afternoon_cafe_row_hangout": {
+   "busy_spot": "cafe_row outdoor tables / cafe front",
+   "clock": "15:30-17:30",
+   "duration_s": 300.0,
+   "end_min": 1110,
+   "label": "Afternoon Cafe Row hangout",
+   "park_phase": "golden_hour",
+   "start_min": 870
+  },
+  "dusk_string_lights": {
+   "busy_spot": "harbor_skatepark boombox curb / ledges",
+   "clock": "19:00",
+   "duration_s": 300.0,
+   "end_min": 1440,
+   "label": "Dusk string-light session",
+   "park_phase": "dusk",
+   "start_min": 1110
+  },
+  "midday_class_bell_rush": {
+   "busy_spot": "front_st_corridor+cafe_row street curbs/ledges",
+   "clock": "12:00",
+   "duration_s": 300.0,
+   "end_min": 870,
+   "label": "Midday class-bell rush",
+   "park_phase": "midday",
+   "start_min": 540
+  },
+  "morning_pre_class": {
+   "busy_spot": "harbor_skatepark/flatground_warmup",
+   "clock": "07:30",
+   "duration_s": 300.0,
+   "end_min": 540,
+   "label": "Morning pre-class session",
+   "park_phase": "morning",
+   "start_min": 420
+  }
+ },
+ "cast": [
+  {
+   "home": "stairs_3a",
+   "kind": "skater",
+   "name": "Marisol Vega",
+   "npc_id": "marisol",
+   "role": "bowl local",
+   "schedule": {
+    "afternoon_cafe_row_hangout": {
+     "activity": "hangout",
+     "clip": "UAL1_Sitting_Talking_Loop",
+     "mode": "walk",
+     "node": "cafe_tables"
+    },
+    "dusk_string_lights": {
+     "activity": "skating",
+     "clip": "134_06",
+     "mode": "skate",
+     "node": "park_bowl_lip"
+    },
+    "midday_class_bell_rush": {
+     "activity": "in_class",
+     "clip": "UAL1_Walk_Formal_Loop",
+     "mode": "walk",
+     "node": "campus_gate_w"
+    },
+    "morning_pre_class": {
+     "activity": "warming_up",
+     "clip": "111_32",
+     "mode": "skate",
+     "node": "park_flatground_warmup"
+    }
+   },
+   "skate_speed_mps": 3.0,
+   "speed_mps": 1.4
+  },
+  {
+   "home": "campus_gate_w",
+   "kind": "skater",
+   "name": "Theo Kang",
+   "npc_id": "theo_k",
+   "role": "street / rail skater",
+   "schedule": {
+    "afternoon_cafe_row_hangout": {
+     "activity": "hangout",
+     "clip": "UAL1_Sitting_Talking_Loop",
+     "mode": "walk",
+     "node": "cafe_tables"
+    },
+    "dusk_string_lights": {
+     "activity": "sitting_ledge",
+     "clip": "UAL2_Idle_Rail_Loop",
+     "mode": "walk",
+     "node": "park_rail_bench_overlook"
+    },
+    "midday_class_bell_rush": {
+     "activity": "class_bell_street_skate",
+     "clip": "UAL2_Walk_Carry_Loop",
+     "mode": "skate",
+     "node": "stairs_3a"
+    },
+    "morning_pre_class": {
+     "activity": "coffee_before_class",
+     "clip": "100STYLE_OnPhoneLeft_FW",
+     "mode": "walk",
+     "node": "cafe_door"
+    }
+   },
+   "skate_speed_mps": 3.0,
+   "speed_mps": 1.4
+  },
+  {
+   "home": "campus_gate_w",
+   "kind": "skater",
+   "name": "Priya Raman",
+   "npc_id": "priya",
+   "role": "filmer",
+   "schedule": {
+    "afternoon_cafe_row_hangout": {
+     "activity": "filming",
+     "clip": "UAL2_Idle_TalkingPhone_Loop",
+     "mode": "walk",
+     "node": "cafe_tables"
+    },
+    "dusk_string_lights": {
+     "activity": "filming",
+     "clip": "UAL2_Idle_TalkingPhone_Loop",
+     "mode": "walk",
+     "node": "park_bowl_lip"
+    },
+    "midday_class_bell_rush": {
+     "activity": "class_bell_filming",
+     "clip": "UAL2_Idle_TalkingPhone_Loop",
+     "mode": "walk",
+     "node": "arcade_front"
+    },
+    "morning_pre_class": {
+     "activity": "filming_warmup",
+     "clip": "UAL2_Idle_TalkingPhone_Loop",
+     "mode": "walk",
+     "node": "park_rail_bench_overlook"
+    }
+   },
+   "skate_speed_mps": 3.0,
+   "speed_mps": 1.35
+  },
+  {
+   "home": "park_boombox_curb",
+   "kind": "skater",
+   "name": "Gus Okafor",
+   "npc_id": "gus",
+   "role": "boombox DJ",
+   "schedule": {
+    "afternoon_cafe_row_hangout": {
+     "activity": "playing_tunes",
+     "clip": "82_05",
+     "mode": "walk",
+     "node": "cafe_tables"
+    },
+    "dusk_string_lights": {
+     "activity": "resting_boombox",
+     "clip": "82_05",
+     "mode": "walk",
+     "node": "park_boombox_curb"
+    },
+    "midday_class_bell_rush": {
+     "activity": "resting_boombox",
+     "clip": "82_05",
+     "mode": "walk",
+     "node": "park_boombox_curb"
+    },
+    "morning_pre_class": {
+     "activity": "resting_boombox",
+     "clip": "82_05",
+     "mode": "walk",
+     "node": "park_boombox_curb"
+    }
+   },
+   "skate_speed_mps": 3.0,
+   "speed_mps": 1.3
+  },
+  {
+   "home": "stairs_3a",
+   "kind": "skater",
+   "name": "June Park",
+   "npc_id": "june",
+   "role": "hype friend",
+   "schedule": {
+    "afternoon_cafe_row_hangout": {
+     "activity": "hangout",
+     "clip": "UAL1_Idle_Talking_Loop",
+     "mode": "walk",
+     "node": "pawn_door"
+    },
+    "dusk_string_lights": {
+     "activity": "skating",
+     "clip": "134_06",
+     "mode": "skate",
+     "node": "park_ramp_deck"
+    },
+    "midday_class_bell_rush": {
+     "activity": "in_class",
+     "clip": "UAL1_Walk_Formal_Loop",
+     "mode": "walk",
+     "node": "campus_gate_w"
+    },
+    "morning_pre_class": {
+     "activity": "warming_up",
+     "clip": "111_32",
+     "mode": "skate",
+     "node": "park_flatground_warmup"
+    }
+   },
+   "skate_speed_mps": 3.0,
+   "speed_mps": 1.45
+  },
+  {
+   "home": "cafe_inside",
+   "kind": "skater",
+   "name": "Dev Osei",
+   "npc_id": "dev",
+   "role": "older mentor",
+   "schedule": {
+    "afternoon_cafe_row_hangout": {
+     "activity": "coffee_break",
+     "clip": "UAL1_Sitting_Talking_Loop",
+     "mode": "walk",
+     "node": "cafe_inside"
+    },
+    "dusk_string_lights": {
+     "activity": "watching_bowl",
+     "clip": "UAL2_Idle_FoldArms_Loop",
+     "mode": "walk",
+     "node": "park_rail_bench_overlook"
+    },
+    "midday_class_bell_rush": {
+     "activity": "snacking",
+     "clip": "UAL2_Consume",
+     "mode": "walk",
+     "node": "park_snack_shade"
+    },
+    "morning_pre_class": {
+     "activity": "morning_coffee",
+     "clip": "UAL2_Consume",
+     "mode": "walk",
+     "node": "cafe_inside"
+    }
+   },
+   "skate_speed_mps": 3.0,
+   "speed_mps": 1.25
+  },
+  {
+   "home": "campus_gate_w",
+   "kind": "skater",
+   "name": "Lena Fischer",
+   "npc_id": "lena",
+   "role": "beginner regular",
+   "schedule": {
+    "afternoon_cafe_row_hangout": {
+     "activity": "snack_break",
+     "clip": "UAL2_Consume",
+     "mode": "walk",
+     "node": "cafe_tables"
+    },
+    "dusk_string_lights": {
+     "activity": "skating",
+     "clip": "134_06",
+     "mode": "skate",
+     "node": "park_flatground_warmup"
+    },
+    "midday_class_bell_rush": {
+     "activity": "class_bell_walk",
+     "clip": "100STYLE_OnPhoneLeft_FW",
+     "mode": "walk",
+     "node": "bus_stop_s"
+    },
+    "morning_pre_class": {
+     "activity": "early_class",
+     "clip": "100STYLE_Rushed_FW",
+     "mode": "walk",
+     "node": "campus_gate_w"
+    }
+   },
+   "skate_speed_mps": 3.0,
+   "speed_mps": 1.35
+  },
+  {
+   "home": "north_walk_e",
+   "kind": "skater",
+   "name": "Nico Alvarez",
+   "npc_id": "nico",
+   "role": "ramp local",
+   "schedule": {
+    "afternoon_cafe_row_hangout": {
+     "activity": "hangout",
+     "clip": "UAL1_Idle_Talking_Loop",
+     "mode": "walk",
+     "node": "cafe_door"
+    },
+    "dusk_string_lights": {
+     "activity": "sitting_ledge",
+     "clip": "UAL2_Idle_Rail_Loop",
+     "mode": "walk",
+     "node": "park_rail_bench_overlook"
+    },
+    "midday_class_bell_rush": {
+     "activity": "in_class",
+     "clip": "UAL1_Walk_Formal_Loop",
+     "mode": "walk",
+     "node": "campus_gate_w"
+    },
+    "morning_pre_class": {
+     "activity": "warming_up",
+     "clip": "111_32",
+     "mode": "skate",
+     "node": "park_ramp_deck"
+    }
+   },
+   "skate_speed_mps": 3.0,
+   "speed_mps": 1.4
+  },
+  {
+   "home": "cafe_door",
+   "kind": "town",
+   "name": "Mara (barista)",
+   "npc_id": "mara_barista",
+   "role": "barista",
+   "schedule": {
+    "afternoon_cafe_row_hangout": {
+     "activity": "clearing_tables",
+     "clip": "UAL1_Interact",
+     "mode": "walk",
+     "node": "cafe_tables"
+    },
+    "dusk_string_lights": {
+     "activity": "closing_shift",
+     "clip": "UAL2_Walk_Carry_Loop",
+     "mode": "walk",
+     "node": "cafe_inside"
+    },
+    "midday_class_bell_rush": {
+     "activity": "barista_shift",
+     "clip": "UAL2_Walk_Carry_Loop",
+     "mode": "walk",
+     "node": "cafe_inside"
+    },
+    "morning_pre_class": {
+     "activity": "opening_shift",
+     "clip": "UAL2_Walk_Carry_Loop",
+     "mode": "walk",
+     "node": "cafe_inside"
+    }
+   },
+   "skate_speed_mps": 3.0,
+   "speed_mps": 1.3
+  },
+  {
+   "home": "campus_gate_w",
+   "kind": "town",
+   "name": "Ada Lin",
+   "npc_id": "ada_commuter",
+   "role": "student commuter",
+   "schedule": {
+    "afternoon_cafe_row_hangout": {
+     "activity": "heading_to_cafe",
+     "clip": "100STYLE_OnPhoneLeft_FW",
+     "mode": "walk",
+     "node": "cw_cafe_s"
+    },
+    "dusk_string_lights": {
+     "activity": "last_bus",
+     "clip": "UAL2_Idle_TalkingPhone_Loop",
+     "mode": "walk",
+     "node": "bus_stop_s"
+    },
+    "midday_class_bell_rush": {
+     "activity": "class_bell_rush",
+     "clip": "100STYLE_Rushed_FW",
+     "mode": "walk",
+     "node": "arcade_front"
+    },
+    "morning_pre_class": {
+     "activity": "waiting_bus",
+     "clip": "100STYLE_OnPhoneLeft_FW",
+     "mode": "walk",
+     "node": "bus_stop_s"
+    }
+   },
+   "skate_speed_mps": 3.0,
+   "speed_mps": 1.5
+  },
+  {
+   "home": "north_walk_e",
+   "kind": "town",
+   "name": "Ben Ito",
+   "npc_id": "ben_commuter",
+   "role": "student commuter",
+   "schedule": {
+    "afternoon_cafe_row_hangout": {
+     "activity": "hangout",
+     "clip": "UAL1_Sitting_Idle_Loop",
+     "mode": "walk",
+     "node": "cafe_tables"
+    },
+    "dusk_string_lights": {
+     "activity": "watching_session",
+     "clip": "UAL2_Idle_FoldArms_Loop",
+     "mode": "walk",
+     "node": "park_snack_shade"
+    },
+    "midday_class_bell_rush": {
+     "activity": "class_bell_coffee",
+     "clip": "UAL1_Sitting_Talking_Loop",
+     "mode": "walk",
+     "node": "cafe_inside"
+    },
+    "morning_pre_class": {
+     "activity": "morning_arcade",
+     "clip": "UAL1_Idle_Loop",
+     "mode": "walk",
+     "node": "arcade_front"
+    }
+   },
+   "skate_speed_mps": 3.0,
+   "speed_mps": 1.45
+  },
+  {
+   "home": "pawn_door",
+   "kind": "town",
+   "name": "Vic (pawn shop)",
+   "npc_id": "vic_shopkeeper",
+   "role": "shopkeeper",
+   "schedule": {
+    "afternoon_cafe_row_hangout": {
+     "activity": "sweeping_front",
+     "clip": "UAL1_Interact",
+     "mode": "walk",
+     "node": "pawn_door"
+    },
+    "dusk_string_lights": {
+     "activity": "closing_shop",
+     "clip": "UAL1_Idle_Loop",
+     "mode": "walk",
+     "node": "pawn_inside"
+    },
+    "midday_class_bell_rush": {
+     "activity": "shop_shift",
+     "clip": "UAL1_Idle_Loop",
+     "mode": "walk",
+     "node": "pawn_inside"
+    },
+    "morning_pre_class": {
+     "activity": "opening_shop",
+     "clip": "UAL1_Interact",
+     "mode": "walk",
+     "node": "pawn_door"
+    }
+   },
+   "skate_speed_mps": 3.0,
+   "speed_mps": 1.2
+  },
+  {
+   "home": "arcade_front",
+   "kind": "town",
+   "name": "Rio Santos",
+   "npc_id": "rio_busker",
+   "role": "busker",
+   "schedule": {
+    "afternoon_cafe_row_hangout": {
+     "activity": "busking_corner",
+     "clip": "UAL1_Dance_Loop",
+     "mode": "walk",
+     "node": "cw_cafe_n"
+    },
+    "dusk_string_lights": {
+     "activity": "listening_to_crew",
+     "clip": "UAL1_Sitting_Talking_Loop",
+     "mode": "walk",
+     "node": "cafe_tables"
+    },
+    "midday_class_bell_rush": {
+     "activity": "busking",
+     "clip": "UAL1_Dance_Loop",
+     "mode": "walk",
+     "node": "north_walk_e"
+    },
+    "morning_pre_class": {
+     "activity": "setting_up",
+     "clip": "UAL2_Walk_Carry_Loop",
+     "mode": "walk",
+     "node": "arcade_front"
+    }
+   },
+   "skate_speed_mps": 3.0,
+   "speed_mps": 1.3
+  }
+ ],
+ "clips": {
+  "jog": "UAL1_Jog_Fwd_Loop",
+  "wait": "UAL1_Idle_Loop",
+  "walk": "UAL1_Walk_Loop",
+  "walk_carry_board": "UAL2_Walk_Carry_Loop"
+ },
+ "crosswalks": {
+  "cw_cafe_row": {
+   "half_band_m": 1.6,
+   "name": "Cafe Row",
+   "north": "cw_cafe_n",
+   "road_c": 4.5,
+   "road_half_w": 4.5,
+   "south": "cw_cafe_s",
+   "x": -0.5
+  }
+ },
+ "districts": {
+  "cafe_row": {
+   "frame": "world",
+   "label": "Cafe Row outdoor tables, sidewalk, cafe / pawn interiors, Pixel Arcade front"
+  },
+  "campus_classes": {
+   "frame": "world",
+   "label": "Harbor State College class commute (west end of Front St)"
+  },
+  "front_st_corridor": {
+   "frame": "world",
+   "label": "Front St sidewalks, crosswalks and traffic lane"
+  },
+  "harbor_skatepark": {
+   "frame": "park_local",
+   "label": "Harbor End Skatepark (live build: 'Cafe Row Skatepark', Interiors door 'skatepark' at Front St x 40)"
+  }
+ },
+ "edges": [
+  {
+   "a": "campus_gate_w",
+   "b": "bus_stop_s",
+   "kind": "walk",
+   "len": 22.522
+  },
+  {
+   "a": "bus_stop_s",
+   "b": "cw_cafe_s",
+   "kind": "walk",
+   "len": 13.038
+  },
+  {
+   "a": "cw_cafe_s",
+   "b": "cafe_tables",
+   "kind": "walk",
+   "len": 3.669
+  },
+  {
+   "a": "cafe_tables",
+   "b": "stairs_3a",
+   "kind": "walk",
+   "len": 4.342
+  },
+  {
+   "a": "stairs_3a",
+   "b": "cafe_door",
+   "kind": "walk",
+   "len": 7.841
+  },
+  {
+   "a": "cafe_door",
+   "b": "pawn_door",
+   "kind": "walk",
+   "len": 15.0
+  },
+  {
+   "a": "pawn_door",
+   "b": "skate_gate",
+   "kind": "walk",
+   "len": 10.0
+  },
+  {
+   "a": "arcade_front",
+   "b": "cw_cafe_n",
+   "kind": "walk",
+   "len": 15.5
+  },
+  {
+   "a": "cw_cafe_n",
+   "b": "north_walk_e",
+   "kind": "walk",
+   "len": 15.5
+  },
+  {
+   "a": "cw_cafe_s",
+   "b": "cw_cafe_n",
+   "crosswalk": "cw_cafe_row",
+   "kind": "cross",
+   "len": 12.0
+  },
+  {
+   "a": "cafe_door",
+   "b": "cafe_inside",
+   "kind": "door",
+   "len": 2.0
+  },
+  {
+   "a": "pawn_door",
+   "b": "pawn_inside",
+   "kind": "door",
+   "len": 2.0
+  },
+  {
+   "a": "skate_gate",
+   "b": "park_spawn",
+   "kind": "portal",
+   "len": 3.0
+  },
+  {
+   "a": "park_spawn",
+   "b": "park_flatground_warmup",
+   "kind": "walk",
+   "len": 10.504
+  },
+  {
+   "a": "park_spawn",
+   "b": "park_bowl_lip",
+   "kind": "walk",
+   "len": 29.566
+  },
+  {
+   "a": "park_spawn",
+   "b": "park_rail_bench_overlook",
+   "kind": "walk",
+   "len": 12.241
+  },
+  {
+   "a": "park_spawn",
+   "b": "park_boombox_curb",
+   "kind": "walk",
+   "len": 17.2
+  },
+  {
+   "a": "park_spawn",
+   "b": "park_ramp_deck",
+   "kind": "walk",
+   "len": 30.336
+  },
+  {
+   "a": "park_spawn",
+   "b": "park_snack_shade",
+   "kind": "walk",
+   "len": 33.443
+  }
+ ],
+ "geometry": {
+  "door_hours_min": {
+   "cafe_row_coffee": [
+    360,
+    1380
+   ],
+   "harbor_pawn": [
+    600,
+    1260
+   ],
+   "skatepark": [
+    0,
+    1441
+   ]
+  },
+  "doors": {
+   "cafe_row_coffee": [
+    15.0,
+    -3.3
+   ],
+   "harbor_pawn": [
+    30.0,
+    -3.4
+   ],
+   "skatepark": [
+    40.0,
+    -3.4
+   ]
+  },
+  "front_st_c": 4.5,
+  "front_st_half_w": 4.5,
+  "front_st_oneway_eastbound": true,
+  "interior_base": [
+   -5000.0,
+   0.0,
+   5000.0
+  ],
+  "sidewalk_north_z": 10.5,
+  "sidewalk_south_z": -1.5
+ },
+ "nodes": {
+  "arcade_front": {
+   "district": "cafe_row",
+   "frame": "world",
+   "pos": [
+    -16.0,
+    10.6
+   ],
+   "zone": "pixel_arcade_front"
+  },
+  "bus_stop_s": {
+   "district": "cafe_row",
+   "frame": "world",
+   "pos": [
+    -13.5,
+    -2.5
+   ],
+   "zone": "cafe_row_bus_stop"
+  },
+  "cafe_door": {
+   "district": "cafe_row",
+   "door_of": "cafe_row_coffee",
+   "frame": "world",
+   "pos": [
+    15.0,
+    -2.3
+   ],
+   "zone": "cafe_row_coffee_door"
+  },
+  "cafe_inside": {
+   "district": "cafe_row",
+   "frame": "interior_local",
+   "interior": "cafe_row_coffee",
+   "pos": [
+    0.0,
+    3.4
+   ],
+   "zone": "cafe_row_coffee_interior"
+  },
+  "cafe_tables": {
+   "district": "cafe_row",
+   "frame": "world",
+   "pos": [
+    3.0,
+    -2.6
+   ],
+   "zone": "cafe_row_outdoor_tables"
+  },
+  "campus_gate_w": {
+   "district": "campus_classes",
+   "frame": "world",
+   "pos": [
+    -36.0,
+    -1.5
+   ],
+   "zone": "campus_walk_west"
+  },
+  "cw_cafe_n": {
+   "district": "front_st_corridor",
+   "frame": "world",
+   "pos": [
+    -0.5,
+    10.5
+   ],
+   "zone": "crosswalk_cafe_row_north"
+  },
+  "cw_cafe_s": {
+   "district": "front_st_corridor",
+   "frame": "world",
+   "pos": [
+    -0.5,
+    -1.5
+   ],
+   "zone": "crosswalk_cafe_row_south"
+  },
+  "north_walk_e": {
+   "district": "front_st_corridor",
+   "frame": "world",
+   "pos": [
+    15.0,
+    10.5
+   ],
+   "zone": "front_st_north_sidewalk"
+  },
+  "park_boombox_curb": {
+   "district": "harbor_skatepark",
+   "frame": "park_local",
+   "interior": "skatepark",
+   "pos": [
+    -17.2,
+    15.4
+   ],
+   "zone": "boombox_curb"
+  },
+  "park_bowl_lip": {
+   "district": "harbor_skatepark",
+   "frame": "park_local",
+   "interior": "skatepark",
+   "pos": [
+    -18.2,
+    -7.8
+   ],
+   "zone": "bowl_lip"
+  },
+  "park_flatground_warmup": {
+   "district": "harbor_skatepark",
+   "frame": "park_local",
+   "interior": "skatepark",
+   "pos": [
+    -10.5,
+    15.8
+   ],
+   "zone": "flatground_warmup"
+  },
+  "park_rail_bench_overlook": {
+   "district": "harbor_skatepark",
+   "frame": "park_local",
+   "interior": "skatepark",
+   "pos": [
+    12.2,
+    14.5
+   ],
+   "zone": "rail_bench_overlook"
+  },
+  "park_ramp_deck": {
+   "district": "harbor_skatepark",
+   "frame": "park_local",
+   "interior": "skatepark",
+   "pos": [
+    4.5,
+    -14.5
+   ],
+   "zone": "ramp_deck"
+  },
+  "park_snack_shade": {
+   "district": "harbor_skatepark",
+   "frame": "park_local",
+   "interior": "skatepark",
+   "pos": [
+    -6.0,
+    -17.4
+   ],
+   "zone": "snack_shade"
+  },
+  "park_spawn": {
+   "district": "harbor_skatepark",
+   "frame": "park_local",
+   "interior": "skatepark",
+   "pos": [
+    0.0,
+    15.5
+   ],
+   "zone": "park_entrance"
+  },
+  "pawn_door": {
+   "district": "cafe_row",
+   "door_of": "harbor_pawn",
+   "frame": "world",
+   "pos": [
+    30.0,
+    -2.4
+   ],
+   "zone": "harbor_pawn_door"
+  },
+  "pawn_inside": {
+   "district": "cafe_row",
+   "frame": "interior_local",
+   "interior": "harbor_pawn",
+   "pos": [
+    0.0,
+    3.0
+   ],
+   "zone": "harbor_pawn_interior"
+  },
+  "skate_gate": {
+   "district": "front_st_corridor",
+   "door_of": "skatepark",
+   "frame": "world",
+   "pos": [
+    40.0,
+    -2.3
+   ],
+   "zone": "skatepark_street_gate"
+  },
+  "stairs_3a": {
+   "district": "cafe_row",
+   "frame": "world",
+   "pos": [
+    7.2,
+    -1.5
+   ],
+   "zone": "apartment_3a_stairs"
+  }
+ },
+ "schema_version": "milestone1_town_schedules/1.0",
+ "slot_aliases": {
+  "dusk": "dusk_string_lights",
+  "golden": "afternoon_cafe_row_hangout",
+  "golden_hour": "afternoon_cafe_row_hangout",
+  "midday": "midday_class_bell_rush",
+  "morning": "morning_pre_class"
+ },
+ "tuning": {
+  "depart_jitter_s": 6.0,
+  "min_vehicle_gap_m": 14.0,
+  "player_collision_m": 0.6,
+  "player_near_miss_m": 1.5,
+  "skate_speed_mps": 3.0,
+  "walk_speed_mps": 1.4
+ }
+}
