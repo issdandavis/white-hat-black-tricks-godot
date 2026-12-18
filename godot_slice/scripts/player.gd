@@ -152,6 +152,8 @@ var wheels: Array = []         # 4 x {id, grounded, pos, n}, refreshed every phy
 var skate_clips                # SkateClipPlayer (set in _ready when the model has an AnimationPlayer)
 var log_skate := false         # tests: print every skate event
 var husky_skate := HuskySkatePhysics.new()   # clean-room HUSKY-inspired lean-to-turn, spring-damper trucks & poses
+# Dec 18 Jolt raycast skate state
+var _slide_travel := false          # true while the ground velocity follows travel_heading (powerslide or grip recovery)
 var trick_mold := MoldableTrickAnim.new()    # data-driven moldable trick animation layer on 23-bone hero rig
 var hero_pivot: Node3D
 var hero_rig: Node3D
@@ -797,6 +799,9 @@ func board_action() -> void:
 			speed = clampf(Vector2(velocity.x, velocity.z).length(), 0.0, 7.0)
 			_ensure_hero_rig()
 			husky_skate.reset()
+			husky_skate.reset_contact()
+			husky_skate.travel_heading = heading
+			_slide_travel = false
 			husky_skate.set_phase("mount", 0.28)
 			_attach_board("ride")
 			_trick("Drop in", 0)
@@ -904,6 +909,7 @@ func _board_tick(delta: float) -> void:
 				return
 		husky_skate.step(delta, inp.x, speed, true, _push_t > 0.0, _push_t, 0.4 * (_charge / CHARGE_MAX))
 		heading += husky_skate.yaw_rate * delta
+		_powerslide_ground(delta, inp)
 		# push (hold forward = keep pushing, Shift = push harder)
 		var cap := MAX_PUSH_RUN if Input.is_action_pressed("run") else MAX_PUSH
 		if inp.y < -0.3 and _push_cd <= 0.0 and not manual:
@@ -1015,9 +1021,16 @@ func _board_tick(delta: float) -> void:
 			_skate_ev("pop", pop_info)
 			_clip_trick("ollie", {"speed": speed, "vy": velocity.y if park_mode else pop})
 		elif park_mode:
-			velocity = tdir * speed - n * 0.5
+			if _slide_travel:
+				var sd := _surface_tangent(n) if absf(wrapf(husky_skate.travel_heading - heading, -PI, PI)) < 0.001 else _slope_tangent(travel_dir(), n)
+				velocity = sd * speed - n * 0.5
+			else:
+				velocity = tdir * speed - n * 0.5
 		else:
-			velocity = heading_dir() * speed + Vector3.DOWN * 0.5
+			if _slide_travel:
+				velocity = travel_dir() * speed + Vector3.DOWN * 0.5
+			else:
+				velocity = heading_dir() * speed + Vector3.DOWN * 0.5
 	else:
 		_charging = false
 		_charge = 0.0
@@ -1031,6 +1044,8 @@ func _board_tick(delta: float) -> void:
 		velocity.y -= gravity * delta
 		_air_t += delta
 		husky_skate.step(delta, 0.0, speed, false, false, 0.0, 0.35)
+		if is_inside_tree():
+			husky_skate.probe_air_slope(get_world_3d().direct_space_state, global_position, heading, velocity, [get_rid()], delta, true)
 		var spin := inp.x * 4.2 * delta
 		heading -= spin
 		_air_spin += spin
@@ -1104,6 +1119,14 @@ func _board_tick(delta: float) -> void:
 		_park_visuals(on_floor)
 	else:
 		var up := get_floor_normal() if is_on_floor() else Vector3.UP
+		if not is_on_floor() and husky_skate.air_slope_found:
+			# airborne slope auto-level: ease the board's up vector toward the landing slope normal
+			var prog := 1.0
+			var tgt_mag := sqrt(husky_skate.air_slope_target_pitch * husky_skate.air_slope_target_pitch + husky_skate.air_slope_target_roll * husky_skate.air_slope_target_roll)
+			var cur_mag := sqrt(husky_skate.air_slope_pitch * husky_skate.air_slope_pitch + husky_skate.air_slope_roll * husky_skate.air_slope_roll)
+			if tgt_mag > 0.0001:
+				prog = clampf(cur_mag / tgt_mag, 0.0, 1.0)
+			up = Vector3.UP.slerp(husky_skate.air_slope_normal, prog).normalized()
 		_pose_board(_slope_tangent(d, up), up, is_on_floor())
 	if _push_t > 0.0:
 		_push_t += delta * 2.0
@@ -1113,6 +1136,7 @@ func _board_tick(delta: float) -> void:
 	if park_mode:
 		_park_tick(delta, on_floor)
 	HuskySkateRig.apply_articulation(board, husky_skate.deck_lean, husky_skate.truck_yaw, husky_skate.wheel_spin, husky_skate.preset_name)
+	_update_wheel_contact(delta, not on_floor)
 	var visual_lean := clampf(husky_skate.carve_pose_lean / deg_to_rad(18.0), -1.25, 1.25)
 	model.skate_pose(delta, crouch, visual_lean, _push_t, husky_skate.current_pose)
 	_update_hero_rig(delta, on_floor, inp)
@@ -1425,6 +1449,52 @@ func _clip_trick(name: String, params: Dictionary) -> void:
 	if skate_clips and model and model.has_method("play_trick"):
 		model.play_trick(name, params)
 
+func travel_dir() -> Vector3:
+	return Vector3(sin(husky_skate.travel_heading), 0, cos(husky_skate.travel_heading))
+
+## API: force the powerslide on/off (tests, tricks). husky_skate.clear_powerslide_override() returns to input control.
+func set_powerslide(active: bool) -> void:
+	husky_skate.set_powerslide(active)
+
+## Grounded powerslide: brake (S) + carve above POWERSLIDE_MIN_SPEED, the API, or a very fast sharp carve.
+## No new keybind: S, A/D, Shift, Space, Ctrl and every protected key keep their current roles.
+func _powerslide_ground(delta: float, inp: Vector2) -> void:
+	var brake := inp.y > 0.3
+	var active := husky_skate.wants_powerslide(brake, inp.x, speed, true, manual)
+	if not _slide_travel and not active:
+		husky_skate.travel_heading = heading
+		husky_skate.powerslide_angle = 0.0
+		return
+	var res := husky_skate.step_powerslide(delta, active, heading, speed, inp.x)
+	if active:
+		# yaw the board into the slide: heading = travel heading + slide angle
+		heading = wrapf(husky_skate.travel_heading + float(res["angle"]), -PI, PI)
+		speed = float(res["speed"])
+	_slide_travel = active or absf(husky_skate.powerslide_angle) > 0.0
+	if not _slide_travel:
+		husky_skate.travel_heading = heading
+	if bool(res["started"]):
+		_skate_ev("powerslide", {"speed": snappedf(speed, 0.001), "side": husky_skate.slide_side, "grip": HuskySkatePhysics.POWERSLIDE_GRIP})
+	elif bool(res["ended"]):
+		_skate_ev("powerslide_end", {"speed": snappedf(speed, 0.001), "angle": snappedf(husky_skate.powerslide_angle, 0.001)})
+
+## 4 downward wheel rays + bushing spring-damper, then feed compression & per-wheel spin to the rig.
+func _update_wheel_contact(delta: float, airborne: bool) -> void:
+	if not is_inside_tree() or board == null or board_state != "ride":
+		return
+	var frame := Transform3D(bt.basis, global_position)
+	husky_skate.probe_wheels(get_world_3d().direct_space_state, frame, [get_rid()], delta, airborne)
+	husky_skate.advance_wheel_spins(delta, speed, airborne)
+	if not airborne:
+		husky_skate.probe_air_slope(get_world_3d().direct_space_state, global_position, heading, velocity, [get_rid()], delta, false)
+	var spins: Array = husky_skate.wheel_spin_each.duplicate()
+	# all 4 wheels down: keep the shared spin (identical look to before on flat ground)
+	if husky_skate.grounded_wheels == 4:
+		for i in range(4):
+			spins[i] = husky_skate.wheel_spin
+			husky_skate.wheel_spin_each[i] = husky_skate.wheel_spin
+	HuskySkateRig.apply_wheel_contact(board, husky_skate.wheel_compression, spins)
+
 ## Four wheel ray casts (board space -> world). Off the board every wheel reports grounded=false, pos=null.
 func _wheel_rays() -> void:
 	wheels.clear()
@@ -1433,7 +1503,6 @@ func _wheel_rays() -> void:
 			wheels.append({"id": id, "grounded": false, "pos": null, "n": null})
 		return
 	var space := get_world_3d().direct_space_state
-	var bt := board.global_transform
 	for id in WHEELS:
 		var c: Vector3 = bt * (WHEELS[id] as Vector3)
 		var q := PhysicsRayQueryParameters3D.create(c + Vector3(0, 0.3, 0), c + Vector3(0, -0.45, 0), 1)
@@ -1476,6 +1545,8 @@ func skate_snapshot() -> Dictionary:
 		"truck_preset": husky_skate.preset_name,
 		"trick_mold_preset": trick_mold.get_preset(),
 		"pose_phase": husky_skate.pose_phase,
+		"contact": husky_skate.contact_snapshot(),
+		"physics_engine": str(ProjectSettings.get_setting("physics/3d/physics_engine", "DEFAULT")),
 	}
 
 
@@ -1776,6 +1847,8 @@ func _park_visuals(on_floor: bool) -> void:
 		rm = Basis(upm.cross(fwm).normalized(), upm, fwm)
 	else:
 		rb = Basis(Vector3.UP, heading) * Basis(Vector3.RIGHT, -air_pitch)
+		if husky_skate.air_slope_found and absf(husky_skate.air_slope_roll) > 0.001:
+			rb = rb * Basis(Vector3.BACK, husky_skate.air_slope_roll)
 		rm = rb
 	board.basis = rb * Basis(Vector3(0, 0, 1), flip_roll) * (Basis(Vector3.RIGHT, -0.28) if manual else Basis.IDENTITY)
 	model.basis = rm * Basis(Vector3.UP, PI / 2)

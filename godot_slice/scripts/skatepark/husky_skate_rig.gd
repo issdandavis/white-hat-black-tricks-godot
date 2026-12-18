@@ -276,7 +276,7 @@ static func _build_wheel(wheel_name: String, pos: Vector3) -> Node3D:
 
 	return w_pivot
 
-static func apply_articulation(board: Node3D, deck_lean: float, truck_yaw: float, wheel_spin: float, preset: String = "stiff") -> void:
+static func apply_articulation(board: Node3D, deck_lean: float, truck_yaw: float, wheel_spin: float, preset: String = "stiff", wheel_compression: Array = [], wheel_spins: Array = []) -> void:
 	if board == null or not is_instance_valid(board):
 		return
 	var deck_pivot := board.get_node_or_null("DeckPivot") as Node3D
@@ -317,3 +317,48 @@ static func apply_articulation(board: Node3D, deck_lean: float, truck_yaw: float
 			# Positive deck_lean = left carve -> ArticulatedBoardRig expects negative roll for left carve
 			arig.set_roll_rad(-deck_lean)
 			arig.set_wheel_spin(wheel_spin)
+
+
+# --- Dec 18: raycast bushing compression + per-wheel ground-synced spin (visual only) ---
+const BUSHING_SQUASH := 0.38      # bushing mesh height scale loss at full compression
+const TRUCK_SETTLE := 0.010      # m the truck/deck settles at full compression
+
+## compression order FL, FR, RL, RR (0..1). Empty arrays leave the rig exactly as apply_articulation left it.
+static func apply_wheel_contact(board: Node3D, compression: Array, spins: Array = []) -> void:
+	if board == null or not is_instance_valid(board) or compression.size() < 4:
+		return
+	var c := [clampf(float(compression[0]), 0.0, 1.0), clampf(float(compression[1]), 0.0, 1.0), clampf(float(compression[2]), 0.0, 1.0), clampf(float(compression[3]), 0.0, 1.0)]
+	var front: float = (c[0] + c[1]) * 0.5
+	var rear: float = (c[2] + c[3]) * 0.5
+	var left: float = (c[0] + c[2]) * 0.5
+	var right: float = (c[1] + c[3]) * 0.5
+	var deck_pivot := board.get_node_or_null("DeckPivot") as Node3D
+	if deck_pivot != null:
+		deck_pivot.position.y = DECK_PIVOT_POS.y - TRUCK_SETTLE * (front + rear) * 0.5
+		# nose dips when the front bushings compress harder, deck rolls toward the compressed side (+X = left)
+		deck_pivot.rotation.x = (front - rear) * 0.06
+		for pair in [["FrontBushing", front], ["RearBushing", rear]]:
+			var bmesh := deck_pivot.get_node_or_null(str(pair[0])) as MeshInstance3D
+			if bmesh != null:
+				bmesh.scale.y = 1.0 - BUSHING_SQUASH * float(pair[1])
+	var names := [["FrontTruckPivot", "WheelFL", "WheelFR", 0, 1, front], ["RearTruckPivot", "WheelRL", "WheelRR", 2, 3, rear]]
+	for t in names:
+		var pivot := board.get_node_or_null(str(t[0])) as Node3D
+		if pivot == null:
+			continue
+		var base_y := FRONT_TRUCK_POS.y
+		pivot.position.y = base_y - TRUCK_SETTLE * 0.5 * float(t[5])
+		# axle tilts with left/right compression difference of that truck
+		pivot.rotation.z = (float(c[int(t[3])]) - float(c[int(t[4])])) * -0.05
+		for wi in [3, 4]:
+			var w := pivot.get_node_or_null(str(t[wi])) as Node3D
+			if w == null:
+				continue
+			var idx := int(t[wi])
+			var off: Vector3 = WHEEL_OFFSET_L if idx in [0, 2] else WHEEL_OFFSET_R
+			w.position.y = off.y + TRUCK_SETTLE * float(c[idx])
+			if spins.size() >= 4:
+				w.rotation.x = float(spins[idx])
+	board.set_meta("wheel_compression", c)
+	board.set_meta("truck_compression", [front, rear])
+	board.set_meta("side_compression", [left, right])

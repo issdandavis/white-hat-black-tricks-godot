@@ -390,3 +390,287 @@ func get_stance_world(board_xform: Transform3D) -> Array:
 	var front_w: Vector3 = board_xform * (ft["front"] as Vector3)
 	var rear_w: Vector3 = board_xform * (ft["rear"] as Vector3)
 	return [front_w, rear_w, deck_normal, deck_normal]
+
+
+# ============================================================================
+# Dec 18: Jolt-backed 4-wheel raycast bushing compression, dynamic powerslide
+# grip, and airborne landing-slope auto-leveling. Original implementation.
+# All of this is additive telemetry + visual articulation; the core
+# lean-to-turn / deck-tilt integration in step() is untouched.
+# ============================================================================
+
+# Wheel order used by every per-wheel array below: FL, FR, RL (bl), RR (br)
+const WHEEL_ORDER := ["fl", "fr", "rl", "rr"]
+const WHEEL_LOCAL := [Vector3(0.09, 0.0, 0.28), Vector3(-0.09, 0.0, 0.28), Vector3(0.09, 0.0, -0.28), Vector3(-0.09, 0.0, -0.28)]
+const RAY_UP := 0.35                  # m above the wheel contact patch the ray starts
+const RAY_DOWN := 0.55                # m below the contact patch the ray ends
+const CONTACT_GAP := 0.06             # m: wheel is "touching" when the patch is within this of the hit
+const BUSHING_TRAVEL := 0.018         # m of bushing deflection from free to fully compressed
+const BUSHING_PRELOAD := 0.22         # static rider-weight compression on flat ground (0..1)
+const BUSHING_OMEGA := 38.0           # rad/s natural frequency of the bushing spring
+const BUSHING_ZETA := 0.72            # damping ratio (slightly under-damped: settles with a tiny rebound)
+const CURB_IMPACT_GAIN := 0.9         # extra compression target from upward wheel velocity over a curb/lip
+
+var wheel_compression: Array[float] = [0.0, 0.0, 0.0, 0.0]
+var wheel_comp_vel: Array[float] = [0.0, 0.0, 0.0, 0.0]
+var wheel_contact: Array[bool] = [false, false, false, false]
+var wheel_gap: Array[float] = [INF, INF, INF, INF]
+var wheel_spin_each: Array[float] = [0.0, 0.0, 0.0, 0.0]
+var wheel_normals: Array[Vector3] = [Vector3.UP, Vector3.UP, Vector3.UP, Vector3.UP]
+var grounded_wheels: int = 0
+var ground_normal_blend: Vector3 = Vector3.UP
+var ground_pitch: float = 0.0          # rad, + = nose up along the contact plane
+var ground_roll: float = 0.0           # rad, from left/right wheel height difference
+var raycast_samples: int = 0
+var _prev_wheel_h: Array[float] = [NAN, NAN, NAN, NAN]
+
+# --- powerslide ---
+const LATERAL_GRIP := 14.0            # 1/s: how fast sideways velocity is killed by tire grip
+const POWERSLIDE_GRIP := 1.6          # 1/s: lateral grip while sliding (wheels scrub sideways)
+const POWERSLIDE_MIN_SPEED := 3.0     # m/s: below this a powerslide will not start
+const POWERSLIDE_MAX_ANGLE := deg_to_rad(68.0)
+const POWERSLIDE_YAW_RATE := 5.2       # 1/s approach of the board angle toward the slide target
+const POWERSLIDE_TARGET := deg_to_rad(52.0)
+const POWERSLIDE_SCRUB := 0.55        # friction coefficient-ish speed scrub while sliding sideways
+const POWERSLIDE_CARVE_MIN := 0.35     # |steer| needed with brake to start a slide
+const SHARP_CARVE_SPEED := 11.5       # m/s: automatic drift only above this (checks cruise well below)
+
+var powerslide_active: bool = false
+var powerslide_forced: int = -1        # -1 = input driven, 0 = forced off, 1 = forced on (API / tests)
+var powerslide_angle: float = 0.0      # rad, board heading minus travel heading (+ = nose left of travel)
+var lateral_grip: float = LATERAL_GRIP
+var travel_heading: float = 0.0
+var travel_speed: float = 0.0
+var slide_side: float = 0.0
+var powerslide_count: int = 0
+var powerslide_time: float = 0.0
+
+# --- airborne slope auto-level ---
+const AIR_LEVEL_RATE := 7.0           # 1/s exponential approach toward the landing slope
+const AIR_PROBE_AHEAD := 0.45         # m ahead of the rider the landing probe looks
+var air_slope_pitch: float = 0.0
+var air_slope_roll: float = 0.0
+var air_slope_normal: Vector3 = Vector3.UP
+var air_slope_found: bool = false
+var air_slope_target_pitch: float = 0.0
+var air_slope_target_roll: float = 0.0
+
+func reset_contact() -> void:
+	wheel_compression = [0.0, 0.0, 0.0, 0.0]
+	wheel_comp_vel = [0.0, 0.0, 0.0, 0.0]
+	wheel_contact = [false, false, false, false]
+	grounded_wheels = 0
+	_prev_wheel_h = [NAN, NAN, NAN, NAN]
+	powerslide_active = false
+	powerslide_angle = 0.0
+	lateral_grip = LATERAL_GRIP
+	air_slope_pitch = 0.0
+	air_slope_roll = 0.0
+	air_slope_found = false
+
+## Board transform whose +Z is the nose and origin sits on the ground plane under the rider.
+## Casts 4 downward rays (one per wheel) and advances each bushing's spring-damper.
+## Returns the blended contact normal (Vector3.UP when nothing is touched).
+func probe_wheels(space: PhysicsDirectSpaceState3D, board_xf: Transform3D, exclude: Array[RID], delta: float, airborne: bool) -> Vector3:
+	var dt := clampf(delta, 0.0, 0.05)
+	var up := board_xf.basis.y.normalized()
+	var contacts := 0
+	var nsum := Vector3.ZERO
+	var h := [NAN, NAN, NAN, NAN]
+	for i in range(4):
+		var local: Vector3 = WHEEL_LOCAL[i]
+		var patch: Vector3 = board_xf * local
+		var q := PhysicsRayQueryParameters3D.create(patch + up * RAY_UP, patch - up * (RAY_DOWN + RAY_UP), 1)
+		q.exclude = exclude
+		var hit := space.intersect_ray(q)
+		raycast_samples += 1
+		var contact := false
+		var target := 0.0
+		var gap := INF
+		if not hit.is_empty():
+			var n: Vector3 = hit["normal"]
+			if n.y < 0.0:
+				n = -n
+			var hp: Vector3 = hit["position"]
+			gap = (patch - hp).dot(n)
+			wheel_normals[i] = n
+			h[i] = hp.y
+			if gap <= CONTACT_GAP and gap > -0.25 and not airborne:
+				contact = true
+				# static preload + extra squeeze the further the patch sinks below the surface
+				target = clampf(BUSHING_PRELOAD + maxf(-gap, 0.0) / BUSHING_TRAVEL * 0.6 + maxf(CONTACT_GAP - gap, 0.0) / CONTACT_GAP * 0.08, 0.0, 1.0)
+				var prev: float = _prev_wheel_h[i]
+				if not is_nan(prev) and dt > 0.0:
+					var rise := (hp.y - prev) / dt       # ground rising into the wheel (curb / ramp lip)
+					if rise > 0.0:
+						target = clampf(target + rise * CURB_IMPACT_GAIN * 0.25, 0.0, 1.0)
+		wheel_gap[i] = gap
+		wheel_contact[i] = contact
+		if contact:
+			contacts += 1
+			nsum += wheel_normals[i]
+		_prev_wheel_h[i] = h[i]
+		# spring-damper bushing: x'' = w^2 (target - x) - 2 zeta w x'
+		var sub := dt / 2.0
+		for _s in range(2):
+			var acc := BUSHING_OMEGA * BUSHING_OMEGA * (target - wheel_compression[i]) - 2.0 * BUSHING_ZETA * BUSHING_OMEGA * wheel_comp_vel[i]
+			wheel_comp_vel[i] += acc * sub
+			wheel_compression[i] = clampf(wheel_compression[i] + wheel_comp_vel[i] * sub, 0.0, 1.0)
+			if wheel_compression[i] <= 0.0 and wheel_comp_vel[i] < 0.0:
+				wheel_comp_vel[i] = 0.0
+			elif wheel_compression[i] >= 1.0 and wheel_comp_vel[i] > 0.0:
+				wheel_comp_vel[i] = 0.0
+	grounded_wheels = contacts
+	if contacts > 0 and nsum.length() > 0.001:
+		ground_normal_blend = nsum.normalized()
+	elif airborne:
+		ground_normal_blend = air_slope_normal
+	# board pitch / roll implied by the wheel contact heights
+	if contacts >= 3 and not is_nan(h[0]) and not is_nan(h[1]) and not is_nan(h[2]) and not is_nan(h[3]):
+		var front_h: float = (h[0] + h[1]) * 0.5
+		var rear_h: float = (h[2] + h[3]) * 0.5
+		var left_h: float = (h[0] + h[2]) * 0.5
+		var right_h: float = (h[1] + h[3]) * 0.5
+		ground_pitch = atan2(front_h - rear_h, WHEELBASE)
+		ground_roll = atan2(left_h - right_h, 0.18)
+	else:
+		var n := ground_normal_blend
+		var fwd := board_xf.basis.z
+		ground_pitch = asin(clampf((fwd - n * fwd.dot(n)).normalized().y if (fwd - n * fwd.dot(n)).length() > 0.001 else 0.0, -1.0, 1.0))
+		ground_roll = 0.0
+	return ground_normal_blend
+
+## Per-wheel ground-synced spin: a wheel only rolls while it touches the ground.
+func advance_wheel_spins(delta: float, speed: float, airborne: bool) -> void:
+	var dt := clampf(delta, 0.0, 0.05)
+	for i in range(4):
+		var rate := 0.0
+		if wheel_contact[i] and not airborne:
+			rate = speed / WHEEL_RADIUS
+		elif airborne:
+			rate = speed * 0.35 / WHEEL_RADIUS
+		wheel_spin_each[i] = wrapf(wheel_spin_each[i] + rate * dt, -TAU, TAU)
+
+## Decide whether a powerslide should be active this tick.
+func wants_powerslide(brake: bool, steer: float, speed: float, grounded: bool, manual_on: bool) -> bool:
+	if not grounded or manual_on:
+		return false
+	if powerslide_forced == 0:
+		return false
+	if powerslide_forced == 1:
+		return speed > 0.8
+	if speed < POWERSLIDE_MIN_SPEED:
+		return false
+	if brake and absf(steer) >= POWERSLIDE_CARVE_MIN:
+		return true
+	if speed >= SHARP_CARVE_SPEED and absf(steer) > 0.95 and absf(deck_lean) > MAX_DECK_LEAN_RAD * 0.9:
+		return true
+	return false
+
+func set_powerslide(active: bool) -> void:
+	powerslide_forced = 1 if active else 0
+
+func clear_powerslide_override() -> void:
+	powerslide_forced = -1
+
+## Advance slide angle, lateral grip and speed scrub. travel_heading / travel_speed describe the
+## velocity vector along the ground. Returns the updated travel heading.
+func step_powerslide(delta: float, active: bool, board_heading: float, speed: float, steer: float) -> Dictionary:
+	var dt := clampf(delta, 0.0, 0.05)
+	var started := false
+	var ended := false
+	if active and not powerslide_active:
+		started = true
+		powerslide_count += 1
+		slide_side = -signf(steer) if absf(steer) > 0.05 else (1.0 if deck_lean >= 0.0 else -1.0)
+		if travel_speed < 0.01:
+			travel_heading = board_heading
+			travel_speed = speed
+	elif not active and powerslide_active:
+		ended = true
+	powerslide_active = active
+	lateral_grip = POWERSLIDE_GRIP if active else LATERAL_GRIP
+	var new_speed := speed
+	if active:
+		powerslide_time += dt
+		# board yaws toward sideways: the nose swings toward the carve side
+		var target := slide_side * POWERSLIDE_TARGET
+		var cur := wrapf(board_heading - travel_heading, -PI, PI)
+		var nxt := cur + (target - cur) * (1.0 - exp(-POWERSLIDE_YAW_RATE * dt))
+		nxt = clampf(nxt, -POWERSLIDE_MAX_ANGLE, POWERSLIDE_MAX_ANGLE)
+		powerslide_angle = nxt
+		# travel direction follows the board only weakly (low lateral grip)
+		travel_heading = wrapf(travel_heading + wrapf((board_heading - nxt) - travel_heading, -PI, PI) * (1.0 - exp(-POWERSLIDE_GRIP * dt * 0.35)), -PI, PI)
+		# scrub: sliding wheels rub sideways, proportional to sin(angle)
+		new_speed = maxf(speed - POWERSLIDE_SCRUB * 9.81 * absf(sin(powerslide_angle)) * 0.32 * dt - 0.6 * dt, 0.0)
+		travel_speed = new_speed
+	else:
+		# grip returns: travel heading re-aligns with the board, slide angle decays
+		var k := 1.0 - exp(-LATERAL_GRIP * dt)
+		travel_heading = wrapf(travel_heading + wrapf(board_heading - travel_heading, -PI, PI) * k, -PI, PI)
+		powerslide_angle = wrapf(board_heading - travel_heading, -PI, PI)
+		if absf(powerslide_angle) < 0.002:
+			powerslide_angle = 0.0
+			travel_heading = board_heading
+		travel_speed = speed
+	return {"started": started, "ended": ended, "travel_heading": travel_heading, "speed": new_speed,
+		"angle": powerslide_angle, "active": powerslide_active, "lateral_grip": lateral_grip}
+
+## Downward landing probe ahead of and under an airborne rider. Smoothly levels board
+## pitch & roll toward the slope it is about to land on.
+func probe_air_slope(space: PhysicsDirectSpaceState3D, pos: Vector3, board_heading: float, vel: Vector3, exclude: Array[RID], delta: float, airborne: bool) -> void:
+	var dt := clampf(delta, 0.0, 0.05)
+	if not airborne:
+		air_slope_found = false
+		air_slope_pitch = move_toward(air_slope_pitch, 0.0, 6.0 * dt)
+		air_slope_roll = move_toward(air_slope_roll, 0.0, 6.0 * dt)
+		return
+	var hv := Vector3(vel.x, 0.0, vel.z)
+	var ahead := hv.normalized() * clampf(hv.length() * 0.12, 0.15, AIR_PROBE_AHEAD + 0.6) if hv.length() > 0.2 else Vector3.ZERO
+	var from := pos + ahead + Vector3.UP * 0.4
+	var q := PhysicsRayQueryParameters3D.create(from, from + Vector3.DOWN * 9.0, 1)
+	q.exclude = exclude
+	var hit := space.intersect_ray(q)
+	if hit.is_empty():
+		from = pos + Vector3.UP * 0.4
+		q = PhysicsRayQueryParameters3D.create(from, from + Vector3.DOWN * 9.0, 1)
+		q.exclude = exclude
+		hit = space.intersect_ray(q)
+	if hit.is_empty():
+		air_slope_found = false
+		return
+	var n: Vector3 = hit["normal"]
+	if n.y < 0.0:
+		n = -n
+	air_slope_found = true
+	air_slope_normal = n
+	var fwd := Vector3(sin(board_heading), 0.0, cos(board_heading))
+	var f := fwd - n * fwd.dot(n)
+	if f.length() < 0.001:
+		return
+	f = f.normalized()
+	var left := n.cross(f).normalized()
+	air_slope_target_pitch = asin(clampf(f.y, -1.0, 1.0))
+	air_slope_target_roll = asin(clampf(left.y, -1.0, 1.0))
+	var k := 1.0 - exp(-AIR_LEVEL_RATE * dt)
+	air_slope_pitch += (air_slope_target_pitch - air_slope_pitch) * k
+	air_slope_roll += (air_slope_target_roll - air_slope_roll) * k
+
+func contact_snapshot() -> Dictionary:
+	return {
+		"wheel_compression": [snappedf(wheel_compression[0], 0.0001), snappedf(wheel_compression[1], 0.0001), snappedf(wheel_compression[2], 0.0001), snappedf(wheel_compression[3], 0.0001)],
+		"wheel_contact": wheel_contact.duplicate(),
+		"grounded_wheels": grounded_wheels,
+		"ground_normal_blend": [snappedf(ground_normal_blend.x, 0.0001), snappedf(ground_normal_blend.y, 0.0001), snappedf(ground_normal_blend.z, 0.0001)],
+		"ground_pitch": snappedf(ground_pitch, 0.0001),
+		"ground_roll": snappedf(ground_roll, 0.0001),
+		"wheel_spin_each": [snappedf(wheel_spin_each[0], 0.0001), snappedf(wheel_spin_each[1], 0.0001), snappedf(wheel_spin_each[2], 0.0001), snappedf(wheel_spin_each[3], 0.0001)],
+		"powerslide": powerslide_active,
+		"powerslide_angle": snappedf(powerslide_angle, 0.0001),
+		"lateral_grip": snappedf(lateral_grip, 0.0001),
+		"powerslide_grip": POWERSLIDE_GRIP,
+		"travel_heading": snappedf(travel_heading, 0.0001),
+		"air_slope_pitch": snappedf(air_slope_pitch, 0.0001),
+		"air_slope_roll": snappedf(air_slope_roll, 0.0001),
+		"air_slope_found": air_slope_found,
+	}

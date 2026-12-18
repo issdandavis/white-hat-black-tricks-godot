@@ -228,6 +228,8 @@ func on_skate_event(kind: String, info: Dictionary) -> void:
 				show_callout("OLLIE", "AIR TIME", 0.9)
 		"bail":
 			show_callout("BAIL", "RECOVER & PUSH", 1.1)
+		"powerslide":
+			show_callout("POWERSLIDE", "BREAKING TRACTION  ·  SCRUBBING SPEED", 0.9)
 
 func tick(delta: float) -> void:
 	if main == null or main.player == null:
