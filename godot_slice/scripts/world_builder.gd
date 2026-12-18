@@ -247,16 +247,8 @@ func _laundromat_and_apartment(w: Node3D) -> void:
 	# looks pass: living-room placeholder (5.0 x 3.2 purple) replaced by the 2.4 x 1.7 m rug #6F7F92 at the couch spot
 	box(a, Vector3(2.4, 0.012, 1.7), Vector3(-1, y0 + 0.012, -6.6), Color("#6F7F92"), false)
 	# bedroom rug (under the bed foot / desk chair) is added by InteriorDress.apartment
-	# desk + PC
-	box(a, Vector3(2.0, 0.08, 0.9), Vector3(-4.6, y0 + 0.8, -13.2), Color(0.55, 0.38, 0.25))
-	for dx in [-0.9, 0.9]:
-		box(a, Vector3(0.08, 0.8, 0.8), Vector3(-4.6 + dx, y0 + 0.4, -13.2), Color(0.45, 0.3, 0.2))
-	box(a, Vector3(1.0, 0.65, 0.06), Vector3(-4.6, y0 + 1.3, -13.45), Color(0.1, 0.1, 0.15))
-	var screen := box(a, Vector3(0.9, 0.55, 0.02), Vector3(-4.6, y0 + 1.3, -13.41), NEON_CYAN, false, 1.5)
-	box(a, Vector3(0.45, 0.6, 0.6), Vector3(-3.4, y0 + 1.14, -13.2), Color(0.15, 0.15, 0.2))
-	box(a, Vector3(0.06, 0.5, 0.02), Vector3(-3.4, y0 + 1.14, -12.89), NEON_PINK, false, 2.0)
-	box(a, Vector3(0.5, 0.06, 0.5), Vector3(-4.6, y0 + 0.5, -12.3), Color(0.2, 0.2, 0.3))  # chair
-	make_sign(a, "CampusOS", Vector3(-4.6, y0 + 1.75, -13.4), NEON_CYAN, 28)
+	# desk + PC (Dec 17 hi-fi curved ultrawide + RGB keyboard + controller + teal LED strip)
+	var screen := PcDeskUpgrade.build(self, a, y0)
 	refs["pc"] = Vector3(-4.6, y0, -12.3)
 	refs["pc_screen"] = screen
 	# bed (bedroom, back-left), posters

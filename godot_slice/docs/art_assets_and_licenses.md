@@ -10,6 +10,7 @@ games were only used as references for mood and layout (see `../../docs/research
 | Cafe Row hero dressing, Mill Square plaza, Harbor State gate, quad, fountain | `scripts/town_art.gd` (`hero_*` functions) | Ours |
 | Trees, benches, planters, lamp posts, bus shelters, curbs, crosswalks | `scripts/town_art.gd`, `scripts/town_builder.gd` | Ours |
 | Original Cafe Row block (laundromat, apartment, cafe) | `scripts/world_builder.gd` | Ours |
+| Dorm chemistry workbench, glassware, upgraded Book Scanner & curved ultrawide PC desk | `scripts/gadgets/bench_meshes.gd`, `scripts/gadgets/pc_desk_upgrade.gd` (procedural meshes & textures; uses existing CC0 Poly Haven `wooden_planks` via `PbrLib`) | Ours (project code) + CC0 Poly Haven |
 | Characters (faceted low-poly rig) | `scripts/person.gd` (meshes from `ArtKit`) | Ours |
 | Sky, fog, lighting, day/night grade | `scripts/day_night.gd` (Godot's built-in procedural sky) | Ours, using engine features |
 | Town map picture | `tools/town_map.py` (drawn by our script) | Ours |
