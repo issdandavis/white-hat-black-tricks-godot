@@ -5,6 +5,12 @@ extends AnimatableBody3D
 ## Jules has a licence). Collides with Jules on its own physics layer (LAYER), so the camera spring ignores it.
 
 const LAYER := 1 << 5
+const GLB_MODELS := {
+	"sedan": "res://assets/vehicles/car_compact_sedan_black.glb",
+	"hatchback": "res://assets/vehicles/car_sport_coupe_silver.glb",
+	"van": "res://assets/vehicles/truck_coastal_pickup_tan.glb",
+}
+static var _glb_cache: Dictionary = {}
 
 var type := "sedan"
 var spec: Dictionary = {}
@@ -18,6 +24,7 @@ var pos2 := Vector2.ZERO     # ground-plane position (x, z)
 var fwd2 := Vector2(0, 1)    # ground-plane heading
 var far := false
 var _wheels: Array[Node3D] = []
+var _glb_wheels := false
 var _tail: MeshInstance3D
 var _brake_on := false
 var _spin := 0.0
@@ -34,26 +41,48 @@ func setup(t: String, id: int, paint: Color) -> Vehicle:
 	collision_mask = 0
 	sync_to_physics = false
 	set_meta("vehicle", true)
-	var body := MeshInstance3D.new()
-	body.mesh = VehicleModels.body_mesh(t)
-	for i in body.mesh.get_surface_count():
-		if body.mesh.surface_get_name(i) == "paint":
-			body.set_surface_override_material(i, VehicleModels.mat("shuttle_white") if t == "shuttle" else VehicleModels.paint(paint))
-	add_child(body)
-	_tail = MeshInstance3D.new()
-	_tail.mesh = VehicleModels.tail_mesh(t)
-	_tail.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(_tail)
-	var wm := VehicleModels.wheel_mesh(t)
-	var r: float = spec["wheel_r"]
-	for az in spec["axles"]:
-		for sx in [-1.0, 1.0]:
-			var w := MeshInstance3D.new()
-			w.mesh = wm
-			w.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			w.position = Vector3(sx * float(spec["track"]), r, float(az))
-			add_child(w)
-			_wheels.append(w)
+	var used_glb := false
+	if GLB_MODELS.has(t):
+		var gpath: String = GLB_MODELS[t]
+		if not _glb_cache.has(gpath) and ResourceLoader.exists(gpath):
+			_glb_cache[gpath] = ResourceLoader.load(gpath)
+		var ps := _glb_cache.get(gpath, null) as PackedScene
+		if ps != null:
+			var root := ps.instantiate() as Node3D
+			if root != null:
+				# Graphy 2 coastal vehicles face -Z; rotate PI around Y to match Vehicle +Z forward
+				root.rotation.y = PI
+				add_child(root)
+				var stack: Array[Node] = [root]
+				while not stack.is_empty():
+					var cur: Node = stack.pop_back()
+					if cur is Node3D and cur.name.begins_with("Wheel"):
+						_wheels.append(cur as Node3D)
+					for ch in cur.get_children():
+						stack.append(ch)
+				_glb_wheels = true
+				used_glb = true
+	if not used_glb:
+		var body := MeshInstance3D.new()
+		body.mesh = VehicleModels.body_mesh(t)
+		for i in body.mesh.get_surface_count():
+			if body.mesh.surface_get_name(i) == "paint":
+				body.set_surface_override_material(i, VehicleModels.mat("shuttle_white") if t == "shuttle" else VehicleModels.paint(paint))
+		add_child(body)
+		_tail = MeshInstance3D.new()
+		_tail.mesh = VehicleModels.tail_mesh(t)
+		_tail.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(_tail)
+		var wm := VehicleModels.wheel_mesh(t)
+		var r: float = spec["wheel_r"]
+		for az in spec["axles"]:
+			for sx in [-1.0, 1.0]:
+				var w := MeshInstance3D.new()
+				w.mesh = wm
+				w.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				w.position = Vector3(sx * float(spec["track"]), r, float(az))
+				add_child(w)
+				_wheels.append(w)
 	var cs := CollisionShape3D.new()
 	var bs := BoxShape3D.new()
 	bs.size = Vector3(half_w * 2.0, float(spec["height"]) - 0.25, half_len * 2.0)
@@ -117,11 +146,13 @@ func apply_pose(p: Vector2, d: Vector2, v: float, brake: bool, dt: float, cam: V
 	if not visible:
 		return
 	_spin += v * dt / float(spec["wheel_r"])
+	var w_spin := -_spin if _glb_wheels else _spin
 	for w in _wheels:
-		w.rotation.x = _spin
+		w.rotation.x = w_spin
 	if brake != _brake_on:
 		_brake_on = brake
-		_tail.material_override = VehicleModels.mat("brake") if brake else null
+		if _tail != null:
+			_tail.material_override = VehicleModels.mat("brake") if brake else null
 
 func front2() -> Vector2:
 	return pos2 + fwd2 * half_len

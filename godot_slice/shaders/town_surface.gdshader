@@ -73,18 +73,22 @@ void fragment() {
 	float wet = 0.0;
 	float puddle = 0.0;
 	if (town_wetness > 0.001 && !local_space) {
-		// after Graphy 2's wet_road.gdshader: porous ground darkens, low spots hold mirror-flat water
-		float up = smoothstep(0.7, 0.95, n_proj.y);
-		float pm = vn(p_proj.xz / 3.5) * 0.7 + vn(p_proj.xz / 1.3 + 7.0) * 0.3;
-		puddle = smoothstep(0.6, 0.66, pm) * smoothstep(0.45, 1.0, town_wetness) * up;
-		wet = max(town_wetness * mix(0.45, 1.0, up), puddle);
-		alb *= mix(1.0, 0.58, wet) * mix(1.0, 0.85, puddle);
+		// Coastal post-shower wet asphalt & organic puddles (mirror reflections of sky, lanterns & buildings)
+		float up = smoothstep(0.72, 0.96, n_proj.y);
+		float pm = vn(p_proj.xz / 4.2) * 0.60 + vn(p_proj.xz / 1.55 + 7.3) * 0.28 + vn(p_proj.xz / 0.65 - 3.1) * 0.12;
+		float rim = smoothstep(0.50, 0.61, pm) * smoothstep(0.30, 0.85, town_wetness) * up;
+		puddle = smoothstep(0.57, 0.64, pm) * smoothstep(0.38, 0.92, town_wetness) * up;
+		wet = max(town_wetness * mix(0.35, 0.92, up), max(rim * 0.85, puddle));
+		alb *= mix(1.0, 0.54, wet) * mix(1.0, 0.82, puddle);
 	}
 	ALBEDO = alb;
 	float rgh = clamp(texture(rough_tex, uv).r * roughness_mul, 0.04, 1.0);
-	ROUGHNESS = mix(mix(rgh, rgh * 0.35, wet), 0.03, puddle);
+	ROUGHNESS = mix(mix(rgh, rgh * 0.30, wet), 0.025, puddle);
+	SPECULAR = mix(0.5, 0.95, max(puddle, wet * 0.55));
+	CLEARCOAT = mix(0.0, 0.88, max(puddle, wet * 0.45));
+	CLEARCOAT_ROUGHNESS = mix(0.28, 0.025, puddle);
 	vec3 nm = texture(normal_tex, uv).rgb * 2.0 - 1.0;
-	nm.xy *= normal_strength * (1.0 - 0.9 * puddle);
+	nm.xy *= normal_strength * (1.0 - 0.94 * puddle);
 	vec3 nw = normalize(t * nm.x + b * nm.y + n_proj * nm.z);
 	if (local_space) {
 		nw = normalize((MODEL_MATRIX * vec4(nw, 0.0)).xyz);

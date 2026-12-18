@@ -14,6 +14,7 @@ var sky_mat: ShaderMaterial           # v5: custom sky (clouds, stars) in shader
 var neon: Array[StandardMaterial3D] = []
 var spill: Array[Decal] = []
 var heavy := 0.0                  # v6: heavy-beat lighting mood blend (0 = normal)      # v5: shop light pools (TownArt.spill_decals)
+var wetness_override := -1.0      # >= 0 overrides automatic coastal post-shower asphalt wetness
 var lamps: Array[OmniLight3D] = []
 ## looks pass §1C: sodium street lamps. A pool of SpotLight3D (High 16, Medium 8, Low 4) re-parks
 ## every 0.5 s on the lamp heads nearest the camera; shadows only on the 2 nearest at High (real GPU).
@@ -273,7 +274,7 @@ func _process(delta: float) -> void:
 		_park_pool()
 	if paused:
 		return
-	advance(delta * rate())
+	advance(minf(delta, 0.1) * rate())
 
 func advance(mins: float) -> void:
 	minute += mins
@@ -311,20 +312,33 @@ func apply() -> void:
 	env.ambient_light_energy = maxf(md["amb_e"], 0.5)
 	env.fog_light_color = md["fog"]
 	var night := 1.0 - d
+	var golden := clampf(1.0 - absf(h - 18.2) / 2.4, 0.0, 1.0)
+	var dusk := clampf(1.0 - absf(h - 20.0) / 1.6, 0.0, 1.0)
 	env.fog_height_density = md["fog_h"]
+	# Dramatic golden-hour sun shafts & coastal atmospheric distance haze
+	env.fog_sun_scatter = lerpf(0.22, 0.58, golden)
+	env.volumetric_fog_density = lerpf(0.0022, 0.0044, maxf(golden, dusk * 0.7))
+	env.volumetric_fog_anisotropy = lerpf(0.55, 0.78, golden)
+	env.volumetric_fog_albedo = Color(0.95, 0.92, 0.88).lerp(Color(1.0, 0.84, 0.62), golden * 0.85)
+	env.volumetric_fog_emission = Color(0.24, 0.14, 0.06) * golden
+	env.volumetric_fog_emission_energy = 0.35 * golden
+	# Coastal post-shower wet asphalt & puddle reflections (stronger at golden hour & dusk)
+	var coastal_wet := lerpf(0.54, 0.78, clampf(maxf(night, maxf(golden * 0.65, dusk * 0.85)), 0.0, 1.0))
+	RenderingServer.global_shader_parameter_set("town_wetness", wetness_override if wetness_override >= 0.0 else coastal_wet)
 	for sp in spill:
-		sp.emission_energy = 0.5 * clampf(night * 1.4 - 0.1, 0.0, 1.0)
-	# v5: streets get wet-looking at night (puddle patches in the asphalt texture go glossy)
+		sp.emission_energy = 0.55 * clampf(maxf(night * 1.4 - 0.1, dusk * 0.75), 0.0, 1.0)
+	# Wet coastal asphalt sheen (puddle patches go mirror-glossy at golden hour & dusk/night)
 	for am in LookPass.asphalt_mats:
-		am.set_shader_parameter("roughness_mul", lerpf(1.0, 0.42, night))
-	# day/night grade: crisp + bright by day, punchier colour and more bloom on signs at night
-	env.glow_intensity = 0.45 + 0.45 * night
-	# v5 perf: at medium, bloom only once signs/windows are lit (saves ~20 ms/frame on the box by day)
-	env.glow_enabled = quality == "high" or (quality == "medium" and night > 0.15)
-	env.glow_bloom = 0.04 + 0.12 * night
-	env.adjustment_saturation = maxf(md["sat"], 1.08)
+		am.set_shader_parameter("roughness_mul", lerpf(0.86, 0.34, maxf(night, golden * 0.65)))
+	# day/night grade: crisp + cinematic bloom on golden-hour highlights & 2650K lanterns
+	env.glow_intensity = 0.52 + 0.38 * maxf(night, golden * 0.65)
+	# v5 perf: at medium, bloom once signs/windows or golden hour are active
+	env.glow_enabled = quality == "high" or (quality == "medium" and (night > 0.15 or golden > 0.35))
+	env.glow_bloom = 0.08 + 0.10 * maxf(night, golden * 0.75)
+	env.glow_hdr_threshold = lerpf(0.95, 0.85, maxf(night, golden * 0.7))
+	env.adjustment_saturation = maxf(md["sat"], 1.10)
 	env.adjustment_contrast = 1.0
-	env.tonemap_agx_contrast = 1.15 + 0.10 * night
+	env.tonemap_agx_contrast = 1.18 + 0.08 * night
 	env.tonemap_exposure = md["exposure"]
 	# v6 heavy-beat mood (ART_DIRECTION §0A): story beats set `heavy` 0..1. Same world,
 	# more tired: weaker low sun, ~25% less colour, warm navy-brown shade, dimmer neon.
@@ -335,7 +349,7 @@ func apply() -> void:
 		env.glow_intensity *= lerpf(1.0, 0.6, heavy)
 	for m in _neon_base:
 		m.emission_energy_multiplier = _neon_base[m] * (1.0 + 1.8 * night) * lerpf(1.0, 0.62, heavy)
-	_lamp_k = clampf(night * 1.6, 0.0, 1.0)
+	_lamp_k = clampf(maxf(night * 1.6, dusk * 0.85), 0.0, 1.0)
 	for n in InteriorDress.sun_nodes:
 		if not is_instance_valid(n):
 			continue    # a bridge reset rebuilds the interiors; the static list can hold freed nodes

@@ -99,6 +99,8 @@ var free_loop: FreeLoop         # Dec 12: the free-play loop (scripts/free_loop.
 var traffic: Traffic            # Dec 11: ambient AI traffic (scripts/traffic/); off in scripted runs unless -- --traffic
 var street_spots: StreetSkateSpots   # Dec 18 M1: Front St <-> Cafe Row street skate spots
 var living_routine: LivingTownRoutine # Dec 18 M1: 4 class/NPC schedule slots, skate commute/needs, street skate audio
+const SkateHudOverlayScript = preload("res://scripts/skate_hud_overlay.gd")
+var skate_hud: Control                # Dec 18 visual upgrade: sleek glowing-cyan skate HUD overlay
 var _bd_t := 0.0
 
 func _ready() -> void:
@@ -175,6 +177,8 @@ func _ready() -> void:
 	terminal.closed.connect(func(): player.frozen = false)
 	_build_hud()
 	HudClean.apply(self)     # looks pass: calmer HUD
+	skate_hud = SkateHudOverlayScript.new().setup(self)
+	hud_clock.get_parent().add_child(skate_hud)
 	needs_hud = HudNeeds.new()
 	touch = TouchControls.new().setup(self)   # Dec 10 mobile: touch overlay (scripts/touch_controls.gd)
 	add_child(touch)
@@ -328,6 +332,8 @@ func _on_skate_event(kind: String, info: Dictionary) -> void:
 	MacroSkills.skate(state, clock.day, kind, info)
 	if living_routine != null:
 		living_routine.on_skate_event(kind, info)
+	if skate_hud != null:
+		skate_hud.on_skate_event(kind, info)
 
 func _on_piece_placed(_id: String, record: Dictionary) -> void:
 	if not player_build.applying and record.get("by", "") == "player":
@@ -691,6 +697,8 @@ func _process(delta: float) -> void:
 	hud_where.text = district_at(player.global_position) + ("  ·  on the board" if player.board_state == "ride" else "") + _m1_cue
 
 	HudClean.tick(self, delta)     # looks pass: debug text behind F1, labels only when looked at
+	if skate_hud != null:
+		skate_hud.tick(delta)
 	var tc: Array = town.refs.get("tide_clock", [])
 	for l in tc:
 		l.text = clock.clock_text()

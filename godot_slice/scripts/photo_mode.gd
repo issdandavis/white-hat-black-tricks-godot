@@ -144,7 +144,7 @@ func leave() -> void:
 	layer.visible = false
 	Engine.time_scale = _old_scale
 	main.clock.heavy = _old_heavy
-	RenderingServer.global_shader_parameter_set("town_wetness", 0.0)
+	if main and main.clock: main.clock.wetness_override = -1.0; main.clock.apply()
 	_set_expression_hold(false)
 	for c in _hidden_layers:
 		if is_instance_valid(c):
@@ -212,7 +212,7 @@ func set_grade(g: int) -> void:
 	grade = clampi(g, 0, GRADES.size() - 1)
 	main.clock.heavy = 1.0 if GRADES[grade] == "Heavy Beat" else _old_heavy
 	camcorder.visible = GRADES[grade] == "Old Camcorder"
-	RenderingServer.global_shader_parameter_set("town_wetness", 0.85 if GRADES[grade] == "Rain Night" else 0.0)
+	if main and main.clock: main.clock.wetness_override = 0.88 if GRADES[grade] == "Rain Night" else -1.0; main.clock.apply()
 	_refresh_env(true)
 
 func _set_expression_hold(on: bool) -> void:

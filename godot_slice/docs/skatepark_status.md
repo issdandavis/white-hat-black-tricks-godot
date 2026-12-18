@@ -151,3 +151,22 @@ Integrated all three Milestone 1 team handoffs cleanly into `godot_slice/` on to
    - `tools/skatepark_door_check.gd`: **PASS 7/7**
    - `tools/loop_check.gd -- --loop`: **PASS 71/71** (`LOOP_HASH e3ebedc6a62d512496a9c32718a8a3fe`, solo)
    - *Visual proof stills:* `tools/m1_proof_renders.gd` is ready and committed; software `llvmpipe` rendering timed out under shared box load (~84–90) and will be captured once load drops for Peyton's 7-still M1 scorecard gate.
+
+## Dec 18, 2026 — Visual Realism Upgrade Pass (Past Reference Clip)
+- **Wet Reflective Coastal Asphalt & Puddles (`shaders/town_surface.gdshader`, `scripts/day_night.gd`):** Upgraded `town_surface.gdshader` with multi-scale organic puddles, darkened wet rims, mirror-smooth puddle roughness (`0.025`), Fresnel `SPECULAR`/`CLEARCOAT` reflections, and crisp bump/normal retention on dry patches and stone ledges. `DayNight.apply()` now drives coastal post-shower `town_wetness` automatically (0.54 day → 0.68 golden hour → 0.78 dusk/night, still overridable by `photo_mode.gd`).
+- **Golden-Hour Sunset & Dusk Forward+ Lighting (`scripts/day_night.gd`):** Dynamic golden-hour volumetric fog sun shafts (`volumetric_fog_anisotropy` up to `0.78`, warm amber albedo/emission), coastal atmospheric distance haze (`fog_sun_scatter` up to `0.58`), AgX tonemapping (`agx_contrast = 1.18..1.26`), cinematic highlight/lantern bloom, early dusk 2650K lantern warm-up, and hitch-proof `DayNight._process` delta clamping (`minf(delta, 0.1)`).
+- **Graphy 2 `real_trees_people_cars/` Integration (`scripts/town_art.gd`, `scripts/skatepark/skatepark_coastal_env.gd`, `scripts/traffic/vehicle.gd`):**
+  - Replaced procedural Front St / Cafe Row street trees and upgraded Harbor End Skatepark foliage with branching `douglas_fir.glb`, `blossom_alder.glb`, and `coastal_maple.glb` using `ALPHA_SCISSOR` (`0.45`, `CULL_DISABLED`) for dappled Forward+ shadows.
+  - Upgraded the 4 skatepark/corridor NPC GLBs (`npc_skater_flannel`, `npc_skater_hoodie`, `npc_spectator_rainjacket`, `npc_spectator_beanie`).
+  - Wired Graphy 2's 3 coastal vehicle GLBs (`car_compact_sedan_black.glb`, `car_sport_coupe_silver.glb`, `truck_coastal_pickup_tan.glb`) into `Vehicle` for `sedan`/`hatchback`/`van` (aligned `+Z` forward with rolling `Wheel_FL/FR/RL/RR` nodes; Harbor State Shuttle preserved).
+- **Cinematic Skate Camera & Glowing Cyan Skate HUD (`scripts/player.gd`, `scripts/skate_hud_overlay.gd`, `scripts/main.gd`):**
+  - Extended dynamic low-angle carve drop, speed/carve/air/grind FOV lift (`61°–72°`), and smooth velocity look-ahead to all street and park riding without affecting walk or interior cameras.
+  - Added `SkateHudOverlay` (glowing-cyan translucent glass HUD active only when riding): top-left schedule/mission card, upper-center bold mid-air trick & combo callout, bottom-right digital MPH speedometer with 12-segment speed bar, flow meter, and live combo multiplier. All protected HUD strings untouched.
+- **Verification (0 script errors across all 6 suites):**
+  - `tools/m1_living_town_check.gd -- --loop --traffic` (2× `--fixed-fps 60`): **PASS 61/61** both runs, identical hash `28dc057f3811b12eafe04600edde436f`
+  - `tools/loop_check.gd -- --loop` (solo `--fixed-fps 60`): **PASS 71/71**, hash `e3ebedc6a62d512496a9c32718a8a3fe`
+  - `tools/skatepark_check.gd`: **PASS 60/60**, hash `0ad4eb4a6f49f94ead8ad937167824f8`
+  - `tools/moldable_tricks_check.gd`: **PASS 36/36**, hash `7576e605dc7aa01e793f055a769d026e`
+  - `tools/husky_skate_check.gd`: **PASS 31/31**
+  - `tools/skatepark_door_check.gd`: **PASS 7/7**
+- **Proof Renders:** `tools/vu_proof_renders.gd` (3 shots: `vu_01_golden_hour_front_st.png`, `vu_02_park_exit_vista.png`, `vu_03_dusk_cafe_row_reflections.png`) verified loading the full town + 16 traffic cars cleanly, but software Vulkan (`llvmpipe`) timed out at 300 s under ~112 shared-box load during Forward+ shader compile before writing PNGs. Ready to run when box load drops or on a real GPU.

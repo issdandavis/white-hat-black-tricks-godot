@@ -729,11 +729,21 @@ func hero_cafe_row(blk: Node3D) -> void:
 	var pl := planter_mesh(21)
 	for pp in [Vector3(10.6, 0, -3.25), Vector3(19.4, 0, -3.25), Vector3(-5.4, 0, -3.25)]:
 		_inst(blk, pl, Transform3D(Basis().scaled(Vector3(0.7, 0.8, 0.7)), pp))
-	# low-poly trees where the old sphere trees were (their trunk colliders stay)
+	# Graphy 2 real branching PNW trees along Front St / Cafe Row (trunk colliders stay)
 	var i := 0
 	for tp in w.refs.get("block_trees", []):
-		_inst(blk, tree_mesh(i % 3 if i % 3 != 1 else 0), Transform3D(Basis(Vector3.UP, i * 1.7).scaled(Vector3.ONE * 0.8), tp))
+		_place_real_tree(blk, i % 3, Transform3D(Basis(Vector3.UP, i * 1.7).scaled(Vector3.ONE * 0.72), tp))
 		i += 1
+	# Scenic PNW framing trees along the Front St / Harbor End corridor (outside traffic & skate lanes)
+	var corridor_trees := [
+		[0, Vector3(45.5, 0.0, -9.2), 0.78, 0.6],
+		[1, Vector3(31.2, 0.0, 12.6), 0.74, 2.1],
+		[2, Vector3(14.5, 0.0, 13.2), 0.70, 3.7],
+		[1, Vector3(41.8, 0.0, 11.8), 0.72, 1.4],
+	]
+	for ct in corridor_trees:
+		var cs: float = ct[2]
+		_place_real_tree(blk, int(ct[0]), Transform3D(Basis(Vector3.UP, float(ct[3])).scaled(Vector3(cs, cs, cs)), ct[1]))
 	# curbs along both sidewalks
 	var ck := ArtKit.new()
 	ck.box(Vector3(0, 0.07, 0.95), Vector3(80, 0.14, 0.2), Color(0.97, 0.97, 1.0))
@@ -760,3 +770,40 @@ func hero_cafe_row(blk: Node3D) -> void:
 			across_opts["interior"] = "noodle"
 		building(blk, pos, size.x, size.z, size.y, f[2], face, "shop", f[4], 900 + n, "", across_opts)
 		n += 1
+
+const REAL_TREE_GLBS := [
+	"res://assets/skatepark/foliage/douglas_fir.glb",
+	"res://assets/skatepark/foliage/blossom_alder.glb",
+	"res://assets/skatepark/foliage/coastal_maple.glb",
+]
+static var _real_tree_cache: Dictionary = {}
+
+func _place_real_tree(parent: Node3D, variant: int, xf: Transform3D) -> void:
+	var gpath: String = REAL_TREE_GLBS[posmod(variant, REAL_TREE_GLBS.size())]
+	if not _real_tree_cache.has(gpath) and ResourceLoader.exists(gpath):
+		_real_tree_cache[gpath] = ResourceLoader.load(gpath)
+	var ps := _real_tree_cache.get(gpath, null) as PackedScene
+	if ps == null:
+		_inst(parent, tree_mesh(variant % 3 if variant % 3 != 1 else 0), xf)
+		return
+	var n := ps.instantiate() as Node3D
+	if n == null:
+		return
+	n.transform = xf
+	var stack: Array[Node] = [n]
+	while not stack.is_empty():
+		var cur: Node = stack.pop_back()
+		if cur is MeshInstance3D:
+			var mi := cur as MeshInstance3D
+			if mi.mesh != null:
+				for s_idx in mi.mesh.get_surface_count():
+					var smat := mi.mesh.surface_get_material(s_idx) as BaseMaterial3D
+					if smat != null:
+						var rn := smat.resource_name.to_lower()
+						if rn.contains("needle") or rn.contains("leav") or rn.contains("foliage") or rn.contains("blossom"):
+							smat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+							smat.alpha_scissor_threshold = 0.45
+							smat.cull_mode = BaseMaterial3D.CULL_DISABLED
+		for ch in cur.get_children():
+			stack.append(ch)
+	parent.add_child(n)

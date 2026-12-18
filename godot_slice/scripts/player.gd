@@ -342,29 +342,32 @@ func _update_cam(delta: float) -> void:
 		h = 1.35
 		if _cam_idle > 0.6 and speed > 1.0 and not frozen:
 			yaw = lerp_angle(yaw, heading + PI, 2.2 * delta)
-	var park_cam := park_mode and board_state == "ride" and not low_cam
+	var skate_cam := board_state == "ride" and not low_cam
+	var park_cam := park_mode and skate_cam
 	var tilt_t := 0.0
 	var ahead_t := 0.0
-	if park_cam:
-		# Dec 12 skate camera: longer + wider with speed, leans back and looks up in the air, a touch higher in the pit,
-		# looks 1.5 m ahead along the velocity (0.3 s smoothing), follows the heading with ~0.4 s lag.
+	if skate_cam:
+		# Cinematic Skate Camera (Park + Front St / Cafe Row): dynamic low-angle carve drop,
+		# FOV lift on speed / air / grind, smooth velocity look-ahead, never clips or affects walk/interior cams.
 		var sp := clampf(speed / 10.0, 0.0, 1.0)
-		L = 4.5 + 0.9 * sp
-		h = 1.35
-		fov = 60.0 + 8.0 * sp
-		ahead_t = 1.5 * sp
+		var carve := clampf(absf(husky_skate.deck_lean) / 0.35, 0.0, 1.0) if husky_skate != null else 0.0
+		L = (4.5 if park_cam else 4.25) + 0.90 * sp + 0.25 * carve
+		h = (1.35 if park_cam else 1.28) - 0.16 * carve * sp
+		fov = 61.0 + 7.5 * sp + 2.5 * carve
+		ahead_t = (1.5 if park_cam else 1.15) * sp
 		if not is_on_floor() and grinding.is_empty() and lip.is_empty() and _air_t > 0.12:
-			L += 0.9 + (0.7 if _air_t > 0.6 else 0.0)
-			h += 0.2
-			fov += 2.0
+			L += 0.85 + (0.65 if _air_t > 0.6 else 0.0)
+			h += 0.18
+			fov += 3.0
 			tilt_t = 0.16
-		if global_position.y < -0.5:
+		if park_cam and global_position.y < -0.5:
 			# Dec 17: slightly lower, clearer bowl framing so the coping lip stays legible while carving
 			h += 0.36
 			L += 0.25
 			tilt_t = maxf(tilt_t, 0.07)
 		if not grinding.is_empty():
-			fov += 1.5
+			fov += 2.5
+			h -= 0.10
 		if _cam_idle > 0.25 and not frozen and (speed > 0.8 or not lip.is_empty()):
 			yaw = lerp_angle(yaw, heading + PI, 2.5 * delta)
 	_cam_tilt = lerpf(_cam_tilt, tilt_t, 1.0 - exp(-5.0 * delta))
@@ -373,7 +376,7 @@ func _update_cam(delta: float) -> void:
 		h = 0.85
 		L = 2.4
 		fov = 74.0
-	var ahead := _cam_ahead_s if park_cam else 0.0
+	var ahead := _cam_ahead_s if skate_cam else 0.0
 	if board_state != "ride" and not low_cam and not seated:
 		# v10 camera spec §8 (on foot): length / height / fov / look-ahead by gait
 		var hs := Vector2(velocity.x, velocity.z).length()

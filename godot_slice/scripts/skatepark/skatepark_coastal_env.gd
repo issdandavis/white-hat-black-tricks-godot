@@ -437,11 +437,20 @@ func _instance_glb_multimesh(parent: Node, n: String, glb_path: String, transfor
 	parent.add_child(holder)
 
 	for p_idx in parts.size():
+		var msh: Mesh = parts[p_idx].mesh
+		for s_idx in msh.get_surface_count():
+			var smat := msh.surface_get_material(s_idx) as BaseMaterial3D
+			if smat != null:
+				var rn := smat.resource_name.to_lower()
+				if rn.contains("needle") or rn.contains("leav") or rn.contains("foliage") or rn.contains("fern") or rn.contains("blossom"):
+					smat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+					smat.alpha_scissor_threshold = 0.45
+					smat.cull_mode = BaseMaterial3D.CULL_DISABLED
 		var mmi := MultiMeshInstance3D.new()
 		mmi.name = "%s_Part%d" % [n, p_idx]
 		var mm := MultiMesh.new()
 		mm.transform_format = MultiMesh.TRANSFORM_3D
-		mm.mesh = parts[p_idx].mesh
+		mm.mesh = msh
 		mm.instance_count = transforms.size()
 		var local_xf: Transform3D = parts[p_idx].xf
 		for i in transforms.size():
@@ -486,6 +495,17 @@ func _build_foliage() -> void:
 		var s: float = bs[1]
 		blossom_xfs.append(Transform3D(Basis(Vector3.UP, bs[2]).scaled(Vector3(s, s, s)), bs[0]))
 	_instance_glb_multimesh(fol, "BlossomAlders", "res://assets/skatepark/foliage/blossom_alder.glb", blossom_xfs)
+
+	var maple_xfs: Array[Transform3D] = []
+	for ms in [
+		[Vector3(-27.2, -0.05, 6.2), 0.92, 0.8],
+		[Vector3( 27.6, -0.05, 5.4), 0.88, 2.3],
+		[Vector3(-28.4, -0.05,-9.5), 0.95, 3.8],
+		[Vector3( 28.2, -0.05,-9.2), 0.90, 5.1],
+	]:
+		var s_m: float = ms[1]
+		maple_xfs.append(Transform3D(Basis(Vector3.UP, ms[2]).scaled(Vector3(s_m, s_m, s_m)), ms[0]))
+	_instance_glb_multimesh(fol, "CoastalMaples", "res://assets/skatepark/foliage/coastal_maple.glb", maple_xfs)
 
 	var fern_xfs: Array[Transform3D] = []
 	var fern_spots := [
