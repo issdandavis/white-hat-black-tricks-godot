@@ -97,7 +97,9 @@ func build(r: RouteNet, pl) -> void:
 	set_day_phase(_initial_phase())
 	if player and player.has_method("set_park_mode"):
 		player.set_park_mode(true, 1212)
-	if player and player.has_signal("park_event") and not player.park_event.is_connected(_on_player_park_event):
+	if player and player.has_signal("skate_event") and not player.skate_event.is_connected(_on_player_skate_event):
+		player.skate_event.connect(_on_player_skate_event)
+	elif player and player.has_signal("park_event") and not player.park_event.is_connected(_on_player_park_event):
 		player.park_event.connect(_on_player_park_event)
 
 func _initial_phase() -> String:
@@ -126,6 +128,13 @@ func set_ml_policy(mode: String) -> bool:
 		return true
 	return false
 
+func _on_player_skate_event(kind: String, info: Dictionary) -> void:
+	var ev := info.duplicate()
+	ev["kind"] = kind
+	if kind == "combo_bank" and not ev.has("mult") and ev.has("names") and ev["names"] is Array:
+		ev["mult"] = maxi((ev["names"] as Array).size(), 1)
+	_on_player_park_event(ev)
+
 func _on_player_park_event(ev: Dictionary) -> void:
 	if npc_cast != null and player != null and is_instance_valid(player):
 		npc_cast.on_player_event(ev, player.global_position - global_position)
@@ -148,6 +157,8 @@ func _exit_tree() -> void:
 		for e in _edges:
 			route.edges.erase(e)
 	if player and is_instance_valid(player):
+		if player.has_signal("skate_event") and player.skate_event.is_connected(_on_player_skate_event):
+			player.skate_event.disconnect(_on_player_skate_event)
 		if player.has_signal("park_event") and player.park_event.is_connected(_on_player_park_event):
 			player.park_event.disconnect(_on_player_park_event)
 		if player.has_method("set_park_mode"):
@@ -738,8 +749,9 @@ func _physics_process(delta: float) -> void:
 	if audio_ctrl != null and player != null and is_instance_valid(player):
 		var spd_a: float = float(player.speed) if "speed" in player else 0.0
 		var air_a: bool = bool(player._airborne) if "_airborne" in player else false
-		var gr_a: bool = (not player.grind.is_empty()) if "grind" in player else false
-		audio_ctrl.update_motion(spd_a, not air_a, gr_a)
+		var gr_a: bool = (not player.grinding.is_empty()) if "grinding" in player else ((not player.grind.is_empty()) if "grind" in player else false)
+		var stone_g: bool = gr_a and ("grinding" in player) and str(player.grinding.get("kind", "")) == "ledge"
+		audio_ctrl.update_motion(spd_a, not air_a, gr_a, false, stone_g)
 	if blend_bridge != null and blend_bridge.loaded and player != null and is_instance_valid(player):
 		var want := "idle"
 		if "bail_t" in player and float(player.bail_t) > 0.0:

@@ -241,6 +241,9 @@ func _ready() -> void:
 	elif "--loop" in args:
 		GameState.pending = {}    # Dec 12: straight into the free-play loop (Day 3 morning, in 3A)
 		call_deferred("_start_loop")
+	elif "--skatepark" in args:
+		GameState.pending = {}    # Dec 17: direct entry into "A Day at the Skatepark" vertical slice
+		call_deferred("_start_skatepark")
 	elif agent_bridge_on():
 		GameState.pending = {}    # agent bridge: no intro, no cutscene, no player save; FIRST DAY at 07:30
 		call_deferred("_start_day1")
@@ -721,7 +724,7 @@ func _process(delta: float) -> void:
 		route.set_view(not route.view_on)
 	if Input.is_action_just_pressed("quality"):
 		toast("Graphics: %s (F2 to change)" % clock.cycle_quality())
-	if Input.is_action_just_pressed("map"):
+	if Input.is_action_just_pressed("map") and interiors.current != "skatepark":
 		map_layer.visible = not map_layer.visible
 	if beats.busy():
 		return
@@ -2816,6 +2819,17 @@ func _shots_v10_cutscene() -> void:
 
 func _start_loop() -> void:
 	free_loop.start_loop()
+
+func _start_skatepark() -> void:
+	clock.day = maxi(clock.day, 3)
+	clock.minute = 510.0          # 08:30 AM morning showcase
+	state.flags["couch_choice"] = state.flags.get("couch_choice", "wrestle")
+	if player.board_state != "ride":
+		player.board_action()
+	interiors.enter("skatepark")
+	if interiors.node != null and interiors.node.has_method("set_day_phase"):
+		interiors.node.set_day_phase("morning")
+	toast("A Day at the Skatepark · [L] Morning/Golden/Dusk · [M] Music · [F1] Controls")
 
 func _start_day1() -> void:
 	clock.day = maxi(clock.day, 2)
