@@ -102,3 +102,31 @@ Wired the live 23-bone `harbor_skater_hero.glb` skeleton onto the skatepark play
    - `tools/skatepark_check.gd`: **PASS 60/60** (`SKATEPARK_HASH 87c1bb9840aa48c62d8bf1af076407d8`)
    - `tools/loop_check.gd -- --loop`: **PASS 71/71** (`LOOP_HASH e3ebedc6a62d512496a9c32718a8a3fe`)
    - **Visual Proof:** `renders/skatepark/moldable_tricks_proof.png`
+
+## Milestone 1: Park-to-Cafe-Row Living Town (Dec 18, 2026)
+
+Connected Harbor End Skatepark smoothly out onto **Front St & Cafe Row** with live HUSKY street skating, 7 street skate spots, 4 class/NPC schedule slots, daily Needs & commute tracking, street skate audio, and a unified cross-system integration gate (`tools/m1_living_town_check.gd`):
+
+1. **Park-to-Street Skate Flow (`scripts/player.gd`, `scripts/main.gd`):**
+   - Brought HUSKY-inspired lean-to-turn steering, Stiff/Soft spring-damper presets (`U`), articulated `HuskySkateRig` pivots, `MoldableTrickAnim` (`Y`, plus street ollie/manual/grind/kickflip/heelflip/indy grab), and the 23-bone `harbor_skater_hero.glb` rig (via `allow_street_hero_rig`) smoothly out of Harbor End Skatepark onto **Front St & Cafe Row** while preserving `PersonModel` off-board, in interiors, and in `loop_check`.
+   - Truck and trick-mold presets persist cleanly across Harbor End Skatepark ↔ Front St transitions, and smooth toss-down / mount / dismount (`Q`/`G`) emits `mount`, `dismount`, and `drop_board` events with HUSKY pose transitions.
+2. **Street Skate Spots (`scripts/street_skate_spots.gd`):**
+   - Added 7 grindable/skateable spots along the Harbor End Skatepark ↔ Front St ↔ Cafe Row corridor (100% clear of doors, PedNet sidewalk lanes, Front St traffic lanes, and `FreeLoop` routes):
+     - `park_curb_apron` (Skatepark Curb Drop, `x 34.5..39.0`)
+     - `front_st_ledge` (Front St Concrete Planter Ledge, `x 20.5..26.5`)
+     - `cafe_row_bench` (Cafe Row Cedar Bench, `x 9.5..13.0`)
+     - `cafe_south_stairs` & `cafe_south_hubba` (Cafe Row 4-Step Stair Set + Sloped Handrail + Hubba, `z 12.1..13.5`)
+     - `arcade_flatbar` (Pixel Arcade Flatbar Rail, `x -13.5..-8.5, z 9.45`)
+     - `west_curb_drop` (Front St West Slappy Curb, `x -26.0..-20.0`)
+3. **Daily College Routines, 4 Class/NPC Schedule Slots & Street Audio (`scripts/living_town_routine.gd`):**
+   - Implemented the 4 schedule slots (`morning_preclass` 06:00–10:59, `midday_rush` 11:00–14:59, `afternoon_hangout` 15:00–18:59, `dusk_session` 19:00–05:59) with live HUD slot & next-class cues and hot-spot rotation.
+   - Tracked street/park skate distance, corridor trips, street spot hits, and commute time saved vs. walking, tied gently into `Needs` (modest Energy/Hunger spend on pushes/pops, Fun/Social lift on clean street spots, grinds, and combos; untouched during on-foot `loop_check`).
+   - Wired 31-clip `SkateparkAudio` (`street_audio`, music muted so town `Ambience` owns town music) onto outdoor street riding with automatic day-phase crossfades.
+4. **Unified Milestone 1 Gate & Regression Verification (0 Script Errors):**
+   - `tools/m1_living_town_check.gd -- --loop`: **PASS 35/35** (2× deterministic, `M1_LIVING_TOWN_HASH 2808778720`) — verifies park ↔ street skate flow, preset persistence, HUSKY articulation, 2+ street spots, toss-down/mount/dismount, live traffic + PedNet pedestrians (0 ped-car contacts), Cafe Row Coffee + Harbor Pawn interiors, all 4 schedule slots, Needs deltas, and 31-clip street audio in one continuous session.
+   - `tools/moldable_tricks_check.gd`: **PASS 36/36** (`MOLDABLE_TRICKS_HASH=7576e605dc7aa01e793f055a769d026e`)
+   - `tools/husky_skate_check.gd`: **PASS 31/31**
+   - `tools/skatepark_check.gd`: **PASS 60/60** (`SKATEPARK_HASH 0ad4eb4a6f49f94ead8ad937167824f8`)
+   - `tools/skatepark_door_check.gd`: **PASS 7/7**
+   - `tools/loop_check.gd -- --loop`: **PASS 71/71** (`LOOP_HASH e3ebedc6a62d512496a9c32718a8a3fe`, solo)
+   - *Pending next pass:* Vulkan Forward+ M1 stills (deferred while shared box load clears) and integrating incoming Milestone 1 team handoffs (Codet `milestone1_npc_integration/`, Graphy 2, MELON DIABLO).

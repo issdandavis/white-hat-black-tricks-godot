@@ -156,6 +156,7 @@ var trick_mold := MoldableTrickAnim.new()    # data-driven moldable trick animat
 var hero_pivot: Node3D
 var hero_rig: Node3D
 var hero_skeleton: Skeleton3D
+var allow_street_hero_rig: bool = false
 var hero_blend_bridge: SkateparkBlendBridge
 var hero_ml_bender: MLPathBender
 var _land_shock := 0.0
@@ -312,7 +313,9 @@ func _physics_process(delta: float) -> void:
 		low_cam = not low_cam
 	if not frozen and Input.is_action_just_pressed("board"):
 		board_action()
-	if not frozen and Input.is_action_just_pressed("drop_board") and board_state == "carry":
+	if not frozen and Input.is_action_just_pressed("drop_board") and board_state in ["carry", "ride"]:
+		if board_state == "ride":
+			board_action()
 		drop_board()
 	if not frozen and InputMap.has_action("truck_preset") and Input.is_action_just_pressed("truck_preset"):
 		toggle_truck_preset()
@@ -702,14 +705,14 @@ func _ensure_hero_rig() -> void:
 		hero_ml_bender.load_policy("res://data/skatepark/ml_path_bend_policy_skatepark.json")
 
 func _sync_hero_visibility() -> void:
-	var use_hero := park_mode and board_state == "ride" and hero_pivot != null and hero_skeleton != null
+	var use_hero := (park_mode or allow_street_hero_rig) and board_state == "ride" and not frozen and hero_pivot != null and hero_skeleton != null
 	if hero_pivot != null:
 		hero_pivot.visible = use_hero
 	if model != null:
 		model.visible = not use_hero
 
 func _update_hero_rig(delta: float, on_floor: bool, inp: Vector2) -> void:
-	if not park_mode or hero_pivot == null or hero_skeleton == null:
+	if (not park_mode and not allow_street_hero_rig) or board_state != "ride" or frozen or hero_pivot == null or hero_skeleton == null:
 		return
 	_sync_hero_visibility()
 	if not hero_pivot.visible:
@@ -789,10 +792,12 @@ func board_action() -> void:
 			_airborne = false
 			heading = model.rotation.y
 			speed = clampf(Vector2(velocity.x, velocity.z).length(), 0.0, 7.0)
+			_ensure_hero_rig()
 			husky_skate.reset()
 			husky_skate.set_phase("mount", 0.28)
 			_attach_board("ride")
 			_trick("Drop in", 0)
+			_skate_ev("mount", {"park": park_mode, "preset": husky_skate.preset_name})
 		"ride":
 			_end_grind("dismount")
 			_set_manual(false, "dismount")
@@ -801,12 +806,14 @@ func board_action() -> void:
 			model.clear_skate_pose()
 			model.rotation = Vector3(0, heading, 0)
 			velocity = Vector3(sin(heading), 0, cos(heading)) * minf(speed, SPRINT)
+			_skate_ev("dismount", {"park": park_mode})
 		"ground":
 			if loose_board and global_position.distance_to(loose_board.global_position) < 2.2:
 				pick_up_board()
 
 func drop_board() -> void:
 	_spawn_loose(global_position + facing() * 0.8 + Vector3(0, 0.3, 0), facing() * 0.5, Vector3.ZERO)
+	_skate_ev("drop_board", {"park": park_mode})
 
 func _spawn_loose(pos: Vector3, vel: Vector3, spin: Vector3) -> void:
 	_attach_board("ground")
@@ -935,12 +942,12 @@ func _board_tick(delta: float) -> void:
 		var want_manual := not frozen and Input.is_action_pressed("manual") and speed > 1.5 and _manual_lock <= 0.0
 		if want_manual and not manual:
 			_set_manual(true)
+			trick_mold.start_trick("manual")
 			if park_mode:
 				manual_bal = rng.randf_range(-0.12, 0.12)
-				trick_mold.start_trick("manual")
 		elif not want_manual and manual:
 			_set_manual(false, "released")
-			if park_mode and trick_mold.active_trick == "manual":
+			if trick_mold.active_trick == "manual":
 				trick_mold.stop_trick(0.14)
 			if manual_t > 0.6:
 				if park_mode:
@@ -1001,8 +1008,7 @@ func _board_tick(delta: float) -> void:
 			var pop_info := {"from": "ground", "vy": snappedf(velocity.y, 0.001), "speed": snappedf(speed, 0.001)}
 			if park_mode:
 				pop_info["charge"] = snappedf(used_charge, 0.001)
-			if park_mode:
-				trick_mold.start_trick("ollie")
+			trick_mold.start_trick("ollie")
 			_skate_ev("pop", pop_info)
 			_clip_trick("ollie", {"speed": speed, "vy": velocity.y if park_mode else pop})
 		elif park_mode:
@@ -1027,6 +1033,8 @@ func _board_tick(delta: float) -> void:
 		_air_spin += spin
 		if park_mode:
 			_park_air(delta, inp)
+		else:
+			_street_air_tricks(delta, inp)
 		if _grind_cd <= 0.0 and route:
 			_try_grind()
 			if not grinding.is_empty():
@@ -1104,8 +1112,7 @@ func _board_tick(delta: float) -> void:
 	HuskySkateRig.apply_articulation(board, husky_skate.deck_lean, husky_skate.truck_yaw, husky_skate.wheel_spin, husky_skate.preset_name)
 	var visual_lean := clampf(husky_skate.carve_pose_lean / deg_to_rad(18.0), -1.25, 1.25)
 	model.skate_pose(delta, crouch, visual_lean, _push_t, husky_skate.current_pose)
-	if park_mode:
-		_update_hero_rig(delta, on_floor, inp)
+	_update_hero_rig(delta, on_floor, inp)
 	_wheel_rays()
 
 func _land() -> void:
@@ -1147,10 +1154,10 @@ func _land() -> void:
 		var lres := husky_skate.apply_bump_impulse(minf(_landing_impact * 0.55, HuskySkatePhysics.BUMP_BAIL_THRESHOLD - 0.5), lside)
 		if bool(lres["recovered"]):
 			_skate_ev("bump_recover", {"impact": snappedf(_landing_impact, 0.001), "why": "landing"})
+	_land_shock = clampf(fall * 0.35 + 0.35, 0.25, 1.0)
+	trick_mold.clear_overlay()
+	trick_mold.stop_trick(0.18)
 	if park_mode:
-		_land_shock = clampf(fall * 0.35 + 0.35, 0.25, 1.0)
-		trick_mold.clear_overlay()
-		trick_mold.stop_trick(0.18)
 		_park_land_score()
 	_skate_ev("land", {"air_t": snappedf(_air_t, 0.001), "fall": snappedf(fall, 0.001), "from": _air_from, "impact": snappedf(_landing_impact, 0.001),
 		"spin_deg": int(round(rad_to_deg(absf(_air_spin)))), "switch": switch, "speed": snappedf(speed, 0.001), "combo": combo_names.size()})
@@ -1213,10 +1220,10 @@ func _grind_tick(delta: float) -> void:
 	_pose_board(dir, Vector3.UP.slide(dir).normalized(), false)
 	model.skate_pose(delta, 0.45, sin(float(g["dist"])) * 0.4, 0.0)
 	var inp := Vector2.ZERO if frozen else Input.get_vector("move_left", "move_right", "move_forward", "move_back")
-	if park_mode:
-		if trick_mold.active_trick != "grind_5050":
-			trick_mold.start_trick("grind_5050")
-		_update_hero_rig(delta, true, inp)
+	if trick_mold.active_trick != "grind_5050":
+		trick_mold.start_trick("grind_5050")
+	HuskySkateRig.apply_articulation(board, husky_skate.deck_lean, husky_skate.truck_yaw, husky_skate.wheel_spin, husky_skate.preset_name)
+	_update_hero_rig(delta, true, inp)
 	_wheel_rays()
 	if park_mode:
 		# balance meter: the lean runs away from centre (faster after 1.5 s); counter with left / right
@@ -1511,6 +1518,31 @@ func _surface_pitch_below() -> float:
 	if nrm.y < 0.0:
 		nrm = -nrm
 	return asin(clampf(_surface_tangent(nrm).y, -1.0, 1.0))
+
+func _street_air_tricks(delta: float, inp: Vector2) -> void:
+	if _flip_t > 0.0:
+		_flip_t -= delta
+		flip_roll = _flip_dir * TAU * (1.0 - clampf(_flip_t / FLIP_TIME, 0.0, 1.0))
+		if _flip_t <= 0.0:
+			_flip_t = 0.0
+			flip_roll = 0.0
+			_trick(_flip_name, 150)
+			_skate_ev("trick", {"name": _flip_name, "street": true})
+	elif not frozen and Input.is_action_just_pressed("trick_flip") and _air_t > 0.05:
+		_flip_dir = 1.0 if inp.x > 0.3 else -1.0
+		_flip_name = "Heelflip" if inp.x > 0.3 else "Kickflip"
+		_flip_t = FLIP_TIME
+		trick_mold.start_trick("heelflip" if _flip_name == "Heelflip" else "kickflip", FLIP_TIME)
+		_skate_ev("trick_start", {"name": _flip_name, "street": true})
+	if not frozen and Input.is_action_pressed("grab"):
+		_grab_t += delta
+		trick_mold.set_overlay("indy_grab", {"legs": 0.25, "torso": 0.9, "arms": 1.0, "head": 0.85})
+	elif _grab_t > 0.0:
+		if _grab_t > 0.2:
+			_trick("Indy Grab", 80)
+			_skate_ev("trick", {"name": "Indy Grab", "street": true})
+		_grab_t = 0.0
+		trick_mold.clear_overlay()
 
 func _park_air(delta: float, inp: Vector2) -> void:
 	if _air_t < delta * 1.5:
