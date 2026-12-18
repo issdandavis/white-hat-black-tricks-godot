@@ -15,7 +15,7 @@ func _wait(n: int) -> void:
 func _snap(cam: Camera3D, pos: Vector3, look_at_p: Vector3, out_png: String, out_jpg: String) -> void:
 	cam.global_position = pos
 	cam.look_at(look_at_p, Vector3.UP)
-	await _wait(10)
+	await _wait(2)
 	var img: Image = root.get_viewport().get_texture().get_image()
 	if img == null:
 		push_error("Null viewport image for " + out_png)
@@ -46,6 +46,11 @@ func _run() -> void:
 	world.add_child(park)
 	park.build(route, pl)
 
+	# Keep software llvmpipe renders fast while preserving Forward+ AgX, shadows, glow, water & lamps
+	if park.coastal_env != null and park.coastal_env.world_env != null and park.coastal_env.world_env.environment != null:
+		var env_r: Environment = park.coastal_env.world_env.environment
+		env_r.ssil_enabled = false
+		env_r.ssr_enabled = false
 	# Hide HUD overlay for clean beauty stills
 	for c in park.get_children():
 		if c is CanvasLayer:
@@ -62,7 +67,7 @@ func _run() -> void:
 	cam.far = 1600.0
 	world.add_child(cam)
 	cam.current = true
-	await _wait(6)
+	await _wait(2)
 
 	# 1. Morning — entrance plaza framing Harbor End welcome sign/kiosk, NPC skaters, bowl, seawall, Strait & Olympics
 	park.set_day_phase("morning")
