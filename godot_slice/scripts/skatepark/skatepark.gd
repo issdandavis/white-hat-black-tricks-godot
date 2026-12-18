@@ -55,6 +55,10 @@ var motion_bank: MotionPackBank
 var cedar_nodes: Array = []
 var best_combo: int = 0
 var coastal_env: SkateparkCoastalEnv
+var ml_policy_mode: String = "skatepark"
+var blend_bridge: SkateparkBlendBridge
+var last_blend_pose: Dictionary = {}
+var npc_cast: SkateparkNpcCast
 
 func setup(m: Node) -> void:
 	main = m
@@ -80,10 +84,16 @@ func build(r: RouteNet, pl) -> void:
 	_rails()
 	_lips()
 	_lights()
+	npc_cast = SkateparkNpcCast.new()
+	npc_cast.name = "SkateparkNpcCast"
+	add_child(npc_cast)
+	npc_cast.setup(7, _initial_phase())
 	_hud()
 	set_day_phase(_initial_phase())
 	if player and player.has_method("set_park_mode"):
 		player.set_park_mode(true, 1212)
+	if player and player.has_signal("park_event") and not player.park_event.is_connected(_on_player_park_event):
+		player.park_event.connect(_on_player_park_event)
 
 func _initial_phase() -> String:
 	var gs := get_node_or_null("/root/GameState")
@@ -97,9 +107,23 @@ func _initial_phase() -> String:
 
 func _init_ml_and_mocap() -> void:
 	ml_bender = MLPathBender.new()
-	ml_bender.load_policy("res://data/ml_path_bend_policy.json")
+	set_ml_policy("skatepark")
 	motion_bank = MotionPackBank.new()
 	motion_bank.load_manifest("res://data/motion_packs")
+	blend_bridge = SkateparkBlendBridge.new()
+	blend_bridge.load_table("res://data/skatepark/skatepark_mocap_blends.json")
+
+## A/B switch between Codet's skatepark shock/landing policy ("skatepark") and Graphy 2's baseline ("baseline").
+func set_ml_policy(mode: String) -> bool:
+	var path := "res://data/skatepark/ml_path_bend_policy_skatepark.json" if mode == "skatepark" else "res://data/ml_path_bend_policy.json"
+	if ml_bender != null and ml_bender.load_policy(path):
+		ml_policy_mode = "skatepark" if mode == "skatepark" else "baseline"
+		return true
+	return false
+
+func _on_player_park_event(ev: Dictionary) -> void:
+	if npc_cast != null and player != null and is_instance_valid(player):
+		npc_cast.on_player_event(ev, player.global_position - global_position)
 
 ## Evaluates the 60 Hz MLPathBender policy for a given speed (m/s) and path curvature (1/m).
 func ml_bend_preview(spd: float, curvature: float) -> Dictionary:
@@ -115,8 +139,11 @@ func _exit_tree() -> void:
 	if route:
 		for e in _edges:
 			route.edges.erase(e)
-	if player and is_instance_valid(player) and player.has_method("set_park_mode"):
-		player.set_park_mode(false)
+	if player and is_instance_valid(player):
+		if player.has_signal("park_event") and player.park_event.is_connected(_on_player_park_event):
+			player.park_event.disconnect(_on_player_park_event)
+		if player.has_method("set_park_mode"):
+			player.set_park_mode(false)
 
 func mat(c: Color, rough := 0.88, metal := 0.0) -> StandardMaterial3D:
 	var key := "%s_%.2f_%.2f" % [c.to_html(), rough, metal]
@@ -595,6 +622,8 @@ func set_day_phase(phase: String) -> void:
 	day_phase = phase
 	if coastal_env != null:
 		coastal_env.apply_phase(phase)
+	if npc_cast != null:
+		npc_cast.set_park_phase(phase)
 	var spot_e := 0.0
 	var fill_e := 0.0
 	var lens_e := 0.0
@@ -690,6 +719,20 @@ func _hud() -> void:
 	bar_fill.size = Vector2(10, 14)
 	bar_bg.add_child(bar_fill)
 
+func _physics_process(delta: float) -> void:
+	if npc_cast != null:
+		npc_cast.advance_clock(delta)
+	if blend_bridge != null and blend_bridge.loaded and player != null and is_instance_valid(player):
+		var want := "idle"
+		if "bail_t" in player and float(player.bail_t) > 0.0:
+			want = "bail_fall" if float(player.bail_t) > 0.7 else "getup_recover"
+		elif "_airborne" in player and bool(player._airborne):
+			want = "air_grab"
+		elif "speed" in player and float(player.speed) > 1.2:
+			want = "cruise"
+		blend_bridge.request_state(want)
+		last_blend_pose = blend_bridge.advance(delta)
+
 func _process(_d: float) -> void:
 	if not player or not is_instance_valid(player) or hud == null:
 		return
@@ -703,6 +746,8 @@ func _process(_d: float) -> void:
 		lines += "\n" + " + ".join(player.combo_names) + "  x%d  (%d)" % [maxi(player.combo_names.size(), 1), cur_combo]
 	elif player.trick_timer > 0.0:
 		lines += "\n" + player.trick_text
+	if npc_cast != null and npc_cast.last_bark != "":
+		lines += "\n" + npc_cast.last_bark
 	hud.text = lines
 	# ollie charge feedback
 	var ch_on: bool = ("_charging" in player) and bool(player._charging)

@@ -532,6 +532,32 @@ func _run() -> void:
 	var e_dusk: float = float((park._flood_spots[0] as SpotLight3D).light_energy)
 	ok(e_morn == 0.0 and e_gold > 0.0 and e_dusk > 15.0, "day-cycle floodlights: morning %.1f -> golden %.1f -> dusk %.1f" % [e_morn, e_gold, e_dusk])
 
+	# ---- 11. Dec 17 Studio Handoffs: Skatepark ML Policy A/B, Blend Bridge (10 states / 32 transitions), 8-Skater NPC Cast ----
+	ok(park.coastal_env != null and park.coastal_env.props_loaded >= 10 and park.coastal_env.foliage_instances >= 50, "coastal env: %d props & %d instanced foliage" % [park.coastal_env.props_loaded if park.coastal_env else 0, park.coastal_env.foliage_instances if park.coastal_env else 0])
+	var ml_sk_out: Dictionary = park.ml_bend_preview(6.0, 0.25)
+	var ab_swapped: bool = park.set_ml_policy("baseline")
+	var ml_base_out: Dictionary = park.ml_bend_preview(6.0, 0.25)
+	park.set_ml_policy("skatepark")
+	ok(park.ml_policy_mode == "skatepark" and ab_swapped and ml_sk_out.has("board_carve_roll") and ml_base_out.has("board_carve_roll"), "MLPathBender A/B: skatepark & baseline policies load and switch cleanly")
+	var bb := SkateparkBlendBridge.new()
+	var bb_ok: bool = bb.load_table("res://data/skatepark/skatepark_mocap_blends.json")
+	var tr_ok: bool = bb.request_state("push") and bb.request_state("cruise") and bb.request_state("ollie_pop")
+	var pose20: Dictionary = bb.advance(0.05)
+	ok(bb_ok and bb.states.size() == 10 and bb.transitions.size() == 32 and tr_ok and pose20.size() == 20, "SkateparkBlendBridge: %d states / %d transitions / %d DOFs" % [bb.states.size(), bb.transitions.size(), pose20.size()])
+	var dir: SkateparkNpcDirector = park.npc_cast.director if park.npc_cast != null else null
+	var cast_ok: bool = dir != null and dir.cast_order.size() == 8
+	park.set_day_phase("morning")
+	var n_morn: int = dir.present_npcs().size() if dir != null else 0
+	park.set_day_phase("golden")
+	var n_gold: int = dir.present_npcs().size() if dir != null else 0
+	park.set_day_phase("dusk")
+	var n_dusk: int = dir.present_npcs().size() if dir != null else 0
+	var r_pre: int = park.npc_cast.reaction_count if park.npc_cast != null else 0
+	if dir != null:
+		dir.on_trick_landed("kickflip", 3, 0.8, 0.9, "bowl_lip", 999.0)
+	var r_post: int = park.npc_cast.reaction_count if park.npc_cast != null else 0
+	ok(cast_ok and n_morn > 0 and n_gold > 0 and n_dusk > 0 and r_post > r_pre, "SkateparkNpcDirector: 8-skater cast (present %d/%d/%d, reactions +%d)" % [n_morn, n_gold, n_dusk, r_post - r_pre])
+
 	var h := ""
 	var parts: Array = []
 	for e in events:
