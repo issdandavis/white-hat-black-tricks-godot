@@ -1482,6 +1482,7 @@ func _powerslide_ground(delta: float, inp: Vector2) -> void:
 func _update_wheel_contact(delta: float, airborne: bool) -> void:
 	if not is_inside_tree() or board == null or board_state != "ride":
 		return
+	var bt := board.global_transform
 	var frame := Transform3D(bt.basis, global_position)
 	husky_skate.probe_wheels(get_world_3d().direct_space_state, frame, [get_rid()], delta, airborne)
 	husky_skate.advance_wheel_spins(delta, speed, airborne)
@@ -1503,6 +1504,7 @@ func _wheel_rays() -> void:
 			wheels.append({"id": id, "grounded": false, "pos": null, "n": null})
 		return
 	var space := get_world_3d().direct_space_state
+	var bt := board.global_transform
 	for id in WHEELS:
 		var c: Vector3 = bt * (WHEELS[id] as Vector3)
 		var q := PhysicsRayQueryParameters3D.create(c + Vector3(0, 0.3, 0), c + Vector3(0, -0.45, 0), 1)
