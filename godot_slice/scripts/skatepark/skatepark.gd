@@ -54,6 +54,7 @@ var ml_bender: MLPathBender
 var motion_bank: MotionPackBank
 var cedar_nodes: Array = []
 var best_combo: int = 0
+var coastal_env: SkateparkCoastalEnv
 
 func setup(m: Node) -> void:
 	main = m
@@ -64,13 +65,20 @@ func build(r: RouteNet, pl) -> void:
 	route = r
 	player = pl
 	_init_ml_and_mocap()
+	coastal_env = SkateparkCoastalEnv.new()
+	coastal_env.name = "SkateparkCoastalEnv"
+	add_child(coastal_env)
+	coastal_env.build()
+	_world_env = coastal_env.world_env
+	_sky_mat = coastal_env.sky_mat
+	_env = coastal_env.world_env.environment
+	_sun = coastal_env.sun_light
 	_ground()
 	_fence()
 	_features()
 	_cedar_features()
 	_rails()
 	_lips()
-	_setup_atmosphere()
 	_lights()
 	_hud()
 	set_day_phase(_initial_phase())
@@ -139,7 +147,10 @@ func _box(size: Vector3, pos: Vector3, c: Color, meta := "", rough := 0.88, meta
 	var bm := BoxMesh.new()
 	bm.size = size
 	mi.mesh = bm
-	mi.material_override = mat(c, rough, metal)
+	if coastal_env != null and coastal_env.mat_concrete != null and meta != "fence" and rough >= 0.78 and metal == 0.0:
+		mi.material_override = coastal_env.mat_concrete
+	else:
+		mi.material_override = mat(c, rough, metal)
 	sb.add_child(mi)
 	return sb
 
@@ -264,7 +275,7 @@ func _bowl() -> void:
 	var sb := _body(Vector3.ZERO, Color(0.45, 0.43, 0.40))
 	var mi := MeshInstance3D.new()
 	mi.mesh = mesh
-	mi.material_override = mat(Color(0.45, 0.43, 0.40), 0.80)
+	mi.material_override = coastal_env.mat_concrete if (coastal_env != null and coastal_env.mat_concrete != null) else mat(Color(0.45, 0.43, 0.40), 0.80)
 	sb.add_child(mi)
 	var cs := CollisionShape3D.new()
 	var shp := mesh.create_trimesh_shape()
@@ -377,10 +388,14 @@ func _cedar_features() -> void:
 		wmi.transform = Transform3D(Basis(Vector3.UP, -PI * 0.5), Vector3(ramp_pos.x, 0.085, ramp_pos.z + 0.625))
 		add_child(wmi)
 		wmi.create_trimesh_collision()
-	# 4. Entrance cedar bench + Harbor skateboard display prop
-	_box(Vector3(2.2, 0.45, 0.55), Vector3(-18.5, 0.225, 16.8), Color(0.52, 0.35, 0.22), "", 0.82)
-	_place_glb("res://assets/skatepark/harbor_skateboard.glb", "HarborBoardShowcase",
-		Transform3D(Basis(Vector3.RIGHT, deg_to_rad(68.0)) * Basis(Vector3.UP, deg_to_rad(25.0)), Vector3(-17.8, 0.46, 16.35)), false)
+	# Register coastal showcase props (kiosk, resting board) in cedar_nodes alongside the 3 curved cedar-log GLBs
+	if coastal_env != null:
+		var hp := coastal_env.get_node_or_null("HarborEndProps")
+		if hp != null:
+			for nm in ["HarborEndSignKiosk", "RestingSkateboard"]:
+				var n := hp.get_node_or_null(nm)
+				if n != null:
+					cedar_nodes.append(n)
 
 func _place_glb(path: String, nm: String, xf: Transform3D, with_collision: bool) -> Node3D:
 	if not ResourceLoader.exists(path):
@@ -460,7 +475,7 @@ func _lips() -> void:
 	defs.append([Vector3(bx.end.x, 0, bx.position.y + sm), Vector3(bx.end.x, 0, bx.end.y - sm), Vector3(-1, 0, 0)])
 	defs.append([Vector3(bx.position.x + sm, 0, bx.position.y), Vector3(bx.end.x - sm, 0, bx.position.y), Vector3(0, 0, 1)])
 	defs.append([Vector3(bx.position.x + sm, 0, bx.end.y), Vector3(bx.end.x - sm, 0, bx.end.y), Vector3(0, 0, -1)])
-	var coping_m := mat(Color(0.80, 0.82, 0.86), 0.25, 0.85)
+	var coping_m: StandardMaterial3D = coastal_env.mat_steel if (coastal_env != null and coastal_env.mat_steel != null) else mat(Color(0.80, 0.82, 0.86), 0.25, 0.85)
 	for d in defs:
 		lips_local.append({"a": d[0], "b": d[1], "down": d[2]})
 		var len: float = d[0].distance_to(d[1])
@@ -573,63 +588,23 @@ func _lights() -> void:
 		add_child(fl)
 		_flood_fills.append(fl)
 
-## Switch skatepark atmosphere & floodlights: "morning", "golden", or "dusk".
+## Switch skatepark atmosphere, coastal lamps & floodlights: "morning", "golden", or "dusk".
 func set_day_phase(phase: String) -> void:
 	if not DAY_PHASES.has(phase):
 		phase = "morning"
 	day_phase = phase
-	if _sky_mat == null or _sun == null or _env == null:
-		return
+	if coastal_env != null:
+		coastal_env.apply_phase(phase)
 	var spot_e := 0.0
 	var fill_e := 0.0
 	var lens_e := 0.0
-	if phase == "morning":
-		_sky_mat.sky_top_color = Color(0.26, 0.52, 0.82)
-		_sky_mat.sky_horizon_color = Color(0.76, 0.86, 0.94)
-		_sky_mat.ground_bottom_color = Color(0.22, 0.25, 0.28)
-		_sky_mat.ground_horizon_color = Color(0.62, 0.70, 0.76)
-		_sky_mat.sun_angle_max = 28.0
-		_sun.rotation_degrees = Vector3(-38.0, 35.0, 0.0)
-		_sun.light_color = Color(1.0, 0.96, 0.88)
-		_sun.light_energy = 1.05
-		_env.ambient_light_energy = 0.45
-		_env.fog_light_color = Color(0.74, 0.84, 0.92)
-		_env.fog_density = 0.0025
-		_env.tonemap_exposure = 0.92
-		spot_e = 0.0
-		fill_e = 0.0
-		lens_e = 0.0
-	elif phase == "golden":
-		_sky_mat.sky_top_color = Color(0.16, 0.28, 0.52)
-		_sky_mat.sky_horizon_color = Color(0.96, 0.56, 0.28)
-		_sky_mat.ground_bottom_color = Color(0.18, 0.14, 0.13)
-		_sky_mat.ground_horizon_color = Color(0.68, 0.42, 0.26)
-		_sky_mat.sun_angle_max = 36.0
-		_sun.rotation_degrees = Vector3(-14.0, -58.0, 0.0)
-		_sun.light_color = Color(1.0, 0.68, 0.34)
-		_sun.light_energy = 1.65
-		_env.ambient_light_energy = 0.48
-		_env.fog_light_color = Color(0.92, 0.58, 0.34)
-		_env.fog_density = 0.0055
-		_env.tonemap_exposure = 1.08
+	if phase == "golden":
 		spot_e = 3.5
 		fill_e = 0.65
 		lens_e = 1.8
-	else: # dusk / floodlights on
-		_sky_mat.sky_top_color = Color(0.04, 0.07, 0.16)
-		_sky_mat.sky_horizon_color = Color(0.30, 0.17, 0.28)
-		_sky_mat.ground_bottom_color = Color(0.04, 0.05, 0.08)
-		_sky_mat.ground_horizon_color = Color(0.16, 0.11, 0.18)
-		_sky_mat.sun_angle_max = 18.0
-		_sun.rotation_degrees = Vector3(-28.0, 125.0, 0.0)
-		_sun.light_color = Color(0.46, 0.58, 0.88)
-		_sun.light_energy = 0.26
-		_env.ambient_light_energy = 0.24
-		_env.fog_light_color = Color(0.16, 0.14, 0.24)
-		_env.fog_density = 0.0065
-		_env.tonemap_exposure = 1.18
-		spot_e = 24.0
-		fill_e = 3.2
+	elif phase == "dusk":
+		spot_e = 20.0
+		fill_e = 2.6
 		lens_e = 6.5
 	for sp in _flood_spots:
 		(sp as SpotLight3D).light_energy = spot_e
