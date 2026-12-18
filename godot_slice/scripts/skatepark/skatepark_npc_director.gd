@@ -38,6 +38,14 @@ var event_index: int = 0
 var crowd_hype: float = 0.35
 var combo_count: int = 0
 var last_land_t: float = -1.0   # -1 means "none"
+var _bark_history: Dictionary = {}
+var _last_bark_text: String = ""
+var _last_ambient_t: float = -1e9
+var _ambient_counter: int = 0
+var memory: Dictionary = {
+	"tricks_landed": 0, "bails_total": 0, "clean_streak": 0,
+	"bail_streak": 0, "best_combo": 0, "last_bail_t": -1.0, "zone_lands": {},
+}
 var npcs: Dictionary = {}      # npc_id -> state dict
 var cast_order: Array = []     # npc ids in roster order
 var last_error: String = ""
@@ -57,6 +65,14 @@ func setup(p_seed: int = 1, start_phase: String = "morning", p_config_path: Stri
 	event_index = 0
 	combo_count = 0
 	last_land_t = -1.0
+	_bark_history.clear()
+	_last_bark_text = ""
+	_last_ambient_t = -1e9
+	_ambient_counter = 0
+	memory = {
+		"tricks_landed": 0, "bails_total": 0, "clean_streak": 0,
+		"bail_streak": 0, "best_combo": 0, "last_bail_t": -1.0, "zone_lands": {},
+	}
 	crowd_hype = float(cfg["phase_info"][phase]["base_energy"])
 	npcs.clear()
 	cast_order.clear()
@@ -212,13 +228,82 @@ func _set_cooldown(nid: String, channel: String) -> void:
 	npcs[nid]["cooldowns"][channel] = time_s + float(cfg["tuning"]["cooldown_s"][channel])
 
 func _bark(nid: String, key: String, trick: String = "", zone: String = "") -> String:
-	_stream(nid, "bark:" + key)
-	var text: String = _choice(cfg["barks"][key])
+	var pool: Array = cfg["barks"][key]
+	if pool.is_empty():
+		return ""
+	var tuning: Dictionary = cfg["tuning"]
+	var window: int = mini(pool.size() - 1, int(tuning.get("bark_recency_window", 6)))
+	if not _bark_history.has(key):
+		_bark_history[key] = []
+	var hist: Array = _bark_history[key]
+	var recent := {}
+	if window > 0:
+		var start_i: int = maxi(0, hist.size() - window)
+		for i in range(start_i, hist.size()):
+			recent[int(hist[i])] = true
+	var candidates := []
+	for i in range(pool.size()):
+		if not recent.has(i):
+			candidates.append(i)
+	if candidates.is_empty():
+		for i in range(pool.size()):
+			candidates.append(i)
 	var first_name: String = String(_cast(nid)["name"]).split(" ")[0]
 	var zone_label := "spot"
 	if zone != "":
 		zone_label = String(cfg["zones"][zone]["label"]).to_lower()
-	return text.replace("{trick}", trick if trick != "" else "trick").replace("{name}", first_name).replace("{zone}", zone_label)
+	var tk := trick if trick != "" else "trick"
+	if _last_bark_text != "" and candidates.size() > 1:
+		var non_dup := []
+		for i in candidates:
+			var cand_txt: String = String(pool[int(i)]).replace("{trick}", tk).replace("{name}", first_name).replace("{zone}", zone_label)
+			if cand_txt != _last_bark_text:
+				non_dup.append(i)
+		if not non_dup.is_empty():
+			candidates = non_dup
+	_stream(nid, "bark:" + key)
+	var idx: int = int(_choice(candidates))
+	hist.append(idx)
+	var max_h: int = maxi(pool.size(), 8)
+	while hist.size() > max_h:
+		hist.pop_front()
+	var rendered: String = String(pool[idx]).replace("{trick}", tk).replace("{name}", first_name).replace("{zone}", zone_label)
+	if rendered != "":
+		_last_bark_text = rendered
+	return rendered
+
+func session_reputation() -> Dictionary:
+	var zl: Dictionary = memory["zone_lands"]
+	var sig_zone = null
+	var best_count: int = 0
+	var zkeys := zl.keys()
+	zkeys.sort()
+	for z in zkeys:
+		var cnt: int = int(zl[z])
+		if cnt >= 2 and cnt > best_count:
+			best_count = cnt
+			sig_zone = String(z)
+	var last_bt: float = float(memory["last_bail_t"])
+	var comeback_win: float = float(cfg["tuning"].get("comeback_window_s", 35.0))
+	var comeback: bool = last_bt >= 0.0 and int(memory["clean_streak"]) == 1 and (time_s - last_bt) <= comeback_win
+	var tier := "new_face"
+	if comeback:
+		tier = "comeback_kid"
+	elif int(memory["best_combo"]) >= 5 or int(memory["clean_streak"]) >= 4:
+		tier = "local_legend"
+	elif int(memory["bail_streak"]) >= 2:
+		tier = "rough_session"
+	elif int(memory["clean_streak"]) >= 2 or int(memory["tricks_landed"]) >= 3:
+		tier = "dialed_in"
+	return {
+		"tier": tier,
+		"tricks_landed": int(memory["tricks_landed"]),
+		"bails_total": int(memory["bails_total"]),
+		"clean_streak": int(memory["clean_streak"]),
+		"bail_streak": int(memory["bail_streak"]),
+		"best_combo": int(memory["best_combo"]),
+		"signature_zone": sig_zone,
+	}
 
 func _payload(nid: String, target_zone: String, facing: String, rtype: String, intensity: float,
 		bark_key: String, clip_slot: String, emotion: String, duration: float,
@@ -355,7 +440,7 @@ func handle_event(event: Dictionary) -> Dictionary:
 			reactions = r4[0]
 			meta = r4[1]
 	var out := {"kind": "skate_event", "t": _r3(time_s), "event_index": event_index, "phase": phase,
-		"event": ev, "reactions": reactions, "crowd": crowd()}
+		"event": ev, "reactions": reactions, "reputation": session_reputation(), "crowd": crowd()}
 	for k in meta:
 		out[k] = meta[k]
 	return _emit(out)
@@ -409,6 +494,14 @@ func _trick(ev: Dictionary) -> Array:
 			combo_count = 1
 	last_land_t = time_s
 	var combo := combo_count
+	memory["tricks_landed"] = int(memory["tricks_landed"]) + 1
+	memory["clean_streak"] = int(memory["clean_streak"]) + 1
+	memory["bail_streak"] = 0
+	memory["best_combo"] = maxi(int(memory["best_combo"]), combo)
+	var zl: Dictionary = memory["zone_lands"]
+	zl[zone] = int(zl.get(zone, 0)) + 1
+	var rep := session_reputation()
+	var rep_bark_used := false
 	var air := float(ev["air_height"])
 	var clean := float(ev["cleanliness"])
 	var quality := 0.25 + 0.35 * clean + 0.25 * _clamp01(air / 2.0) + 0.15 * _clamp01(float(combo - 1) / 4.0)
@@ -428,6 +521,16 @@ func _trick(ev: Dictionary) -> Array:
 			p = _payload(nid, zone, ev["player_id"], "film_clip", maxf(intensity, 0.6), "film", "film", "focused", 3.0, trick)
 		elif intensity >= 0.7:
 			var key := "cheer_big" if big else "cheer"
+			if not rep_bark_used:
+				if String(rep["tier"]) == "comeback_kid":
+					key = "rep_comeback"
+					rep_bark_used = true
+				elif String(rep["tier"]) == "local_legend" and int(memory["clean_streak"]) >= 4:
+					key = "rep_legend"
+					rep_bark_used = true
+				elif rep["signature_zone"] != null and String(rep["signature_zone"]) == zone and int(zl.get(zone, 0)) >= 3:
+					key = "rep_signature_zone"
+					rep_bark_used = true
 			var slot := "hype_big"
 			if big:
 				slot = "hype_dance" if combo >= 5 else "hype_call"
@@ -502,6 +605,10 @@ func _bail(ev: Dictionary) -> Array:
 	var tuning: Dictionary = cfg["tuning"]
 	combo_count = 0
 	last_land_t = -1.0
+	memory["bails_total"] = int(memory["bails_total"]) + 1
+	memory["bail_streak"] = int(memory["bail_streak"]) + 1
+	memory["clean_streak"] = 0
+	memory["last_bail_t"] = time_s
 	var reactions := []
 	var throttled := []
 	var visible := _visible_present(zone)
@@ -581,7 +688,8 @@ func _bail(ev: Dictionary) -> Array:
 				return sa > sb
 			return a < b)
 		var enc: String = enc_pool[0]
-		reactions.append(_payload(enc, zone, ev["player_id"], "encourage", 0.55 if hard else 0.4, "encourage", "encourage", "supportive", 2.0))
+		var enc_bkey := "rep_rough_session" if int(memory["bail_streak"]) >= 2 else "encourage"
+		reactions.append(_payload(enc, zone, ev["player_id"], "encourage", 0.55 if hard else 0.4, enc_bkey, "encourage", "supportive", 2.2))
 	for nid in pool:
 		_set_cooldown(nid, "bail")
 	crowd_hype = clampf(crowd_hype - (0.15 if hard else 0.05), 0.1, 1.0)
@@ -620,6 +728,52 @@ func _pass_by(ev: Dictionary) -> Array:
 		_set_cooldown(nid, "pass")
 	return [reactions, {"throttled": throttled}]
 
+func tick_ambient(t: float) -> Dictionary:
+	if not _advance_time(t):
+		return {}
+	var interval: float = float(cfg["tuning"].get("ambient_interval_s", 14.0))
+	if _last_ambient_t > -1e8 and (time_s - _last_ambient_t) < interval:
+		return {"kind": "ambient", "t": _r3(time_s), "phase": phase, "reactions": [],
+			"reputation": session_reputation(), "crowd": crowd()}
+	var present := []
+	for nid in present_npcs():
+		if String(npcs[nid]["busy_kind"]) == "":
+			present.append(nid)
+	if present.is_empty():
+		return {"kind": "ambient", "t": _r3(time_s), "phase": phase, "reactions": [],
+			"reputation": session_reputation(), "crowd": crowd()}
+	_last_ambient_t = time_s
+	_ambient_counter += 1
+	event_index += 1
+	var reactions := []
+	var pairs := []
+	for i in range(present.size()):
+		var a: String = present[i]
+		var za: String = npcs[a]["zone"]
+		for j in range(i + 1, present.size()):
+			var b: String = present[j]
+			var zb: String = npcs[b]["zone"]
+			if zone_visible(za, zb):
+				pairs.append([a, b])
+	if not pairs.is_empty() and (_ambient_counter % 2 == 1):
+		_stream(present[0], "ambient_pair")
+		var pair: Array = _choice(pairs)
+		var speaker: String = pair[0]
+		var listener: String = pair[1]
+		var sz: String = npcs[speaker]["zone"]
+		var lz: String = npcs[listener]["zone"]
+		reactions.append(_payload(speaker, sz, listener, "ambient_banter", 0.35, "ambient_peer", "idle_chatting", "relaxed", 3.0))
+		reactions.append(_payload(listener, lz, speaker, "ambient_nod", 0.25, "nod", "nod", "relaxed", 1.8))
+	else:
+		_stream(present[0], "ambient_phase")
+		var speaker: String = _choice(present)
+		var sz: String = npcs[speaker]["zone"]
+		var pkey := "ambient_" + phase
+		var clip_slot := "hype_call" if phase == "golden_hour" else "idle_chatting"
+		reactions.append(_payload(speaker, sz, sz, "ambient_phase_callout", 0.3, pkey, clip_slot, "relaxed", 2.8))
+	return _emit({"kind": "ambient", "t": _r3(time_s), "event_index": event_index, "phase": phase,
+		"reactions": reactions, "reputation": session_reputation(), "crowd": crowd()})
+
 # ------------------------------------------------------------------ save / load
 func to_save_dict() -> Dictionary:
 	var out_npcs := {}
@@ -632,4 +786,5 @@ func to_save_dict() -> Dictionary:
 			"cooldowns": st["cooldowns"].duplicate()}
 	return {"schema_version": cfg["schema_version"], "seed": seed_value, "phase": phase, "time_s": _r3(time_s),
 		"event_index": event_index, "crowd_hype": _r3(crowd_hype), "combo_count": combo_count,
-		"last_land_t": last_land_t if last_land_t >= 0.0 else null, "npcs": out_npcs}
+		"last_land_t": last_land_t if last_land_t >= 0.0 else null,
+		"reputation": session_reputation(), "npcs": out_npcs}

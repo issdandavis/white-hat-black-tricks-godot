@@ -45,6 +45,7 @@ var articulated_npc_count: int = 0
 var capsule_fallback_count: int = 0
 var last_bark: String = ""
 var last_bark_t: float = 0.0
+var last_ambient_reactions: Array = []
 var reaction_count: int = 0
 var _sim_t: float = 0.0
 
@@ -80,6 +81,23 @@ func advance_clock(dt: float) -> void:
 		last_bark_t = maxf(0.0, last_bark_t - dt)
 		if last_bark_t <= 0.0:
 			last_bark = ""
+	if director != null and director.has_method("tick_ambient"):
+		var amb: Dictionary = director.tick_ambient(_sim_t)
+		var rx: Array = amb.get("reactions", [])
+		if not rx.is_empty():
+			last_ambient_reactions = rx
+			if last_bark_t <= 0.0:
+				var first: Dictionary = rx[0]
+				var bk: String = str(first.get("bark", ""))
+				if bk != "":
+					var who: String = str(first.get("npc_id", "crew")).capitalize()
+					last_bark = '%s: "%s"' % [who, bk]
+					last_bark_t = 3.0
+
+func session_reputation() -> Dictionary:
+	if director != null and director.has_method("session_reputation"):
+		return director.session_reputation()
+	return {}
 
 func zone_for_pos(p: Vector3) -> String:
 	if p.x < -2.0 and p.z < -2.0:

@@ -683,6 +683,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			audio_ctrl.toggle_music()
 		elif event.keycode == KEY_U and player != null and is_instance_valid(player) and player.has_method("toggle_truck_preset"):
 			player.toggle_truck_preset()
+		elif event.keycode == KEY_Y and player != null and is_instance_valid(player) and player.has_method("cycle_trick_mold_preset"):
+			player.cycle_trick_mold_preset()
 
 func _update_phase_label() -> void:
 	if phase_lab == null:
@@ -780,7 +782,8 @@ func _process(_d: float) -> void:
 	if cur_combo > best_combo:
 		best_combo = cur_combo
 	var preset_tag: String = str(player.get_truck_preset()).to_upper() if player.has_method("get_truck_preset") else "STIFF"
-	var lines := "SCORE %d   ·   %.1f m/s   ·   TRUCKS: %s [U]" % [player.score_total, player.speed, preset_tag]
+	var style_tag: String = str(player.get_trick_mold_preset()).to_upper() if player.has_method("get_trick_mold_preset") else "CLEAN"
+	var lines := "SCORE %d   ·   %.1f m/s   ·   TRUCKS: %s [U]   ·   STYLE: %s [Y]" % [player.score_total, player.speed, preset_tag, style_tag]
 	if best_combo > 0:
 		lines += "   ·   BEST %d" % best_combo
 	if not player.combo_names.is_empty():

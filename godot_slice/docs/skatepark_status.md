@@ -84,3 +84,21 @@ Board (Node3D)                        # aligned to surface normal
 - `tools/loop_check.gd -- --loop`: **PASS 71/71** (`LOOP_HASH e3ebedc6a62d512496a9c32718a8a3fe`, 0 errors)
 - **Peyton 6-Pillar Scorecard:** **29.2 / 37.5** (up from `23.0 / 37.5`, **demo-ready bar ≥ 28.0 & no pillar < 3.0 MET** — see `docs/playtest/SKATEPARK_PLAYTEST_REPORT_DEC17.md`).
 - **Fresh Vulkan Forward+ Stills:** `renders/skatepark/day_01_morning.png`, `day_02_golden_hour.png`, `day_03_dusk_lights.png`.
+
+## Moldable Trick Animation System & 23-Bone Hero Rig Integration (Dec 17, 2026)
+
+Wired the live 23-bone `harbor_skater_hero.glb` skeleton onto the skatepark player rig with Codet's v2 ML/NPC drops and a data-driven, runtime-moldable trick animation system:
+
+1. **Data-Driven Moldable Tricks (`scripts/skatepark/moldable_trick_anim.gd` + `data/skatepark/trick_molds.json`):**
+   - Phase-based procedural/layered trick curves (`windup → pop → apex → tweak → catch → land`) for `ollie`, `kickflip`, `heelflip`, `indy_grab`, `manual`, `grind_5050`, `lip_stall`, and `revert`, reloadable at runtime via `player.reload_trick_molds()`.
+   - Live molding parameters: `tweak` (`-1.0..+1.0`), `pop_scale` (`0.5..1.6`), `tempo` (`0.6..1.6`) + dynamic airtime stretch (`apex_hold`), `style_lean` (`-1.0..+1.0`) + mid-air steer body English + landing shock, and independent `bone_masks` (`legs`, `torso`, `arms`, `head`) supporting upper-body overlays (e.g., `indy_grab` over `ollie`/`kickflip` legs).
+   - 4 built-in presets (`clean`, `steezy`, `boned`, `tech`) cyclable live with `Y` (`trick_mold_preset`) or `player.set_trick_mold_preset()` / `player.set_trick_mold_param()`, displayed in HUD as `STYLE: CLEAN|STEEZY|BONED|TECH [Y]`.
+2. **Live 23-Bone Hero Rig & Codet v2 ML/NPC Drops:**
+   - `player.gd` swaps `harbor_skater_hero.glb` onto `HeroSkaterPivot` when riding in `park_mode` (keeping `PersonModel` intact off-board/in town for zero regressions) and drives its 23-bone `Skeleton3D` via Codet v2 `SkateparkBlendBridge.apply_to_skeleton_with_additive_lean()` + `ml_path_bend_policy_skatepark.json` + `MoldableTrickAnim`.
+   - Wired Codet v2 `SkateparkNpcDirector.tick_ambient()` peer banter and `session_reputation()` into `skatepark_npc_cast.gd`.
+3. **Verification (0 Script Errors):**
+   - `tools/moldable_tricks_check.gd`: **PASS 36/36** (2× deterministic, `MOLDABLE_TRICKS_HASH=7576e605dc7aa01e793f055a769d026e`)
+   - `tools/husky_skate_check.gd`: **PASS 31/31**
+   - `tools/skatepark_check.gd`: **PASS 60/60** (`SKATEPARK_HASH 87c1bb9840aa48c62d8bf1af076407d8`)
+   - `tools/loop_check.gd -- --loop`: **PASS 71/71** (`LOOP_HASH e3ebedc6a62d512496a9c32718a8a3fe`)
+   - **Visual Proof:** `renders/skatepark/moldable_tricks_proof.png`
