@@ -59,6 +59,7 @@ var ml_policy_mode: String = "skatepark"
 var blend_bridge: SkateparkBlendBridge
 var last_blend_pose: Dictionary = {}
 var npc_cast: SkateparkNpcCast
+var audio_ctrl: SkateparkAudio
 
 func setup(m: Node) -> void:
 	main = m
@@ -88,6 +89,10 @@ func build(r: RouteNet, pl) -> void:
 	npc_cast.name = "SkateparkNpcCast"
 	add_child(npc_cast)
 	npc_cast.setup(7, _initial_phase())
+	audio_ctrl = SkateparkAudio.new()
+	audio_ctrl.name = "SkateparkAudio"
+	add_child(audio_ctrl)
+	audio_ctrl.setup()
 	_hud()
 	set_day_phase(_initial_phase())
 	if player and player.has_method("set_park_mode"):
@@ -124,6 +129,9 @@ func set_ml_policy(mode: String) -> bool:
 func _on_player_park_event(ev: Dictionary) -> void:
 	if npc_cast != null and player != null and is_instance_valid(player):
 		npc_cast.on_player_event(ev, player.global_position - global_position)
+	if audio_ctrl != null and player != null and is_instance_valid(player):
+		var cc: int = maxi(player.combo_names.size(), 1) if "combo_names" in player else 1
+		audio_ctrl.on_park_event(ev, cc)
 
 ## Evaluates the 60 Hz MLPathBender policy for a given speed (m/s) and path curvature (1/m).
 func ml_bend_preview(spd: float, curvature: float) -> Dictionary:
@@ -624,6 +632,8 @@ func set_day_phase(phase: String) -> void:
 		coastal_env.apply_phase(phase)
 	if npc_cast != null:
 		npc_cast.set_park_phase(phase)
+	if audio_ctrl != null:
+		audio_ctrl.set_day_phase(phase)
 	var spot_e := 0.0
 	var fill_e := 0.0
 	var lens_e := 0.0
@@ -648,8 +658,11 @@ func cycle_day_phase() -> void:
 	set_day_phase(DAY_PHASES[(idx + 1) % DAY_PHASES.size()])
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_L:
-		cycle_day_phase()
+	if event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_L:
+			cycle_day_phase()
+		elif event.keycode == KEY_M and audio_ctrl != null:
+			audio_ctrl.toggle_music()
 
 func _update_phase_label() -> void:
 	if phase_lab == null:
@@ -722,6 +735,11 @@ func _hud() -> void:
 func _physics_process(delta: float) -> void:
 	if npc_cast != null:
 		npc_cast.advance_clock(delta)
+	if audio_ctrl != null and player != null and is_instance_valid(player):
+		var spd_a: float = float(player.speed) if "speed" in player else 0.0
+		var air_a: bool = bool(player._airborne) if "_airborne" in player else false
+		var gr_a: bool = (not player.grind.is_empty()) if "grind" in player else false
+		audio_ctrl.update_motion(spd_a, not air_a, gr_a)
 	if blend_bridge != null and blend_bridge.loaded and player != null and is_instance_valid(player):
 		var want := "idle"
 		if "bail_t" in player and float(player.bail_t) > 0.0:

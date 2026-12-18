@@ -558,6 +558,8 @@ func _run() -> void:
 	var r_post: int = park.npc_cast.reaction_count if park.npc_cast != null else 0
 	ok(cast_ok and n_morn > 0 and n_gold > 0 and n_dusk > 0 and r_post > r_pre, "SkateparkNpcDirector: 8-skater cast (present %d/%d/%d, reactions +%d)" % [n_morn, n_gold, n_dusk, r_post - r_pre])
 
+	ok(park.audio_ctrl != null and park.audio_ctrl.loaded_count == 31, "SkateparkAudio: %d/31 Ogg Vorbis streams loaded (headless-safe)" % [park.audio_ctrl.loaded_count if park.audio_ctrl != null else 0])
+
 	var h := ""
 	var parts: Array = []
 	for e in events:

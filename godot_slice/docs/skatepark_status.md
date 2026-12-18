@@ -1,23 +1,20 @@
-# Skatepark status: "A Day at the Skatepark" vertical slice
+# Cafe Row / Harbor End Skatepark — Status (Dec 17, 2026)
 
-Thu Dec 17, 2026 · Gamer Grok · Playable skatepark vertical slice (morning -> golden hour -> dusk with floodlights), Graphy 2 curved cedar-log & ML skate kit, and Codet 9-pack / 146-clip mocap bank. Backup: `/workspace/backups/godot_slice_pre_dec17_sprint.tar.gz`.
+"A Day at the Skatepark" vertical slice is integrated in godot_slice/ with all studio handoffs wired and verified:
 
-## What's built & integrated
-- **Cafe Row Skatepark (`scripts/skatepark/skatepark.gd`, `scenes/skatepark/skatepark.tscn`):**
-  - Full playable park on the Interiors system (Front St at x=40, `keep_board = true`, exit gate at south end): bowl with turquoise pool-tile rim, quarter pipe, half-pipe, funbox, kicker, manual pad, stair set + down rail, 12 m flat rail, 7 brushed-steel coping edges, entrance arch, and concrete plaza joints.
-  - **Day-cycle lighting & floodlights:** `morning` (crisp sky & warm-white sun, floodlights off) -> `golden` (low amber sun, long shadows, floodlights warming up) -> `dusk` (deep twilight sky + 6 perimeter steel floodlight towers casting warm sodium-gold `SpotLight3D` + bounce pools, zero real-time GI). Press `L` in the park to cycle phases or call `set_day_phase("morning" | "golden" | "dusk")`.
-  - **Game feel & HUD polish:** Lower, clearer bowl camera framing (`scripts/player.gd`), subtle grind FOV punch, upgraded HUD with Time-of-Day badge, score/speed/best combo, Ollie Charge bar, and centered Grind/Manual/Lip balance meter.
-- **Graphy 2 Curved Cedar-Log & ML Skate Kit:**
-  - `assets/skatepark/curved_log_wall.glb` (NW & NE banked cedar-log walls with trimesh collision), `curved_log_ramp.glb` (west cedar-log roller ramp + timber approach wedge), `curved_log_layout.json`, `harbor_skateboard.glb` (entrance cedar bench display), and `harbor_skater_hero.glb`.
-  - `scripts/skatepark/ml_path_bender.gd` (`MLPathBender`) + `data/ml_path_bend_policy.json` loaded live at startup for 60 Hz residual pose inference.
-- **Codet 9-Pack / 146-Clip Mocap Bank:**
-  - `data/motion_packs/` (`manifest.json` + 9 packs: `locomotion`, `combat_ufc`, `tactical_fps`, `vr_interact`, `recovery_getup`, `parkour_agility`, `stealth_crouch`, `campus_social`, `universal_game_anims`, 146 clips total, 20 DOFs).
-  - `scripts/anim/motion_pack_bank.gd` (`MotionPackBank`) runtime manifest & lazy pack loader with interpolated 20-DOF pose sampling.
-- **Licenses:** All new assets and datasets (Graphy 2 original kit; CMU, The 100STYLE Dataset - Ian Mason CC BY 4.0, Quaternius UAL 1+2 CC0) logged in `CREDITS.txt` and `docs/art_assets_and_licenses.md`.
+## Integrated Systems
+1. **Harbor End Coastal Environment & Lighting (Graphy 2):**
+   - Weathered concrete, asphalt, cedar, and steel PBR materials applied to the park slab, bowl, ramps, and coping while preserving all tested collision/physics contracts (rails_local, lips_local, HALF_X=24, Z_N=-20, Z_S=18.5, SPAWN=(0, 0.1, 15.5)).
+   - Harbor End Welcome Sign & Community Flyer Kiosk (with dusk canopy lantern), 3 cedar benches, resting skateboard, 6 mixed-temperature coastal streetlamps (warm amber-sodium + warm-white), timber seawall, 60 GPU-instanced PNW foliage assets (MultiMeshInstance3D), animated Strait of Juan de Fuca water (coastal_water.gdshader), Wooded Headland, and snow-capped Olympic Mountain ridge.
+   - SkateparkTimeController (AgX tonemapping, Forward+ SSIL/SSR, warm pale-gold moon) wired to set_day_phase('morning' | 'golden' | 'dusk') and L key alongside the 6 perimeter floodlight towers.
+   - Refreshed banked-wall carve-lean helper (carve_lean_pose.gd, terrain_foot_ik.gd, manual AnimationPlayer callback mode).
+2. **ML Skate Policy, Blend Bridge & 8-Skater NPC Cast (Codet):**
+   - ml_path_bend_policy_skatepark.json loaded as default in MLPathBender with live A/B switching (set_ml_policy('skatepark' | 'baseline')).
+   - 10-state / 32-transition SkateparkBlendBridge (20 DOFs) driven in _physics_process.
+   - 8-skater deterministic SkateparkNpcDirector + SkateparkNpcCast (seed 7) synced to day phase (morning -> golden_hour -> dusk) and player.park_event (trick landings, combo milestones, bails), with harbor_skater_hero.glb on Marisol and HUD reaction barks.
+3. **31-Clip Skatepark Audio Pack (MELON DIABLO):**
+   - All 31 Ogg Vorbis streams in assets/audio/skatepark/ wired via headless-safe SkateparkAudio (scripts/skatepark/skatepark_audio.gd): speed-scaled concrete/wood wheel roll loops, metal/stone grind loops, push/pop/land/bail/grind-lock one-shots, 6 combo chimes, equal-power morning/golden/dusk coastal ambience crossfade, and 32-bar music loop (M key to mute/unmute).
 
-## Verification (Dec 17, 2026)
-- `tools/skatepark_check.gd`: **55/55 PASS** (2x identical hash `96af74a96115478c37be13707b220283`)
-- `tools/skatepark_door_check.gd`: **7/7 PASS**
-- `tools/gadgets_check.gd`: **43/43 PASS**
-- `tools/loop_check.gd -- --loop` (solo): **71/71 PASS** (`LOOP_HASH e3ebedc6a62d512496a9c32718a8a3fe`)
-- Vulkan stills: `renders/skatepark/day_01_morning.png`, `day_02_golden_hour.png`, `day_03_dusk_lights.png` (plus JPEGs in `/workspace/loop_share/`).
+## Known Notes
+- harbor_skater_hero.glb has a minor pale hip-seam sliver under extreme banked-wall carve lean (Graphy 2 weight-paint note).
+- Audio pack awaits Issac's live ear check (verified offline via LUFS/true-peak/seam QA and Godot stream loading).
