@@ -368,9 +368,12 @@ func _update_cam(delta: float) -> void:
 			fov += 2.0
 			tilt_t = 0.16
 		if global_position.y < -0.5:
-			h += 0.45
-			L += 0.3
-			tilt_t = maxf(tilt_t, 0.1)
+			# Dec 17: slightly lower, clearer bowl framing so the coping lip stays legible while carving
+			h += 0.36
+			L += 0.25
+			tilt_t = maxf(tilt_t, 0.07)
+		if not grinding.is_empty():
+			fov += 1.5
 		if _cam_idle > 0.25 and not frozen and (speed > 0.8 or not lip.is_empty()):
 			yaw = lerp_angle(yaw, heading + PI, 2.5 * delta)
 	_cam_tilt = lerpf(_cam_tilt, tilt_t, 1.0 - exp(-5.0 * delta))

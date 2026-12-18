@@ -211,3 +211,7 @@ All CC0 (https://polyhaven.com/license, https://docs.ambientcg.com/license/). Al
 | Quarter pipe, half-pipe, bowl, kicker, funbox, stair set, fence, rails (greybox) | Gamer Grok, procedural meshes + trimesh collision built in code | original (project) | scripts/skatepark/skatepark.gd | no imported meshes/textures; flat colours only |
 | Bail ragdoll-lite tumble, board tilt, flip roll | Gamer Grok, procedural (transform animation in player.gd) | original (project) | scripts/player.gd (_bail_tick, _park_visuals) | no baked clips, no Mixamo |
 | Skatepark HUD (score, combo, balance bar) | Gamer Grok, Godot Label / ColorRect | original (project) | scripts/skatepark/skatepark.gd | default Godot font |
+
+- **Curved Cedar-Log & ML Skate Kit** (`assets/skatepark/*.glb`, `data/ml_path_bend_policy.json`, `scripts/skatepark/ml_path_bender.gd`): Graphy 2, Dec 17, 2026. 100% original Blender 5.3 meshes, procedural PBR textures, and ML policy weights.
+- **9-Pack / 146-Clip Mocap Bank** (`data/motion_packs/*.json`, `scripts/anim/motion_pack_bank.gd`): Codet, Dec 17, 2026. Sources: CMU Graphics Lab Motion Capture Database (free, credit requested), **The 100STYLE Dataset - Ian Mason** (CC BY 4.0, attribution logged in `CREDITS.txt`), and Quaternius Universal Animation Library 1 & 2 (CC0 1.0).
+- **Skatepark Day-Cycle Lighting & Floodlights** (`scripts/skatepark/skatepark.gd`): Gamer Grok, Dec 17, 2026. Original procedural sky/floodlight towers and PBR materials.

@@ -29,3 +29,10 @@ Ambient traffic (scripts/traffic/*, data/traffic_lanes.json) - Gamer Grok, Dec 1
 
 Cafe Row Skatepark (scripts/skatepark/skatepark.gd, scenes/skatepark/skatepark.tscn) and the skatepark physics/bail code in scripts/player.gd - Gamer Grok, Dec 12, 2026. Original and procedural: ramps, bowl, rails and fence are primitives and generated meshes built in code, the rider tumble is procedural. No imported meshes, textures, audio or animations (no Mixamo).
 Skatepark pass 2 (Dec 12 2026): ollie charge, manuals/reverts, lip stalls, coping bars, skate camera - all original code and procedural geometry; no new external assets.
+
+Curved Cedar-Log & ML Skate Kit (assets/skatepark/curved_log_wall.glb, curved_log_ramp.glb, harbor_skateboard.glb, harbor_skater_hero.glb, data/ml_path_bend_policy.json, scripts/skatepark/ml_path_bender.gd) - Graphy 2 (White Hat, Black Tricks team), Dec 17, 2026. 100% original Blender 5.3 models, procedural PBR bark/deck textures, GDScript MLP inference, and training code. No third-party assets.
+
+9-Pack / 146-Clip Mocap Bank (data/motion_packs/*, scripts/anim/motion_pack_bank.gd) - merged by Codet (White Hat, Black Tricks team), Dec 17, 2026:
+- CMU Graphics Lab Motion Capture Database (http://mocap.cs.cmu.edu/, NSF EIA-0196217; BVH conversion by Bruce Hahne / cgspeed.com) - free for research and commercial use.
+- The 100STYLE Dataset - Ian Mason (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/).
+- Quaternius Universal Animation Library 1 & 2 (CC0 1.0 Public Domain).

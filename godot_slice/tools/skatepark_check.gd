@@ -516,6 +516,22 @@ func _run() -> void:
 	# ---- 9. door area data ----
 	ok(Interiors.DOORS.has("skatepark") and bool(Interiors.DOORS["skatepark"].get("keep_board", false)), "Interiors: skatepark door registered, keeps the board")
 
+	# ---- 10. Dec 17: curved cedar-log kit, MLPathBender, 9-pack/146-clip MotionPackBank, and Day-Cycle lighting ----
+	ok(park.cedar_nodes.size() >= 4, "cedar kit: %d GLB showcase nodes mounted" % park.cedar_nodes.size())
+	var ml_out: Dictionary = park.ml_bend_preview(6.0, 0.25)
+	ok(park.ml_bender != null and park.ml_bender.loaded and ml_out.has("board_carve_roll") and is_finite(float(ml_out["board_carve_roll"])), "MLPathBender: policy loaded & 60Hz inference finite")
+	var rg_pack: Dictionary = park.motion_bank.get_pack("recovery_getup")
+	var rg_cid: String = str((rg_pack.get("clips", [{}])[0] as Dictionary).get("clip_id", ""))
+	var q20: PackedFloat32Array = park.motion_bank.sample_q("recovery_getup", rg_cid, 0.35, false)
+	ok(park.motion_bank.pack_count() == 9 and park.motion_bank.total_clip_count() == 146 and q20.size() == 20, "MotionPackBank: %d packs / %d clips / %d DOFs" % [park.motion_bank.pack_count(), park.motion_bank.total_clip_count(), q20.size()])
+	park.set_day_phase("morning")
+	var e_morn: float = float((park._flood_spots[0] as SpotLight3D).light_energy)
+	park.set_day_phase("golden")
+	var e_gold: float = float((park._flood_spots[0] as SpotLight3D).light_energy)
+	park.set_day_phase("dusk")
+	var e_dusk: float = float((park._flood_spots[0] as SpotLight3D).light_energy)
+	ok(e_morn == 0.0 and e_gold > 0.0 and e_dusk > 15.0, "day-cycle floodlights: morning %.1f -> golden %.1f -> dusk %.1f" % [e_morn, e_gold, e_dusk])
+
 	var h := ""
 	var parts: Array = []
 	for e in events:
