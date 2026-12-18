@@ -94,6 +94,7 @@ var player_build: NetBuildController   # Dec 10: Codet's Player Build Mode (addo
 var lan: LanMultiplayer         # Dec 10: LAN session (/root/LanSession) or null; only with -- --lan-host / --lan-join
 var touch: TouchControls        # Dec 10 mobile: on-screen touch controls (hidden + inert on desktop unless a touch / --touch-ui)
 var interiors: Interiors        # Dec 12: loaded interior scenes (scripts/interiors/interiors.gd)
+var gadgets: Gadgets            # Dec 16: unlockable concept devices (scripts/gadgets/gadgets.gd)
 var free_loop: FreeLoop         # Dec 12: the free-play loop (scripts/free_loop.gd); -- --loop or after DAY TWO
 var traffic: Traffic            # Dec 11: ambient AI traffic (scripts/traffic/); off in scripted runs unless -- --traffic
 var _bd_t := 0.0
@@ -216,6 +217,8 @@ func _ready() -> void:
 	day_summary.woke.connect(_on_woke)
 	interiors = Interiors.new().setup(self)
 	add_child(interiors)
+	gadgets = Gadgets.new().setup(self)   # Dec 16: unlockable concept devices (book scanner)
+	add_child(gadgets)
 	free_loop = FreeLoop.new().setup(self)
 	add_child(free_loop)
 	cutscenes = CutscenePlayer.new()
@@ -447,6 +450,8 @@ func load_game() -> void:
 	day_one.sync_after_load()
 	day_two.sync_after_load()
 	interiors.sync_after_load()
+	if gadgets:
+		gadgets.sync_after_load()
 	amb.set_radio(state.flags["radio_on"])
 	toast("Loaded  ·  " + HudClean.clock_line(self, ""))
 
@@ -686,7 +691,7 @@ func _process(delta: float) -> void:
 		if _talk_timer <= 0.0:
 			hud_talk.text = ""
 	_toast_tick(delta)
-	if terminal.is_open or (arcade_host != null and arcade_host.is_open) or automation in ["--tour", "--tour2", "--tour4"]:
+	if terminal.is_open or (arcade_host != null and arcade_host.is_open) or (gadgets != null and gadgets.is_open) or automation in ["--tour", "--tour2", "--tour4"]:
 		hud_hint.text = ""
 		return
 	if prof_on: _t0 = _pt("hud_map_music", _t0)
@@ -781,7 +786,7 @@ func _build_input_owner() -> void:
 	if player_build == null:
 		return
 	var owned: bool = terminal.is_open or photo.active or cutscenes.playing or day_summary.is_open or beats.menu.is_open \
-		or wheel.is_open or inspect.active != "" or (arcade_host != null and arcade_host.is_open) or (dive != null and dive.active != "")
+		or wheel.is_open or inspect.active != "" or (arcade_host != null and arcade_host.is_open) or (gadgets != null and gadgets.is_open) or (dive != null and dive.active != "")
 	player_build.input_enabled = not owned
 	if owned and player_build.active:
 		player_build.set_active(false)

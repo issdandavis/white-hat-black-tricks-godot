@@ -228,6 +228,19 @@ func _on_command(raw: String) -> void:
 			bridge.request("run", "/run", {"code": "def f():\n    return " + expr + "\n", "entry": "f", "args": []})
 		"web", "surf", "browse", "go":
 			web(parts[1] if parts.size() > 1 else "")
+		"scans", "scan":   # Dec 16: books scanned with the Book Scanner gadget (fictional, local)
+			var which := parts[1] if parts.size() > 1 else ""
+			if host and host.get("gadgets") and host.gadgets:
+				for l in host.gadgets.scans_text(which):
+					_println(l)
+			else:
+				_println("  scanner offline")
+		"brews", "brew":   # Dec 17: dorm chemistry set brews
+			if host and host.get("gadgets") and host.gadgets:
+				for l in host.gadgets.brews_text():
+					_println(l)
+			else:
+				_println("  chem bench offline")
 		"clear":
 			output.clear()
 		"exit", "quit", "logout":

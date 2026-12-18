@@ -959,6 +959,10 @@ func focus() -> Array:
 		var home: Array = main.home_base.focus(p)
 		if not home.is_empty():
 			return home
+	if main.get("gadgets") and main.gadgets:     # Dec 16: gadget bench / parts crate / scanner in the bedroom
+		var gf: Array = main.gadgets.focus(p)
+		if not gf.is_empty():
+			return gf
 	var run := dwelling_run(m)
 	if run >= 0 and p.distance_to(Vector3(-11.5, 0, -0.5)) < 3.2:
 		return ["bus", "[E] ride the %s" % ("LAST BUS (leaves 23:45)" if run == LAST_BUS else "bus around the Harbor loop")]
@@ -981,6 +985,9 @@ func focus() -> Array:
 func interact(key: String) -> void:
 	if key.begins_with("interior:"):
 		main.interiors.interact(key)
+		return
+	if key.begins_with("gadget:"):
+		main.gadgets.interact(key)
 		return
 	if key.begins_with("loop:"):
 		main.free_loop.interact(key)
