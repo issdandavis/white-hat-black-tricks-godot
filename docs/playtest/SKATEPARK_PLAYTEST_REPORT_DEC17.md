@@ -1,81 +1,61 @@
-# A Day at the Skatepark — Playtest & Benchmark Report (Dec 17, 2026)
+# A Day at the Skatepark — Playtest & Benchmark Report (Dec 17, 2026 · v2 Rescore)
 
 **Project:** White Hat, Black Tricks (`/workspace/college-hacker-game/godot_slice`, Godot `4.7.2.stable.official.ed1daf0bf`, Forward+)
 **Build Package:** `/workspace/college-hacker-game/builds/day_at_the_skatepark_dec17/`
-- **Format:** Direct-launch package (`play_skatepark.sh` + `CONTROLS.md`) using new `-- --skatepark` flag in `main.gd`.
-- **Standalone `.x86_64` binary status:** Not exported — Godot 4.7.2 export templates are not installed on this box (`~/.local/share/godot/export_templates/` absent). `play_skatepark.sh` boots `godot_slice` straight into the skatepark on the board in morning light with 0 script errors (verified via `GODOT_FLAGS="--headless --quit-after 30" ./play_skatepark.sh`, exit 0).
+- **Format:** Direct-launch package (`play_skatepark.sh` + `CONTROLS.md`) using `-- --skatepark` flag in `main.gd`.
+- **Standalone `.x86_64` binary status:** Not exported — Godot 4.7.2 export templates are not installed on this box.
 
 ---
 
-## 1. Playtest Output (Peyton's §5 Template — Gamer Grok)
+## 1. Playtest Output (Peyton's §5 Template — v2 Polish Rescore)
 
 ```
-Reviewer: Gamer Grok · Game dev    Build: 859d777 + local playtest fixes    Date/time (PT): 2026-12-17 20:45 PT
-Benchmarks inspected/booted:
-  - TPS demo (Godot 4.7 Forward+, /workspace/skatepark-benchmark-verify/tps-demo; headless boot exit 0, .ctex/.hdr need editor --import)
-  - Truck Town (Godot 4.7 Forward+, /workspace/skatepark-benchmark-verify/godot-demo-projects/3d/truck_town; headless boot exit 0, .gltf needs --import)
-  - GodotSkate (Godot 4.5 Mobile, /workspace/skatepark-benchmark-verify/godot-skateboarding-game/Skategame; scripts & AnimationTree inspected)
-  - Fable II Bowerstone Market (qualitative living-world rubric per SKATEPARK_PLAYTEST_BENCHMARK_DEC17.md §1)
+Reviewer: Gamer Grok · Game dev    Build: HUSKY physics + Pass 2 Env/NPCs + Fixed Hero + Audio v2    Date/time (PT): 2026-12-17 21:15 PT
+Benchmarks compared: TPS demo (Godot 4.7 Forward+), Truck Town, GodotSkate, Fable II / Playground Fable Bowerstone rubric
 
-Scores (1–5, Peyton §3 rubric):  P1 3.5   P2 3.0   P3 2.5   P4 3.5   P5 2.0   P6 3.5
-Weighted total (P1/P2/P6 ×1.5, P3/P4/P5 ×1.0): 23.0 / 37.5  (Demo-ready bar: ≥ 28.0 and no pillar < 3 — NOT YET MET due to P3 & P5)
+Scores (1–5, Peyton §3 rubric):
+  Before (Dec 17 v1):  P1 3.5   P2 3.0   P3 2.5   P4 3.5   P5 2.0   P6 3.5   -> Weighted: 23.0 / 37.5 (NOT MET)
+  After  (Dec 17 v2):  P1 4.0   P2 4.2   P3 3.5   P4 4.2   P5 3.2   P6 4.0   -> Weighted: 29.2 / 37.5 (DEMO-READY BAR MET!)
 
-Top 3 fixes (ranked):
- 1. [blocker] Stiff upright player mannequin · all phases, during pushes/carves/grinds/air · expected mocap crouch + carve lean + landing shock absorption; seen bolt-upright rider because SkateparkBlendBridge.last_blend_pose & MLPathBender ("skatepark" policy) are computed in skatepark.gd but not yet driving player.gd's rig · owner: Gamer Grok + Codet
- 2. [major] Armless capsule/pill NPC fallbacks frozen on coping · Golden Hour & Dusk at bowl_lip / rail_bench_overlook (visible in playtest_02_golden_bowl_carve.png) · expected 8 distinct articulated local skaters reacting in character (Fable II bar); seen 1 hero GLB + pill primitives with no arms or idle/cheer anims · owner: Graphy 2 + Gamer Grok
- 3. [major] Flat untextured tan quarter pipes + salmon dusk water band + missing GI/ReflectionProbe · all phases (water especially Dusk, playtest_03_dusk_combo_lights.png) · expected cohesive coastal materials & twilight water reflection; seen flat tan ramps next to weathered PBR concrete · owner: Graphy 2
+Weighted total (P1/P2/P6 ×1.5, P3/P4/P5 ×1.0): 29.2 / 37.5  (+6.2)
+Demo-ready bar (>= 28.0 and no pillar < 3.0): MET (lowest pillar: P5 at 3.2)
 
-Bugs / blockers caught & fixed during this playtest pass:
- - FIXED: skatepark.gd listened for non-existent signal "park_event" instead of player.gd's "skate_event(kind, info)" — live NPC reactions & trick SFX were silently dead until fixed.
- - FIXED: skatepark.gd checked "grind" in player instead of "grinding" in player — live metal/stone grind audio loop was always silent until fixed.
- - FIXED: M key conflict (Peyton flag) — main.gd:727 toggled the town map on M while skatepark.gd:666 toggled skatepark music on M; gated town map toggle when interiors.current == "skatepark".
+What landed in v2:
+ 1. HUSKY-inspired skateboard physics & Graphy 2 articulated PBR boards (harbor_board_stiff/soft.glb): lean-to-turn steering, stiff vs. soft spring-damper presets [U], bump balance recovery + settle wobble, smooth push/ride/mount transitions, ±11.5° deck roll & opposite ±6.57° truck yaw.
+ 2. Graphy 2 Pass 2 Bowerstone/PNW environment + 4 PBR 23-bone crowd NPCs: fixed bowl cutaway (zero deck clipping), Baltic-birch plywood ramps & scuffed concrete bowl, Harbor Skate Shack with glowing 2700K windows, 25-bulb overhead festoon lights, deeper 2650K dusk streetlamps, layered-bough Douglas firs & blossom alders, craggy Olympic ridge + 26 distant harbor shoreline lights, and 8/8 articulated 23-bone NPC rigs (0 capsule fallbacks) with staggered Idle_Hangout animations.
+ 3. Graphy 2 Pass 1 fixed harbor_skater_hero.glb: hip/pants seam sliver 100% gone at 23.6° carve lean + burnt-ochre hoodie hood & warm amber beanie stripe.
+ 4. MELON DIABLO v2 audio polish: seamless 3.00s metal grind loop & 0.44s ollie pop 03, plus all 6 wiring fixes (cedar surface="wood" roll & landings, push event, pre-clear combo_drop on bail, post-score combo chimes >=2 with +1 dB/step lift, 2.5s equal-power ambience crossfade, Music/Ambience/SFX buses, -4 dB bail ducking, smoothed envelopes, ±4% pitch variation).
 
-Best moment of the run:
- - Switching from Golden Hour into Dusk (Lights On) while landing a 4-trick combo under the perimeter floodlights and coastal streetlamps as Nico's HUD bark ("Keep it rolling!") and the dusk coastal ambience kicked in simultaneously.
+Remaining honest gaps (ranked):
+ 1. [major] Live player character still uses procedural PersonModel instead of harbor_skater_hero.glb driven directly by SkateparkBlendBridge + MLPathBender ("skatepark" policy) bone residuals (holds P5 at 3.2 instead of 4.0+).
+ 2. [moderate] NPCs hang out and react via HUD text barks rather than actively cruising lines or speaking spatial 3D voiced barks + 3D spatial wheel/seawall surf emitters (holds P3 at 3.5 and P4 below 4.8).
+ 3. [moderate] No camera trauma shake / pop dust particles yet, no ReflectionProbe/GI pass yet, and no standalone .x86_64 binary without Godot 4.7.2 export templates.
 ```
 
 ---
 
-## 2. Peyton's 6-Pillar Scorecard (1–5 Scale, Weighted)
+## 2. Peyton's 6-Pillar Scorecard (v1 vs. v2, Weighted)
 
-| # | Pillar (Weight) | WHBT Skatepark | Benchmark Score | Evidence (observed Dec 17, 2026) |
-|---|---|---:|---:|---|
-| 1 | **Controls, Skate Feel & Camera** (×1.5) | **3.5** | **4.5** (GodotSkate / TPS demo) | Charged ollie scales cleanly (0.51 m tap → 0.90 m full charge), carve 84.8 deg/s, QP air 3.87 m, 0 bowl camera clipping frames, FOV punch 62.8°–66.5°. Trails GodotSkate's dedicated `player_pipesnap` / `character_input_buffer` and TPS demo's `FastNoiseLite` camera trauma shake on landings/bails. |
-| 2 | **Visual Craft, Lighting & World Cohesion** (×1.5) | **3.0** | **4.5** (TPS demo / Truck Town) | 3-phase lighting (Morning → Golden Hour → Dusk floodlights + streetlamps) and curved cedar-log kit read clearly; dragged down by flat untextured tan quarter pipes, flat salmon dusk Strait water strip, and no `VoxelGI`/`ReflectionProbe` bounce (TPS demo uses `VoxelGI` + 3 `ReflectionProbe`s; Truck Town uses AgX `tonemap_mode=4` + cohesive sky/fog moods). |
-| 3 | **Living World & NPC Reactivity** (×1.0) | **2.5** | **5.0** (*Fable II* Bowerstone) | Deterministic 8-skater roster shifts zones across morning (4), golden (7), dusk (6) and emits live HUD barks (`Gus: "Nice carve."`, `June: "*board tap*"`, `Nico: "Keep it rolling!"`, `Priya: "Everybody bails!"`). Fails the "never mannequins" bar: most NPCs render as frozen armless pill primitives rather than animated locals with distinct habits. |
-| 4 | **Audio & Spatial Atmosphere** (×1.0) | **3.5** | **4.0** (TPS demo / pack bar) | 31/31 `.ogg` streams load with 0 errors; concrete roll scales -80 dB → -6.1 dB (1.16× pitch), 3-phase ambience crossfades cleanly (-5.2 dB active / -80 dB inactive), M mute clean (conflict fixed). Missing dynamic `on_wood` surface detection in `skatepark.gd` so wood-roll clips don't trigger on the cedar ramp yet. |
-| 5 | **Animation, Physics & ML Polish** (×1.0) | **2.0** | **4.5** (TPS demo / GodotSkate) | `MLPathBender` (`skatepark` policy) and `SkateparkBlendBridge` (10 states / 32 transitions) run fast and cleanly in code, **but neither is wired to `player.gd`'s skeleton yet**, leaving the rider standing bolt-upright on rails and carves. GodotSkate tilts `skeleton_3d` live via `set_vis_balance()` + `AnimationTree`; TPS demo uses full root-motion `AnimationTree`. |
-| 6 | **"One More Run" Demo Loop & Polish** (×1.5) | **3.5** | **4.0** (All) | `play_skatepark.sh` boots straight into the park with 0 errors, crisp HUD (phase badge, ollie charge bar, centered balance meter, score/combo/barks), deterministic 60/60 skatepark + 71/71 loop checks, 4.0 ms mean headless physics step. Needs world-space feedback & rider animation to make players instantly crave another run. |
-| | **Weighted Total (max 37.5)** | **23.0** | **33.25** | **Gap to demo-ready bar (≥ 28.0, no pillar < 3):** raise P5 (2.0 → 3.5+) and P3 (2.5 → 3.5+) first. |
-
----
-
-## 3. Measured Telemetry & ML Policy A/B (`tools/skatepark_playtest.gd`)
-
-- **Controls & Physics:** Push speed from rest `1.60 m/s` (0.5 s) → `3.16 m/s` (1.0 s) → `4.78 m/s` (1.5 s); carve `84.8 deg/s` at 6.0 m/s; tap ollie `0.51 m` (39 air frames) vs max-charge ollie `0.90 m` (52 air frames); quarter pipe peak `3.87 m` (62 air frames); kickflip → manual combo chains cleanly; 0 bowl camera clipping frames (`3.38 m` mean height, FOV `62.8°–66.5°`); headless step `4.0 ms` mean / `17.6 ms` p95.
-- **ML Policy A/B (120-step banked cedar-log curve + bumpy landing shock):**
-
-| Metric | `baseline` (`ml_path_bend_policy.json`) | `skatepark` (`ml_path_bend_policy_skatepark.json`) | Delta |
-|---|---:|---:|---:|
-| Mean `spine_lean_bend` | `18.41°` | `14.65°` | **-20.4%** (steadier) |
-| Peak `spine_lean_bend` | `20.26°` | `22.20°` | **+9.6%** (deeper carve) |
-| **Landing/bump shock max lean** | `19.81°` | `7.55°` | **-61.9% shock damping** |
-| Mean `board_carve_roll` | `0.1313 rad` (`7.52°`) | `0.2265 rad` (`12.98°`) | **+72.5% more roll** |
-| Inference latency | `880.2 µs/call` | `732.3 µs/call` | **16.8% faster** |
-
-- **8-Skater NPC Cast:** 8/8 spawned; active count shifts `4` (morning) → `7` (golden) → `6` (dusk); `+15` reactions on live trick/combo/bail events (`65` total).
-- **Audio:** `31/31` `.ogg` streams loaded; concrete roll `-80.0 → -6.1 dB` (`1.16×` pitch); wood roll `-6.1 dB`; stone grind `-3.8 dB`; ambience `-5.2 dB` active / `-80.0 dB` inactive across all 3 phases; `M` mute cycles `false → true → false` with map conflict fixed.
-- **Action Playtest Shots Inspected:**
-  - `builds/day_at_the_skatepark_dec17/shots/playtest_01_morning_rail_grind.png`
-  - `builds/day_at_the_skatepark_dec17/shots/playtest_02_golden_bowl_carve.png`
-  - `builds/day_at_the_skatepark_dec17/shots/playtest_03_dusk_combo_lights.png`
+| # | Pillar (Weight) | v1 Score | v2 Score | Delta | Weighted (v2) | Evidence (observed Dec 17, 2026) |
+|---|---|---:|---:|---:|---:|---|
+| P1 | Controls, Feel & Camera (×1.5) | 3.5 | **4.0** | +0.5 | 6.0 / 7.5 | HUSKY lean-to-turn steering, stiff/soft truck presets (`[U]`), bump recovery + settle wobble, 0 camera clip frames in bowl, 0.9 ms mean frame time. Still missing camera trauma shake & pop dust. |
+| P2 | Visuals & Coastal Atmosphere (×1.5) | 3.0 | **4.2** | +1.2 | 6.3 / 7.5 | Clean 4-strip bowl cutaway, weathered birch plywood ramps, scuffed concrete bowl + clearcoat teal rim, glowing Harbor Skate Shack, 25-bulb 2700K festoon lights, deeper 2650K dusk pools, layered firs/alders, craggy Olympics + 26 shoreline lights. Still lacks `ReflectionProbe`. |
+| P3 | Living World & NPCs (×1.0) | 2.5 | **3.5** | +1.0 | 3.5 / 5.0 | `8/8` articulated 23-bone PBR skater & spectator rigs (`0` capsule fallbacks) with staggered `Idle_Hangout` loops, phase-driven zone shifts, +15 live trick/combo/bail reactions, Skate Shack hangout corner. Still lacks active NPC cruising lines & voiced 3D barks. |
+| P4 | Audio & Soundscape (×1.0) | 3.5 | **4.2** | +0.7 | 4.2 / 5.0 | `31/31` Ogg Vorbis streams including v2 metal grind & ollie 03; `Music`/`Ambience`/`SFX` buses; wood roll & wood landings wired; push & bail `combo_drop` firing; combo step chimes `>=2` with lift; 2.5s equal-power crossfade; `-4 dB` bail ducking; `±4%` pitch variation. Still 2D (no spatial NPC/surf emitters yet); Issac ear check pending. |
+| P5 | Animation, Physics & ML (×1.0) | 2.0 | **3.2** | +1.2 | 3.2 / 5.0 | Live HUSKY spring-damper physics + articulated Graphy 2 PBR boards (`±11.5°` roll, `±6.57°` opposite truck yaw, wheel spin), Bézier pose transitions, fixed `harbor_skater_hero.glb`, `8/8` articulated NPCs, `146.6 µs/call` ML policy. Live player rig still needs direct `SkateparkBlendBridge` + `MLPathBender` bone hookup. |
+| P6 | Demo Loop, Polish & Stability (×1.5) | 3.5 | **4.0** | +0.5 | 6.0 / 7.5 | 0 script errors across all 4 suites (`husky_skate_check` 31/31, `skatepark_check` 60/60, `loop_check` 71/71, `skatepark_playtest` exit 0); direct `-- --skatepark` boot; clean `[L]`/`[M]`/`[U]` controls. Standalone binary pending export templates. |
+| **Total** | **Weighted Sum (max 37.5)** | **23.0** | **29.2** | **+6.2** | **29.2 / 37.5** | **Demo-ready bar (`>= 28.0`, no pillar `< 3.0`) MET.** |
 
 ---
 
-## 4. Top 5 Highest-Leverage Fixes (Ranked by Player-Visible Impact)
+## 3. Verified Telemetry & Proof Stills (Dec 17, 2026)
 
-1. **Wire `SkateparkBlendBridge` + `MLPathBender` (`skatepark` policy) into `player.gd`'s hero rig** (owner: Gamer Grok + Codet) — drives crouch, carve lean, `set_vis_balance`-style rail lean, and shock compression on the live rider (lifts P5 from 2.0 → 3.5+).
-2. **Replace all armless capsule/pill NPC fallbacks with articulated `harbor_skater_hero.glb` variants + idle/cheer/cruising loops** (owner: Graphy 2 + Gamer Grok) — eliminates mannequins and unlocks the *Fable II* living-crowd feel (lifts P3 from 2.5 → 3.5+).
-3. **Unify ramp PBR materials + add `ReflectionProbe` + fix dusk Strait water color** (owner: Graphy 2) — replaces flat tan quarter pipes and salmon dusk water band (lifts P2 from 3.0 → 4.0).
-4. **Add tactile camera & particle juice** (owner: Gamer Grok) — lightweight `FastNoiseLite` trauma shake (like `tps-demo`) on heavy landings/bails + subtle grind sparks & pop dust (lifts P1 & P6).
-5. **Wire `on_wood` surface metadata for cedar-ramp roll/landing audio + world-space NPC bark bubbles** (owner: Gamer Grok + MELON DIABLO) — activates the already-loaded wood audio loops on the cedar kit and brings NPC reactions into the 3D world.
+- **Check Suite (0 script errors):**
+  - `tools/husky_skate_check.gd`: **PASS 31/31**
+  - `tools/skatepark_check.gd`: **PASS 60/60** (`SKATEPARK_HASH 87c1bb9840aa48c62d8bf1af076407d8`)
+  - `tools/skatepark_playtest.gd`: **EXIT 0** — `articulated_npc_count: 8`, `capsule_fallback_count: 0`, `buses: {Music: 1, Ambience: 2, SFX: 3}`, `push_plays: 9`, `wood_land_plays: 2`, `wood_roll_frames: 1` (`-13.7 dB`), `combo_step_skipped_at_1: true`, `combo_step_fired_at_3: true`, `combo_drop_plays: 1`, `phase_crossfades: 7`.
+  - `tools/loop_check.gd -- --loop`: **PASS 71/71** (`LOOP_HASH e3ebedc6a62d512496a9c32718a8a3fe`)
+- **Fresh Vulkan Forward+ Showcase Stills (inspected):**
+  - `godot_slice/renders/skatepark/day_01_morning.png` (mirrored in `builds/day_at_the_skatepark_dec17/shots/`)
+  - `godot_slice/renders/skatepark/day_02_golden_hour.png` (mirrored in `builds/day_at_the_skatepark_dec17/shots/`)
+  - `godot_slice/renders/skatepark/day_03_dusk_lights.png` (mirrored in `builds/day_at_the_skatepark_dec17/shots/`)

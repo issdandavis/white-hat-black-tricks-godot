@@ -58,3 +58,29 @@ Board (Node3D)                        # aligned to surface normal
 - `tools/skatepark_check.gd`: **PASS 60/60** (`SKATEPARK_HASH 87c1bb9840aa48c62d8bf1af076407d8`, 0 script errors)
 - `tools/loop_check.gd -- --loop`: **PASS 71/71** (`LOOP_HASH e3ebedc6a62d512496a9c32718a8a3fe`, 0 script errors)
 - Visual proof stills: `renders/skatepark/husky_carve_proof.png`, `renders/skatepark/husky_trucks_closeup.png`
+
+---
+
+## Polish Pass 2, Fixed Hero Rig, Audio v2 & Rescore (Dec 17, 2026)
+
+### Integrated Handoffs
+1. **Graphy 2 Pass 2 (`day_at_the_skatepark_env/`):**
+   - **Bowl cutaway fix:** Split `CoastalAsphaltApron` in `skatepark_coastal_env.gd` into 4 outer strips outside `[-24..24, -20..18.5]` so nothing slices across `BOWL_CUTOUT_BOUNDS = Rect2(-17, -13, 14, 10)`.
+   - **PBR skate surfaces:** Applied weathered Baltic-birch `plywood_ramp_*` PBR to all `prism()` ramps and `concrete_scuffed_*` PBR + clearcoat `0.65` coastal teal rim tile to `_bowl()`.
+   - **Living-town edge & dusk warmth:** Added `harbor_skate_shack.glb` (with 2700K emissive `ShackWindowGlass` + porch/window spill lights, offset cleanly west of the cedar roller ramp at `(-26.6, 0.0, 10.2)`), `bike_rack_coastal.glb`, `cedar_trash_bin.glb`, 3-span 25-bulb overhead 2700K festoon string lights, deeper 2650K amber-sodium dusk streetlamps, upgraded layered-bough `douglas_fir.glb` & `blossom_alder.glb`, and craggy faceted Olympic Mountain ridge with 26 distant `HarborShoreLight_*` beacons.
+   - **4 PBR 23-bone crowd NPCs:** Wired `npc_skater_flannel.glb`, `npc_skater_hoodie.glb`, `npc_spectator_rainjacket.glb`, and `npc_spectator_beanie.glb` + `harbor_skater_hero.glb` into `skatepark_npc_cast.gd` (`8/8` articulated 23-bone rigs with staggered `Idle_Hangout` loops, `0` capsule fallbacks).
+2. **Graphy 2 Pass 1 (`ml_path_locomotion_skate/`):**
+   - Swapped in fixed `assets/skatepark/harbor_skater_hero.glb` (hip/pants seam sliver 100% gone + burnt-ochre hood & amber beanie stripe).
+3. **MELON DIABLO v2 (`skatepark_audio/` + `PLAYTEST_AUDIT_v2.md`):**
+   - Replaced `skate_grind_metal_loop.ogg` (seamless 3.00s) and `skate_ollie_pop_03.ogg` (full 0.44s tail).
+   - Fixed all 6 wiring bugs: `surface = "wood"` meta on cedar GLB colliders + live `on_wood` routing; `push` event emitted in `player.gd`; pre-clear `combo` count passed on `bail` so `skate_combo_drop` plays; `_park_land_score()` runs before `land` event and combo chimes only fire at `combo >= 2` with `+1 dB/step` lift; 2.5s equal-power ambience crossfade; `Music`/`Ambience`/`SFX` bus routing + `-4 dB` bail ducking + smoothed roll/grind envelopes + `±4%` pitch variation.
+4. **HUSKY Rig Audit (`husky_skate_rig.gd` vs `husky_skate_meshes/HANDOFF.md`):**
+   - Verified all 4 points: `MeshRoot.rotation.y = PI` (`-Z` -> `+Z`), pivots driven via `ArticulatedBoardRig.set_roll_rad(-deck_lean)` + `set_wheel_spin(wheel_spin)` preserving 30° kingpin tilt & level axles, left-carve sign verified, and `husky_skate_check.gd` passes `31/31`.
+
+### Verification & Scorecard (Dec 17, 2026)
+- `tools/husky_skate_check.gd`: **PASS 31/31** (0 errors)
+- `tools/skatepark_check.gd`: **PASS 60/60** (`SKATEPARK_HASH 87c1bb9840aa48c62d8bf1af076407d8`, 0 errors)
+- `tools/skatepark_playtest.gd`: **EXIT 0** (`8/8` articulated NPCs, `0` capsule fallbacks, all 6 audio v2 checks verified)
+- `tools/loop_check.gd -- --loop`: **PASS 71/71** (`LOOP_HASH e3ebedc6a62d512496a9c32718a8a3fe`, 0 errors)
+- **Peyton 6-Pillar Scorecard:** **29.2 / 37.5** (up from `23.0 / 37.5`, **demo-ready bar ≥ 28.0 & no pillar < 3.0 MET** — see `docs/playtest/SKATEPARK_PLAYTEST_REPORT_DEC17.md`).
+- **Fresh Vulkan Forward+ Stills:** `renders/skatepark/day_01_morning.png`, `day_02_golden_hour.png`, `day_03_dusk_lights.png`.

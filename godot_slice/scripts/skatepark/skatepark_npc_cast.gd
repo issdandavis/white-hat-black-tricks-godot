@@ -3,7 +3,8 @@ extends Node3D
 
 ## Visual & gameplay bridge for Codet's 8-skater deterministic SkateparkNpcDirector.
 ## Places the 8 Harbor End skaters in perimeter hangout zones synced to the day phase
-## (morning -> golden_hour -> dusk), with zero collision so physics/replay checks stay untouched.
+## (morning -> golden_hour -> dusk), using Graphy 2's 23-bone PBR skater & spectator rigs
+## with zero collision so physics/replay checks stay untouched.
 
 const PHASE_MAP := {
 	"morning": "morning",
@@ -11,29 +12,37 @@ const PHASE_MAP := {
 	"dusk": "dusk",
 }
 
-# Perimeter hangout anchors clear of all skatepark_check trajectories
 const ZONE_SLOTS := {
-	"flatground_warmup": [Vector3(-10.5, 0.0, 15.8), Vector3(-11.8, 0.0, 15.0)],
-	"bowl_lip":          [Vector3(-18.2, 0.0, -7.8), Vector3(-18.0, 0.0, -10.8), Vector3(-10.2, 0.0, -14.2)],
-	"rail_bench_overlook":[Vector3(12.2, 0.0, 14.5), Vector3(13.8, 0.0, 13.6)],
-	"boombox_curb":      [Vector3(-17.2, 0.0, 15.4), Vector3(-15.5, 0.0, 15.8)],
-	"ramp_deck":         [Vector3(4.5, 0.0, -14.5), Vector3(6.2, 0.0, -14.8)],
-	"snack_shade":       [Vector3(-6.0, 0.0, -17.4), Vector3(6.8, 0.0, -17.4)],
+	"flatground_warmup":   [Vector3(-10.5, 0.0, 15.8), Vector3(-11.8, 0.0, 15.0)],
+	"bowl_lip":            [Vector3(-18.2, 0.0, -7.8), Vector3(-18.0, 0.0, -10.8), Vector3(-10.2, 0.0, -14.2)],
+	"rail_bench_overlook": [Vector3(12.2, 0.0, 14.5), Vector3(13.8, 0.0, 13.6)],
+	"boombox_curb":        [Vector3(-17.2, 0.0, 15.4), Vector3(-15.5, 0.0, 15.8)],
+	"ramp_deck":           [Vector3(4.5, 0.0, -14.5), Vector3(6.2, 0.0, -14.8)],
+	"snack_shade":         [Vector3(-6.0, 0.0, -17.4), Vector3(6.8, 0.0, -17.4)],
 }
 
-const CAST_COLORS := {
-	"marisol": Color(0.86, 0.28, 0.24),
-	"theo":    Color(0.24, 0.56, 0.78),
-	"priya":   Color(0.88, 0.68, 0.22),
-	"gus":     Color(0.28, 0.66, 0.42),
-	"june":    Color(0.78, 0.36, 0.72),
-	"dev":     Color(0.32, 0.38, 0.54),
-	"lena":    Color(0.90, 0.52, 0.26),
-	"nico":    Color(0.22, 0.70, 0.68),
+const CAST_GLBS := {
+	"marisol": "res://assets/skatepark/harbor_skater_hero.glb",
+	"theo":    "res://assets/skatepark/npcs/npc_skater_flannel.glb",
+	"priya":   "res://assets/skatepark/npcs/npc_spectator_rainjacket.glb",
+	"gus":     "res://assets/skatepark/npcs/npc_skater_hoodie.glb",
+	"june":    "res://assets/skatepark/npcs/npc_spectator_beanie.glb",
+	"dev":     "res://assets/skatepark/npcs/npc_skater_flannel.glb",
+	"lena":    "res://assets/skatepark/npcs/npc_spectator_rainjacket.glb",
+	"nico":    "res://assets/skatepark/npcs/npc_skater_hoodie.glb",
 }
+
+const FALLBACK_GLBS := [
+	"res://assets/skatepark/npcs/npc_skater_flannel.glb",
+	"res://assets/skatepark/npcs/npc_skater_hoodie.glb",
+	"res://assets/skatepark/npcs/npc_spectator_rainjacket.glb",
+	"res://assets/skatepark/npcs/npc_spectator_beanie.glb",
+]
 
 var director: SkateparkNpcDirector
 var npc_nodes: Dictionary = {}   # npc_id -> Node3D
+var articulated_npc_count: int = 0
+var capsule_fallback_count: int = 0
 var last_bark: String = ""
 var last_bark_t: float = 0.0
 var reaction_count: int = 0
@@ -113,12 +122,42 @@ func _on_npc_reaction(r: Dictionary) -> void:
 func _on_tod_changed(_phase: String, _record: Dictionary) -> void:
 	_sync_placements()
 
+func _find_anim_player(n: Node) -> AnimationPlayer:
+	if n is AnimationPlayer:
+		return n as AnimationPlayer
+	for c in n.get_children():
+		var ap := _find_anim_player(c)
+		if ap != null:
+			return ap
+	return null
+
+func _start_idle_anim(inst: Node, phase_offset: float) -> void:
+	var ap := _find_anim_player(inst)
+	if ap == null:
+		return
+	var anim_name := ""
+	for candidate in ["Idle_Hangout", "skate_cruise_carve", "walk_cycle"]:
+		if ap.has_animation(candidate):
+			anim_name = candidate
+			break
+	if anim_name == "":
+		var list := ap.get_animation_list()
+		if list.size() > 0:
+			anim_name = str(list[0])
+	if anim_name != "":
+		var anim := ap.get_animation(anim_name)
+		if anim != null:
+			anim.loop_mode = Animation.LOOP_LINEAR
+		ap.play(anim_name)
+		if anim != null and anim.length > 0.05:
+			ap.seek(fmod(phase_offset, anim.length), true)
+
 func _ensure_avatars() -> void:
 	if not npc_nodes.is_empty():
 		return
-	var hero_scene: PackedScene = null
-	if ResourceLoader.exists("res://assets/skatepark/harbor_skater_hero.glb"):
-		hero_scene = load("res://assets/skatepark/harbor_skater_hero.glb") as PackedScene
+	articulated_npc_count = 0
+	capsule_fallback_count = 0
+	var scene_cache: Dictionary = {}
 	var board_scene: PackedScene = null
 	if ResourceLoader.exists("res://assets/skatepark/props/harbor_skateboard.glb"):
 		board_scene = load("res://assets/skatepark/props/harbor_skateboard.glb") as PackedScene
@@ -126,68 +165,33 @@ func _ensure_avatars() -> void:
 		var nid: String = str(director.cast_order[i])
 		var root := Node3D.new()
 		root.name = "SkaterNPC_%s" % nid
-		var col: Color = CAST_COLORS.get(nid, Color(0.6, 0.6, 0.65))
-		if i == 0 and hero_scene != null:
-			# Lead skater (Marisol) uses Graphy 2's 23-bone harbor_skater_hero.glb
-			var inst := hero_scene.instantiate() as Node3D
-			inst.name = "HeroRig"
+		var glb_path: String = str(CAST_GLBS.get(nid, FALLBACK_GLBS[i % FALLBACK_GLBS.size()]))
+		var ps: PackedScene = null
+		if scene_cache.has(glb_path):
+			ps = scene_cache[glb_path]
+		elif ResourceLoader.exists(glb_path):
+			ps = load(glb_path) as PackedScene
+			scene_cache[glb_path] = ps
+		if ps != null:
+			var inst := ps.instantiate() as Node3D
+			inst.name = "Rig_%s" % nid
+			# Subtle natural height variation across the 8-person crew
+			var sc := 0.96 + float((i * 3) % 5) * 0.02
+			inst.scale = Vector3(sc, sc, sc)
 			root.add_child(inst)
+			_start_idle_anim(inst, float(i) * 0.73)
+			articulated_npc_count += 1
 		else:
-			_build_stylized_skater(root, col)
-		if board_scene != null:
+			capsule_fallback_count += 1
+		# Skaters keep a board resting beside them; spectators hang out board-free
+		var is_spectator := glb_path.contains("spectator")
+		if board_scene != null and not is_spectator:
 			var b := board_scene.instantiate() as Node3D
 			b.position = Vector3(0.42, 0.04, 0.12)
-			b.rotation_degrees = Vector3(0.0, 24.0, 0.0)
+			b.rotation_degrees = Vector3(0.0, 24.0 + float(i) * 9.0, 0.0)
 			root.add_child(b)
 		add_child(root)
 		npc_nodes[nid] = root
-
-func _build_stylized_skater(parent: Node3D, hoodie_col: Color) -> void:
-	var hoodie := StandardMaterial3D.new()
-	hoodie.albedo_color = hoodie_col
-	hoodie.roughness = 0.82
-	var pants := StandardMaterial3D.new()
-	pants.albedo_color = Color(0.16, 0.18, 0.22)
-	pants.roughness = 0.88
-	var skin := StandardMaterial3D.new()
-	skin.albedo_color = Color(0.76, 0.58, 0.45)
-	skin.roughness = 0.65
-	# Legs
-	for sx in [-0.11, 0.11]:
-		var leg := MeshInstance3D.new()
-		var cm := CapsuleMesh.new()
-		cm.radius = 0.085
-		cm.height = 0.84
-		leg.mesh = cm
-		leg.material_override = pants
-		leg.position = Vector3(sx, 0.44, 0.0)
-		parent.add_child(leg)
-	# Torso (hoodie)
-	var torso := MeshInstance3D.new()
-	var tm := CapsuleMesh.new()
-	tm.radius = 0.19
-	tm.height = 0.68
-	torso.mesh = tm
-	torso.material_override = hoodie
-	torso.position = Vector3(0.0, 1.12, 0.0)
-	parent.add_child(torso)
-	# Head + beanie
-	var head := MeshInstance3D.new()
-	var hm := SphereMesh.new()
-	hm.radius = 0.13
-	hm.height = 0.26
-	head.mesh = hm
-	head.material_override = skin
-	head.position = Vector3(0.0, 1.60, 0.0)
-	parent.add_child(head)
-	var beanie := MeshInstance3D.new()
-	var bm := SphereMesh.new()
-	bm.radius = 0.138
-	bm.height = 0.16
-	beanie.mesh = bm
-	beanie.material_override = hoodie
-	beanie.position = Vector3(0.0, 1.67, 0.0)
-	parent.add_child(beanie)
 
 func _sync_placements() -> void:
 	if director == null:
@@ -209,7 +213,6 @@ func _sync_placements() -> void:
 		var base_pos: Vector3 = slots[idx % slots.size()]
 		var extra_off := Vector3(float(idx / slots.size()) * 1.1, 0.0, 0.0)
 		node.position = base_pos + extra_off
-		# Face toward center of the skatepark
 		var look_target := Vector3(0.0, node.position.y, -2.0)
 		if node.position.distance_squared_to(look_target) > 0.25:
 			node.look_at(look_target, Vector3.UP)

@@ -401,9 +401,18 @@ func _run() -> void:
 	ac.update_motion(7.0, false, true, false, true)
 	var grind_stone_db := ac._grind_stone.volume_db
 
+	# Exercise v2 audio fixes: wood land, combo_step >=2, combo_drop on bail, 2.5s crossfade
+	var cstep_before := ac.combo_step_plays
+	ac.on_park_event({"kind": "land"}, 1, true)
+	var cstep_after_1 := ac.combo_step_plays
+	ac.on_park_event({"kind": "land"}, 3, true)
+	var cstep_after_3 := ac.combo_step_plays
+	ac.on_park_event({"kind": "bail", "combo": 3}, 3, false)
 	var amb_check := {}
 	for ph in ["morning", "golden", "dusk"]:
 		ac.set_day_phase(ph)
+		for _f in range(30):
+			ac._process(0.05)
 		amb_check[ph] = {
 			"m": snappedf(ac._amb_morning.volume_db, 0.1),
 			"g": snappedf(ac._amb_golden.volume_db, 0.1),
@@ -452,6 +461,8 @@ func _run() -> void:
 		"ml_ab": ab_report,
 		"npcs": {
 			"npc_count": park.npc_cast.npc_nodes.size(),
+			"articulated_npc_count": park.npc_cast.articulated_npc_count,
+			"capsule_fallback_count": park.npc_cast.capsule_fallback_count,
 			"reactions_delta": rx_after - rx_before,
 			"reactions_total": rx_after,
 			"barks_seen": barks_seen,
@@ -459,6 +470,14 @@ func _run() -> void:
 		},
 		"audio": {
 			"loaded_streams": ac.loaded_count,
+			"buses": {"Music": AudioServer.get_bus_index("Music"), "Ambience": AudioServer.get_bus_index("Ambience"), "SFX": AudioServer.get_bus_index("SFX")},
+			"push_plays": ac.push_plays,
+			"wood_land_plays": ac.wood_land_plays,
+			"wood_roll_frames": ac.wood_roll_frames,
+			"combo_step_skipped_at_1": (cstep_after_1 == cstep_before),
+			"combo_step_fired_at_3": (cstep_after_3 > cstep_after_1),
+			"combo_drop_plays": ac.combo_drop_plays,
+			"phase_crossfades": ac.phase_crossfades,
 			"roll_rest_db": snappedf(roll_rest_db, 0.1),
 			"roll_fast_db": snappedf(roll_fast_db, 0.1),
 			"roll_fast_pitch": snappedf(roll_fast_pitch, 0.02),

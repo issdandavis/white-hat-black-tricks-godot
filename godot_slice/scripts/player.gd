@@ -756,6 +756,7 @@ func _board_tick(delta: float) -> void:
 				speed = minf(speed + PUSH * (0.6 if surface == "grass" else 1.0), cap)
 			_push_cd = 0.55
 			_push_t = 0.001
+			_skate_ev("push", {"speed": snappedf(speed, 0.001), "surface": surface})
 		var n := get_floor_normal()
 		var fr: float = SURFACE_FRICTION.get(surface, 0.22)
 		if manual:
@@ -994,12 +995,13 @@ func _land() -> void:
 		var lres := husky_skate.apply_bump_impulse(minf(_landing_impact * 0.55, HuskySkatePhysics.BUMP_BAIL_THRESHOLD - 0.5), lside)
 		if bool(lres["recovered"]):
 			_skate_ev("bump_recover", {"impact": snappedf(_landing_impact, 0.001), "why": "landing"})
+	if park_mode:
+		_park_land_score()
 	_skate_ev("land", {"air_t": snappedf(_air_t, 0.001), "fall": snappedf(fall, 0.001), "from": _air_from, "impact": snappedf(_landing_impact, 0.001),
-		"spin_deg": int(round(rad_to_deg(absf(_air_spin)))), "switch": switch, "speed": snappedf(speed, 0.001)})
+		"spin_deg": int(round(rad_to_deg(absf(_air_spin)))), "switch": switch, "speed": snappedf(speed, 0.001), "combo": combo_names.size()})
 	_clip_trick("land", {"fall": fall, "air_t": _air_t})
 	_air_from = ""
 	if park_mode:
-		_park_land_score()
 		return
 	if _air_t > 0.35:
 		var spins := int(round(absf(_air_spin) / PI)) * 180
@@ -1120,10 +1122,11 @@ func bail(why: String, cause := "") -> void:
 	flip_roll = 0.0
 	_grab_t = 0.0
 	_air_tricks.clear()
+	var lost_combo: int = combo_names.size()
 	if park_mode and not combo_names.is_empty():
 		combo_names.clear()
 		combo_pts = 0
-	_skate_ev("bail", {"cause": cause, "why": why, "speed": snappedf(speed, 0.001)})
+	_skate_ev("bail", {"cause": cause, "why": why, "speed": snappedf(speed, 0.001), "combo": lost_combo})
 	if skate_clips:
 		skate_clips.stop()
 	var d := heading_dir()

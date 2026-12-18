@@ -1,13 +1,16 @@
 class_name SkateparkAudio
 extends Node
 
-## MELON DIABLO's 31-clip "A Day at the Skatepark" audio controller (Dec 17 2026).
+## MELON DIABLO's 31-clip "A Day at the Skatepark" audio controller (v2 polish, Dec 17 2026).
 ## Headless-safe: loads all 31 Ogg Vorbis streams cleanly without throwing in --headless mode.
-## Handles speed-scaled concrete/wood wheel roll loops, metal/stone grind loops,
-## one-shot pools (push, ollie pop, landings, bails, grind locks), 6 combo chimes,
-## equal-power coastal ambience crossfade (morning/golden/dusk), and 32-bar music loop.
+## Routes to Music/Ambience/SFX buses, equal-power 2.5s ambience crossfade, smoothed roll/grind
+## gains (40 ms attack / 120 ms release), wood surface routing, ±4% one-shot pitch variation,
+## combo step lift (+1 dB/step for combo >= 2), combo drop on bail, and -4 dB bail ducking.
 
 const BASE := "res://assets/audio/skatepark/"
+const AMB_CROSSFADE_S := 2.5
+const AMB_MAX_GAIN := 0.55
+const MUSIC_BASE_DB := -10.0
 
 const ALL_FILES := [
 	"skate_roll_concrete_loop.ogg",
@@ -44,6 +47,15 @@ var loaded_count: int = 0
 var music_muted: bool = false
 var current_phase: String = "morning"
 
+# Telemetry counters for playtest verification (increment even in headless mode)
+var push_plays: int = 0
+var wood_land_plays: int = 0
+var wood_roll_frames: int = 0
+var combo_step_plays: int = 0
+var combo_drop_plays: int = 0
+var phase_crossfades: int = 0
+var last_one_shot_pitch: float = 1.0
+
 var _roll_concrete: AudioStreamPlayer
 var _roll_wood: AudioStreamPlayer
 var _grind_metal: AudioStreamPlayer
@@ -55,8 +67,27 @@ var _music: AudioStreamPlayer
 var _sfx_pool: Array[AudioStreamPlayer] = []
 var _sfx_idx: int = 0
 var _rr_counter: int = 0
+var _rng := RandomNumberGenerator.new()
+
+# Equal-power ambience crossfade state
+var _amb_from_phase: String = "morning"
+var _amb_fade_t: float = 1.0
+var _amb_weights: Dictionary = {"morning": 1.0, "golden": 0.0, "dusk": 0.0}
+
+# Smoothed roll/grind gains & pitch
+var _g_roll_conc: float = 0.0
+var _g_roll_wood: float = 0.0
+var _g_grind_metal: float = 0.0
+var _g_grind_stone: float = 0.0
+var _roll_pitch: float = 1.0
+
+# Bail ducking envelope (-4 dB, 150 ms attack, 600 ms release)
+var _duck_db: float = 0.0
+var _duck_hold_t: float = 0.0
 
 func setup() -> void:
+	_rng.seed = 20261217
+	Ambience.make_buses()
 	streams.clear()
 	loaded_count = 0
 	for fname in ALL_FILES:
@@ -69,18 +100,19 @@ func setup() -> void:
 				streams[fname] = st
 				loaded_count += 1
 
-	_roll_concrete = _make_player("RollConcrete", "skate_roll_concrete_loop.ogg", -60.0)
-	_roll_wood = _make_player("RollWood", "skate_roll_wood_loop.ogg", -60.0)
-	_grind_metal = _make_player("GrindMetal", "skate_grind_metal_loop.ogg", -60.0)
-	_grind_stone = _make_player("GrindStone", "skate_grind_stone_loop.ogg", -60.0)
-	_amb_morning = _make_player("AmbMorning", "amb_harbor_skatepark_morning.ogg", -60.0)
-	_amb_golden = _make_player("AmbGolden", "amb_harbor_skatepark_afternoon.ogg", -60.0)
-	_amb_dusk = _make_player("AmbDusk", "amb_harbor_skatepark_dusk.ogg", -60.0)
-	_music = _make_player("SkateparkMusic", "mus_skatepark_day_loop.ogg", -10.0)
+	_roll_concrete = _make_player("RollConcrete", "skate_roll_concrete_loop.ogg", -60.0, "SFX")
+	_roll_wood = _make_player("RollWood", "skate_roll_wood_loop.ogg", -60.0, "SFX")
+	_grind_metal = _make_player("GrindMetal", "skate_grind_metal_loop.ogg", -60.0, "SFX")
+	_grind_stone = _make_player("GrindStone", "skate_grind_stone_loop.ogg", -60.0, "SFX")
+	_amb_morning = _make_player("AmbMorning", "amb_harbor_skatepark_morning.ogg", -60.0, "Ambience")
+	_amb_golden = _make_player("AmbGolden", "amb_harbor_skatepark_afternoon.ogg", -60.0, "Ambience")
+	_amb_dusk = _make_player("AmbDusk", "amb_harbor_skatepark_dusk.ogg", -60.0, "Ambience")
+	_music = _make_player("SkateparkMusic", "mus_skatepark_day_loop.ogg", MUSIC_BASE_DB, "Music")
 
-	for i in range(6):
+	for i in range(8):
 		var p := AudioStreamPlayer.new()
 		p.name = "SfxOneShot_%d" % i
+		p.bus = "SFX"
 		add_child(p)
 		_sfx_pool.append(p)
 
@@ -91,22 +123,26 @@ func setup() -> void:
 		if _music.stream != null and not music_muted:
 			_music.play()
 
-	set_day_phase(current_phase)
+	set_day_phase(current_phase, true)
 
 func _is_headless() -> bool:
 	return DisplayServer.get_name() == "headless"
 
-func _make_player(nm: String, fname: String, db: float) -> AudioStreamPlayer:
+func _make_player(nm: String, fname: String, db: float, bus_name: String) -> AudioStreamPlayer:
 	var p := AudioStreamPlayer.new()
 	p.name = nm
 	p.volume_db = db
+	p.bus = bus_name
 	if streams.has(fname):
 		p.stream = streams[fname]
 	add_child(p)
 	return p
 
 func _play_one_shot(choices: Array, db: float = -4.0, pitch: float = 1.0) -> void:
-	if _is_headless() or choices.is_empty() or _sfx_pool.is_empty():
+	if choices.is_empty():
+		return
+	last_one_shot_pitch = pitch
+	if _is_headless() or _sfx_pool.is_empty():
 		return
 	var fname: String = str(choices[_rr_counter % choices.size()])
 	_rr_counter += 1
@@ -119,18 +155,54 @@ func _play_one_shot(choices: Array, db: float = -4.0, pitch: float = 1.0) -> voi
 	p.pitch_scale = pitch
 	p.play()
 
-func set_day_phase(phase: String) -> void:
+func set_day_phase(phase: String, immediate: bool = false) -> void:
+	if phase == current_phase and not immediate:
+		return
+	_amb_from_phase = current_phase
 	current_phase = phase
-	# Equal-power linear gains per MELON DIABLO's wiring note
-	var g_m: float = 1.0 if phase == "morning" else 0.0
-	var g_g: float = 1.0 if phase == "golden" else 0.0
-	var g_d: float = 1.0 if phase == "dusk" else 0.0
+	if immediate:
+		_amb_fade_t = 1.0
+		for k in ["morning", "golden", "dusk"]:
+			_amb_weights[k] = 1.0 if k == phase else 0.0
+		_apply_ambience_gains()
+	else:
+		_amb_fade_t = 0.0
+		phase_crossfades += 1
+
+func _apply_ambience_gains() -> void:
+	var duck_lin := db_to_linear(_duck_db)
 	if _amb_morning != null:
-		_amb_morning.volume_db = linear_to_db(maxf(g_m * 0.55, 0.0001))
+		_amb_morning.volume_db = linear_to_db(maxf(float(_amb_weights["morning"]) * AMB_MAX_GAIN * duck_lin, 0.0001))
 	if _amb_golden != null:
-		_amb_golden.volume_db = linear_to_db(maxf(g_g * 0.55, 0.0001))
+		_amb_golden.volume_db = linear_to_db(maxf(float(_amb_weights["golden"]) * AMB_MAX_GAIN * duck_lin, 0.0001))
 	if _amb_dusk != null:
-		_amb_dusk.volume_db = linear_to_db(maxf(g_d * 0.55, 0.0001))
+		_amb_dusk.volume_db = linear_to_db(maxf(float(_amb_weights["dusk"]) * AMB_MAX_GAIN * duck_lin, 0.0001))
+	if _music != null:
+		_music.volume_db = MUSIC_BASE_DB + _duck_db
+
+func _process(delta: float) -> void:
+	var dirty := false
+	if _amb_fade_t < 1.0:
+		_amb_fade_t = minf(1.0, _amb_fade_t + delta / AMB_CROSSFADE_S)
+		var g_out := cos(_amb_fade_t * PI * 0.5)
+		var g_in := sin(_amb_fade_t * PI * 0.5)
+		for k in ["morning", "golden", "dusk"]:
+			if k == current_phase:
+				_amb_weights[k] = g_in
+			elif k == _amb_from_phase:
+				_amb_weights[k] = g_out
+			else:
+				_amb_weights[k] = maxf(0.0, float(_amb_weights[k]) - delta / AMB_CROSSFADE_S)
+		dirty = true
+	if _duck_hold_t > 0.0:
+		_duck_hold_t = maxf(0.0, _duck_hold_t - delta)
+		_duck_db = move_toward(_duck_db, -4.0, (4.0 / 0.15) * delta)
+		dirty = true
+	elif _duck_db < -0.001:
+		_duck_db = move_toward(_duck_db, 0.0, (4.0 / 0.60) * delta)
+		dirty = true
+	if dirty:
+		_apply_ambience_gains()
 
 func toggle_music() -> void:
 	music_muted = not music_muted
@@ -141,40 +213,59 @@ func toggle_music() -> void:
 	elif not _is_headless() and _music.stream != null:
 		_music.play()
 
-func update_motion(speed: float, grounded: bool, grinding: bool, on_wood: bool = false, stone_grind: bool = false) -> void:
+func _smooth_gain(cur: float, target: float, dt: float) -> float:
+	var tau := 0.04 if target > cur else 0.12
+	return lerpf(cur, target, clampf(dt / maxf(tau, 0.001), 0.0, 1.0))
+
+func update_motion(speed: float, grounded: bool, grinding: bool, on_wood: bool = false, stone_grind: bool = false, dt: float = 0.016667) -> void:
 	var spd_norm: float = clampf((speed - 0.4) / 10.0, 0.0, 1.0)
 	var roll_gain: float = spd_norm * 0.65 if (grounded and not grinding and speed > 0.4) else 0.0
+	if on_wood and roll_gain > 0.01:
+		wood_roll_frames += 1
+	_g_roll_conc = _smooth_gain(_g_roll_conc, 0.0 if on_wood else roll_gain, dt)
+	_g_roll_wood = _smooth_gain(_g_roll_wood, roll_gain if on_wood else 0.0, dt)
+	_roll_pitch = lerpf(_roll_pitch, lerpf(0.85, 1.25, spd_norm), clampf(dt / 0.08, 0.0, 1.0))
 	if _roll_concrete != null:
-		_roll_concrete.volume_db = linear_to_db(maxf(0.0 if on_wood else roll_gain, 0.0001))
-		_roll_concrete.pitch_scale = lerpf(0.85, 1.25, spd_norm)
+		_roll_concrete.volume_db = linear_to_db(maxf(_g_roll_conc, 0.0001))
+		_roll_concrete.pitch_scale = _roll_pitch
 	if _roll_wood != null:
-		_roll_wood.volume_db = linear_to_db(maxf(roll_gain if on_wood else 0.0, 0.0001))
-		_roll_wood.pitch_scale = lerpf(0.85, 1.25, spd_norm)
+		_roll_wood.volume_db = linear_to_db(maxf(_g_roll_wood, 0.0001))
+		_roll_wood.pitch_scale = _roll_pitch
 	var grind_gain: float = clampf(0.35 + spd_norm * 0.45, 0.0, 0.85) if grinding else 0.0
+	_g_grind_metal = _smooth_gain(_g_grind_metal, 0.0 if stone_grind else grind_gain, dt)
+	_g_grind_stone = _smooth_gain(_g_grind_stone, grind_gain if stone_grind else 0.0, dt)
 	if _grind_metal != null:
-		_grind_metal.volume_db = linear_to_db(maxf(0.0 if stone_grind else grind_gain, 0.0001))
+		_grind_metal.volume_db = linear_to_db(maxf(_g_grind_metal, 0.0001))
 	if _grind_stone != null:
-		_grind_stone.volume_db = linear_to_db(maxf(grind_gain if stone_grind else 0.0, 0.0001))
+		_grind_stone.volume_db = linear_to_db(maxf(_g_grind_stone, 0.0001))
 
 func on_park_event(ev: Dictionary, combo_count: int = 1, on_wood: bool = false) -> void:
 	var kind: String = str(ev.get("kind", ""))
 	match kind:
 		"push":
-			_play_one_shot(["skate_push_01.ogg", "skate_push_02.ogg", "skate_push_03.ogg", "skate_push_04.ogg"], -5.0)
+			push_plays += 1
+			_play_one_shot(["skate_push_01.ogg", "skate_push_02.ogg", "skate_push_03.ogg", "skate_push_04.ogg"], -5.0, _rng.randf_range(0.96, 1.04))
 		"pop":
-			_play_one_shot(["skate_ollie_pop_01.ogg", "skate_ollie_pop_02.ogg", "skate_ollie_pop_03.ogg"], -3.5)
+			_play_one_shot(["skate_ollie_pop_01.ogg", "skate_ollie_pop_02.ogg", "skate_ollie_pop_03.ogg"], -3.5, _rng.randf_range(0.98, 1.02))
 		"land":
+			var p_var := _rng.randf_range(0.96, 1.04)
 			if on_wood:
-				_play_one_shot(["skate_land_wood_01.ogg", "skate_land_wood_02.ogg"], -3.0)
+				wood_land_plays += 1
+				_play_one_shot(["skate_land_wood_01.ogg", "skate_land_wood_02.ogg"], -3.0, p_var)
 			else:
-				_play_one_shot(["skate_land_concrete_01.ogg", "skate_land_concrete_02.ogg", "skate_land_concrete_03.ogg"], -3.0)
-			var step_idx: int = clampi(combo_count, 1, 4)
-			_play_one_shot(["skate_combo_0%d.ogg" % step_idx], -6.5)
+				_play_one_shot(["skate_land_concrete_01.ogg", "skate_land_concrete_02.ogg", "skate_land_concrete_03.ogg"], -3.0, p_var)
+			if combo_count >= 2:
+				var step_idx: int = clampi(combo_count - 1, 1, 4)
+				var lift_db: float = minf(float(step_idx - 1), 3.0)
+				combo_step_plays += 1
+				_play_one_shot(["skate_combo_0%d.ogg" % step_idx], -6.5 + lift_db, 1.0)
 		"grind_start":
-			_play_one_shot(["skate_grind_lock_01.ogg", "skate_grind_lock_02.ogg"], -3.5)
+			_play_one_shot(["skate_grind_lock_01.ogg", "skate_grind_lock_02.ogg"], -3.5, _rng.randf_range(0.97, 1.03))
 		"combo_bank":
-			_play_one_shot(["skate_combo_bank.ogg"], -4.0)
+			_play_one_shot(["skate_combo_bank.ogg"], -4.0, 1.0)
 		"bail":
-			_play_one_shot(["skate_bail_01.ogg", "skate_bail_02.ogg", "skate_bail_03.ogg"], -2.5)
+			_duck_hold_t = 0.20
+			_play_one_shot(["skate_bail_01.ogg", "skate_bail_02.ogg", "skate_bail_03.ogg"], -2.5, _rng.randf_range(0.96, 1.04))
 			if combo_count > 1:
-				_play_one_shot(["skate_combo_drop.ogg"], -5.5)
+				combo_drop_plays += 1
+				_play_one_shot(["skate_combo_drop.ogg"], -5.5, 1.0)

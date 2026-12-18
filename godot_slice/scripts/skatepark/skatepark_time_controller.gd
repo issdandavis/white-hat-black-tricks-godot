@@ -3,8 +3,8 @@ extends Node
 
 ## Single-call Morning -> Golden Hour -> Dusk lighting & atmosphere controller
 ## for "A Day at the Skatepark" (Harbor End, Port Angeles-inspired PNW coast).
-## Uses AgX tonemapping, mixed warm-amber/warm-white streetlamps at dusk, and
-## a warm pale-gold moon (never blue moon).
+## Uses AgX tonemapping, mixed warm-amber/warm-white streetlamps + festoon string lights
+## + skate-shack interior glow at dusk, and a warm pale-gold moon (never blue moon).
 
 enum TimeOfDay { MORNING = 0, GOLDEN_HOUR = 1, DUSK = 2 }
 
@@ -18,6 +18,10 @@ var lamp_lights: Array[Light3D] = []
 var lamp_base_energies: Array[float] = []
 var lamp_bulb_mats: Array[StandardMaterial3D] = []
 var lamp_bulb_colors: Array[Color] = []
+
+var emissive_mats: Array[StandardMaterial3D] = []
+var emissive_colors: Array[Color] = []
+var emissive_energies: Array[float] = []
 
 var current_preset: int = TimeOfDay.MORNING
 var current_t: float = 0.0
@@ -34,6 +38,11 @@ func register_lamp(light: Light3D, base_energy: float, bulb_mat: StandardMateria
 	lamp_base_energies.append(base_energy)
 	lamp_bulb_mats.append(bulb_mat)
 	lamp_bulb_colors.append(bulb_color)
+
+func register_emissive_accent(mat: StandardMaterial3D, color: Color, base_energy: float) -> void:
+	emissive_mats.append(mat)
+	emissive_colors.append(color)
+	emissive_energies.append(base_energy)
 
 func apply_time_of_day(preset: int) -> void:
 	current_preset = clampi(preset, 0, 2)
@@ -120,7 +129,14 @@ func set_time_t(t: float) -> void:
 		if bm != null:
 			bm.emission_enabled = lamp_factor > 0.01
 			bm.emission = lamp_bulb_colors[i]
-			bm.emission_energy_multiplier = 8.0 * lamp_factor
+			bm.emission_energy_multiplier = 8.5 * lamp_factor
+
+	for i in emissive_mats.size():
+		var em: StandardMaterial3D = emissive_mats[i]
+		if em != null:
+			em.emission_enabled = lamp_factor > 0.01
+			em.emission = emissive_colors[i]
+			em.emission_energy_multiplier = emissive_energies[i] * lamp_factor
 
 	if water_mat != null:
 		water_mat.set_shader_parameter("deep_color", (k_a.water_deep as Color).lerp(k_b.water_deep as Color, w))
@@ -142,12 +158,12 @@ func _preset_morning() -> Dictionary:
 		"sun_disc": 16.0,
 		"exposure": 1.02,
 		"sky_contrib": 0.85,
-		"amb_color": Color(0.66, 0.74, 0.80),
+		"amb_color": Color(0.48, 0.62, 0.80),
 		"amb_energy": 0.50,
 		"fog_color": Color(0.74, 0.82, 0.87),
-		"fog_density": 0.0012,
-		"fog_sky": 0.16,
-		"aerial": 0.32,
+		"fog_density": 0.0011,
+		"fog_sky": 0.15,
+		"aerial": 0.30,
 		"glow_int": 0.35,
 		"glow_bloom": 0.06,
 		"lamp_on": 0.0,
@@ -160,7 +176,7 @@ func _preset_golden() -> Dictionary:
 		"sun_pitch": -10.5,
 		"sun_yaw": 58.0,
 		"sun_color": Color(1.0, 0.64, 0.32),
-		"sun_energy": 2.35,
+		"sun_energy": 2.55,
 		"moon_energy": 0.0,
 		"sky_top": Color(0.20, 0.33, 0.56),
 		"sky_horizon": Color(0.96, 0.58, 0.34),
@@ -170,15 +186,15 @@ func _preset_golden() -> Dictionary:
 		"sun_disc": 24.0,
 		"exposure": 1.04,
 		"sky_contrib": 0.82,
-		"amb_color": Color(0.84, 0.60, 0.44),
+		"amb_color": Color(0.46, 0.54, 0.72),
 		"amb_energy": 0.46,
 		"fog_color": Color(0.88, 0.58, 0.38),
-		"fog_density": 0.0011,
-		"fog_sky": 0.15,
-		"aerial": 0.28,
-		"glow_int": 0.55,
-		"glow_bloom": 0.10,
-		"lamp_on": 0.28,
+		"fog_density": 0.0010,
+		"fog_sky": 0.14,
+		"aerial": 0.26,
+		"glow_int": 0.58,
+		"glow_bloom": 0.11,
+		"lamp_on": 0.48,
 		"water_deep": Color(0.05, 0.11, 0.19),
 		"water_shallow": Color(0.18, 0.19, 0.20),
 	}
@@ -187,25 +203,25 @@ func _preset_dusk() -> Dictionary:
 	return {
 		"sun_pitch": -3.5,
 		"sun_yaw": 74.0,
-		"sun_color": Color(0.92, 0.42, 0.34),
-		"sun_energy": 0.15,
+		"sun_color": Color(0.94, 0.44, 0.30),
+		"sun_energy": 0.14,
 		"moon_energy": 0.26,
-		"sky_top": Color(0.04, 0.07, 0.17),
-		"sky_horizon": Color(0.46, 0.22, 0.33),
-		"ground_bot": Color(0.04, 0.05, 0.08),
-		"ground_hor": Color(0.22, 0.14, 0.19),
-		"sky_curve": 0.09,
+		"sky_top": Color(0.035, 0.065, 0.16),
+		"sky_horizon": Color(0.50, 0.25, 0.30),
+		"ground_bot": Color(0.035, 0.045, 0.075),
+		"ground_hor": Color(0.24, 0.15, 0.18),
+		"sky_curve": 0.085,
 		"sun_disc": 14.0,
-		"exposure": 1.12,
-		"sky_contrib": 0.68,
-		"amb_color": Color(0.26, 0.22, 0.30),
-		"amb_energy": 0.24,
-		"fog_color": Color(0.22, 0.16, 0.23),
-		"fog_density": 0.0016,
+		"exposure": 1.14,
+		"sky_contrib": 0.64,
+		"amb_color": Color(0.22, 0.20, 0.28),
+		"amb_energy": 0.22,
+		"fog_color": Color(0.20, 0.15, 0.22),
+		"fog_density": 0.0015,
 		"fog_sky": 0.14,
-		"aerial": 0.25,
-		"glow_int": 0.88,
-		"glow_bloom": 0.18,
+		"aerial": 0.24,
+		"glow_int": 0.94,
+		"glow_bloom": 0.22,
 		"lamp_on": 1.0,
 		"water_deep": Color(0.02, 0.05, 0.10),
 		"water_shallow": Color(0.06, 0.08, 0.14),

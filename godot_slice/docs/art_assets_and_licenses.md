@@ -221,3 +221,14 @@ All CC0 (https://polyhaven.com/license, https://docs.ambientcg.com/license/). Al
 - **Codet (skatepark_ml/ & skatepark_npcs/):** Original trained residual MLP (data/skatepark/ml_path_bend_policy_skatepark.json), 10-state/32-transition blend table (data/skatepark/skatepark_mocap_blends.json + scripts/skatepark/skatepark_blend_bridge.gd), and 8-skater deterministic day-cycle hangout/reaction engine (data/skatepark/skatepark_roster_and_reactions.json + scripts/skatepark/skatepark_npc_director.gd + scripts/skatepark/replay_timeline.gd). License: MIT.
 - **MELON DIABLO (skatepark_audio/):** 31 Ogg Vorbis 44.1 kHz stereo files in assets/audio/skatepark/ wired via scripts/skatepark/skatepark_audio.gd. Skate/foley/ambience: Freesound CC0 recordings (verified CC0, edited/looped offline); combo chimes & 32-bar music loop: original compositions rendered via FluidSynth + MuseScore General SoundFont (MIT).
 | Articulated Skateboard Presets (95A stiff & 82A soft) + board-select UI icons | `assets/skatepark/husky_skate/harbor_board_stiff.glb`, `harbor_board_soft.glb`, `ui_board_stiff_icon.png`, `ui_board_soft_icon.png` | Graphy 2, 100% original Blender 5.3 + NumPy/PIL PBR textures (Dec 17, 2026; clean-room, no HUSKY CC BY-NC assets) | Ours |
+
+## Skatepark Polish Pass 2, Fixed Hero Skater & Audio v2 (Dec 17, 2026)
+
+| Asset / Path | Creator | License | Notes |
+|---|---|---|---|
+| `assets/skatepark/npcs/npc_{skater_flannel,skater_hoodie,spectator_rainjacket,spectator_beanie}.glb` | Graphy 2 (WHBT) | Ours / Project-owned | 4 stylized PBR 23-bone Unreal-named crowd NPCs with baked `Idle_Hangout` loop; replaces capsule fallbacks |
+| `assets/skatepark/props/{harbor_skate_shack,bike_rack_coastal,cedar_trash_bin}.glb` | Graphy 2 (WHBT) | Ours / Project-owned | Timber Skate Shack with emissive interior windows, wave bike rack, cedar park trash bins |
+| `assets/skatepark/foliage/{douglas_fir,blossom_alder}.glb` | Graphy 2 (WHBT) | Ours / Project-owned | Rebuilt layered-bough Douglas firs & Y-forked blossom alders |
+| `assets/skatepark/textures/{plywood_ramp,concrete_scuffed}_{albedo,normal,roughness}.png` | Graphy 2 (WHBT) | Ours / Project-owned | Weathered Baltic-birch ramp plywood & scuffed skatepark concrete PBR sets |
+| `assets/skatepark/harbor_skater_hero.glb` | Graphy 2 (WHBT) | Ours / Project-owned | Refreshed Pass 1 hero rig: per-part vertex weights eliminate hip-seam sliver at 23.6° lean + burnt-ochre hood & amber beanie stripe |
+| `assets/audio/skatepark/skate_grind_metal_loop.ogg`, `skate_ollie_pop_03.ogg` | MELON DIABLO (WHBT) | CC0 1.0 (Freesound #845524, #348321) | v2 seamless 3.00s metal grind loop & full 0.44s ollie pop tail |

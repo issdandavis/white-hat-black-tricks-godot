@@ -139,8 +139,9 @@ func _on_player_park_event(ev: Dictionary) -> void:
 	if npc_cast != null and player != null and is_instance_valid(player):
 		npc_cast.on_player_event(ev, player.global_position - global_position)
 	if audio_ctrl != null and player != null and is_instance_valid(player):
-		var cc: int = maxi(player.combo_names.size(), 1) if "combo_names" in player else 1
-		audio_ctrl.on_park_event(ev, cc)
+		var cc: int = int(ev.get("combo", maxi(player.combo_names.size(), 1) if "combo_names" in player else 1))
+		var on_wood: bool = ("surface" in player) and str(player.surface) == "wood"
+		audio_ctrl.on_park_event(ev, cc, on_wood)
 
 ## Evaluates the 60 Hz MLPathBender policy for a given speed (m/s) and path curvature (1/m).
 func ml_bend_preview(spd: float, curvature: float) -> Dictionary:
@@ -237,9 +238,12 @@ func prism(profile: Array, width: float, origin: Vector3, yaw: float, c: Color) 
 	sb.rotation.y = yaw
 	var mi := MeshInstance3D.new()
 	mi.mesh = mesh
-	var rm := mat(c, 0.72, 0.0)
-	rm.cull_mode = BaseMaterial3D.CULL_DISABLED
-	mi.material_override = rm
+	if coastal_env != null and coastal_env.mat_plywood != null:
+		mi.material_override = coastal_env.mat_plywood
+	else:
+		var rm := mat(c, 0.72, 0.0)
+		rm.cull_mode = BaseMaterial3D.CULL_DISABLED
+		mi.material_override = rm
 	sb.add_child(mi)
 	var cs := CollisionShape3D.new()
 	var shp := mesh.create_trimesh_shape()
@@ -321,7 +325,7 @@ func _bowl() -> void:
 	var sb := _body(Vector3.ZERO, Color(0.45, 0.43, 0.40))
 	var mi := MeshInstance3D.new()
 	mi.mesh = mesh
-	mi.material_override = coastal_env.mat_concrete if (coastal_env != null and coastal_env.mat_concrete != null) else mat(Color(0.45, 0.43, 0.40), 0.80)
+	mi.material_override = coastal_env.mat_concrete_scuffed if (coastal_env != null and coastal_env.mat_concrete_scuffed != null) else (coastal_env.mat_concrete if (coastal_env != null and coastal_env.mat_concrete != null) else mat(Color(0.45, 0.43, 0.40), 0.80))
 	sb.add_child(mi)
 	var cs := CollisionShape3D.new()
 	var shp := mesh.create_trimesh_shape()
@@ -329,7 +333,9 @@ func _bowl() -> void:
 	cs.shape = shp
 	sb.add_child(cs)
 	# turquoise pool-tile rim border around the bowl deck (visual only, flush)
-	var tile_m := mat(Color(0.16, 0.56, 0.68), 0.35, 0.1)
+	var tile_m := mat(Color(0.16, 0.56, 0.68), 0.30, 0.1)
+	tile_m.clearcoat_enabled = true
+	tile_m.clearcoat = 0.65
 	var rim_w := 0.28
 	var rims := [
 		[Vector3(bx.size.x + rim_w * 2.0, 0.012, rim_w), Vector3(bx.position.x + bx.size.x * 0.5, 0.006, bx.position.y - rim_w * 0.5)],
@@ -461,6 +467,7 @@ func _place_glb(path: String, nm: String, xf: Transform3D, with_collision: bool)
 				if c is StaticBody3D:
 					(c as StaticBody3D).collision_layer = 1
 					(c as StaticBody3D).collision_mask = 1
+					(c as StaticBody3D).set_meta("surface", "wood")
 	return inst
 
 func _mesh_instances(n: Node) -> Array:
@@ -753,7 +760,8 @@ func _physics_process(delta: float) -> void:
 		var air_a: bool = bool(player._airborne) if "_airborne" in player else false
 		var gr_a: bool = (not player.grinding.is_empty()) if "grinding" in player else ((not player.grind.is_empty()) if "grind" in player else false)
 		var stone_g: bool = gr_a and ("grinding" in player) and str(player.grinding.get("kind", "")) == "ledge"
-		audio_ctrl.update_motion(spd_a, not air_a, gr_a, false, stone_g)
+		var on_wood_a: bool = ("surface" in player) and str(player.surface) == "wood"
+		audio_ctrl.update_motion(spd_a, not air_a, gr_a, on_wood_a, stone_g, delta)
 	if blend_bridge != null and blend_bridge.loaded and player != null and is_instance_valid(player):
 		var want := "idle"
 		if "bail_t" in player and float(player.bail_t) > 0.0:
