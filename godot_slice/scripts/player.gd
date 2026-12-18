@@ -151,6 +151,7 @@ var _skate_seq := 0
 var wheels: Array = []         # 4 x {id, grounded, pos, n}, refreshed every physics tick while riding
 var skate_clips                # SkateClipPlayer (set in _ready when the model has an AnimationPlayer)
 var log_skate := false         # tests: print every skate event
+var husky_skate := HuskySkatePhysics.new()   # clean-room HUSKY-inspired lean-to-turn, spring-damper trucks & poses
 
 # --- v10 gait state ---
 var gait := "walk"             # walk | jog | sprint (what the Run button asks for)
@@ -241,35 +242,7 @@ func _ready() -> void:
 	add_child(sparks)
 
 static func make_board_visual() -> Node3D:
-	var b := Node3D.new()
-	b.name = "Board"
-	var deck := MeshInstance3D.new()
-	var dm := BoxMesh.new()
-	dm.size = Vector3(0.24, 0.035, 0.84)
-	deck.mesh = dm
-	deck.material_override = PersonModel.m(Color(1.0, 0.3, 0.55))
-	deck.position.y = 0.11
-	b.add_child(deck)
-	var grip := MeshInstance3D.new()
-	var gm := BoxMesh.new()
-	gm.size = Vector3(0.22, 0.01, 0.8)
-	grip.mesh = gm
-	grip.material_override = PersonModel.m(Color(0.12, 0.1, 0.18))
-	grip.position.y = 0.13
-	b.add_child(grip)
-	for z in [-0.28, 0.28]:
-		for x in [-0.09, 0.09]:
-			var w := MeshInstance3D.new()
-			var cm := CylinderMesh.new()
-			cm.top_radius = 0.035
-			cm.bottom_radius = 0.035
-			cm.height = 0.04
-			w.mesh = cm
-			w.material_override = PersonModel.m(Color(0.2, 0.95, 1.0), 0.6)
-			w.rotation.z = PI / 2
-			w.position = Vector3(x, 0.04, z)
-			b.add_child(w)
-	return b
+	return HuskySkateRig.build_board()
 
 func _attach_board(where: String) -> void:
 	if board.get_parent():
@@ -330,6 +303,8 @@ func _physics_process(delta: float) -> void:
 		board_action()
 	if not frozen and Input.is_action_just_pressed("drop_board") and board_state == "carry":
 		drop_board()
+	if not frozen and InputMap.has_action("truck_preset") and Input.is_action_just_pressed("truck_preset"):
+		toggle_truck_preset()
 	floor_max_angle = deg_to_rad(PARK_MAX_FLOOR) if (park_mode and board_state == "ride") else deg_to_rad(50.0)
 	# slope-aware riding keeps the travelled distance equal to the integrated speed; the park integrates its own surface tangent
 	floor_constant_speed = board_state == "ride" and not park_mode
@@ -641,17 +616,42 @@ func _surface_below() -> String:
 	return str(c.get_meta("surface", "paved")) if c else "paved"
 
 # ---------------- board: carry / ride / drop ----------------
+func set_truck_preset(preset: String) -> String:
+	var p_name := husky_skate.set_truck_preset(preset)
+	var params := husky_skate.get_preset_params()
+	HuskySkateRig.apply_articulation(board, husky_skate.deck_lean, husky_skate.truck_yaw, husky_skate.wheel_spin, p_name)
+	_trick("Trucks: %s (Kp %.1f)" % [str(params["label"]), float(params["kp"])], 0)
+	_skate_ev("truck_preset", {"preset": p_name, "kp": float(params["kp"]), "kd": float(params["kd"])})
+	return p_name
+
+func toggle_truck_preset() -> String:
+	return set_truck_preset("soft" if husky_skate.preset_name == "stiff" else "stiff")
+
+func get_truck_preset() -> String:
+	return husky_skate.preset_name
+
+func apply_bump_impulse(impact_strength: float, side: float = 1.0) -> Dictionary:
+	var res := husky_skate.apply_bump_impulse(impact_strength, side)
+	if bool(res["should_bail"]):
+		bail("Lost balance on bump", "balance")
+	elif bool(res["recovered"]):
+		_skate_ev("bump_recover", {"impact": snappedf(impact_strength, 0.001), "preset": husky_skate.preset_name})
+	return res
+
 func board_action() -> void:
 	match board_state:
 		"carry":
 			_airborne = false
 			heading = model.rotation.y
 			speed = clampf(Vector2(velocity.x, velocity.z).length(), 0.0, 7.0)
+			husky_skate.reset()
+			husky_skate.set_phase("mount", 0.28)
 			_attach_board("ride")
 			_trick("Drop in", 0)
 		"ride":
 			_end_grind("dismount")
 			_set_manual(false, "dismount")
+			husky_skate.set_phase("dismount", 0.24)
 			_attach_board("carry")
 			model.clear_skate_pose()
 			model.rotation = Vector3(0, heading, 0)
@@ -747,8 +747,8 @@ func _board_tick(delta: float) -> void:
 			_land()
 			if board_state != "ride":
 				return
-		var turn := lerpf(2.8, 1.5, clampf(speed / 12.0, 0.0, 1.0))
-		heading -= inp.x * turn * delta
+		husky_skate.step(delta, inp.x, speed, true, _push_t > 0.0, _push_t, 0.4 * (_charge / CHARGE_MAX))
+		heading += husky_skate.yaw_rate * delta
 		# push (hold forward = keep pushing, Shift = push harder)
 		var cap := MAX_PUSH_RUN if Input.is_action_pressed("run") else MAX_PUSH
 		if inp.y < -0.3 and _push_cd <= 0.0 and not manual:
@@ -870,6 +870,7 @@ func _board_tick(delta: float) -> void:
 			_air_from = ""
 		velocity.y -= gravity * delta
 		_air_t += delta
+		husky_skate.step(delta, 0.0, speed, false, false, 0.0, 0.35)
 		var spin := inp.x * 4.2 * delta
 		heading -= spin
 		_air_spin += spin
@@ -919,6 +920,10 @@ func _board_tick(delta: float) -> void:
 				return
 			if imp3 > 1.0:
 				speed *= 0.4
+				var bside := 1.0 if nn.dot(board.global_transform.basis.x) >= 0.0 else -1.0
+				var bres := husky_skate.apply_bump_impulse(imp3, bside)
+				if bool(bres["recovered"]):
+					_skate_ev("bump_recover", {"impact": snappedf(imp3, 0.001), "why": "wall_brush"})
 			continue
 		if absf(nn.y) < 0.4 and nn.dot(d) < -0.6:
 			var impact := -hv_before.dot(Vector2(nn.x, nn.z).normalized())
@@ -928,6 +933,10 @@ func _board_tick(delta: float) -> void:
 				bail("Slammed into a car" if hit_car else "Slammed into a wall", "wall")
 				return
 			speed *= 0.3
+			var bside2 := 1.0 if nn.dot(board.global_transform.basis.x) >= 0.0 else -1.0
+			var bres2 := husky_skate.apply_bump_impulse(impact, bside2)
+			if bool(bres2["recovered"]):
+				_skate_ev("bump_recover", {"impact": snappedf(impact, 0.001), "why": "wall_brush"})
 	# visuals
 	if park_mode:
 		_park_visuals(on_floor)
@@ -941,7 +950,9 @@ func _board_tick(delta: float) -> void:
 	var crouch := 0.25 + (0.4 if not on_floor else 0.0) + (0.2 if speed > 7.0 else 0.0) + (0.25 if _grab_t > 0.0 else 0.0) + 0.4 * (_charge / CHARGE_MAX)
 	if park_mode:
 		_park_tick(delta, on_floor)
-	model.skate_pose(delta, crouch, -inp.x * clampf(speed / 6.0, 0.0, 1.0), _push_t)
+	HuskySkateRig.apply_articulation(board, husky_skate.deck_lean, husky_skate.truck_yaw, husky_skate.wheel_spin, husky_skate.preset_name)
+	var visual_lean := clampf(husky_skate.carve_pose_lean / deg_to_rad(18.0), -1.25, 1.25)
+	model.skate_pose(delta, crouch, visual_lean, _push_t, husky_skate.current_pose)
 	_wheel_rays()
 
 func _land() -> void:
@@ -978,6 +989,11 @@ func _land() -> void:
 			heading = wrapf(heading + PI, -PI, PI)
 			vs = -vs
 		speed = maxf(vs, hv.length())
+	if _landing_impact >= HuskySkatePhysics.BUMP_RECOVER_MIN:
+		var lside := 1.0 if husky_skate.deck_lean >= 0.0 else -1.0
+		var lres := husky_skate.apply_bump_impulse(minf(_landing_impact * 0.55, HuskySkatePhysics.BUMP_BAIL_THRESHOLD - 0.5), lside)
+		if bool(lres["recovered"]):
+			_skate_ev("bump_recover", {"impact": snappedf(_landing_impact, 0.001), "why": "landing"})
 	_skate_ev("land", {"air_t": snappedf(_air_t, 0.001), "fall": snappedf(fall, 0.001), "from": _air_from, "impact": snappedf(_landing_impact, 0.001),
 		"spin_deg": int(round(rad_to_deg(absf(_air_spin)))), "switch": switch, "speed": snappedf(speed, 0.001)})
 	_clip_trick("land", {"fall": fall, "air_t": _air_t})
@@ -1283,6 +1299,10 @@ func skate_snapshot() -> Dictionary:
 		"air_t": snappedf(_air_t, 0.001) if st == "air" else 0.0, "takeoff_y": snappedf(_takeoff_y, 0.001),
 		"trick_text": trick_text if trick_timer > 0.0 else "",
 		"clip": skate_clips.current() if skate_clips else "",
+		"deck_lean": snappedf(husky_skate.deck_lean, 0.0001),
+		"truck_yaw": snappedf(husky_skate.truck_yaw, 0.0001),
+		"truck_preset": husky_skate.preset_name,
+		"pose_phase": husky_skate.pose_phase,
 	}
 
 

@@ -534,19 +534,25 @@ func _animate_body(delta: float, speed: float) -> void:
 
 ## Skateboard stance (sideways on the board). crouch 0..1, lean -1..1,
 ## push 0..1 = back-foot kick phase (0 = not pushing).
-func skate_pose(delta: float, crouch: float, lean: float, push: float) -> void:
+func skate_pose(delta: float, crouch: float, lean: float, push: float, husky_pose: Dictionary = {}) -> void:
 	_t += delta * 2.0
-	_hips.position.y = lerpf(_hips.position.y, 0.92 - 0.28 * crouch, 0.3)
-	_pose_leg("l", -0.3 - 0.5 * crouch, 0.35 + 1.0 * crouch)
+	var eff_crouch := float(husky_pose.get("crouch", crouch)) if not husky_pose.is_empty() else crouch
+	var hip_drop := float(husky_pose.get("hip_drop", 0.28 * eff_crouch)) if not husky_pose.is_empty() else 0.28 * crouch
+	var arm_spread := float(husky_pose.get("arm_spread", 0.9)) if not husky_pose.is_empty() else 0.9
+	var torso_yaw := float(husky_pose.get("torso_yaw", -0.45)) if not husky_pose.is_empty() else -0.45
+	var torso_roll := float(husky_pose.get("torso_roll", lean * 0.25)) if not husky_pose.is_empty() else lean * 0.25
+	var torso_pitch := float(husky_pose.get("torso_pitch", 0.15 * eff_crouch)) if not husky_pose.is_empty() else 0.15 * crouch
+	_hips.position.y = lerpf(_hips.position.y, 0.92 - hip_drop - 0.14 * eff_crouch, 0.3)
+	_pose_leg("l", -0.3 - 0.5 * eff_crouch, 0.35 + 1.0 * eff_crouch)
 	if push > 0.0:
 		_pose_leg("r", sin(push * TAU) * 0.9, 0.3 + maxf(0.0, -cos(push * TAU)) * 0.6)
 	else:
-		_pose_leg("r", 0.3 - 0.5 * crouch, 0.35 + 1.0 * crouch)
-	_pose_arm("l", -0.2, -0.3, 0.9 + lean * 0.4)
-	_pose_arm("r", -0.2, -0.3, -0.9 + lean * 0.4)
-	_torso.rotation.x = lerpf(_torso.rotation.x, 0.15 * crouch, 0.2)
-	_torso.rotation.y = lerpf(_torso.rotation.y, -0.45, 0.2)
-	_torso.rotation.z = lerpf(_torso.rotation.z, lean * 0.25, 0.2)
+		_pose_leg("r", 0.3 - 0.5 * eff_crouch, 0.35 + 1.0 * eff_crouch)
+	_pose_arm("l", -0.2, -0.3, arm_spread + lean * 0.4)
+	_pose_arm("r", -0.2, -0.3, -arm_spread + lean * 0.4)
+	_torso.rotation.x = lerpf(_torso.rotation.x, torso_pitch, 0.25)
+	_torso.rotation.y = lerpf(_torso.rotation.y, torso_yaw, 0.25)
+	_torso.rotation.z = lerpf(_torso.rotation.z, torso_roll, 0.25)
 	_head.rotation.y = lerpf(_head.rotation.y, -0.9, 0.2)
 
 func clear_skate_pose() -> void:

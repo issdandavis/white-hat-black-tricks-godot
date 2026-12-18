@@ -560,14 +560,14 @@ func _face_tick(delta: float) -> void:
 		face.set_expression(want)
 
 ## Skateboard stance: the CMU skate-push clip, frozen on the coast frame unless pushing.
-func skate_pose(delta: float, crouch: float, lean: float, push: float) -> void:
+func skate_pose(delta: float, crouch: float, lean: float, push: float, husky_pose: Dictionary = {}) -> void:
 	if hero != "jules":
 		# Graphy 2's handoff §7: Mara doesn't skate by default (no board, no skate clip).
 		animate(delta, 0.0)
 		return
 	_skating = true
 	if _lod():
-		_twin.skate_pose(delta, crouch, lean, push)
+		_twin.skate_pose(delta, crouch, lean, push, husky_pose)
 		return
 	_pivot.rotation.y = SKATE_YAW
 	_pivot.position.y = -0.10
@@ -587,7 +587,12 @@ func skate_pose(delta: float, crouch: float, lean: float, push: float) -> void:
 	_turn("thigh_r", Vector3.RIGHT, -0.35 * crouch)
 	_turn("calf_l", Vector3.RIGHT, 0.6 * crouch)
 	_turn("calf_r", Vector3.RIGHT, 0.6 * crouch)
-	_turn("spine_01", Vector3.FORWARD, lean * 0.25)
+	var spine_lean := float(husky_pose.get("torso_roll", lean * 0.25)) if not husky_pose.is_empty() else lean * 0.25
+	_turn("spine_01", Vector3.FORWARD, spine_lean)
+	if not husky_pose.is_empty() and bool(husky_pose.get("recovering", false)):
+		var rf := float(husky_pose.get("recovery_frac", 0.0))
+		_turn("upperarm_l", Vector3.FORWARD, 0.45 * rf)
+		_turn("upperarm_r", Vector3.FORWARD, -0.45 * rf)
 	_arm_overrides()
 	_face_tick(delta)
 

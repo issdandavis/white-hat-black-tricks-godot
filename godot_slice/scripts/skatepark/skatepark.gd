@@ -674,6 +674,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			cycle_day_phase()
 		elif event.keycode == KEY_M and audio_ctrl != null:
 			audio_ctrl.toggle_music()
+		elif event.keycode == KEY_U and player != null and is_instance_valid(player) and player.has_method("toggle_truck_preset"):
+			player.toggle_truck_preset()
 
 func _update_phase_label() -> void:
 	if phase_lab == null:
@@ -769,7 +771,8 @@ func _process(_d: float) -> void:
 	var cur_combo: int = int(player.combo_pts) * maxi(player.combo_names.size(), 1)
 	if cur_combo > best_combo:
 		best_combo = cur_combo
-	var lines := "SCORE %d   ·   %.1f m/s" % [player.score_total, player.speed]
+	var preset_tag: String = str(player.get_truck_preset()).to_upper() if player.has_method("get_truck_preset") else "STIFF"
+	var lines := "SCORE %d   ·   %.1f m/s   ·   TRUCKS: %s [U]" % [player.score_total, player.speed, preset_tag]
 	if best_combo > 0:
 		lines += "   ·   BEST %d" % best_combo
 	if not player.combo_names.is_empty():

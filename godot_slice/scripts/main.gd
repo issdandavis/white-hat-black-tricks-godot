@@ -59,7 +59,7 @@ static func setup_input() -> void:
 		"run": [KEY_SHIFT], "jump": [KEY_SPACE], "interact": [KEY_E], "punch": [KEY_F], "skip_hour": [KEY_T],
 		"slower": [KEY_BRACKETLEFT], "faster": [KEY_BRACKETRIGHT], "help": [KEY_F1], "pause_game": [KEY_ESCAPE],
 		"save": [KEY_F5], "load": [KEY_F9], "new_game": [KEY_F8],
-		"board": [KEY_Q], "drop_board": [KEY_G], "trick_flip": [KEY_Z], "grab": [KEY_X], "manual": [KEY_CTRL], "low_cam": [KEY_C], "route_view": [KEY_V], "map": [KEY_M], "quality": [KEY_F2],
+		"board": [KEY_Q], "drop_board": [KEY_G], "truck_preset": [KEY_U], "trick_flip": [KEY_Z], "grab": [KEY_X], "manual": [KEY_CTRL], "low_cam": [KEY_C], "route_view": [KEY_V], "map": [KEY_M], "quality": [KEY_F2],
 		"planner": [KEY_J], "marker": [KEY_B],
 		"dive_attack": [KEY_F], "dive_heavy_mod": [KEY_SHIFT], "dive_parry": [KEY_C], "dive_dodge": [KEY_SPACE], "dive_rise_step": [KEY_R], "dive_logout": [KEY_E]}
 	var pads: Dictionary = InputConfig.DEFAULTS   # gamepad / mouse / stick bindings per action
