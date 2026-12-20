@@ -72,6 +72,7 @@ func _input(event: InputEvent) -> void:
 	InputConfig.note_event(event)      # last device used, for prompt glyphs
 
 var photo: PhotoMode
+var fp_body: FpBodyEdit        # Dec 20: first-person self view + live body self edit
 var wheel: GestureWheel
 var unpack: Unpacking           # v7: moving-day unpacking
 var hearing: Hearing            # v7: the essay hearing + evidence
@@ -182,6 +183,8 @@ func _ready() -> void:
 	needs_hud = HudNeeds.new()
 	touch = TouchControls.new().setup(self)   # Dec 10 mobile: touch overlay (scripts/touch_controls.gd)
 	add_child(touch)
+	fp_body = FpBodyEdit.new().setup(self)   # Dec 20: [I] first-person self view, [F3] self edit
+	add_child(fp_body)
 	beats = Beats.new()
 	add_child(beats)
 	beats.setup(self)

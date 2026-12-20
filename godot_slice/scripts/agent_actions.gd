@@ -89,6 +89,16 @@ func run(m: Node, action: String, req: Dictionary) -> Dictionary:
 			if bool(req.get("records", false)):
 				lo["build"]["records"] = ls.build_records()
 			return ok(lo)
+		"self_model", "self_model_edit":
+			# Dec 20 AI self-modeling: observation of the first-person self model / edits on it
+			var fp = main.get("fp_body")
+			if fp == null or not fp._find_model():
+				return err("unavailable", "no first-person self-model (detailed hero model not loaded)")
+			if action == "self_model_edit":
+				var r: Dictionary = fp.ai_edit(req)
+				if not bool(r.get("ok", false)):
+					return err("bad_args", str(r.get("error", "edit failed")))
+			return ok(fp.self_model_observation())
 	return err("unknown_action", "Unknown action '%s'. Try: hello, reset, observe, places, quit, %s, low." % [action, ", ".join(HIGH)])
 
 # ------------------------------------------------------------------ helpers

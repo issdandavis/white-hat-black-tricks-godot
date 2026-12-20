@@ -168,6 +168,8 @@ func _handle(line: String) -> void:
 				res = await _reset(req)
 			"observe":
 				res = actions.ok({})
+			"self_model", "self_model_edit":
+				res = await actions.run(main, act, req) if main else actions.err("not_ready", "Send reset first.")
 			"profile":
 				res = await _profile(req) if main else actions.err("not_ready", "Send reset first.")
 			"places":
