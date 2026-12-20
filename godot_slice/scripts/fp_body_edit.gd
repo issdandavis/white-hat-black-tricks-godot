@@ -31,11 +31,16 @@ const EDIT_KEY := KEY_F3
 const FP_NEAR := 0.03
 const HEAD_LAYER := 1 << 19          # visual layer 20: separate head meshes hidden from the FP camera
 const CAM_RADIUS := 0.045
-const EYE_FORWARD := 0.08     # metres in front of the eye bones: just past the nose / face plane (z 0.177 vs eyes 0.132)
+const EYE_FORWARD := 0.08     # metres in front of the eye bones when looking ahead (just past the nose / face plane)
+const EYE_FORWARD_DOWN := 0.22 # when looking straight down: further in front so the neck ring is behind the near plane
 const EYE_UP := 0.015
+const EYE_UP_DOWN := 0.06      # a little higher when looking down so the near plane clears the neck stump
 const PITCH_UP := 1.15
-const PITCH_DOWN_MAX := 1.45
+const PITCH_DOWN_MAX := 1.52   # nearly straight down so looking down shows chest, stomach, legs and feet
+const FP_NEAR_DOWN := 0.55     # near clip when looking straight down: chin/jaw stump is ~0.2–0.3 m below the eyes; chest is ~0.55–0.7 m
 const HEAD_MESHES := ["Brow", "Eye", "Hair", "Cap", "Lashes", "Mouth"]
+# neck stump / collar pieces that stay after head collapse (skin weighted to neck_01, not head)
+const NECK_STUMP_MESHES := ["TeeCollar", "HoodRoll", "Drawstring"]
 const UNDO_MAX := 64
 
 var main: Node
@@ -139,10 +144,18 @@ func _find_model() -> bool:
 	_build_parts()
 	for mi in skel.find_children("*", "MeshInstance3D", true, false):
 		var nm := String(mi.name)
+		var take := false
 		for h in HEAD_MESHES:
 			if nm.contains(h) and not nm.contains("Hood"):
-				_head_meshes.append(mi)
+				take = true
 				break
+		if not take:
+			for h in NECK_STUMP_MESHES:
+				if nm.contains(h):
+					take = true
+					break
+		if take:
+			_head_meshes.append(mi)
 	fp_cam = Camera3D.new()
 	fp_cam.name = "FirstPersonSelfCamera"
 	fp_cam.near = FP_NEAR
@@ -270,7 +283,7 @@ func _pre_draw() -> void:
 			var h := skel.find_bone("head")
 			if h >= 0:
 				skel.set_bone_pose_scale(h, skel.get_bone_pose_scale(h) * BodyEditModifier.HEAD_HIDE_SCALE)
-				skel.force_update_all_bone_transforms()
+			skel.force_update_all_bone_transforms()
 		_head_hidden_now = true
 		stats["head_hidden_draws"] = int(stats.get("head_hidden_draws", 0)) + 1
 
@@ -352,11 +365,17 @@ func _place_camera() -> void:
 	var fwd := -Basis.from_euler(Vector3(0.0, player.yaw, 0.0)).z
 	fwd.y = 0.0
 	fwd = fwd.normalized()
-	# keep the eye point a little behind the face plane but in front of the head centre
-	# Look out of the eyes: start just past the front of the face (eye bones sit inside the eyeballs, and the
-	# collapsed head / neck opening would otherwise show the inside of the chest and shoulders when looking
-	# down). Pull back toward the eyes only if a wall is in front.
-	var want := eye + fwd * EYE_FORWARD + Vector3.UP * EYE_UP
+	# Fallout-style look-down: when pitching down, sit at / slightly behind the eyes so the chest, stomach,
+	# legs and feet fill the frame from above. Looking ahead stays just past the face plane.
+	var down_t := clampf((-fp_pitch) / PITCH_DOWN_MAX, 0.0, 1.0)
+	var down_w := down_t * down_t
+	var eye_fwd := lerpf(EYE_FORWARD, EYE_FORWARD_DOWN, down_w)
+	var eye_up := lerpf(EYE_UP, EYE_UP_DOWN, down_w)
+	var want := eye + fwd * eye_fwd + Vector3.UP * eye_up
+	# pitch-based near plane: looking down, clip the neck-weighted chin/jaw stump that sits just below the eyes
+	# ramp near once pitched past ~0.5 rad so edit look-down (-1.25) also clears the chin stump
+	var near_t := clampf((down_t - 0.35) / 0.65, 0.0, 1.0)
+	fp_cam.near = lerpf(FP_NEAR, FP_NEAR_DOWN, near_t)
 	var pos := want
 	var hit := _sphere_cast(eye, want, CAM_RADIUS)
 	if float(hit["safe"]) < 1.0:
@@ -938,14 +957,21 @@ func _build_touch() -> void:
 func _layout_touch() -> void:
 	var vs := get_viewport().get_visible_rect().size
 	var n := touch_buttons.size()
-	var w := 74.0
-	var gap := 6.0
-	var total := n * w + (n - 1) * gap
-	var x := maxf(8.0, (vs.x - total) * 0.5)
-	for b in touch_buttons:
-		b.position = Vector2(x, vs.y - 150.0)   # above the bottom-centre interaction prompt ("[E] sleep")
-		b.size = Vector2(w, 48)
-		x += w + gap
+	var cols := 2
+	var w := 92.0
+	var h := 40.0
+	var gap := 5.0
+	# bottom-left 2-column grid: clear of the body (centre of frame) and the bottom-centre sleep / interact prompt
+	var rows := int(ceil(float(n) / float(cols)))
+	var x0 := 12.0
+	var y0 := vs.y - 88.0 - rows * h - (rows - 1) * gap
+	for i in n:
+		var b: Button = touch_buttons[i]
+		var col := i % cols
+		var row := int(i / cols)
+		b.custom_minimum_size = Vector2(w, h)
+		b.position = Vector2(x0 + col * (w + gap), y0 + row * (h + gap))
+		b.size = Vector2(w, h)
 
 func value_text() -> String:
 	if parts.is_empty():
@@ -1618,7 +1644,7 @@ func _layout_mirror() -> void:
 		return
 	var vs := get_viewport().get_visible_rect().size
 	var top := 96.0 if edit_on else 24.0          # below the FREE TIME panel while editing
-	var h := minf(vs.y * 0.78, vs.y - 160.0 - top)   # above the touch edit buttons / sleep prompt
+	var h := minf(vs.y * 0.78, vs.y - 80.0 - top)    # leave the bottom sleep prompt; touch edit is on the left now
 	var w := h * 0.8
 	var x := vs.x - w - 24.0
 	var y := top

@@ -438,11 +438,20 @@ func _run() -> void:
 	fp.reset_edits()
 	fp._commit()
 	ok(fp.load_edits() and float(fp._makeup().get("lips", 0.0)) > 0.6 and lips_mat.albedo_color.r > lips_mat.albedo_color.g + 0.1, "load restores makeup")
-	var shape_changed := false
+	# makeup is material tint only; face animation may already drive blend shapes, so compare before/after a makeup nudge
 	var body_mi := fp.skel.find_child("Jules_Body", true, false) as MeshInstance3D
+	var before_shapes: Array = []
 	if body_mi:
 		for i in body_mi.mesh.get_blend_shape_count():
-			if absf(body_mi.get_blend_shape_value(i)) > 0.001:
+			before_shapes.append(body_mi.get_blend_shape_value(i))
+	fp.select_part(_part("lips"))
+	_chan("tint")
+	fp.adjust(1.0)
+	fp._commit()
+	var shape_changed := false
+	if body_mi:
+		for i in body_mi.mesh.get_blend_shape_count():
+			if absf(body_mi.get_blend_shape_value(i) - float(before_shapes[i])) > 0.001:
 				shape_changed = true
 	ok(not shape_changed, "makeup does not touch facial shape keys")
 	await _key(KEY_F6)

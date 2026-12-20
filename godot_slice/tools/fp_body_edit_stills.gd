@@ -62,18 +62,20 @@ func _run() -> void:
 	fp.fp_pitch = -0.45
 	await _frames(10)
 	await _save("02_fp_own_hands.png")
-	# 3. looking down at torso / legs / feet
+	# 3. looking straight down: chest, stomach, legs and feet from above (Fallout-style), no chin band
 	fp.reset_edits()
 	fp.fp_pitch = fp.down_limit()
-	await _frames(10)
+	await _frames(12)
+	print("FP_STILL look_down pitch ", fp.fp_pitch, " cam ", fp.fp_cam.global_position, " eye ", fp.eye_position(), " chest ", fp._bone_pos("spine_03"), " foot ", fp._bone_pos("foot_l"))
 	await _save("03_fp_look_down_body.png")
-	# 4. edit HUD with a part selected, while walking
+	# 4. edit HUD with a part selected, while walking — touch buttons on the left, clear of the body
 	fp.set_edit(true)
 	for i in fp.parts.size():
 		if fp.parts[i]["id"] == "index_r":
 			fp.select_part(i)
 	fp.adjust(4.0)
 	fp.cycle_channel(0)
+	fp.fp_pitch = -1.40  # deep look-down for chest/legs + chin clear; touch grid bottom-left
 	Input.action_press("move_forward")
 	await _frames(40)
 	var p0 := p.global_position
@@ -81,8 +83,16 @@ func _run() -> void:
 	print("FP_STILL moved while editing: %.2f m" % p0.distance_to(p.global_position))
 	Input.action_release("move_forward")
 	await _save("04_edit_hud_finger_selected.png")
-	# 5. VR player / full dive creative view: first person, edit HUD, makeup selected, mirror live on the right
-	fp.fp_pitch = -0.35
+	# 5. VR player / creative: first person with own hands raised into view + live mirror + makeup
+	var bones2: Dictionary = fp.edits["bones"]
+	bones2["upperarm_l"] = {"rot": [-70.0, 0.0, 0.0], "scale": 1.0, "off": [0.0, 0.0, 0.0]}
+	bones2["upperarm_r"] = {"rot": [-70.0, 0.0, 0.0], "scale": 1.0, "off": [0.0, 0.0, 0.0]}
+	bones2["lowerarm_l"] = {"rot": [-30.0, 0.0, 30.0], "scale": 1.0, "off": [0.0, 0.0, 0.0]}
+	bones2["lowerarm_r"] = {"rot": [-30.0, 0.0, -30.0], "scale": 1.0, "off": [0.0, 0.0, 0.0]}
+	fp.edits["hands"]["l"]["pose"] = "ml_open_palm"
+	fp.edits["hands"]["r"]["curl"] = [0.5, 0.5, 0.5, 0.5]
+	fp._commit()
+	fp.fp_pitch = -0.5
 	for i in fp.parts.size():
 		if fp.parts[i]["id"] == "lips":
 			fp.select_part(i)
@@ -90,19 +100,25 @@ func _run() -> void:
 	fp.set_mirror(true)
 	await _frames(20)
 	await _save("06_vr_creative_first_person.png")
-	# 6. mirror view framed on the face and upper body, with makeup applied
-	fp.set_edit(false)
-	fp.set_fp(false)
-	await _frames(10)
+	# 6. mirror while STILL in first-person / VR view (makeup live) — do not drop to third person
+	# keep arms raised so the main view stays embodied (hands visible) beside the live mirror
+	fp.fp_pitch = -0.35
+	fp.set_edit(true)
+	for i in fp.parts.size():
+		if fp.parts[i]["id"] == "lips":
+			fp.select_part(i)
+	fp.adjust(8.0)
+	await _frames(16)
 	await _save("07_mirror_face.png")
 	var mimg: Image = fp.mirror_vp.get_texture().get_image()
 	mimg.flip_x()
-	print("FP_STILL mirror viewport err=%d" % mimg.save_png(ProjectSettings.globalize_path(OUT + "07b_mirror_viewport.png")))
+	print("FP_STILL mirror viewport err=%d fp_on=%s" % [mimg.save_png(ProjectSettings.globalize_path(OUT + "07b_mirror_viewport.png")), str(fp.fp_on)])
 	fp.set_mirror(false)
-	# 7. out-of-body fly-around while editing: whole body with head, seen from outside
+	# 7. out-of-body fly-around while editing: headless viewpoint (no head/body attached to the cam)
 	fp.set_edit(true)
 	fp.set_oob(true)
 	await _frames(10)
+	print("FP_STILL oob cam ", fp.oob_cam.global_position, " body ", p.global_position, " children_on_cam ", fp.oob_cam.get_child_count())
 	await _save("08_out_of_body_flyaround.png")
 	fp.set_oob(false)
 	fp.set_edit(false)

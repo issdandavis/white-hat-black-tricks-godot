@@ -177,8 +177,8 @@ func _process_modification() -> void:
 			var pb := sk.get_bone_global_pose(parent).basis if parent >= 0 else Basis.IDENTITY
 			sk.set_bone_pose_position(id, sk.get_bone_pose_position(id) + pb.inverse() * ov)
 	if hide_head:
-		# first-person: collapse the head (and everything on it: eyes, hair, cap) to a point, so the
-		# camera inside the head sees the body instead of the inside of the face.
+		# first-person: collapse the head (eyes, hair, cap) to a point. Neck is left alone so the
+		# chest stays natural; chin/jaw stump is cleared by FP near-clip + stump mesh layers.
 		var h := _id(sk, "head")
 		if h >= 0:
 			sk.set_bone_pose_scale(h, sk.get_bone_pose_scale(h) * HEAD_HIDE_SCALE)
