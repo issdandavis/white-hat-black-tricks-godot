@@ -276,7 +276,9 @@ func _place(kind: String, c: Vector3, F: float, D: float, face_dir: Vector2) -> 
 
 const POSTERS := ["BAND NIGHT\nFRI 9PM\nThe Gull Tones*", "LOST CAT\nMOCHI*\n(very orange)", "BIKE TUNE-UPS\n$10 SAT", "OPEN MIC\nTHURSDAY", "ROOM FOR RENT\nask at the deli", "SKATE JAM\nMill Square\nSUN 2PM", "FERRY\nTIMES\nposted inside", "YARD SALE\nLarkspur Ct",
 	# v6: a few dry, grounded jokes (the town has a sense of humour; all made up)
-	"FOUND: ONE SHOE\nif it's yours\nyou know", "FREE COUCH\nslightly haunted\nask for Theo*", "QUIET PLEASE\ngulls nesting\n(they will win)", "LOST: MY\nWILL TO STUDY\nreward: snacks", "DOG WALKER\nWANTED\nmust tolerate Biscuit*"]
+	"FOUND: ONE SHOE\nif it's yours\nyou know", "FREE COUCH\nslightly haunted\nask for Theo*", "QUIET PLEASE\ngulls nesting\n(they will win)", "LOST: MY\nWILL TO STUDY\nreward: snacks", "DOG WALKER\nWANTED\nmust tolerate Biscuit*",
+	# Dec 21 charm pass: more dry town humour (original)
+	"CARPOOL TO FERRY\nif you enjoy\nsilence", "MISSING SOCK\nreward:\nits pair", "GUITAR LESSONS\nfirst one free", "PIANO FOR SALE\nplays itself\n(at 3 AM)", "COMMUNITY GARDEN\nplease don't\nname the slugs", "FOUND: UMBRELLA\nstill inside out\nclaim at deli", "LOST: ONE\nMOTIVATION\nno reward", "BUS CLUB\nwe wait\ntogether", "FREE KITTENS\n(they are socks)", "YOGA ON THE PIER\nbring a gull\nto blame"]
 
 ## v5: lived-in paper on the walls (readable, made-up, friendly)
 func _poster(p: Vector3, fwd: Vector3, parent: Node3D, text := "") -> void:

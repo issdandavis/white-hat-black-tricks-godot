@@ -82,6 +82,10 @@ var outskirts: Outskirts        # v9: Cedar Ridge countryside east of town
 var inspect: InspectView        # v9: carved bird + Name Log inspect view
 var costumes: CostumeEvents     # v9: Jules's event outfits (Dive Lab, Toga Day, Foam Joust Fair)
 var gulls: Gulls                # v9: stare-and-hop gulls at the harbor, Mill Square and campus edge
+var charm_dress: CharmDress     # Dec 21 charm pass
+var charm_text: CharmText
+var critters: Critters
+var town_bells: TownBells
 var dive: Dive                  # v8: the Dive rigs (dive.gd)
 var day_one: DayOne             # v10: FIRST DAY mission (day_one.gd)
 var day_two: DayTwo             # v11: DAY TWO (day_two.gd)
@@ -214,6 +218,16 @@ func _ready() -> void:
 	gulls = Gulls.new()
 	add_child(gulls)
 	gulls.setup(self)
+	charm_dress = CharmDress.new()
+	charm_dress.build(self)          # Dec 21 charm: street greenery and clutter
+	charm_text = CharmText.new()
+	charm_text.build(self)           # Dec 21 charm: shop boards, notice board, plaques, boat names
+	critters = Critters.new()
+	add_child(critters)
+	critters.setup(self)             # Dec 21 charm: seal, crows, lawn flamingo
+	town_bells = TownBells.new()
+	add_child(town_bells)
+	town_bells.setup(self)           # Dec 21 charm: campus bell, Tide Clock bell, bus stop PA
 	day_one = DayOne.new()
 	add_child(day_one)
 	day_one.setup(self)
