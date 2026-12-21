@@ -75,7 +75,7 @@ func _run() -> void:
 			fp.select_part(i)
 	fp.adjust(4.0)
 	fp.cycle_channel(0)
-	fp.fp_pitch = -1.40  # deep look-down for chest/legs + chin clear; touch grid bottom-left
+	fp.fp_pitch = fp.down_limit()  # same straight-down pitch as 03 so chest, legs, feet and board are in frame
 	Input.action_press("move_forward")
 	await _frames(40)
 	var p0 := p.global_position

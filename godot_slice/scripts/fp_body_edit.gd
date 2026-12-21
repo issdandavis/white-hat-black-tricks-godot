@@ -52,6 +52,7 @@ var hand_model: HandJointModel
 var fp_cam: Camera3D
 var hud: CanvasLayer
 var hud_label: Label
+var hud_panel: Control
 var touch_layer: CanvasLayer
 var touch_buttons: Array = []
 
@@ -922,6 +923,7 @@ func _build_hud() -> void:
 	sb.content_margin_bottom = 8
 	panel.add_theme_stylebox_override("panel", sb)
 	hud.add_child(panel)
+	hud_panel = panel
 	hud_label = Label.new()
 	hud_label.add_theme_font_size_override("font_size", 15)
 	hud_label.add_theme_color_override("font_color", Color(0.92, 0.96, 1.0))
@@ -948,28 +950,63 @@ func _build_touch() -> void:
 		b.text = d[1]
 		b.focus_mode = Control.FOCUS_NONE
 		b.custom_minimum_size = Vector2(74, 48)
+		b.clip_text = true
+		b.add_theme_font_size_override("font_size", 11)
+		for st in ["normal", "hover", "pressed", "focus", "disabled"]:
+			var base := b.get_theme_stylebox(st)
+			if base:
+				var sbx := base.duplicate() as StyleBox
+				sbx.content_margin_left = 2
+				sbx.content_margin_right = 2
+				b.add_theme_stylebox_override(st, sbx)
 		b.pressed.connect(d[2])
 		touch_layer.add_child(b)
 		touch_buttons.append(b)
 	_layout_touch()
 	get_viewport().size_changed.connect(_layout_touch)
 
+var _layout_pending := false
+
+## Lay the touch grid out again once the HUD panel has taken its new size (text changes resize it a frame later).
+func _layout_touch_soon() -> void:
+	if _layout_pending:
+		return
+	_layout_pending = true
+	_layout_touch_deferred.call_deferred()
+
+func _layout_touch_deferred() -> void:
+	_layout_pending = false
+	_layout_touch()
+
 func _layout_touch() -> void:
+	if touch_buttons.is_empty():
+		return
 	var vs := get_viewport().get_visible_rect().size
 	var n := touch_buttons.size()
 	var cols := 2
-	var w := 92.0
-	var h := 40.0
+	# narrow columns (small font) so the right column stays left of the raised left forearm, which reaches
+	# x ~116 near the bottom of the frame in the mirror / VR creative views
+	var w := 48.0
 	var gap := 5.0
-	# bottom-left 2-column grid: clear of the body (centre of frame) and the bottom-centre sleep / interact prompt
+	# bottom-left 2-column grid, fully BELOW the HUD text panel (the panel grows with its lines, and a status
+	# message adds more), clear of the body (centre of frame) and the bottom-centre sleep / interact prompt
 	var rows := int(ceil(float(n) / float(cols)))
-	var x0 := 12.0
-	var y0 := vs.y - 88.0 - rows * h - (rows - 1) * gap
+	var x0 := 8.0
+	var top := 150.0
+	if hud_panel and is_instance_valid(hud_panel):
+		top = hud_panel.position.y + maxf(hud_panel.size.y, hud_panel.get_combined_minimum_size().y)
+	var y0 := top + 10.0
+	var bottom := vs.y - 12.0
+	var h := 40.0
+	if y0 + rows * h + (rows - 1) * gap > bottom:
+		gap = 3.0
+		h = clampf((bottom - y0 - (rows - 1) * gap) / float(rows), 24.0, 40.0)
 	for i in n:
 		var b: Button = touch_buttons[i]
 		var col := i % cols
 		var row := int(i / cols)
 		b.custom_minimum_size = Vector2(w, h)
+		b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 		b.position = Vector2(x0 + col * (w + gap), y0 + row * (h + gap))
 		b.size = Vector2(w, h)
 
@@ -1045,6 +1082,7 @@ func _refresh_hud() -> void:
 	if _msg_t > 0.0:
 		lines.append(_msg)
 	hud_label.text = "\n".join(lines)
+	_layout_touch_soon()
 
 # ================================================================== pad capture while the gamepad edits
 const PAD_CAPTURE_ACTIONS := ["move_forward", "move_back", "move_left", "move_right", "cam_left", "cam_right", "cam_up", "cam_down",
