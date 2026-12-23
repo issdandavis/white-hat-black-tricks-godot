@@ -1,0 +1,59 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+WARNING: Screen-space indirect lighting (SSIL) is only available when using the Forward+ renderer.
+     at: environment_set_ssil (servers/rendering/storage/environment_storage.cpp:775)
+     GDScript backtrace (most recent call first):
+         [0] _build_environment (res://scripts/apartment.gd:100)
+         [1] _ready (res://scripts/apartment.gd:69)
+APT PLAYTHROUGH start
+APT SHOT 01_couch_watching_with_mara  sitting=true beer=false sandwich=false step=0 fridge_open=false prompt='[E] Stand up'
+APT SHOT 02_couch_side_view  sitting=true beer=false sandwich=false step=0 fridge_open=false prompt='[E] Stand up'
+APT PRESS E (prompt '[E] Stand up')
+APT stand up
+APT LINE Mara: Kitchen's that way. Grab me nothing, I'm good.
+APT SHOT 03_stood_up_from_couch  sitting=false beer=false sandwich=false step=0 fridge_open=false prompt='[E] Sit down next to Mara'
+APT WALK to (0.9, 0.0, -0.3) -> at (0.771293, 0.000984, -0.404903) (dist 0.17)
+APT WALK to (2.6, 0.0, -1.6) -> at (2.470595, 0.000984, -1.515431) (dist 0.15)
+APT WALK to (5.5, 0.0, -2.05) -> at (5.331403, 0.000984, -2.020249) (dist 0.17)
+APT SHOT 04_kitchen_at_fridge  sitting=false beer=false sandwich=false step=0 fridge_open=false prompt='[E] Open the fridge'
+APT PRESS E (prompt '[E] Open the fridge')
+APT fridge opened
+APT SHOT 05_fridge_open  sitting=false beer=false sandwich=false step=0 fridge_open=true prompt='[E] Take a beer'
+APT PRESS E (prompt '[E] Take a beer')
+APT took a beer
+APT SHOT 06_holding_beer_gameplay_cam  sitting=false beer=true sandwich=false step=0 fridge_open=false prompt='[E] Open the fridge'
+APT SHOT 07_holding_beer_closeup  sitting=false beer=true sandwich=false step=0 fridge_open=false prompt='[E] Open the fridge'
+APT WALK to (4.3, 0.0, -0.9) -> at (4.406847, 0.000984, -1.01605) (dist 0.16)
+APT WALK to (3.9, 0.0, 2.35) -> at (3.922186, 0.000984, 2.202664) (dist 0.15)
+APT SHOT 08_at_counter_before_sandwich  sitting=false beer=true sandwich=false step=0 fridge_open=false prompt='[E] Put a slice of bread on the board'
+APT PRESS E (prompt '[E] Put a slice of bread on the board')
+APT sandwich: bottom bread
+APT PRESS E (prompt '[E] Add cheese')
+APT sandwich: cheese
+APT SHOT 09_sandwich_in_progress_cheese_lettuce  sitting=false beer=true sandwich=false step=2 fridge_open=false prompt='[E] Add lettuce'
+APT PRESS E (prompt '[E] Add lettuce')
+APT sandwich: lettuce
+APT PRESS E (prompt '[E] Put the top slice on')
+APT sandwich: top bread
+APT SHOT 10_sandwich_built_on_board  sitting=false beer=true sandwich=false step=4 fridge_open=false prompt='[E] Pick up the sandwich'
+APT PRESS E (prompt '[E] Pick up the sandwich')
+APT sandwich: picked up
+APT SHOT 11_holding_sandwich_and_beer  sitting=false beer=true sandwich=true step=5 fridge_open=false prompt=''
+APT SHOT 12_holding_sandwich_and_beer_front  sitting=false beer=true sandwich=true step=5 fridge_open=false prompt=''
+APT WALK to (2.4, 0.0, 0.6) -> at (2.482023, 0.000984, 0.728829) (dist 0.15)
+APT WALK to (0.8, 0.0, -0.4) -> at (0.941737, 0.000984, -0.304878) (dist 0.17)
+APT WALK to (-0.45, 0.0, -1.05) -> at (-0.313631, 0.001, -1.161709) (dist 0.18)
+APT SHOT 13_back_at_couch_standing  sitting=false beer=true sandwich=true step=5 fridge_open=false prompt='[E] Sit down next to Mara'
+APT PRESS E (prompt '[E] Sit down next to Mara')
+APT sit down
+APT LINE Mara: Beer and a sandwich. You came back. Okay, you can stay.
+APT returned to couch; beer=true sandwich=true
+APT food set on coffee table: beer=true sandwich=true
+APT SHOT 14_back_on_couch_with_mara  sitting=true beer=true sandwich=true step=5 fridge_open=false prompt='[E] Stand up'
+APT SHOT 15_back_on_couch_side_view_mara_reacts  sitting=true beer=true sandwich=true step=5 fridge_open=false prompt='[E] Stand up'
+APT SHOT 16_watching_again  sitting=true beer=true sandwich=true step=5 fridge_open=false prompt='[E] Stand up'
+APT PLAYTHROUGH PASS
+EXIT 0

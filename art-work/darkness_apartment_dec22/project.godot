@@ -1,0 +1,34 @@
+; Engine configuration file.
+; White Hat, Black Tricks - staged "couch night" apartment (Darkness-inspired), Dec 22 2026.
+; Separate staged project: not part of godot_slice, changes no shipped assets.
+
+config_version=5
+
+[application]
+
+config/name="WHBT - Couch Night Apartment (staged)"
+config/description="Staged Darkness-inspired apartment: sit on the couch, watch the episode with Mara, walk to the kitchen, get a beer, make a sandwich, come back."
+run/main_scene="res://scenes/apartment.tscn"
+config/features=PackedStringArray("4.7", "Forward Plus")
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+
+[physics]
+
+3d/physics_engine="Jolt Physics"
+
+[rendering]
+
+renderer/rendering_method="forward_plus"
+anti_aliasing/quality/msaa_3d=2
+
+[input]
+
+apt_forward={
+"deadzone": 0.2,
+"events": []
+}

@@ -1,0 +1,94 @@
+# Art punch list: Harbor End block (Cafe Row) and Jules's basement room
+
+By Graphy 2, Fri Dec 4, 2026, 3:10 PM PT. The fixes are ranked by **how much each one improves the look**,
+with Issac's tone note on top (fun first, Fable-style playful humour, Greek gods / adventure / sci-fi /
+knights, nothing edgy, and Jules grounded by default). The rulebook is `ART_DIRECTION.md`.
+
+**Who:** "Graphy 2" means I make the asset and drop it in `art-work/`. "Gamer Grok" means a code, shader or settings change in `godot_slice/`.
+Many fixes are both: I make the asset and Gamer Grok wires it in.
+**Size:** small is under 2 hours, medium is about half a day, large is a day or more.
+**Ready now** means the exact code already exists in `art-work/proposed_for_gamer_grok/` (it's a patch, and it was tested; see that folder's README).
+I didn't repeat anything the v4/v5 status pages list as done. Each "still to do" item from v5 that I picked up is marked (v5 gap).
+
+Proof: see `../screenshots-art/`. `NN_before_*` is the game today, and `NN_after_*` is fixes 1, 4, 6, 7 and 8 applied in a trial run.
+
+## Fidelity push (added Fri Dec 4, about 4 PM PT): these come first
+Issac's push: "Mirror's Edge, GTA 4 to 6 level", and then "faces and characters most of all" ("FF7 vs FF10").
+Then the feel: Sims-style life that is cinematic enough to cut into a movie (ART_DIRECTION §11–§14).
+F1 is the top item on the whole list. F2 sits below the face work in priority. F3 and F4 sit in among the fixes below, after fix 1.
+
+| # | Fix (what to change) | Reference | Who | Size |
+|---|---|---|---|---|
+| F1 | **3D Jules with a face that acts (top item).** Replace the capsule-and-sphere `PersonModel` for Jules with `art-work/characters/3d/jules.glb`. It has a real head, eyes that aim (eye bones), brows, lashes, teeth, ears and five-finger hands. It has 38 blend shapes: 5 expressions plus neutral, 2 blinks, 14 talking mouths and 17 animator units. Then wire the face: expressions on story beats, random blinks, lip flap on dialogue, and eyes looking at whoever's talking. After Jules: Mara, then the cast, using the same pipeline. | ART_DIRECTION §11; FF10 vs FF7 | Graphy 2: **Jules v3 done** (about 6:30 PM PT): own 2K face texture set with a redness/SSS map, strand hair texture + flow map (anisotropic shine), feet locked in all clips, a board for the skate push (`jules_skateboard.glb`), and a relaxed idle (`jules_idle_relaxed`); 5 clips, 61 k tris (`characters/renders/JULES_3D_BEFORE_AFTER_V3.png`). **Mara v1 done** on the same pipeline (`characters/3d/mara.glb`, same rig, 38 face shapes, walk/run/idle clips; look reviewed by Peyton Dec 4 — dark-brown hair with cherry tips, indigo jeans, no skateboard in her default, relaxed idle). The skate clip/board stay as an optional extra only. Gamer Grok: import plus `JulesFace` and the clips through `AnimationPlayer`/`AnimationTree` (`proposed_for_gamer_grok/characters_3d/README.md` §1, §2, §4, §7; **ready now**, both models checked playing all 5 clips in a scratch Godot 4.7.2 project). Override both surfaces on `*_Body` (skin + face) and set the hair anisotropy flowmap (README §2). The clips replace mapping `person.gd`'s procedural poses | large |
+| F2 | **Cinematic and photo-mode camera** so Issac can record movie-style clips (Sims machinima feel). Features: a free orbit around any character (zoom, pitch, yaw, slow auto-drift); depth of field with focus on the target's eyes; 2.39:1 letterbox bars; HUD hidden; grade presets (Warm Day, Golden, Blue Hour, Rain Night, Heavy Beat, Old Camcorder); a slow-motion toggle; and a "hold expression" picker (it uses F1's blend shapes). | ART_DIRECTION §13–§14; the machinima refs there | Gamer Grok (camera, UI). Graphy 2: grade preset values on request | medium |
+| F3 | **Wet streets and grime (GTA IV to VI).** Switch to `wet_road.gdshader` on the roads with weather-driven `wetness`; use decals for puddles, cracks, grime (no graffiti) and road paint; swap in the 2K CC0 PBR sets for sidewalk, brick, stucco and shutters; FSR 2 on high. | ART_DIRECTION §12; `proposed_for_gamer_grok/fidelity_push/README.md` | Graphy 2: textures and the shader **done** (`city/`). Gamer Grok: wiring | medium |
+| F4 | **City modelled detail and density.** Add window frames, sills, kerbs, drainpipes, sign boxes and awnings on every shopfront. Add occlusion culling and visibility ranges so crowds and traffic fit the laptop budget. | ART_DIRECTION §12 | Graphy 2: a modular facade kit (not started). Gamer Grok: LOD and occlusion | large |
+
+## Ranked fixes
+
+| # | Fix (what to change) | Reference | Who | Size |
+|---|---|---|---|---|
+| 1 | **Clear the grey haze and add real time-of-day moods.** At high quality the volumetric fog turns the whole street grey (see `screenshots-art/03_before` vs `03_after`). Lower it from 0.006 to 0.0022, give it forward scatter, add the storybook colour grade (cool shade, warm light), use mood keyframes for dawn, golden hour and blue hour (plus a **heavy-beat** mood for serious story moments: lower sun, coral and gold dimmed, not black or purple; see ART_DIRECTION §0A), and make the sun follow a real arc so golden hour gets long shadows. | Fable's warm fairytale light (ART_DIRECTION §1, §3); next_gen_look_reference top-10 #5 and #6 | Gamer Grok (**ready now**) | small |
+| 2 | **Jules's default look: grounded and masculine.** Today it's a purple hoodie with cyan accents, which reads loud. Change it to a charcoal hoodie (or navy/olive), a grey tee at the collar, dark straight jeans, plain dark skate shoes, a plain cap and a dark backpack with **one** coral zip pull. Short dark crop hair. | Issac's tone note; ART_DIRECTION §5 | Graphy 2: outfit sheet and swatches (next). Gamer Grok: look values in `player.gd` / `intro.gd`. **Outfit sheet done:** `JULES_OUTFIT_SHEET.png` | small |
+| 3 | **Faces that can act.** Fable's comedy is in reactions. Add 6 stock expressions (neutral, deadpan, smug, panicked, delighted, "oh no") as a face texture strip: brows, eyes, mouth. Stop the faceted look on faces only (smooth-shaded head). Jules first, then Mara, then the cast. | Fable (dry, awkward reactions); v5 gap "faces simple shapes" | Graphy 2: face atlas (original, 1024×256 per character). Gamer Grok: map it on the head and swap frames on beats and dialogue | medium |
+| 4 | **Sky and water that feel like a storybook.** Today: thin streaky clouds and bright flat-blue water with glow. Change to big soft cumulus with lit tops, shaded bellies and gold rims at sunset, a warm horizon band, stars only at night, and deep teal harbour water with rippling light that's paler near the seawall. | Fable skies; `screenshots-art/08_before` vs `08_after` | Gamer Grok (**ready now**) | small |
+| 5 | **Shop windows with something inside.** At night the laundromat, cafe, arcade and noodle bar windows are flat glowing slabs. Put a painted "fake interior" card 0.6–1 m behind each pane: washers and a sleepy attendant, an espresso bar and pastry case, arcade cabinets with a sci-fi "rocket" machine, noodle steam. A small parallax shader is the stretch goal. | Bully's readable storefronts; next_gen top-10 #8; `screenshots-town/89_after` | Graphy 2: 4 interior cards **done** (`city/interiors/interior_{laundromat,cafe,arcade,noodle}_1024x512.png`, sheet + Godot night check). Parallax stretch-goal: `interior_card.gdshader` (unshaded, edge falloff, optional parallax). Gamer Grok: a plane 0.6–1 m behind each pane, this shader or unshaded + light falloff | medium |
+| 6 | **Real-world scale fixes.** Street trees are 4.2 m tall with leaves at 1.3 m, so people walk through the canopy. Stair risers are 0.3 m, which is knee-high. The fix: trees about 7.5 m with the canopy from about 2.8 m up, and 0.17 m risers. | Scale spec below; `screenshots-art/04` (stairs), `02`/`03` (trees) | Gamer Grok (**ready now**) | small |
+| 7 | **No surface is one flat colour.** Add big weathering patches (sun-faded, warm) in the shared surface shader, bigger patchy lawns, warm-white trim instead of hospital-white, and the warmer brick, siding and plaster tints. | next_gen top-10 #1 and #7 | Gamer Grok (**ready now**) | small |
+| 8 | **Movement that matches the town's size.** Walk at 2.4 m/s (it's 3.6 today, which is a jog), eased starts and stops, heavier falls, a 3.4 kg board, 9.81 gravity. Details are in the physics spec below. | Scale and physics spec | Gamer Grok (**ready now**) | small |
+| 9 | **Themed joke props on the block (the fun pass).** (Zeus mural and the quest board textures are **done** in `posters/`; models still to do.) On Cafe Row: a quest-board noticeboard at the cafe ("WANTED: brave hero to fix the milk frother", "REWARD: 1 free scone"); a chipped knight statue by the bus stop wearing a traffic cone as a helmet; a "Zeus: Chief Lightning Officer" mural on the laundromat side wall (he's ironing with a lightning bolt); a sci-fi rocket kiddie ride outside Pixel Arcade; a Greek-column planter pair at the cafe door. | Tone note; Fable's playful world humour; ART_DIRECTION §6 | Graphy 2: textures plus simple glTF models. Gamer Grok: placement and colliders | medium |
+| 10 | **The quiet objects: the Name Log, the write-up and the carved bird.** From Peyton's darkness guide (ART_DIRECTION §0A). The textures are done: `posters/quiet_*.png`. Models **done** (Dec 4, evening): `props/quiet/carved_bird.glb` (with `Dust_*` fade nodes) and `notebook_name_log_closed|open.glb`; see `props/README.md` §3. Rules: place them only in quiet spots (desk, shelf, notebook), never beside a joke prop, and keep the same bird in the same place from scene to scene. | Darkness guide themes A, B, D | Graphy 2: textures **done**, bird and notebook models **done**. Gamer Grok: placement | small |
+| 11 | **Paper and signs on the block** (v5 gap; **textures done**, see `posters/`): the laundromat cork board, bus-stop ads ("HERMES EXPRESS: we deliver, eventually"; "Harbor Transit: now 30 % less late"), the cafe chalkboard ("Today: Ambrosia Latte"). Plus the five joke posters from the patch. | next_gen top-10 #3; tone note | Graphy 2: one 2048² texture atlas. Gamer Grok: swap the materials | small |
+| 12 | **Jules's room (the current apartment) loses the candy look.** The purple floor, hot-pink rug and pastel walls read as a toy box (`screenshots-slice/10`). Change to a warm wood or worn carpet floor, cream walls, a buffalo-check blanket, a folding-table desk with a paisley cloth, a blue camp chair, a brass floor lamp and cool screen glow. That's cosy, not gloomy. | real_room_reference.md (layout, props, lighting) | Graphy 2: material swatches and a prop list with sizes. Gamer Grok: swap the materials and add props | medium |
+| 13 | **Basement room look kit (the Arrival chapter room).** It's not in the Godot build yet. Make a kit ready for the greybox: painted block walls (warm cream), a sealed concrete floor with rugs, exposed pipes painted in friendly colours (teal, gold), duct soffit at 2.2 m, warm work lamps, string lights in the clubhouse room. No grime-horror. | `Chapters/01_Arrival/06_Gym_Basement_Dorm.md` (22 × 16 m, 2.8 m ceiling); real_room_reference.md | Graphy 2: tileable textures (CC0 bases plus my own paint) and a mood sheet. Gamer Grok: greybox and placement | large |
+| 14 | **Rig corner props without logos.** Make our own low-poly models for the 13 items in `items.json`: SODIMM stick, M.2 drive, portable SSD and case, tool kit, wrist strap, the tower case, and the GPU, CPU, board, PSU and DDR5 kit. Labels are generic ("16 GB RAM"). Planned parts are a gold `#FFCC40` outline with a coral `#FF3D6B` price tag, and shipping boxes show the store and order number. Buy Bot's PNGs are reference only (`SOURCES.md`: not licensed for redistribution). | dorm_purchase_props_spec.md | Graphy 2: glTF models **done** (Dec 4, evening; `props/README.md`; icon cards not made). Gamer Grok: loader and slots (per the spec) | medium |
+| 15 | **Hobby and personality props for Jules's room.** Two guitar cases, an amp (generic brand), a stack of work caps with an original diner logo, a knight figurine and sci-fi model kits on the shelf, and a "ZEUS: Chief Lightning Officer" poster. | real_room_reference.md; tone note | Graphy 2: **done** (`props/hobby/`, `props/renders/HOBBY_PROPS_SHEET.png`, plus `posters/poster_zeus_chief_lightning_officer_1024x1408.png`). Amp brand is our own 'STORMFRONT'; cap logo is our own Night Owl Diner owl. Gamer Grok: place in Jules's room | medium |
+| 16 | **A painted mountain backdrop.** The far "mountains" are single grey pyramids. Replace them with 3 layered silhouette cards (an original Olympic-range-style ridgeline) that fade into the sky colour and pick up golden-hour rim light. | Fable's painterly distance; next_gen §4 Lighting | Graphy 2: 3 PNG layers **done** (`backdrops/`, seamless, plus rim masks; `props/README.md` §4). Far-layer vertical banding fixed the evening of Dec 4 (smoothed slope shading in `src/mountains.py`). Gamer Grok: billboard ring or sky layer | small |
+| 17 | **Cloth and hair that read as cloth and hair.** Add tileable knit (hoodie), denim, canvas and leather textures for the person shader, plus chunkier, softer hair shapes (fewer facets). | Fable characters; ART_DIRECTION §5 | Graphy 2: 4 tileable textures (CC0 base plus my edits). Gamer Grok: hook them into `person.gd` materials | medium |
+| 18 | **Gulls with attitude.** 3–4 seagulls on the laundromat roof and bus shelter. They hop, stare and steal a fry. This matches the "gulls nesting (they will win)" poster. | Fable's chickens (the running animal gag) | Graphy 2: low-poly gull model and pose set. Gamer Grok: a simple hop/idle script | medium |
+| 19 | **Event outfit kit.** (2D sheet **done**; 3D models still to do.) Layered over the default body: a bedsheet toga with a laurel wreath and cardboard bolt ("Zeus on a budget"), foam knight armour with a bucket helm, and a sci-fi suit with coral and gold seams. They're for events only. | Tone note; ART_DIRECTION §5 event table | Graphy 2: models and textures. Gamer Grok: an outfit switch tied to events | large |
+
+## Scale and physics spec (real-world units): Gamer Grok items
+
+All of these are in `proposed_for_gamer_grok/` (as `ArtDirection.SCALE` / `PHYS` plus the `scale_audit.py` checker). In a trial run, 75 checks gave 0 out of spec after fixes 6 and 8.
+
+| Thing | Real-world spec | Today | Action |
+|---|---|---|---|
+| Player height | 1.80 m (people 1.55–1.92) | 1.80 m | keep |
+| Doors | house 2.03 m, shop up to 2.45 m; 0.8–1.3 m wide (basement 0.9–1.0 × 2.1) | shop 2.3 × 1.25 | keep |
+| Storey | homes 2.8–3.3 m, shops 3.5–5 m | 3.2 / 3.5 | keep |
+| Street | 2 lanes of 3–3.7 m = 7–12 m (a 5.5–6 m court is fine) | 9 m / 6 m | keep |
+| Sidewalk / curb | 1.8–4 m / 0.10–0.18 m | 3 m / 0.16 | keep |
+| Stair riser / tread | 0.15–0.19 (aim for 0.17) / 0.28–0.6 m | **0.30** / 1.0 | fix to 0.17 (fix 6) |
+| Handrail / guard | 0.86–1.1 m | 0.9 / 1.0 | keep |
+| Skate rail / ledge | 0.25–0.75 / 0.15–0.9 m | 0.4–0.6 / 0.25–0.6 | keep |
+| Bench seat | 0.42–0.48 m | 0.46 | keep |
+| Street lamp | 4–9 m | 4.75 | keep |
+| Street tree | 5–12 m, canopy at least 2.4 m above the walk | **4.2 m, canopy 1.3 m** | fix (fix 6) |
+| Car / bike wheel | 3.8–5.2 m long, 1.4–1.9 m tall / 0.30–0.36 m | 4.2 × 1.5 / 0.32 | keep |
+| Road grade | at most 20 % | 15–16 % | keep |
+| Gravity | 9.81 m/s² | 9.8 | set 9.81 |
+| Walk / run | real 1.3–1.5 / 5–7; game 2.4 / 6.5 | **3.6** / 6.5 | walk 2.4 (fix 8) |
+| Start / stop | 14 / 18 m/s² | 30 (instant) | fix 8 |
+| Falling | ×1.3 gravity while falling, jump 4.6 m/s (1.08 m apex) | ×1.0 | fix 8 |
+| Skateboard | 3.2–3.6 kg, friction 0.7, bounce 0.12 | **2.0 kg** | 3.4 kg (fix 8) |
+| Prop masses (future physics props, also for the VR room) | cone 3, mug 0.35, bottle 0.5, cap 0.1, laptop 2.0, chair 4.5, bin bag 6, backpack 6, guitar in case 6, trash can 12, amp 14, bike 13, pallet 22, dumpster 300, car 1400 kg | props are static | use these when props get physics |
+| Basement | 22 × 16 m, ceiling 2.8 m, 2.2 m under the duct | not built | build to this |
+
+## Proposed engine settings: Gamer Grok items
+The full table is in `proposed_for_gamer_grok/README.md`. The key ones:
+- Volumetric fog: density 0.0022, length 64, ambient inject 0.12, anisotropy 0.55, albedo (0.95, 0.92, 0.88).
+- `fog_sun_scatter` 0.18, plus the colour-correction lookup from `ArtDirection.grade_lut()`.
+- Lighting moods `ArtDirection.MOODS` (11 keyframes), and the sun arc `68·sin(π(h−5.3)/16)^1.3` with the moon at 25°.
+- Sky shader v6 (cumulus, `warm` uniform), surface shader `macro_var` / `macro_m` / `face_tone`, the new water shader.
+- Palette: warm-white trim, wall tints, sidewalk and grass tints.
+
+## What I'm making first (in this order)
+**Done this round:** the Jules outfit sheet (fix 2, `JULES_OUTFIT_SHEET.png`), the first sign and poster set (fixes 9, 10, 11, in `posters/`), and the darkness-tone section (ART_DIRECTION §0A).
+
+**Done this evening as well:** shop-window interior cards (fix 5), hobby props + Zeus room poster (fix 15), mountain banding fix on the already-done layers (fix 16), and 3D Theo* v1 (Peyton to review).
+
+**Still open, in this order:**
+1. The event outfit models (fix 19).
+2. Gulls over the harbour (fix 18), if still wanted.
+3. Anything Peyton flags on the Theo* look.

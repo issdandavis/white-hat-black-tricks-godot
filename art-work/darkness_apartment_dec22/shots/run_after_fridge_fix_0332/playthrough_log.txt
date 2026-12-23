@@ -1,0 +1,47 @@
+[0.9] PLAYTHROUGH start
+[450.3] SHOT 01_couch_watching_with_mara  sitting=true beer=false sandwich=false step=0 fridge_open=false prompt='[E] Stand up'
+[461.1] SHOT 02_couch_side_view  sitting=true beer=false sandwich=false step=0 fridge_open=false prompt='[E] Stand up'
+[461.1] PRESS E (prompt '[E] Stand up')
+[461.1] stand up
+[477.2] LINE Mara: Kitchen's that way. Grab me nothing, I'm good.
+[505.4] SHOT 03_stood_up_from_couch  sitting=false beer=false sandwich=false step=0 fridge_open=false prompt='[E] Sit down next to Mara'
+[528.1] WALK to (0.9, 0.0, -0.3) -> at (0.771293, 0.000984, -0.404903) (dist 0.17)
+[554.2] WALK to (2.6, 0.0, -1.6) -> at (2.470595, 0.000984, -1.515431) (dist 0.15)
+[565.1] WALK to (5.5, 0.0, -2.05) -> at (5.331403, 0.000984, -2.020249) (dist 0.17)
+[567.4] SHOT 04_kitchen_at_fridge  sitting=false beer=false sandwich=false step=0 fridge_open=false prompt='[E] Open the fridge'
+[567.4] PRESS E (prompt '[E] Open the fridge')
+[567.4] fridge opened
+[589.8] SHOT 05_fridge_open  sitting=false beer=false sandwich=false step=0 fridge_open=true prompt='[E] Take a beer'
+[589.8] PRESS E (prompt '[E] Take a beer')
+[589.8] took a beer
+[602.1] SHOT 06_holding_beer_gameplay_cam  sitting=false beer=true sandwich=false step=0 fridge_open=false prompt='[E] Open the fridge'
+[604.0] SHOT 07_holding_beer_closeup  sitting=false beer=true sandwich=false step=0 fridge_open=false prompt='[E] Open the fridge'
+[620.5] WALK to (4.3, 0.0, -0.9) -> at (4.406847, 0.000984, -1.01605) (dist 0.16)
+[630.2] WALK to (3.9, 0.0, 2.35) -> at (3.922186, 0.000984, 2.202664) (dist 0.15)
+[631.9] SHOT 08_at_counter_before_sandwich  sitting=false beer=true sandwich=false step=0 fridge_open=false prompt='[E] Put a slice of bread on the board'
+[631.9] PRESS E (prompt '[E] Put a slice of bread on the board')
+[631.9] sandwich: bottom bread
+[638.0] PRESS E (prompt '[E] Add cheese')
+[638.0] sandwich: cheese
+[647.6] SHOT 09_sandwich_in_progress_cheese_lettuce  sitting=false beer=true sandwich=false step=2 fridge_open=false prompt='[E] Add lettuce'
+[647.6] PRESS E (prompt '[E] Add lettuce')
+[647.6] sandwich: lettuce
+[653.7] PRESS E (prompt '[E] Put the top slice on')
+[653.7] sandwich: top bread
+[662.3] SHOT 10_sandwich_built_on_board  sitting=false beer=true sandwich=false step=4 fridge_open=false prompt='[E] Pick up the sandwich'
+[662.3] PRESS E (prompt '[E] Pick up the sandwich')
+[662.3] sandwich: picked up
+[672.2] SHOT 11_holding_sandwich_and_beer  sitting=false beer=true sandwich=true step=5 fridge_open=false prompt=''
+[674.3] SHOT 12_holding_sandwich_and_beer_front  sitting=false beer=true sandwich=true step=5 fridge_open=false prompt=''
+[697.3] WALK to (2.4, 0.0, 0.6) -> at (2.482023, 0.000984, 0.728829) (dist 0.15)
+[729.8] WALK to (0.8, 0.0, -0.4) -> at (0.941737, 0.000984, -0.304878) (dist 0.17)
+[769.3] WALK to (-0.45, 0.0, -1.05) -> at (-0.313631, 0.001, -1.161709) (dist 0.18)
+[778.9] SHOT 13_back_at_couch_standing  sitting=false beer=true sandwich=true step=5 fridge_open=false prompt='[E] Sit down next to Mara'
+[778.9] PRESS E (prompt '[E] Sit down next to Mara')
+[778.9] sit down
+[796.4] LINE Mara: Beer and a sandwich. You came back. Okay, you can stay.
+[796.4] returned to couch; beer=true sandwich=true
+[1103.8] SHOT 14_back_on_couch_with_mara  sitting=true beer=true sandwich=true step=5 fridge_open=false prompt='[E] Stand up'
+[1114.0] SHOT 15_back_on_couch_side_view_mara_reacts  sitting=true beer=true sandwich=true step=5 fridge_open=false prompt='[E] Stand up'
+[1304.6] SHOT 16_watching_again  sitting=true beer=true sandwich=true step=5 fridge_open=false prompt='[E] Stand up'
+[1304.6] PLAYTHROUGH PASS
