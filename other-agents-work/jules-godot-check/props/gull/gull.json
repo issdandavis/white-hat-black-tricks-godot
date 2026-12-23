@@ -1,0 +1,48 @@
+{
+ "size_m": {
+  "length_beak_to_tail": 0.62,
+  "wingspan": 1.52,
+  "standing_height": 0.45
+ },
+ "clips_30fps": {
+  "gull_idle": [
+   1,
+   121,
+   "loop"
+  ],
+  "gull_flap": [
+   1,
+   25,
+   "loop"
+  ],
+  "gull_glide": [
+   1,
+   91,
+   "loop"
+  ],
+  "gull_hop": [
+   1,
+   24,
+   "once"
+  ]
+ },
+ "triangles": 1412,
+ "origin": "feet on the ground (y=0), front is +Z in Godot",
+ "bones": [
+  "root",
+  "body",
+  "neck",
+  "head",
+  "tail",
+  "wing1_L",
+  "wing2_L",
+  "wing3_L",
+  "leg_L",
+  "foot_L",
+  "wing1_R",
+  "wing2_R",
+  "wing3_R",
+  "leg_R",
+  "foot_R"
+ ]
+}
