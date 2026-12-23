@@ -1,0 +1,892 @@
+{
+  "schema": "graphy2.witnessed_npcs.v1",
+  "content_rating": "PG",
+  "status": "proposal - not wired; pending Issac name approval",
+  "existing_places_ref": "godot_slice/data/npc_worlds/harbor_end_slice.json places + scripts/town_data.gd SPOTS",
+  "proposed_places": [
+    "bank_counseling",
+    "corner_market",
+    "barber_shop"
+  ],
+  "npcs": [
+    {
+      "id": "ruth_sandford",
+      "display_name": "Dr. Ruth Sandford*",
+      "placeholder": true,
+      "age": 48,
+      "role": "Harbor State campus counselor, Old Harbor Trust building",
+      "spawn_district": "college",
+      "rig": {
+        "skeleton": "shared_55_bone",
+        "face_shapes": "shared_38",
+        "clips": "existing_only",
+        "note": "do not change rig, bone names, face shapes or clip names"
+      },
+      "look": {
+        "silhouette": "soft upright, long open cardigan, low hair twist with pencil",
+        "outfit_base": "jacket",
+        "props": [
+          "leather_notebook",
+          "water_glass"
+        ],
+        "fable_detail": "pencil in hair never matches the pencil in hand",
+        "mannerisms": [
+          "beat pause before prepared lines",
+          "walks student to door three steps behind",
+          "threshold pause"
+        ]
+      },
+      "palette": {
+        "cardigan": "#D9CDB6",
+        "blouse": "#3E5344",
+        "trousers": "#3A3C40",
+        "hair": "#8C4A2F",
+        "hair_grey": "#B9B3AC",
+        "brooch": "#B08D57",
+        "notebook": "#5A3A26",
+        "loafers": "#6B4A32"
+      },
+      "personality": "warm, measured, lets silence work; genuinely kind, a little too curious about students' tech",
+      "barks": [
+        "Come in. The kettle's on if you want tea.",
+        "Eight minutes early. That's a good sign, or a nervous one. Either is fine.",
+        "The plant in the waiting room is real. Everyone asks.",
+        "Mind the radiator. It clicks when it's thinking.",
+        "Telehealth booth's free at four, if the rain's got opinions.",
+        "That's a nice laptop. Is that the new Harbor State imaging, or did you build it yourself?",
+        "Routine keeps the floor under you. Even a bad routine."
+      ],
+      "schedule": [
+        {
+          "id": "sleep",
+          "from": "22:30",
+          "to": "06:30",
+          "place": "home_a",
+          "action": "sleep",
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "line": ""
+        },
+        {
+          "id": "tea",
+          "from": "06:30",
+          "to": "07:30",
+          "place": "home_a",
+          "action": "cook",
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "line": "Tea first. Then the day."
+        },
+        {
+          "id": "coffee",
+          "from": "07:45",
+          "to": "08:15",
+          "place": "bakery_counter",
+          "action": "buy_food",
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "line": "One coffee, and whatever came out of the oven last."
+        },
+        {
+          "id": "sessions_am",
+          "from": "08:30",
+          "to": "12:00",
+          "place": "bank_counseling",
+          "action": "work_shift",
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri"
+          ],
+          "line": "Come in."
+        },
+        {
+          "id": "lunch",
+          "from": "12:00",
+          "to": "13:00",
+          "place": "quad_bench",
+          "action": "eat",
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "line": "Fresh air counts as part of the session."
+        },
+        {
+          "id": "sessions_pm",
+          "from": "13:00",
+          "to": "16:30",
+          "place": "bank_counseling",
+          "action": "work_shift",
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri"
+          ],
+          "line": "Telehealth at three, in person after."
+        },
+        {
+          "id": "notes",
+          "from": "16:30",
+          "to": "17:30",
+          "place": "bank_counseling",
+          "action": "tidy",
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri"
+          ],
+          "line": "Cables tidy, notes tidy."
+        },
+        {
+          "id": "weekend_walk",
+          "from": "09:00",
+          "to": "12:00",
+          "place": "boardwalk_bench",
+          "action": "people_watch",
+          "days": [
+            "sat",
+            "sun"
+          ],
+          "line": "The harbor does half my job on weekends."
+        },
+        {
+          "id": "supper",
+          "from": "18:00",
+          "to": "19:30",
+          "place": "fish_bar",
+          "action": "eat",
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "line": ""
+        },
+        {
+          "id": "reading",
+          "from": "20:00",
+          "to": "22:30",
+          "place": "home_a",
+          "action": "read",
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "line": ""
+        }
+      ],
+      "dialogue_samples": [
+        "Come in.",
+        "Start anywhere.",
+        "You said 'fine.' Is that the word you meant, or the word that was closest?",
+        "Routine isn't recovery. But routine keeps the floor under recovery, while recovery decides whether it wants to show up.",
+        "Take your time. The radiator and I have nowhere to be.",
+        "Same time next week?"
+      ],
+      "relationships": [
+        {
+          "target": "dottie_pell",
+          "affinity": 0.7,
+          "label": "front desk"
+        },
+        {
+          "target": "mara",
+          "affinity": 0.4,
+          "label": "cafe counter"
+        },
+        {
+          "target": "ines",
+          "affinity": 0.4,
+          "label": "library"
+        }
+      ],
+      "story_hooks": {
+        "story_hook_sandford_tech": false,
+        "note": "optional, Issac decides: too interested in students' tech; subtle PG breadcrumbs only"
+      },
+      "proposed_places": {
+        "bank_counseling": {
+          "fallback": "civic_steps",
+          "note": "Old Harbor Trust building, not placed yet"
+        }
+      }
+    },
+    {
+      "id": "dottie_pell",
+      "display_name": "Dottie Pell*",
+      "placeholder": true,
+      "age": 56,
+      "role": "Counseling Center receptionist",
+      "spawn_district": "college",
+      "rig": {
+        "skeleton": "shared_55_bone",
+        "face_shapes": "shared_38",
+        "clips": "existing_only",
+        "note": "do not change rig, bone names, face shapes or clip names"
+      },
+      "look": {
+        "silhouette": "tidy, compact, silver bob",
+        "outfit_base": "jacket",
+        "props": [
+          "clipboard",
+          "teller_stamp"
+        ],
+        "fable_detail": "stamps appointment cards with an old bank stamp reading PAID"
+      },
+      "palette": {
+        "cardigan": "#C9972F",
+        "blouse": "#B8B4AE",
+        "skirt": "#6E6A5A",
+        "hair": "#C9C9C7",
+        "loafers": "#6B4A32"
+      },
+      "personality": "gentle but alert; notices everything through the glass door",
+      "barks": [
+        "Sign in, please. Dr. Sandford's on time, always.",
+        "Magazines are from the bank days. So is the smell.",
+        "Oh dear, are you all right? Sit, sit."
+      ],
+      "schedule": [
+        {
+          "id": "sleep",
+          "from": "22:00",
+          "to": "06:30",
+          "place": "home_b",
+          "action": "sleep",
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "line": ""
+        },
+        {
+          "id": "desk_am",
+          "from": "08:00",
+          "to": "12:30",
+          "place": "bank_counseling",
+          "action": "work_shift",
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri"
+          ],
+          "line": "Sign in, please."
+        },
+        {
+          "id": "lunch",
+          "from": "12:30",
+          "to": "13:00",
+          "place": "bank_counseling",
+          "action": "eat",
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "line": ""
+        },
+        {
+          "id": "desk_pm",
+          "from": "13:00",
+          "to": "16:30",
+          "place": "bank_counseling",
+          "action": "work_shift",
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri"
+          ],
+          "line": ""
+        },
+        {
+          "id": "evening",
+          "from": "18:00",
+          "to": "22:00",
+          "place": "home_b",
+          "action": "read",
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "line": ""
+        }
+      ]
+    },
+    {
+      "id": "sal_forty_okada",
+      "display_name": "Sal \"Forty\" Okada*",
+      "placeholder": true,
+      "age": 64,
+      "role": "Corner-store owner, Harbor Corner Market",
+      "spawn_district": "downtown",
+      "rig": {
+        "skeleton": "shared_55_bone",
+        "face_shapes": "shared_38",
+        "clips": "existing_only",
+        "note": "do not change rig, bone names, face shapes or clip names"
+      },
+      "look": {
+        "silhouette": "stocky, flat cap",
+        "outfit_base": "apron",
+        "props": [
+          "forty_card"
+        ],
+        "fable_detail": "chalkboard: everything without a sticker $40, crossed out to thirty-five"
+      },
+      "palette": {
+        "cap": "#7A6A4E",
+        "flannel": "#7A2E24",
+        "apron": "#B9A98A",
+        "trousers": "#4A3B2A"
+      },
+      "personality": "tired of haggling, secretly soft on broke students",
+      "barks": [
+        "Forty.",
+        "Thirty-five. No bag.",
+        "The coffee's fresh. Fresh-ish. Fresh adjacent."
+      ],
+      "schedule": [
+        {
+          "id": "sleep",
+          "from": "22:30",
+          "to": "06:00",
+          "place": "home_b",
+          "action": "sleep",
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "line": ""
+        },
+        {
+          "id": "counter",
+          "from": "07:00",
+          "to": "20:00",
+          "place": "corner_market",
+          "action": "work_shift",
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "line": "Forty."
+        },
+        {
+          "id": "evening",
+          "from": "20:30",
+          "to": "22:30",
+          "place": "home_b",
+          "action": "read",
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "line": ""
+        }
+      ],
+      "proposed_places": {
+        "corner_market": {
+          "fallback": "bakery_counter"
+        }
+      }
+    },
+    {
+      "id": "enzo_ferrante",
+      "display_name": "Enzo Ferrante*",
+      "placeholder": true,
+      "age": 47,
+      "role": "Old-town barber",
+      "spawn_district": "downtown",
+      "rig": {
+        "skeleton": "shared_55_bone",
+        "face_shapes": "shared_38",
+        "clips": "existing_only",
+        "note": "do not change rig, bone names, face shapes or clip names"
+      },
+      "look": {
+        "silhouette": "trim, handlebar mustache, white smock",
+        "outfit_base": "apron",
+        "props": [
+          "broom",
+          "toothpick"
+        ],
+        "fable_detail": "sweeps the same patch twice, for symmetry"
+      },
+      "palette": {
+        "smock": "#EDEAE2",
+        "hair": "#2B2420",
+        "trousers": "#2E2E30",
+        "shoes": "#1C1C1C"
+      },
+      "personality": "proud craftsman and neighborhood gossip",
+      "barks": [
+        "Haircut? You've got the look of a man overdue.",
+        "Symmetry. That's the secret.",
+        "Theo says the landing's haunted. Theo says a lot."
+      ],
+      "schedule": [
+        {
+          "id": "sleep",
+          "from": "23:00",
+          "to": "06:30",
+          "place": "home_a",
+          "action": "sleep",
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "line": ""
+        },
+        {
+          "id": "sweep",
+          "from": "07:30",
+          "to": "08:00",
+          "place": "plaza_bench",
+          "action": "tidy",
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "line": "Symmetry."
+        },
+        {
+          "id": "shop",
+          "from": "08:00",
+          "to": "18:00",
+          "place": "barber_shop",
+          "action": "work_shift",
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "line": ""
+        },
+        {
+          "id": "supper",
+          "from": "18:30",
+          "to": "20:30",
+          "place": "fish_bar",
+          "action": "chat",
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "line": ""
+        }
+      ],
+      "proposed_places": {
+        "barber_shop": {
+          "fallback": "plaza_bench"
+        }
+      }
+    },
+    {
+      "id": "walt_pruitt",
+      "display_name": "Walt Pruitt*",
+      "placeholder": true,
+      "age": 53,
+      "role": "Dorm / apartment superintendent",
+      "spawn_district": "college",
+      "rig": {
+        "skeleton": "shared_55_bone",
+        "face_shapes": "shared_38",
+        "clips": "existing_only",
+        "note": "do not change rig, bone names, face shapes or clip names"
+      },
+      "look": {
+        "silhouette": "broad, tool belt heavy with keys, sandals over wool socks",
+        "outfit_base": "jacket",
+        "props": [
+          "key_ring",
+          "toolbox"
+        ],
+        "fable_detail": "sandals in sideways rain, every day"
+      },
+      "palette": {
+        "coveralls": "#2C3E5A",
+        "belt": "#6B4A2B",
+        "socks": "#B8B2A6",
+        "sandals": "#4A4A48"
+      },
+      "personality": "gruff, helpful, unbothered by weather or complaints",
+      "barks": [
+        "Sandals? It's breathable.",
+        "Dryer on three eats socks. Don't feed it.",
+        "Radiator's fine. Radiator's thinking."
+      ],
+      "schedule": [
+        {
+          "id": "sleep",
+          "from": "22:00",
+          "to": "05:45",
+          "place": "home_b",
+          "action": "sleep",
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "line": ""
+        },
+        {
+          "id": "bins",
+          "from": "06:30",
+          "to": "07:30",
+          "place": "dorm_lobby",
+          "action": "tidy",
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "line": ""
+        },
+        {
+          "id": "fixes",
+          "from": "08:00",
+          "to": "16:30",
+          "place": "dorm_lobby",
+          "action": "work_shift",
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "line": ""
+        },
+        {
+          "id": "porch",
+          "from": "18:00",
+          "to": "21:30",
+          "place": "porch_b",
+          "action": "people_watch",
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "line": ""
+        }
+      ]
+    },
+    {
+      "id": "loretta_cobb",
+      "display_name": "Mrs. Loretta Cobb*",
+      "placeholder": true,
+      "age": 72,
+      "role": "Fourth-floor neighbor",
+      "spawn_district": "college",
+      "rig": {
+        "skeleton": "shared_55_bone",
+        "face_shapes": "shared_38",
+        "clips": "existing_only",
+        "note": "do not change rig, bone names, face shapes or clip names"
+      },
+      "look": {
+        "silhouette": "small, quilted housecoat, curlers under headscarf",
+        "outfit_base": "jacket",
+        "props": [
+          "takeout_bag",
+          "small_dog"
+        ],
+        "fable_detail": "invented hand signals for negotiating with delivery drivers"
+      },
+      "palette": {
+        "housecoat": "#B9A3CF",
+        "scarf": "#7D6A9E",
+        "slippers": "#E3B7C4",
+        "hair": "#D8D3CC"
+      },
+      "personality": "loud, dramatic, secretly generous tipper",
+      "barks": [
+        "That's not my soup! ...All right, it's my soup.",
+        "Fourth floor! The elevator's a rumor!",
+        "Young man, your skateboard has opinions about my hallway."
+      ],
+      "schedule": [
+        {
+          "id": "sleep",
+          "from": "21:30",
+          "to": "07:00",
+          "place": "dorm_inside",
+          "action": "sleep",
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "line": ""
+        },
+        {
+          "id": "window",
+          "from": "08:00",
+          "to": "11:00",
+          "place": "dorm_lobby",
+          "action": "people_watch",
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "line": ""
+        },
+        {
+          "id": "deliveries",
+          "from": "11:30",
+          "to": "12:30",
+          "place": "dorm_lobby",
+          "action": "idle",
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "line": ""
+        },
+        {
+          "id": "dog_walk",
+          "from": "14:00",
+          "to": "16:00",
+          "place": "boardwalk_bench",
+          "action": "exercise",
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "line": ""
+        }
+      ]
+    },
+    {
+      "id": "pip_navarro",
+      "display_name": "Pip Navarro*",
+      "placeholder": true,
+      "age": 20,
+      "role": "Student streamer down the hall",
+      "spawn_district": "college",
+      "rig": {
+        "skeleton": "shared_55_bone",
+        "face_shapes": "shared_38",
+        "clips": "existing_only",
+        "note": "do not change rig, bone names, face shapes or clip names"
+      },
+      "look": {
+        "silhouette": "slouchy oversized hoodie, headset around neck",
+        "outfit_base": "hoodie",
+        "props": [
+          "clip_on_ring_light",
+          "energy_drink"
+        ],
+        "fable_detail": "clip-on ring light worn as a necklace, for emergencies"
+      },
+      "palette": {
+        "hoodie": "#2F8F8A",
+        "pants": "#3B3A4A",
+        "sock_a": "#E0A030",
+        "sock_b": "#C8486A",
+        "hair": "#4A3326"
+      },
+      "personality": "cheerful, sleepy, always half in chat",
+      "barks": [
+        "Chat, say hi to the new neighbor.",
+        "My upload speed is a cry for help.",
+        "Clip that. Actually don't clip that."
+      ],
+      "schedule": [
+        {
+          "id": "sleep",
+          "from": "01:30",
+          "to": "11:00",
+          "place": "dorm_inside",
+          "action": "sleep",
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "line": ""
+        },
+        {
+          "id": "lab",
+          "from": "13:00",
+          "to": "17:00",
+          "place": "maker_lab",
+          "action": "play_games",
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri"
+          ],
+          "line": ""
+        },
+        {
+          "id": "snack",
+          "from": "17:30",
+          "to": "18:00",
+          "place": "campus_vending",
+          "action": "grab_snack",
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "line": ""
+        },
+        {
+          "id": "stream",
+          "from": "19:00",
+          "to": "01:00",
+          "place": "dorm_inside",
+          "action": "play_games",
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "line": "Going live. Hi chat."
+        }
+      ]
+    }
+  ]
+}

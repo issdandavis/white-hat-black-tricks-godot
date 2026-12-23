@@ -1,0 +1,247 @@
+[
+  {
+    "id": "sam_whitaker",
+    "display_name": "Sam Whitaker*",
+    "placeholder": true,
+    "batch": 2,
+    "age": 31,
+    "role": "Teaching assistant, Harbor State computer science",
+    "spawn_district": "college",
+    "rig": {
+      "skeleton": "shared_55_bone",
+      "face_shapes": "shared_38",
+      "clips": "existing_only",
+      "note": "do not change rig, bone names, face shapes or clip names"
+    },
+    "look": {
+      "silhouette": "average build, rumpled cardigan, lanyard full of lab keys, messy bun",
+      "body": "average",
+      "outfit_base": "jacket",
+      "props": [
+        "laptop_stickered",
+        "key_lanyard"
+      ],
+      "fable_detail": "their laptop has so many stickers it needs its own cooling plan"
+    },
+    "palette": {
+      "cardigan": "#6B7A5A",
+      "shirt": "#D8D2C4",
+      "trousers": "#3A3C40",
+      "hair": "#5A3E2B",
+      "skin": "#E3C3A8"
+    },
+    "personality": "patient, nerdy, delighted by clever bugs; office hours run long",
+    "barks": [
+      "Office hours are open. Bring snacks or bring bugs.",
+      "It's not a bug, it's a feature nobody asked for.",
+      "Have you tried turning the router off and apologizing to it?"
+    ],
+    "schedule": [
+      {
+        "id": "sleep",
+        "from": "00:30",
+        "to": "07:30",
+        "place": "home_b",
+        "action": "sleep",
+        "days": [
+          "mon",
+          "tue",
+          "wed",
+          "thu",
+          "fri",
+          "sat",
+          "sun"
+        ],
+        "line": ""
+      },
+      {
+        "id": "lab_am",
+        "from": "09:00",
+        "to": "12:00",
+        "place": "maker_lab",
+        "action": "work_shift",
+        "days": [
+          "mon",
+          "tue",
+          "wed",
+          "thu",
+          "fri"
+        ],
+        "line": ""
+      },
+      {
+        "id": "lunch",
+        "from": "12:00",
+        "to": "13:00",
+        "place": "cafe_table",
+        "action": "eat",
+        "days": [
+          "mon",
+          "tue",
+          "wed",
+          "thu",
+          "fri",
+          "sat",
+          "sun"
+        ],
+        "line": ""
+      },
+      {
+        "id": "office_hours",
+        "from": "13:00",
+        "to": "17:00",
+        "place": "maker_lab",
+        "action": "attend_meeting",
+        "days": [
+          "mon",
+          "tue",
+          "wed",
+          "thu",
+          "fri"
+        ],
+        "line": ""
+      },
+      {
+        "id": "grading",
+        "from": "19:00",
+        "to": "23:30",
+        "place": "home_b",
+        "action": "read",
+        "days": [
+          "mon",
+          "tue",
+          "wed",
+          "thu",
+          "fri",
+          "sat",
+          "sun"
+        ],
+        "line": ""
+      }
+    ]
+  },
+  {
+    "id": "earl_baptiste",
+    "display_name": "Earl Baptiste*",
+    "placeholder": true,
+    "batch": 2,
+    "age": 67,
+    "role": "Harbor End loop bus driver",
+    "spawn_district": "caferow",
+    "rig": {
+      "skeleton": "shared_55_bone",
+      "face_shapes": "shared_38",
+      "clips": "existing_only",
+      "note": "do not change rig, bone names, face shapes or clip names"
+    },
+    "look": {
+      "silhouette": "short, round, neat bus-driver uniform with a flat cap",
+      "body": "short, round",
+      "outfit_base": "jacket",
+      "props": [
+        "route_card",
+        "thermos"
+      ],
+      "fable_detail": "announces every stop with a fun fact, and the fun facts are getting less true"
+    },
+    "palette": {
+      "uniform": "#3C4A5E",
+      "cap": "#2A3244",
+      "shirt": "#D6D9DC",
+      "skin": "#7A5238"
+    },
+    "personality": "cheerful, punctual, storyteller; knows every rider by stop",
+    "barks": [
+      "Next stop, College Hill, home of the world's politest seagulls.",
+      "Right on time. Mostly.",
+      "Mind the step, and mind the goose. There's no goose. Yet."
+    ],
+    "schedule": [
+      {
+        "id": "sleep",
+        "from": "21:30",
+        "to": "05:00",
+        "place": "home_a",
+        "action": "sleep",
+        "days": [
+          "mon",
+          "tue",
+          "wed",
+          "thu",
+          "fri",
+          "sat",
+          "sun"
+        ],
+        "line": ""
+      },
+      {
+        "id": "route_am",
+        "from": "05:30",
+        "to": "11:30",
+        "place": "bus_stop",
+        "action": "work_shift",
+        "days": [
+          "mon",
+          "tue",
+          "wed",
+          "thu",
+          "fri",
+          "sat",
+          "sun"
+        ],
+        "line": "Loop's rolling."
+      },
+      {
+        "id": "lunch",
+        "from": "11:30",
+        "to": "12:15",
+        "place": "diner_booth",
+        "action": "eat",
+        "days": [
+          "mon",
+          "tue",
+          "wed",
+          "thu",
+          "fri",
+          "sat",
+          "sun"
+        ],
+        "line": ""
+      },
+      {
+        "id": "route_pm",
+        "from": "12:15",
+        "to": "18:30",
+        "place": "bus_stop",
+        "action": "work_shift",
+        "days": [
+          "mon",
+          "tue",
+          "wed",
+          "thu",
+          "fri",
+          "sat",
+          "sun"
+        ],
+        "line": ""
+      },
+      {
+        "id": "evening",
+        "from": "19:30",
+        "to": "21:30",
+        "place": "home_a",
+        "action": "read",
+        "days": [
+          "mon",
+          "tue",
+          "wed",
+          "thu",
+          "fri",
+          "sat",
+          "sun"
+        ],
+        "line": ""
+      }
+    ]
+  }
+]
