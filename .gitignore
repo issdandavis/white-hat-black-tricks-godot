@@ -169,3 +169,220 @@ studio/handoff/gamer-grok/bend_wrinkles_growth/growth/real_refs/bodyparts3d/isa_
 
 # Keep out: private parts list of the dorm sim asset pack
 other-projects/dorm-sim-assets/items.json
+
+# ---------------------------------------------------------------------------
+# Dec 23, 2026: Issac asked for 100% of the game work on GitHub, from every agent,
+# including backups, snapshots, logs, exports and other agents' folders in
+# other-agents-work/. Re-include those, while still keeping out private material,
+# engine caches, nested .git folders, external symlinks and files too big for git
+# (those go to the assets-dec23 release).
+# ---------------------------------------------------------------------------
+!godot_slice_versions/
+!godot_slice_versions/**
+!godot_slice.bak*/
+!godot_slice.bak*/**
+!tools/campusos.bak*/**
+!**/*.bak*
+!**/*~
+!*.blend1
+!*.tgz
+!*.tar.gz
+!*.zip
+!**/backups/
+!**/backups/**
+!backups/
+!backups/**
+!art-work/backups/
+!art-work/backups/**
+!**/pass1_snapshot/
+!**/pass1_snapshot/**
+!**/pass2_snapshot/
+!**/pass2_snapshot/**
+!*.log
+!**/logs/
+!**/logs/**
+!godot_slice/logs/
+!godot_slice/logs/**
+!windows-export/
+!windows-export/**
+!web-export/
+!web-export/**
+!web-export-prev-*/
+!web-export-prev-*/**
+!*.exe
+!*.pck
+!*.wasm
+!*.dll
+!*.so
+!*.dylib
+!*.onnx
+!*.ora
+!choicescript_tests/vendor/choicescript/
+!choicescript_tests/vendor/choicescript/**
+!/studio/art
+!/studio/audio
+!other-agents-work/
+!other-agents-work/**
+
+# Still out: engine caches, Python environments, nested git repos
+**/.godot/
+**/.godot/**
+.venv/
+**/.venv/
+**/.venv-*/
+**/*venv/
+**/__pycache__/
+**/.git
+**/.git/**
+
+# Still out: symlinks that point outside the repo, are broken, or point at private lessons
+/studio/builds
+/studio/code/shared-tools
+/studio/lessons
+/studio/handoff/gamer-grok/controls_regression/shared-tool
+other-agents-work/gamedev/projects/spiral-forge
+other-agents-work/gamedev/projects/spiral-engine
+other-agents-work/player-build-check/world_build
+
+# Still out: private material
+**/dorm_items.json
+**/room-reference-photos/
+*selfie*
+lessons/
+audio-work/lessons/
+lore/issac_lore.pdf
+lore/issac_lore.txt
+docs/writing/source/
+docs/lore/source_notes/
+Chapters/
+other-projects/dorm-sim-assets/items.json
+
+# Still out: archives that contain the private dorm_items.json parts list
+godot_slice.bak-*.tgz
+godot_slice.wip-*.tgz
+other-agents-work/workspace-backups/*.tar.gz
+other-agents-work/workspace-backups/*.tgz
+other-agents-work/looks-pass-work/step_backups/*.tgz
+other-agents-work/brief-1209-work/step_backups/*.tgz
+other-agents-work/transfer/white_hat_black_tricks_godot_slice_2026-12-05.zip
+
+# ---------------------------------------------------------------------------
+# Dec 23, 2026 (continued): privacy and size rules for the full push
+# ---------------------------------------------------------------------------
+# Private: reference photos of Issac's own hands (and any copy anywhere)
+**/ref_issac_hands/
+**/ref_issac_hands/**
+# Symlink to the repo itself (points outside other-agents-work)
+other-agents-work/gamedev/projects/college-hacker-game
+# Temporary snapshot copies made by the box storage layer
+*.box-store-snap-*
+# Exports that embed the private data/dorm_items.json parts list (PLAY_ME says private build)
+windows-export/WhiteHatBlackTricks.exe
+windows-export/WhiteHatBlackTricks.exe.bak-*
+web-export/index.pck
+web-export-prev-*/index.pck
+other-agents-work/transfer/white_hat_black_tricks_windows_*.zip
+other-agents-work/transfer/white_hat_black_tricks_windows_*.zip.part*
+other-agents-work/transfer/white_hat_black_tricks_godot_slice_2026-12-05.zip.part*
+# Cleaned copies of backup archives with only data/dorm_items.json removed (originals untouched, still ignored above)
+!cleaned-backups/
+!cleaned-backups/**
+
+# Files over GitHub's 100 MB limit: uploaded to the assets-dec23 release instead
+/other-agents-work/youtube_refs/zm-RT9m31Tw/video.mkv
+/other-agents-work/youtube_refs/X_gGtWdyttI/video.mkv
+/cleaned-backups/other-agents-work/workspace-backups/godot_slice_pre_fp_body_edit_dec20.tar.gz
+/other-agents-work/workspace-backups/godot_slice_pre_fp_body_edit_dec20.tar.gz
+/cleaned-backups/godot_slice.bak-2026-12-12-skatepark2.tgz
+/godot_slice.bak-2026-12-12-skatepark2.tgz
+/cleaned-backups/godot_slice.bak-2026-12-12-skatepark.tgz
+/godot_slice.bak-2026-12-12-skatepark.tgz
+/cleaned-backups/godot_slice.wip-2026-12-11-systems-pass.tgz
+/cleaned-backups/godot_slice.bak-2026-12-12-loop.tgz
+/godot_slice.wip-2026-12-11-systems-pass.tgz
+/godot_slice.bak-2026-12-12-loop.tgz
+/cleaned-backups/godot_slice.bak-2026-12-11-systems-pass.tgz
+/godot_slice.bak-2026-12-11-systems-pass.tgz
+/cleaned-backups/godot_slice.bak-2026-12-11-traffic.tgz
+/godot_slice.bak-2026-12-11-traffic.tgz
+/cleaned-backups/godot_slice.bak-2026-12-10-touch-controls.tgz
+/godot_slice.bak-2026-12-10-touch-controls.tgz
+/cleaned-backups/godot_slice.bak-2026-12-10-marlow-quince.tgz
+/godot_slice.bak-2026-12-10-marlow-quince.tgz
+/other-agents-work/youtube_refs/QJ5RzuUHeko/video.mp4
+/other-agents-work/youtube_refs/inzoi_kaneva_dec22/inzoi_pp_p3_480p.mp4
+/other-agents-work/youtube_refs/inzoi_kaneva_dec22/inzoi_pp_p2_480p.mp4
+/other-agents-work/transfer/white_hat_black_tricks_windows_2026-12-09.zip
+/windows-export/WhiteHatBlackTricks.exe
+/windows-export/WhiteHatBlackTricks.exe.bak-2026-12-09-pre-day2
+/other-agents-work/youtube_refs/inzoi_kaneva_dec22/inzoi_puttputtbj_p1_480p.mp4
+/cleaned-backups/other-agents-work/workspace-backups/godot_slice_pre_charm_20261221.tgz
+/other-agents-work/workspace-backups/godot_slice_pre_charm_20261221.tgz
+/cleaned-backups/other-agents-work/workspace-backups/godot_slice_pre_visual_upgrade_dec18.tar.gz.box-store-snap-1b9dacd238e1cc32
+/cleaned-backups/other-agents-work/workspace-backups/godot_slice_pre_visual_upgrade_dec18.tar.gz
+/other-agents-work/workspace-backups/godot_slice_pre_visual_upgrade_dec18.tar.gz
+/other-agents-work/youtube_refs/eUMgrbdTOLc/video.mp4
+/cleaned-backups/other-agents-work/workspace-backups/godot_slice_pre_m1_integration_dec18.tar.gz
+/cleaned-backups/other-agents-work/workspace-backups/godot_slice_pre_milestone1_dec18.tar.gz
+/other-agents-work/workspace-backups/godot_slice_pre_m1_integration_dec18.tar.gz
+/cleaned-backups/other-agents-work/workspace-backups/godot_slice_pre_moldable_tricks_dec17.tar.gz
+/other-agents-work/workspace-backups/godot_slice_pre_milestone1_dec18.tar.gz
+/other-agents-work/workspace-backups/godot_slice_pre_moldable_tricks_dec17.tar.gz
+/cleaned-backups/other-agents-work/workspace-backups/godot_slice_pre_polish_v2_dec17.tar.gz
+/other-agents-work/workspace-backups/godot_slice_pre_polish_v2_dec17.tar.gz
+/cleaned-backups/other-agents-work/workspace-backups/godot_slice_pre_husky_dec17.tar.gz
+/other-agents-work/workspace-backups/godot_slice_pre_husky_dec17.tar.gz
+/cleaned-backups/other-agents-work/workspace-backups/godot_slice_pre_studio_skatepark_dec17.tar.gz
+/other-agents-work/workspace-backups/godot_slice_pre_studio_skatepark_dec17.tar.gz
+/cleaned-backups/other-agents-work/workspace-backups/godot_slice_pre_dec17_sprint.tar.gz
+/other-agents-work/workspace-backups/godot_slice_pre_dec17_sprint.tar.gz
+/cleaned-backups/other-agents-work/workspace-backups/godot_slice_gadgets_hifi_2026-12-17T22-08-50.tar.gz
+/other-agents-work/workspace-backups/godot_slice_gadgets_hifi_2026-12-17T22-08-50.tar.gz
+/cleaned-backups/godot_slice.bak-2026-12-16-gadgets.tgz
+/godot_slice.bak-2026-12-16-gadgets.tgz
+/other-agents-work/transfer/white_hat_black_tricks_windows_2026-12-05.zip
+/cleaned-backups/godot_slice.bak-2026-12-10-pacing-p1.tgz
+/godot_slice.bak-2026-12-10-pacing-p1.tgz
+/cleaned-backups/godot_slice.bak-2026-12-10-lan-mp.tgz
+/cleaned-backups/godot_slice.bak-2026-12-09-skate-hooks.tgz
+/cleaned-backups/godot_slice.bak-2026-12-09-arcade.tgz
+/godot_slice.bak-2026-12-10-lan-mp.tgz
+/godot_slice.bak-2026-12-09-skate-hooks.tgz
+/godot_slice.bak-2026-12-09-arcade.tgz
+/cleaned-backups/godot_slice.bak-2026-12-09-phase1.tgz
+/godot_slice.bak-2026-12-09-phase1.tgz
+/cleaned-backups/godot_slice.bak-2026-12-09-ui-controls.tgz
+/cleaned-backups/godot_slice.bak-2026-12-09-r2.tgz
+/godot_slice.bak-2026-12-09-ui-controls.tgz
+/godot_slice.bak-2026-12-09-r2.tgz
+/audio-work/third_party/kokoro-onnx/kokoro-v1.0.onnx
+/other-agents-work/refs/bully/ref_S0ZxW7LOVsg.mp4
+/web-export/index.pck
+/cleaned-backups/other-agents-work/transfer/white_hat_black_tricks_godot_slice_2026-12-05.zip
+/other-agents-work/transfer/white_hat_black_tricks_godot_slice_2026-12-05.zip
+/windows-export/WhiteHatBlackTricks.exe.bak-2026-12-05-1359
+/web-export-prev-2026-12-10-pre-touch/index.pck
+/other-agents-work/voice-scratch/crowd_source.npz
+/art-work/research/deep_dive_dec22/gta6_work/Noj01-ScLv8.mp4
+/other-agents-work/gamedev/tools/vscodium/codium
+/other-agents-work/gamedev/tools/twine/twine
+/other-agents-work/gamedev/tools/godot/editor_data/export_templates/4.7.2.stable/android_source.zip
+/other-agents-work/gra51_skin_layer/data/mara_anim.npz
+/other-agents-work/gamedev/tools/godot/editor_data/export_templates/4.7.2.stable/ios.zip
+/other-agents-work/gamedev/tools/blender/blender-5.3.0-linux-x64/blender
+/other-agents-work/intro-cine-logs/movie/intro.avi
+/other-agents-work/intro-cine-logs/movie_v1/intro.avi
+/other-agents-work/gra51_skin_layer/data/jules_anim.npz
+/other-agents-work/hand-joint-ml/videos/Henle_Tutorial,_Beethoven-_Piano_Sonata_op._13_“Pathétique”,_Tutorial_on_the_Technique.webm
+/other-agents-work/gamedev/tools/godot/Godot_v4.7.2-stable_linux.x86_64
+/studio/handoff/gamer-grok/bend_wrinkles_growth/growth/real_refs/bodyparts3d/isa_BP3D_4.0_obj_99.zip
+/other-agents-work/gra50_bend_wrinkles_growth/growth/real_refs/bodyparts3d/isa_BP3D_4.0_obj_99.zip
+/other-agents-work/gamedev/tools/gimp/squashfs-root/usr/lib/x86_64-linux-gnu/libLLVM.so.19.1
+/other-agents-work/gamedev/tools/godot/editor_data/export_templates/4.7.2.stable/android_debug.apk
+/other-agents-work/gamedev/tools/godot/editor_data/export_templates/4.7.2.stable/macos.zip
+/other-agents-work/gamedev/tools/godot/editor_data/export_templates/4.7.2.stable/windows_release_x86_32.exe
+/other-agents-work/gamedev/tools/godot/editor_data/export_templates/4.7.2.stable/windows_debug_x86_32.exe
+/other-agents-work/gamedev/tools/godot43/Godot_v4.3-stable_linux.x86_64
+/other-agents-work/gamedev/tools/godot/editor_data/export_templates/4.7.2.stable/windows_release_x86_64.exe
+/other-agents-work/gamedev/builds/smoke-test/windows/game.exe
+/other-agents-work/youtube_refs/zm-RT9m31Tw/audio.m4a

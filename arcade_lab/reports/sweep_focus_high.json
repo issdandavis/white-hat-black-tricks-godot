@@ -1,0 +1,147 @@
+{
+  "batch_hash": "f74bcbe6e08f081c7acd3f2b569c78a434dfaf62a7b3a3cb9cd0ed430366fcd7",
+  "bots": {
+    "humanish": {
+      "episodes": 50,
+      "max_score": 7835,
+      "mean_score": 4136.0,
+      "mean_stats": {
+        "buffered": 0.0,
+        "dodged": 4.9,
+        "heavy": 9.68,
+        "hits_taken": 2.52,
+        "light": 1.34,
+        "parries": 11.02,
+        "perfect": 9.68,
+        "presses": 28.32,
+        "whiffs": 0.0
+      },
+      "min_score": 426,
+      "perfect_rate": 0.02,
+      "tiers": {
+        "A": 3,
+        "B": 0,
+        "C": 30,
+        "D": 3,
+        "S": 14
+      },
+      "win_rate": 0.34
+    },
+    "naive": {
+      "episodes": 50,
+      "max_score": 3425,
+      "mean_score": 1087.5,
+      "mean_stats": {
+        "buffered": 0.0,
+        "dodged": 0.0,
+        "heavy": 0.0,
+        "hits_taken": 3.0,
+        "light": 6.62,
+        "parries": 6.62,
+        "perfect": 2.16,
+        "presses": 16.24,
+        "whiffs": 0.0
+      },
+      "min_score": 125,
+      "perfect_rate": 0.0,
+      "tiers": {
+        "A": 0,
+        "B": 0,
+        "C": 14,
+        "D": 36,
+        "S": 0
+      },
+      "win_rate": 0.0
+    },
+    "pro": {
+      "episodes": 50,
+      "max_score": 9138,
+      "mean_score": 7389.7,
+      "mean_stats": {
+        "buffered": 0.0,
+        "dodged": 6.94,
+        "heavy": 16.54,
+        "hits_taken": 0.52,
+        "light": 0.0,
+        "parries": 16.54,
+        "perfect": 16.54,
+        "presses": 40.3,
+        "whiffs": 0.0
+      },
+      "min_score": 5364,
+      "perfect_rate": 0.62,
+      "tiers": {
+        "A": 0,
+        "B": 0,
+        "C": 0,
+        "D": 0,
+        "S": 50
+      },
+      "win_rate": 1.0
+    },
+    "spammer": {
+      "episodes": 50,
+      "max_score": 1820,
+      "mean_score": 596.6,
+      "mean_stats": {
+        "buffered": 12.94,
+        "dodged": 0.0,
+        "heavy": 0.0,
+        "hits_taken": 3.0,
+        "light": 8.14,
+        "parries": 2.9,
+        "perfect": 1.3,
+        "presses": 95.12,
+        "whiffs": 0.26
+      },
+      "min_score": 0,
+      "perfect_rate": 0.0,
+      "tiers": {
+        "A": 0,
+        "B": 0,
+        "C": 4,
+        "D": 46,
+        "S": 0
+      },
+      "win_rate": 0.0
+    }
+  },
+  "cabinet": "parry_pulse",
+  "deterministic": true,
+  "episodes_per_bot": 50,
+  "gate_p1": {
+    "humanish_0.50-0.80": false,
+    "naive<=0.25": true,
+    "pass": false,
+    "pro>=0.85": true,
+    "spammer<=0.05": true
+  },
+  "seed_set": [
+    1,
+    50
+  ],
+  "sim_ticks": 448580,
+  "tuning": {
+    "attacks": 24,
+    "dodge_cooldown_low_extra_s": 0.1,
+    "dodge_cooldown_s": 0.6,
+    "dodge_i_s": 0.28,
+    "focus_tier": "high",
+    "gap_max_s": 1.0,
+    "gap_min_s": 0.45,
+    "hearts": 3,
+    "hold_heavy_s": 0.4,
+    "input_buffer_s": 0.15,
+    "parry_cd_s": 0.35,
+    "parry_window_high_s": 0.25,
+    "parry_window_low_s": 0.18,
+    "parry_window_s": 0.22,
+    "perfect_s": 0.11,
+    "perfect_stun_s": 0.8,
+    "ring_chance": 0.3,
+    "stun_s": 0.4,
+    "tell_max_s": 0.6,
+    "tell_min_s": 0.467
+  },
+  "wall_ms": 3463
+}

@@ -1,0 +1,49 @@
+{
+  "bot": "humanish",
+  "cabinet_id": "parry_pulse",
+  "confidence": "lab baseline (2D cabinet; the 3D game must confirm)",
+  "format": "tuning-pack/1",
+  "mechanic": "dive_melee",
+  "run_id": "pp_default_s1_n20",
+  "seed_set": [
+    1,
+    20
+  ],
+  "summary": {
+    "batch_hash": "1384772cd91ce0d33df4e435e2f2961919d810b395063b238afd8a42bee11ef1",
+    "mean_score": 3940.1,
+    "win_rate": 0.3
+  },
+  "values": {
+    "dodge_cooldown_low": {
+      "default": 0.1,
+      "source_key": "dodge_cooldown_low_extra_s",
+      "value": 0.1
+    },
+    "heavy_hold": {
+      "default": 0.4,
+      "source_key": "hold_heavy_s",
+      "value": 0.4
+    },
+    "input_buffer": {
+      "default": 0.15,
+      "source_key": "input_buffer_s",
+      "value": 0.15
+    },
+    "parry_window_high": {
+      "default": 0.25,
+      "source_key": "parry_window_high_s",
+      "value": 0.25
+    },
+    "parry_window_low": {
+      "default": 0.18,
+      "source_key": "parry_window_low_s",
+      "value": 0.18
+    },
+    "parry_window_mid": {
+      "default": 0.22,
+      "source_key": "parry_window_s",
+      "value": 0.22
+    }
+  }
+}
