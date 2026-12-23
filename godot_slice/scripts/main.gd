@@ -96,6 +96,7 @@ var touch: TouchControls        # Dec 10 mobile: on-screen touch controls (hidde
 var interiors: Interiors        # Dec 12: loaded interior scenes (scripts/interiors/interiors.gd)
 var gadgets: Gadgets            # Dec 16: unlockable concept devices (scripts/gadgets/gadgets.gd)
 var free_loop: FreeLoop         # Dec 12: the free-play loop (scripts/free_loop.gd); -- --loop or after DAY TWO
+var daily_gigs: DailyGigs       # Dec 22: one paid gig a day after the loop (scripts/daily_gigs.gd); -- --gigs
 var traffic: Traffic            # Dec 11: ambient AI traffic (scripts/traffic/); off in scripted runs unless -- --traffic
 var street_spots: StreetSkateSpots   # Dec 18 M1: Front St <-> Cafe Row street skate spots
 var living_routine: LivingTownRoutine # Dec 18 M1: 4 class/NPC schedule slots, skate commute/needs, street skate audio
@@ -227,6 +228,8 @@ func _ready() -> void:
 	add_child(gadgets)
 	free_loop = FreeLoop.new().setup(self)
 	add_child(free_loop)
+	daily_gigs = DailyGigs.new().setup(self)
+	add_child(daily_gigs)
 	cutscenes = CutscenePlayer.new()
 	add_child(cutscenes)
 	# Dec 10: Player Build Mode, after setup_input() + day_one.setup() (the builder reads the finished InputMap).
@@ -252,6 +255,9 @@ func _ready() -> void:
 	elif "--loop" in args:
 		GameState.pending = {}    # Dec 12: straight into the free-play loop (Day 3 morning, in 3A)
 		call_deferred("_start_loop")
+	elif "--gigs" in args:
+		GameState.pending = {}    # Dec 22: a free morning with the first loop done and the daily gigs on
+		call_deferred("_start_gigs")
 	elif "--skatepark" in args:
 		GameState.pending = {}    # Dec 17: direct entry into "A Day at the Skatepark" vertical slice
 		call_deferred("_start_skatepark")
@@ -468,6 +474,7 @@ func load_game() -> void:
 	day_one.sync_after_load()
 	day_two.sync_after_load()
 	interiors.sync_after_load()
+	daily_gigs.sync_after_load()
 	if gadgets:
 		gadgets.sync_after_load()
 	amb.set_radio(state.flags["radio_on"])
@@ -675,6 +682,7 @@ func _process(delta: float) -> void:
 	day_two.tick(delta)
 	interiors.tick(delta)
 	free_loop.tick(delta)
+	daily_gigs.tick(delta)
 	if living_routine != null:
 		living_routine.tick(delta)
 	if player.model is HeroModel:
@@ -2839,6 +2847,9 @@ func _shots_v10_cutscene() -> void:
 
 func _start_loop() -> void:
 	free_loop.start_loop()
+
+func _start_gigs() -> void:
+	daily_gigs.start_gigs()
 
 func _start_skatepark() -> void:
 	clock.day = maxi(clock.day, 3)
