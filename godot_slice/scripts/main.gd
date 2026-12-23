@@ -234,6 +234,7 @@ func _ready() -> void:
 	player_build = NetBuildController.new()
 	player_build.setup(self, player, player.camera, {"slot": "playtest", "toggle_key": KEY_K, "free_toggle": false})
 	player_build.piece_placed.connect(_on_piece_placed)
+	player_build.build_saved.connect(func(_path, _count): if GameState.has_save(): _save_builds())
 	lan = LanMultiplayer.ensure(self)   # null (and no network at all) unless a LAN flag was given
 	traffic = Traffic.new()          # Dec 11: ambient AI traffic, after beats (it yields to the Harbor Transit buses)
 	add_child(traffic)
@@ -414,7 +415,25 @@ func fade_flash() -> void:
 func save_game() -> void:
 	var pos: Vector3 = HomeBase.EXIT if beats.mode == "home_visit" else player.global_position
 	if state.save(clock, pos, player.yaw):
+		_save_builds()
 		toast("Game saved (F9 loads).")
+
+## Dec 22: what the player built belongs to the save: written beside it, and back with it. In a LAN session the host
+## keeps the build, so nothing is written or read here.
+func _save_builds() -> void:
+	if player_build != null and not player_build.net_on():
+		player_build.build_log.save(GameState.builds_path())
+
+func _load_builds() -> void:
+	if player_build == null or player_build.net_on():
+		return
+	var path := GameState.builds_path()
+	if not FileAccess.file_exists(path):
+		path = player_build.default_path()      # a save from before Dec 22: take what Ctrl+S had kept
+	if FileAccess.file_exists(path):
+		player_build.load_build(path)
+	else:
+		player_build.clear()
 
 ## Dec 9 arcade: the cabinet host, created lazily so a run that never plays has no extra node.
 func arcade() -> ArcadeHost:
@@ -470,6 +489,7 @@ func load_game() -> void:
 	interiors.sync_after_load()
 	if gadgets:
 		gadgets.sync_after_load()
+	_load_builds()
 	amb.set_radio(state.flags["radio_on"])
 	toast("Loaded  ·  " + HudClean.clock_line(self, ""))
 
