@@ -1,0 +1,173 @@
+{
+  "scene_id": "tribute_room",
+  "title": "Tribute room: memory room for Issac's late friend",
+  "created": "2026-12-18",
+  "author": "MELON DIABLO",
+  "source_recording": "Issac's personal clip 9d03f5b5...mp4 (2:04.7, AAC 44.1 kHz stereo), audio extracted to _src/friend_jam_raw.wav",
+  "install_dir_suggested": "res://audio/tribute/",
+  "format": "Ogg Vorbis, 44.1 kHz, stereo",
+  "buses": {
+    "note": "created at runtime by Ambience.make_buses() in godot_slice/scripts/ambience.gd",
+    "Music": -6,
+    "Ambience": -3,
+    "SFX": 0,
+    "UI": -2
+  },
+  "files": [
+    {
+      "file": "/workspace/college-hacker-game/audio-work/scenes/tribute_room/tribute_jam_full.ogg",
+      "install_as": "res://audio/tribute/tribute_jam_full.ogg",
+      "duration_s": 124.71,
+      "integrated_lufs": -14.3,
+      "true_peak_dbtp": -1.5,
+      "loop": false,
+      "bus": "Music",
+      "use": "Full cleaned recording of Issac's friend and a second guitarist; plays once"
+    },
+    {
+      "file": "/workspace/college-hacker-game/audio-work/scenes/tribute_room/tribute_jam_loop.ogg",
+      "install_as": "res://audio/tribute/tribute_jam_loop.ogg",
+      "duration_s": 18,
+      "integrated_lufs": -14.2,
+      "true_peak_dbtp": -1.9,
+      "loop": true,
+      "bus": "Music",
+      "use": "Seamless loop of instrumental break, source 85.0-104.0 s"
+    },
+    {
+      "file": "/workspace/college-hacker-game/audio-work/scenes/tribute_room/sfx/room_tone_tribute_loop.ogg",
+      "install_as": "res://audio/tribute/sfx/room_tone_tribute_loop.ogg",
+      "duration_s": 30.2,
+      "integrated_lufs": -26.1,
+      "true_peak_dbtp": -12,
+      "loop": true,
+      "bus": "Ambience",
+      "use": "Quiet room tone + faint rain on window"
+    },
+    {
+      "file": "/workspace/college-hacker-game/audio-work/scenes/tribute_room/sfx/guitar_pickup_setdown.ogg",
+      "install_as": "res://audio/tribute/sfx/guitar_pickup_setdown.ogg",
+      "duration_s": 1.25,
+      "integrated_lufs": -24.2,
+      "true_peak_dbtp": -7,
+      "loop": false,
+      "bus": "SFX",
+      "use": "Inspect/pick up a guitar"
+    },
+    {
+      "file": "/workspace/college-hacker-game/audio-work/scenes/tribute_room/sfx/guitar_strum_01.ogg",
+      "install_as": "res://audio/tribute/sfx/guitar_strum_01.ogg",
+      "duration_s": 1.6,
+      "integrated_lufs": -23.7,
+      "true_peak_dbtp": -5.8,
+      "loop": false,
+      "bus": "SFX",
+      "use": "Strum-along chord 1"
+    },
+    {
+      "file": "/workspace/college-hacker-game/audio-work/scenes/tribute_room/sfx/guitar_strum_02.ogg",
+      "install_as": "res://audio/tribute/sfx/guitar_strum_02.ogg",
+      "duration_s": 1.7,
+      "integrated_lufs": -21.7,
+      "true_peak_dbtp": -6.3,
+      "loop": false,
+      "bus": "SFX",
+      "use": "Strum-along chord 2"
+    },
+    {
+      "file": "/workspace/college-hacker-game/audio-work/scenes/tribute_room/sfx/guitar_strum_03.ogg",
+      "install_as": "res://audio/tribute/sfx/guitar_strum_03.ogg",
+      "duration_s": 1.7,
+      "integrated_lufs": -21.8,
+      "true_peak_dbtp": -5.9,
+      "loop": false,
+      "bus": "SFX",
+      "use": "Strum-along chord 3"
+    },
+    {
+      "file": "/workspace/college-hacker-game/audio-work/scenes/tribute_room/sfx/amp_click_hum_on.ogg",
+      "install_as": "res://audio/tribute/sfx/amp_click_hum_on.ogg",
+      "duration_s": 2.5,
+      "integrated_lufs": -43,
+      "true_peak_dbtp": -9.1,
+      "loop": false,
+      "bus": "SFX",
+      "use": "Amp switch on + soft hum"
+    },
+    {
+      "file": "/workspace/college-hacker-game/audio-work/scenes/tribute_room/sfx/amp_click_off.ogg",
+      "install_as": "res://audio/tribute/sfx/amp_click_off.ogg",
+      "duration_s": 1.7,
+      "integrated_lufs": -34.1,
+      "true_peak_dbtp": -7.5,
+      "loop": false,
+      "bus": "SFX",
+      "use": "Amp switch off"
+    },
+    {
+      "file": "/workspace/college-hacker-game/audio-work/scenes/tribute_room/sfx/floor_couch_sit.ogg",
+      "install_as": "res://audio/tribute/sfx/floor_couch_sit.ogg",
+      "duration_s": 2.6,
+      "integrated_lufs": -29.1,
+      "true_peak_dbtp": -7.8,
+      "loop": false,
+      "bus": "SFX",
+      "use": "Sit on floor by couch"
+    },
+    {
+      "file": "/workspace/college-hacker-game/audio-work/scenes/tribute_room/sfx/tape_deck_play.ogg",
+      "install_as": "res://audio/tribute/sfx/tape_deck_play.ogg",
+      "duration_s": 1.3,
+      "integrated_lufs": -32.1,
+      "true_peak_dbtp": -7.4,
+      "loop": false,
+      "bus": "SFX",
+      "use": "Cassette play button"
+    }
+  ],
+  "previews": [
+    "/workspace/college-hacker-game/audio-work/scenes/tribute_room/preview_tribute_scene.mp3",
+    "/workspace/college-hacker-game/audio-work/scenes/tribute_room/preview_tribute_jam_full.mp3"
+  ],
+  "loop_points": {
+    "tribute_jam_loop": {
+      "source_start_s": 85,
+      "source_end_s": 104,
+      "crossfade_s": 1,
+      "length_s": 18
+    },
+    "room_tone_tribute_loop": {
+      "crossfade_s": 1.8,
+      "length_s": 30.2
+    }
+  },
+  "strum_along": {
+    "bed": "tribute_jam_loop.ogg",
+    "prompts_s_within_loop": [
+      0,
+      6,
+      12
+    ],
+    "prompt_sounds": [
+      "sfx/guitar_strum_01.ogg",
+      "sfx/guitar_strum_02.ogg",
+      "sfx/guitar_strum_03.ogg"
+    ],
+    "fail_state": false,
+    "timing_note": "prompt times are a suggested starting point, not beat-detected; adjust by ear"
+  },
+  "transitions": {
+    "enter_fade_out_town_music_s": 2.5,
+    "room_tone_fade_in_s": 2.5,
+    "song_fade_out_on_stand_s": 1.5,
+    "exit_room_tone_fade_s": 2,
+    "exit_town_return_s": 3
+  },
+  "keepsake": {
+    "item_id": "tribute_guitar_pick",
+    "flag": "tribute_room_heard",
+    "unlock": "full song played once OR two strum-along passes"
+  },
+  "godot_slice_modified": false,
+  "listening_check": "Measured (duration, LUFS, true peak, sample peak, loop-join levels) and checked by waveform/spectrum. No by-ear listening pass yet; Issac's ear check pending."
+}
