@@ -1,0 +1,298 @@
+{
+  "schema_version": "1.0",
+  "note": "One paid gig a day (scripts/daily_gigs.gd). pay + bonus stays between 12 and 30 dollars; every slip takes 2 off the bonus, never off the pay. {curly} words are filled in by the game. at = [east, south] in metres.",
+  "gigs": {
+    "till": {
+      "title": "Mara's till, again",
+      "giver": "MARA",
+      "pay": 15,
+      "bonus": 6,
+      "needs": {"social": 4.0},
+      "texts": [
+        "the till's double-charging again. it knows what it did. come look?",
+        "till's at it again. a man just paid for his scone twice and thanked me. help"
+      ],
+      "goal_new": "Mara, at the counter in Cafe Row Coffee (closes 23:00).",
+      "goal": "Counter at Cafe Row Coffee (closes 23:00). Find the double charges.",
+      "ask": "\"New day, new roll, same petty machine. Got a minute for the till?\"",
+      "ask_again": "\"The till's still sulking. Shall we?\"",
+      "yes": "Let me look at it",
+      "thanks": "First try. The till's scared of you. Good. Keep it that way.",
+      "thanks_ok": "All refunded. You argued with it a bit. We all do."
+    },
+    "machine": {
+      "title": "The loose cable",
+      "giver": "DOT*",
+      "pay": 16,
+      "bonus": 6,
+      "needs": {"social": 3.0, "fun": 3.0},
+      "goal_new": "The service panel at {place}.",
+      "goal": "The service panel at {place}. One cable's loose, and the panel says which.",
+      "yes": "I'll find it",
+      "start": "It tells you what's wrong, if you read it. Nobody reads it.",
+      "panel": "{machine} · Screen says NO {symptom}. Lamps: {lamps}. Sticker: FAT = {fat}, THIN = {thin}. One lamp per row.",
+      "option": "{row} row, {size}, {colour}",
+      "leave": "Step back and look at it",
+      "wrong_row": "(Snug as a bug. And its lamp is on. The dark lamp's the row that hurts.)",
+      "wrong_size": "(Right row, wrong cable. The sticker knows which size does what. Stickers have seniority.)",
+      "sites": [
+        {
+          "id": "laundry",
+          "place": "Harbor Coin Laundry",
+          "machine": "DRYER 4",
+          "giver": "DOT*",
+          "npc": "Dot*",
+          "at": [4.15, -11.8],
+          "panel_at": [4.15, -13.0],
+          "turn": 0,
+          "fat": "heat",
+          "thin": "spin",
+          "texts": ["dryer 4 has a loose cable. i'm not allowed to kick it anymore. you look"],
+          "ask": "\"Dryer 4. Something's loose in the panel. I'd do it myself, but we're not speaking.\"",
+          "thanks": "Purring. Dryer 4 hasn't purred since spring. Don't tell it I smiled.",
+          "thanks_ok": "It works. It took what it took. So does folding."
+        },
+        {
+          "id": "arcade",
+          "place": "Pixel Arcade, across Front St",
+          "machine": "CLAW MACHINE",
+          "giver": "ROOK*",
+          "npc": "",
+          "at": [-18.6, 11.2],
+          "panel_at": [-18.6, 12.3],
+          "turn": 180,
+          "fat": "claw",
+          "thin": "music",
+          "texts": ["arcade's claw machine is having feelings. loose cable. not the router this time i swear"],
+          "ask": "\"The claw machine's panel is outside the arcade. One loose cable. A plush crab is counting on you.\"",
+          "thanks": "It grabbed the crab. THE crab. People are hugging. You're a legend again.",
+          "thanks_ok": "Claw's back. The crab forgives every cable you met on the way."
+        }
+      ],
+      "colours": {"red": "#e8443a", "blue": "#3a7be8", "green": "#3fbf5a", "yellow": "#f2cf3a", "white": "#f4f0ff", "orange": "#f28a2e"}
+    },
+    "message": {
+      "title": "Is this message real?",
+      "giver": "NILA* (NEXT DOOR)",
+      "pay": 14,
+      "bonus": 6,
+      "needs": {"social": 6.0},
+      "at": [5.2, -2.2],
+      "stand": [5.2, -3.3],
+      "turn": 0,
+      "look": {"outfit": "vest", "hair_style": "bob", "bottom": "skirt", "accessory": "glasses", "pants": "#4a3f63", "body_color": "#e8b44a", "accent": "#5fd0c8", "skin": "#a9744f", "hair": "#d9d6df", "height": 0.95},
+      "texts": [
+        "three messages, one's fishy, and i don't trust my thumbs. are you around?",
+        "my phone says i won, owe and missed something, all before breakfast. help?"
+      ],
+      "goal_new": "Nila*, next door. She's by the laundry wall, at the foot of your stairs.",
+      "goal": "Nila* has three messages. One is a fake. Look at who really sent each one.",
+      "ask": "\"You're the computer one. I've got three messages here and one smells wrong. Would you look? I pay in cash and gossip.\"",
+      "yes": "Sure, let's see them",
+      "start": "Here. Don't mind the wallpaper, that's my sister's goat.",
+      "title_pick": "NILA'S PHONE · Two are real, one's a fake. Which one is the fake?",
+      "leave": "Give the phone back for a second",
+      "title_habit": "{explain} · What should she do next time?",
+      "thanks": "I nearly answered that one. You didn't laugh, either. Here, and thank you.",
+      "thanks_ok": "So even you have to look twice. That's the nicest thing I've learned all week.",
+      "habit_toast": "Worth keeping: {habit}",
+      "scams": [
+        {
+          "from": "Harb0r Post (a new number)",
+          "text": "Parcel stuck! Pay $1 in 10 minutes or it goes back.",
+          "explain": "That's a zero in \"Harb0r\", a number she's never seen, and a ten-minute clock. The rush is the trick",
+          "habit": "Skip the message and look the parcel up on the post office's own page."
+        },
+        {
+          "from": "Harbor Savings (a new number)",
+          "text": "Odd payment on your account. Reply with your PIN to stop it.",
+          "explain": "A bank never asks for your PIN. Not by text, not by phone, not by pigeon",
+          "habit": "Ring the bank on the number printed on the back of her card."
+        },
+        {
+          "from": "Unknown number",
+          "text": "its your nephew, new phone! need $50 in gift cards. dont tell mom",
+          "explain": "New number, needs money, wants it kept secret. That's three flags and a parade",
+          "habit": "Call the nephew on the number she already has."
+        },
+        {
+          "from": "KettleCloud Help (from: win-a-boat)",
+          "text": "Password ends tonight. Type your old one here to keep it.",
+          "explain": "The name says KettleCloud, but the sender behind it says win-a-boat. Anyone can type a name",
+          "habit": "Tap the name and read who really sent it."
+        },
+        {
+          "from": "PRIZE DESK (a new number)",
+          "text": "You WON a kayak! Didn't enter? Luckier still! Send your ID.",
+          "explain": "She never entered, and a kayak doesn't need to see her ID",
+          "habit": "Never send ID to someone who wrote to her first."
+        },
+        {
+          "from": "Your landlord (a new number)",
+          "text": "Rent goes to a new account now. Send it today, can't talk.",
+          "explain": "New number, new account, and he can't talk. Convenient, that",
+          "habit": "Ask the landlord in person, or on his old number, before any money moves."
+        }
+      ],
+      "reals": [
+        {
+          "from": "Harbor Transit (the usual thread)",
+          "text": "Last bus leaves Cafe Row at 23:45 tonight. No reply needed.",
+          "why": "(Same thread as last year, and it wants nothing. That's just a bus being a bus.)"
+        },
+        {
+          "from": "Public Library (saved contact)",
+          "text": "The book you asked for is in. Pick it up this week.",
+          "why": "(She did ask for that book. No rush, no money, no link. Librarians don't do drama.)"
+        },
+        {
+          "from": "Dot* (saved contact)",
+          "text": "your dryer's done. i folded the towels. tell no one",
+          "why": "(That's Dot's own number, and nobody could fake that tone.)"
+        },
+        {
+          "from": "Harbor Bakery (saved contact)",
+          "text": "Your loaf is ready. Pay at the counter.",
+          "why": "(Saved number, and she pays at the counter, with a real loaf in her hand. That one's fine.)"
+        },
+        {
+          "from": "HarborNet (she just asked for it)",
+          "text": "Your login code is 4471. We'll never ask you for it.",
+          "why": "(She asked for that code herself, just now. It's the code you DIDN'T ask for that's trouble.)"
+        },
+        {
+          "from": "Theo* (saved contact)",
+          "text": "is that my pizza on your step. if yes, congrats, its yours",
+          "why": "(Saved number. Suspicious pizza, honest message.)"
+        }
+      ],
+      "bad_habits": [
+        {"text": "Write back and ask if they're real.", "why": "(They'll say yes. Fakes are very supportive.)"},
+        {"text": "Do what it says, but slowly.", "why": "(Slow is good. Doing it is the problem.)"},
+        {"text": "Never look at the phone again.", "why": "(Safe! Also no more goat pictures. There's a middle way.)"},
+        {"text": "Answer in capital letters.", "why": "(Feels great. Also tells them somebody's home.)"}
+      ]
+    },
+    "delivery": {
+      "title": "Two warm boxes",
+      "giver": "JUNE*",
+      "npc": "June* (baker)",
+      "pay": 18,
+      "bonus": 8,
+      "needs": {"fun": 5.0, "social": 2.0},
+      "at": [59.8, 10.6],
+      "boxes_at": [59.4, 11.4],
+      "texts": [
+        "two boxes, still warm, and my bike's in a tree. long story. you've got wheels?",
+        "two orders going out and nobody to carry them. you skate, right?"
+      ],
+      "goal_new": "June*, outside Harbor Bakery on Front St, east past Dock Rd.",
+      "goal": "Two boxes, any order: {left}. [Q] skate. Late is fine, warm is better.",
+      "ask": "\"Two boxes, two doors, any order you like. Warm gets you a tip. Cold still gets you paid.\"",
+      "yes": "Hand them over",
+      "start": "Flat side down. If you do a flip, I don't want to know.",
+      "clock": "still warm for {s} s",
+      "clock_out": "cooled off, no rush now",
+      "hint": "[E] leave the box at {name}",
+      "note_from": "NOTE ON THE DOOR",
+      "thanks": "They called to say it was still WARM. Across town! Here, that's yours.",
+      "thanks_ok": "Both there, both flat. That's the job. Here you go.",
+      "drops": {
+        "lyric_marquee": {"name": "the Lyric", "line": "Boxes left of the popcorn, please. Not IN the popcorn. Again."},
+        "diner_booth": {"name": "Night Owl Diner", "line": "Leave it here. Yes, a diner orders in. We contain multitudes."},
+        "library_desk": {"name": "the library", "line": "Quiet, please. The rolls can be as loud as they like."},
+        "civic_steps": {"name": "Civic Hall", "line": "For the bus meeting. Motion to eat first: passed."},
+        "ice_cream": {"name": "Harbor Ice Cream", "line": "Thanks! We can't live on sprinkles. We checked."},
+        "depot_office": {"name": "the bus depot", "line": "Put it by the clipboard. Not on the clipboard. The clipboard is sacred."}
+      }
+    },
+    "lost": {
+      "title": "Lost on Cafe Row",
+      "giver": "PIM* (DUMPLING CART)",
+      "pay": 14,
+      "bonus": 6,
+      "needs": {"social": 5.0, "fun": 2.0},
+      "at": [-9.5, 10.5],
+      "stand": [-9.8, 12.5],
+      "turn": 180,
+      "look": {"outfit": "apron", "hair_style": "curly", "pants": "#39405c", "body_color": "#d9573f", "accent": "#f2cf3a", "skin": "#d9a27a", "hair": "#2b1d18", "height": 1.02},
+      "items": [["my good ladle", "the good ladle"], ["my spare cart key", "the spare cart key"], ["my recipe notebook", "the recipe notebook"], ["my lucky bottle opener", "the lucky bottle opener"]],
+      "texts": [
+        "i put down {item} somewhere on the row and walked off like a fool. help me look?",
+        "lost {item}. can't leave the cart. you have legs. thoughts?"
+      ],
+      "goal_new": "Pim*, at the dumpling cart across Front St.",
+      "goal": "Looking for {thing}. {clues}",
+      "goal_found": "Got it. Take {thing} back to Pim* at the dumpling cart.",
+      "no_way": "no arrow for this one, just the clues",
+      "ask": "\"I went for a walk, had a think, put down {item}, and came back with only the think. Find it?\"",
+      "yes": "Tell me what you remember",
+      "start": "I remember it in pieces. Like a dumpling, if you drop it.",
+      "hint_look": "[E] look around {name}",
+      "hint_return": "[E] give Pim* {thing}",
+      "hint_clues": "[E] ask Pim* again",
+      "found": "(There it is: {thing}, exactly where the story said. Back to the cart.)",
+      "more": "📱 PIM*: not there? hang on, i remember more. {clue}",
+      "thanks": "Straight to it! You listen. Most people just nod. Take this, and a dumpling's yours in spirit.",
+      "thanks_ok": "The scenic route is still a route. Thank you. Truly.",
+      "places": [
+        {
+          "id": "bus_stop", "name": "the bus shelter", "at": [-13.0, -1.5], "item": [-13.9, 0.62, -2.75],
+          "clues": ["I sat down, with a roof over me but no front door.", "Blue walls, a pink light overhead.", "There was a sign about the last bus."],
+          "empty": "(One bench, one timetable, zero kitchenware.)"
+        },
+        {
+          "id": "bench", "name": "the street bench", "at": [3.5, -0.3], "item": [4.3, 0.62, -0.9],
+          "clues": ["I sat down, open sky.", "Washers were tumbling right behind me.", "The summer banner hung over the street in front."],
+          "empty": "(A bench. Comfy. Empty. Two out of three.)"
+        },
+        {
+          "id": "mailbox", "name": "the mailbox", "at": [-17.5, -1.5], "item": [-17.5, 1.07, -0.6],
+          "clues": ["I was standing. I'd just sent my aunt a card.", "I leaned on something blue.", "It said MAIL. In my defence, so did I."],
+          "empty": "(It eats letters. It has not eaten this.)"
+        },
+        {
+          "id": "hydrant", "name": "the hydrant", "at": [-8.5, -1.3], "item": [-8.15, 0.06, -0.75],
+          "clues": ["I stopped to tie my shoe.", "I put my foot on something short and red.", "It was near the yellow newspaper box."],
+          "empty": "(A hydrant. It's doing its best.)"
+        },
+        {
+          "id": "uni_sign", "name": "the university sign", "at": [4.0, 11.1], "item": [2.6, 0.06, 11.55],
+          "clues": ["I stopped to read something in gold letters.", "Somebody had argued with it, using a sticker.", "Big, purple, very proud. Across from the laundry."],
+          "empty": "(Est. this year. Nothing lost here but the budget.)"
+        },
+        {
+          "id": "copy_shop", "name": "the copy shop", "at": [18.0, 11.4], "item": [18.9, 0.06, 11.9],
+          "clues": ["I stopped at a shop that never closes.", "Its sign glows green.", "I went in for one copy and left with nine."],
+          "empty": "(Smells of warm paper. Nothing here but copies of nothing.)"
+        },
+        {
+          "id": "railing", "name": "the cafe railing", "at": [18.4, -2.2], "item": [18.0, 0.06, -2.8],
+          "clues": ["I leaned on a rail and smelled coffee.", "A pink sign behind me said OPEN.", "Little lights on a string, over the awning."],
+          "empty": "(A railing. Solid. Smells of espresso.)"
+        },
+        {
+          "id": "bike_rack", "name": "the bike rack", "at": [21.9, -1.7], "item": [23.3, 0.06, -1.3],
+          "clues": ["I stopped by four little glowing posts.", "There was a tree right there.", "Past the cafe, before the pawn shop."],
+          "empty": "(No bikes, no luck. Nice posts, though.)"
+        }
+      ]
+    }
+  },
+  "ui": {
+    "card": "TODAY'S GIG · {title}",
+    "message": "📱 {giver}: {text}  ·  ${pay} gig, today only",
+    "paid": "📱 {giver}: sent you ${amount}",
+    "paid_bonus": "📱 {giver}: sent you ${amount} (${bonus} of it for doing it so well)",
+    "phone_tag": " (by phone)",
+    "ledger": "Gig: {title}",
+    "no": "Not today, sorry",
+    "no_lines": ["No trouble at all. I'm around till the end of the day.", "Fair enough. The offer keeps till tomorrow."],
+    "order": "Order something",
+    "not_now": "Not now",
+    "hint_offer": "[E] ask about the gig",
+    "hint_till": "[E] Mara: \"the till's at it again\"",
+    "hint_panel": "[E] read the service panel",
+    "hint_phone": "[E] look at Nila's messages"
+  }
+}
