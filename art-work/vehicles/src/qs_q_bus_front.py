@@ -1,0 +1,3 @@
+exec(open("/workspace/college-hacker-game/art-work/vehicles/src/quick_preview.py").read().split("shot(\"lineup\"")[0])
+# place in a row along X spaced wider
+shot("q_bus_front", (8, -6, 3.0), (0.5, 0, 1.7), 40)

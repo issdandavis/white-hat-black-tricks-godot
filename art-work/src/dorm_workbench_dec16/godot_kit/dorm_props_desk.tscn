@@ -1,0 +1,33 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/props/dorm_workbench/dorm_props_desk.glb" id="1_glb"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_desk"]
+size = Vector3(2.0, 0.84, 0.9)
+
+[node name="DormDesk" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_glb")]
+
+[node name="DeskLampLight" type="OmniLight3D" parent="."]
+position = Vector3(-0.75, 1.36, -0.15)
+light_color = Color(1, 0.76, 0.5, 1)
+light_energy = 1.7
+omni_range = 4.5
+omni_attenuation = 1.2
+
+[node name="DeskLampPool" type="SpotLight3D" parent="."]
+position = Vector3(-0.75, 1.24, -0.15)
+rotation = Vector3(-1.5708, 0, 0)
+light_color = Color(1, 0.78, 0.52, 1)
+light_energy = 2.5
+shadow_enabled = true
+spot_range = 1.4
+spot_angle = 58.0
+spot_angle_attenuation = 0.6
+
+[node name="DeskCollision" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="DeskCollision"]
+position = Vector3(0, 0.42, 0)
+shape = SubResource("BoxShape3D_desk")

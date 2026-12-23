@@ -1,0 +1,867 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Session version="7003" name="mock_cafe_door" sample-rate="44100" session-range-is-free="0" id-counter="576" rg-counter="0" name-counter="1" event-counter="0" vca-counter="1">
+  <ProgramVersion created-with="Ardour 8.12.0~ds-1" modified-with="Ardour 8.12.0~ds-1" />
+  <EngineHints backend="Dummy" input-device="Silence" output-device="Silence" />
+  <MIDIPorts>
+    <Port name="Cue Control in" type="midi" direction="Input" />
+    <Port name="MIDI Clock out" type="midi" direction="Output" />
+    <Port name="MMC in" type="midi" direction="Input" />
+    <Port name="MMC out" type="midi" direction="Output" />
+    <Port name="MTC out" type="midi" direction="Output" />
+    <Port name="Scene in" type="midi" direction="Input" />
+    <Port name="Scene out" type="midi" direction="Output" />
+    <Port name="x-virtual-keyboard" type="midi" direction="Output" />
+  </MIDIPorts>
+  <Config>
+    <Option name="use-region-fades" value="1" />
+    <Option name="use-transport-fades" value="1" />
+    <Option name="use-monitor-fades" value="1" />
+    <Option name="native-file-data-format" value="FormatFloat" />
+    <Option name="native-file-header-format" value="WAVE" />
+    <Option name="auto-play" value="0" />
+    <Option name="auto-return" value="0" />
+    <Option name="auto-input" value="1" />
+    <Option name="triggerbox-overrides-disk-monitoring" value="1" />
+    <Option name="cue-behavior" value="FollowCues" />
+    <Option name="punch-in" value="0" />
+    <Option name="punch-out" value="0" />
+    <Option name="count-in" value="0" />
+    <Option name="session-monitoring" value="" />
+    <Option name="record-mode" value="RecLayered" />
+    <Option name="draw-opaque-midi_regions" value="0" />
+    <Option name="subframes-per-frame" value="100" />
+    <Option name="timecode-format" value="timecode_30" />
+    <Option name="minitimeline-span" value="120" />
+    <Option name="raid-path" value="" />
+    <Option name="audio-search-path" value="" />
+    <Option name="midi-search-path" value="" />
+    <Option name="track-name-number" value="0" />
+    <Option name="track-name-take" value="1" />
+    <Option name="take-name" value="Take1" />
+    <Option name="jack-time-master" value="1" />
+    <Option name="use-video-sync" value="0" />
+    <Option name="video-pullup" value="0" />
+    <Option name="external-sync" value="0" />
+    <Option name="insert-merge-policy" value="InsertMergeRelax" />
+    <Option name="timecode-offset" value="0" />
+    <Option name="timecode-offset-negative" value="1" />
+    <Option name="slave-timecode-offset" value=" 00:00:00:00" />
+    <Option name="timecode-generator-offset" value=" 00:00:00:00" />
+    <Option name="midi-copy-is-fork" value="1" />
+    <Option name="tracks-follow-session-time" value="0" />
+    <Option name="realtime-export" value="0" />
+    <Option name="use-surround-master" value="0" />
+    <Option name="use-video-file-fps" value="0" />
+    <Option name="videotimeline-pullup" value="1" />
+    <Option name="wave-amplitude-zoom" value="0" />
+    <Option name="wave-zoom-factor" value="2" />
+    <Option name="show-summary" value="1" />
+    <Option name="show-group-tabs" value="1" />
+    <Option name="show-region-fades" value="1" />
+    <Option name="show-busses-on-meterbridge" value="0" />
+    <Option name="show-master-on-meterbridge" value="1" />
+    <Option name="show-midi-on-meterbridge" value="1" />
+    <Option name="show-rec-on-meterbridge" value="1" />
+    <Option name="show-mute-on-meterbridge" value="0" />
+    <Option name="show-solo-on-meterbridge" value="0" />
+    <Option name="show-monitor-on-meterbridge" value="0" />
+    <Option name="show-name-on-meterbridge" value="1" />
+    <Option name="show-fader-on-meterbridge" value="0" />
+    <Option name="meterbridge-label-height" value="0" />
+    <Option name="show-master-bus-comment-on-load" value="0" />
+    <Option name="default-time-domain" value="BeatTime" />
+  </Config>
+  <Metadata />
+  <Sources><Source name="01_Ambience_amb_cafe_interior.wav" take-id="" type="audio" flags="" id="545" channel="0" origin="/workspace/college-hacker-game/audio-work/scenes/mock_cafe_door/interchange/mock_cafe_door/audiofiles/01_Ambience_amb_cafe_interior.wav" gain="1" /><Source name="01_Ambience_amb_cafe_interior.wav" take-id="" type="audio" flags="" id="546" channel="1" origin="/workspace/college-hacker-game/audio-work/scenes/mock_cafe_door/interchange/mock_cafe_door/audiofiles/01_Ambience_amb_cafe_interior.wav" gain="1" /><Source name="02_Music_harbor_end_jaunt.wav" take-id="" type="audio" flags="" id="549" channel="0" origin="/workspace/college-hacker-game/audio-work/scenes/mock_cafe_door/interchange/mock_cafe_door/audiofiles/02_Music_harbor_end_jaunt.wav" gain="1" /><Source name="02_Music_harbor_end_jaunt.wav" take-id="" type="audio" flags="" id="550" channel="1" origin="/workspace/college-hacker-game/audio-work/scenes/mock_cafe_door/interchange/mock_cafe_door/audiofiles/02_Music_harbor_end_jaunt.wav" gain="1" /><Source name="03_Izack_izack_1.wav" take-id="" type="audio" flags="" id="553" channel="0" origin="/workspace/college-hacker-game/audio-work/scenes/mock_cafe_door/interchange/mock_cafe_door/audiofiles/03_Izack_izack_1.wav" gain="1" /><Source name="03_Izack_izack_1.wav" take-id="" type="audio" flags="" id="554" channel="1" origin="/workspace/college-hacker-game/audio-work/scenes/mock_cafe_door/interchange/mock_cafe_door/audiofiles/03_Izack_izack_1.wav" gain="1" /><Source name="04_Mara_mara_1.wav" take-id="" type="audio" flags="" id="557" channel="0" origin="/workspace/college-hacker-game/audio-work/scenes/mock_cafe_door/interchange/mock_cafe_door/audiofiles/04_Mara_mara_1.wav" gain="1" /><Source name="04_Mara_mara_1.wav" take-id="" type="audio" flags="" id="558" channel="1" origin="/workspace/college-hacker-game/audio-work/scenes/mock_cafe_door/interchange/mock_cafe_door/audiofiles/04_Mara_mara_1.wav" gain="1" /><Source name="05_Izack_izack_2.wav" take-id="" type="audio" flags="" id="561" channel="0" origin="/workspace/college-hacker-game/audio-work/scenes/mock_cafe_door/interchange/mock_cafe_door/audiofiles/05_Izack_izack_2.wav" gain="1" /><Source name="05_Izack_izack_2.wav" take-id="" type="audio" flags="" id="562" channel="1" origin="/workspace/college-hacker-game/audio-work/scenes/mock_cafe_door/interchange/mock_cafe_door/audiofiles/05_Izack_izack_2.wav" gain="1" /><Source name="06_Mara_mara_2.wav" take-id="" type="audio" flags="" id="565" channel="0" origin="/workspace/college-hacker-game/audio-work/scenes/mock_cafe_door/interchange/mock_cafe_door/audiofiles/06_Mara_mara_2.wav" gain="1" /><Source name="06_Mara_mara_2.wav" take-id="" type="audio" flags="" id="566" channel="1" origin="/workspace/college-hacker-game/audio-work/scenes/mock_cafe_door/interchange/mock_cafe_door/audiofiles/06_Mara_mara_2.wav" gain="1" /><Source name="07_SFX_door_cafe_open_1.wav" take-id="" type="audio" flags="" id="569" channel="0" origin="/workspace/college-hacker-game/audio-work/scenes/mock_cafe_door/interchange/mock_cafe_door/audiofiles/07_SFX_door_cafe_open_1.wav" gain="1" /><Source name="07_SFX_door_cafe_open_1.wav" take-id="" type="audio" flags="" id="570" channel="1" origin="/workspace/college-hacker-game/audio-work/scenes/mock_cafe_door/interchange/mock_cafe_door/audiofiles/07_SFX_door_cafe_open_1.wav" gain="1" /><Source name="08_SFX_door_cafe_close_1.wav" take-id="" type="audio" flags="" id="573" channel="0" origin="/workspace/college-hacker-game/audio-work/scenes/mock_cafe_door/interchange/mock_cafe_door/audiofiles/08_SFX_door_cafe_close_1.wav" gain="1" /><Source name="08_SFX_door_cafe_close_1.wav" take-id="" type="audio" flags="" id="574" channel="1" origin="/workspace/college-hacker-game/audio-work/scenes/mock_cafe_door/interchange/mock_cafe_door/audiofiles/08_SFX_door_cafe_close_1.wav" gain="1" /></Sources>
+  <TriggerBindings />
+  <Regions><Region name="01_Ambience_amb_cafe_interior" muted="0" opaque="1" locked="0" video-locked="0" automatic="1" whole-file="1" import="1" external="0" sync-marked="0" left-of-split="0" right-of-split="0" hidden="1" position-locked="0" valid-transients="0" start="a0" length="a13547520000@a0" sync-position="a0" layer="0" ancestral-start="a0" ancestral-length="a13547520000@a0" stretch="1" shift="1" layering-index="0" tags="" rgroup="0" contents="0" region-fx="0" id="547" type="audio" first-edit="nothing" source-0="545" source-1="546" master-source-0="545" master-source-1="546" channels="2" /><Region name="02_Music_harbor_end_jaunt" muted="0" opaque="1" locked="0" video-locked="0" automatic="1" whole-file="1" import="1" external="0" sync-marked="0" left-of-split="0" right-of-split="0" hidden="1" position-locked="0" valid-transients="0" start="a0" length="a9676800000@a0" sync-position="a0" layer="0" ancestral-start="a0" ancestral-length="a9676800000@a0" stretch="1" shift="1" layering-index="0" tags="" rgroup="0" contents="0" region-fx="0" id="551" type="audio" first-edit="nothing" source-0="549" source-1="550" master-source-0="549" master-source-1="550" channels="2" /><Region name="03_Izack_izack_1" muted="0" opaque="1" locked="0" video-locked="0" automatic="1" whole-file="1" import="1" external="0" sync-marked="0" left-of-split="0" right-of-split="0" hidden="1" position-locked="0" valid-transients="0" start="a0" length="a1724300800@a0" sync-position="a0" layer="0" ancestral-start="a0" ancestral-length="a1724300800@a0" stretch="1" shift="1" layering-index="0" tags="" rgroup="0" contents="0" region-fx="0" id="555" type="audio" first-edit="nothing" source-0="553" source-1="554" master-source-0="553" master-source-1="554" channels="2" /><Region name="04_Mara_mara_1" muted="0" opaque="1" locked="0" video-locked="0" automatic="1" whole-file="1" import="1" external="0" sync-marked="0" left-of-split="0" right-of-split="0" hidden="1" position-locked="0" valid-transients="0" start="a0" length="a965638400@a0" sync-position="a0" layer="0" ancestral-start="a0" ancestral-length="a965638400@a0" stretch="1" shift="1" layering-index="0" tags="" rgroup="0" contents="0" region-fx="0" id="559" type="audio" first-edit="nothing" source-0="557" source-1="558" master-source-0="557" master-source-1="558" channels="2" /><Region name="05_Izack_izack_2" muted="0" opaque="1" locked="0" video-locked="0" automatic="1" whole-file="1" import="1" external="0" sync-marked="0" left-of-split="0" right-of-split="0" hidden="1" position-locked="0" valid-transients="0" start="a0" length="a1284761600@a0" sync-position="a0" layer="0" ancestral-start="a0" ancestral-length="a1284761600@a0" stretch="1" shift="1" layering-index="0" tags="" rgroup="0" contents="0" region-fx="0" id="563" type="audio" first-edit="nothing" source-0="561" source-1="562" master-source-0="561" master-source-1="562" channels="2" /><Region name="06_Mara_mara_2" muted="0" opaque="1" locked="0" video-locked="0" automatic="1" whole-file="1" import="1" external="0" sync-marked="0" left-of-split="0" right-of-split="0" hidden="1" position-locked="0" valid-transients="0" start="a0" length="a1134233600@a0" sync-position="a0" layer="0" ancestral-start="a0" ancestral-length="a1134233600@a0" stretch="1" shift="1" layering-index="0" tags="" rgroup="0" contents="0" region-fx="0" id="567" type="audio" first-edit="nothing" source-0="565" source-1="566" master-source-0="565" master-source-1="566" channels="2" /><Region name="07_SFX_door_cafe_open_1" muted="0" opaque="1" locked="0" video-locked="0" automatic="1" whole-file="1" import="1" external="0" sync-marked="0" left-of-split="0" right-of-split="0" hidden="1" position-locked="0" valid-transients="0" start="a0" length="a256121600@a0" sync-position="a0" layer="0" ancestral-start="a0" ancestral-length="a256121600@a0" stretch="1" shift="1" layering-index="0" tags="" rgroup="0" contents="0" region-fx="0" id="571" type="audio" first-edit="nothing" source-0="569" source-1="570" master-source-0="569" master-source-1="570" channels="2" /><Region name="08_SFX_door_cafe_close_1" muted="0" opaque="1" locked="0" video-locked="0" automatic="1" whole-file="1" import="1" external="0" sync-marked="0" left-of-split="0" right-of-split="0" hidden="1" position-locked="0" valid-transients="0" start="a0" length="a290137600@a0" sync-position="a0" layer="0" ancestral-start="a0" ancestral-length="a290137600@a0" stretch="1" shift="1" layering-index="0" tags="" rgroup="0" contents="0" region-fx="0" id="575" type="audio" first-edit="nothing" source-0="573" source-1="574" master-source-0="573" master-source-1="574" channels="2" /></Regions>
+  <Selection />
+  <Locations>
+    <Location id="544" name="session" start="a0" end="a13618080000" flags="IsSessionRange" locked="0" timestamp="1796513756" cue="0" />
+  </Locations>
+  <Bundles />
+  <VCAManager />
+  <Routes>
+    <Route version="7003" id="32" name="Master" default-type="audio" strict-io="1" volume-applies-to-output="1" active="1" denormal-protection="0" meter-point="MeterOutput" disk-io-point="DiskIOPreFader" meter-type="MeterK14">
+      <PresentationInfo order="0" flags="MasterOut,OrderSet" color="0" />
+      <Controllable name="solo" id="40" flags="Toggle,RealTime" value="0" self-solo="0" soloed-by-upstream="0" soloed-by-downstream="0" />
+      <Controllable name="solo-iso" id="46" flags="Toggle,RealTime" value="0" solo-isolated="0" />
+      <Controllable name="solo-safe" id="48" flags="Toggle" value="0" solo-safe="0" />
+      <IO name="Master" id="60" direction="Input" default-type="audio">
+        <Port name="Master/audio_in 1" type="audio" direction="Input">
+          <Connection other="Ambience/audio_out 1" />
+          <Connection other="Dialogue/audio_out 1" />
+          <Connection other="Mara/audio_out 1" />
+          <Connection other="Music/audio_out 1" />
+          <Connection other="SFX/audio_out 1" />
+          <Connection other="Ambience/audio_out 1" />
+          <Connection other="Dialogue/audio_out 1" />
+          <Connection other="Mara/audio_out 1" />
+          <Connection other="Music/audio_out 1" />
+          <Connection other="SFX/audio_out 1" />
+        </Port>
+        <Port name="Master/audio_in 2" type="audio" direction="Input">
+          <Connection other="Ambience/audio_out 2" />
+          <Connection other="Dialogue/audio_out 2" />
+          <Connection other="Mara/audio_out 2" />
+          <Connection other="Music/audio_out 2" />
+          <Connection other="SFX/audio_out 2" />
+          <Connection other="Ambience/audio_out 2" />
+          <Connection other="Dialogue/audio_out 2" />
+          <Connection other="Mara/audio_out 2" />
+          <Connection other="Music/audio_out 2" />
+          <Connection other="SFX/audio_out 2" />
+        </Port>
+      </IO>
+      <IO name="Master" id="61" direction="Output" default-type="audio">
+        <Port name="Master/audio_out 1" type="audio" direction="Output">
+          <Connection other="system:playback_1" />
+        </Port>
+        <Port name="Master/audio_out 2" type="audio" direction="Output">
+          <Connection other="system:playback_2" />
+        </Port>
+      </IO>
+      <MuteMaster mute-point="PostFader,Listen,Main,SurroundSend" muted="0" />
+      <Controllable name="mute" id="42" flags="Toggle,RealTime" value="0" />
+      <Controllable name="phase" id="44" flags="Toggle" value="0" phase-invert="00" />
+      <Controllable name="mastervolume" id="68" flags="GainLike,NotAutomatable" value="1" />
+      <Automation>
+        <AutomationList automation-id="solo" id="39" interpolation-style="Discrete" time-domain="AudioTime" state="Off" />
+        <AutomationList automation-id="solo-iso" id="45" interpolation-style="Discrete" time-domain="AudioTime" state="Off" />
+        <AutomationList automation-id="solo-safe" id="47" interpolation-style="Discrete" time-domain="AudioTime" state="Off" />
+        <AutomationList automation-id="mute" id="41" interpolation-style="Discrete" time-domain="AudioTime" state="Off" />
+        <AutomationList automation-id="phase" id="43" interpolation-style="Discrete" time-domain="AudioTime" state="Off" />
+      </Automation>
+      <Pannable>
+        <Controllable name="pan-azimuth" id="51" flags="" value="0.5" />
+        <Controllable name="pan-width" id="55" flags="" value="0" />
+        <Controllable name="pan-elevation" id="53" flags="" value="0" />
+        <Controllable name="pan-frontback" id="57" flags="" value="0" />
+        <Controllable name="pan-lfe" id="59" flags="" value="0" />
+        <Automation>
+          <AutomationList automation-id="pan-azimuth" id="50" interpolation-style="Linear" time-domain="BeatTime" state="Off" />
+          <AutomationList automation-id="pan-elevation" id="52" interpolation-style="Linear" time-domain="BeatTime" state="Off" />
+          <AutomationList automation-id="pan-width" id="54" interpolation-style="Linear" time-domain="BeatTime" state="Off" />
+          <AutomationList automation-id="pan-frontback" id="56" interpolation-style="Linear" time-domain="BeatTime" state="Off" />
+          <AutomationList automation-id="pan-lfe" id="58" interpolation-style="Linear" time-domain="BeatTime" state="Off" />
+        </Automation>
+      </Pannable>
+      <Processor id="63" name="Polarity" active="1" user-latency="0" use-user-latency="0" type="polarity" />
+      <Processor id="64" name="Amp" active="1" user-latency="0" use-user-latency="0" type="trim">
+        <Automation>
+          <AutomationList automation-id="trim" id="37" interpolation-style="Logarithmic" time-domain="AudioTime" state="Off" />
+        </Automation>
+        <Controllable name="trimcontrol" id="38" flags="GainLike" value="1" />
+      </Processor>
+      <Processor id="62" name="Amp" active="1" user-latency="0" use-user-latency="0" type="amp">
+        <Automation>
+          <AutomationList automation-id="gain" id="35" interpolation-style="Exponential" time-domain="AudioTime" state="Off" />
+        </Automation>
+        <Controllable name="gaincontrol" id="36" flags="GainLike" value="1" />
+      </Processor>
+      <Processor id="533" name="x42-dpl - Digital Peak Limiter Stereo" active="1" user-latency="0" use-user-latency="0" type="lv2" unique-id="http://gareus.org/oss/lv2/dpl#stereo" count="1" custom="0">
+        <Automation>
+          <AutomationList automation-id="parameter-2" id="534" interpolation-style="Discrete" time-domain="BeatTime" state="Off" />
+          <AutomationList automation-id="parameter-3" id="536" interpolation-style="Linear" time-domain="BeatTime" state="Off" />
+          <AutomationList automation-id="parameter-4" id="538" interpolation-style="Linear" time-domain="BeatTime" state="Off" />
+          <AutomationList automation-id="parameter-5" id="540" interpolation-style="Logarithmic" time-domain="BeatTime" state="Off" />
+          <AutomationList automation-id="parameter-6" id="542" interpolation-style="Discrete" time-domain="BeatTime" state="Off" />
+        </Automation>
+        <ConfiguredInput>
+          <Channels type="audio" count="2" />
+        </ConfiguredInput>
+        <CustomSinks>
+          <Channels type="audio" count="2" />
+        </CustomSinks>
+        <ConfiguredOutput>
+          <Channels type="audio" count="2" />
+        </ConfiguredOutput>
+        <PresetOutput />
+        <InputMap-0>
+          <Channelmap type="audio" from="0" to="0" />
+          <Channelmap type="audio" from="1" to="1" />
+        </InputMap-0>
+        <OutputMap-0>
+          <Channelmap type="audio" from="0" to="0" />
+          <Channelmap type="audio" from="1" to="1" />
+        </OutputMap-0>
+        <ThruMap />
+        <lv2 last-preset-uri="" last-preset-label="" parameter-changed-since-last-preset="1" state-dir="state1">
+          <Port symbol="enable" value="1" />
+          <Port symbol="gain" value="0" />
+          <Port symbol="threshold" value="-1" />
+          <Port symbol="release" value="0.0099999997764825821" />
+          <Port symbol="truepeak" value="1" />
+        </lv2>
+        <Controllable name="Enable" id="535" flags="Toggle" value="1" parameter="2" symbol="enable" />
+        <Controllable name="Input Gain" id="537" flags="" value="0" parameter="3" symbol="gain" />
+        <Controllable name="Threshold" id="539" flags="" value="-1" parameter="4" symbol="threshold" />
+        <Controllable name="Release Time" id="541" flags="" value="0.0099999997764825821" parameter="5" symbol="release" />
+        <Controllable name="True Peak" id="543" flags="Toggle" value="1" parameter="6" symbol="truepeak" />
+      </Processor>
+      <Processor id="66" name="Master" active="1" user-latency="0" use-user-latency="0" own-input="1" own-output="0" output="Master" type="main-outs" role="Main">
+        <PannerShell bypassed="0" user-panner="" linked-to-route="1" />
+      </Processor>
+      <Processor id="65" name="meter-Master" active="1" user-latency="0" use-user-latency="0" type="meter" />
+      <Slavable />
+    </Route>
+    <Route version="7003" id="125" name="Dialogue" default-type="audio" strict-io="0" active="1" denormal-protection="0" meter-point="MeterPostFader" disk-io-point="DiskIOPreFader" meter-type="MeterPeak">
+      <PresentationInfo order="1" flags="AudioBus,OrderSet" color="3870838271" />
+      <Controllable name="solo" id="133" flags="Toggle,RealTime" value="0" self-solo="0" soloed-by-upstream="0" soloed-by-downstream="0" />
+      <Controllable name="solo-iso" id="139" flags="Toggle,RealTime" value="0" solo-isolated="0" />
+      <Controllable name="solo-safe" id="141" flags="Toggle" value="0" solo-safe="0" />
+      <IO name="Dialogue" id="153" direction="Input" default-type="audio">
+        <Port name="Dialogue/audio_in 1" type="audio" direction="Input">
+          <Connection other="Izack/audio_out 1" />
+          <Connection other="Mara/audio_out 1" />
+          <Connection other="Izack/audio_out 1" />
+          <Connection other="Mara/audio_out 1" />
+        </Port>
+        <Port name="Dialogue/audio_in 2" type="audio" direction="Input">
+          <Connection other="Izack/audio_out 2" />
+          <Connection other="Mara/audio_out 2" />
+          <Connection other="Izack/audio_out 2" />
+          <Connection other="Mara/audio_out 2" />
+        </Port>
+      </IO>
+      <IO name="Dialogue" id="154" direction="Output" default-type="audio">
+        <Port name="Dialogue/audio_out 1" type="audio" direction="Output">
+          <Connection other="Master/audio_in 1" />
+          <Connection other="Master/audio_in 1" />
+        </Port>
+        <Port name="Dialogue/audio_out 2" type="audio" direction="Output">
+          <Connection other="Master/audio_in 2" />
+          <Connection other="Master/audio_in 2" />
+        </Port>
+      </IO>
+      <MuteMaster mute-point="PostFader,Listen,Main,SurroundSend" muted="0" />
+      <Controllable name="mute" id="135" flags="Toggle,RealTime" value="0" />
+      <Controllable name="phase" id="137" flags="Toggle" value="0" phase-invert="00" />
+      <Automation>
+        <AutomationList automation-id="solo" id="132" interpolation-style="Discrete" time-domain="AudioTime" state="Off" />
+        <AutomationList automation-id="solo-iso" id="138" interpolation-style="Discrete" time-domain="AudioTime" state="Off" />
+        <AutomationList automation-id="solo-safe" id="140" interpolation-style="Discrete" time-domain="AudioTime" state="Off" />
+        <AutomationList automation-id="mute" id="134" interpolation-style="Discrete" time-domain="AudioTime" state="Off" />
+        <AutomationList automation-id="phase" id="136" interpolation-style="Discrete" time-domain="AudioTime" state="Off" />
+      </Automation>
+      <Pannable>
+        <Controllable name="pan-azimuth" id="144" flags="" value="0.5" />
+        <Controllable name="pan-width" id="148" flags="" value="0" />
+        <Controllable name="pan-elevation" id="146" flags="" value="0" />
+        <Controllable name="pan-frontback" id="150" flags="" value="0" />
+        <Controllable name="pan-lfe" id="152" flags="" value="0" />
+        <Automation>
+          <AutomationList automation-id="pan-azimuth" id="143" interpolation-style="Linear" time-domain="BeatTime" state="Off" />
+          <AutomationList automation-id="pan-elevation" id="145" interpolation-style="Linear" time-domain="BeatTime" state="Off" />
+          <AutomationList automation-id="pan-width" id="147" interpolation-style="Linear" time-domain="BeatTime" state="Off" />
+          <AutomationList automation-id="pan-frontback" id="149" interpolation-style="Linear" time-domain="BeatTime" state="Off" />
+          <AutomationList automation-id="pan-lfe" id="151" interpolation-style="Linear" time-domain="BeatTime" state="Off" />
+        </Automation>
+      </Pannable>
+      <Processor id="163" name="Return" active="1" user-latency="0" use-user-latency="0" type="intreturn" />
+      <Processor id="156" name="Polarity" active="1" user-latency="0" use-user-latency="0" type="polarity" />
+      <Processor id="158" name="Amp" active="1" user-latency="0" use-user-latency="0" type="trim">
+        <Automation>
+          <AutomationList automation-id="trim" id="130" interpolation-style="Logarithmic" time-domain="AudioTime" state="Off" />
+        </Automation>
+        <Controllable name="trimcontrol" id="131" flags="GainLike" value="1" />
+      </Processor>
+      <Processor id="165" name="ACE Compressor (stereo)" active="1" user-latency="0" use-user-latency="0" type="lv2" unique-id="urn:ardour:a-comp#stereo" count="1" custom="0">
+        <Automation>
+          <AutomationList automation-id="parameter-0" id="166" interpolation-style="Linear" time-domain="BeatTime" state="Off" />
+          <AutomationList automation-id="parameter-1" id="168" interpolation-style="Linear" time-domain="BeatTime" state="Off" />
+          <AutomationList automation-id="parameter-2" id="170" interpolation-style="Linear" time-domain="BeatTime" state="Off" />
+          <AutomationList automation-id="parameter-3" id="172" interpolation-style="Logarithmic" time-domain="BeatTime" state="Off" />
+          <AutomationList automation-id="parameter-4" id="174" interpolation-style="Linear" time-domain="BeatTime" state="Off" />
+          <AutomationList automation-id="parameter-5" id="176" interpolation-style="Linear" time-domain="BeatTime" state="Off" />
+          <AutomationList automation-id="parameter-9" id="178" interpolation-style="Discrete" time-domain="BeatTime" state="Off" />
+          <AutomationList automation-id="parameter-10" id="180" interpolation-style="Discrete" time-domain="BeatTime" state="Off" />
+        </Automation>
+        <ConfiguredInput>
+          <Channels type="audio" count="2" />
+        </ConfiguredInput>
+        <CustomSinks>
+          <Channels type="audio" count="3" />
+        </CustomSinks>
+        <ConfiguredOutput>
+          <Channels type="audio" count="2" />
+        </ConfiguredOutput>
+        <PresetOutput />
+        <InputMap-0>
+          <Channelmap type="audio" from="0" to="0" />
+          <Channelmap type="audio" from="1" to="1" />
+        </InputMap-0>
+        <OutputMap-0>
+          <Channelmap type="audio" from="0" to="0" />
+          <Channelmap type="audio" from="1" to="1" />
+        </OutputMap-0>
+        <ThruMap />
+        <lv2 last-preset-uri="" last-preset-label="" parameter-changed-since-last-preset="1">
+          <Port symbol="att" value="15" />
+          <Port symbol="rel" value="120" />
+          <Port symbol="kn" value="3" />
+          <Port symbol="rat" value="2" />
+          <Port symbol="thr" value="-16" />
+          <Port symbol="mak" value="1" />
+          <Port symbol="sidech" value="0" />
+          <Port symbol="enable" value="1" />
+        </lv2>
+        <Controllable name="Attack" id="167" flags="" value="15" parameter="0" symbol="att" />
+        <Controllable name="Release" id="169" flags="" value="120" parameter="1" symbol="rel" />
+        <Controllable name="Knee" id="171" flags="" value="3" parameter="2" symbol="kn" />
+        <Controllable name="Ratio" id="173" flags="" value="2" parameter="3" symbol="rat" />
+        <Controllable name="Threshold" id="175" flags="" value="-16" parameter="4" symbol="thr" />
+        <Controllable name="Makeup" id="177" flags="" value="1" parameter="5" symbol="mak" />
+        <Controllable name="Sidechain" id="179" flags="Toggle" value="0" parameter="9" symbol="sidech" />
+        <Controllable name="Enable" id="181" flags="Toggle" value="1" parameter="10" symbol="enable" />
+      </Processor>
+      <Processor id="155" name="Amp" active="1" user-latency="0" use-user-latency="0" type="amp">
+        <Automation>
+          <AutomationList automation-id="gain" id="128" interpolation-style="Exponential" time-domain="AudioTime" state="Off" />
+        </Automation>
+        <Controllable name="gaincontrol" id="129" flags="GainLike" value="1" />
+      </Processor>
+      <Processor id="159" name="meter-Dialogue" active="1" user-latency="0" use-user-latency="0" type="meter" />
+      <Processor id="160" name="Dialogue" active="1" user-latency="0" use-user-latency="0" own-input="1" own-output="0" output="Dialogue" type="main-outs" role="Main">
+        <PannerShell bypassed="0" user-panner="" linked-to-route="1" />
+      </Processor>
+      <Slavable />
+    </Route>
+    <Route version="7003" id="183" name="Izack" default-type="audio" strict-io="0" active="1" denormal-protection="0" meter-point="MeterPostFader" disk-io-point="DiskIOPreFader" meter-type="MeterPeak" audio-playlist="245" alignment-choice="Automatic" mode="Normal">
+      <PresentationInfo order="2" flags="AudioTrack,OrderSet" color="4039338751" />
+      <Controllable name="solo" id="208" flags="Toggle,RealTime" value="0" self-solo="0" soloed-by-upstream="0" soloed-by-downstream="0" />
+      <Controllable name="solo-iso" id="214" flags="Toggle,RealTime" value="0" solo-isolated="0" />
+      <Controllable name="solo-safe" id="216" flags="Toggle" value="0" solo-safe="0" />
+      <IO name="Izack" id="228" direction="Input" default-type="audio">
+        <Port name="Izack/audio_in 1" type="audio" direction="Input">
+          <Connection other="system:capture_1" />
+        </Port>
+        <Port name="Izack/audio_in 2" type="audio" direction="Input">
+          <Connection other="system:capture_2" />
+        </Port>
+      </IO>
+      <IO name="Izack" id="229" direction="Output" default-type="audio">
+        <Port name="Izack/audio_out 1" type="audio" direction="Output">
+          <Connection other="Dialogue/audio_in 1" />
+          <Connection other="Dialogue/audio_in 1" />
+        </Port>
+        <Port name="Izack/audio_out 2" type="audio" direction="Output">
+          <Connection other="Dialogue/audio_in 2" />
+          <Connection other="Dialogue/audio_in 2" />
+        </Port>
+      </IO>
+      <MuteMaster mute-point="PostFader,Listen,Main,SurroundSend" muted="0" />
+      <Controllable name="mute" id="210" flags="Toggle,RealTime" value="0" />
+      <Controllable name="phase" id="212" flags="Toggle" value="0" phase-invert="00" />
+      <Automation>
+        <AutomationList automation-id="solo" id="207" interpolation-style="Discrete" time-domain="AudioTime" state="Off" />
+        <AutomationList automation-id="solo-iso" id="213" interpolation-style="Discrete" time-domain="AudioTime" state="Off" />
+        <AutomationList automation-id="solo-safe" id="215" interpolation-style="Discrete" time-domain="AudioTime" state="Off" />
+        <AutomationList automation-id="mute" id="209" interpolation-style="Discrete" time-domain="AudioTime" state="Off" />
+        <AutomationList automation-id="rec-enable" id="239" interpolation-style="Discrete" time-domain="AudioTime" state="Off" />
+        <AutomationList automation-id="rec-safe" id="241" interpolation-style="Discrete" time-domain="AudioTime" state="Off" />
+        <AutomationList automation-id="phase" id="211" interpolation-style="Discrete" time-domain="AudioTime" state="Off" />
+        <AutomationList automation-id="monitor" id="243" interpolation-style="Discrete" time-domain="AudioTime" state="Off" />
+      </Automation>
+      <Pannable>
+        <Controllable name="pan-azimuth" id="219" flags="" value="0.5" />
+        <Controllable name="pan-width" id="223" flags="" value="0" />
+        <Controllable name="pan-elevation" id="221" flags="" value="0" />
+        <Controllable name="pan-frontback" id="225" flags="" value="0" />
+        <Controllable name="pan-lfe" id="227" flags="" value="0" />
+        <Automation>
+          <AutomationList automation-id="pan-azimuth" id="218" interpolation-style="Linear" time-domain="BeatTime" state="Off" />
+          <AutomationList automation-id="pan-elevation" id="220" interpolation-style="Linear" time-domain="BeatTime" state="Off" />
+          <AutomationList automation-id="pan-width" id="222" interpolation-style="Linear" time-domain="BeatTime" state="Off" />
+          <AutomationList automation-id="pan-frontback" id="224" interpolation-style="Linear" time-domain="BeatTime" state="Off" />
+          <AutomationList automation-id="pan-lfe" id="226" interpolation-style="Linear" time-domain="BeatTime" state="Off" />
+        </Automation>
+      </Pannable>
+      <Processor id="238" name="recorder:Izack" active="1" user-latency="0" use-user-latency="0" type="diskwriter" record-safe="0" />
+      <Processor id="237" name="player:Izack" active="1" user-latency="0" use-user-latency="0" type="diskreader" />
+      <Processor id="186" name="TriggerBox" active="1" user-latency="0" use-user-latency="0" type="triggerbox" data-type="audio" order="0">
+        <Triggers>
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="0" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="1" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="2" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="3" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="4" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="5" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="6" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="7" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="8" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="9" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="10" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="11" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="12" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="13" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="14" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="15" segment-tempo="0" start="a0" />
+        </Triggers>
+      </Processor>
+      <Processor id="231" name="Polarity" active="1" user-latency="0" use-user-latency="0" type="polarity" />
+      <Processor id="233" name="Amp" active="1" user-latency="0" use-user-latency="0" type="trim">
+        <Automation>
+          <AutomationList automation-id="trim" id="205" interpolation-style="Logarithmic" time-domain="AudioTime" state="Off" />
+        </Automation>
+        <Controllable name="trimcontrol" id="206" flags="GainLike" value="1" />
+      </Processor>
+      <Processor id="230" name="Amp" active="1" user-latency="0" use-user-latency="0" type="amp">
+        <Automation>
+          <AutomationList automation-id="gain" id="203" interpolation-style="Exponential" time-domain="AudioTime" state="Off" />
+        </Automation>
+        <Controllable name="gaincontrol" id="204" flags="GainLike" value="1" />
+      </Processor>
+      <Processor id="234" name="meter-Izack" active="1" user-latency="0" use-user-latency="0" type="meter" />
+      <Processor id="235" name="Izack" active="1" user-latency="0" use-user-latency="0" own-input="1" own-output="0" output="Izack" type="main-outs" role="Main">
+        <PannerShell bypassed="0" user-panner="" linked-to-route="1" />
+      </Processor>
+      <Slavable />
+      <Controllable name="monitor" id="244" flags="RealTime" value="0" monitoring="" />
+      <Controllable name="rec-safe" id="242" flags="Toggle,RealTime" value="0" />
+      <Controllable name="rec-enable" id="240" flags="Toggle,RealTime" value="0" />
+    </Route>
+    <Route version="7003" id="253" name="Mara" default-type="audio" strict-io="0" active="1" denormal-protection="0" meter-point="MeterPostFader" disk-io-point="DiskIOPreFader" meter-type="MeterPeak" audio-playlist="315" alignment-choice="Automatic" mode="Normal">
+      <PresentationInfo order="3" flags="AudioTrack,OrderSet" color="4039338751" />
+      <Controllable name="solo" id="278" flags="Toggle,RealTime" value="0" self-solo="0" soloed-by-upstream="0" soloed-by-downstream="0" />
+      <Controllable name="solo-iso" id="284" flags="Toggle,RealTime" value="0" solo-isolated="0" />
+      <Controllable name="solo-safe" id="286" flags="Toggle" value="0" solo-safe="0" />
+      <IO name="Mara" id="298" direction="Input" default-type="audio">
+        <Port name="Mara/audio_in 1" type="audio" direction="Input">
+          <Connection other="system:capture_3" />
+        </Port>
+        <Port name="Mara/audio_in 2" type="audio" direction="Input">
+          <Connection other="system:capture_4" />
+        </Port>
+      </IO>
+      <IO name="Mara" id="299" direction="Output" default-type="audio">
+        <Port name="Mara/audio_out 1" type="audio" direction="Output">
+          <Connection other="Dialogue/audio_in 1" />
+          <Connection other="Master/audio_in 1" />
+          <Connection other="Dialogue/audio_in 1" />
+          <Connection other="Master/audio_in 1" />
+        </Port>
+        <Port name="Mara/audio_out 2" type="audio" direction="Output">
+          <Connection other="Dialogue/audio_in 2" />
+          <Connection other="Master/audio_in 2" />
+          <Connection other="Dialogue/audio_in 2" />
+          <Connection other="Master/audio_in 2" />
+        </Port>
+      </IO>
+      <MuteMaster mute-point="PostFader,Listen,Main,SurroundSend" muted="0" />
+      <Controllable name="mute" id="280" flags="Toggle,RealTime" value="0" />
+      <Controllable name="phase" id="282" flags="Toggle" value="0" phase-invert="00" />
+      <Automation>
+        <AutomationList automation-id="solo" id="277" interpolation-style="Discrete" time-domain="AudioTime" state="Off" />
+        <AutomationList automation-id="solo-iso" id="283" interpolation-style="Discrete" time-domain="AudioTime" state="Off" />
+        <AutomationList automation-id="solo-safe" id="285" interpolation-style="Discrete" time-domain="AudioTime" state="Off" />
+        <AutomationList automation-id="mute" id="279" interpolation-style="Discrete" time-domain="AudioTime" state="Off" />
+        <AutomationList automation-id="rec-enable" id="309" interpolation-style="Discrete" time-domain="AudioTime" state="Off" />
+        <AutomationList automation-id="rec-safe" id="311" interpolation-style="Discrete" time-domain="AudioTime" state="Off" />
+        <AutomationList automation-id="phase" id="281" interpolation-style="Discrete" time-domain="AudioTime" state="Off" />
+        <AutomationList automation-id="monitor" id="313" interpolation-style="Discrete" time-domain="AudioTime" state="Off" />
+      </Automation>
+      <Pannable>
+        <Controllable name="pan-azimuth" id="289" flags="" value="0.5" />
+        <Controllable name="pan-width" id="293" flags="" value="0" />
+        <Controllable name="pan-elevation" id="291" flags="" value="0" />
+        <Controllable name="pan-frontback" id="295" flags="" value="0" />
+        <Controllable name="pan-lfe" id="297" flags="" value="0" />
+        <Automation>
+          <AutomationList automation-id="pan-azimuth" id="288" interpolation-style="Linear" time-domain="BeatTime" state="Off" />
+          <AutomationList automation-id="pan-elevation" id="290" interpolation-style="Linear" time-domain="BeatTime" state="Off" />
+          <AutomationList automation-id="pan-width" id="292" interpolation-style="Linear" time-domain="BeatTime" state="Off" />
+          <AutomationList automation-id="pan-frontback" id="294" interpolation-style="Linear" time-domain="BeatTime" state="Off" />
+          <AutomationList automation-id="pan-lfe" id="296" interpolation-style="Linear" time-domain="BeatTime" state="Off" />
+        </Automation>
+      </Pannable>
+      <Processor id="308" name="recorder:Mara" active="1" user-latency="0" use-user-latency="0" type="diskwriter" record-safe="0" />
+      <Processor id="307" name="player:Mara" active="1" user-latency="0" use-user-latency="0" type="diskreader" />
+      <Processor id="256" name="TriggerBox" active="1" user-latency="0" use-user-latency="0" type="triggerbox" data-type="audio" order="1">
+        <Triggers>
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="0" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="1" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="2" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="3" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="4" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="5" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="6" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="7" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="8" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="9" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="10" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="11" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="12" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="13" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="14" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="15" segment-tempo="0" start="a0" />
+        </Triggers>
+      </Processor>
+      <Processor id="301" name="Polarity" active="1" user-latency="0" use-user-latency="0" type="polarity" />
+      <Processor id="303" name="Amp" active="1" user-latency="0" use-user-latency="0" type="trim">
+        <Automation>
+          <AutomationList automation-id="trim" id="275" interpolation-style="Logarithmic" time-domain="AudioTime" state="Off" />
+        </Automation>
+        <Controllable name="trimcontrol" id="276" flags="GainLike" value="1" />
+      </Processor>
+      <Processor id="300" name="Amp" active="1" user-latency="0" use-user-latency="0" type="amp">
+        <Automation>
+          <AutomationList automation-id="gain" id="273" interpolation-style="Exponential" time-domain="AudioTime" state="Off" />
+        </Automation>
+        <Controllable name="gaincontrol" id="274" flags="GainLike" value="1" />
+      </Processor>
+      <Processor id="304" name="meter-Mara" active="1" user-latency="0" use-user-latency="0" type="meter" />
+      <Processor id="305" name="Mara" active="1" user-latency="0" use-user-latency="0" own-input="1" own-output="0" output="Mara" type="main-outs" role="Main">
+        <PannerShell bypassed="0" user-panner="" linked-to-route="1" />
+      </Processor>
+      <Slavable />
+      <Controllable name="monitor" id="314" flags="RealTime" value="0" monitoring="" />
+      <Controllable name="rec-safe" id="312" flags="Toggle,RealTime" value="0" />
+      <Controllable name="rec-enable" id="310" flags="Toggle,RealTime" value="0" />
+    </Route>
+    <Route version="7003" id="323" name="Ambience" default-type="audio" strict-io="0" active="1" denormal-protection="0" meter-point="MeterPostFader" disk-io-point="DiskIOPreFader" meter-type="MeterPeak" audio-playlist="385" alignment-choice="Automatic" mode="Normal">
+      <PresentationInfo order="4" flags="AudioTrack,OrderSet" color="1858390271" />
+      <Controllable name="solo" id="348" flags="Toggle,RealTime" value="0" self-solo="0" soloed-by-upstream="0" soloed-by-downstream="0" />
+      <Controllable name="solo-iso" id="354" flags="Toggle,RealTime" value="0" solo-isolated="0" />
+      <Controllable name="solo-safe" id="356" flags="Toggle" value="0" solo-safe="0" />
+      <IO name="Ambience" id="368" direction="Input" default-type="audio">
+        <Port name="Ambience/audio_in 1" type="audio" direction="Input">
+          <Connection other="system:capture_5" />
+        </Port>
+        <Port name="Ambience/audio_in 2" type="audio" direction="Input">
+          <Connection other="system:capture_6" />
+        </Port>
+      </IO>
+      <IO name="Ambience" id="369" direction="Output" default-type="audio">
+        <Port name="Ambience/audio_out 1" type="audio" direction="Output">
+          <Connection other="Master/audio_in 1" />
+          <Connection other="Master/audio_in 1" />
+        </Port>
+        <Port name="Ambience/audio_out 2" type="audio" direction="Output">
+          <Connection other="Master/audio_in 2" />
+          <Connection other="Master/audio_in 2" />
+        </Port>
+      </IO>
+      <MuteMaster mute-point="PostFader,Listen,Main,SurroundSend" muted="0" />
+      <Controllable name="mute" id="350" flags="Toggle,RealTime" value="0" />
+      <Controllable name="phase" id="352" flags="Toggle" value="0" phase-invert="00" />
+      <Automation>
+        <AutomationList automation-id="solo" id="347" interpolation-style="Discrete" time-domain="AudioTime" state="Off" />
+        <AutomationList automation-id="solo-iso" id="353" interpolation-style="Discrete" time-domain="AudioTime" state="Off" />
+        <AutomationList automation-id="solo-safe" id="355" interpolation-style="Discrete" time-domain="AudioTime" state="Off" />
+        <AutomationList automation-id="mute" id="349" interpolation-style="Discrete" time-domain="AudioTime" state="Off" />
+        <AutomationList automation-id="rec-enable" id="379" interpolation-style="Discrete" time-domain="AudioTime" state="Off" />
+        <AutomationList automation-id="rec-safe" id="381" interpolation-style="Discrete" time-domain="AudioTime" state="Off" />
+        <AutomationList automation-id="phase" id="351" interpolation-style="Discrete" time-domain="AudioTime" state="Off" />
+        <AutomationList automation-id="monitor" id="383" interpolation-style="Discrete" time-domain="AudioTime" state="Off" />
+      </Automation>
+      <Pannable>
+        <Controllable name="pan-azimuth" id="359" flags="" value="0.5" />
+        <Controllable name="pan-width" id="363" flags="" value="0" />
+        <Controllable name="pan-elevation" id="361" flags="" value="0" />
+        <Controllable name="pan-frontback" id="365" flags="" value="0" />
+        <Controllable name="pan-lfe" id="367" flags="" value="0" />
+        <Automation>
+          <AutomationList automation-id="pan-azimuth" id="358" interpolation-style="Linear" time-domain="BeatTime" state="Off" />
+          <AutomationList automation-id="pan-elevation" id="360" interpolation-style="Linear" time-domain="BeatTime" state="Off" />
+          <AutomationList automation-id="pan-width" id="362" interpolation-style="Linear" time-domain="BeatTime" state="Off" />
+          <AutomationList automation-id="pan-frontback" id="364" interpolation-style="Linear" time-domain="BeatTime" state="Off" />
+          <AutomationList automation-id="pan-lfe" id="366" interpolation-style="Linear" time-domain="BeatTime" state="Off" />
+        </Automation>
+      </Pannable>
+      <Processor id="378" name="recorder:Ambience" active="1" user-latency="0" use-user-latency="0" type="diskwriter" record-safe="0" />
+      <Processor id="377" name="player:Ambience" active="1" user-latency="0" use-user-latency="0" type="diskreader" />
+      <Processor id="326" name="TriggerBox" active="1" user-latency="0" use-user-latency="0" type="triggerbox" data-type="audio" order="2">
+        <Triggers>
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="0" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="1" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="2" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="3" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="4" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="5" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="6" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="7" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="8" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="9" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="10" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="11" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="12" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="13" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="14" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="15" segment-tempo="0" start="a0" />
+        </Triggers>
+      </Processor>
+      <Processor id="371" name="Polarity" active="1" user-latency="0" use-user-latency="0" type="polarity" />
+      <Processor id="373" name="Amp" active="1" user-latency="0" use-user-latency="0" type="trim">
+        <Automation>
+          <AutomationList automation-id="trim" id="345" interpolation-style="Logarithmic" time-domain="AudioTime" state="Off" />
+        </Automation>
+        <Controllable name="trimcontrol" id="346" flags="GainLike" value="1" />
+      </Processor>
+      <Processor id="370" name="Amp" active="1" user-latency="0" use-user-latency="0" type="amp">
+        <Automation>
+          <AutomationList automation-id="gain" id="343" interpolation-style="Exponential" time-domain="AudioTime" state="Off" />
+        </Automation>
+        <Controllable name="gaincontrol" id="344" flags="GainLike" value="0.3981071705534972" />
+      </Processor>
+      <Processor id="374" name="meter-Ambience" active="1" user-latency="0" use-user-latency="0" type="meter" />
+      <Processor id="375" name="Ambience" active="1" user-latency="0" use-user-latency="0" own-input="1" own-output="0" output="Ambience" type="main-outs" role="Main">
+        <PannerShell bypassed="0" user-panner="" linked-to-route="1" />
+      </Processor>
+      <Slavable />
+      <Controllable name="monitor" id="384" flags="RealTime" value="0" monitoring="" />
+      <Controllable name="rec-safe" id="382" flags="Toggle,RealTime" value="0" />
+      <Controllable name="rec-enable" id="380" flags="Toggle,RealTime" value="0" />
+    </Route>
+    <Route version="7003" id="393" name="SFX" default-type="audio" strict-io="0" active="1" denormal-protection="0" meter-point="MeterPostFader" disk-io-point="DiskIOPreFader" meter-type="MeterPeak" audio-playlist="455" alignment-choice="Automatic" mode="Normal">
+      <PresentationInfo order="5" flags="AudioTrack,OrderSet" color="4035599615" />
+      <Controllable name="solo" id="418" flags="Toggle,RealTime" value="0" self-solo="0" soloed-by-upstream="0" soloed-by-downstream="0" />
+      <Controllable name="solo-iso" id="424" flags="Toggle,RealTime" value="0" solo-isolated="0" />
+      <Controllable name="solo-safe" id="426" flags="Toggle" value="0" solo-safe="0" />
+      <IO name="SFX" id="438" direction="Input" default-type="audio">
+        <Port name="SFX/audio_in 1" type="audio" direction="Input">
+          <Connection other="system:capture_7" />
+        </Port>
+        <Port name="SFX/audio_in 2" type="audio" direction="Input">
+          <Connection other="system:capture_8" />
+        </Port>
+      </IO>
+      <IO name="SFX" id="439" direction="Output" default-type="audio">
+        <Port name="SFX/audio_out 1" type="audio" direction="Output">
+          <Connection other="Master/audio_in 1" />
+          <Connection other="Master/audio_in 1" />
+        </Port>
+        <Port name="SFX/audio_out 2" type="audio" direction="Output">
+          <Connection other="Master/audio_in 2" />
+          <Connection other="Master/audio_in 2" />
+        </Port>
+      </IO>
+      <MuteMaster mute-point="PostFader,Listen,Main,SurroundSend" muted="0" />
+      <Controllable name="mute" id="420" flags="Toggle,RealTime" value="0" />
+      <Controllable name="phase" id="422" flags="Toggle" value="0" phase-invert="00" />
+      <Automation>
+        <AutomationList automation-id="solo" id="417" interpolation-style="Discrete" time-domain="AudioTime" state="Off" />
+        <AutomationList automation-id="solo-iso" id="423" interpolation-style="Discrete" time-domain="AudioTime" state="Off" />
+        <AutomationList automation-id="solo-safe" id="425" interpolation-style="Discrete" time-domain="AudioTime" state="Off" />
+        <AutomationList automation-id="mute" id="419" interpolation-style="Discrete" time-domain="AudioTime" state="Off" />
+        <AutomationList automation-id="rec-enable" id="449" interpolation-style="Discrete" time-domain="AudioTime" state="Off" />
+        <AutomationList automation-id="rec-safe" id="451" interpolation-style="Discrete" time-domain="AudioTime" state="Off" />
+        <AutomationList automation-id="phase" id="421" interpolation-style="Discrete" time-domain="AudioTime" state="Off" />
+        <AutomationList automation-id="monitor" id="453" interpolation-style="Discrete" time-domain="AudioTime" state="Off" />
+      </Automation>
+      <Pannable>
+        <Controllable name="pan-azimuth" id="429" flags="" value="0.5" />
+        <Controllable name="pan-width" id="433" flags="" value="0" />
+        <Controllable name="pan-elevation" id="431" flags="" value="0" />
+        <Controllable name="pan-frontback" id="435" flags="" value="0" />
+        <Controllable name="pan-lfe" id="437" flags="" value="0" />
+        <Automation>
+          <AutomationList automation-id="pan-azimuth" id="428" interpolation-style="Linear" time-domain="BeatTime" state="Off" />
+          <AutomationList automation-id="pan-elevation" id="430" interpolation-style="Linear" time-domain="BeatTime" state="Off" />
+          <AutomationList automation-id="pan-width" id="432" interpolation-style="Linear" time-domain="BeatTime" state="Off" />
+          <AutomationList automation-id="pan-frontback" id="434" interpolation-style="Linear" time-domain="BeatTime" state="Off" />
+          <AutomationList automation-id="pan-lfe" id="436" interpolation-style="Linear" time-domain="BeatTime" state="Off" />
+        </Automation>
+      </Pannable>
+      <Processor id="448" name="recorder:SFX" active="1" user-latency="0" use-user-latency="0" type="diskwriter" record-safe="0" />
+      <Processor id="447" name="player:SFX" active="1" user-latency="0" use-user-latency="0" type="diskreader" />
+      <Processor id="396" name="TriggerBox" active="1" user-latency="0" use-user-latency="0" type="triggerbox" data-type="audio" order="3">
+        <Triggers>
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="0" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="1" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="2" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="3" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="4" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="5" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="6" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="7" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="8" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="9" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="10" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="11" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="12" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="13" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="14" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="15" segment-tempo="0" start="a0" />
+        </Triggers>
+      </Processor>
+      <Processor id="441" name="Polarity" active="1" user-latency="0" use-user-latency="0" type="polarity" />
+      <Processor id="443" name="Amp" active="1" user-latency="0" use-user-latency="0" type="trim">
+        <Automation>
+          <AutomationList automation-id="trim" id="415" interpolation-style="Logarithmic" time-domain="AudioTime" state="Off" />
+        </Automation>
+        <Controllable name="trimcontrol" id="416" flags="GainLike" value="1" />
+      </Processor>
+      <Processor id="440" name="Amp" active="1" user-latency="0" use-user-latency="0" type="amp">
+        <Automation>
+          <AutomationList automation-id="gain" id="413" interpolation-style="Exponential" time-domain="AudioTime" state="Off" />
+        </Automation>
+        <Controllable name="gaincontrol" id="414" flags="GainLike" value="1" />
+      </Processor>
+      <Processor id="444" name="meter-SFX" active="1" user-latency="0" use-user-latency="0" type="meter" />
+      <Processor id="445" name="SFX" active="1" user-latency="0" use-user-latency="0" own-input="1" own-output="0" output="SFX" type="main-outs" role="Main">
+        <PannerShell bypassed="0" user-panner="" linked-to-route="1" />
+      </Processor>
+      <Slavable />
+      <Controllable name="monitor" id="454" flags="RealTime" value="0" monitoring="" />
+      <Controllable name="rec-safe" id="452" flags="Toggle,RealTime" value="0" />
+      <Controllable name="rec-enable" id="450" flags="Toggle,RealTime" value="0" />
+    </Route>
+    <Route version="7003" id="463" name="Music" default-type="audio" strict-io="0" active="1" denormal-protection="0" meter-point="MeterPostFader" disk-io-point="DiskIOPreFader" meter-type="MeterPeak" audio-playlist="525" alignment-choice="Automatic" mode="Normal">
+      <PresentationInfo order="6" flags="AudioTrack,OrderSet" color="2692531711" />
+      <Controllable name="solo" id="488" flags="Toggle,RealTime" value="0" self-solo="0" soloed-by-upstream="0" soloed-by-downstream="0" />
+      <Controllable name="solo-iso" id="494" flags="Toggle,RealTime" value="0" solo-isolated="0" />
+      <Controllable name="solo-safe" id="496" flags="Toggle" value="0" solo-safe="0" />
+      <IO name="Music" id="508" direction="Input" default-type="audio">
+        <Port name="Music/audio_in 1" type="audio" direction="Input">
+          <Connection other="system:capture_1" />
+        </Port>
+        <Port name="Music/audio_in 2" type="audio" direction="Input">
+          <Connection other="system:capture_2" />
+        </Port>
+      </IO>
+      <IO name="Music" id="509" direction="Output" default-type="audio">
+        <Port name="Music/audio_out 1" type="audio" direction="Output">
+          <Connection other="Master/audio_in 1" />
+          <Connection other="Master/audio_in 1" />
+        </Port>
+        <Port name="Music/audio_out 2" type="audio" direction="Output">
+          <Connection other="Master/audio_in 2" />
+          <Connection other="Master/audio_in 2" />
+        </Port>
+      </IO>
+      <MuteMaster mute-point="PostFader,Listen,Main,SurroundSend" muted="0" />
+      <Controllable name="mute" id="490" flags="Toggle,RealTime" value="0" />
+      <Controllable name="phase" id="492" flags="Toggle" value="0" phase-invert="00" />
+      <Automation>
+        <AutomationList automation-id="solo" id="487" interpolation-style="Discrete" time-domain="AudioTime" state="Off" />
+        <AutomationList automation-id="solo-iso" id="493" interpolation-style="Discrete" time-domain="AudioTime" state="Off" />
+        <AutomationList automation-id="solo-safe" id="495" interpolation-style="Discrete" time-domain="AudioTime" state="Off" />
+        <AutomationList automation-id="mute" id="489" interpolation-style="Discrete" time-domain="AudioTime" state="Off" />
+        <AutomationList automation-id="rec-enable" id="519" interpolation-style="Discrete" time-domain="AudioTime" state="Off" />
+        <AutomationList automation-id="rec-safe" id="521" interpolation-style="Discrete" time-domain="AudioTime" state="Off" />
+        <AutomationList automation-id="phase" id="491" interpolation-style="Discrete" time-domain="AudioTime" state="Off" />
+        <AutomationList automation-id="monitor" id="523" interpolation-style="Discrete" time-domain="AudioTime" state="Off" />
+      </Automation>
+      <Pannable>
+        <Controllable name="pan-azimuth" id="499" flags="" value="0.5" />
+        <Controllable name="pan-width" id="503" flags="" value="0" />
+        <Controllable name="pan-elevation" id="501" flags="" value="0" />
+        <Controllable name="pan-frontback" id="505" flags="" value="0" />
+        <Controllable name="pan-lfe" id="507" flags="" value="0" />
+        <Automation>
+          <AutomationList automation-id="pan-azimuth" id="498" interpolation-style="Linear" time-domain="BeatTime" state="Off" />
+          <AutomationList automation-id="pan-elevation" id="500" interpolation-style="Linear" time-domain="BeatTime" state="Off" />
+          <AutomationList automation-id="pan-width" id="502" interpolation-style="Linear" time-domain="BeatTime" state="Off" />
+          <AutomationList automation-id="pan-frontback" id="504" interpolation-style="Linear" time-domain="BeatTime" state="Off" />
+          <AutomationList automation-id="pan-lfe" id="506" interpolation-style="Linear" time-domain="BeatTime" state="Off" />
+        </Automation>
+      </Pannable>
+      <Processor id="518" name="recorder:Music" active="1" user-latency="0" use-user-latency="0" type="diskwriter" record-safe="0" />
+      <Processor id="517" name="player:Music" active="1" user-latency="0" use-user-latency="0" type="diskreader" />
+      <Processor id="466" name="TriggerBox" active="1" user-latency="0" use-user-latency="0" type="triggerbox" data-type="audio" order="4">
+        <Triggers>
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="0" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="1" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="2" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="3" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="4" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="5" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="6" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="7" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="8" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="9" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="10" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="11" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="12" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="13" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="14" segment-tempo="0" start="a0" />
+          <Trigger name="" gain="1" color="3200171775" follow-count="1" use-follow-length="0" follow-length="1|0|0" legato="0" velocity-effect="0" follow-action-probability="0" quantization="1|0|0" launch-style="OneShot" follow-action-0="Again:0" follow-action-1="Stop:0" stretchable="1" cue_isolated="0" allow_patch_changes="1" stretch_mode="Crisp" index="15" segment-tempo="0" start="a0" />
+        </Triggers>
+      </Processor>
+      <Processor id="511" name="Polarity" active="1" user-latency="0" use-user-latency="0" type="polarity" />
+      <Processor id="513" name="Amp" active="1" user-latency="0" use-user-latency="0" type="trim">
+        <Automation>
+          <AutomationList automation-id="trim" id="485" interpolation-style="Logarithmic" time-domain="AudioTime" state="Off" />
+        </Automation>
+        <Controllable name="trimcontrol" id="486" flags="GainLike" value="1" />
+      </Processor>
+      <Processor id="510" name="Amp" active="1" user-latency="0" use-user-latency="0" type="amp">
+        <Automation>
+          <AutomationList automation-id="gain" id="483" interpolation-style="Exponential" time-domain="AudioTime" state="Off" />
+        </Automation>
+        <Controllable name="gaincontrol" id="484" flags="GainLike" value="0.10000000000000001" />
+      </Processor>
+      <Processor id="514" name="meter-Music" active="1" user-latency="0" use-user-latency="0" type="meter" />
+      <Processor id="515" name="Music" active="1" user-latency="0" use-user-latency="0" own-input="1" own-output="0" output="Music" type="main-outs" role="Main">
+        <PannerShell bypassed="0" user-panner="" linked-to-route="1" />
+      </Processor>
+      <Slavable />
+      <Controllable name="monitor" id="524" flags="RealTime" value="0" monitoring="" />
+      <Controllable name="rec-safe" id="522" flags="Toggle,RealTime" value="0" />
+      <Controllable name="rec-enable" id="520" flags="Toggle,RealTime" value="0" />
+    </Route>
+  </Routes>
+  <Playlists>
+    <Playlist id="245" name="Izack.1" type="audio" orig-track-id="183" pgroup-id="" shared-with-ids="" frozen="0" combine-ops="0"><Region name="03_Izack_izack_1" muted="0" opaque="1" locked="0" video-locked="0" automatic="0" whole-file="0" import="1" external="0" sync-marked="0" left-of-split="0" right-of-split="0" hidden="0" position-locked="0" valid-transients="0" start="a0" length="a1724300800@a395136000" sync-position="a0" layer="0" ancestral-start="a0" ancestral-length="a1724300800@a0" stretch="1" shift="1" layering-index="0" tags="" rgroup="0" contents="0" region-fx="0" id="556" type="audio" first-edit="nothing" source-0="553" source-1="554" master-source-0="553" master-source-1="554" channels="2" /><Region name="05_Izack_izack_2" muted="0" opaque="1" locked="0" video-locked="0" automatic="0" whole-file="0" import="1" external="0" sync-marked="0" left-of-split="0" right-of-split="0" hidden="0" position-locked="0" valid-transients="0" start="a0" length="a1284761600@a3245760000" sync-position="a0" layer="0" ancestral-start="a0" ancestral-length="a1284761600@a0" stretch="1" shift="1" layering-index="0" tags="" rgroup="0" contents="0" region-fx="0" id="564" type="audio" first-edit="nothing" source-0="561" source-1="562" master-source-0="561" master-source-1="562" channels="2" /></Playlist>
+    <Playlist id="315" name="Mara.1" type="audio" orig-track-id="253" pgroup-id="" shared-with-ids="" frozen="0" combine-ops="0"><Region name="04_Mara_mara_1" muted="0" opaque="1" locked="0" video-locked="0" automatic="0" whole-file="0" import="1" external="0" sync-marked="0" left-of-split="0" right-of-split="0" hidden="0" position-locked="0" valid-transients="0" start="a0" length="a965638400@a2201472000" sync-position="a0" layer="0" ancestral-start="a0" ancestral-length="a965638400@a0" stretch="1" shift="1" layering-index="0" tags="" rgroup="0" contents="0" region-fx="0" id="560" type="audio" first-edit="nothing" source-0="557" source-1="558" master-source-0="557" master-source-1="558" channels="2" /><Region name="06_Mara_mara_2" muted="0" opaque="1" locked="0" video-locked="0" automatic="0" whole-file="0" import="1" external="0" sync-marked="0" left-of-split="0" right-of-split="0" hidden="0" position-locked="0" valid-transients="0" start="a0" length="a1134233600@a4600512000" sync-position="a0" layer="0" ancestral-start="a0" ancestral-length="a1134233600@a0" stretch="1" shift="1" layering-index="0" tags="" rgroup="0" contents="0" region-fx="0" id="568" type="audio" first-edit="nothing" source-0="565" source-1="566" master-source-0="565" master-source-1="566" channels="2" /></Playlist>
+    <Playlist id="385" name="Ambience.1" type="audio" orig-track-id="323" pgroup-id="" shared-with-ids="" frozen="0" combine-ops="0"><Region name="01_Ambience_amb_cafe_interior" muted="0" opaque="1" locked="0" video-locked="0" automatic="0" whole-file="0" import="1" external="0" sync-marked="0" left-of-split="0" right-of-split="0" hidden="0" position-locked="0" valid-transients="0" start="a0" length="a13547520000@a0" sync-position="a0" layer="0" ancestral-start="a0" ancestral-length="a13547520000@a0" stretch="1" shift="1" layering-index="0" tags="" rgroup="0" contents="0" region-fx="0" id="548" type="audio" first-edit="nothing" source-0="545" source-1="546" master-source-0="545" master-source-1="546" channels="2" /></Playlist>
+    <Playlist id="455" name="SFX.1" type="audio" orig-track-id="393" pgroup-id="" shared-with-ids="" frozen="0" combine-ops="0"><Region name="07_SFX_door_cafe_open_1" muted="0" opaque="1" locked="0" video-locked="0" automatic="0" whole-file="0" import="1" external="0" sync-marked="0" left-of-split="0" right-of-split="0" hidden="0" position-locked="0" valid-transients="0" start="a0" length="a256121600@a169344000" sync-position="a0" layer="0" ancestral-start="a0" ancestral-length="a256121600@a0" stretch="1" shift="1" layering-index="0" tags="" rgroup="0" contents="0" region-fx="0" id="572" type="audio" first-edit="nothing" source-0="569" source-1="570" master-source-0="569" master-source-1="570" channels="2" /><Region name="08_SFX_door_cafe_close_1" muted="0" opaque="1" locked="0" video-locked="0" automatic="0" whole-file="0" import="1" external="0" sync-marked="0" left-of-split="0" right-of-split="0" hidden="0" position-locked="0" valid-transients="0" start="a0" length="a290137600@a5927040000" sync-position="a0" layer="0" ancestral-start="a0" ancestral-length="a290137600@a0" stretch="1" shift="1" layering-index="0" tags="" rgroup="0" contents="0" region-fx="0" id="576" type="audio" first-edit="nothing" source-0="573" source-1="574" master-source-0="573" master-source-1="574" channels="2" /></Playlist>
+    <Playlist id="525" name="Music.1" type="audio" orig-track-id="463" pgroup-id="" shared-with-ids="" frozen="0" combine-ops="0"><Region name="02_Music_harbor_end_jaunt" muted="0" opaque="1" locked="0" video-locked="0" automatic="0" whole-file="0" import="1" external="0" sync-marked="0" left-of-split="0" right-of-split="0" hidden="0" position-locked="0" valid-transients="0" start="a0" length="a9676800000@a0" sync-position="a0" layer="0" ancestral-start="a0" ancestral-length="a9676800000@a0" stretch="1" shift="1" layering-index="0" tags="" rgroup="0" contents="0" region-fx="0" id="552" type="audio" first-edit="nothing" source-0="549" source-1="550" master-source-0="549" master-source-1="550" channels="2" /></Playlist>
+  </Playlists>
+  <UnusedPlaylists />
+  <RouteGroups />
+  <Click>
+    <IO name="Click" id="29" direction="Output" default-type="audio">
+      <Port name="Click/audio_out 1" type="audio" direction="Output">
+        <Connection other="system:playback_1" />
+      </Port>
+      <Port name="Click/audio_out 2" type="audio" direction="Output">
+        <Connection other="system:playback_2" />
+      </Port>
+    </IO>
+    <Processor id="30" name="Amp" active="1" user-latency="0" use-user-latency="0" type="amp">
+      <Automation>
+        <AutomationList automation-id="gain" id="27" interpolation-style="Exponential" time-domain="AudioTime" state="Off" />
+      </Automation>
+      <Controllable name="gaincontrol" id="28" flags="GainLike" value="1" />
+    </Processor>
+  </Click>
+  <Speakers>
+    <Speaker azimuth="240" elevation="0" distance="1" />
+    <Speaker azimuth="120" elevation="0" distance="1" />
+  </Speakers>
+  <TempoMap superclocks-per-second="282240000">
+    <Tempos>
+      <Tempo npm="120" enpm="120" note-type="4" type="Constant" locked-to-meter="0" continuing="0" active="1" sclock="0" quarters="0:0" bbt="1|1|0" omega="0" />
+    </Tempos>
+    <Meters>
+      <Meter note-value="4" divisions-per-bar="4" sclock="0" quarters="0:0" bbt="1|1|0" />
+    </Meters>
+    <MusicTimes />
+  </TempoMap>
+  <ControlProtocols>
+    <Protocol name="Ableton Push 2" active="0" />
+    <Protocol name="ContourDesign" active="0" />
+    <Protocol name="Generic MIDI" active="0" />
+    <Protocol name="Mackie" active="0" />
+    <Protocol name="Novation Launch Control XL" active="0" />
+    <Protocol name="Novation LaunchKey 4" active="0" />
+    <Protocol name="Novation LaunchPad Mini" active="0" />
+    <Protocol name="Novation LaunchPad Pro" active="0" />
+    <Protocol name="Novation LaunchPad X" active="0" />
+    <Protocol name="Open Sound Control (OSC)" active="0" />
+    <Protocol name="PreSonus FaderPort" active="0" />
+    <Protocol name="PreSonus FaderPort16" active="0" />
+    <Protocol name="PreSonus FaderPort2" active="0" />
+    <Protocol name="PreSonus FaderPort8" active="0" />
+    <Protocol name="SSL 360: UF8 UF1" active="0" />
+    <Protocol name="Softube Console1" active="0" />
+    <Protocol name="Steinberg CC121" active="0" />
+    <Protocol name="Tascam US-2400" active="0" />
+    <Protocol name="WebSockets Server (Experimental)" active="0" />
+    <Protocol name="Wiimote" active="0" />
+  </ControlProtocols>
+  <Script lua="Lua 5.3">c2NyaXB0cyA9IHt9IA==</Script>
+  <IOPlugins />
+</Session>
