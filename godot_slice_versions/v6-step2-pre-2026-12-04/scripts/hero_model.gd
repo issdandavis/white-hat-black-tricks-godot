@@ -1,0 +1,297 @@
+class_name HeroModel
+extends PersonModel
+## v6 (F1): the detailed 3D Jules / Mara from Graphy 2 (art-work/characters/3d/*.glb,
+## 55-bone rig, 38 face shapes, 5 mocap clips). Drop-in for PersonModel: same
+## animate()/skate_pose()/gesture()/punch()/sitting/carry/talking API, so the
+## player, NPC and story code don't change. Things the mocap doesn't have
+## (sitting, carrying, waving, punching) are posed in code on top of the clip.
+##
+## Cheaper fallbacks: on the low quality setting / the web build, PersonModel.create()
+## doesn't use this class at all. Past FAR_SWAP metres the low-poly PersonModel
+## twin is shown instead, and the face stops updating past FACE_DIST.
+
+const FAR_SWAP := 45.0
+const FACE_DIST := 16.0
+const SKATE_YAW := -1.21        # turns the skate-push clip so it travels along the board
+const WALK_CLIP_SPEED := 0.85   # m/s covered by one walk cycle at speed_scale 1
+const RUN_CLIP_SPEED := 3.8
+
+var hero := "jules"             # "jules" | "mara"
+var face: JulesFace
+var _pivot: Node3D
+var _glb: Node3D
+var _ap: AnimationPlayer
+var _skel: Skeleton3D
+var _twin: PersonModel
+var _clip := ""
+var _skating := false
+var _gesture := 0.0
+var _punch := 0.0
+var _far := false
+var _talk_t := 0.0
+var _bones := {}
+
+## true when the detailed models may be used (not on low quality / web / compatibility renderer)
+static func allowed() -> bool:
+	if OS.has_feature("web") or RenderingServer.get_current_rendering_method() != "forward_plus":
+		return false
+	for a in OS.get_cmdline_user_args():
+		if a == "--quality=low" or a == "--no-hero":
+			return false
+		if a.begins_with("--quality="):
+			return true
+	var cf := ConfigFile.new()
+	if cf.load("user://settings.cfg") == OK and cf.get_value("graphics", "quality", "high") == "low":
+		return false
+	return ResourceLoader.exists("res://assets/characters/jules/jules.glb")
+
+func build() -> PersonModel:
+	var P := hero.capitalize()
+	_pivot = Node3D.new()
+	_pivot.name = "HeroPivot"
+	add_child(_pivot)
+	_glb = (load("res://assets/characters/%s/%s.glb" % [hero, hero]) as PackedScene).instantiate()
+	_pivot.add_child(_glb)
+	_ap = _glb.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer
+	_skel = _glb.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
+	for a in _ap.get_animation_list():
+		var an := _ap.get_animation(a)
+		an.loop_mode = Animation.LOOP_NONE if a.ends_with("skate_push") else Animation.LOOP_LINEAR
+	_ap.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
+	for b in ["pelvis", "spine_01", "spine_03", "head", "thigh_l", "thigh_r", "calf_l", "calf_r", "upperarm_l", "upperarm_r", "lowerarm_l", "lowerarm_r", "clavicle_r"]:
+		_bones[b] = _skel.find_bone(b)
+	_materials(P)
+	face = JulesFace.new()
+	face.model_root = _glb
+	_glb.add_child(face)
+	# low-poly twin for distance (built from the same look values)
+	_twin = PersonModel.new()
+	for k in ["body_color", "accent", "skin", "hair", "pants", "shoes", "hat", "hair_style", "outfit", "accessory", "bottom", "backpack", "eye_color", "brow"]:
+		_twin.set(k, get(k))
+	_twin.height = 1.0
+	_twin.build()
+	_twin.visible = false
+	add_child(_twin)
+	if display_name != "":
+		_name_label = Label3D.new()
+		_name_label.text = display_name
+		_name_label.font_size = 40
+		_name_label.pixel_size = 0.0055
+		_name_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		_name_label.position = Vector3(0, 2.05 if hero == "jules" else 1.9, 0)
+		_name_label.modulate = accent
+		_name_label.outline_size = 10
+		_name_label.outline_modulate = Color(0.1, 0.05, 0.2)
+		_name_label.visibility_range_end = 45.0
+		add_child(_name_label)
+	_play("%s_idle_relaxed" % hero, 0.0)
+	return self
+
+## Material setup from art-work/proposed_for_gamer_grok/characters_3d/README.md §2
+func _materials(P: String) -> void:
+	var dir := "res://assets/characters/%s/" % hero
+	var flow: Texture2D = load(dir + "%s_hair_cards_flow.png" % hero) if ResourceLoader.exists(dir + "%s_hair_cards_flow.png" % hero) else null
+	var sss: Texture2D = load(dir + "%s_face_sss.png" % hero) if ResourceLoader.exists(dir + "%s_face_sss.png" % hero) else null
+	for node in _glb.find_children("*", "MeshInstance3D", true, false):
+		var mi := node as MeshInstance3D
+		var nm := String(mi.name)
+		mi.visibility_range_end = FAR_SWAP + 5.0
+		if nm.contains("Mouth") or nm.contains("Lashes") or nm.contains("Brow") or nm.contains("Eye"):
+			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		for s in mi.mesh.get_surface_count():
+			var src: Material = mi.mesh.surface_get_material(s)
+			if not (src is StandardMaterial3D):
+				continue
+			var m: StandardMaterial3D = src.duplicate()
+			mi.set_surface_override_material(s, m)
+			if nm == P + "_Body":
+				m.subsurf_scatter_enabled = true
+				m.subsurf_scatter_skin_mode = true
+				m.subsurf_scatter_strength = 0.35
+				m.metallic_specular = 0.35
+				m.metallic = 0.0
+				m.normal_scale = 1.0
+				m.rim_enabled = true
+				m.rim = 0.15
+				m.rim_tint = 0.5
+				if String(m.resource_name).contains("Face"):
+					m.subsurf_scatter_strength = 0.5
+					if sss:
+						m.subsurf_scatter_texture = sss
+			elif nm.begins_with(P + "_Eye"):
+				m.roughness = 0.08
+				m.clearcoat_enabled = true
+				m.clearcoat = 1.0
+				m.clearcoat_roughness = 0.02
+				m.metallic_specular = 0.6
+			elif nm.contains("HairCards"):
+				m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+				m.alpha_scissor_threshold = 0.42
+				m.cull_mode = BaseMaterial3D.CULL_DISABLED
+				m.roughness = 0.7
+				m.metallic_specular = 0.1
+				if flow:
+					m.anisotropy_enabled = true
+					m.anisotropy = 0.6
+					m.anisotropy_flowmap = flow
+			elif nm.contains("BrowStrands"):
+				m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+				m.alpha_scissor_threshold = 0.22
+				m.cull_mode = BaseMaterial3D.CULL_DISABLED
+			elif nm.contains("Brow"):
+				m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+				m.alpha_scissor_threshold = 0.35
+				m.cull_mode = BaseMaterial3D.CULL_DISABLED
+				m.roughness = 0.7
+			elif nm.contains("Lashes"):
+				m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_HASH
+				m.cull_mode = BaseMaterial3D.CULL_DISABLED
+			elif nm.contains("Hoodie") or nm.contains("Jeans") or nm.contains("Top") or nm.contains("Pants") or nm.contains("Apron"):
+				m.roughness = 0.85
+				m.diffuse_mode = BaseMaterial3D.DIFFUSE_LAMBERT_WRAP
+			elif nm.contains("ZipPull_Coral"):
+				m.emission_enabled = true
+				m.emission = Color("#FF3D6B")
+				m.emission_energy_multiplier = 0.15
+
+func _play(clip: String, blend := 0.2) -> void:
+	if clip != _clip:
+		_clip = clip
+		_ap.play(clip, blend)
+
+## Rotate a bone about an axis given in skeleton space (keeps the clip's pose, adds ours).
+func _turn(bone: String, axis: Vector3, angle: float) -> void:
+	var id: int = _bones.get(bone, -1)
+	if id < 0 or absf(angle) < 0.0001:
+		return
+	var g := _skel.get_bone_global_pose(id)
+	var parent := _skel.get_bone_parent(id)
+	var pg := _skel.get_bone_global_pose(parent) if parent >= 0 else Transform3D.IDENTITY
+	var ng := Basis(axis.normalized(), angle) * g.basis
+	var local := pg.basis.inverse() * ng
+	_skel.set_bone_pose_rotation(id, local.get_rotation_quaternion())
+
+func _cam_dist() -> float:
+	var cam := get_viewport().get_camera_3d() if is_inside_tree() else null
+	return cam.global_position.distance_to(global_position) if cam else 0.0
+
+func _lod() -> bool:
+	var d := _cam_dist()
+	var far := d > FAR_SWAP
+	if far != _far:
+		_far = far
+		_pivot.visible = not far
+		_twin.visible = far
+	face.set_process(d < FACE_DIST)
+	return far
+
+func animate(delta: float, speed: float) -> void:
+	_skating = false
+	_pivot.rotation.y = 0.0
+	_pivot.position.y = 0.0
+	if _lod():
+		_twin.sitting = sitting
+		_twin.carry = carry
+		_twin.talking = talking
+		_twin.animate(delta, speed)
+		return
+	if sitting:
+		_play("%s_idle_relaxed" % hero)
+		_ap.speed_scale = 0.5
+	elif speed < 0.2:
+		_play("%s_idle_relaxed" % hero)
+		_ap.speed_scale = 1.0
+	elif speed < 2.7:
+		_play("%s_walk" % hero)
+		_ap.speed_scale = clampf(speed / WALK_CLIP_SPEED, 0.6, 2.5)
+	else:
+		_play("%s_run" % hero)
+		_ap.speed_scale = clampf(speed / RUN_CLIP_SPEED, 0.7, 1.8)
+	_ap.advance(delta)
+	# poses the mocap doesn't have
+	if sitting:
+		_pivot.position.y = -0.47
+		_turn("thigh_l", Vector3.RIGHT, -1.45)
+		_turn("thigh_r", Vector3.RIGHT, -1.45)
+		_turn("calf_l", Vector3.RIGHT, 1.45)
+		_turn("calf_r", Vector3.RIGHT, 1.45)
+		_turn("upperarm_l", Vector3.RIGHT, -0.5)
+		_turn("upperarm_r", Vector3.RIGHT, -0.5)
+	if carry:
+		_turn("upperarm_l", Vector3.RIGHT, -1.1)
+		_turn("upperarm_r", Vector3.RIGHT, -1.1)
+		_turn("lowerarm_l", Vector3.RIGHT, -0.6)
+		_turn("lowerarm_r", Vector3.RIGHT, -0.6)
+	_arm_overrides()
+	_face_tick(delta)
+
+func _arm_overrides() -> void:
+	if _gesture > 0.01:
+		_turn("upperarm_r", Vector3.RIGHT, -2.5 * _gesture)
+		_turn("lowerarm_r", Vector3.RIGHT, -0.4 * _gesture)
+	if _punch > 0.01:
+		_turn("spine_03", Vector3.UP, -0.35 * _punch)
+		_turn("upperarm_r", Vector3.RIGHT, -1.5 * _punch)
+	_gesture = move_toward(_gesture, 0.0, 0.08)
+	_punch = move_toward(_punch, 0.0, 0.12)
+
+func _face_tick(delta: float) -> void:
+	if talking:
+		_talk_t += delta
+		face.set_talk_level(0.25 + 0.35 * absf(sin(_talk_t * 9.0)) * absf(sin(_talk_t * 3.1)))
+	elif _talk_t > 0.0:
+		_talk_t = 0.0
+		face.set_talk_level(0.0)
+	var want := "smirk" if mood > 0.4 else ("worried" if mood < -0.4 else "neutral")
+	if face.expression != want:
+		face.set_expression(want)
+
+## Skateboard stance: the CMU skate-push clip, frozen on the coast frame unless pushing.
+func skate_pose(delta: float, crouch: float, lean: float, push: float) -> void:
+	_skating = true
+	if _lod():
+		_twin.skate_pose(delta, crouch, lean, push)
+		return
+	_pivot.rotation.y = SKATE_YAW
+	_pivot.position.y = -0.10
+	_play("%s_skate_push" % hero, 0.15)
+	var an := _ap.get_animation(_clip)
+	_ap.speed_scale = 1.0
+	if push > 0.0:
+		_ap.seek(clampf(push, 0.0, 0.999) * an.length, true)
+	else:
+		_ap.seek(0.05, true)
+	_turn("thigh_l", Vector3.RIGHT, -0.35 * crouch)
+	_turn("thigh_r", Vector3.RIGHT, -0.35 * crouch)
+	_turn("calf_l", Vector3.RIGHT, 0.6 * crouch)
+	_turn("calf_r", Vector3.RIGHT, 0.6 * crouch)
+	_turn("spine_01", Vector3.FORWARD, lean * 0.25)
+	_arm_overrides()
+	_face_tick(delta)
+
+func clear_skate_pose() -> void:
+	_skating = false
+	_pivot.rotation.y = 0.0
+	_pivot.position.y = 0.0
+	if _twin:
+		_twin.clear_skate_pose()
+
+func gesture(amount: float) -> void:
+	_gesture = maxf(_gesture, amount)
+	if _twin:
+		_twin.gesture(amount)
+	if not _far and _ap:
+		_arm_overrides_now()
+
+func punch(amount: float) -> void:
+	_punch = maxf(_punch, amount)
+	if _twin:
+		_twin.punch(amount)
+	if not _far and _ap:
+		_arm_overrides_now()
+
+func _arm_overrides_now() -> void:
+	if _gesture > 0.01:
+		_turn("upperarm_r", Vector3.RIGHT, -2.5 * _gesture)
+	if _punch > 0.01:
+		_turn("upperarm_r", Vector3.RIGHT, -1.5 * _punch)

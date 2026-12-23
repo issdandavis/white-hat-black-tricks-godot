@@ -1,0 +1,82 @@
+# Art assets and licenses (Harbor End slice)
+
+Short version: **all the art in the game is made by our own code.** No models, textures or
+sounds were downloaded, and nothing is copied from Bully, PANLINE or Mirror's Edge. Those
+games were only used as references for mood and layout (see `../../docs/research/`).
+
+| What | Where it comes from | License |
+|---|---|---|
+| Buildings, storefronts, awnings, windows, roofs, water tanks, vents, antennas | `scripts/town_art.gd` + `scripts/art_kit.gd` (procedural meshes built when the game starts) | Ours (project code) |
+| Cafe Row hero dressing, Mill Square plaza, Harbor State gate, quad, fountain | `scripts/town_art.gd` (`hero_*` functions) | Ours |
+| Trees, benches, planters, lamp posts, bus shelters, curbs, crosswalks | `scripts/town_art.gd`, `scripts/town_builder.gd` | Ours |
+| Original Cafe Row block (laundromat, apartment, cafe) | `scripts/world_builder.gd` | Ours |
+| Characters (faceted low-poly rig) | `scripts/person.gd` (meshes from `ArtKit`) | Ours |
+| Sky, fog, lighting, day/night grade | `scripts/day_night.gd` (Godot's built-in procedural sky) | Ours, using engine features |
+| Town map picture | `tools/town_map.py` (drawn by our script) | Ours |
+| Sounds and the radio loop | `tools/make_audio.py` (synthesised) | Ours |
+| Text on signs | Godot's built-in default font | Ships with Godot (open-source font, see Godot's `COPYRIGHT.txt`) |
+| v5 surface textures (brick, siding, plaster, concrete, ribbed metal, asphalt with cracks, slab sidewalk, grass) and their bump/roughness maps | `scripts/tex_gen.gd` (generated in code at startup from noise + our own patterns) | Ours |
+| v5 decals (oil stains, manholes, grime, puddles, shop light pools, a made-up graffiti tag) | `scripts/tex_gen.gd`, placed by `scripts/look_pass.gd` | Ours |
+| v5 murals, posters (all made-up text), parked cars, bikes, dumpsters, fences, infill shops | `scripts/town_infill.gd` | Ours |
+| v5 surface shader and sky shader (clouds, stars) | `shaders/town_surface.gdshader`, `shaders/town_sky.gdshader` | Ours |
+| v5 characters (outfits, hair, faces, backpack) | `scripts/person.gd` | Ours |
+| Game engine | Godot 4.7.2 (4.3 is also kept installed) | MIT |
+
+Shop and place names are all made up (Cafe Row Coffee, Harbor Coin Laundry, Night Owl Diner,
+Harbor State College, KettleCloud DC-1, and so on).
+
+**Adding outside assets later:** use CC0 only (for example Kenney.nl or Poly Haven), and add a
+row to this table with the source URL and license before committing the file.
+
+## v6 art direction pass (Dec 4, 2026)
+
+| What | Where it comes from | License |
+|---|---|---|
+| Palette, time-of-day lighting moods, storybook colour grade (3D lookup table built in code) | `scripts/art_direction.gd` | Ours (project code) |
+| Painterly cumulus sky (lit tops, shaded bellies, golden rims, horizon haze) | `shaders/town_sky.gdshader` (rewritten) | Ours |
+| Weathering patches and sun-bleach in the shared surface shader | `shaders/town_surface.gdshader` (procedural noise, no textures) | Ours |
+| Harbour water (procedural ripples, shallow/deep tint) | `shaders/town_water.gdshader` | Ours |
+| Real-scale street trees (new canopy meshes) | `scripts/town_art.gd` `tree_mesh()` | Ours |
+| Joke posters (all made-up text) | `scripts/town_infill.gd` `POSTERS` | Ours |
+| Scale audit tool | `tools/scale_audit.py` | Ours |
+
+Fable, Bully, Mirror's Edge, PANLINE, Skate, The Sims and Project Zomboid were used only as written mood
+references. No assets, names, logos or map shapes were taken from them. No outside files were added in this pass.
+
+## v6 F1: 3D Jules + Mara and the painted posters (Dec 4, 2026)
+
+All of these were made by Graphy 2 in `art-work/` and copied in as finished files only.
+**No MPFB add-on code (GPL-3, `art-work/vendor/`) is in godot_slice or in any export** — it was a
+build tool; only its CC0 data output (body mesh, rig, face units) is baked into the .glb files.
+
+| What | Where it is | Where it comes from | License |
+|---|---|---|---|
+| 3D Jules v3 (body, face shapes, rig, clothes, cap, backpack, eyes, brows, hair cards, textures inside the glb) | `assets/characters/jules/jules.glb` | Graphy 2 (`art-work/characters/3d/jules.glb`), built on the MakeHuman / MPFB 2 base mesh + rig + expression units, which are **CC0**. Shaping, clothes, textures and shape mixes are ours | CC0 base + ours |
+| Jules hair flow map, face SSS map | `assets/characters/jules/jules_hair_cards_flow.png`, `jules_face_sss.png` | Graphy 2, made in code | Ours |
+| 3D Mara v1 (cafe owner) and her maps | `assets/characters/mara/mara.glb`, `mara_hair_cards_flow.png`, `mara_face_sss.png` | Graphy 2, same CC0 MakeHuman base + ours | CC0 base + ours |
+| Skateboards for the 3D models | `assets/characters/*/..._skateboard.glb` (kept for cutscenes; the game uses its own board) | Graphy 2, our own model, no brand | Ours |
+| Body animation clips inside both glbs (`*_idle`, `*_idle_relaxed`, `*_walk`, `*_run`, `*_skate_push`) | inside the glbs | **CMU Graphics Lab Motion Capture Database** (mocap.cs.cmu.edu), cgspeed BVH conversion, retargeted by Graphy 2. No restrictions; CMU asks for the credit line below (it is in `CREDITS.txt`, which ships in both exports) | Free use, credit requested |
+| Face driver (expressions, blinks, lip flap, eye look) | `scripts/jules_face.gd` | Graphy 2 (`art-work/proposed_for_gamer_grok/characters_3d/jules_face.gd`), unchanged | Ours (project code) |
+| HeroModel (puts the glbs behind the PersonModel API, poses, LOD twin, fallback) | `scripts/hero_model.gd` | Gamer Grok | Ours |
+| 8 painted posters/signs: Zeus mural, Hermes Express + Harbor Transit ads, Joust Night, Atlas Fitness, cafe chalkboard, cafe quest board, Rocket Ride | `assets/posters/*.png`, placed by `scripts/poster_pass.gd` | Graphy 2, drawn in code with Python + Pillow (`art-work/src/posters_*.py`); fonts logged in `art-work/LICENSES.md` | Ours |
+
+CMU credit line: "The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217."
+
+Not copied: the three "quiet" pieces (name log, write-up, carved bird). They belong in an inspect view or on a desk, never on the street (posters README rule 1); they wait for that feature.
+
+## v6 step 4: audio from MELON DIABLO (Dec 4, 2026)
+
+Full per-file sources are in `audio-work/LICENSES.md` (MELON DIABLO keeps it). What's in godot_slice now:
+
+| What | Where | Where it comes from | License |
+|---|---|---|---|
+| Block theme `harbor_end_jaunt.ogg` | `audio/music/` | MELON DIABLO, made in code (`audio-work/tools/make_block_theme.py`) | Ours |
+| Laundromat + cafe interiors | `audio/ambience/amb_laundromat_interior.ogg`, `amb_cafe_interior.ogg` | MELON DIABLO, made in code | Ours |
+| Bus idle loop, arrive, depart | `audio/sfx/bus/` | MELON DIABLO, made in code | Ours |
+| Gesture wheel + gesture + NPC reaction sounds | `audio/sfx/gestures/` | MELON DIABLO, made in code (some layered with Kenney CC0 sounds, see audio-work/LICENSES.md) | Ours / CC0 (Kenney) |
+| Fight sounds (whiffs, light/heavy punches, "oof") | `audio/sfx/fight/` | Kenney **Impact Sounds** (kenney.nl, CC0 1.0) layered with MELON DIABLO's own cartoon sounds | CC0 + ours |
+| First audio pass: `music/campus_day, night_town, campusos_tension, stinger_*`, `sfx/ui_*`, `ambience/amb_campus_quad_day, amb_campusos_room, amb_harbor_waterfront` | `audio/music`, `audio/sfx`, `audio/ambience` | MELON DIABLO, synthesized in code, no samples | Ours |
+
+Kenney credit (not required for CC0, kept to be polite): "Impact Sounds and RPG Audio by Kenney (kenney.nl), CC0."
+| Python lab sounds (artifact acquired, pass, funny fail, oracle hint, offline) | `audio/sfx/lab/` | MELON DIABLO, made in code | Ours |
+| Fight extras (duel start, taunt flourish, yield kneel, baguette knighting, pigeons) | `audio/sfx/fight/` | Kenney Impact Sounds (CC0) layered with MELON DIABLO's own sounds; see audio-work/LICENSES.md | CC0 + ours |

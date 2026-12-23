@@ -1,0 +1,255 @@
+class_name CampusTerminal
+extends CanvasLayer
+## Jules's in-world PC: a CampusOS terminal. Sandbox only, fictional data,
+## no real network. Commands are routed to the Python backend via CampusBridge.
+
+signal closed
+
+const STARTER := """import statistics
+
+def analyze(rows):
+    # rows: list of dicts, every value is a string (like a raw CSV).
+    # The dean says the last bus runs "empty". Prove or disprove it.
+    # Hints: filter route == "LAST"; look at sensor_ok; manual_count is the driver's clipboard.
+    return {"dean_avg": 0.0, "faulty_rows": 0, "corrected_avg_by_stop": {}, "busiest_stop": ""}
+"""
+
+var bridge: CampusBridge
+var panel: PanelContainer
+var output: RichTextLabel
+var input: LineEdit
+var editor: CodeEdit
+var editor_box: VBoxContainer
+var is_open := false
+var host: Node = null          # main.gd (for the fixed-clock workshop)
+var essay_mode := false
+var lab_code := STARTER
+var editor_label: Label
+var profile_override := ""   # only used by automated screenshots, so they don't touch your save
+
+func _ready() -> void:
+	layer = 10
+	bridge = CampusBridge.new()
+	add_child(bridge)
+	bridge.finished.connect(_on_bridge)
+	_build_ui()
+	panel.visible = false
+
+func _style(bg: Color, border: Color) -> StyleBoxFlat:
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = bg
+	sb.border_color = border
+	sb.set_border_width_all(3)
+	sb.set_corner_radius_all(10)
+	sb.set_content_margin_all(12)
+	return sb
+
+func _build_ui() -> void:
+	panel = PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", _style(Color(0.04, 0.03, 0.12, 0.96), Color(0.2, 0.95, 1.0)))
+	panel.anchor_left = 0.06
+	panel.anchor_right = 0.94
+	panel.anchor_top = 0.06
+	panel.anchor_bottom = 0.94
+	add_child(panel)
+	var font := SystemFont.new()
+	font.font_names = PackedStringArray(["DejaVu Sans Mono", "Consolas", "Menlo", "monospace"])
+	var v := VBoxContainer.new()
+	panel.add_child(v)
+	var title := Label.new()
+	title.text = "  CampusOS v0.1  ·  Jules's PC  ·  SANDBOX (fake files, no real network)      [Esc] close"
+	title.add_theme_color_override("font_color", Color(1.0, 0.3, 0.8))
+	title.add_theme_font_override("font", font)
+	v.add_child(title)
+	var h := HBoxContainer.new()
+	h.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	v.add_child(h)
+	output = RichTextLabel.new()
+	output.bbcode_enabled = true
+	output.scroll_following = true
+	output.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	output.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	output.add_theme_font_override("normal_font", font)
+	output.add_theme_font_override("bold_font", font)
+	output.add_theme_font_size_override("normal_font_size", 15)
+	output.add_theme_color_override("default_color", Color(0.6, 1.0, 0.95))
+	h.add_child(output)
+	editor_box = VBoxContainer.new()
+	editor_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	editor_box.visible = false
+	h.add_child(editor_box)
+	var el := Label.new()
+	editor_label = el
+	el.text = "last_bus_lab.py  —  edit, then type `submit`"
+	el.add_theme_color_override("font_color", Color(1.0, 0.85, 0.3))
+	editor_box.add_child(el)
+	editor = CodeEdit.new()
+	editor.text = STARTER
+	editor.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	editor.add_theme_font_override("font", font)
+	editor.add_theme_font_size_override("font_size", 14)
+	editor.gutters_draw_line_numbers = true
+	editor.indent_automatic = true
+	editor_box.add_child(editor)
+	input = LineEdit.new()
+	input.placeholder_text = "type a command (try: help)"
+	input.add_theme_font_override("font", font)
+	input.add_theme_stylebox_override("normal", _style(Color(0.08, 0.05, 0.2), Color(1.0, 0.3, 0.8)))
+	input.text_submitted.connect(_on_command)
+	v.add_child(input)
+	_println("[color=#ff4fd8]Welcome home, Jules.[/color] Fresh apartment, fresh shell.")
+	_println("Type [b]help[/b] to see what this box can do.")
+
+func open() -> void:
+	is_open = true
+	panel.visible = true
+	input.grab_focus()
+	bridge.request("health_quiet", "/health")
+
+func close() -> void:
+	if essay_mode:
+		_done()   # leaving the PC hands the draft in; the fixed clock still ends at 11:00
+	is_open = false
+	panel.visible = false
+	input.release_focus()
+	editor.release_focus()
+	closed.emit()
+
+func _unhandled_input(event: InputEvent) -> void:
+	if is_open and event.is_action_pressed("ui_cancel"):
+		close()
+		get_viewport().set_input_as_handled()
+
+func _input(event: InputEvent) -> void:
+	if is_open and event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
+		close()
+		get_viewport().set_input_as_handled()
+
+func _println(s: String) -> void:
+	output.append_text(s + "\n")
+
+func run_command(cmd: String) -> void:
+	_on_command(cmd)
+
+func _on_command(raw: String) -> void:
+	input.text = ""
+	var cmd := raw.strip_edges()
+	if cmd == "":
+		return
+	_println("[color=#ffd84a]jules@harbor:~$[/color] " + cmd)
+	var parts := cmd.split(" ", false)
+	match parts[0].to_lower():
+		"help":
+			_println("  [b]status[/b]    is CampusOS (the Python backend) running?")
+			_println("  [b]lab[/b]       open the Intro to Python lab: 'The last bus runs empty?'")
+			_println("  [b]submit[/b]    send your lab code to the grader (runs in the sandbox)")
+			_println("  [b]transit[/b]   run harbornet_transit_log_parser (unlocks when you pass the lab)")
+			_println("  [b]run[/b] EXPR  evaluate tiny Python in the sandbox, e.g.  run 6*7")
+			_println("  [b]workshop[/b]  Summer Writing Workshop, 10:00-11:00 (fixed clock: ends at 11 sharp)")
+			_println("  [b]done[/b]      hand in your workshop draft")
+			_println("  [b]clear[/b]     clear the screen      [b]exit[/b]  close the PC")
+		"status":
+			bridge.request("health", "/health")
+		"lab":
+			if essay_mode:
+				_println("Finish the workshop first (type [b]done[/b]).")
+				return
+			editor_box.visible = true
+			_println("Lab open on the right. The dean says the last bus averages under one rider per stop.")
+			_println("Your job: find who the headline number left out. Then type [b]submit[/b].")
+		"workshop":
+			_workshop()
+		"done":
+			_done()
+		"submit":
+			if essay_mode:
+				_println("That's your essay — type [b]done[/b] to hand it in.")
+				return
+			_println("Submitting to the sandbox grader...")
+			bridge.request("lab", "/lab/submit", _with_profile({"code": editor.text}))
+		"transit":
+			bridge.request("transit", "/tool/transit", _with_profile({}))
+		"run":
+			var expr := cmd.substr(4)
+			bridge.request("run", "/run", {"code": "def f():\n    return " + expr + "\n", "entry": "f", "args": []})
+		"clear":
+			output.clear()
+		"exit", "quit", "logout":
+			close()
+		_:
+			_println("  not a command here. try [b]help[/b]")
+
+func _workshop() -> void:
+	if host == null:
+		_println("Workshop isn't available here.")
+		return
+	var msg: String = host.beats.workshop_start()
+	if msg != "":
+		_println("[color=#ffb84a]%s[/color]" % msg)
+		return
+	essay_mode = true
+	lab_code = editor.text
+	editor_box.visible = true
+	editor_label.text = "essay_draft.txt  —  workshop 10:00-11:00 · clock is FIXED, take your time · type `done`"
+	var e: String = host.state.essay
+	editor.text = e if e != "" else "Should Harbor State cut the last bus?\n\nMy claim:\n\nMy evidence (who did the count leave out? how do I know?):\n\n"
+	_println("[color=#ff4fd8]Summer Writing Workshop[/color] is live. Prompt: [i]Should Harbor State cut the last bus?[/i]")
+	_println("Fixed-clock rule: the workshop ends at 11:00 no matter how long you sit here. Lunch is safe.")
+
+func _done() -> void:
+	if not essay_mode:
+		_println("Nothing to hand in. (Try [b]workshop[/b] between 10:00 and 11:00.)")
+		return
+	essay_mode = false
+	var fb: String = host.beats.workshop_done(editor.text)
+	editor.text = lab_code
+	editor_label.text = "last_bus_lab.py  —  edit, then type `submit`"
+	editor_box.visible = false
+	_println("[color=#7dff7a]%s[/color]" % fb)
+
+func _with_profile(d: Dictionary) -> Dictionary:
+	if profile_override != "":
+		d["profile"] = profile_override
+	return d
+
+func _offline(data: Dictionary) -> void:
+	_println("[color=#ff7a7a]CampusOS is offline[/color] (%s)." % data.get("error", "no connection"))
+	_println("  On the computer running the game, open a terminal in the college-hacker-game folder and run:")
+	_println("  [b]python3 -m campus_os serve[/b]   then try again. (Nothing else is affected.)")
+
+func _on_bridge(tag: String, ok: bool, data: Dictionary) -> void:
+	if data.get("offline", false):
+		if tag != "health_quiet":
+			_offline(data)
+		else:
+			_println("[color=#888]( CampusOS backend not detected yet — type status for help )[/color]")
+		return
+	match tag:
+		"health", "health_quiet":
+			_println("[color=#7dff7a]CampusOS online[/color] · service=%s" % data.get("service", "?"))
+		"lab":
+			if data.has("error") and not data.has("passed"):
+				_println("[color=#ff7a7a]%s[/color]" % str(data))
+				return
+			var score := float(data.get("score", 0.0))
+			_println("Score: [b]%.2f[/b]   passed: %s" % [score, str(data.get("passed", false))])
+			var checks: Dictionary = data.get("checks", {})
+			for k in checks:
+				_println("  %s %s" % ["[color=#7dff7a]✔[/color]" if checks[k] else "[color=#ff7a7a]✘[/color]", k])
+			if data.has("error"):
+				_println("  sandbox said: %s %s" % [data.get("error"), data.get("detail", "")])
+			var rec: Dictionary = data.get("receipt", {})
+			if rec.has("finding"):
+				_println("EVIDENCE: [color=#ffd84a]%s[/color]" % rec["finding"])
+			if data.get("passed", false):
+				_println("[color=#ff4fd8]TOOL UNLOCKED: harbornet_transit_log_parser[/color]  (type transit)")
+		"transit":
+			if data.get("locked", false) or not data.get("ok", false):
+				_println("[color=#ffb84a]%s[/color]" % data.get("message", "locked"))
+			else:
+				_println("[color=#9fe8ff]%s[/color]" % data.get("summary", ""))
+		"run":
+			if data.get("ok", false):
+				_println("  => %s" % str(data.get("result")))
+			else:
+				_println("  [color=#ff7a7a]%s[/color] %s" % [data.get("error", "error"), data.get("detail", "")])

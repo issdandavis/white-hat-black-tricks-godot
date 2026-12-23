@@ -1,0 +1,53 @@
+{
+  "id": "moving_day",
+  "title": "MOVING DAY",
+  "note": "Day 1 arrival opener. Art: Graphy 2's moving-day style test (art-work/cutscenes/moving_day_test/), panels 1, 6, 8. Lines: our storyboard in docs/research/manhwa_webtoon_backgrounds_cutscenes.md.",
+  "dir": "res://assets/cutscenes/moving_day/",
+  "panels": [
+    {
+      "tex": "panel_01_wide_arrival_2208x1242.png",
+      "in": "fade",
+      "from": [0.43, 0.5], "to": [0.57, 0.5], "z0": 1.0, "z1": 1.06, "secs": 9.0,
+      "lines": [
+        {"kind": "caption", "text": "Harbor End. Late summer. Golden hour.", "at": [0.05, 0.07]},
+        {"kind": "bubble", "who": "DRIVER", "text": "Cafe Row! Community coll— sorry. \"Harbor State UNIVERSITY.\"", "at": [0.56, 0.16]},
+        {"kind": "bubble", "who": "JULES", "text": "Bye, dorm. Hello, apartment above a laundromat.", "at": [0.06, 0.62]},
+        {"kind": "caption", "text": "On the curb: a hideous green couch. A sign: FREE IF YOU CAN GET IT UPSTAIRS.", "at": [0.05, 0.07]},
+        {"kind": "bubble", "who": "JULES", "text": "That's not a sign. That's a quest.", "at": [0.06, 0.62]},
+        {"kind": "bubble", "who": "MARA", "text": "You're the new kid above the laundromat? That couch is NOT making it up those stairs.", "at": [0.52, 0.58]},
+        {"kind": "bubble", "who": "JULES", "text": "Bet you a latte.", "at": [0.06, 0.62]},
+        {"kind": "bubble", "who": "MARA", "text": "Oh, you're on.", "at": [0.52, 0.58]}
+      ]
+    },
+    {
+      "tex": "panel_06_couch_jam_2208x1242.png",
+      "in": "cut",
+      "from": [0.5, 0.5], "to": [0.5, 0.5], "z0": 1.0, "z1": 1.08, "secs": 0.7,
+      "sfx": {"text": "THUNK!", "at": [0.60, 0.22]},
+      "inserts": [
+        {"tex": "insert_couch_toad.png", "at": [0.70, 0.56], "w": 0.24, "delay": 0.4},
+        {"tex": "insert_chibi_jules_shock.png", "at": [0.04, 0.10], "w": 0.17, "delay": 0.7}
+      ],
+      "lines": [
+        {"kind": "bubble", "who": "MARA", "text": "Pivot. PIVOT!", "at": [0.36, 0.08]},
+        {"kind": "bubble", "who": "JULES", "text": "Why is it heavier going UP?", "at": [0.06, 0.70]},
+        {"kind": "bubble", "who": "JULES", "text": "...It's stuck.", "at": [0.06, 0.70]},
+        {"kind": "bubble", "who": "MARA", "text": "It's not stuck. It lives here now.", "at": [0.36, 0.08]}
+      ]
+    },
+    {
+      "tex": "panel_08_landing_hold_2208x1242.png",
+      "in": "fade",
+      "from": [0.52, 0.5], "to": [0.49, 0.5], "z0": 1.0, "z1": 1.03, "secs": 14.0, "breathe": true,
+      "lines": [
+        {"kind": "bubble", "who": "THEO", "text": "Halt! Who disturbs the landing? ...Ah. A couch. Wedged at the narrows. The landing takes them all.", "at": [0.05, 0.08]},
+        {"kind": "bubble", "who": "THEO", "text": "Theo. 3A. I come bearing ambrosia. It's cream soda. The gods were flexible.", "at": [0.05, 0.08]},
+        {"kind": "bubble", "who": "MARA", "text": "Take the soda, new kid. You owe me a latte.", "at": [0.05, 0.36]}
+      ],
+      "choice": {
+        "prompt": "The couch is wedged on the landing like a sword in a stone. Mara has claimed one end. Theo is holding out a soda.",
+        "options": ["Keep wrestling the couch", "Sit and meet him"]
+      }
+    }
+  ]
+}
