@@ -1,0 +1,234 @@
+{
+  "schema": "llm-playtest-report/1",
+  "tool": "llm_playtest",
+  "version": "1.0.0",
+  "protocol": "wbt-agent/1",
+  "started": "2026-12-09T15:12:17-0800",
+  "wall_s": 185.96,
+  "verdict": "pass",
+  "exit_code": 0,
+  "stop_reason": "max_steps",
+  "goal": {
+    "id": "explore_room",
+    "title": "Explore the starting area",
+    "text": "Look around the starting area: walk to at least three different named places or objects, check what is nearby at each, and note anything that looks wrong.",
+    "persona": "A curious first-time player who looks around before doing anything.",
+    "model_claimed_done": false,
+    "model_goal_met": null,
+    "conditions_met": false,
+    "success_conditions": {
+      "min_places": 3
+    }
+  },
+  "run": {
+    "seed": 1,
+    "start": "day1",
+    "max_steps": 4,
+    "steps_taken": 4,
+    "vision": true,
+    "fail_on": "major",
+    "allowed_actions": [
+      "go_to",
+      "interact",
+      "talk",
+      "choose",
+      "wait",
+      "low",
+      "board_on",
+      "board_off",
+      "skate_trick",
+      "sleep",
+      "observe",
+      "places"
+    ],
+    "thresholds": {
+      "stuck_window": 6,
+      "stuck_eps_m": 0.5,
+      "loop_repeat": 4,
+      "loop_cycles": 3,
+      "patience": 3
+    }
+  },
+  "meta": {
+    "provider": "mock",
+    "model": "mock-playtester",
+    "scenario": "explore",
+    "base_url": "mock://offline",
+    "target": "snapshot of /workspace/college-hacker-game/godot_slice (setup 5.1s, rendered under xvfb)"
+  },
+  "bridge": {
+    "hello": {
+      "protocol": "wbt-agent/1",
+      "schema_version": 1,
+      "fast": false,
+      "headless": false
+    },
+    "calls": 8,
+    "latency_s": {
+      "n": 8,
+      "mean": 23.243,
+      "p50": 2.471,
+      "p95": 111.662,
+      "max": 111.662
+    }
+  },
+  "llm": {
+    "latency_s": {
+      "n": 4,
+      "mean": 0.0,
+      "p50": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+    },
+    "tokens": {
+      "prompt": 9719,
+      "completion": 150,
+      "total": 9869
+    },
+    "calls": 4,
+    "retries": 0,
+    "malformed_replies": 0,
+    "repaired": 0,
+    "fallbacks": 0,
+    "dropped_args": 0,
+    "llm_errors": 0,
+    "frames_sent": 10,
+    "frames_missing": 0
+  },
+  "failures": [],
+  "anomalies": [],
+  "bugs": [],
+  "coverage": {
+    "places_visited": [
+      "place:laundry_counter"
+    ],
+    "areas_visited": [
+      "Cafe Row"
+    ],
+    "n_places": 1,
+    "interactables_seen": 15,
+    "interacted": [],
+    "talked_to": [
+      "npc:Dot*"
+    ],
+    "menus_seen": [],
+    "speakers": [
+      "Dot*"
+    ],
+    "actions_used": {
+      "go_to": 2,
+      "talk": 1,
+      "interact": 1
+    },
+    "bridge_errors_by_code": {
+      "not_in_focus": 1
+    },
+    "distance_m": 4.6,
+    "bounds_xz": [
+      -3.5,
+      -10.3,
+      -2.1,
+      -8.3
+    ]
+  },
+  "steps": [
+    {
+      "n": 1,
+      "action": "go_to",
+      "args": {
+        "target": "npc:Dot*",
+        "gait": "walk"
+      },
+      "thought": "walk up to Dot*",
+      "note": "",
+      "bug_flag": null,
+      "fallback": false,
+      "repaired": false,
+      "llm_s": 0.0,
+      "tokens": 1704,
+      "raw": "{\"action\": \"go_to\", \"args\": {\"target\": \"npc:Dot*\", \"gait\": \"walk\"}, \"thought\": \"walk up to Dot*\", \"observation_note\": \"\", \"bug_flag\": null, \"done\": false}",
+      "bridge_ok": true,
+      "bridge_s": 111.662,
+      "clock": "07:30",
+      "place": "place:laundry_counter",
+      "pos": [
+        -2.051,
+        -8.251
+      ]
+    },
+    {
+      "n": 2,
+      "action": "talk",
+      "args": {
+        "id": "npc:Dot*"
+      },
+      "thought": "say hi",
+      "note": "",
+      "bug_flag": null,
+      "fallback": false,
+      "repaired": false,
+      "llm_s": 0.0,
+      "tokens": 2195,
+      "raw": "{\"action\": \"talk\", \"args\": {\"id\": \"npc:Dot*\"}, \"thought\": \"say hi\", \"observation_note\": \"\", \"bug_flag\": null, \"done\": false}",
+      "bridge_ok": true,
+      "bridge_s": 1.007,
+      "clock": "07:30",
+      "place": "place:laundry_counter",
+      "pos": [
+        -2.051,
+        -8.251
+      ]
+    },
+    {
+      "n": 3,
+      "action": "interact",
+      "args": {
+        "id": "place:laundry_counter"
+      },
+      "thought": "use laundry counter",
+      "note": "",
+      "bug_flag": null,
+      "fallback": false,
+      "repaired": false,
+      "llm_s": 0.0,
+      "tokens": 2718,
+      "raw": "{\"action\": \"interact\", \"args\": {\"id\": \"place:laundry_counter\"}, \"thought\": \"use laundry counter\", \"observation_note\": \"\", \"bug_flag\": null, \"done\": false}",
+      "bridge_ok": false,
+      "bridge_s": 2.471,
+      "clock": "07:30",
+      "place": "place:laundry_counter",
+      "pos": [
+        -2.569,
+        -8.332
+      ],
+      "error": {
+        "code": "not_in_focus",
+        "message": "Standing by 'place:laundry_counter' but [E] would do 'npc:Dot*' here."
+      }
+    },
+    {
+      "n": 4,
+      "action": "go_to",
+      "args": {
+        "target": "beat:unpack_box:C",
+        "gait": "jog"
+      },
+      "thought": "approach the 'SOMEDAY' box",
+      "note": "",
+      "bug_flag": null,
+      "fallback": false,
+      "repaired": false,
+      "llm_s": 0.0,
+      "tokens": 3252,
+      "raw": "{\"action\": \"go_to\", \"args\": {\"target\": \"beat:unpack_box:C\", \"gait\": \"jog\"}, \"thought\": \"approach the 'SOMEDAY' box\", \"observation_note\": \"\", \"bug_flag\": null, \"done\": false}",
+      "bridge_ok": true,
+      "bridge_s": 55.835,
+      "clock": "07:30",
+      "place": "place:laundry_counter",
+      "pos": [
+        -3.55,
+        -10.278
+      ]
+    }
+  ]
+}

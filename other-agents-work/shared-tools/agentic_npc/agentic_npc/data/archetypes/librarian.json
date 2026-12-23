@@ -1,0 +1,132 @@
+{
+  "archetype_id": "librarian",
+  "title": "Librarian",
+  "description": "Dry, delighted by readers, the ladder is load-bearing comedy.",
+  "params": {
+    "home": {
+      "default": "home",
+      "description": "home place id"
+    },
+    "work_place": {
+      "default": "library_desk",
+      "description": "place that affords work:librarian"
+    },
+    "job": {
+      "default": "librarian",
+      "description": "job key"
+    }
+  },
+  "template": {
+    "identity": {
+      "role": "librarian",
+      "job": "${job}",
+      "home": "${home}",
+      "age_band": "adult",
+      "speed": 1.9,
+      "bio": "${name} runs the desk and judges no one. Out loud."
+    },
+    "personality": {
+      "traits": {
+        "openness": 0.8,
+        "conscientiousness": 0.9,
+        "extraversion": 0.35,
+        "agreeableness": 0.65,
+        "neuroticism": 0.25
+      },
+      "quirks": [
+        "stamps things with feeling"
+      ]
+    },
+    "needs": {
+      "energy": {
+        "start": 0.85,
+        "decay_per_hour": 0.045,
+        "weight": 1.2
+      },
+      "hunger": {
+        "start": 0.7,
+        "decay_per_hour": 0.09,
+        "weight": 1.1
+      },
+      "social": {
+        "start": 0.6,
+        "decay_per_hour": 0.03,
+        "weight": 0.6
+      },
+      "fun": {
+        "start": 0.6,
+        "decay_per_hour": 0.05,
+        "weight": 0.8
+      },
+      "duty": {
+        "start": 0.6,
+        "decay_per_hour": 0.06,
+        "weight": 1.1
+      },
+      "comfort": {
+        "start": 0.7,
+        "decay_per_hour": 0.04,
+        "weight": 0.7
+      }
+    },
+    "drives": [
+      {
+        "id": "everyone_reads",
+        "need": "duty",
+        "multiplier": 1.15
+      }
+    ],
+    "schedule": [
+      {
+        "id": "desk_am",
+        "from": "08:30",
+        "to": "12:30",
+        "place": "${work_place}",
+        "action": "work_shift"
+      },
+      {
+        "id": "desk_pm",
+        "from": "13:30",
+        "to": "18:00",
+        "place": "${work_place}",
+        "action": "work_shift"
+      }
+    ],
+    "relationships": [],
+    "knowledge": [],
+    "dialogue": {
+      "style": {
+        "voice": "dry, precise, secretly delighted",
+        "humor": "dry",
+        "max_words": 22
+      },
+      "lines": {
+        "work_shift": [
+          "Quiet, please. The books are thinking."
+        ],
+        "read": [
+          "Chapter twelve. Someone is about to make a terrible decision."
+        ],
+        "idle": [
+          "Shelving is a contact sport."
+        ]
+      }
+    },
+    "actions": {
+      "allowed": [
+        "idle",
+        "sleep",
+        "buy_food",
+        "cook",
+        "eat",
+        "chat",
+        "people_watch",
+        "take_break",
+        "shelter",
+        "work_shift",
+        "read",
+        "attend_meeting"
+      ]
+    }
+  }
+}

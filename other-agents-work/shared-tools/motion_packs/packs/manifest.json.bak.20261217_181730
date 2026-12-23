@@ -1,0 +1,88 @@
+{
+  "version": "1.0",
+  "dof_names": [
+    "waist_pitch",
+    "waist_roll",
+    "waist_yaw",
+    "neck_pitch",
+    "shoulder_l_pitch",
+    "shoulder_l_roll",
+    "shoulder_r_pitch",
+    "shoulder_r_roll",
+    "elbow_l",
+    "elbow_r",
+    "hip_l_pitch",
+    "hip_l_roll",
+    "hip_r_pitch",
+    "hip_r_roll",
+    "knee_l",
+    "knee_r",
+    "ankle_l",
+    "ankle_r",
+    "spine_pitch",
+    "spine_roll"
+  ],
+  "num_dofs": 20,
+  "packs": {
+    "locomotion": {
+      "file": "locomotion.json",
+      "num_clips": 6,
+      "clip_ids": [
+        "02_01",
+        "02_03",
+        "02_04",
+        "07_01",
+        "09_01",
+        "111_06"
+      ],
+      "license": "Public / Free for research and commercial projects (CMU Graphics Lab; cgspeed BVH conversion unrestricted)",
+      "license_url": "http://mocap.cs.cmu.edu/",
+      "attribution": "The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217. MotionBuilder-friendly BVH conversion by Bruce Hahne (cgspeed.com), mirrored at una-dinosauria/cmu-mocap."
+    },
+    "combat_ufc": {
+      "file": "combat_ufc.json",
+      "num_clips": 6,
+      "clip_ids": [
+        "02_05",
+        "13_17",
+        "14_01",
+        "74_03",
+        "76_01",
+        "111_19"
+      ],
+      "license": "Public / Free for research and commercial projects (CMU Graphics Lab; cgspeed BVH conversion unrestricted)",
+      "license_url": "http://mocap.cs.cmu.edu/",
+      "attribution": "The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217. MotionBuilder-friendly BVH conversion by Bruce Hahne (cgspeed.com), mirrored at una-dinosauria/cmu-mocap."
+    },
+    "tactical_fps": {
+      "file": "tactical_fps.json",
+      "num_clips": 6,
+      "clip_ids": [
+        "79_96",
+        "80_03",
+        "83_33",
+        "127_13",
+        "127_29",
+        "111_03"
+      ],
+      "license": "Public / Free for research and commercial projects (CMU Graphics Lab; cgspeed BVH conversion unrestricted)",
+      "license_url": "http://mocap.cs.cmu.edu/",
+      "attribution": "The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217. MotionBuilder-friendly BVH conversion by Bruce Hahne (cgspeed.com), mirrored at una-dinosauria/cmu-mocap."
+    },
+    "vr_interact": {
+      "file": "vr_interact.json",
+      "num_clips": 6,
+      "clip_ids": [
+        "02_06",
+        "13_01",
+        "13_07",
+        "13_10",
+        "13_27",
+        "15_06"
+      ],
+      "license": "Public / Free for research and commercial projects (CMU Graphics Lab; cgspeed BVH conversion unrestricted)",
+      "license_url": "http://mocap.cs.cmu.edu/",
+      "attribution": "The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217. MotionBuilder-friendly BVH conversion by Bruce Hahne (cgspeed.com), mirrored at una-dinosauria/cmu-mocap."
+    }
+  }
+}

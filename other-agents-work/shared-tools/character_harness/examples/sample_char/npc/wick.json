@@ -1,0 +1,159 @@
+{
+  "schema_version": "1.0",
+  "id": "wick",
+  "archetype": "neighbor",
+  "identity": {
+    "role": "lamp lighter for the Cafe Row landing (example package for the harness tests)",
+    "home": "home_a",
+    "age_band": "student",
+    "speed": 2.0,
+    "bio": "Example character used by the character_harness tests.",
+    "display_name": "Wick*",
+    "placeholder": true,
+    "tags": [],
+    "engine_name": "Wick* (lamp lighter)"
+  },
+  "personality": {
+    "traits": {
+      "openness": 0.8,
+      "conscientiousness": 0.35,
+      "extraversion": 0.7,
+      "agreeableness": 0.75,
+      "neuroticism": 0.35
+    },
+    "quirks": [
+      "narrates small events like big ones"
+    ]
+  },
+  "needs": {
+    "energy": {
+      "start": 0.85,
+      "decay_per_hour": 0.045,
+      "weight": 1.2
+    },
+    "hunger": {
+      "start": 0.7,
+      "decay_per_hour": 0.09,
+      "weight": 1.1
+    },
+    "social": {
+      "start": 0.6,
+      "decay_per_hour": 0.06,
+      "weight": 0.9
+    },
+    "fun": {
+      "start": 0.5,
+      "decay_per_hour": 0.07,
+      "weight": 1.1
+    },
+    "duty": {
+      "start": 0.5,
+      "decay_per_hour": 0.02,
+      "weight": 0.4
+    },
+    "comfort": {
+      "start": 0.7,
+      "decay_per_hour": 0.04,
+      "weight": 0.7
+    }
+  },
+  "drives": [
+    {
+      "id": "keeper_of_the_hangout",
+      "need": "social",
+      "multiplier": 1.15
+    }
+  ],
+  "schedule": [
+    {
+      "id": "sleep",
+      "from": "23:00",
+      "to": "07:00",
+      "place": "home_a",
+      "action": "sleep",
+      "priority": 1.4
+    },
+    {
+      "id": "lamp_round",
+      "from": "17:00",
+      "to": "19:30",
+      "place": "landing",
+      "action": "light_lamps",
+      "line": "Lamps on. The landing looks better in orange."
+    }
+  ],
+  "relationships": [],
+  "knowledge": [],
+  "dialogue": {
+    "style": {
+      "voice": "friendly, theatrical",
+      "humor": "goofy",
+      "max_words": 26,
+      "register": "casual",
+      "catchphrases": [],
+      "taboo": []
+    },
+    "lines": {
+      "people_watch": [
+        "Best seat in the building. Free, too."
+      ],
+      "chat": [
+        "{partner}! Just the hero I was hoping for."
+      ],
+      "idle": [
+        "The building creaks. It's agreeing with me."
+      ],
+      "player_present": [
+        "New neighbor? Welcome. The stairs bite on the third step."
+      ],
+      "light_lamps": [
+        "One lamp, two lamps, three. Nobody's counting but me."
+      ]
+    }
+  },
+  "actions": {
+    "allowed": [
+      "idle",
+      "sleep",
+      "buy_food",
+      "cook",
+      "eat",
+      "chat",
+      "people_watch",
+      "take_break",
+      "shelter",
+      "play_games",
+      "read",
+      "tidy",
+      "light_lamps"
+    ],
+    "custom": [
+      {
+        "id": "light_lamps",
+        "label": "lights the lamps",
+        "affordance": "lamp_service",
+        "cost": 1.0,
+        "needs": {
+          "duty": 0.6
+        },
+        "min_ticks": 2,
+        "max_ticks": 6,
+        "line_pool": "light_lamps",
+        "gesture": "gesture"
+      }
+    ]
+  },
+  "guardrails": {
+    "never_seek_player": true,
+    "content_rating": "PG-13"
+  },
+  "tuning": {
+    "schedule_adherence": 0.8,
+    "randomness": 0.05,
+    "stm_capacity": 12,
+    "ltm_capacity": 64,
+    "memory_decay": 0.02,
+    "reflect_every_ticks": 36,
+    "chattiness": 0.5
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "schema": "world_build/chunk_manifest/1",
+  "region": "r3_6",
+  "bounds": [
+    -1024.0,
+    512.0,
+    -512.0,
+    1024.0
+  ],
+  "ops_hash": "ee9cf0f5af0f50810f79e909912504494523c95431bf8ec0d550e6d0b87dcce3",
+  "head_seq": 43,
+  "counts": {
+    "entities": 14,
+    "zones": 24,
+    "paths": 5,
+    "npcs": 0,
+    "npc_total": 0,
+    "multimeshes": 1,
+    "instanced": 0
+  },
+  "multimeshes": [
+    {
+      "node": "mm_builtin_tree",
+      "asset": "builtin:tree",
+      "count": 14,
+      "entity_ids": [
+        "e-r3_6-30",
+        "e-r3_6-31",
+        "e-r3_6-32",
+        "e-r3_6-33",
+        "e-r3_6-34",
+        "e-r3_6-35",
+        "e-r3_6-36",
+        "e-r3_6-37",
+        "e-r3_6-38",
+        "e-r3_6-39",
+        "e-r3_6-40",
+        "e-r3_6-41",
+        "e-r3_6-42",
+        "e-r3_6-43"
+      ],
+      "class": "tree",
+      "visibility_range": [
+        0.0,
+        220.0,
+        30.0
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "path": "builtin:tree",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    }
+  ],
+  "scene": "res://world_build/chunks/r3_6.tscn",
+  "terrain": {
+    "heightmap": "/workspace/shared-tools/region_sim/examples/seed7_olympic_101/wb_world/terrain/region.r16",
+    "grid": [
+      160,
+      160
+    ],
+    "snapped": {
+      "entities": 14,
+      "npcs": 0,
+      "path_points": 50
+    },
+    "entity_y_range": [
+      20.09674449106356,
+      33.871389471632924
+    ],
+    "npc_y_range": null
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "schema": "world_build/chunk_manifest/1",
+  "region": "r6_0",
+  "bounds": [
+    512.0,
+    -2560.0,
+    1024.0,
+    -2048.0
+  ],
+  "ops_hash": "2230942bdfdaeaa230a7923c65cd6fe5910e5ec068ef0fbb5d0837d962081bcf",
+  "head_seq": 65,
+  "counts": {
+    "entities": 32,
+    "zones": 29,
+    "paths": 4,
+    "npcs": 0,
+    "npc_total": 0,
+    "multimeshes": 1,
+    "instanced": 0
+  },
+  "multimeshes": [
+    {
+      "node": "mm_builtin_tree",
+      "asset": "builtin:tree",
+      "count": 32,
+      "entity_ids": [
+        "e-r6_0-34",
+        "e-r6_0-35",
+        "e-r6_0-36",
+        "e-r6_0-37",
+        "e-r6_0-38",
+        "e-r6_0-39",
+        "e-r6_0-40",
+        "e-r6_0-41",
+        "e-r6_0-42",
+        "e-r6_0-43",
+        "e-r6_0-44",
+        "e-r6_0-45",
+        "e-r6_0-46",
+        "e-r6_0-47",
+        "e-r6_0-48",
+        "e-r6_0-49",
+        "e-r6_0-50",
+        "e-r6_0-51",
+        "e-r6_0-52",
+        "e-r6_0-53",
+        "e-r6_0-54",
+        "e-r6_0-55",
+        "e-r6_0-56",
+        "e-r6_0-57",
+        "e-r6_0-58",
+        "e-r6_0-59",
+        "e-r6_0-60",
+        "e-r6_0-61",
+        "e-r6_0-62",
+        "e-r6_0-63",
+        "e-r6_0-64",
+        "e-r6_0-65"
+      ],
+      "class": "tree",
+      "visibility_range": [
+        0.0,
+        220.0,
+        30.0
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "path": "builtin:tree",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    }
+  ],
+  "scene": "res://world_build/chunks/r6_0.tscn",
+  "terrain": {
+    "heightmap": "/workspace/shared-tools/region_sim/examples/seed7/wb_world/terrain/region.r16",
+    "grid": [
+      160,
+      160
+    ],
+    "snapped": {
+      "entities": 32,
+      "npcs": 0,
+      "path_points": 53
+    },
+    "entity_y_range": [
+      106.14403241734827,
+      228.60235540406546
+    ],
+    "npc_y_range": null
+  }
+}

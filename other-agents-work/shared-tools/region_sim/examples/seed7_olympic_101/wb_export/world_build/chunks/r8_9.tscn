@@ -1,0 +1,37 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://world_build/world_build_chunk.gd" id="1_wb"]
+
+[ext_resource type="Script" path="res://world_build/world_build_multimesh.gd" id="2_wb"]
+
+[sub_resource type="PlaneMesh" id="wb_1"]
+size = Vector2(512, 512)
+
+[sub_resource type="StandardMaterial3D" id="wb_2"]
+albedo_color = Color(0.239216, 0.560784, 0.819608, 1)
+
+[node name="WB_r8_9" type="Node3D"]
+script = ExtResource("1_wb")
+metadata/wb_region = "r8_9"
+metadata/wb_ops_hash = "11584667523db7631648325065136b1b775d5f00a9f6988c997549f132090256"
+metadata/wb_head_seq = 1
+
+[node name="Zones" type="Node3D" parent="."]
+
+[node name="Paths" type="Node3D" parent="."]
+
+[node name="Entities" type="Node3D" parent="."]
+
+[node name="MultiMeshes" type="Node3D" parent="."]
+
+[node name="NPCSpawns" type="Node3D" parent="."]
+
+[node name="z-r8_9-1" type="MeshInstance3D" parent="Zones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1792, 0.01, 2304)
+mesh = SubResource("wb_1")
+material_override = SubResource("wb_2")
+visibility_range_begin = 0
+visibility_range_end = 500
+visibility_range_end_margin = 50
+visibility_range_fade_mode = 0
+metadata/wb_zone = "water"

@@ -1,0 +1,122 @@
+"""MCP tool definitions for the in-game IDE (MIT, original). Transport-independent: server.py (built-in stdio
+JSON-RPC) and sdk_server.py (official mcp SDK) both call ToolBox.call.
+"""
+from __future__ import annotations
+
+import json
+
+from ide_client import IdeApiError, IdeClient
+
+S = {"type": "string"}
+I = {"type": "integer"}
+B = {"type": "boolean"}
+
+
+def _obj(props: dict, required: list | None = None) -> dict:
+    return {"type": "object", "properties": props, "required": required or [], "additionalProperties": False}
+
+
+PATH = {"type": "string", "description": "in-game path like /home/jules/hello.harbor (virtual, never a real file)"}
+
+# name -> (api method or None for composite, description, input schema)
+TOOLS = {
+    "ide_get_state": ("get_state", "Get the in-game IDE state: active file, open buffers, run state, cursor, agents.", _obj({})),
+    "ide_list_files": ("list_files", "List files in the game's virtual filesystem.", _obj({"prefix": dict(S, description="folder, default /")})),
+    "ide_read_file": ("read_file", "Read a file from the game's virtual filesystem.", _obj({"path": PATH}, ["path"])),
+    "ide_write_file": ("write_file", "Create or overwrite a file in the game's virtual filesystem (visible in game).",
+                       _obj({"path": PATH, "text": S}, ["path", "text"])),
+    "ide_open_file": ("open_file", "Open a file in the in-game editor (create=true makes an empty one).",
+                      _obj({"path": PATH, "create": B}, ["path"])),
+    "ide_save_file": ("save_file", "Save the active (or given) editor buffer to the virtual filesystem.", _obj({"path": PATH})),
+    "ide_get_buffer": ("get_buffer", "Get the editor buffer text, version, dirty flag and cursor.", _obj({"path": PATH})),
+    "ide_set_buffer": ("set_buffer", "Replace the whole editor buffer text (one undo step).", _obj({"text": S, "path": PATH}, ["text"])),
+    "ide_insert_text": ("insert_text", "Type text at the cursor (or at line/col, 0-based), like the player typing.",
+                        _obj({"text": S, "line": I, "col": I, "path": PATH}, ["text"])),
+    "ide_get_cursor": ("get_cursor", "Get the cursor line/col (0-based) and selection.", _obj({"path": PATH})),
+    "ide_set_cursor": ("set_cursor", "Move the cursor to line/col (0-based); select=true extends the selection.",
+                       _obj({"line": I, "col": I, "select": B, "path": PATH}, ["line", "col"])),
+    "ide_undo": ("undo", "Undo the last edit in the buffer.", _obj({"path": PATH})),
+    "ide_redo": ("redo", "Redo the last undone edit.", _obj({"path": PATH})),
+    "ide_run": ("run", "Run the active (or given) file in the game's sandboxed language (HarborScript .harbor; .py via CampusOS).",
+                _obj({"path": PATH})),
+    "ide_stop": ("stop", "Stop the running program.", _obj({})),
+    "ide_get_output": ("get_output", "Get console output lines after line number 'since'.", _obj({"since": I})),
+    "ide_run_and_wait": (None, "Run, wait until it finishes (or timeout_s), and return the new output and final state.",
+                         _obj({"path": PATH, "timeout_s": {"type": "number"}})),
+    "ide_wait_events": (None, "Wait up to wait_ms for IDE events (buffer_changed, run_state, output, files_changed, ...) after seq 'since'.",
+                        _obj({"events": {"type": "array", "items": S}, "since": I, "wait_ms": I})),
+}
+
+
+def list_tools() -> list[dict]:
+    return [{"name": n, "description": d, "inputSchema": s} for n, (_m, d, s) in TOOLS.items()]
+
+
+def _check_args(schema: dict, args: dict) -> str | None:
+    props = schema["properties"]
+    for k in schema.get("required", []):
+        if k not in args:
+            return "missing argument: %s" % k
+    for k, v in args.items():
+        if k not in props:
+            return "unknown argument: %s" % k
+        t = props[k].get("type")
+        ok = {"string": isinstance(v, str), "integer": isinstance(v, int) and not isinstance(v, bool),
+              "boolean": isinstance(v, bool), "number": isinstance(v, (int, float)) and not isinstance(v, bool),
+              "array": isinstance(v, list)}.get(t, True)
+        if not ok:
+            return "argument %s must be %s" % (k, t)
+    return None
+
+
+class ToolBox:
+    """Holds the API client and the event subscription used by ide_wait_events."""
+
+    def __init__(self, client: IdeClient | None = None):
+        self.client = client or IdeClient()
+        self._sub: tuple | None = None
+
+    def call(self, name: str, args: dict | None) -> tuple[dict, bool]:
+        """Returns (result, is_error). Never raises for API problems; they become error results."""
+        args = {k: v for k, v in dict(args or {}).items() if v is not None}
+        if name not in TOOLS:
+            return {"error": "unknown_tool", "detail": name}, True
+        method, _d, schema = TOOLS[name]
+        bad = _check_args(schema, args)
+        if bad:
+            return {"error": "bad_arguments", "detail": bad}, True
+        try:
+            if name == "ide_run_and_wait":
+                return self._run_and_wait(args), False
+            if name == "ide_wait_events":
+                return self._wait_events(args), False
+            return self.client.call(method, args), False
+        except IdeApiError as e:
+            return {"error": e.code, "detail": str(e)}, True
+
+    def _run_and_wait(self, args: dict) -> dict:
+        before = self.client.call("get_output", {"since": 0}).get("next", 0)
+        params = {"path": args["path"]} if "path" in args else {}
+        started = self.client.call("run", params)
+        st = self.client.wait_until_idle(float(args.get("timeout_s", 15.0)))
+        out = self.client.call("get_output", {"since": before})
+        return {"started": started, "run": st.get("run", {}), "output": out.get("lines", [])}
+
+    def _wait_events(self, args: dict, _again: bool = True) -> dict:
+        events = list(args.get("events", []))
+        if self._sub is None or self._sub[1] != events:
+            r = self.client.call("subscribe", {"events": events})
+            self._sub = (r["subscription"], events)
+        wait = max(0, min(int(args.get("wait_ms", 5000)), 25000))
+        try:
+            return self.client.call("poll_events", {"subscription": self._sub[0], "since": int(args.get("since", 0)),
+                                                    "wait_ms": wait}, timeout=wait / 1000.0 + 10)
+        except IdeApiError as e:
+            if e.code == "no_subscription" and _again:
+                self._sub = None
+                return self._wait_events(args, False)
+            raise
+
+
+def as_text(result: dict) -> str:
+    return json.dumps(result, ensure_ascii=False, sort_keys=True)

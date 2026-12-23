@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# LAN harness wrapper (MIT).
+HERE="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
+PYTHONPATH="$HERE${PYTHONPATH:+:$PYTHONPATH}" exec python3 -m lan_multiplayer.harness "$@"

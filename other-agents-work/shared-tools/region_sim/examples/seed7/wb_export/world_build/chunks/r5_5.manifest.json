@@ -1,0 +1,58 @@
+{
+  "schema": "world_build/chunk_manifest/1",
+  "region": "r5_5",
+  "bounds": [
+    0.0,
+    0.0,
+    512.0,
+    512.0
+  ],
+  "ops_hash": "59ed33d2581a4398be871dd7c143fb9bc60ffaeaec35e6ad778328bc667b668c",
+  "head_seq": 34,
+  "counts": {
+    "entities": 3,
+    "zones": 21,
+    "paths": 10,
+    "npcs": 0,
+    "npc_total": 0,
+    "multimeshes": 0,
+    "instanced": 3
+  },
+  "multimeshes": [],
+  "assets": [
+    {
+      "path": "builtin:container",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    },
+    {
+      "path": "builtin:tree",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    }
+  ],
+  "scene": "res://world_build/chunks/r5_5.tscn",
+  "terrain": {
+    "heightmap": "/workspace/shared-tools/region_sim/examples/seed7/wb_world/terrain/region.r16",
+    "grid": [
+      160,
+      160
+    ],
+    "snapped": {
+      "entities": 3,
+      "npcs": 0,
+      "path_points": 93
+    },
+    "entity_y_range": [
+      7.151439436382162,
+      19.99540012866737
+    ],
+    "npc_y_range": null
+  }
+}

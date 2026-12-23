@@ -1,0 +1,123 @@
+# agentic_npc
+
+Data-driven **agentic NPC brains** plus **NPC dev tools** for agents and designers: scaffold an NPC from an
+archetype, validate it, simulate a day headless, ask *why* it chose something, and diff behavior between
+versions to catch regressions. Python 3.9+, standard library only. Built for *White Hat, Black Tricks*
+(Godot 4.7) first, but nothing in the package is game-specific: the game content lives in `examples/whbt/`
+and the built-in toy world JSON.
+
+## How a brain thinks (one tick = 10 game minutes by default)
+
+```
+perceive ──> remember ──> pick a goal (utility) ──> plan (GOAP-lite) ──> act
+ who's here,   short-term     needs + schedule        cheapest chain of      apply need effects,
+ world events  ring buffer,   + personality + drives   actions + places       say a line
+ (rain, the    long-term      + memory + seeded        (buy_food -> eat,
+ player)       facts w/ decay  jitter                   travel costs)
+```
+
+* **Needs** (`energy hunger social fun duty comfort`, 0..1) decay every tick. **Goal score** for a need =
+  `weight x (1-need)^2 x trait_mod x drive_mult` (+ memory bonus + inertia + jitter). Extraversion scales
+  *social*, openness *fun*, conscientiousness *duty*, neuroticism *comfort*.
+* **Schedule** blocks are a goal that competes with needs (agentic, not a lock): `adherence x (0.55 + 0.35 x
+  conscientiousness) x priority`. A starving barista leaves the counter; a mildly peckish one doesn't.
+* **Planner:** uniform-cost search over `(place, facts)` using only goal-relevant actions; moving is implicit
+  and costs travel time. Respects opening hours, private homes, and `schedule_only` actions.
+* **Execution** is behavior-tree-like: interrupts on a critical need, on a schedule change, or a periodic
+  reconsider with hysteresis. `commit` actions (sleep) only yield to a near-zero need.
+* **Memory:** short-term ring buffer; long-term keyed facts with importance + strength, decay, forgetting,
+  eviction; definition `knowledge` seeds it. Memories nudge goal scores (`need_hint`) and steer social actions
+  toward places where liked NPCs are usually seen. Periodic **reflection** writes a summary fact.
+* **Determinism:** every NPC has its own xorshift32 stream seeded from `seed:npc_id` (FNV-1a), so the same
+  seed gives the same log byte-for-byte, regardless of input order. Dialogue uses a separate stream, and lines
+  never feed back into decisions, so swapping in an LLM cannot change behavior.
+* **Modes:** `core` = needs/schedule/planner only (exactly what the Godot addon runs; parity-tested). `full`
+  (default) = core + perception, memory, chat partners/relationships, world events, lines, reflection.
+* **HARD RULE (Gamer Grok): NPCs never follow Jules (the player).** `npc validate` fails any definition that could
+  produce a follow-player goal: a schedule place / home / start place that is the player (`player`, `jules`...),
+  follow/chase/stalk/tail/seek/pursue actions, tags or drives, custom actions whose affordance or facts point at the
+  player, `guardrails.never_seek_player: false`, or a world place named `player`. Planner output goes through
+  `validate_plan()` and intents through `check_intent()`; the runtime raises `GuardrailViolation`. The GDScript
+  addon enforces the same rules (`npc_data.check_definition`, `npc_brain.validate_plan/check_intent`). The player
+  can be *perceived* (`player_present` world events) and reacted to with a line, never followed.
+* **Game intents:** `NpcBrain.intent(nearby)` (and `simulate(..., record_intents=True)`) gives the same
+  `go_to(marker)` / `talk_to(id)` / `play(gesture)` / `idle` the in-engine `brain.tick(delta, world_ctx)` returns;
+  the parity fixture checks both match tick by tick.
+* **world_build contract:** `list_archetypes()` (key `archetype_id`) is stable; world_build refers to NPCs as
+  `<archetype>[.<variant>]` (`student.skater`). `parse_archetype_ref()` splits them and
+  `npc new --archetype student.skater` stores `"variant": "skater"`.
+* **Game names:** world place ids / `engine_spot` are godot_slice marker names, `area` is the `town_data.gd`
+  `DISTRICTS` zone; tests check both against the game scripts (read-only).
+
+## CLI
+
+```bash
+cd /workspace/shared-tools/agentic_npc          # or call ./npc by absolute path; python3 -m agentic_npc also works
+./npc archetypes                                 # barista, bus_driver, jogger, librarian, neighbor, shopkeeper, student
+./npc new --archetype barista --id benji --name "Benji*" --param home=home_a \
+          --set personality.traits.extraversion=0.9 --world builtin --out /tmp/benji.json
+./npc validate examples/whbt --world builtin --strict        # 0 ok · 1 invalid · errors carry JSON paths
+./npc simulate examples/whbt --seed 7 --hours 24 --log /tmp/day.json --md /tmp/day.md
+./npc inspect /tmp/day.json --npc mara --at "D1 12:05"       # score breakdown of every candidate goal
+./npc inspect /tmp/day.json --npc mara --list                # every decision + winning margin
+./npc diff /tmp/before.json /tmp/after.json --threshold 10   # exit 1 if any time share moved >= 10 pp
+./npc schema [--world] [--print]                             # JSON Schema path/contents
+./npc export-godot --defs examples/whbt --out /workspace/college-hacker-game/tools/agentic_npc_godot
+#   -> data/npcs/*.json, data/npc_worlds/<world>.json, data/npc_catalog.json, tests/parity_fixture.json
+./npc simulate examples/whbt --llm-cmd "llama-cli -m model.gguf -n 40 --simple-io"   # optional local LLM lines
+```
+
+Exit codes: `0` ok · `1` validation failed / diff found shifts · `2` bad input (missing file, bad args, file
+exists without `--force`). Overwriting with `--force` always keeps a `.bak-YYYY-MM-DD-HHMMSS` copy.
+
+**Tuning loop for agents:** simulate (baseline) -> edit the JSON -> `npc validate` -> simulate (same seed) ->
+`npc diff` (what moved?) -> `npc inspect --at` (why?). Keep seeds fixed when comparing.
+
+## Python API (stable; world_build imports this)
+
+```python
+import sys; sys.path.insert(0, "/workspace/shared-tools/agentic_npc")
+from agentic_npc import (SCHEMA_PATH, SCHEMA_VERSION, load_schema, load_definition, load_definitions,
+                         validate_definition, instantiate_archetype, list_archetypes, World, simulate)
+
+w = World.load()                                     # builtin harbor_end_slice, or World.load("my_world.json")
+npc = instantiate_archetype("librarian", "ines2", "Ines 2*", params={"home": "home_a"}, world=w)  # validated dict
+issues = validate_definition("some.json", w)         # [Issue(path, message, severity)], never raises
+log = simulate(load_definitions(["examples/whbt"], w), w, ticks=144, seed=7)
+```
+
+* **NPC definition schema:** `agentic_npc/data/npc_definition.schema.json` (draft 2020-12, `schema_version: "1.0"`):
+  `identity`, `personality.traits` (Big Five 0..1) + quirks, `needs`, `drives`, `schedule`, `relationships`,
+  `knowledge`, `dialogue.style` + line pools, `actions.allowed` (+ custom actions), `guardrails`, `tuning`.
+* **World schema:** `agentic_npc/data/world.schema.json`: places (`pos [x,z]`, `affords`, `hours`, `indoor`,
+  `private`, `engine_spot`) and timed events. Affordances like `work:{job}`, `food_counter`, `bed`, `hangout`
+  connect actions to places (see `data/catalog.json`).
+* Validation = the schema (checked by a bundled zero-dependency validator, cross-checked with `jsonschema` when
+  installed) + semantic checks (unknown actions, overlapping schedule blocks incl. past midnight, unknown
+  template fields, whole-word taboo hits, home/job requirements, private homes, places/affordances in a world).
+
+## LLM hook (optional)
+
+`TemplateBackend` (default) is offline and deterministic. `LLMBackend(complete)` wraps any `fn(prompt) -> str`
+you supply; `CommandLLMBackend("cmd args")` pipes the prompt to a local command. The prompt carries the
+persona, style, catchphrases, taboo list and the rules (PG-13, punch up, never ask the player to follow, no
+real-world hacking instructions). Output is trimmed to one line and `max_words`, taboo hits are rejected, and
+any error falls back to templates. There are no provider SDKs or keys in this package.
+
+## Files
+
+| Path | What |
+|---|---|
+| `agentic_npc/brain.py` `planner.py` `memory.py` `dialogue.py` | the runtime |
+| `agentic_npc/sim.py` `report.py` `inspect_log.py` `diff.py` `analysis.py` `cli.py` | harness + dev tools |
+| `agentic_npc/data/` | schemas, action catalog, 7 archetypes, `worlds/harbor_end_slice.json` |
+| `examples/whbt/` | Mara, Theo*, Ines* (from the design doc, writing drafts and the slice rosters) |
+| `samples/` | a real seed-7 day: JSON log + markdown |
+| `tests/` | pytest (unit, determinism, CLI, Godot bridge sync; live Godot parity with `AGENTIC_NPC_RUN_GODOT=1`) |
+
+Godot bridge (in-engine GDScript port of `core` mode, parity-tested):
+`/workspace/college-hacker-game/tools/agentic_npc_godot/` (see its `HANDOFF.md`).
+
+## Tests
+`python3 -m pytest -q` (about 4 s). Live Godot check: `AGENTIC_NPC_RUN_GODOT=1 python3 -m pytest -q tests/test_godot_bridge.py`
+or `/workspace/college-hacker-game/tools/agentic_npc_godot/run_godot_tests.sh` (skips itself if Godot is busy).

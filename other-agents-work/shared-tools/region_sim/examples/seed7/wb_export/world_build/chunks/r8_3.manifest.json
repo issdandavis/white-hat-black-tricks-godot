@@ -1,0 +1,93 @@
+{
+  "schema": "world_build/chunk_manifest/1",
+  "region": "r8_3",
+  "bounds": [
+    1536.0,
+    -1024.0,
+    2048.0,
+    -512.0
+  ],
+  "ops_hash": "7c5ab41547eb0b81c88a8e74610b5c1e4e4a38d59d8aacff95b84ee30b1f68d1",
+  "head_seq": 49,
+  "counts": {
+    "entities": 29,
+    "zones": 16,
+    "paths": 4,
+    "npcs": 0,
+    "npc_total": 0,
+    "multimeshes": 1,
+    "instanced": 0
+  },
+  "multimeshes": [
+    {
+      "node": "mm_builtin_tree",
+      "asset": "builtin:tree",
+      "count": 29,
+      "entity_ids": [
+        "e-r8_3-21",
+        "e-r8_3-22",
+        "e-r8_3-23",
+        "e-r8_3-24",
+        "e-r8_3-25",
+        "e-r8_3-26",
+        "e-r8_3-27",
+        "e-r8_3-28",
+        "e-r8_3-29",
+        "e-r8_3-30",
+        "e-r8_3-31",
+        "e-r8_3-32",
+        "e-r8_3-33",
+        "e-r8_3-34",
+        "e-r8_3-35",
+        "e-r8_3-36",
+        "e-r8_3-37",
+        "e-r8_3-38",
+        "e-r8_3-39",
+        "e-r8_3-40",
+        "e-r8_3-41",
+        "e-r8_3-42",
+        "e-r8_3-43",
+        "e-r8_3-44",
+        "e-r8_3-45",
+        "e-r8_3-46",
+        "e-r8_3-47",
+        "e-r8_3-48",
+        "e-r8_3-49"
+      ],
+      "class": "tree",
+      "visibility_range": [
+        0.0,
+        220.0,
+        30.0
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "path": "builtin:tree",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    }
+  ],
+  "scene": "res://world_build/chunks/r8_3.tscn",
+  "terrain": {
+    "heightmap": "/workspace/shared-tools/region_sim/examples/seed7/wb_world/terrain/region.r16",
+    "grid": [
+      160,
+      160
+    ],
+    "snapped": {
+      "entities": 29,
+      "npcs": 0,
+      "path_points": 35
+    },
+    "entity_y_range": [
+      137.810571426379,
+      273.9575772863156
+    ],
+    "npc_y_range": null
+  }
+}

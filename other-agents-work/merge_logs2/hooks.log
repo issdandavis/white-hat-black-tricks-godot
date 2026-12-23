@@ -1,0 +1,55 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+SKATE engine=DEFAULT server=PhysicsServer3D gravity=9.81 ticks=60 render=forward_plus
+SKATE model=Node3D hero=true skate_clips=true
+SKATE_APEX standing=0.618 m  rolling=0.805 m at pop speed 8.20 m/s  (old constants: 1.49 / 1.71 m; predicted new 0.589 / 0.767)
+SKATE_OK   ollie apex standing 0.618 m in 0.55-0.70
+SKATE_OK   ollie apex at 8.20 m/s 0.805 m in 0.70-0.90
+SKATE_OK   pop + land events on an ollie (["pop", "land"])
+SKATE_OK   skate_snapshot has all 13 fields (missing [])
+SKATE_OK   4 wheels grounded on the pad (4/4, state ride, surface paved)
+SKATE_SNAPSHOT {"air_t":0.0,"board":"ride","clip":"","floor_normal":[0.0,1.0,0.0],"grinding":{},"heading":0.0,"manual":false,"manual_t":0.0,"pos":[0.0,0.001,-19.651],"speed":2.976,"state":"ride","surface":"paved","takeoff_y":0.001,"trick_text":"Ollie (0.8s air)  +80","vel":[0.0,0.0,2.976],"wheels":[{"ground_y":0.0,"grounded":true,"id":"fl","n":[0.0,1.0,0.0],"pos":[0.09,0.006,-19.371]},{"ground_y":0.0,"grounded":true,"id":"fr","n":[0.0,1.0,0.0],"pos":[-0.09,0.006,-19.371]},{"ground_y":0.0,"grounded":true,"id":"bl","n":[0.0,1.0,0.0],"pos":[0.09,0.006,-19.931]},{"ground_y":0.0,"grounded":true,"id":"br","n":[0.0,1.0,0.0],"pos":[-0.09,0.006,-19.931]}]}
+SKATE_OK   manual_start / manual_end (["manual_start", "manual_end"])
+SKATE_OK   grind snapshot state=grind
+SKATE_OK   grind_start / grind_end / pop from the rail (["grind_start", "grind_end", "pop", "grind_start"])
+SKATE_GRIND_POP apex above rail 0.686 m (was 4.6 m/s flat -> 1.08 m)
+SKATE_DH_TRACE coast t=5s pos=(200.0, 11.72634, 4.825623) speed=1.58 state=ride fn=(0.0, 0.998379, 0.056908)
+SKATE_DH_TRACE coast t=10s pos=(200.0, 11.05984, 16.5187) speed=3.05 state=ride fn=(0.0, 0.998379, 0.056908)
+SKATE_DH_TRACE coast t=15s pos=(200.0, 10.01892, 34.78044) speed=4.20 state=ride fn=(0.0, 0.998379, 0.056908)
+SKATE_DH_TRACE coast t=20s pos=(200.0, 8.696495, 57.9808) speed=5.03 state=ride fn=(0.0, 0.998379, 0.056908)
+SKATE_DH_TRACE coast t=25s pos=(200.0, 7.178168, 84.61736) speed=5.58 state=ride fn=(0.0, 0.998379, 0.056908)
+SKATE_DH_TRACE coast t=30s pos=(200.0, 5.530993, 113.5158) speed=5.94 state=ride fn=(0.0, 0.998379, 0.056908)
+SKATE_DH_TRACE coast t=35s pos=(200.0, 3.799207, 143.8503) speed=6.16 state=ride fn=(0.0, 0.998379, 0.056908)
+SKATE_DH_TRACE coast t=40s pos=(200.0, 2.022954, 175.0605) speed=6.30 state=ride fn=(0.0, 0.998379, 0.056908)
+SKATE_DOWNHILL coast: 43.6 s, end speed 6.36 m/s, max 6.36, 0.0 s above 6.5 m/s, wall-like contacts 0, bails [], 4 wheels grounded 100% of ticks, floor_normal [0.0, 0.998, 0.057]
+SKATE_OK   5.7% downhill (coast): no bail, no wall-like contact
+SKATE_DH_TRACE push t=5s pos=(200.0, 9.807476, 38.4919) speed=10.26 state=ride fn=(0.0, 0.998379, 0.056908)
+SKATE_DH_TRACE push t=10s pos=(200.0, 6.905922, 89.39634) speed=9.54 state=ride fn=(0.0, 0.998379, 0.056908)
+SKATE_DH_TRACE push t=15s pos=(200.0, 4.408688, 133.1917) speed=8.15 state=ride fn=(0.0, 0.998379, 0.056908)
+SKATE_DH_TRACE push t=20s pos=(200.0, 2.197869, 171.9872) speed=7.43 state=ride fn=(0.0, 0.998379, 0.056908)
+SKATE_DOWNHILL push: 23.6 s, end speed 7.13 m/s, max 10.49, 21.9 s above 6.5 m/s, wall-like contacts 0, bails [], 4 wheels grounded 100% of ticks, floor_normal [0.0, 0.998, 0.057]
+SKATE_OK   5.7% downhill (push): no bail, no wall-like contact
+SKATE_OK   coast reaches ~terminal 6.5 m/s on 5.7% (6.36)
+SKATE_WALL_BOTTOM approach 7.13 m/s -> after 1.79 m/s, events [] (old rule: total speed > 6.50 -> would have bailed: true)
+SKATE_OK   wall at the bottom of the 5.7% run hit at 7.13 m/s slows, no bail
+SKATE_OK   flat wall at 6.9 m/s, 0 deg off head-on: bail=false (want false)
+SKATE_OK   flat wall at 8.0 m/s, 0 deg off head-on: bail=true (want true)
+SKATE_OK   flat wall at 9.0 m/s, 52 deg off head-on: bail=false (want false)
+SKATE_OK   roll off 6 m -> bail(drop) (["bail(drop)"])
+SKATE_OK   roll off 6 m -> bail(stairs) (["bail(stairs)"])
+SKATE_OK   sideways landing -> bail(sideways) (["pop", "bail(sideways)"])
+SKATE_OK   sideways landing after a grind -> bail(off_rail) (["grind_end", "pop", "bail(off_rail)"])
+SKATE_RIGID board after bail #1 (-10.18821, -0.029668, -35.75571)  #2 (-10.18821, -0.029668, -35.75571)  diff 0.000000 m
+SKATE_OK   off-board snapshot: 4 wheels, none grounded, state carry
+SKATE_OK   fallback: no skate_clips.json -> 0 clips, no errors
+SKATE_OK   fallback: play_trick returns false
+SKATE_OK   fallback: skate_pose still drives jules_skate_push (jules_skate_push)
+SKATE_CLIPS loaded=1 names=["ollie"] errors=["not_baked: missing user://skate_hooks_check/nope.res", "wrong_rig: no track path resolves on the jules rig"]
+SKATE_OK   manifest: 1 baked clip loaded into the AnimationPlayer (skate/ollie), 2 rejected with reasons
+SKATE_OK   play_trick('ollie') starts the baked clip
+SKATE_OK   baked clip plays ~0.4 s through skate_pose (23 frames, pelvis peak 0.60 rad)
+SKATE_OK   after the clip, skate_pose falls back to jules_skate_push (jules_skate_push)
+SKATE_OK   scale_by vy: double pop height -> half speed (0.50)
+SKATE_OK   clear_skate_pose stops a baked clip
+SKATE_EVENTS total=23 kinds=["pop", "land", "manual_start", "manual_end", "grind_start", "grind_end", "bail(wall)", "bail(drop)", "bail(stairs)", "bail(sideways)", "bail(off_rail)", "bail(forced)"] hash=4087604011
+SKATE_HOOKS_CHECK PASS 29/29

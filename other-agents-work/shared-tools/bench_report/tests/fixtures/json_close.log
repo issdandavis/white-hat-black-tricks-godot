@@ -1,0 +1,7 @@
+BENCH r1 cast=2 nohero start 20:12:07 load 2.95 9.63 9.10
+BENCH_CLOSE {"cast":2,"hero":false,"quality":"medium","result":{"day":{"avg_ms":154.7,"draw_calls":1306,"fps":6.47,"objects":1415,"p95_ms":176.7,"triangles":529896},"night":{"avg_ms":156.9,"draw_calls":1494,"fps":6.37,"objects":1661,"p95_ms":181.4,"triangles":604551}}}
+BENCH r1 cast=2 hero start 20:13:10 load 4.43 8.86 8.87
+BENCH_CLOSE {"cast":2,"hero":true,"quality":"medium","result":{"day":{"avg_ms":200.0,"draw_calls":1353,"fps":5.0,"objects":1462,"p95_ms":220.0,"triangles":659631},"night":{"avg_ms":180.0,"draw_calls":1543,"fps":5.5,"objects":1710,"p95_ms":200.0,"triangles":744238}}}
+BENCH r2 cast=2 nohero start 20:19:36 load 7.63 10.30 9.75
+BENCH_CLOSE {"cast":2,"hero":false,"quality":"medium","result":{"day":{"avg_ms":166.6,"draw_calls":1307,"fps":6.0,"objects":1415,"p95_ms":185.3,"triangles":529900},"night":{"avg_ms":179.3,"draw_calls":1494,"fps":5.58,"objects":1661,"p95_ms":209.7,"triangles":604548}}}
+V7BENCH_DONE 20:24:55

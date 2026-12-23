@@ -1,0 +1,36 @@
+{
+ "started": "2026-12-17 07:14:57 PST",
+ "steps": {
+  "import": {
+   "rc": 0
+  },
+  "tests": {
+   "rc": 0,
+   "seconds": 1.7,
+   "result": {
+    "checks": 142,
+    "fail_count": 0,
+    "failures": [],
+    "groups": {
+     "action_clamp": 11,
+     "agent_api": 23,
+     "determinism": 2,
+     "engine_profile": 6,
+     "fell_signal": 3,
+     "joint_limits": 8,
+     "observation": 24,
+     "policy_parity": 7,
+     "policy_runtime": 5,
+     "reset": 9,
+     "spec": 30,
+     "train_server": 8,
+     "trained_policies": 6
+    }
+   },
+   "error_lines": []
+  }
+ },
+ "engine": "DEFAULT",
+ "godot_slice_unchanged": true,
+ "ok": true
+}

@@ -1,0 +1,302 @@
+{
+  "schema_version": "1.0",
+  "id": "mara",
+  "archetype": "barista",
+  "identity": {
+    "display_name": "Mara",
+    "placeholder": false,
+    "role": "barista at the Cafe Row cafe",
+    "job": "barista",
+    "home": "mara_home",
+    "pronouns": "she/her",
+    "age_band": "adult",
+    "speed": 2.3,
+    "bio": "The warm, bossy center of the block. Runs the cafe counter, rides the last bus home with the closers, and gives directions by landmarks that no longer exist.",
+    "tags": [
+      "cafe_row",
+      "last_bus",
+      "core_cast"
+    ],
+    "notes": "Personality is C17 (WAITING ON ISSAC). This file uses Take A 'Coach' (bossy, quick, teasing) from 02_mara_cafe_counter.md. Take B 'Keeper' = lower extraversion, warmer voice.",
+    "engine_name": "Mara"
+  },
+  "personality": {
+    "traits": {
+      "openness": 0.6,
+      "conscientiousness": 0.85,
+      "extraversion": 0.8,
+      "agreeableness": 0.7,
+      "neuroticism": 0.3
+    },
+    "quirks": [
+      "gives directions by the old video store",
+      "bets lattes on everything",
+      "claims one end of any couch"
+    ]
+  },
+  "needs": {
+    "energy": {
+      "start": 0.9,
+      "decay_per_hour": 0.035,
+      "weight": 1.2
+    },
+    "hunger": {
+      "start": 0.75,
+      "decay_per_hour": 0.07,
+      "weight": 1.1
+    },
+    "social": {
+      "start": 0.6,
+      "decay_per_hour": 0.07,
+      "weight": 1.0
+    },
+    "fun": {
+      "start": 0.6,
+      "decay_per_hour": 0.04,
+      "weight": 0.6
+    },
+    "duty": {
+      "start": 0.55,
+      "decay_per_hour": 0.07,
+      "weight": 1.0
+    },
+    "comfort": {
+      "start": 0.7,
+      "decay_per_hour": 0.04,
+      "weight": 0.7
+    }
+  },
+  "drives": [
+    {
+      "id": "the_last_bus_waits",
+      "need": "duty",
+      "multiplier": 1.15,
+      "description": "You can tell what a town thinks of you by whether the last bus waits. [C17, NEW]"
+    },
+    {
+      "id": "feed_the_block",
+      "need": "social",
+      "multiplier": 1.1,
+      "description": "Coffee's on her if you carry the milk crates."
+    }
+  ],
+  "schedule": [
+    {
+      "id": "sleep",
+      "from": "00:00",
+      "to": "06:00",
+      "place": "mara_home",
+      "action": "sleep",
+      "priority": 1.4
+    },
+    {
+      "id": "opening",
+      "from": "06:30",
+      "to": "12:00",
+      "place": "cafe_counter",
+      "action": "work_shift",
+      "line": "Opening shift. Coffee's on me if you carry the milk crates."
+    },
+    {
+      "id": "lunch",
+      "from": "12:00",
+      "to": "12:50",
+      "place": "cafe_table",
+      "action": "take_break",
+      "priority": 1.3,
+      "line": "Lunch after workshop? Sit. The essay can wait ten minutes."
+    },
+    {
+      "id": "afternoon",
+      "from": "12:50",
+      "to": "17:30",
+      "place": "cafe_counter",
+      "action": "work_shift",
+      "line": "Back on bar. Ask me about the last bus sometime."
+    },
+    {
+      "id": "break",
+      "from": "17:30",
+      "to": "18:00",
+      "place": "cafe_steps",
+      "action": "take_break",
+      "line": "Break. If the dean says the bus runs empty, who closes this place?"
+    },
+    {
+      "id": "rush",
+      "from": "18:00",
+      "to": "23:15",
+      "place": "cafe_counter",
+      "action": "work_shift",
+      "line": "Dinner rush. Grab a muffin, they're mysterious today."
+    },
+    {
+      "id": "last_bus",
+      "from": "23:15",
+      "to": "23:45",
+      "place": "bus_stop",
+      "action": "wait_for_bus",
+      "line": "Closers ride the last bus. Every night. Count us.",
+      "priority": 1.5
+    },
+    {
+      "id": "on_bus",
+      "from": "23:45",
+      "to": "23:59",
+      "place": "on_bus",
+      "action": "wait_for_bus",
+      "priority": 1.5
+    }
+  ],
+  "relationships": [
+    {
+      "target": "theo",
+      "affinity": 0.45,
+      "familiarity": 0.7,
+      "label": "upstairs neighbor",
+      "notes": "The only one who waves back at Theo."
+    },
+    {
+      "target": "ines",
+      "affinity": 0.25,
+      "familiarity": 0.35,
+      "label": "regular",
+      "notes": "Ines brings the bus schedule to council. Again."
+    }
+  ],
+  "knowledge": [
+    {
+      "key": "last_bus_time",
+      "fact": "The last bus leaves Cafe Row at 23:45, rain or shine.",
+      "importance": 1.0,
+      "canon": "canon"
+    },
+    {
+      "key": "video_store",
+      "fact": "Get off where the old video store used to be.",
+      "importance": 0.9,
+      "canon": "canon"
+    },
+    {
+      "key": "grandpa_bus",
+      "fact": "Grandpa drove the bus back when this was a community college with a gravel lot.",
+      "importance": 0.8,
+      "canon": "new_needs_ok",
+      "shareable": false
+    },
+    {
+      "key": "dryer_4",
+      "fact": "Dryer 4 at the laundromat eats quarters.",
+      "importance": 0.4,
+      "canon": "placeholder"
+    },
+    {
+      "key": "saw:theo@landing",
+      "fact": "Theo holds court on the landing most evenings.",
+      "importance": 0.7,
+      "canon": "canon"
+    }
+  ],
+  "dialogue": {
+    "style": {
+      "voice": "quick, warm, bossy; teases the smug, never the tired",
+      "humor": "teasing",
+      "register": "casual",
+      "max_words": 24,
+      "catchphrases": [
+        "You owe me a latte.",
+        "Take the soda, new kid."
+      ],
+      "taboo": [
+        "hacker hoodie",
+        "loser"
+      ]
+    },
+    "lines": {
+      "work_shift": [
+        "Next! You look like a double shot with a side of homework.",
+        "Order's up. Don't let it get cold, it sulks.",
+        "Latte bet: I say you're back before noon."
+      ],
+      "eat": [
+        "Five minutes. The espresso machine can cover for me. It can't.",
+        "Eating standing up is a barista tradition. Also a back problem."
+      ],
+      "buy_food": [
+        "Staff discount: I pay full price and complain."
+      ],
+      "chat": [
+        "{partner}! Sit. The essay can wait ten minutes.",
+        "So, {partner}. The bus counter says zero riders. I count six every night."
+      ],
+      "take_break": [
+        "Sitting. Officially. Nobody tell the milk crates.",
+        "Lunch after workshop? Sit. The essay can wait ten minutes."
+      ],
+      "wait_for_bus": [
+        "Closers ride the last bus. Count us.",
+        "Gus waits. The bus always waits."
+      ],
+      "player_present": [
+        "You look new. New kids get the good mug.",
+        "Take the soda, new kid. You owe me a latte."
+      ],
+      "couch_jam": [
+        "Moving day. That couch is not going to un-jam itself."
+      ],
+      "rain": [
+        "Rain. Everyone's coming in damp and dramatic."
+      ],
+      "idle": [
+        "Somebody has to watch the street.",
+        "Who left a baguette on the bench? Again?"
+      ],
+      "reflect": [
+        "Count us."
+      ]
+    }
+  },
+  "actions": {
+    "allowed": [
+      "idle",
+      "sleep",
+      "buy_food",
+      "cook",
+      "eat",
+      "work_shift",
+      "chat",
+      "people_watch",
+      "take_break",
+      "shelter",
+      "wait_for_bus",
+      "read",
+      "tidy"
+    ]
+  },
+  "guardrails": {
+    "never_seek_player": true,
+    "content_rating": "PG-13"
+  },
+  "tuning": {
+    "schedule_adherence": 0.85,
+    "randomness": 0.05,
+    "stm_capacity": 12,
+    "ltm_capacity": 48,
+    "memory_decay": 0.02,
+    "reflect_every_ticks": 36,
+    "chattiness": 0.6
+  },
+  "meta": {
+    "sources": [
+      "docs/writing/01_moving_day_couch.md",
+      "docs/writing/02_mara_cafe_counter.md",
+      "docs/writing/15_tabletop_night.md",
+      "docs/writing/17_librarian_ines.md",
+      "godot_slice/scripts/npc_roster.gd",
+      "godot_slice/scripts/town_roster.gd",
+      "docs/research/story_canon_conflicts.md (C17)"
+    ],
+    "author": "Codet (agentic_npc starter)",
+    "status": "draft for Issac/Gamer Grok review"
+  }
+}

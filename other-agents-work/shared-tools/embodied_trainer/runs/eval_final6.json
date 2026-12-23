@@ -1,0 +1,98 @@
+[
+ {
+  "policy": "crawl",
+  "stage": "crawl",
+  "pose": "quadruped",
+  "bodies": 16,
+  "seconds": 6.0,
+  "distance_m_mean": 3.0163989439606667,
+  "distance_m_std": 1.1964881254290742,
+  "distance_per_10s_mean": 5.027331573267778,
+  "distance_per_10s_min": 1.6695626576741538,
+  "distance_per_10s_max": 8.885937134424847,
+  "lateral_drift_m_mean": 1.0203646199806826,
+  "energy_per_s_mean": 19744.448811848957,
+  "trunk_clear_frac_mean": 0.53125,
+  "hands_knees_frac_mean": 0.046875,
+  "head_final_mean": 0.38769773999229074,
+  "head_min_mean": 0.10813478799536824,
+  "limit_violation_sample_rate": 0.3541666666666667,
+  "limit_violation_worst_rad": 1.7872058153152466,
+  "flip_rate": 0.375,
+  "fall_rate": 0.375,
+  "file": "crawl3/policy_best.json"
+ },
+ {
+  "policy": "crawl",
+  "stage": "crawl",
+  "pose": "quadruped",
+  "bodies": 16,
+  "seconds": 6.0,
+  "distance_m_mean": 2.9925498478114605,
+  "distance_m_std": 1.5731963641066207,
+  "distance_per_10s_mean": 4.987583079685768,
+  "distance_per_10s_min": -0.1728305220603943,
+  "distance_per_10s_max": 9.864233533541363,
+  "lateral_drift_m_mean": 1.4548127392336028,
+  "energy_per_s_mean": 19381.279296875,
+  "trunk_clear_frac_mean": 0.5364583333333333,
+  "hands_knees_frac_mean": 0.07291666666666666,
+  "head_final_mean": 0.35917858220636845,
+  "head_min_mean": 0.11648902436718345,
+  "limit_violation_sample_rate": 0.3177083333333333,
+  "limit_violation_worst_rad": 1.8275997638702393,
+  "flip_rate": 0.625,
+  "fall_rate": 0.625,
+  "file": "crawl2/policy_best.json"
+ },
+ {
+  "policy": "roll",
+  "stage": "roll",
+  "pose": "supine",
+  "bodies": 16,
+  "seconds": 6.0,
+  "distance_m_mean": -0.3640440721064806,
+  "distance_m_std": 0.8706076066052706,
+  "distance_per_10s_mean": -0.6067401201774677,
+  "distance_per_10s_min": -2.884461085001628,
+  "distance_per_10s_max": 2.9092147946357727,
+  "lateral_drift_m_mean": 0.8035569954517996,
+  "energy_per_s_mean": 14264.981648763021,
+  "trunk_clear_frac_mean": 0.24479166666666669,
+  "hands_knees_frac_mean": 0.0,
+  "head_final_mean": 0.2383180488832295,
+  "head_min_mean": 0.1073721582069993,
+  "limit_violation_sample_rate": 0.23958333333333334,
+  "limit_violation_worst_rad": 1.7429982423782349,
+  "roll_success_rate": 0.625,
+  "roll_time_s_mean": 2.03125,
+  "file": "roll2/policy_latest.json"
+ },
+ {
+  "stress_limits": {
+   "pose": "stand",
+   "seconds": 8.0,
+   "bodies": 16,
+   "violation_sample_rate": 0.08020833333333334,
+   "worst_rad": 2.3576531410217285
+  }
+ },
+ {
+  "stress_limits": {
+   "pose": "quadruped",
+   "seconds": 8.0,
+   "bodies": 16,
+   "violation_sample_rate": 0.07630208333333334,
+   "worst_rad": 1.882521629333496
+  }
+ },
+ {
+  "stress_limits": {
+   "pose": "supine",
+   "seconds": 8.0,
+   "bodies": 16,
+   "violation_sample_rate": 0.09036458333333333,
+   "worst_rad": 1.9013272523880005
+  }
+ }
+]

@@ -1,0 +1,127 @@
+"""Toy world: places with affordances/hours/positions plus timed events. Pure data + queries."""
+from __future__ import annotations
+
+import copy
+import json
+import math
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Union
+
+from . import timeutil
+from .errors import DefinitionError, Issue
+from .jsonschema_lite import validate as schema_validate
+
+DATA_DIR = Path(__file__).resolve().parent / "data"
+WORLD_SCHEMA_PATH = DATA_DIR / "world.schema.json"
+DEFAULT_WORLD_PATH = DATA_DIR / "worlds" / "harbor_end_slice.json"
+
+
+def _load_json(src: Union[str, Path, Dict[str, Any]], what: str) -> (Dict[str, Any], str):
+    if isinstance(src, dict):
+        return copy.deepcopy(src), f"<{what} dict>"
+    p = Path(src)
+    if not p.is_file():
+        raise DefinitionError(str(p), [Issue("$", f"{what} file not found")])
+    try:
+        with open(p, encoding="utf-8") as f:
+            return json.load(f), str(p)
+    except json.JSONDecodeError as e:
+        raise DefinitionError(str(p), [Issue(f"line {e.lineno} col {e.colno}", f"invalid JSON: {e.msg}")]) from None
+
+
+def validate_world_data(data: Any) -> List[Issue]:
+    with open(WORLD_SCHEMA_PATH, encoding="utf-8") as f:
+        schema = json.load(f)
+    issues = schema_validate(data, schema)
+    if issues:
+        return issues
+    ids = [p["id"] for p in data["places"]]
+    # (place ids that are the player are already rejected by the schema's 'not' rule)
+    for i, pid in enumerate(ids):
+        if ids.index(pid) != i:
+            issues.append(Issue(f"$.places[{i}].id", f"duplicate place id '{pid}'"))
+    known = set(ids)
+    for i, ev in enumerate(data.get("events", [])):
+        try:
+            a = timeutil.parse_dtime(ev["from"])
+            b = timeutil.parse_dtime(ev["to"])
+            if b <= a:
+                issues.append(Issue(f"$.events[{i}]", f"'to' ({ev['to']}) must be after 'from' ({ev['from']})"))
+        except ValueError as e:
+            issues.append(Issue(f"$.events[{i}]", str(e)))
+        for p in ev.get("places", []):
+            if p not in known:
+                issues.append(Issue(f"$.events[{i}].places", f"unknown place '{p}'"))
+    return issues
+
+
+class World:
+    def __init__(self, data: Dict[str, Any], source: str = "<world>"):
+        issues = validate_world_data(data)
+        if [i for i in issues if i.severity == "error"]:
+            raise DefinitionError(source, issues)
+        self.data = data
+        self.source = source
+        self.id: str = data["id"]
+        self.start_weekday: str = data.get("start_weekday", "mon")
+        self.places: Dict[str, Dict[str, Any]] = {}
+        for p in data["places"]:
+            q = dict(p)
+            q.setdefault("indoor", False)
+            q.setdefault("engine_spot", q["id"])
+            q["_hours"] = [timeutil.parse_hhmm(h) for h in q["hours"]] if "hours" in q else None
+            self.places[q["id"]] = q
+        self.place_ids: List[str] = sorted(self.places)
+        self.events: List[Dict[str, Any]] = []
+        for e in data.get("events", []):
+            q = dict(e)
+            q["_from"] = timeutil.parse_dtime(e["from"])
+            q["_to"] = timeutil.parse_dtime(e["to"])
+            self.events.append(q)
+
+    @classmethod
+    def load(cls, src: Union[str, Path, Dict[str, Any], None] = None) -> "World":
+        data, source = _load_json(DEFAULT_WORLD_PATH if src is None else src, "world")
+        return cls(data, source)
+
+    # ---- queries -----------------------------------------------------------------
+    def has(self, pid: str) -> bool:
+        return pid in self.places
+
+    def engine_spot(self, pid: str) -> str:
+        """The game marker for a place (engine_spot, defaulting to the place id)."""
+        return str(self.places[pid].get("engine_spot", pid)) if pid in self.places else pid
+
+    def affords(self, pid: str, affordance: str) -> bool:
+        return affordance in self.places[pid]["affords"]
+
+    def is_private(self, pid: str) -> bool:
+        return bool(self.places[pid].get("private", False))
+
+    def is_open(self, pid: str, minute: int) -> bool:
+        h = self.places[pid]["_hours"]
+        return True if h is None else timeutil.in_window(minute, h[0], h[1])
+
+    def distance(self, a: str, b: str) -> float:
+        if a == b:
+            return 0.0
+        pa, pb = self.places[a]["pos"], self.places[b]["pos"]
+        dx = float(pa[0]) - float(pb[0])
+        dz = float(pa[1]) - float(pb[1])
+        return math.sqrt(dx * dx + dz * dz)
+
+    def travel_minutes(self, a: str, b: str, speed: float) -> float:
+        return self.distance(a, b) / speed / 60.0
+
+    def active_events(self, day: int, minute: int) -> List[Dict[str, Any]]:
+        now = (day, minute)
+        return [e for e in self.events if e["_from"] <= now < e["_to"]]
+
+    def event_reaches(self, ev: Dict[str, Any], pid: Optional[str]) -> bool:
+        if pid is None:
+            return False
+        if ev.get("places") and pid not in ev["places"]:
+            return False
+        if ev.get("outdoor_only") and self.places[pid]["indoor"]:
+            return False
+        return True

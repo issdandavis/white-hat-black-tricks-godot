@@ -1,0 +1,590 @@
+{
+  "items": {
+    "V1": {
+      "metric_pass": true,
+      "metric": {
+        "episodes": 10,
+        "pass_episodes": 10,
+        "need": 8,
+        "detail": [
+          {
+            "episode": 0,
+            "kind": null,
+            "truth_index": 3,
+            "detected": 3,
+            "pass": true,
+            "changed_px": [
+              0,
+              0,
+              2098,
+              2668,
+              2750,
+              2735
+            ],
+            "threshold_px": 60
+          },
+          {
+            "episode": 1,
+            "kind": null,
+            "truth_index": 3,
+            "detected": 3,
+            "pass": true,
+            "changed_px": [
+              0,
+              0,
+              2098,
+              2722,
+              2741,
+              2763
+            ],
+            "threshold_px": 60
+          },
+          {
+            "episode": 2,
+            "kind": null,
+            "truth_index": 3,
+            "detected": 3,
+            "pass": true,
+            "changed_px": [
+              0,
+              0,
+              2098,
+              2722,
+              2733,
+              2752
+            ],
+            "threshold_px": 60
+          },
+          {
+            "episode": 3,
+            "kind": null,
+            "truth_index": 3,
+            "detected": 3,
+            "pass": true,
+            "changed_px": [
+              0,
+              0,
+              2287,
+              1412,
+              1596,
+              1932
+            ],
+            "threshold_px": 60
+          },
+          {
+            "episode": 4,
+            "kind": null,
+            "truth_index": 3,
+            "detected": 3,
+            "pass": true,
+            "changed_px": [
+              0,
+              0,
+              2098,
+              2709,
+              2742,
+              2763
+            ],
+            "threshold_px": 60
+          },
+          {
+            "episode": 5,
+            "kind": null,
+            "truth_index": 3,
+            "detected": 3,
+            "pass": true,
+            "changed_px": [
+              0,
+              0,
+              2098,
+              2668,
+              2750,
+              2735
+            ],
+            "threshold_px": 60
+          },
+          {
+            "episode": 6,
+            "kind": null,
+            "truth_index": 3,
+            "detected": 3,
+            "pass": true,
+            "changed_px": [
+              0,
+              0,
+              2287,
+              1160,
+              1376,
+              1564
+            ],
+            "threshold_px": 60
+          },
+          {
+            "episode": 7,
+            "kind": null,
+            "truth_index": 3,
+            "detected": 3,
+            "pass": true,
+            "changed_px": [
+              0,
+              0,
+              2098,
+              2674,
+              2771,
+              2726
+            ],
+            "threshold_px": 60
+          },
+          {
+            "episode": 8,
+            "kind": null,
+            "truth_index": 3,
+            "detected": 3,
+            "pass": true,
+            "changed_px": [
+              0,
+              0,
+              2287,
+              1244,
+              1444,
+              1690
+            ],
+            "threshold_px": 60
+          },
+          {
+            "episode": 9,
+            "kind": null,
+            "truth_index": 3,
+            "detected": 3,
+            "pass": true,
+            "changed_px": [
+              0,
+              0,
+              2098,
+              2668,
+              2749,
+              2716
+            ],
+            "threshold_px": 60
+          }
+        ]
+      },
+      "model": {
+        "asks": 3,
+        "pass_votes": 3,
+        "pass": true,
+        "verdicts": [
+          {
+            "episode": 0,
+            "answer": 3,
+            "pass": true
+          },
+          {
+            "episode": 1,
+            "answer": 2,
+            "pass": true
+          },
+          {
+            "episode": 2,
+            "answer": 2,
+            "pass": true
+          }
+        ]
+      },
+      "pass": true,
+      "disagreement": false,
+      "name": "Tell readability"
+    },
+    "V2": {
+      "metric_pass": true,
+      "metric": {
+        "variants": [
+          {
+            "file": "frames/hud_idle.png",
+            "scale": 1.0,
+            "glyph_px": 10,
+            "contrast": 17.53,
+            "min_glyph_px": 8,
+            "legible": true
+          },
+          {
+            "file": "frames/hud_phone.png",
+            "scale": 0.5,
+            "glyph_px": 5,
+            "contrast": 9.42,
+            "min_glyph_px": 5,
+            "legible": true
+          }
+        ]
+      },
+      "model": {
+        "asks": 3,
+        "pass_votes": 3,
+        "pass": true,
+        "verdicts": [
+          {
+            "file": "frames/hud_idle.png",
+            "answer": {
+              "score": "000366"
+            },
+            "match": {
+              "score": true
+            },
+            "pass": true
+          },
+          {
+            "file": "frames/hud_phone.png",
+            "answer": {
+              "score": "000366"
+            },
+            "match": {
+              "score": true
+            },
+            "pass": true
+          },
+          {
+            "file": "frames/hud_idle.png",
+            "answer": {
+              "score": "000366"
+            },
+            "match": {
+              "score": true
+            },
+            "pass": true
+          }
+        ],
+        "accuracy": 1.0
+      },
+      "pass": true,
+      "disagreement": false,
+      "name": "HUD legibility"
+    },
+    "V3": {
+      "metric_pass": true,
+      "metric": {
+        "A": {
+          "energy": [
+            4.918,
+            2.7899,
+            7.432,
+            0.002,
+            0.002,
+            0.0017
+          ],
+          "impact_energy": 7.432,
+          "held_frames": 3,
+          "declared_hitstop": 0
+        },
+        "ratio_a_over_b": null,
+        "hitstop_ok": true
+      },
+      "pass": true,
+      "disagreement": false,
+      "name": "Juice / hit-stop"
+    },
+    "V4": {
+      "metric_pass": true,
+      "metric": {
+        "floor": 3.0,
+        "worst_ratio": 3.96,
+        "detail": [
+          {
+            "episode": 0,
+            "kind": null,
+            "tell_rgb": [
+              255,
+              204,
+              64
+            ],
+            "bg_rgb": [
+              18,
+              10,
+              30
+            ],
+            "ratios": {
+              "normal": 12.84,
+              "protan": 11.82,
+              "deutan": 13.42
+            },
+            "min_ratio": 11.82
+          },
+          {
+            "episode": 1,
+            "kind": null,
+            "tell_rgb": [
+              255,
+              204,
+              64
+            ],
+            "bg_rgb": [
+              18,
+              10,
+              30
+            ],
+            "ratios": {
+              "normal": 12.84,
+              "protan": 11.82,
+              "deutan": 13.42
+            },
+            "min_ratio": 11.82
+          },
+          {
+            "episode": 2,
+            "kind": null,
+            "tell_rgb": [
+              255,
+              204,
+              64
+            ],
+            "bg_rgb": [
+              18,
+              10,
+              30
+            ],
+            "ratios": {
+              "normal": 12.84,
+              "protan": 11.82,
+              "deutan": 13.42
+            },
+            "min_ratio": 11.82
+          },
+          {
+            "episode": 3,
+            "kind": null,
+            "tell_rgb": [
+              255,
+              61,
+              107
+            ],
+            "bg_rgb": [
+              18,
+              10,
+              30
+            ],
+            "ratios": {
+              "normal": 5.64,
+              "protan": 3.96,
+              "deutan": 6.75
+            },
+            "min_ratio": 3.96
+          },
+          {
+            "episode": 4,
+            "kind": null,
+            "tell_rgb": [
+              255,
+              204,
+              64
+            ],
+            "bg_rgb": [
+              18,
+              10,
+              30
+            ],
+            "ratios": {
+              "normal": 12.84,
+              "protan": 11.82,
+              "deutan": 13.42
+            },
+            "min_ratio": 11.82
+          },
+          {
+            "episode": 5,
+            "kind": null,
+            "tell_rgb": [
+              255,
+              204,
+              64
+            ],
+            "bg_rgb": [
+              18,
+              10,
+              30
+            ],
+            "ratios": {
+              "normal": 12.84,
+              "protan": 11.82,
+              "deutan": 13.42
+            },
+            "min_ratio": 11.82
+          },
+          {
+            "episode": 6,
+            "kind": null,
+            "tell_rgb": [
+              255,
+              61,
+              107
+            ],
+            "bg_rgb": [
+              18,
+              10,
+              30
+            ],
+            "ratios": {
+              "normal": 5.64,
+              "protan": 3.96,
+              "deutan": 6.75
+            },
+            "min_ratio": 3.96
+          },
+          {
+            "episode": 7,
+            "kind": null,
+            "tell_rgb": [
+              255,
+              204,
+              64
+            ],
+            "bg_rgb": [
+              18,
+              10,
+              30
+            ],
+            "ratios": {
+              "normal": 12.84,
+              "protan": 11.82,
+              "deutan": 13.42
+            },
+            "min_ratio": 11.82
+          },
+          {
+            "episode": 8,
+            "kind": null,
+            "tell_rgb": [
+              255,
+              61,
+              107
+            ],
+            "bg_rgb": [
+              18,
+              10,
+              30
+            ],
+            "ratios": {
+              "normal": 5.64,
+              "protan": 3.96,
+              "deutan": 6.75
+            },
+            "min_ratio": 3.96
+          },
+          {
+            "episode": 9,
+            "kind": null,
+            "tell_rgb": [
+              255,
+              204,
+              64
+            ],
+            "bg_rgb": [
+              18,
+              10,
+              30
+            ],
+            "ratios": {
+              "normal": 12.84,
+              "protan": 11.82,
+              "deutan": 13.42
+            },
+            "min_ratio": 11.82
+          }
+        ]
+      },
+      "script_only": true,
+      "pass": true,
+      "disagreement": false,
+      "name": "Colour and contrast (CVD)"
+    },
+    "V5": {
+      "metric_pass": true,
+      "metric": {
+        "cap": 3,
+        "max_distractors": 1,
+        "detail": [
+          {
+            "episode": 0,
+            "file": "frames/tell_e00_4.png",
+            "distractors": 1
+          },
+          {
+            "episode": 1,
+            "file": "frames/tell_e01_4.png",
+            "distractors": 1
+          },
+          {
+            "episode": 2,
+            "file": "frames/tell_e02_4.png",
+            "distractors": 1
+          },
+          {
+            "episode": 3,
+            "file": "frames/tell_e03_4.png",
+            "distractors": 1
+          },
+          {
+            "episode": 4,
+            "file": "frames/tell_e04_4.png",
+            "distractors": 1
+          },
+          {
+            "episode": 5,
+            "file": "frames/tell_e05_4.png",
+            "distractors": 1
+          },
+          {
+            "episode": 6,
+            "file": "frames/tell_e06_4.png",
+            "distractors": 1
+          },
+          {
+            "episode": 7,
+            "file": "frames/tell_e07_4.png",
+            "distractors": 1
+          },
+          {
+            "episode": 8,
+            "file": "frames/tell_e08_4.png",
+            "distractors": 1
+          },
+          {
+            "episode": 9,
+            "file": "frames/tell_e09_4.png",
+            "distractors": 1
+          }
+        ]
+      },
+      "model": {
+        "asks": 1,
+        "pass_votes": 0,
+        "pass": false,
+        "verdicts": [
+          {
+            "file": "frames/tell_e00_4.png",
+            "answer": 4,
+            "pass": false
+          }
+        ]
+      },
+      "pass": false,
+      "disagreement": true,
+      "name": "Clutter"
+    }
+  },
+  "passed": 4,
+  "of": 5,
+  "gate_pass": true,
+  "runs": 3,
+  "policy": "both",
+  "vision": {
+    "backend": "grok",
+    "model": "grok-4-1-fast-non-reasoning",
+    "calls": 7,
+    "max_calls": 10,
+    "skipped_over_budget": 0,
+    "errors": [],
+    "key_source": "XAI_API_KEY",
+    "base_url": "https://api.x.ai/v1",
+    "mean_latency_s": 0.742
+  },
+  "frames": "examples/vertical-slice/arcade-lab-godot"
+}

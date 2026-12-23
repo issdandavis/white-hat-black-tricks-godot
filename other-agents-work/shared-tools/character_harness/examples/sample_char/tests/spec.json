@@ -1,0 +1,64 @@
+{
+  "format": "wbt-character-spec/1",
+  "seeds": [
+    3,
+    7
+  ],
+  "days": 3,
+  "modes": [
+    "core"
+  ],
+  "determinism": true,
+  "routine": [
+    {
+      "id": "sleep",
+      "place": "home_a",
+      "from": "23:30",
+      "to": "06:30",
+      "min_fraction": 0.9
+    },
+    {
+      "id": "lamp_round",
+      "place": "landing",
+      "from": "17:10",
+      "to": "19:00",
+      "min_fraction": 0.6
+    }
+  ],
+  "needs": {
+    "critical_fraction": 0.3
+  },
+  "smart_objects": {
+    "must_use": [
+      "landing_lamp"
+    ],
+    "respect_hours": true,
+    "respect_capacity": true,
+    "respect_uses_per_day": true,
+    "check_effects": true,
+    "max_blocked": 0
+  },
+  "bridge": {
+    "independence": true,
+    "probes": [
+      {
+        "id": "lamps_at_dusk",
+        "at": "D1 17:40",
+        "go_to": "landing",
+        "expect": {
+          "nearby_has": "Wick",
+          "npc": {
+            "place": "landing",
+            "object": "landing_lamp"
+          }
+        }
+      }
+    ]
+  },
+  "godot": {
+    "parity": true,
+    "seeds": [
+      3
+    ]
+  }
+}

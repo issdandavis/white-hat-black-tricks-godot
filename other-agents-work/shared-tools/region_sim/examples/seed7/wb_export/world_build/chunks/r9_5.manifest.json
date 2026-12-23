@@ -1,0 +1,97 @@
+{
+  "schema": "world_build/chunk_manifest/1",
+  "region": "r9_5",
+  "bounds": [
+    2048.0,
+    0.0,
+    2560.0,
+    512.0
+  ],
+  "ops_hash": "6d9f916172207983da9cf47d9a6e179c1ef4eb31a7982eb1f790207eb55974e3",
+  "head_seq": 51,
+  "counts": {
+    "entities": 27,
+    "zones": 21,
+    "paths": 3,
+    "npcs": 0,
+    "npc_total": 0,
+    "multimeshes": 1,
+    "instanced": 2
+  },
+  "multimeshes": [
+    {
+      "node": "mm_builtin_tree",
+      "asset": "builtin:tree",
+      "count": 25,
+      "entity_ids": [
+        "e-r9_5-25",
+        "e-r9_5-28",
+        "e-r9_5-29",
+        "e-r9_5-30",
+        "e-r9_5-31",
+        "e-r9_5-32",
+        "e-r9_5-33",
+        "e-r9_5-34",
+        "e-r9_5-35",
+        "e-r9_5-36",
+        "e-r9_5-37",
+        "e-r9_5-38",
+        "e-r9_5-39",
+        "e-r9_5-40",
+        "e-r9_5-41",
+        "e-r9_5-42",
+        "e-r9_5-43",
+        "e-r9_5-44",
+        "e-r9_5-45",
+        "e-r9_5-46",
+        "e-r9_5-47",
+        "e-r9_5-48",
+        "e-r9_5-49",
+        "e-r9_5-50",
+        "e-r9_5-51"
+      ],
+      "class": "tree",
+      "visibility_range": [
+        0.0,
+        220.0,
+        30.0
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "path": "builtin:tree",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    },
+    {
+      "path": "builtin:house",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    }
+  ],
+  "scene": "res://world_build/chunks/r9_5.tscn",
+  "terrain": {
+    "heightmap": "/workspace/shared-tools/region_sim/examples/seed7/wb_world/terrain/region.r16",
+    "grid": [
+      160,
+      160
+    ],
+    "snapped": {
+      "entities": 27,
+      "npcs": 0,
+      "path_points": 27
+    },
+    "entity_y_range": [
+      22.913703246440264,
+      50.045472001365965
+    ],
+    "npc_y_range": null
+  }
+}

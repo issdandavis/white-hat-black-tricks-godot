@@ -1,0 +1,97 @@
+{
+  "schema": "world_build/chunk_manifest/1",
+  "region": "r1_1",
+  "bounds": [
+    -2048.0,
+    -2048.0,
+    -1536.0,
+    -1536.0
+  ],
+  "ops_hash": "1ab4ad6e711e2a3112b283d33ac17ab8048f1d19ad658de0b1a65994cc1f67fe",
+  "head_seq": 52,
+  "counts": {
+    "entities": 33,
+    "zones": 17,
+    "paths": 2,
+    "npcs": 0,
+    "npc_total": 0,
+    "multimeshes": 1,
+    "instanced": 0
+  },
+  "multimeshes": [
+    {
+      "node": "mm_builtin_tree",
+      "asset": "builtin:tree",
+      "count": 33,
+      "entity_ids": [
+        "e-r1_1-20",
+        "e-r1_1-21",
+        "e-r1_1-22",
+        "e-r1_1-23",
+        "e-r1_1-24",
+        "e-r1_1-25",
+        "e-r1_1-26",
+        "e-r1_1-27",
+        "e-r1_1-28",
+        "e-r1_1-29",
+        "e-r1_1-30",
+        "e-r1_1-31",
+        "e-r1_1-32",
+        "e-r1_1-33",
+        "e-r1_1-34",
+        "e-r1_1-35",
+        "e-r1_1-36",
+        "e-r1_1-37",
+        "e-r1_1-38",
+        "e-r1_1-39",
+        "e-r1_1-40",
+        "e-r1_1-41",
+        "e-r1_1-42",
+        "e-r1_1-43",
+        "e-r1_1-44",
+        "e-r1_1-45",
+        "e-r1_1-46",
+        "e-r1_1-47",
+        "e-r1_1-48",
+        "e-r1_1-49",
+        "e-r1_1-50",
+        "e-r1_1-51",
+        "e-r1_1-52"
+      ],
+      "class": "tree",
+      "visibility_range": [
+        0.0,
+        220.0,
+        30.0
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "path": "builtin:tree",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    }
+  ],
+  "scene": "res://world_build/chunks/r1_1.tscn",
+  "terrain": {
+    "heightmap": "/workspace/shared-tools/region_sim/examples/seed7/wb_world/terrain/region.r16",
+    "grid": [
+      160,
+      160
+    ],
+    "snapped": {
+      "entities": 33,
+      "npcs": 0,
+      "path_points": 23
+    },
+    "entity_y_range": [
+      278.387959770415,
+      429.9008545706502
+    ],
+    "npc_y_range": null
+  }
+}

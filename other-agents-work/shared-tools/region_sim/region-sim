@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Launcher: region-sim <command> [options]   (same as: python3 -m region_sim)
+here="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
+PYTHONPATH="$here${PYTHONPATH:+:$PYTHONPATH}" exec python3 -m region_sim "$@"

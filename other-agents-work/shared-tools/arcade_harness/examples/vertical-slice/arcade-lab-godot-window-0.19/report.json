@@ -1,0 +1,1380 @@
+{
+  "schema": "arcade-report/1",
+  "harness_version": "0.1.0",
+  "run_id": "arcade-lab-godot-s7-window019",
+  "cabinet": "parry_pulse",
+  "sim": {
+    "cabinet": "parry_pulse",
+    "kind": "bridge",
+    "port": 18900,
+    "launch": [
+      "/workspace/gamedev/tools/godot/Godot_v4.7.2-stable_linux.x86_64",
+      "--headless",
+      "--path",
+      "/workspace/arcade-harness-work/arcade_lab_snapshot",
+      "--",
+      "--arcade-bridge",
+      "--port",
+      "{port}"
+    ]
+  },
+  "seed": 7,
+  "manifest": {
+    "id": "parry_pulse",
+    "inputs": {
+      "attack": "button (tap = light, hold hold_heavy_s then release = heavy)",
+      "dodge": "button (held bool)",
+      "parry": "button (held bool; press edge = PARRY)"
+    },
+    "targets": {
+      "humanish_win": "0.50-0.80",
+      "naive_win": "<= 0.25",
+      "oracle_win": ">= 0.99",
+      "pro_win": ">= 0.85",
+      "random_spammer_win": "<= 0.05"
+    },
+    "tick_hz": 60.0,
+    "title": "PARRY PULSE",
+    "tunables": {
+      "attacks": 24.0,
+      "dodge_cooldown_low_extra_s": 0.1,
+      "dodge_cooldown_s": 0.6,
+      "dodge_i_s": 0.28,
+      "focus_tier": "mid",
+      "gap_max_s": 1.0,
+      "gap_min_s": 0.45,
+      "hearts": 3.0,
+      "hold_heavy_s": 0.4,
+      "input_buffer_s": 0.15,
+      "parry_cd_s": 0.35,
+      "parry_window_high_s": 0.25,
+      "parry_window_low_s": 0.18,
+      "parry_window_s": 0.22,
+      "perfect_s": 0.11,
+      "perfect_stun_s": 0.8,
+      "ring_chance": 0.3,
+      "stun_s": 0.4,
+      "tell_max_s": 0.6,
+      "tell_min_s": 0.467
+    },
+    "version": 1.0
+  },
+  "config": {
+    "sim": {
+      "cabinet": "parry_pulse",
+      "kind": "bridge",
+      "port": 18900,
+      "launch": [
+        "/workspace/gamedev/tools/godot/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/arcade-harness-work/arcade_lab_snapshot",
+        "--",
+        "--arcade-bridge",
+        "--port",
+        "{port}"
+      ]
+    },
+    "seed": 7,
+    "episodes": 500,
+    "tuning": {
+      "parry_window_s": 0.19
+    },
+    "view": {},
+    "sweep_episodes": 60,
+    "harness": "0.1.0"
+  },
+  "sweep_episodes": 60,
+  "ladder": {
+    "seed": 7,
+    "episodes": 500,
+    "tuning": {
+      "parry_window_s": 0.19
+    },
+    "bots": {
+      "ORACLE": {
+        "episodes": 500,
+        "errors": 0,
+        "wins": 500,
+        "win_rate": 1.0,
+        "win_ci95": [
+          0.9924,
+          1.0
+        ],
+        "mean_score": 7624.76,
+        "sd_score": 694.16,
+        "best_score": 9315,
+        "mean_survival": 1.0,
+        "mean_clear_s": 30.921,
+        "timeouts": 0,
+        "fail_reasons": {
+          "whiff": 65
+        },
+        "error_samples": []
+      },
+      "PRO": {
+        "episodes": 500,
+        "errors": 0,
+        "wins": 500,
+        "win_rate": 1.0,
+        "win_ci95": [
+          0.9924,
+          1.0
+        ],
+        "mean_score": 6570.0,
+        "sd_score": 704.19,
+        "best_score": 8462,
+        "mean_survival": 1.0,
+        "mean_clear_s": 30.993,
+        "timeouts": 0,
+        "fail_reasons": {
+          "whiff": 448,
+          "hit": 84
+        },
+        "error_samples": []
+      },
+      "HUMAN-ISH": {
+        "episodes": 500,
+        "errors": 0,
+        "wins": 337,
+        "win_rate": 0.674,
+        "win_ci95": [
+          0.6317,
+          0.7136
+        ],
+        "mean_score": 4432.19,
+        "sd_score": 1503.82,
+        "best_score": 7524,
+        "mean_survival": 0.8964,
+        "mean_clear_s": 30.951,
+        "timeouts": 0,
+        "fail_reasons": {
+          "hit": 924,
+          "whiff": 503
+        },
+        "error_samples": []
+      },
+      "NAIVE": {
+        "episodes": 500,
+        "errors": 0,
+        "wins": 2,
+        "win_rate": 0.004,
+        "win_ci95": [
+          0.0011,
+          0.0145
+        ],
+        "mean_score": 1224.22,
+        "sd_score": 879.36,
+        "best_score": 4760,
+        "mean_survival": 0.4189,
+        "mean_clear_s": 31.142,
+        "timeouts": 0,
+        "fail_reasons": {
+          "hit": 1498,
+          "whiff": 154
+        },
+        "error_samples": []
+      },
+      "RANDOM": {
+        "episodes": 500,
+        "errors": 0,
+        "wins": 0,
+        "win_rate": 0.0,
+        "win_ci95": [
+          0.0,
+          0.0076
+        ],
+        "mean_score": 79.26,
+        "sd_score": 108.04,
+        "best_score": 658,
+        "mean_survival": 0.1676,
+        "mean_clear_s": null,
+        "timeouts": 0,
+        "fail_reasons": {
+          "whiff": 1720,
+          "hit": 1500
+        },
+        "error_samples": []
+      },
+      "SPAMMER": {
+        "episodes": 500,
+        "errors": 0,
+        "wins": 0,
+        "win_rate": 0.0,
+        "win_ci95": [
+          0.0,
+          0.0076
+        ],
+        "mean_score": 644.45,
+        "sd_score": 551.54,
+        "best_score": 3145,
+        "mean_survival": 0.3372,
+        "mean_clear_s": null,
+        "timeouts": 0,
+        "fail_reasons": {
+          "whiff": 10952,
+          "hit": 1500
+        },
+        "error_samples": []
+      }
+    }
+  },
+  "sweeps": [
+    {
+      "name": "parry_window_s",
+      "bot": "HUMAN-ISH",
+      "points": [
+        {
+          "label": 0.13,
+          "tuning": {
+            "parry_window_s": 0.13
+          },
+          "HUMAN-ISH": {
+            "win_rate": 0.15,
+            "mean_score": 2527.5,
+            "errors": 0
+          }
+        },
+        {
+          "label": 0.16,
+          "tuning": {
+            "parry_window_s": 0.16
+          },
+          "HUMAN-ISH": {
+            "win_rate": 0.3833,
+            "mean_score": 3579.03,
+            "errors": 0
+          }
+        },
+        {
+          "label": 0.19,
+          "tuning": {
+            "parry_window_s": 0.19
+          },
+          "HUMAN-ISH": {
+            "win_rate": 0.6167,
+            "mean_score": 4201.58,
+            "errors": 0
+          }
+        },
+        {
+          "label": 0.22,
+          "tuning": {
+            "parry_window_s": 0.22
+          },
+          "HUMAN-ISH": {
+            "win_rate": 0.85,
+            "mean_score": 4813.23,
+            "errors": 0
+          }
+        },
+        {
+          "label": 0.25,
+          "tuning": {
+            "parry_window_s": 0.25
+          },
+          "HUMAN-ISH": {
+            "win_rate": 0.9333,
+            "mean_score": 4734.33,
+            "errors": 0
+          }
+        },
+        {
+          "label": 0.28,
+          "tuning": {
+            "parry_window_s": 0.28
+          },
+          "HUMAN-ISH": {
+            "win_rate": 0.9833,
+            "mean_score": 4635.63,
+            "errors": 0
+          }
+        },
+        {
+          "label": 0.31,
+          "tuning": {
+            "parry_window_s": 0.31
+          },
+          "HUMAN-ISH": {
+            "win_rate": 0.9833,
+            "mean_score": 4466.15,
+            "errors": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "tell_s",
+      "bot": "HUMAN-ISH",
+      "points": [
+        {
+          "label": 0.31,
+          "tuning": {
+            "tell_min_s": 0.31,
+            "tell_max_s": 0.443
+          },
+          "HUMAN-ISH": {
+            "win_rate": 0.8667,
+            "mean_score": 5449.82,
+            "errors": 0
+          }
+        },
+        {
+          "label": 0.37,
+          "tuning": {
+            "tell_min_s": 0.37,
+            "tell_max_s": 0.503
+          },
+          "HUMAN-ISH": {
+            "win_rate": 0.8167,
+            "mean_score": 5004.57,
+            "errors": 0
+          }
+        },
+        {
+          "label": 0.43,
+          "tuning": {
+            "tell_min_s": 0.43,
+            "tell_max_s": 0.563
+          },
+          "HUMAN-ISH": {
+            "win_rate": 0.7167,
+            "mean_score": 4533.62,
+            "errors": 0
+          }
+        },
+        {
+          "label": 0.49,
+          "tuning": {
+            "tell_min_s": 0.49,
+            "tell_max_s": 0.623
+          },
+          "HUMAN-ISH": {
+            "win_rate": 0.6333,
+            "mean_score": 4213.32,
+            "errors": 0
+          }
+        },
+        {
+          "label": 0.55,
+          "tuning": {
+            "tell_min_s": 0.55,
+            "tell_max_s": 0.683
+          },
+          "HUMAN-ISH": {
+            "win_rate": 0.4333,
+            "mean_score": 3572.22,
+            "errors": 0
+          }
+        },
+        {
+          "label": 0.61,
+          "tuning": {
+            "tell_min_s": 0.61,
+            "tell_max_s": 0.743
+          },
+          "HUMAN-ISH": {
+            "win_rate": 0.35,
+            "mean_score": 3162.2,
+            "errors": 0
+          }
+        },
+        {
+          "label": 0.67,
+          "tuning": {
+            "tell_min_s": 0.67,
+            "tell_max_s": 0.803
+          },
+          "HUMAN-ISH": {
+            "win_rate": 0.2667,
+            "mean_score": 2851.25,
+            "errors": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "input_buffer_s",
+      "bot": "HUMAN-ISH",
+      "points": [
+        {
+          "label": 0.0,
+          "tuning": {
+            "input_buffer_s": 0.0
+          },
+          "HUMAN-ISH": {
+            "win_rate": 0.6167,
+            "mean_score": 4201.58,
+            "errors": 0
+          }
+        },
+        {
+          "label": 0.05,
+          "tuning": {
+            "input_buffer_s": 0.05
+          },
+          "HUMAN-ISH": {
+            "win_rate": 0.6167,
+            "mean_score": 4201.58,
+            "errors": 0
+          }
+        },
+        {
+          "label": 0.1,
+          "tuning": {
+            "input_buffer_s": 0.1
+          },
+          "HUMAN-ISH": {
+            "win_rate": 0.6167,
+            "mean_score": 4201.58,
+            "errors": 0
+          }
+        },
+        {
+          "label": 0.15,
+          "tuning": {
+            "input_buffer_s": 0.15
+          },
+          "HUMAN-ISH": {
+            "win_rate": 0.6167,
+            "mean_score": 4201.58,
+            "errors": 0
+          }
+        },
+        {
+          "label": 0.2,
+          "tuning": {
+            "input_buffer_s": 0.2
+          },
+          "HUMAN-ISH": {
+            "win_rate": 0.6167,
+            "mean_score": 4201.58,
+            "errors": 0
+          }
+        },
+        {
+          "label": 0.25,
+          "tuning": {
+            "input_buffer_s": 0.25
+          },
+          "HUMAN-ISH": {
+            "win_rate": 0.6167,
+            "mean_score": 4201.58,
+            "errors": 0
+          }
+        },
+        {
+          "label": 0.3,
+          "tuning": {
+            "input_buffer_s": 0.3
+          },
+          "HUMAN-ISH": {
+            "win_rate": 0.6167,
+            "mean_score": 4201.58,
+            "errors": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "dodge_cooldown_s",
+      "bot": "HUMAN-ISH",
+      "points": [
+        {
+          "label": 0.3,
+          "tuning": {
+            "dodge_cooldown_s": 0.3
+          },
+          "HUMAN-ISH": {
+            "win_rate": 0.6167,
+            "mean_score": 4201.58,
+            "errors": 0
+          }
+        },
+        {
+          "label": 0.4,
+          "tuning": {
+            "dodge_cooldown_s": 0.4
+          },
+          "HUMAN-ISH": {
+            "win_rate": 0.6167,
+            "mean_score": 4201.58,
+            "errors": 0
+          }
+        },
+        {
+          "label": 0.5,
+          "tuning": {
+            "dodge_cooldown_s": 0.5
+          },
+          "HUMAN-ISH": {
+            "win_rate": 0.6167,
+            "mean_score": 4201.58,
+            "errors": 0
+          }
+        },
+        {
+          "label": 0.6,
+          "tuning": {
+            "dodge_cooldown_s": 0.6
+          },
+          "HUMAN-ISH": {
+            "win_rate": 0.6167,
+            "mean_score": 4201.58,
+            "errors": 0
+          }
+        },
+        {
+          "label": 0.7,
+          "tuning": {
+            "dodge_cooldown_s": 0.7
+          },
+          "HUMAN-ISH": {
+            "win_rate": 0.6167,
+            "mean_score": 4201.58,
+            "errors": 0
+          }
+        },
+        {
+          "label": 0.8,
+          "tuning": {
+            "dodge_cooldown_s": 0.8
+          },
+          "HUMAN-ISH": {
+            "win_rate": 0.6167,
+            "mean_score": 4201.58,
+            "errors": 0
+          }
+        },
+        {
+          "label": 0.9,
+          "tuning": {
+            "dodge_cooldown_s": 0.9
+          },
+          "HUMAN-ISH": {
+            "win_rate": 0.6167,
+            "mean_score": 4201.58,
+            "errors": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "hold_heavy_s",
+      "bot": "HUMAN-ISH",
+      "points": [
+        {
+          "label": 0.25,
+          "tuning": {
+            "hold_heavy_s": 0.25
+          },
+          "HUMAN-ISH": {
+            "win_rate": 0.6167,
+            "mean_score": 4422.42,
+            "errors": 0
+          }
+        },
+        {
+          "label": 0.3,
+          "tuning": {
+            "hold_heavy_s": 0.3
+          },
+          "HUMAN-ISH": {
+            "win_rate": 0.6167,
+            "mean_score": 4405.75,
+            "errors": 0
+          }
+        },
+        {
+          "label": 0.35,
+          "tuning": {
+            "hold_heavy_s": 0.35
+          },
+          "HUMAN-ISH": {
+            "win_rate": 0.6167,
+            "mean_score": 4337.0,
+            "errors": 0
+          }
+        },
+        {
+          "label": 0.4,
+          "tuning": {
+            "hold_heavy_s": 0.4
+          },
+          "HUMAN-ISH": {
+            "win_rate": 0.6167,
+            "mean_score": 4201.58,
+            "errors": 0
+          }
+        },
+        {
+          "label": 0.45,
+          "tuning": {
+            "hold_heavy_s": 0.45
+          },
+          "HUMAN-ISH": {
+            "win_rate": 0.65,
+            "mean_score": 3550.9,
+            "errors": 0
+          }
+        },
+        {
+          "label": 0.5,
+          "tuning": {
+            "hold_heavy_s": 0.5
+          },
+          "HUMAN-ISH": {
+            "win_rate": 0.65,
+            "mean_score": 3550.9,
+            "errors": 0
+          }
+        },
+        {
+          "label": 0.55,
+          "tuning": {
+            "hold_heavy_s": 0.55
+          },
+          "HUMAN-ISH": {
+            "win_rate": 0.65,
+            "mean_score": 3550.9,
+            "errors": 0
+          }
+        }
+      ]
+    }
+  ],
+  "rubric": {
+    "items": {
+      "V1": {
+        "metric_pass": true,
+        "metric": {
+          "episodes": 10,
+          "pass_episodes": 10,
+          "need": 8,
+          "detail": [
+            {
+              "episode": 0,
+              "kind": null,
+              "truth_index": 3,
+              "detected": 3,
+              "pass": true,
+              "changed_px": [
+                0,
+                0,
+                2098,
+                2668,
+                2750,
+                2735
+              ],
+              "threshold_px": 60
+            },
+            {
+              "episode": 1,
+              "kind": null,
+              "truth_index": 3,
+              "detected": 3,
+              "pass": true,
+              "changed_px": [
+                0,
+                0,
+                2098,
+                2722,
+                2741,
+                2763
+              ],
+              "threshold_px": 60
+            },
+            {
+              "episode": 2,
+              "kind": null,
+              "truth_index": 3,
+              "detected": 3,
+              "pass": true,
+              "changed_px": [
+                0,
+                0,
+                2098,
+                2722,
+                2733,
+                2752
+              ],
+              "threshold_px": 60
+            },
+            {
+              "episode": 3,
+              "kind": null,
+              "truth_index": 3,
+              "detected": 3,
+              "pass": true,
+              "changed_px": [
+                0,
+                0,
+                2287,
+                1412,
+                1596,
+                1932
+              ],
+              "threshold_px": 60
+            },
+            {
+              "episode": 4,
+              "kind": null,
+              "truth_index": 3,
+              "detected": 3,
+              "pass": true,
+              "changed_px": [
+                0,
+                0,
+                2098,
+                2709,
+                2742,
+                2763
+              ],
+              "threshold_px": 60
+            },
+            {
+              "episode": 5,
+              "kind": null,
+              "truth_index": 3,
+              "detected": 3,
+              "pass": true,
+              "changed_px": [
+                0,
+                0,
+                2098,
+                2668,
+                2750,
+                2735
+              ],
+              "threshold_px": 60
+            },
+            {
+              "episode": 6,
+              "kind": null,
+              "truth_index": 3,
+              "detected": 3,
+              "pass": true,
+              "changed_px": [
+                0,
+                0,
+                2287,
+                1160,
+                1376,
+                1564
+              ],
+              "threshold_px": 60
+            },
+            {
+              "episode": 7,
+              "kind": null,
+              "truth_index": 3,
+              "detected": 3,
+              "pass": true,
+              "changed_px": [
+                0,
+                0,
+                2098,
+                2674,
+                2771,
+                2726
+              ],
+              "threshold_px": 60
+            },
+            {
+              "episode": 8,
+              "kind": null,
+              "truth_index": 3,
+              "detected": 3,
+              "pass": true,
+              "changed_px": [
+                0,
+                0,
+                2287,
+                1244,
+                1444,
+                1690
+              ],
+              "threshold_px": 60
+            },
+            {
+              "episode": 9,
+              "kind": null,
+              "truth_index": 3,
+              "detected": 3,
+              "pass": true,
+              "changed_px": [
+                0,
+                0,
+                2098,
+                2668,
+                2749,
+                2716
+              ],
+              "threshold_px": 60
+            }
+          ]
+        },
+        "pass": true,
+        "disagreement": false,
+        "name": "Tell readability"
+      },
+      "V2": {
+        "metric_pass": true,
+        "metric": {
+          "variants": [
+            {
+              "file": "frames/hud_idle.png",
+              "scale": 1.0,
+              "glyph_px": 10,
+              "contrast": 17.53,
+              "min_glyph_px": 8,
+              "legible": true
+            },
+            {
+              "file": "frames/hud_phone.png",
+              "scale": 0.5,
+              "glyph_px": 5,
+              "contrast": 9.42,
+              "min_glyph_px": 5,
+              "legible": true
+            }
+          ]
+        },
+        "pass": true,
+        "disagreement": false,
+        "name": "HUD legibility"
+      },
+      "V3": {
+        "metric_pass": true,
+        "metric": {
+          "A": {
+            "energy": [
+              4.918,
+              2.7899,
+              7.432,
+              0.002,
+              0.002,
+              0.0017
+            ],
+            "impact_energy": 7.432,
+            "held_frames": 3,
+            "declared_hitstop": 0
+          },
+          "ratio_a_over_b": null,
+          "hitstop_ok": true
+        },
+        "pass": true,
+        "disagreement": false,
+        "name": "Juice / hit-stop"
+      },
+      "V4": {
+        "metric_pass": true,
+        "metric": {
+          "floor": 3.0,
+          "worst_ratio": 3.96,
+          "detail": [
+            {
+              "episode": 0,
+              "kind": null,
+              "tell_rgb": [
+                255,
+                204,
+                64
+              ],
+              "bg_rgb": [
+                18,
+                10,
+                30
+              ],
+              "ratios": {
+                "normal": 12.84,
+                "protan": 11.82,
+                "deutan": 13.42
+              },
+              "min_ratio": 11.82
+            },
+            {
+              "episode": 1,
+              "kind": null,
+              "tell_rgb": [
+                255,
+                204,
+                64
+              ],
+              "bg_rgb": [
+                18,
+                10,
+                30
+              ],
+              "ratios": {
+                "normal": 12.84,
+                "protan": 11.82,
+                "deutan": 13.42
+              },
+              "min_ratio": 11.82
+            },
+            {
+              "episode": 2,
+              "kind": null,
+              "tell_rgb": [
+                255,
+                204,
+                64
+              ],
+              "bg_rgb": [
+                18,
+                10,
+                30
+              ],
+              "ratios": {
+                "normal": 12.84,
+                "protan": 11.82,
+                "deutan": 13.42
+              },
+              "min_ratio": 11.82
+            },
+            {
+              "episode": 3,
+              "kind": null,
+              "tell_rgb": [
+                255,
+                61,
+                107
+              ],
+              "bg_rgb": [
+                18,
+                10,
+                30
+              ],
+              "ratios": {
+                "normal": 5.64,
+                "protan": 3.96,
+                "deutan": 6.75
+              },
+              "min_ratio": 3.96
+            },
+            {
+              "episode": 4,
+              "kind": null,
+              "tell_rgb": [
+                255,
+                204,
+                64
+              ],
+              "bg_rgb": [
+                18,
+                10,
+                30
+              ],
+              "ratios": {
+                "normal": 12.84,
+                "protan": 11.82,
+                "deutan": 13.42
+              },
+              "min_ratio": 11.82
+            },
+            {
+              "episode": 5,
+              "kind": null,
+              "tell_rgb": [
+                255,
+                204,
+                64
+              ],
+              "bg_rgb": [
+                18,
+                10,
+                30
+              ],
+              "ratios": {
+                "normal": 12.84,
+                "protan": 11.82,
+                "deutan": 13.42
+              },
+              "min_ratio": 11.82
+            },
+            {
+              "episode": 6,
+              "kind": null,
+              "tell_rgb": [
+                255,
+                61,
+                107
+              ],
+              "bg_rgb": [
+                18,
+                10,
+                30
+              ],
+              "ratios": {
+                "normal": 5.64,
+                "protan": 3.96,
+                "deutan": 6.75
+              },
+              "min_ratio": 3.96
+            },
+            {
+              "episode": 7,
+              "kind": null,
+              "tell_rgb": [
+                255,
+                204,
+                64
+              ],
+              "bg_rgb": [
+                18,
+                10,
+                30
+              ],
+              "ratios": {
+                "normal": 12.84,
+                "protan": 11.82,
+                "deutan": 13.42
+              },
+              "min_ratio": 11.82
+            },
+            {
+              "episode": 8,
+              "kind": null,
+              "tell_rgb": [
+                255,
+                61,
+                107
+              ],
+              "bg_rgb": [
+                18,
+                10,
+                30
+              ],
+              "ratios": {
+                "normal": 5.64,
+                "protan": 3.96,
+                "deutan": 6.75
+              },
+              "min_ratio": 3.96
+            },
+            {
+              "episode": 9,
+              "kind": null,
+              "tell_rgb": [
+                255,
+                204,
+                64
+              ],
+              "bg_rgb": [
+                18,
+                10,
+                30
+              ],
+              "ratios": {
+                "normal": 12.84,
+                "protan": 11.82,
+                "deutan": 13.42
+              },
+              "min_ratio": 11.82
+            }
+          ]
+        },
+        "script_only": true,
+        "pass": true,
+        "disagreement": false,
+        "name": "Colour and contrast (CVD)"
+      },
+      "V5": {
+        "metric_pass": true,
+        "metric": {
+          "cap": 3,
+          "max_distractors": 1,
+          "detail": [
+            {
+              "episode": 0,
+              "file": "frames/tell_e00_4.png",
+              "distractors": 1
+            },
+            {
+              "episode": 1,
+              "file": "frames/tell_e01_4.png",
+              "distractors": 1
+            },
+            {
+              "episode": 2,
+              "file": "frames/tell_e02_4.png",
+              "distractors": 1
+            },
+            {
+              "episode": 3,
+              "file": "frames/tell_e03_4.png",
+              "distractors": 1
+            },
+            {
+              "episode": 4,
+              "file": "frames/tell_e04_4.png",
+              "distractors": 1
+            },
+            {
+              "episode": 5,
+              "file": "frames/tell_e05_4.png",
+              "distractors": 1
+            },
+            {
+              "episode": 6,
+              "file": "frames/tell_e06_4.png",
+              "distractors": 1
+            },
+            {
+              "episode": 7,
+              "file": "frames/tell_e07_4.png",
+              "distractors": 1
+            },
+            {
+              "episode": 8,
+              "file": "frames/tell_e08_4.png",
+              "distractors": 1
+            },
+            {
+              "episode": 9,
+              "file": "frames/tell_e09_4.png",
+              "distractors": 1
+            }
+          ]
+        },
+        "pass": true,
+        "disagreement": false,
+        "name": "Clutter"
+      }
+    },
+    "passed": 5,
+    "of": 5,
+    "gate_pass": true,
+    "runs": 3,
+    "policy": "both",
+    "vision": {
+      "backend": "offline"
+    },
+    "frames": "examples/vertical-slice/arcade-lab-godot-window-0.19"
+  },
+  "frames_dir": ".",
+  "gates": {
+    "P0": {
+      "status": "pass",
+      "contract": {
+        "lint": {
+          "errors": [],
+          "warnings": []
+        },
+        "determinism": {
+          "in_process_identical": true,
+          "hashes": [
+            "a169e268faa1ad9a",
+            "a169e268faa1ad9a"
+          ],
+          "fresh_processes": {
+            "n": 3,
+            "hashes": [
+              "6212f84b6896127a",
+              "6212f84b6896127a",
+              "6212f84b6896127a"
+            ],
+            "identical": true,
+            "errors": []
+          }
+        }
+      }
+    },
+    "P1": {
+      "status": "pass"
+    },
+    "P2": {
+      "status": "pass"
+    },
+    "P3": {
+      "status": "pass",
+      "rubric_gate_pass": true
+    },
+    "P4": {
+      "status": "pending",
+      "path": "human.md (in the report dir)"
+    },
+    "P5": {
+      "status": "candidate (blocked on P4 human check)",
+      "mechanic": "parry_pulse",
+      "entries": [
+        {
+          "key": "parry_window_s",
+          "value": 0.19,
+          "default": 0.22,
+          "cabinet_id": "parry_pulse",
+          "run_id": "arcade-lab-godot-s7-window019",
+          "seed_set": {
+            "seed": 7,
+            "episodes": 500,
+            "rule": "derive_seed(seed, 'episode', i) for i < episodes"
+          },
+          "bot": "HUMAN-ISH",
+          "confidence": "high",
+          "why": "HUMAN-ISH 67% at this run's tuning is inside the band; keep it",
+          "sweep": "parry_window_s"
+        },
+        {
+          "key": "tell_min_s",
+          "value": 0.467,
+          "default": 0.467,
+          "cabinet_id": "parry_pulse",
+          "run_id": "arcade-lab-godot-s7-window019",
+          "seed_set": {
+            "seed": 7,
+            "episodes": 500,
+            "rule": "derive_seed(seed, 'episode', i) for i < episodes"
+          },
+          "bot": "HUMAN-ISH",
+          "confidence": "high",
+          "why": "HUMAN-ISH 67% at this run's tuning is inside the band; keep it",
+          "sweep": "tell_s"
+        },
+        {
+          "key": "tell_max_s",
+          "value": 0.6,
+          "default": 0.6,
+          "cabinet_id": "parry_pulse",
+          "run_id": "arcade-lab-godot-s7-window019",
+          "seed_set": {
+            "seed": 7,
+            "episodes": 500,
+            "rule": "derive_seed(seed, 'episode', i) for i < episodes"
+          },
+          "bot": "HUMAN-ISH",
+          "confidence": "high",
+          "why": "HUMAN-ISH 67% at this run's tuning is inside the band; keep it",
+          "sweep": "tell_s"
+        },
+        {
+          "key": "input_buffer_s",
+          "value": 0.15,
+          "default": 0.15,
+          "cabinet_id": "parry_pulse",
+          "run_id": "arcade-lab-godot-s7-window019",
+          "seed_set": {
+            "seed": 7,
+            "episodes": 500,
+            "rule": "derive_seed(seed, 'episode', i) for i < episodes"
+          },
+          "bot": "HUMAN-ISH",
+          "confidence": "high",
+          "why": "win-rate neutral for HUMAN-ISH over the sweep; keep today's value (tune it for feel)",
+          "sweep": "input_buffer_s"
+        },
+        {
+          "key": "dodge_cooldown_s",
+          "value": 0.6,
+          "default": 0.6,
+          "cabinet_id": "parry_pulse",
+          "run_id": "arcade-lab-godot-s7-window019",
+          "seed_set": {
+            "seed": 7,
+            "episodes": 500,
+            "rule": "derive_seed(seed, 'episode', i) for i < episodes"
+          },
+          "bot": "HUMAN-ISH",
+          "confidence": "high",
+          "why": "win-rate neutral for HUMAN-ISH over the sweep; keep today's value (tune it for feel)",
+          "sweep": "dodge_cooldown_s"
+        },
+        {
+          "key": "hold_heavy_s",
+          "value": 0.4,
+          "default": 0.4,
+          "cabinet_id": "parry_pulse",
+          "run_id": "arcade-lab-godot-s7-window019",
+          "seed_set": {
+            "seed": 7,
+            "episodes": 500,
+            "rule": "derive_seed(seed, 'episode', i) for i < episodes"
+          },
+          "bot": "HUMAN-ISH",
+          "confidence": "high",
+          "why": "HUMAN-ISH 67% at this run's tuning is inside the band; keep it",
+          "sweep": "hold_heavy_s"
+        }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "id": "P2-flat-dodge_cooldown_s",
+      "gate": "P2",
+      "severity": "info",
+      "title": "dodge_cooldown_s barely matters to HUMAN-ISH over 0.3..0.9",
+      "detail": "Win rate spans only 0.0 points (62%..62%) across the sweep.",
+      "suggestion": "Either the mechanic is not exercised by this tier, or the number is safe to tune for feel.",
+      "evidence": {
+        "sweep": "dodge_cooldown_s",
+        "values": [
+          0.6167,
+          0.6167,
+          0.6167,
+          0.6167,
+          0.6167,
+          0.6167,
+          0.6167
+        ]
+      }
+    },
+    {
+      "id": "P2-flat-input_buffer_s",
+      "gate": "P2",
+      "severity": "info",
+      "title": "input_buffer_s barely matters to HUMAN-ISH over 0.0..0.3",
+      "detail": "Win rate spans only 0.0 points (62%..62%) across the sweep.",
+      "suggestion": "Either the mechanic is not exercised by this tier, or the number is safe to tune for feel.",
+      "evidence": {
+        "sweep": "input_buffer_s",
+        "values": [
+          0.6167,
+          0.6167,
+          0.6167,
+          0.6167,
+          0.6167,
+          0.6167,
+          0.6167
+        ]
+      }
+    },
+    {
+      "id": "P3-V4-margin",
+      "gate": "P3",
+      "severity": "info",
+      "title": "Tell contrast passes with a thin margin (3.96:1 vs floor 3.0:1)",
+      "detail": "Worst case is under protan/deutan simulation.",
+      "suggestion": "Brighten the tell colour or darken what is behind it.",
+      "evidence": {}
+    },
+    {
+      "id": "P4-pending",
+      "gate": "P4",
+      "severity": "info",
+      "title": "Human check pending",
+      "detail": "Issac (or a named reviewer) plays 5 minutes and records Fun yes/no in human.md.",
+      "suggestion": "Write 'Fun: yes' or 'Fun: no' plus a note to reports/<cabinet>/<run_id>/human.md.",
+      "evidence": {}
+    },
+    {
+      "id": "P5-pack",
+      "gate": "P5",
+      "severity": "info",
+      "title": "Port pack candidate (blocked on P4 human check): tuning/parry_pulse.json (6 keys)",
+      "detail": "Gamer Grok applies it only via data/tuning/<mechanic>.json + TuningDB, then re-runs the regression suite.",
+      "suggestion": "",
+      "evidence": {}
+    }
+  ],
+  "exit_code": 0,
+  "strict": false,
+  "reproduce": "arcade-test run --bridge-port 18900 --bridge-launch '/workspace/gamedev/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --headless --path /workspace/arcade-harness-work/arcade_lab_snapshot -- --arcade-bridge --port {port}' --capture-bridge-port 18950 --capture-bridge-launch 'xvfb-run -a -s '\"'\"'-screen 0 1280x720x24'\"'\"' /workspace/gamedev/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --rendering-driver opengl3 --path /workspace/arcade-harness-work/arcade_lab_snapshot -- --arcade-bridge --port {port}' --sim-timeout 60 --cabinet-dir /workspace/arcade-harness-work/arcade_lab_snapshot/cabinets/parry_pulse --episodes 500 --sweep-episodes 60 --jobs 4 --tuning parry_window_s=0.19 --run-id arcade-lab-godot-s7-window019 --force --out examples/vertical-slice/arcade-lab-godot-window-0.19",
+  "artifacts": {
+    "json": "report.json",
+    "md": "report.md",
+    "separation_png": "separation.png",
+    "sweeps_png": "sweeps.png",
+    "tuning": "tuning/parry_pulse.json"
+  }
+}

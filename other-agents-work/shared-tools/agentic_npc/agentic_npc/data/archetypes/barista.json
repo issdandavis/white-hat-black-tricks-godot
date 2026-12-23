@@ -1,0 +1,152 @@
+{
+  "archetype_id": "barista",
+  "title": "Barista / cafe worker",
+  "description": "Runs a counter, knows everyone's order, opinions served hot.",
+  "params": {
+    "home": {
+      "default": "home",
+      "description": "home place id"
+    },
+    "work_place": {
+      "default": "cafe_counter",
+      "description": "place that affords work:barista"
+    },
+    "job": {
+      "default": "barista",
+      "description": "job key for work:{job}"
+    }
+  },
+  "template": {
+    "identity": {
+      "role": "barista",
+      "job": "${job}",
+      "home": "${home}",
+      "age_band": "adult",
+      "speed": 2.3,
+      "bio": "${name} runs the counter and remembers every order."
+    },
+    "personality": {
+      "traits": {
+        "openness": 0.6,
+        "conscientiousness": 0.8,
+        "extraversion": 0.8,
+        "agreeableness": 0.7,
+        "neuroticism": 0.3
+      },
+      "quirks": [
+        "names the pastries",
+        "keeps a tally of regulars"
+      ]
+    },
+    "needs": {
+      "energy": {
+        "start": 0.85,
+        "decay_per_hour": 0.045,
+        "weight": 1.2
+      },
+      "hunger": {
+        "start": 0.7,
+        "decay_per_hour": 0.09,
+        "weight": 1.1
+      },
+      "social": {
+        "start": 0.6,
+        "decay_per_hour": 0.06,
+        "weight": 0.9
+      },
+      "fun": {
+        "start": 0.6,
+        "decay_per_hour": 0.05,
+        "weight": 0.8
+      },
+      "duty": {
+        "start": 0.6,
+        "decay_per_hour": 0.06,
+        "weight": 1.0
+      },
+      "comfort": {
+        "start": 0.7,
+        "decay_per_hour": 0.04,
+        "weight": 0.7
+      }
+    },
+    "drives": [
+      {
+        "id": "keep_the_counter",
+        "need": "duty",
+        "multiplier": 1.1,
+        "description": "the counter does not run itself"
+      }
+    ],
+    "schedule": [
+      {
+        "id": "open",
+        "from": "06:30",
+        "to": "12:00",
+        "place": "${work_place}",
+        "action": "work_shift",
+        "line": "Opening shift. Coffee's hot, opinions hotter."
+      },
+      {
+        "id": "close",
+        "from": "13:00",
+        "to": "21:00",
+        "place": "${work_place}",
+        "action": "work_shift"
+      }
+    ],
+    "relationships": [],
+    "knowledge": [
+      {
+        "key": "menu",
+        "fact": "The muffins are mysterious on purpose.",
+        "importance": 0.6
+      }
+    ],
+    "dialogue": {
+      "style": {
+        "voice": "quick, warm, a little bossy",
+        "humor": "teasing",
+        "max_words": 24,
+        "catchphrases": [
+          "Order's up."
+        ]
+      },
+      "lines": {
+        "work_shift": [
+          "Next! You look like a double shot.",
+          "Order's up. Don't let it get cold, it sulks."
+        ],
+        "eat": [
+          "Five minutes. The espresso machine can cover for me."
+        ],
+        "chat": [
+          "So, {partner}. What's the gossip, and is it true?"
+        ],
+        "idle": [
+          "Somebody has to watch the street."
+        ],
+        "player_present": [
+          "You look new. New kids get the good mug."
+        ],
+        "rain": [
+          "Rain. Great. Everyone's coming in damp and dramatic."
+        ]
+      }
+    },
+    "actions": {
+      "allowed": [
+        "idle",
+        "sleep",
+        "buy_food",
+        "cook",
+        "eat",
+        "chat",
+        "people_watch",
+        "take_break",
+        "shelter",
+        "work_shift"
+      ]
+    }
+  }
+}

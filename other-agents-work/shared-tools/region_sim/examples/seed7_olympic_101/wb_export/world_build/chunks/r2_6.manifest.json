@@ -1,0 +1,96 @@
+{
+  "schema": "world_build/chunk_manifest/1",
+  "region": "r2_6",
+  "bounds": [
+    -1536.0,
+    512.0,
+    -1024.0,
+    1024.0
+  ],
+  "ops_hash": "28423b6fca3cceb5bbfc016f03192c892db35bb3bbf8f605aefc3c8f66c4a893",
+  "head_seq": 64,
+  "counts": {
+    "entities": 19,
+    "zones": 33,
+    "paths": 12,
+    "npcs": 0,
+    "npc_total": 0,
+    "multimeshes": 1,
+    "instanced": 11
+  },
+  "multimeshes": [
+    {
+      "node": "mm_builtin_shop",
+      "asset": "builtin:shop",
+      "count": 8,
+      "entity_ids": [
+        "e-r2_6-48",
+        "e-r2_6-49",
+        "e-r2_6-50",
+        "e-r2_6-51",
+        "e-r2_6-52",
+        "e-r2_6-57",
+        "e-r2_6-58",
+        "e-r2_6-59"
+      ],
+      "class": "shop",
+      "visibility_range": [
+        0.0,
+        400.0,
+        40.0
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "path": "builtin:house",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    },
+    {
+      "path": "builtin:shop",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    },
+    {
+      "path": "builtin:building",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    },
+    {
+      "path": "builtin:tree",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    }
+  ],
+  "scene": "res://world_build/chunks/r2_6.tscn",
+  "terrain": {
+    "heightmap": "/workspace/shared-tools/region_sim/examples/seed7_olympic_101/wb_world/terrain/region.r16",
+    "grid": [
+      160,
+      160
+    ],
+    "snapped": {
+      "entities": 19,
+      "npcs": 0,
+      "path_points": 106
+    },
+    "entity_y_range": [
+      15.070329599038331,
+      31.78949324724904
+    ],
+    "npc_y_range": null
+  }
+}

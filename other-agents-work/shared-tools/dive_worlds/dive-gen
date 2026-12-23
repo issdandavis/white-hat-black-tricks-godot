@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# dive-gen launcher: seeded Dive worlds (see README.md). Exit codes: 0 ok, 1 fail, 2 bad input, 3 environment.
+HERE="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
+PYTHONPATH="$HERE${PYTHONPATH:+:$PYTHONPATH}" exec python3 -m dive_worlds "$@"

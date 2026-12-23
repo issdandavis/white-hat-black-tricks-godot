@@ -1,0 +1,394 @@
+{
+ "built_from": {
+  "road_km": 3767.0,
+  "route_km": 257.4,
+  "side_roads_open": 493,
+  "tool": "region-sim corridor build-profile",
+  "ways": 9160
+ },
+ "highway": {
+  "bridges_per_100km": 15.2,
+  "gap_m": {
+   "approach": {
+    "p10": 27.0,
+    "p25": 67.0,
+    "p50": 191.0,
+    "p75": 398.0,
+    "p90": 848.0
+   },
+   "open": {
+    "p10": 45.0,
+    "p25": 124.0,
+    "p50": 323.0,
+    "p75": 671.0,
+    "p90": 1124.0
+   }
+  },
+  "gap_max_m": 1823.0,
+  "gas_stop": {
+   "gap_km": {
+    "p10": 0.405,
+    "p25": 1.444,
+    "p50": 3.308,
+    "p75": 29.56,
+    "p90": 44.019
+   },
+   "per_100km": 6.2
+  },
+  "hamlet": {
+   "cells": [
+    5,
+    9
+   ],
+   "per_100km": 3.9
+  },
+  "kind_mix": {
+   "approach": {
+    "connector": 0.052,
+    "driveway": 0.196,
+    "farm_lane": 0.186,
+    "logging_spur": 0.144,
+    "resort_lane": 0.082,
+    "subdivision": 0.33,
+    "trailhead_road": 0.01
+   },
+   "open": {
+    "connector": 0.038,
+    "driveway": 0.258,
+    "farm_lane": 0.212,
+    "logging_spur": 0.28,
+    "resort_lane": 0.028,
+    "subdivision": 0.179,
+    "trailhead_road": 0.005
+   }
+  },
+  "kinds": {
+   "connector": {
+    "dead_end_share": 0.35,
+    "fork_share": 0.85,
+    "length_m": {
+     "p10": 8059.027,
+     "p25": 10334.011,
+     "p50": 17737.566,
+     "p75": 29011.446,
+     "p90": 46243.439
+    },
+    "loop_share": 0.6,
+    "n_measured": 20,
+    "reach_m": {
+     "p10": 3945.051,
+     "p25": 4332.389,
+     "p50": 4525.654,
+     "p75": 4651.267,
+     "p90": 4788.713
+    },
+    "side_left_share": 0.45
+   },
+   "driveway": {
+    "dead_end_share": 0.694,
+    "fork_share": 0.05,
+    "length_m": {
+     "p10": 60.718,
+     "p25": 88.368,
+     "p50": 125.477,
+     "p75": 183.849,
+     "p90": 345.05
+    },
+    "loop_share": 0.289,
+    "n_measured": 121,
+    "reach_m": {
+     "p10": 54.709,
+     "p25": 71.142,
+     "p50": 101.718,
+     "p75": 167.145,
+     "p90": 206.928
+    },
+    "side_left_share": 0.479
+   },
+   "farm_lane": {
+    "dead_end_share": 0.706,
+    "fork_share": 0.245,
+    "length_m": {
+     "p10": 241.523,
+     "p25": 279.067,
+     "p50": 441.112,
+     "p75": 652.228,
+     "p90": 1151.042
+    },
+    "loop_share": 0.235,
+    "n_measured": 102,
+    "reach_m": {
+     "p10": 169.182,
+     "p25": 230.318,
+     "p50": 327.473,
+     "p75": 501.562,
+     "p90": 783.113
+    },
+    "side_left_share": 0.52
+   },
+   "logging_spur": {
+    "dead_end_share": 0.648,
+    "fork_share": 0.736,
+    "length_m": {
+     "p10": 631.613,
+     "p25": 1718.032,
+     "p50": 5031.264,
+     "p75": 15061.795,
+     "p90": 28038.965
+    },
+    "loop_share": 0.336,
+    "n_measured": 125,
+    "reach_m": {
+     "p10": 452.814,
+     "p25": 882.746,
+     "p50": 2043.413,
+     "p75": 4050.623,
+     "p90": 4430.066
+    },
+    "side_left_share": 0.584
+   },
+   "resort_lane": {
+    "dead_end_share": 0.737,
+    "fork_share": 0.211,
+    "length_m": {
+     "p10": 176.398,
+     "p25": 321.98,
+     "p50": 535.076,
+     "p75": 721.157,
+     "p90": 966.168
+    },
+    "loop_share": 0.0,
+    "n_measured": 19,
+    "reach_m": {
+     "p10": 138.187,
+     "p25": 179.368,
+     "p50": 262.017,
+     "p75": 455.195,
+     "p90": 647.638
+    },
+    "side_left_share": 0.421
+   },
+   "subdivision": {
+    "dead_end_share": 0.398,
+    "fork_share": 0.922,
+    "length_m": {
+     "p10": 1234.023,
+     "p25": 1664.602,
+     "p50": 6022.7,
+     "p75": 11350.734,
+     "p90": 65455.942
+    },
+    "loop_share": 0.602,
+    "n_measured": 103,
+    "reach_m": {
+     "p10": 519.911,
+     "p25": 826.874,
+     "p50": 2235.984,
+     "p75": 4019.284,
+     "p90": 4293.728
+    },
+    "side_left_share": 0.495
+   },
+   "trailhead_road": {
+    "dead_end_share": 0.667,
+    "fork_share": 0.333,
+    "length_m": {
+     "p10": 3493.849,
+     "p25": 4465.366,
+     "p50": 6084.562,
+     "p75": 6279.394,
+     "p90": 6396.293
+    },
+    "loop_share": 0.333,
+    "n_measured": 3,
+    "reach_m": {
+     "p10": 957.309,
+     "p25": 1617.419,
+     "p50": 2717.602,
+     "p75": 2909.009,
+     "p90": 3023.853
+    },
+    "side_left_share": 0.333
+   }
+  },
+  "macro_compress": 8.0,
+  "macro_compress_note": "gas stops and hamlets use real spacing divided by this (a 3 km map link stands for ~24 km of real highway); junction-level spacing (side roads) is real scale",
+  "river_crossings_per_100km": 0.0,
+  "side_roads_per_10km_open": 20.6,
+  "trailheads_per_100km": 7.8
+ },
+ "id": "olympic_101",
+ "license": "Statistics derived from OpenStreetMap data, (c) OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright). The profile holds numbers only, no OSM geometry.",
+ "name": "US 101, Port Angeles to Hoquiam (Olympic Peninsula, WA)",
+ "schema": "region-sim-corridor/1",
+ "settlement_kind_map": {
+  "big_city": "grid_city",
+  "college_town": "river_mill_town",
+  "crossroads": "highway_strip",
+  "fishing_hamlet": "lake_hamlet",
+  "logging_town": "crossing_hamlet",
+  "river_highway_town": "highway_strip"
+ },
+ "targets": {
+  "dead_end_share_all": 0.619,
+  "gap_m_open": {
+   "p25": 124.0,
+   "p50": 323.0,
+   "p75": 671.0
+  },
+  "kind_share_open": {
+   "connector": 0.038,
+   "driveway": 0.258,
+   "farm_lane": 0.212,
+   "logging_spur": 0.28,
+   "resort_lane": 0.028,
+   "subdivision": 0.179,
+   "trailhead_road": 0.005
+  },
+  "nothing_share_ge_3km": 0.146
+ },
+ "town_presets": {
+  "crossing_hamlet": {
+   "block_m": 91.511,
+   "block_m_p25_p75": [
+    50.896,
+    158.551
+   ],
+   "class_share": null,
+   "dead_end_share": 0.431,
+   "driveway_share": 0.069,
+   "grid_alignment": 0.417,
+   "grid_vs_highway_deg": 14.5,
+   "highway_junction_spacing_km_p50": 0.112,
+   "highway_junctions_per_km": 3.164,
+   "junctions_per_km2": 15.6,
+   "loop_ratio": 0.081,
+   "measured_on": [
+    "Sappho",
+    "Beaver",
+    "Queets",
+    "Humptulips",
+    "Kalaloch"
+   ],
+   "road_km_per_km2": 3.684,
+   "t_junction_share": 0.929,
+   "x_junction_share": 0.071
+  },
+  "grid_city": {
+   "block_m": 56.677,
+   "block_m_p25_p75": [
+    38.541,
+    123.307
+   ],
+   "class_share": {
+    "driveway": 0.015,
+    "link": 0.001,
+    "residential": 0.474,
+    "secondary": 0.031,
+    "service": 0.379,
+    "tertiary": 0.054,
+    "track": 0.005,
+    "trunk": 0.0,
+    "unclassified": 0.0,
+    "us101": 0.04
+   },
+   "dead_end_share": 0.248,
+   "driveway_share": 0.015,
+   "grid_alignment": 0.641,
+   "grid_vs_highway_deg": 4.2,
+   "highway_junction_spacing_km_p50": 0.043,
+   "highway_junctions_per_km": 21.8,
+   "junctions_per_km2": 63.4,
+   "loop_ratio": 0.286,
+   "measured_on": [
+    "Port Angeles"
+   ],
+   "road_km_per_km2": 9.77,
+   "t_junction_share": 0.59,
+   "x_junction_share": 0.41
+  },
+  "highway_strip": {
+   "block_m": 144.394,
+   "block_m_p25_p75": [
+    61.044,
+    232.773
+   ],
+   "class_share": null,
+   "dead_end_share": 0.409,
+   "driveway_share": 0.039,
+   "grid_alignment": 0.462,
+   "grid_vs_highway_deg": 1.5,
+   "highway_junction_spacing_km_p50": 0.058,
+   "highway_junctions_per_km": 11.67,
+   "junctions_per_km2": 18.55,
+   "loop_ratio": 0.088,
+   "measured_on": [
+    "Forks",
+    "Joyce"
+   ],
+   "road_km_per_km2": 4.505,
+   "t_junction_share": 0.911,
+   "x_junction_share": 0.089
+  },
+  "lake_hamlet": {
+   "block_m": 60.96,
+   "block_m_p25_p75": [
+    22.853,
+    169.642
+   ],
+   "class_share": {
+    "driveway": 0.103,
+    "residential": 0.249,
+    "service": 0.155,
+    "tertiary": 0.051,
+    "track": 0.172,
+    "us101": 0.27
+   },
+   "dead_end_share": 0.408,
+   "driveway_share": 0.103,
+   "grid_alignment": 0.309,
+   "grid_vs_highway_deg": 17.3,
+   "highway_junction_spacing_km_p50": 0.14,
+   "highway_junctions_per_km": 4.44,
+   "junctions_per_km2": 11.4,
+   "loop_ratio": 0.0,
+   "measured_on": [
+    "Amanda Park"
+   ],
+   "road_km_per_km2": 2.63,
+   "t_junction_share": 0.966,
+   "x_junction_share": 0.034
+  },
+  "river_mill_town": {
+   "block_m": 53.888,
+   "block_m_p25_p75": [
+    41.113,
+    112.147
+   ],
+   "class_share": {
+    "driveway": 0.038,
+    "residential": 0.445,
+    "secondary": 0.033,
+    "service": 0.305,
+    "tertiary": 0.05,
+    "track": 0.038,
+    "unclassified": 0.032,
+    "us101": 0.059
+   },
+   "dead_end_share": 0.194,
+   "driveway_share": 0.038,
+   "grid_alignment": 0.35,
+   "grid_vs_highway_deg": 25.2,
+   "highway_junction_spacing_km_p50": 0.035,
+   "highway_junctions_per_km": 27.27,
+   "junctions_per_km2": 53.0,
+   "loop_ratio": 0.26,
+   "measured_on": [
+    "Hoquiam"
+   ],
+   "road_km_per_km2": 7.84,
+   "t_junction_share": 0.699,
+   "x_junction_share": 0.301
+  }
+ }
+}

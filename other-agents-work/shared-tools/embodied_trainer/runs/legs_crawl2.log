@@ -1,0 +1,33 @@
+gen    1  centre R 0.107  pop -1.861/2.078  progress -0.20m  metric 1.00  6s
+gen    5  centre R 0.878  pop -1.302/2.227  progress -0.14m  metric 1.00  30s
+gen   10  centre R 1.882  pop 0.197/1.911  progress 0.46m  metric 0.19  60s
+gen   15  centre R 1.407  pop 0.347/2.406  progress 0.48m  metric 0.34  90s
+gen   20  centre R 1.635  pop 1.127/2.333  progress 0.49m  metric 0.16  121s
+gen   25  centre R 1.849  pop 0.971/2.451  progress 0.64m  metric 0.13  152s
+gen   30  centre R 2.189  pop 1.614/2.974  progress 0.88m  metric 0.11  182s
+gen   35  centre R 2.883  pop 1.674/3.625  progress 0.90m  metric 0.11  213s
+gen   40  centre R 3.508  pop 1.830/4.371  progress 1.16m  metric 0.11  244s
+gen   45  centre R 3.434  pop 2.613/4.341  progress 1.23m  metric 0.13  275s
+Traceback (most recent call last):
+  File "/workspace/shared-tools/embodied_trainer/train.py", line 246, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/workspace/shared-tools/embodied_trainer/train.py", line 203, in main
+    R, st, samples = rollout(env, policy, thetas, stage, seeds, norm, seconds=o.seconds, push_ns=o.push_ns,
+                     ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                             push_every=o.push_every)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/shared-tools/embodied_trainer/train.py", line 61, in rollout
+    obs, ex = env.step(a)
+              ~~~~~~~~^^^
+  File "/workspace/shared-tools/embodied_trainer/protocol.py", line 244, in step
+    return self._unpack(self.call(msg))
+                        ~~~~~~~~~^^^^^
+  File "/workspace/shared-tools/embodied_trainer/protocol.py", line 214, in call
+    r = read_frame(self.sock)
+  File "/workspace/shared-tools/embodied_trainer/protocol.py", line 65, in read_frame
+    (n,) = struct.unpack("<I", recv_exact(sock, 4))
+                               ~~~~~~~~~~^^^^^^^^^
+  File "/workspace/shared-tools/embodied_trainer/protocol.py", line 59, in recv_exact
+    raise ProtocolError("connection closed by Godot")
+protocol.ProtocolError: connection closed by Godot

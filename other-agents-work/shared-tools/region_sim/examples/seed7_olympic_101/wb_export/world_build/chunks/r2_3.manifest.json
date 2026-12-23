@@ -1,0 +1,91 @@
+{
+  "schema": "world_build/chunk_manifest/1",
+  "region": "r2_3",
+  "bounds": [
+    -1536.0,
+    -1024.0,
+    -1024.0,
+    -512.0
+  ],
+  "ops_hash": "710e6534cc0a565cba55cf0802db3d31bca07da6339faa9a1723d0f765d1c191",
+  "head_seq": 47,
+  "counts": {
+    "entities": 20,
+    "zones": 21,
+    "paths": 6,
+    "npcs": 0,
+    "npc_total": 0,
+    "multimeshes": 1,
+    "instanced": 1
+  },
+  "multimeshes": [
+    {
+      "node": "mm_builtin_tree",
+      "asset": "builtin:tree",
+      "count": 19,
+      "entity_ids": [
+        "e-r2_3-29",
+        "e-r2_3-30",
+        "e-r2_3-31",
+        "e-r2_3-32",
+        "e-r2_3-33",
+        "e-r2_3-34",
+        "e-r2_3-35",
+        "e-r2_3-36",
+        "e-r2_3-37",
+        "e-r2_3-38",
+        "e-r2_3-39",
+        "e-r2_3-40",
+        "e-r2_3-41",
+        "e-r2_3-42",
+        "e-r2_3-43",
+        "e-r2_3-44",
+        "e-r2_3-45",
+        "e-r2_3-46",
+        "e-r2_3-47"
+      ],
+      "class": "tree",
+      "visibility_range": [
+        0.0,
+        220.0,
+        30.0
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "path": "builtin:shop",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    },
+    {
+      "path": "builtin:tree",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    }
+  ],
+  "scene": "res://world_build/chunks/r2_3.tscn",
+  "terrain": {
+    "heightmap": "/workspace/shared-tools/region_sim/examples/seed7_olympic_101/wb_world/terrain/region.r16",
+    "grid": [
+      160,
+      160
+    ],
+    "snapped": {
+      "entities": 20,
+      "npcs": 0,
+      "path_points": 63
+    },
+    "entity_y_range": [
+      96.32049797148882,
+      189.35379918546846
+    ],
+    "npc_y_range": null
+  }
+}

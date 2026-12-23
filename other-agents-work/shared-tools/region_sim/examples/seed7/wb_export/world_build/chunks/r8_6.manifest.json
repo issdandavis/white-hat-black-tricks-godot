@@ -1,0 +1,160 @@
+{
+  "schema": "world_build/chunk_manifest/1",
+  "region": "r8_6",
+  "bounds": [
+    1536.0,
+    512.0,
+    2048.0,
+    1024.0
+  ],
+  "ops_hash": "b7140c03c0748075255aa5c48e4b02fccf78b85d429d2b06e0326f1d887a2816",
+  "head_seq": 140,
+  "counts": {
+    "entities": 72,
+    "zones": 55,
+    "paths": 13,
+    "npcs": 0,
+    "npc_total": 0,
+    "multimeshes": 2,
+    "instanced": 5
+  },
+  "multimeshes": [
+    {
+      "node": "mm_builtin_building",
+      "asset": "builtin:building",
+      "count": 58,
+      "entity_ids": [
+        "e-r8_6-69",
+        "e-r8_6-70",
+        "e-r8_6-71",
+        "e-r8_6-72",
+        "e-r8_6-73",
+        "e-r8_6-74",
+        "e-r8_6-75",
+        "e-r8_6-76",
+        "e-r8_6-77",
+        "e-r8_6-78",
+        "e-r8_6-79",
+        "e-r8_6-80",
+        "e-r8_6-82",
+        "e-r8_6-83",
+        "e-r8_6-84",
+        "e-r8_6-85",
+        "e-r8_6-86",
+        "e-r8_6-88",
+        "e-r8_6-89",
+        "e-r8_6-90",
+        "e-r8_6-93",
+        "e-r8_6-94",
+        "e-r8_6-96",
+        "e-r8_6-97",
+        "e-r8_6-98",
+        "e-r8_6-99",
+        "e-r8_6-100",
+        "e-r8_6-101",
+        "e-r8_6-102",
+        "e-r8_6-103",
+        "e-r8_6-104",
+        "e-r8_6-105",
+        "e-r8_6-106",
+        "e-r8_6-107",
+        "e-r8_6-108",
+        "e-r8_6-109",
+        "e-r8_6-110",
+        "e-r8_6-111",
+        "e-r8_6-112",
+        "e-r8_6-113",
+        "e-r8_6-114",
+        "e-r8_6-115",
+        "e-r8_6-116",
+        "e-r8_6-117",
+        "e-r8_6-118",
+        "e-r8_6-119",
+        "e-r8_6-120",
+        "e-r8_6-121",
+        "e-r8_6-122",
+        "e-r8_6-123",
+        "e-r8_6-124",
+        "e-r8_6-125",
+        "e-r8_6-126",
+        "e-r8_6-127",
+        "e-r8_6-128",
+        "e-r8_6-129",
+        "e-r8_6-130",
+        "e-r8_6-131"
+      ],
+      "class": "building",
+      "visibility_range": [
+        0.0,
+        400.0,
+        40.0
+      ]
+    },
+    {
+      "node": "mm_builtin_tree",
+      "asset": "builtin:tree",
+      "count": 9,
+      "entity_ids": [
+        "e-r8_6-132",
+        "e-r8_6-133",
+        "e-r8_6-134",
+        "e-r8_6-135",
+        "e-r8_6-136",
+        "e-r8_6-137",
+        "e-r8_6-138",
+        "e-r8_6-139",
+        "e-r8_6-140"
+      ],
+      "class": "tree",
+      "visibility_range": [
+        0.0,
+        220.0,
+        30.0
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "path": "builtin:building",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    },
+    {
+      "path": "builtin:shop",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    },
+    {
+      "path": "builtin:tree",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    }
+  ],
+  "scene": "res://world_build/chunks/r8_6.tscn",
+  "terrain": {
+    "heightmap": "/workspace/shared-tools/region_sim/examples/seed7/wb_world/terrain/region.r16",
+    "grid": [
+      160,
+      160
+    ],
+    "snapped": {
+      "entities": 72,
+      "npcs": 0,
+      "path_points": 77
+    },
+    "entity_y_range": [
+      13.14484603209111,
+      26.41983484928356
+    ],
+    "npc_y_range": null
+  }
+}

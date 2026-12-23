@@ -1,0 +1,92 @@
+{
+  "schema": "world_build/chunk_manifest/1",
+  "region": "r4_5",
+  "bounds": [
+    -512.0,
+    0.0,
+    0.0,
+    512.0
+  ],
+  "ops_hash": "d72f516587a27e24af75a992c59f79e24fdccdd54d1dc7a13a63449dbd039f91",
+  "head_seq": 49,
+  "counts": {
+    "entities": 28,
+    "zones": 18,
+    "paths": 3,
+    "npcs": 0,
+    "npc_total": 0,
+    "multimeshes": 1,
+    "instanced": 0
+  },
+  "multimeshes": [
+    {
+      "node": "mm_builtin_tree",
+      "asset": "builtin:tree",
+      "count": 28,
+      "entity_ids": [
+        "e-r4_5-22",
+        "e-r4_5-23",
+        "e-r4_5-24",
+        "e-r4_5-25",
+        "e-r4_5-26",
+        "e-r4_5-27",
+        "e-r4_5-28",
+        "e-r4_5-29",
+        "e-r4_5-30",
+        "e-r4_5-31",
+        "e-r4_5-32",
+        "e-r4_5-33",
+        "e-r4_5-34",
+        "e-r4_5-35",
+        "e-r4_5-36",
+        "e-r4_5-37",
+        "e-r4_5-38",
+        "e-r4_5-39",
+        "e-r4_5-40",
+        "e-r4_5-41",
+        "e-r4_5-42",
+        "e-r4_5-43",
+        "e-r4_5-44",
+        "e-r4_5-45",
+        "e-r4_5-46",
+        "e-r4_5-47",
+        "e-r4_5-48",
+        "e-r4_5-49"
+      ],
+      "class": "tree",
+      "visibility_range": [
+        0.0,
+        220.0,
+        30.0
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "path": "builtin:tree",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    }
+  ],
+  "scene": "res://world_build/chunks/r4_5.tscn",
+  "terrain": {
+    "heightmap": "/workspace/shared-tools/region_sim/examples/seed7_olympic_101/wb_world/terrain/region.r16",
+    "grid": [
+      160,
+      160
+    ],
+    "snapped": {
+      "entities": 28,
+      "npcs": 0,
+      "path_points": 22
+    },
+    "entity_y_range": [
+      20.368170749253835,
+      46.763319737292704
+    ],
+    "npc_y_range": null
+  }
+}

@@ -1,0 +1,71 @@
+== crawl Thu Dec 17 13:24:45 PST 2026
+warm start from 111_03 (goal crawl, f 1.00 Hz, ridge ['111_06', '111_03', '127_29', '127_13'])
+gen    1  centre R 0.381  pop -1.208/2.201  progress -0.21m  metric 1.00  6s
+gen    5  centre R 0.554  pop -1.116/2.241  progress 0.40m  metric 0.88  31s
+gen   10  centre R 1.287  pop 0.403/3.079  progress 0.49m  metric 0.26  62s
+gen   15  centre R 1.279  pop 0.771/2.021  progress 0.43m  metric 0.25  95s
+gen   20  centre R 2.544  pop 1.026/2.600  progress 1.17m  metric 0.13  127s
+gen   25  centre R 3.087  pop 1.679/4.305  progress 1.12m  metric 0.17  160s
+gen   30  centre R 3.314  pop 2.183/3.789  progress 1.21m  metric 0.16  192s
+gen   35  centre R 4.470  pop 2.683/4.948  progress 1.59m  metric 0.17  224s
+gen   40  centre R 5.894  pop 3.651/7.293  progress 1.96m  metric 0.15  256s
+gen   45  centre R 5.745  pop 5.010/7.426  progress 2.24m  metric 0.16  288s
+gen   50  centre R 7.021  pop 5.637/8.174  progress 2.62m  metric 0.15  320s
+gen   55  centre R 8.315  pop 6.524/9.359  progress 2.71m  metric 0.15  351s
+time budget reached
+done: gen 57, best centre R 9.288 (gen 56), 6.1 min
+ "fall_rate": 0.0,
+ "file": "runs/warm_crawl/policy_best.json"
+}
+== walk slice 1 Thu Dec 17 13:31:03 PST 2026
+warm start from 02_01 (goal walk, f 0.90 Hz, ridge ['09_01', '02_03', '07_01', '02_01'])
+gen    1  centre R -1.571  pop -1.697/2.200  progress -0.54m  metric 0.17  3s
+gen    5  centre R 1.020  pop 0.929/3.474  progress 0.81m  metric 0.20  22s
+gen   10  centre R 2.645  pop 2.180/3.518  progress 0.70m  metric 0.17  44s
+gen   15  centre R 3.014  pop 2.792/4.473  progress 0.96m  metric 0.17  63s
+gen   20  centre R 3.299  pop 2.903/4.287  progress 1.02m  metric 0.21  79s
+gen   25  centre R 3.478  pop 3.295/5.054  progress 1.05m  metric 0.20  93s
+gen   30  centre R 3.745  pop 2.996/4.119  progress 1.16m  metric 0.20  108s
+gen   35  centre R 4.190  pop 3.290/4.376  progress 1.45m  metric 0.27  122s
+gen   40  centre R 4.527  pop 3.843/4.592  progress 1.49m  metric 0.22  136s
+gen   45  centre R 4.758  pop 4.015/4.974  progress 1.50m  metric 0.22  151s
+gen   50  centre R 4.883  pop 4.069/5.554  progress 1.60m  metric 0.23  165s
+gen   55  centre R 5.271  pop 4.012/5.663  progress 1.71m  metric 0.23  178s
+gen   60  centre R 5.310  pop 4.678/6.407  progress 1.74m  metric 0.23  193s
+gen   65  centre R 4.614  pop 4.326/6.150  progress 1.51m  metric 0.19  209s
+gen   70  centre R 5.445  pop 4.714/6.464  progress 1.70m  metric 0.23  225s
+gen   75  centre R 5.496  pop 5.217/6.477  progress 1.91m  metric 0.24  241s
+gen   80  centre R 5.906  pop 5.185/6.524  progress 2.00m  metric 0.24  258s
+gen   85  centre R 5.817  pop 5.212/6.456  progress 1.90m  metric 0.24  273s
+gen   90  centre R 5.662  pop 5.330/6.694  progress 1.89m  metric 0.23  288s
+time budget reached
+done: gen 94, best centre R 6.088 (gen 82), 5.0 min
+ "upright_final_rate": 0.0,
+ "file": "runs/warm_walk/policy_best.json"
+}
+== walk slice 2 Thu Dec 17 13:36:18 PST 2026
+resumed runs/warm_walk at gen 94
+gen   95  centre R 6.077  pop 5.233/6.776  progress 2.00m  metric 0.25  3s
+gen  100  centre R 6.239  pop 5.102/6.851  progress 1.96m  metric 0.24  17s
+gen  105  centre R 6.512  pop 5.254/6.551  progress 2.18m  metric 0.25  34s
+gen  110  centre R 6.135  pop 5.522/6.641  progress 2.26m  metric 0.25  50s
+gen  115  centre R 5.569  pop 5.692/7.272  progress 1.85m  metric 0.25  65s
+gen  120  centre R 6.393  pop 5.607/6.941  progress 2.02m  metric 0.24  82s
+gen  125  centre R 6.464  pop 5.522/6.730  progress 2.14m  metric 0.40  98s
+gen  130  centre R 6.402  pop 5.975/7.669  progress 2.09m  metric 0.21  115s
+gen  135  centre R 5.923  pop 5.713/7.595  progress 2.11m  metric 0.21  134s
+gen  140  centre R 8.032  pop 6.404/7.485  progress 2.76m  metric 0.33  149s
+gen  145  centre R 8.101  pop 5.747/8.618  progress 2.92m  metric 0.33  166s
+gen  150  centre R 8.236  pop 5.983/8.802  progress 2.74m  metric 0.35  184s
+gen  155  centre R 8.045  pop 6.581/10.593  progress 2.61m  metric 0.28  201s
+gen  160  centre R 7.331  pop 6.846/8.931  progress 2.36m  metric 0.22  216s
+gen  165  centre R 7.410  pop 6.710/9.209  progress 2.47m  metric 0.24  231s
+gen  170  centre R 7.793  pop 6.767/9.071  progress 2.59m  metric 0.27  248s
+gen  175  centre R 7.772  pop 6.921/9.234  progress 2.70m  metric 0.32  268s
+gen  180  centre R 8.217  pop 7.352/9.942  progress 2.80m  metric 0.28  286s
+time budget reached
+done: gen 184, best centre R 8.969 (gen 178), 5.0 min
+ "upright_final_rate": 0.0,
+ "file": "runs/warm_walk/policy_best.json"
+}
+== done Thu Dec 17 13:41:32 PST 2026

@@ -1,0 +1,79 @@
+3:# Trits, Bits, and Bobs for Math Majors
+11:## How to read this book
+21:#### Evidence labels
+37:## Part I. The ground: bits
+41:Chapter 1
+43:## A byte is a number
+49:### The eight moves
+64:### Exercises
+72:#### In Lean
+89:Interlude
+91:## The count row: where logarithms came from
+103:### Between the whole counts: roots
+109:### Outward and inward
+113:### The names, last
+117:### The count of three
+121:### The count of three again: a fractal of mirrors
+132:#### In Lean: Napier's trick and the count of three
+155:Chapter 2
+157:## One number, four spellings
+166:### Same answers, different paths
+179:### Exercises
+187:#### In Lean: negation needs no carry
+202:Chapter 3
+204:## Where trits come from: rings
+218:### The mechanism carries across rings; the cost does not
+222:### Exercise
+230:#### In Lean: the view forgets which zero
+244:## Part II. Real values on finite bits
+248:Chapter 4
+250:## How bits hold a real number
+254:### All sixteen values of a 4-bit float
+258:### An 8-bit float you can press
+262:### Rounding you can see
+271:### The old rule and the new practice
+275:#### In Lean: FP4, decoded in halves
+293:Chapter 5
+295:## A neuron in bits
+303:### Exercises
+311:#### In Lean: the shortcut is exact
+330:## Part III. The abstraction
+334:Chapter 6
+336:## Where the AI actually is
+342:### One sentence, all the way down
+361:#### Four planes, kept apart
+365:## Part IV. Logic as a programming language
+369:Chapter 7
+371:## Lean: the proof you already know, run as a program
+383:### What was checked
+387:### Run it yourself
+598:#print axioms TBB.byte_A
+599:#print axioms TBB.signed8_range
+600:#print axioms TBB.napier
+601:#print axioms TBB.count_of_three_bounds
+602:#print axioms TBB.count_of_three_tighter
+603:#print axioms TBB.half_count_root_two
+604:#print axioms TBB.negate_by_flip
+605:#print axioms TBB.grayTrit_not_injective
+606:#print axioms TBB.six_is_not_nine
+607:#print axioms TBB.fp4_positive_values
+608:#print axioms TBB.fp4_signed_zero
+609:#print axioms TBB.fp4_fifteen_values
+610:#print axioms TBB.tmul_is_multiplication
+611:#print axioms TBB.small_neuron
+612:#print axioms TBB.relu_monotone
+613:#print axioms TBB.ex_seven_balanced
+614:#print axioms TBB.ex_gray_pairs
+615:#print axioms TBB.ex_flip_weight
+616:#print axioms TBB.ex_relu_idempotent
+619:#### Two proofs of finite facts
+637:## Part V. What changed
+641:Chapter 8
+643:## Old principles and what replaced them
+656:Chapter 9
+658:## New theorems, and how far each one reaches
+667:## Part VI. The custom designs
+671:Chapter 10
+673:## Issac's designs against the classic recipe
+688:### Still hypothesis
+692:## Sources

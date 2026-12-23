@@ -1,0 +1,4 @@
+{"id": "try_pc_and_npc", "title": "Use a computer and talk to people", "persona": "A friendly student who wants to use the computer and meet everyone nearby.",
+ "goal": "Find a PC or computer terminal and interact with it, and talk to at least two different people (NPCs). Read every line of dialogue and choose sensible menu options. Report anything inconsistent.",
+ "max_steps": 40, "success": {"min_interactions": 1, "min_talks": 2},
+ "tips": ["People appear in obs.nearby with kind=person and a talk verb; objects with an interact verb.", "If you are too_far, go_to the id first.", "Close menus politely (the last option usually means leave)."]}

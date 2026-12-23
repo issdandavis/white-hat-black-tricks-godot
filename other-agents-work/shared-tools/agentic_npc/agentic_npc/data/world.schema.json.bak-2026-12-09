@@ -1,0 +1,200 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.box/shared-tools/agentic_npc/world.schema.json",
+  "title": "Agentic NPC toy world",
+  "description": "Places NPCs can go (with what each place affords and when it is open) plus optional timed world events. world_build can emit this.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id",
+    "places"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "id": {
+      "$ref": "#/$defs/slug"
+    },
+    "title": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "start_weekday": {
+      "enum": [
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri",
+        "sat",
+        "sun"
+      ]
+    },
+    "places": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 2000,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "pos",
+          "affords"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/place_id"
+          },
+          "label": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "pos": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "affords": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*(:[a-z][a-z0-9_]*)?$"
+            },
+            "uniqueItems": true
+          },
+          "indoor": {
+            "type": "boolean"
+          },
+          "hours": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/hhmm"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "area": {
+            "$ref": "#/$defs/slug",
+            "description": "Game zone (town_data.gd DISTRICTS key: caferow, downtown, college, heights, waterfront, yards)."
+          },
+          "engine_spot": {
+            "$ref": "#/$defs/place_id",
+            "description": "Marker/spot name the game engine walks to (defaults to id)."
+          },
+          "private": {
+            "type": "boolean",
+            "description": "Only NPCs whose identity.home is this place may use it."
+          }
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "maxItems": 500,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "from",
+          "to"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/slug"
+          },
+          "type": {
+            "$ref": "#/$defs/slug"
+          },
+          "from": {
+            "$ref": "#/$defs/dtime"
+          },
+          "to": {
+            "$ref": "#/$defs/dtime"
+          },
+          "places": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/slug"
+            }
+          },
+          "outdoor_only": {
+            "type": "boolean"
+          },
+          "importance": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "need_hint": {
+            "enum": [
+              "energy",
+              "hunger",
+              "social",
+              "fun",
+              "duty",
+              "comfort"
+            ]
+          },
+          "need_decay_mult": {
+            "type": "object",
+            "additionalProperties": false,
+            "patternProperties": {
+              "^(energy|hunger|social|fun|duty|comfort)$": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 20
+              }
+            }
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 240
+          }
+        }
+      }
+    },
+    "meta": {
+      "type": "object"
+    }
+  },
+  "$defs": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,47}$"
+    },
+    "hhmm": {
+      "type": "string",
+      "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+    },
+    "dtime": {
+      "type": "string",
+      "pattern": "^D[1-9][0-9]{0,2} ([01][0-9]|2[0-3]):[0-5][0-9]$"
+    },
+    "place_id": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/slug"
+        },
+        {
+          "not": {
+            "enum": [
+              "player",
+              "jules",
+              "the_player",
+              "player_pos",
+              "player_position"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

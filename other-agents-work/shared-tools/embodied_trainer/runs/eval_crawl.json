@@ -1,0 +1,101 @@
+[
+ {
+  "policy": "crawl",
+  "stage": "crawl",
+  "pose": "quadruped",
+  "bodies": 16,
+  "seconds": 10.0,
+  "distance_m_mean": 3.8358227387070656,
+  "distance_m_std": 1.6677669208782797,
+  "distance_per_10s_mean": 3.8358227387070656,
+  "distance_per_10s_min": 0.35587775707244873,
+  "distance_per_10s_max": 7.013766646385193,
+  "lateral_drift_m_mean": 2.163287904302706,
+  "energy_per_s_mean": 17050.330859375,
+  "trunk_clear_frac_mean": 0.515625,
+  "hands_knees_frac_mean": 0.05,
+  "head_final_mean": 0.33395495591685176,
+  "head_min_mean": 0.10508340923115611,
+  "limit_violation_sample_rate": 0.31875,
+  "limit_violation_worst_rad": 2.9753763675689697,
+  "flip_rate": 0.5,
+  "fall_rate": 0.5,
+  "file": "runs/crawl2/policy_best.json",
+  "closed_loop_max_obs_diff": 47.97880935668945
+ },
+ {
+  "policy": "crawl",
+  "stage": "crawl",
+  "pose": "quadruped",
+  "bodies": 16,
+  "seconds": 10.0,
+  "distance_m_mean": 2.609758086502552,
+  "distance_m_std": 1.520527694524703,
+  "distance_per_10s_mean": 2.609758086502552,
+  "distance_per_10s_min": -0.19748640060424805,
+  "distance_per_10s_max": 6.410297513008118,
+  "lateral_drift_m_mean": 1.8207706624671118,
+  "energy_per_s_mean": 17999.56455078125,
+  "trunk_clear_frac_mean": 0.5375,
+  "hands_knees_frac_mean": 0.053125000000000006,
+  "head_final_mean": 0.17903080070391297,
+  "head_min_mean": 0.10572765953838825,
+  "limit_violation_sample_rate": 0.3375,
+  "limit_violation_worst_rad": 3.1221489906311035,
+  "flip_rate": 0.75,
+  "fall_rate": 0.75,
+  "file": "runs/crawl2/policy_latest.json",
+  "closed_loop_max_obs_diff": 149.33074283599854
+ },
+ {
+  "policy": "crawl",
+  "stage": "crawl",
+  "pose": "quadruped",
+  "bodies": 16,
+  "seconds": 10.0,
+  "distance_m_mean": 2.530591038870625,
+  "distance_m_std": 1.4245869454517346,
+  "distance_per_10s_mean": 2.530591038870625,
+  "distance_per_10s_min": -1.1005742866545916,
+  "distance_per_10s_max": 4.587149620056152,
+  "lateral_drift_m_mean": 1.374861443604459,
+  "energy_per_s_mean": 13514.08037109375,
+  "trunk_clear_frac_mean": 0.4375,
+  "hands_knees_frac_mean": 0.08125,
+  "head_final_mean": 0.21303955651819706,
+  "head_min_mean": 0.09916876442730427,
+  "limit_violation_sample_rate": 0.2625,
+  "limit_violation_worst_rad": 3.0652499198913574,
+  "flip_rate": 0.5625,
+  "fall_rate": 0.5625,
+  "file": "runs/crawl/policy_best.json",
+  "closed_loop_max_obs_diff": 96.14012145996094
+ },
+ {
+  "stress_limits": {
+   "pose": "stand",
+   "seconds": 8.0,
+   "bodies": 16,
+   "violation_sample_rate": 0.09453125,
+   "worst_rad": 3.136296510696411
+  }
+ },
+ {
+  "stress_limits": {
+   "pose": "quadruped",
+   "seconds": 8.0,
+   "bodies": 16,
+   "violation_sample_rate": 0.09010416666666667,
+   "worst_rad": 3.028536319732666
+  }
+ },
+ {
+  "stress_limits": {
+   "pose": "supine",
+   "seconds": 8.0,
+   "bodies": 16,
+   "violation_sample_rate": 0.08046875,
+   "worst_rad": 3.0871551036834717
+  }
+ }
+]

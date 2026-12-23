@@ -1,0 +1,50 @@
+{
+  "schema": "world_build/chunk_manifest/1",
+  "region": "r0_6",
+  "bounds": [
+    -2560.0,
+    512.0,
+    -2048.0,
+    1024.0
+  ],
+  "ops_hash": "fe3fd45f8955335053e403afc2ecd8d8924aafb84007e43a94ee221b808539a1",
+  "head_seq": 16,
+  "counts": {
+    "entities": 3,
+    "zones": 10,
+    "paths": 3,
+    "npcs": 0,
+    "npc_total": 0,
+    "multimeshes": 0,
+    "instanced": 3
+  },
+  "multimeshes": [],
+  "assets": [
+    {
+      "path": "builtin:tree",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    }
+  ],
+  "scene": "res://world_build/chunks/r0_6.tscn",
+  "terrain": {
+    "heightmap": "/workspace/shared-tools/region_sim/examples/seed7_olympic_101/wb_world/terrain/region.r16",
+    "grid": [
+      160,
+      160
+    ],
+    "snapped": {
+      "entities": 3,
+      "npcs": 0,
+      "path_points": 28
+    },
+    "entity_y_range": [
+      24.016581667770467,
+      27.909126666870847
+    ],
+    "npc_y_range": null
+  }
+}

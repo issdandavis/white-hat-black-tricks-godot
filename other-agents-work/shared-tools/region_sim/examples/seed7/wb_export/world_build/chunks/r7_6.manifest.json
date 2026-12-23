@@ -1,0 +1,96 @@
+{
+  "schema": "world_build/chunk_manifest/1",
+  "region": "r7_6",
+  "bounds": [
+    1024.0,
+    512.0,
+    1536.0,
+    1024.0
+  ],
+  "ops_hash": "63d2394efc905093dfb80bab64d089da420dc387f2f3789230b4904250bd273c",
+  "head_seq": 49,
+  "counts": {
+    "entities": 18,
+    "zones": 24,
+    "paths": 7,
+    "npcs": 0,
+    "npc_total": 0,
+    "multimeshes": 1,
+    "instanced": 10
+  },
+  "multimeshes": [
+    {
+      "node": "mm_builtin_tree",
+      "asset": "builtin:tree",
+      "count": 8,
+      "entity_ids": [
+        "e-r7_6-37",
+        "e-r7_6-43",
+        "e-r7_6-44",
+        "e-r7_6-45",
+        "e-r7_6-46",
+        "e-r7_6-47",
+        "e-r7_6-48",
+        "e-r7_6-49"
+      ],
+      "class": "tree",
+      "visibility_range": [
+        0.0,
+        220.0,
+        30.0
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "path": "builtin:shop",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    },
+    {
+      "path": "builtin:building",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    },
+    {
+      "path": "builtin:tree",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    },
+    {
+      "path": "builtin:house",
+      "license": "placeholder (generated primitive, not a shipped art asset)",
+      "source": "world_build builtin kit",
+      "kind": "placeholder",
+      "allowed": true,
+      "placeholder": true
+    }
+  ],
+  "scene": "res://world_build/chunks/r7_6.tscn",
+  "terrain": {
+    "heightmap": "/workspace/shared-tools/region_sim/examples/seed7/wb_world/terrain/region.r16",
+    "grid": [
+      160,
+      160
+    ],
+    "snapped": {
+      "entities": 18,
+      "npcs": 0,
+      "path_points": 46
+    },
+    "entity_y_range": [
+      8.778608647886855,
+      24.838942160657254
+    ],
+    "npc_y_range": null
+  }
+}
