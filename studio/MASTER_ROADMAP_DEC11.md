@@ -1,3 +1,5 @@
+> **SUPERSEDED (Dec 18, 2026):** This Dec 11 roadmap is replaced by the asset-driven, Rockstar-inspired update **[`studio/MASTER_ROADMAP_DEC18.md`](MASTER_ROADMAP_DEC18.md)** (`/workspace/college-hacker-game/studio/MASTER_ROADMAP_DEC18.md`). Use the Dec 18 file for current milestones (M0–M4, Milestone 1 "Park-to-Cafe-Row Living Town"). The Dec 11 content below is kept intact for history.
+
 # White Hat, Black Tricks: Master Roadmap (Dec 11, 2026)
 
 Written by Peyton for Issac Davis and the whole team. It puts everything we've talked about in one order. Usage is low, so each bot takes one small item at a time, saves, and stops.

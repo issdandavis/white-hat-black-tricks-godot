@@ -128,6 +128,8 @@ func _setup(spec: String) -> void:
 		env.adjustment_saturation = NIGHT_P2["sat"]
 	if mood_name == "golden":
 		sun.rotation_degrees = Vector3(-13, 35, 0)
+	elif mood_name == "nmoon":
+		sun.rotation_degrees = Vector3(-35, 40, 0)   # moon-only check: moon in front-side so the face tone is judged, not a silhouette
 	elif mood_name == "night" or p2:
 		sun.rotation_degrees = Vector3(-25, -140, 0)
 	else:
@@ -153,6 +155,12 @@ func _setup(spec: String) -> void:
 		"eyes":
 			cam.fov = 7.0
 			cam.look_at_from_position(head + Vector3(0.1, 0.02, 1.35), head + Vector3(0, 0.02, 0))
+		"eyes2":   # pass 3: both eyes + brows, framed on the eye line
+			cam.fov = 8.5
+			cam.look_at_from_position(head + Vector3(0.12, -0.03, 1.1), head + Vector3(0, -0.03, 0))
+		"face3":   # pass 3: dialogue close-up, 3/4 view
+			cam.fov = 13.0
+			cam.look_at_from_position(head + Vector3(0.55, -0.01, 1.25), head + Vector3(0, -0.035, 0))
 		"mid":
 			cam.fov = 40.0
 			cam.look_at_from_position(Vector3(1.4, 1.55, 2.9), Vector3(0, 1.0, 0))

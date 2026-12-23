@@ -1,0 +1,26 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/wet_asphalt.gdshader" id="1_8dkxc"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_8dkxc")
+shader_parameter/asphalt_dry = Color(0.3, 0.3, 0.31, 1)
+shader_parameter/asphalt_patch = Color(0.21, 0.21, 0.22, 1)
+shader_parameter/aggregate_scale_m = 0.03
+shader_parameter/aggregate_normal = 0.6
+shader_parameter/wetness = 0.9
+shader_parameter/wet_darken = 0.42
+shader_parameter/rough_dry = 0.88
+shader_parameter/rough_damp = 0.26
+shader_parameter/rough_puddle = 0.06
+shader_parameter/puddle_scale_m = 4.0
+shader_parameter/puddle_coverage = 0.17
+shader_parameter/clearcoat_amount = 0.65
+shader_parameter/tire_track_sheen = 0.7
+shader_parameter/road_width_m = 10.0
+shader_parameter/center_line_u = 0.5
+shader_parameter/line_width_m = 0.11
+shader_parameter/edge_line_from_side_m = 0.55
+shader_parameter/yellow_paint = Color(0.86, 0.64, 0.14, 1)
+shader_parameter/white_paint = Color(0.86, 0.86, 0.83, 1)

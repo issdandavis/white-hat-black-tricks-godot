@@ -1,0 +1,23 @@
+Hand check: jules_sculpt_v9hn  (side r)
+  source: inputs/jules_sculpt_v9hn.hands.npz
+
+  metric             value   target       grade
+  pip_bead           0.014   0.00..0.05    ok    soft PIP knuckle, not a bead
+  dip_bead          -0.003   0.00..0.04    LOW   soft DIP knuckle, not a bead
+  bead_width         0.004   0.00..0.04    ok    no sideways bead bulge at joints
+  shaft_dip          0.015   0.00..0.06    ok    shaft between joints not pinched / flattened
+  tip_fullness       0.763   0.72..1.00    ok    rounded fingertip that keeps its width
+  taper              0.693   0.72..0.90    LOW   gentle even taper from base to tip
+  thenar_pad         0.152   0.06..0.20    ok    full thumb-side palm pad
+  hypothenar_pad     0.117   0.03..0.15    ok    full pinky-side palm pad
+  mcp_knuckle_mm      7.25   (mm, dorsal rise of knuckle row vs back of hand)
+
+  per finger:
+  finger  pip_bead dip_bead   bead_w    shaft tip_full   tip_pt    taper
+  index      0.013    0.006    0.003    0.030    0.727    1.000    0.705
+  middle     0.001   -0.005    0.002    0.010    0.757    0.975    0.680
+  ring      -0.001   -0.010    0.007    0.013    0.812    1.000    0.710
+  pinky      0.045   -0.005    0.003    0.006    0.755    1.000    0.676
+  thumb      0.147    0.004    0.062    0.193    0.822    1.009    0.505
+
+  palm: length 108.6 mm, centre depth 20.1 mm, thenar 36.6 mm, hypothenar 32.8 mm

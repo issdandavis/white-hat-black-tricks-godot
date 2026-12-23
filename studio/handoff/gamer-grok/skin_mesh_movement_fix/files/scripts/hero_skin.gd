@@ -11,6 +11,20 @@ const SHARED := "res://assets/characters/shared/"
 const SKIN := preload("res://shaders/hero_skin.gdshader")
 const SKIN_LITE := preload("res://shaders/hero_skin_lite.gdshader")
 const CLOTH := preload("res://shaders/hero_cloth.gdshader")
+## Pass 3 (Dec 16): procedural eyes, strand-highlight hair, brow/lash strands, painted face detail. Off: `-- --old-p3`
+const EYE := preload("res://shaders/hero_eye.gdshader")
+const HAIR := preload("res://shaders/hero_hair.gdshader")
+const HAIR_SHELL := preload("res://shaders/hero_hair_shell.gdshader")
+const STRAND := preload("res://shaders/hero_strand.gdshader")
+## iris colour per lead (sRGB, measured mid-iris from each lead's own eye texture)
+const EYES := {"jules": Color(0.371, 0.215, 0.102), "mara": Color(0.322, 0.361, 0.199), "theo": Color(0.331, 0.207, 0.112), "gus": Color(0.360, 0.319, 0.195)}
+## per-character face paint (pass 3): lips, blush, eye socket, stubble, spots (freckles / moles / age spots), wrinkles
+const FACE := {
+	"jules": {"lip_tint": Color(0.84, 0.56, 0.55), "lip_amt": 0.45, "blush_amt": 0.26, "socket_amt": 0.26, "stubble_color": Color(0.10, 0.075, 0.065), "stubble_amt": 0.30, "spot_tint": Color(0.45, 0.30, 0.24), "spot_amt": 0.8, "wrinkle_strength": 1.0, "cavity_amt": 0.2},
+	"mara": {"lip_tint": Color(0.88, 0.55, 0.58), "lip_amt": 0.55, "blush_amt": 0.34, "socket_amt": 0.22, "stubble_color": Color(0, 0, 0), "stubble_amt": 0.0, "spot_tint": Color(0.70, 0.48, 0.34), "spot_amt": 0.55, "wrinkle_strength": 0.8, "cavity_amt": 0.15},
+	"theo": {"lip_tint": Color(0.82, 0.62, 0.64), "lip_amt": 0.35, "blush_amt": 0.16, "socket_amt": 0.24, "stubble_color": Color(0.05, 0.04, 0.04), "stubble_amt": 0.45, "spot_tint": Color(0.55, 0.42, 0.36), "spot_amt": 0.6, "wrinkle_strength": 1.0, "cavity_amt": 0.22},
+	"gus": {"lip_tint": Color(0.86, 0.62, 0.60), "lip_amt": 0.32, "blush_amt": 0.32, "socket_amt": 0.34, "stubble_color": Color(0.46, 0.44, 0.42), "stubble_amt": 0.55, "spot_tint": Color(0.62, 0.46, 0.34), "spot_amt": 0.7, "wrinkle_strength": 1.3, "cavity_amt": 0.35},
+}
 
 ## per-character skin tuning: SSS tint (darker skin scatters a deeper, less pink red), freckles, oiliness
 const PRESETS := {
@@ -33,6 +47,9 @@ const FABRICS := [
 	["Backpack", "canvas", 40.0, 0.45, 0.70, 0.15, 0.35],
 	["Strap", "canvas", 40.0, 0.45, 0.70, 0.15, 0.35],
 ]
+
+static func _p3() -> bool:
+	return not ("--old-p3" in OS.get_cmdline_user_args())
 
 static func _on() -> bool:
 	return enabled and not ("--old-skin" in OS.get_cmdline_user_args())
@@ -66,9 +83,19 @@ static func upgrade(glb: Node, hero: String, quality := "high") -> void:
 				continue
 			if nm == P + "_Body":
 				var has_col: bool = (mi.mesh.surface_get_format(s) & Mesh.ARRAY_FORMAT_COLOR) != 0
-				mi.set_surface_override_material(s, skin_material(m, pr, pores, micro, sss if String(m.resource_name).contains("Face") else null, has_col, quality))
+				var sk := skin_material(m, pr, pores, micro, sss if String(m.resource_name).contains("Face") else null, has_col, quality)
+				if _p3() and String(m.resource_name).contains("Face"):
+					_face_detail(sk, hero, dir)
+				mi.set_surface_override_material(s, sk)
 			elif nm.contains("HairCards"):
 				_hair_cards(m)
+				if _p3():
+					# pass 3: cards stay on the StandardMaterial anisotropic flow path (a per-card custom highlight
+					# exposed the card planes as flakes); a touch less spec keeps the strands from going grey
+					m.metallic_specular = 0.12
+					m.roughness = 0.62
+			elif _p3() and nm == P + "_HairBun":   # the new coiled bun (its UVs run along the coil)
+				mi.set_surface_override_material(s, hair_material(m, false))
 			elif nm == P + "_Hair":
 				# pass 2: no rim, low dielectric spec and higher roughness so black hair stops mirroring the blue
 				# sky ("blue cast"); anisotropic highlight along the strands reads as hair, not plastic
@@ -77,8 +104,20 @@ static func upgrade(glb: Node, hero: String, quality := "high") -> void:
 				m.rim_enabled = false
 				m.anisotropy_enabled = true
 				m.anisotropy = 0.55
+			elif _p3() and (nm.contains("Brow") or nm.contains("Lashes")):
+				mi.set_surface_override_material(s, strand_material(m, nm))
 			elif nm.contains("Brow") or nm.contains("Lashes") or nm.contains("Mustache"):
 				_soft_cards(m, nm)
+			elif _p3() and nm.begins_with(P + "_Eye") and m.albedo_texture:
+				var em := ShaderMaterial.new()
+				em.shader = EYE
+				em.resource_name = m.resource_name
+				em.set_shader_parameter("eye_tex", m.albedo_texture)
+				em.set_shader_parameter("iris_color", EYES.get(hero, EYES["jules"]))
+				for kv in OS.get_environment("HEYE_DBG").split(",", false):
+					var p := kv.split("=")
+					em.set_shader_parameter(p[0], int(p[1]) if p[0] == "dbg_mode" else float(p[1]))
+				mi.set_surface_override_material(s, em)
 			elif nm.begins_with(P + "_Eye"):
 				m.roughness = 0.05
 				m.metallic_specular = 0.55
@@ -123,6 +162,68 @@ static func skin_material(src: StandardMaterial3D, pr: Dictionary, pores: Textur
 		sm.set_shader_parameter(p[0], float(p[1]))
 	return sm
 
+static func _face_detail(sk: ShaderMaterial, hero: String, dir: String) -> void:
+	var dp := dir + "%s_face_detail.png" % hero
+	var pp := dir + "%s_face_paint.png" % hero
+	if not (ResourceLoader.exists(dp) and ResourceLoader.exists(pp)):
+		return
+	sk.set_shader_parameter("has_face_detail", true)
+	sk.set_shader_parameter("face_detail_tex", load(dp))
+	sk.set_shader_parameter("face_paint_tex", load(pp))
+	sk.set_shader_parameter("freckles", 0.0)   # the painted spots replace the old hashed freckles
+	var f: Dictionary = FACE.get(hero, FACE["jules"])
+	for k in f:
+		sk.set_shader_parameter(k, f[k])
+	for kv in OS.get_environment("HFACE_DBG").split(",", false):   # look-dev overrides, e.g. HFACE_DBG=lip_amt=1
+		var p := kv.split("=")
+		sk.set_shader_parameter(p[0], float(p[1]))
+
+## Hair (pass 3): strand-highlight shader. Cards keep the scissor + A2C core; the shell/bun are solid.
+static func hair_material(src: StandardMaterial3D, cards: bool) -> ShaderMaterial:
+	var hm := ShaderMaterial.new()
+	hm.shader = HAIR if cards else HAIR_SHELL
+	hm.resource_name = src.resource_name
+	if src.albedo_texture:
+		hm.set_shader_parameter("albedo_tex", src.albedo_texture)
+	hm.set_shader_parameter("albedo_color", src.albedo_color)
+	if src.normal_enabled and src.normal_texture:
+		hm.set_shader_parameter("normal_tex", src.normal_texture)
+		hm.set_shader_parameter("has_normal", true)
+	if src.anisotropy_flowmap:
+		hm.set_shader_parameter("flow_tex", src.anisotropy_flowmap)
+		hm.set_shader_parameter("has_flow", true)
+	hm.set_shader_parameter("use_alpha", cards)
+	hm.set_shader_parameter("alpha_cut", src.alpha_scissor_threshold if cards else 0.5)
+	hm.set_shader_parameter("root_dark", 0.0)
+	if not src.albedo_texture:   # the solid bun: darker base, fine strand stripes along its coil
+		hm.set_shader_parameter("albedo_color", src.albedo_color.darkened(0.25))
+		hm.set_shader_parameter("strand_var", 0.12)
+		hm.set_shader_parameter("strand_freq", 90.0)
+	return hm
+
+static func strand_material(src: StandardMaterial3D, nm: String) -> ShaderMaterial:
+	var sm := ShaderMaterial.new()
+	sm.shader = STRAND
+	sm.resource_name = src.resource_name
+	sm.render_priority = 2
+	if src.albedo_texture:
+		sm.set_shader_parameter("albedo_tex", src.albedo_texture)
+	sm.set_shader_parameter("albedo_color", src.albedo_color)
+	if nm.contains("Lashes"):
+		sm.set_shader_parameter("darken", 0.5)
+		sm.set_shader_parameter("alpha_lo", 0.15)
+		sm.set_shader_parameter("alpha_hi", 0.6)
+	elif nm.contains("BrowStrands"):
+		sm.set_shader_parameter("alpha_lo", 0.12)
+		sm.set_shader_parameter("alpha_hi", 0.5)
+		sm.set_shader_parameter("darken", 0.8)
+	else:   # the soft brow base card under the strands
+		sm.set_shader_parameter("alpha_lo", 0.05)
+		sm.set_shader_parameter("alpha_hi", 0.7)
+		sm.set_shader_parameter("opacity", 0.85)
+		sm.set_shader_parameter("darken", 0.9)
+	return sm
+
 static func cloth_material(src: StandardMaterial3D, f: Array) -> ShaderMaterial:
 	var cm := ShaderMaterial.new()
 	cm.shader = CLOTH
@@ -137,6 +238,9 @@ static func cloth_material(src: StandardMaterial3D, f: Array) -> ShaderMaterial:
 	cm.set_shader_parameter("roughness_val", f[4])
 	cm.set_shader_parameter("sheen", f[5])
 	cm.set_shader_parameter("specular_level", f[6])
+	if _p3():
+		cm.set_shader_parameter("grime_tex", load(SHARED + "skin_micro_r.png"))
+		cm.set_shader_parameter("p3_detail", true)
 	return cm
 
 ## Hair cards: a crisp opaque core (scissor + alpha-to-coverage under MSAA) and a soft alpha-blended edge pass,

@@ -1,0 +1,66 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/props/dorm_workbench/workbench_book_scanner.glb" id="1_glb"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_puff"]
+top_radius = 0.016
+bottom_radius = 0.016
+height = 0.006
+radial_segments = 12
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_puff"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.86, 0.95, 1, 0.28)
+disable_receive_shadows = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bench"]
+size = Vector3(1.14, 0.89, 0.62)
+
+[node name="GadgetBench" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_glb")]
+
+[node name="ScanLight" type="SpotLight3D" parent="Model/BookScanner"]
+position = Vector3(0, 0.6, 0.035)
+rotation = Vector3(-1.5708, 0, 0)
+light_color = Color(1, 0.96, 0.86, 1)
+light_energy = 0.45
+spot_range = 0.85
+spot_angle = 45.0
+
+[node name="BlowerPuffs" type="Node3D" parent="Model/BookScanner"]
+
+[node name="Puff0" type="MeshInstance3D" parent="Model/BookScanner/BlowerPuffs"]
+position = Vector3(0.225, 0.205, 0.06)
+rotation = Vector3(0, 0, 1.5708)
+scale = Vector3(0.75, 1, 0.75)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_puff")
+material_override = SubResource("StandardMaterial3D_puff")
+
+[node name="Puff1" type="MeshInstance3D" parent="Model/BookScanner/BlowerPuffs"]
+position = Vector3(0.2, 0.207, 0.06)
+rotation = Vector3(0, 0, 1.5708)
+scale = Vector3(1.1, 1, 1.1)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_puff")
+material_override = SubResource("StandardMaterial3D_puff")
+
+[node name="Puff2" type="MeshInstance3D" parent="Model/BookScanner/BlowerPuffs"]
+position = Vector3(0.175, 0.21, 0.06)
+rotation = Vector3(0, 0, 1.5708)
+scale = Vector3(1.5, 1, 1.5)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_puff")
+material_override = SubResource("StandardMaterial3D_puff")
+
+[node name="BadgeAnchor" type="Marker3D" parent="."]
+position = Vector3(0, 1.75, 0)
+
+[node name="BenchCollision" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="BenchCollision"]
+position = Vector3(0, 0.445, 0)
+shape = SubResource("BoxShape3D_bench")

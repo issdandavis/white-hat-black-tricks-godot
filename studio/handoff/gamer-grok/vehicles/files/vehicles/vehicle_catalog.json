@@ -1,0 +1,362 @@
+{
+  "pack": "Harbor End vehicle pack",
+  "author": "Graphy 2 (art)",
+  "date": "2026-12-16",
+  "license": "Original, made procedurally in Blender by Graphy 2; textures drawn with PIL. No third-party assets.",
+  "engine": "Godot 4.7 Forward+",
+  "install_root": "res://vehicles/",
+  "conventions": {
+    "up": "+Y",
+    "pivot": "centre of footprint on the ground (y=0 at tyre contact)",
+    "cars_forward": "+Z (same as scripts/traffic/vehicle_models.gd)",
+    "bus_forward": "+X (same as the placeholder bus node, which is rotated with rotation.y = atan2(-d.z, d.x))",
+    "units": "metres",
+    "wheels": "Wheel_FL, Wheel_FR, Wheel_RL, Wheel_RR; origins at wheel centres; FL/RL are on the left side of the vehicle"
+  },
+  "materials": {
+    "paint": "body paint, swapped by prefab variants",
+    "headlight": "emissive warm/LED white",
+    "taillight": "emissive red",
+    "dest_sign": "bus destination 'HARBOR STATE \u00b7 LOOP', amber LED, emissive"
+  },
+  "vehicles": [
+    {
+      "id": "bus_harbor_loop",
+      "title": "Harbor State Loop Bus",
+      "forward": "+X",
+      "replaces": "placeholder bus built in godot_slice/scripts/world_builder.gd _bus_stop() (9.0 x 2.5 x ~2.9 m box, long axis X)",
+      "wheel_radius": 0.47,
+      "wheel_spin_axis": "local Z",
+      "axles_x": [
+        2.85,
+        -2.55
+      ],
+      "variants": [
+        "a: Harbor Transit cream/teal (default)",
+        "b: rain-day white",
+        "c: Harbor State navy"
+      ],
+      "glb": "res://vehicles/glb/bus_harbor_loop.glb",
+      "prefab": "res://vehicles/prefabs/bus_harbor_loop.tscn",
+      "variant_prefabs": [
+        "res://vehicles/prefabs/bus_harbor_loop_variant_a.tscn",
+        "res://vehicles/prefabs/bus_harbor_loop_variant_b.tscn",
+        "res://vehicles/prefabs/bus_harbor_loop_variant_c.tscn"
+      ],
+      "triangles_total": 12570,
+      "triangles_body": 6522,
+      "triangles_per_wheel": 1512,
+      "size_m": {
+        "x": 9.44,
+        "y": 3.4,
+        "z": 3.2
+      },
+      "bounds": {
+        "x": [
+          -4.74,
+          4.704
+        ],
+        "y": [
+          0.0,
+          3.401
+        ],
+        "z": [
+          -1.6,
+          1.6
+        ]
+      },
+      "wheel_nodes": [
+        "Wheel_FL",
+        "Wheel_FR",
+        "Wheel_RL",
+        "Wheel_RR"
+      ],
+      "body_node": "Body",
+      "glb_bytes": 393852,
+      "surfaces": [
+        "paint_cream",
+        "trim",
+        "paint_accent",
+        "glass",
+        "dest_sign",
+        "glass_side",
+        "trim_grey",
+        "side_logo",
+        "headlight",
+        "indicator",
+        "taillight",
+        "reverse",
+        "plate_bus",
+        "chrome"
+      ]
+    },
+    {
+      "id": "car_pnw_wagon",
+      "title": "PNW Hatch/Wagon",
+      "forward": "+Z",
+      "replaces": "traffic type hatchback (4.0 m) / parked wagon",
+      "wheel_radius": 0.325,
+      "wheel_spin_axis": "local X",
+      "axles_z": [
+        1.33,
+        -1.33
+      ],
+      "variants": [
+        "a: silver",
+        "b: forest green",
+        "c: outback bronze"
+      ],
+      "glb": "res://vehicles/glb/car_pnw_wagon.glb",
+      "prefab": "res://vehicles/prefabs/car_pnw_wagon.tscn",
+      "variant_prefabs": [
+        "res://vehicles/prefabs/car_pnw_wagon_variant_a.tscn",
+        "res://vehicles/prefabs/car_pnw_wagon_variant_b.tscn",
+        "res://vehicles/prefabs/car_pnw_wagon_variant_c.tscn"
+      ],
+      "triangles_total": 11300,
+      "triangles_body": 5732,
+      "triangles_per_wheel": 1392,
+      "size_m": {
+        "x": 2.0,
+        "y": 1.6,
+        "z": 4.86
+      },
+      "bounds": {
+        "x": [
+          -1.002,
+          1.002
+        ],
+        "y": [
+          0.0,
+          1.597
+        ],
+        "z": [
+          -2.429,
+          2.429
+        ]
+      },
+      "wheel_nodes": [
+        "Wheel_FL",
+        "Wheel_FR",
+        "Wheel_RL",
+        "Wheel_RR"
+      ],
+      "body_node": "Body",
+      "glb_bytes": 382432,
+      "surfaces": [
+        "paint",
+        "trim",
+        "glass",
+        "glass_side",
+        "headlight",
+        "chrome",
+        "indicator",
+        "taillight",
+        "reverse",
+        "rack",
+        "plate_car"
+      ]
+    },
+    {
+      "id": "car_compact_sedan",
+      "title": "Compact Sedan",
+      "forward": "+Z",
+      "replaces": "traffic type sedan (4.6 m)",
+      "wheel_radius": 0.325,
+      "wheel_spin_axis": "local X",
+      "axles_z": [
+        1.34,
+        -1.36
+      ],
+      "variants": [
+        "a: silver",
+        "b: faded red",
+        "c: student blue"
+      ],
+      "glb": "res://vehicles/glb/car_compact_sedan.glb",
+      "prefab": "res://vehicles/prefabs/car_compact_sedan.tscn",
+      "variant_prefabs": [
+        "res://vehicles/prefabs/car_compact_sedan_variant_a.tscn",
+        "res://vehicles/prefabs/car_compact_sedan_variant_b.tscn",
+        "res://vehicles/prefabs/car_compact_sedan_variant_c.tscn"
+      ],
+      "triangles_total": 11428,
+      "triangles_body": 5316,
+      "triangles_per_wheel": 1528,
+      "size_m": {
+        "x": 1.99,
+        "y": 1.46,
+        "z": 4.8
+      },
+      "bounds": {
+        "x": [
+          -0.994,
+          0.994
+        ],
+        "y": [
+          0.0,
+          1.455
+        ],
+        "z": [
+          -2.399,
+          2.399
+        ]
+      },
+      "wheel_nodes": [
+        "Wheel_FL",
+        "Wheel_FR",
+        "Wheel_RL",
+        "Wheel_RR"
+      ],
+      "body_node": "Body",
+      "glb_bytes": 318588,
+      "surfaces": [
+        "paint",
+        "trim",
+        "glass",
+        "glass_side",
+        "headlight",
+        "chrome",
+        "indicator",
+        "taillight",
+        "reverse",
+        "plate_car"
+      ]
+    },
+    {
+      "id": "car_harbor_pickup",
+      "title": "Harbor Pickup Truck",
+      "forward": "+Z",
+      "replaces": "new (traffic has no pickup; closest sedan/van)",
+      "wheel_radius": 0.39,
+      "wheel_spin_axis": "local X",
+      "axles_z": [
+        1.62,
+        -1.6
+      ],
+      "variants": [
+        "a: work white",
+        "b: dock rust-orange",
+        "c: deep teal"
+      ],
+      "glb": "res://vehicles/glb/car_harbor_pickup.glb",
+      "prefab": "res://vehicles/prefabs/car_harbor_pickup.tscn",
+      "variant_prefabs": [
+        "res://vehicles/prefabs/car_harbor_pickup_variant_a.tscn",
+        "res://vehicles/prefabs/car_harbor_pickup_variant_b.tscn",
+        "res://vehicles/prefabs/car_harbor_pickup_variant_c.tscn"
+      ],
+      "triangles_total": 11600,
+      "triangles_body": 5488,
+      "triangles_per_wheel": 1528,
+      "size_m": {
+        "x": 2.18,
+        "y": 1.84,
+        "z": 5.53
+      },
+      "bounds": {
+        "x": [
+          -1.091,
+          1.091
+        ],
+        "y": [
+          0.0,
+          1.845
+        ],
+        "z": [
+          -2.76,
+          2.769
+        ]
+      },
+      "wheel_nodes": [
+        "Wheel_FL",
+        "Wheel_FR",
+        "Wheel_RL",
+        "Wheel_RR"
+      ],
+      "body_node": "Body",
+      "glb_bytes": 327544,
+      "surfaces": [
+        "paint",
+        "trim",
+        "glass",
+        "glass_side",
+        "bed_liner",
+        "trim_grey",
+        "headlight",
+        "chrome",
+        "indicator",
+        "taillight",
+        "reverse",
+        "plate_car"
+      ]
+    },
+    {
+      "id": "car_trade_van",
+      "title": "Delivery / Trade Van",
+      "forward": "+Z",
+      "replaces": "traffic type van (5.6 m)",
+      "wheel_radius": 0.365,
+      "wheel_spin_axis": "local X",
+      "axles_z": [
+        1.76,
+        -1.62
+      ],
+      "variants": [
+        "a: fleet white",
+        "b: courier grey",
+        "c: parcel blue"
+      ],
+      "glb": "res://vehicles/glb/car_trade_van.glb",
+      "prefab": "res://vehicles/prefabs/car_trade_van.tscn",
+      "variant_prefabs": [
+        "res://vehicles/prefabs/car_trade_van_variant_a.tscn",
+        "res://vehicles/prefabs/car_trade_van_variant_b.tscn",
+        "res://vehicles/prefabs/car_trade_van_variant_c.tscn"
+      ],
+      "triangles_total": 11414,
+      "triangles_body": 5302,
+      "triangles_per_wheel": 1528,
+      "size_m": {
+        "x": 2.3,
+        "y": 2.54,
+        "z": 5.78
+      },
+      "bounds": {
+        "x": [
+          -1.15,
+          1.15
+        ],
+        "y": [
+          0.0,
+          2.545
+        ],
+        "z": [
+          -2.885,
+          2.894
+        ]
+      },
+      "wheel_nodes": [
+        "Wheel_FL",
+        "Wheel_FR",
+        "Wheel_RL",
+        "Wheel_RR"
+      ],
+      "body_node": "Body",
+      "glb_bytes": 325712,
+      "surfaces": [
+        "paint",
+        "trim",
+        "glass",
+        "glass_side",
+        "van_logo",
+        "headlight",
+        "chrome",
+        "indicator",
+        "taillight",
+        "reverse",
+        "plate_car"
+      ]
+    }
+  ]
+}

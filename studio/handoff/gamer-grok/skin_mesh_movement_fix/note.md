@@ -169,3 +169,58 @@ for c in jules mara theo gus; do mkdir -p $G/assets/characters/$c && cp $H/asset
 2. Rebuild the sheets: `python3 art-work/src/skinfix_dec11_p2/sheets_p2.py`, then eye-check the collars.
 3. In `/workspace/slice-skinfix-merge`, run `GODOT=/workspace/gamedev/bin/godot bash tests/run_checks.sh`.
 4. Optionally re-run the loco test: `OUT=/tmp/sf2/loco_p2.json ... -s tools/skinfix/loco_test.gd`, then `python3 /tmp/sf2/graph_p2.py`.
+
+
+---
+
+# Pass 3 - Face & Graphics Upgrade Dec 16
+
+Issac [pt75u], Dec 16: "upgrade our main characters face and graphics for the game." Built and tested in the existing scratch copy `/workspace/slice-skinfix-check/` (brought up to the Pass 2 state from `/workspace/slice-skinfix-merge/` first, so "before" = Pass 2 v2 with the ray-visibility cloth trim). `godot_slice/` was not touched. Source scripts: `art-work/src/skinfix_dec16_p3/` (`fix_p3.py` Blender mesh pass, `bake_face_p3.py` face-paint bake, `sheets_p3.py`). The Pass 2 `files/`, `patches/` and `note.md` are kept in `pass2_snapshot/`.
+
+## What changed
+| Area | Pass 3 change |
+|---|---|
+| Eyes (all 4) | New `shaders/hero_eye.gdshader`. Procedural iris drawn in polar UVs (the eye mesh's pole faces forward): radial fibres, a lighter collarette, crypts, a soft pupil edge and a darker limbal ring. The iris takes each lead's own colour, measured from its eye texture (jules brown, mara green, theo dark brown, gus hazel). The sclera is slightly warm and darkens toward the lids, with veins from the texture. The cornea gets a clearcoat, and the iris normal is bent concave. There is a crisp catchlight, so eyes no longer read as flat or dull. |
+| Face paint (all 4) | New 1024² textures per lead, `<c>_face_detail.png` (R lips, G blush, B eye-socket shade, A stubble) and `<c>_face_paint.png` (RG wrinkle / lip-line normal, B spots, A crease cavity). They are placed in 3D from each head's landmarks, then sampled by `hero_skin.gdshaderinc` on the Face surface only. Features: lip tone with a soft sheen, cheek / nose / chin blush, under-eye and lid-crease shading, and stubble shadow (Jules light, Theo darker, Gus grey). Mara gets freckles, Theo a few freckles and moles, Gus forehead lines, crow's feet, nasolabial folds and age spots. Pores, T-zone oil and warm SSS from Pass 2 are kept. |
+| Brows / lashes | New `shaders/hero_strand.gdshader`: alpha-blended coverage through a contrast curve, slightly darker. Brows read as a clean shape at 3.8 m and as hairs up close. |
+| Hair | New `shaders/hero_hair_shell.gdshader` (+ shared `hero_hair.gdshaderinc`) for Mara's solid coiled bun: Kajiya-Kay two-lobe strand highlight along the coil, per-strand value jitter, wrap diffuse. Hair cards and the hair shell keep the Pass 2 StandardMaterial flow path. I tried the strand shader on cards, but it showed the card planes as flakes, so I reverted that part. |
+| Cloth | `hero_cloth.gdshader`: the weave now also drives fibre cavities in the albedo and a roughness variation, plus a soft large-scale lint / wear variation, so fabric reads less like plastic. |
+| Mara bun | `Mara_HairBun` rebuilt as a smooth coiled bun: spiral strand ridges, 491 → 2242 verts, smooth normals, skin weights copied from the nearest old verts. The stair-stepped bun cards around it were trimmed (797 faces). The magenta hair tie stays. |
+| Collars / rims | Taubin smoothing on open garment rims (collars, hoodie rim, cap edge, cuffs), capped at 5 mm (9 mm on neck loops). Hidden rims of trimmed under-layers are skipped. Jules's tee collar improved most (edge wobble 3.0 → 0.5 mm). |
+| Cap button | Checked: Jules's cap button sits 2.8 mm off the crown at its nearest point, but its underside is seated, so it was left as is. |
+
+Flag: `-- --old-p3` turns off all Pass 3 material changes and gives the Pass 2 look (the glbs themselves are Pass 3). `--old-skin` still works.
+
+## Apply (Pass 3, on top of Pass 2)
+```bash
+H=studio/handoff/gamer-grok/skin_mesh_movement_fix/files; G=godot_slice
+cp $H/scripts/hero_skin.gd $G/scripts/
+cp $H/shaders/hero_skin.gdshaderinc $H/shaders/hero_cloth.gdshader $H/shaders/hero_eye.gdshader $H/shaders/hero_hair.gdshader $H/shaders/hero_hair_shell.gdshader $H/shaders/hero_hair.gdshaderinc $H/shaders/hero_strand.gdshader $G/shaders/
+for c in jules mara theo gus; do cp $H/assets/characters/$c/$c.glb $H/assets/characters/$c/${c}_face_detail.png $H/assets/characters/$c/${c}_face_paint.png $G/assets/characters/$c/; done
+```
+No script other than `hero_skin.gd` changes. `hero_model.gd` and `player.gd` are unchanged from Pass 2. The `patches/` folder is still the Pass 2 set.
+
+## Verification
+- **Rig / shapes / clips:** `glb_compare.py` Pass 2 → Pass 3 gives **GLB_COMPARE OK** for all 4. Joints 55 on each, morph targets 38 on each, and mesh nodes, animation names, materials and images unchanged (`data/glb_compare_p3.txt`).
+- **Checks:** `tests/run_checks.sh` in `/workspace/slice-skinfix-check`: PHASE1_SMOKE OK, ARCADE_SMOKE OK, SMOKE OK, SCALE AUDIT 75/0, **ALL CHECKS PASSED**, 0 ERROR lines (`data/run_checks_p3.log`).
+- **Renderer:** every render logs `Vulkan 1.4.305 - Forward+ ... llvmpipe`. It is Vulkan Forward+, not an OpenGL fallback, but software-rendered.
+- **VRAM** (all 4 leads, 1280x720, llvmpipe): 572.5 → **604.1 MB** (+31.6 MB). The rise comes from the 8 new 1024² face textures, imported uncompressed. Draw calls stay at 118; primitives 95.1k → 96.6k (the bun). To save VRAM, set the face-detail PNGs to VRAM-compressed import (about -75%).
+- Triangles: Mara +2.8k (bun); the other three are unchanged.
+
+## Previews (`previews/`)
+- `p3_compare_faces_golden_night.png`: Pass 2 vs Pass 3, golden hour and HPS night, dialogue close-up.
+- `p3_compare_eyes_brows.png`
+- `p3_compare_hair.png`: Mara bun.
+- `p3_compare_collars.png`: necklines, golden and night. No see-through holes on any of the 4.
+- `p3_cast_lineup_compare.png`, `p3_cast_lineup_golden.png` (full-size lineup still), `p3_gameplay_distance_faces.png` (cast at 3.8 m, fov 58).
+- Renders: `art-work/renders_skinfix_dec16/{before_p3,after_p3}/`.
+- The Pass 2 sheets (`p2_*`) were left as they were. The new `before_p3` set is rendered from the Pass 2 v2 glbs, so these Pass 3 sheets are the clean Pass 2 reference.
+
+## Still needs work
+- **Jules's hoodie collar** still shows the saw-tooth rim in close-ups. Smoothing the loop did not remove the stair-steps, which look like the rim's own faceted geometry. It needs the collar rim re-authored or subdivided.
+- **Hair cards** still read as card planes at the hairline and sideburns (Mara's temple, Jules's side hair, Theo's ends). They need re-authored cards or hair meshes.
+- **Catchlights** are subtle at dialogue distance. Bump `catch_strength` / lower `catch_size` in `hero_eye.gdshader` if Issac wants a stronger sparkle.
+- Iris fibres are soft at dialogue distance. A higher-res painted iris would sharpen them.
+- Mara's bun looks good from the side but is still a solid mesh, with no flyaway strands.
+- Movement gaps from Pass 2 (jog slide, turn-in-place slide) were out of scope and are unchanged.
+- VRAM +31.6 MB as above. Perf numbers are llvmpipe / relative only; test on the 1660 Ti.

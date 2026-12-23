@@ -1,0 +1,584 @@
+{
+  "budget": {
+    "draw_calls": 1500,
+    "lights": 64,
+    "mesh_instances": 3000,
+    "nodes": 6000,
+    "primitives": 3000000,
+    "shadow_lights": 12
+  },
+  "over_budget": [],
+  "project": "/workspace/college-hacker-game/godot_slice",
+  "runtime": [],
+  "runtime_meta": {},
+  "scenes_are_code_built": true,
+  "scenes_static": [
+    {
+      "instances": [],
+      "lights": 0,
+      "lights_by_type": {},
+      "mesh_instances": 0,
+      "nodes": 6,
+      "scene": "res://addons/godot_rl_agents/sensors/sensors_2d/ExampleRaycastSensor2D.tscn",
+      "scripts": [
+        "res://addons/godot_rl_agents/sensors/sensors_2d/RaycastSensor2D.gd"
+      ],
+      "shadow_casters": 0,
+      "shadow_lights": 0,
+      "types": {
+        "CollisionShape2D": 1,
+        "Node2D": 3,
+        "RayCast2D": 1,
+        "StaticBody2D": 1
+      }
+    },
+    {
+      "instances": [],
+      "lights": 0,
+      "lights_by_type": {},
+      "mesh_instances": 0,
+      "nodes": 7,
+      "scene": "res://addons/godot_rl_agents/sensors/sensors_2d/RGBCameraSensor2D.tscn",
+      "scripts": [
+        "res://addons/godot_rl_agents/sensors/sensors_2d/RGBCameraSensor2D.gd"
+      ],
+      "shadow_casters": 0,
+      "shadow_lights": 0,
+      "types": {
+        "Camera2D": 1,
+        "Node2D": 1,
+        "RemoteTransform2D": 1,
+        "Sprite2D": 2,
+        "SubViewport": 1,
+        "Window": 1
+      }
+    },
+    {
+      "instances": [],
+      "lights": 0,
+      "lights_by_type": {},
+      "mesh_instances": 0,
+      "nodes": 1,
+      "scene": "res://addons/godot_rl_agents/sensors/sensors_2d/RaycastSensor2D.tscn",
+      "scripts": [
+        "res://addons/godot_rl_agents/sensors/sensors_2d/RaycastSensor2D.gd"
+      ],
+      "shadow_casters": 0,
+      "shadow_lights": 0,
+      "types": {
+        "Node2D": 1
+      }
+    },
+    {
+      "instances": [],
+      "lights": 0,
+      "lights_by_type": {},
+      "mesh_instances": 0,
+      "nodes": 2,
+      "scene": "res://addons/godot_rl_agents/sensors/sensors_3d/ExampleRaycastSensor3D.tscn",
+      "scripts": [],
+      "shadow_casters": 0,
+      "shadow_lights": 0,
+      "types": {
+        "Camera3D": 1,
+        "Node3D": 1
+      }
+    },
+    {
+      "instances": [],
+      "lights": 0,
+      "lights_by_type": {},
+      "mesh_instances": 0,
+      "nodes": 7,
+      "scene": "res://addons/godot_rl_agents/sensors/sensors_3d/RGBCameraSensor3D.tscn",
+      "scripts": [
+        "res://addons/godot_rl_agents/sensors/sensors_3d/RGBCameraSensor3D.gd"
+      ],
+      "shadow_casters": 0,
+      "shadow_lights": 0,
+      "types": {
+        "Camera3D": 1,
+        "Control": 1,
+        "Node3D": 1,
+        "RemoteTransform3D": 1,
+        "Sprite2D": 2,
+        "SubViewport": 1
+      }
+    },
+    {
+      "instances": [],
+      "lights": 0,
+      "lights_by_type": {},
+      "mesh_instances": 0,
+      "nodes": 7,
+      "scene": "res://addons/godot_rl_agents/sensors/sensors_3d/RaycastSensor3D.tscn",
+      "scripts": [
+        "res://addons/godot_rl_agents/sensors/sensors_3d/RaycastSensor3D.gd"
+      ],
+      "shadow_casters": 0,
+      "shadow_lights": 0,
+      "types": {
+        "Node3D": 1,
+        "RayCast3D": 6
+      }
+    },
+    {
+      "instances": [],
+      "lights": 0,
+      "lights_by_type": {},
+      "mesh_instances": 0,
+      "nodes": 1,
+      "scene": "res://arcade/approved/parry_pulse/view.tscn",
+      "scripts": [
+        "res://arcade/approved/parry_pulse/view.gd"
+      ],
+      "shadow_casters": 0,
+      "shadow_lights": 0,
+      "types": {
+        "Control": 1
+      }
+    },
+    {
+      "instances": [],
+      "lights": 0,
+      "lights_by_type": {},
+      "mesh_instances": 0,
+      "nodes": 1,
+      "scene": "res://scenes/dive_lampwell.tscn",
+      "scripts": [
+        "res://scripts/dive_env_lampwell.gd"
+      ],
+      "shadow_casters": 0,
+      "shadow_lights": 0,
+      "types": {
+        "Node3D": 1
+      }
+    },
+    {
+      "instances": [],
+      "lights": 0,
+      "lights_by_type": {},
+      "mesh_instances": 0,
+      "nodes": 1,
+      "scene": "res://scenes/interiors/cafe_row_coffee.tscn",
+      "scripts": [
+        "res://scripts/interiors/cafe_interior.gd"
+      ],
+      "shadow_casters": 0,
+      "shadow_lights": 0,
+      "types": {
+        "Node3D": 1
+      }
+    },
+    {
+      "instances": [],
+      "lights": 0,
+      "lights_by_type": {},
+      "mesh_instances": 0,
+      "nodes": 1,
+      "scene": "res://scenes/interiors/harbor_pawn.tscn",
+      "scripts": [
+        "res://scripts/interiors/pawn_interior.gd"
+      ],
+      "shadow_casters": 0,
+      "shadow_lights": 0,
+      "types": {
+        "Node3D": 1
+      }
+    },
+    {
+      "instances": [],
+      "lights": 0,
+      "lights_by_type": {},
+      "mesh_instances": 0,
+      "nodes": 1,
+      "scene": "res://scenes/intro.tscn",
+      "scripts": [
+        "res://scripts/intro.gd"
+      ],
+      "shadow_casters": 0,
+      "shadow_lights": 0,
+      "types": {
+        "Node3D": 1
+      }
+    },
+    {
+      "instances": [],
+      "lights": 0,
+      "lights_by_type": {},
+      "mesh_instances": 0,
+      "nodes": 1,
+      "scene": "res://scenes/main.tscn",
+      "scripts": [
+        "res://scripts/main.gd"
+      ],
+      "shadow_casters": 0,
+      "shadow_lights": 0,
+      "types": {
+        "Node3D": 1
+      }
+    },
+    {
+      "instances": [],
+      "lights": 0,
+      "lights_by_type": {},
+      "mesh_instances": 0,
+      "nodes": 1,
+      "scene": "res://scenes/skatepark/skatepark.tscn",
+      "scripts": [
+        "res://scripts/skatepark/skatepark.gd"
+      ],
+      "shadow_casters": 0,
+      "shadow_lights": 0,
+      "types": {
+        "Node3D": 1
+      }
+    }
+  ],
+  "scripts": {
+    "constructor_totals": {
+      "Area3D": 1,
+      "AudioStreamPlayer3D": 3,
+      "CPUParticles3D": 3,
+      "Camera3D": 19,
+      "CollisionShape3D": 27,
+      "Decal": 3,
+      "DirectionalLight3D": 4,
+      "GPUParticles3D": 1,
+      "Label3D": 22,
+      "MeshInstance3D": 85,
+      "MultiMeshInstance3D": 8,
+      "Node3D": 114,
+      "OmniLight3D": 18,
+      "RigidBody3D": 1,
+      "SpotLight3D": 5,
+      "StaticBody3D": 21,
+      "WorldEnvironment": 3
+    },
+    "light_constructors": 27,
+    "per_file": {
+      "addons/godot_rl_agents/sensors/sensors_3d/GridSensor3D.gd": {
+        "Area3D": 1,
+        "CollisionShape3D": 1,
+        "MeshInstance3D": 1
+      },
+      "addons/godot_rl_agents/sensors/sensors_3d/PositionSensor3D.gd": {
+        "MeshInstance3D": 1
+      },
+      "addons/player_build/pb_fx.gd": {
+        "CPUParticles3D": 1
+      },
+      "addons/player_build/pb_pieces.gd": {
+        "CollisionShape3D": 2,
+        "MeshInstance3D": 2,
+        "Node3D": 2,
+        "SpotLight3D": 1,
+        "StaticBody3D": 2
+      },
+      "addons/player_build/player_build_controller.gd": {
+        "MeshInstance3D": 1,
+        "Node3D": 1
+      },
+      "scripts/academy.gd": {
+        "Node3D": 2
+      },
+      "scripts/academy_rooms.gd": {
+        "MeshInstance3D": 1,
+        "Node3D": 4,
+        "OmniLight3D": 1
+      },
+      "scripts/agent_views.gd": {
+        "Camera3D": 1
+      },
+      "scripts/ambience.gd": {
+        "AudioStreamPlayer3D": 1
+      },
+      "scripts/art_kit.gd": {
+        "MeshInstance3D": 1
+      },
+      "scripts/beats.gd": {
+        "Camera3D": 1,
+        "Node3D": 1
+      },
+      "scripts/block_extras.gd": {
+        "MeshInstance3D": 1,
+        "Node3D": 5,
+        "OmniLight3D": 1
+      },
+      "scripts/camera_colliders.gd": {
+        "CollisionShape3D": 1,
+        "StaticBody3D": 1
+      },
+      "scripts/campus_crowd.gd": {
+        "Node3D": 4,
+        "OmniLight3D": 1
+      },
+      "scripts/countryside_dress.gd": {
+        "MultiMeshInstance3D": 2,
+        "Node3D": 1
+      },
+      "scripts/day_night.gd": {
+        "DirectionalLight3D": 1,
+        "SpotLight3D": 1,
+        "WorldEnvironment": 1
+      },
+      "scripts/day_one.gd": {
+        "MeshInstance3D": 2,
+        "Node3D": 7
+      },
+      "scripts/day_two.gd": {
+        "Label3D": 2,
+        "MeshInstance3D": 4,
+        "Node3D": 3
+      },
+      "scripts/dive.gd": {
+        "Camera3D": 1,
+        "MeshInstance3D": 1,
+        "Node3D": 5,
+        "OmniLight3D": 1
+      },
+      "scripts/dive_env_lampwell.gd": {
+        "DirectionalLight3D": 1,
+        "MultiMeshInstance3D": 1,
+        "OmniLight3D": 1
+      },
+      "scripts/dive_melee.gd": {
+        "Camera3D": 1,
+        "GPUParticles3D": 1,
+        "MeshInstance3D": 4,
+        "Node3D": 2
+      },
+      "scripts/free_loop.gd": {
+        "Node3D": 2
+      },
+      "scripts/gadgets/gadgets.gd": {
+        "Label3D": 1,
+        "MeshInstance3D": 2,
+        "Node3D": 8,
+        "SpotLight3D": 1
+      },
+      "scripts/gulls.gd": {
+        "Label3D": 1
+      },
+      "scripts/hearing.gd": {
+        "Camera3D": 1,
+        "Label3D": 2,
+        "MeshInstance3D": 2,
+        "Node3D": 3,
+        "OmniLight3D": 2
+      },
+      "scripts/hero_model.gd": {
+        "Label3D": 1,
+        "MeshInstance3D": 1,
+        "Node3D": 1
+      },
+      "scripts/home_base.gd": {
+        "Label3D": 1
+      },
+      "scripts/inspect_view.gd": {
+        "Camera3D": 1,
+        "MeshInstance3D": 1,
+        "Node3D": 1,
+        "OmniLight3D": 2
+      },
+      "scripts/interior_cards.gd": {
+        "MeshInstance3D": 1
+      },
+      "scripts/interior_dress.gd": {
+        "CollisionShape3D": 1,
+        "MeshInstance3D": 3,
+        "OmniLight3D": 2,
+        "SpotLight3D": 2,
+        "StaticBody3D": 1
+      },
+      "scripts/interiors/cafe_interior.gd": {
+        "OmniLight3D": 1
+      },
+      "scripts/interiors/interiors.gd": {
+        "CollisionShape3D": 1,
+        "Label3D": 1,
+        "MeshInstance3D": 2,
+        "StaticBody3D": 1
+      },
+      "scripts/interiors/pawn_interior.gd": {
+        "Node3D": 1,
+        "OmniLight3D": 1
+      },
+      "scripts/intro.gd": {
+        "Camera3D": 1,
+        "Node3D": 1
+      },
+      "scripts/lan_avatar.gd": {
+        "Label3D": 1,
+        "MeshInstance3D": 3
+      },
+      "scripts/lan_multiplayer.gd": {
+        "Node3D": 1
+      },
+      "scripts/look_pass.gd": {
+        "Decal": 2
+      },
+      "scripts/main.gd": {
+        "Camera3D": 3
+      },
+      "scripts/outskirts.gd": {
+        "CPUParticles3D": 1,
+        "CollisionShape3D": 2,
+        "MeshInstance3D": 2,
+        "MultiMeshInstance3D": 1,
+        "Node3D": 10,
+        "OmniLight3D": 1,
+        "StaticBody3D": 2
+      },
+      "scripts/person.gd": {
+        "Label3D": 1,
+        "MeshInstance3D": 1,
+        "Node3D": 7
+      },
+      "scripts/photo_mode.gd": {
+        "Camera3D": 1
+      },
+      "scripts/player.gd": {
+        "CPUParticles3D": 1,
+        "Camera3D": 1,
+        "CollisionShape3D": 2,
+        "MeshInstance3D": 3,
+        "Node3D": 2,
+        "RigidBody3D": 1
+      },
+      "scripts/poster_pass.gd": {
+        "MeshInstance3D": 2,
+        "Node3D": 1
+      },
+      "scripts/prop_kit.gd": {
+        "MeshInstance3D": 1,
+        "Node3D": 1
+      },
+      "scripts/prop_pass.gd": {
+        "MeshInstance3D": 1,
+        "Node3D": 2
+      },
+      "scripts/route_net.gd": {
+        "MeshInstance3D": 1
+      },
+      "scripts/skatepark/skatepark.gd": {
+        "CollisionShape3D": 3,
+        "Label3D": 2,
+        "MeshInstance3D": 6,
+        "OmniLight3D": 1,
+        "StaticBody3D": 1
+      },
+      "scripts/smart_props.gd": {
+        "CollisionShape3D": 1,
+        "Label3D": 1,
+        "MeshInstance3D": 1,
+        "Node3D": 1,
+        "StaticBody3D": 1
+      },
+      "scripts/street_density.gd": {
+        "MultiMeshInstance3D": 1
+      },
+      "scripts/town_art.gd": {
+        "CollisionShape3D": 2,
+        "Decal": 1,
+        "MeshInstance3D": 2,
+        "Node3D": 2,
+        "StaticBody3D": 2
+      },
+      "scripts/town_builder.gd": {
+        "CollisionShape3D": 4,
+        "MeshInstance3D": 10,
+        "MultiMeshInstance3D": 2,
+        "Node3D": 8,
+        "OmniLight3D": 1,
+        "StaticBody3D": 4
+      },
+      "scripts/town_infill.gd": {
+        "MeshInstance3D": 2
+      },
+      "scripts/traffic/traffic.gd": {
+        "AudioStreamPlayer3D": 1,
+        "Label3D": 1,
+        "MeshInstance3D": 7,
+        "MultiMeshInstance3D": 1,
+        "Node3D": 2
+      },
+      "scripts/traffic/vehicle.gd": {
+        "CollisionShape3D": 1,
+        "Label3D": 2,
+        "MeshInstance3D": 3
+      },
+      "scripts/unpacking.gd": {
+        "Label3D": 4,
+        "MeshInstance3D": 6,
+        "Node3D": 6
+      },
+      "scripts/v7_demo.gd": {
+        "Camera3D": 1
+      },
+      "scripts/v8_demo.gd": {
+        "Camera3D": 1
+      },
+      "scripts/voice_hooks.gd": {
+        "AudioStreamPlayer3D": 1
+      },
+      "scripts/world_builder.gd": {
+        "CollisionShape3D": 4,
+        "Label3D": 1,
+        "MeshInstance3D": 3,
+        "Node3D": 13,
+        "OmniLight3D": 2,
+        "StaticBody3D": 4
+      },
+      "tools/agent_client/skate_hooks_check.gd": {
+        "CollisionShape3D": 1,
+        "Node3D": 1,
+        "StaticBody3D": 1
+      },
+      "tools/gadgets_stills.gd": {
+        "Camera3D": 1
+      },
+      "tools/loop_check.gd": {
+        "Camera3D": 1
+      },
+      "tools/skate_slopes_check.gd": {
+        "CollisionShape3D": 1,
+        "StaticBody3D": 1
+      },
+      "tools/skatepark_check.gd": {
+        "Node3D": 1
+      },
+      "tools/skatepark_stills.gd": {
+        "Camera3D": 1,
+        "DirectionalLight3D": 1,
+        "Node3D": 1,
+        "WorldEnvironment": 1
+      },
+      "tools/skatepark_stills2.gd": {
+        "Camera3D": 1,
+        "DirectionalLight3D": 1,
+        "Node3D": 1,
+        "WorldEnvironment": 1
+      },
+      "tools/traffic_check.gd": {
+        "Camera3D": 1
+      }
+    },
+    "shadow_enabled_assignments": 4,
+    "shadow_enabled_by_file": {
+      "scripts/day_night.gd": 1,
+      "scripts/dive_env_lampwell.gd": 1,
+      "tools/skatepark_stills.gd": 1,
+      "tools/skatepark_stills2.gd": 1
+    }
+  },
+  "summary": {
+    "light_constructors_in_scripts": 27,
+    "over_budget": 0,
+    "runtime_scenes": 0,
+    "scenes": 13,
+    "static_nodes_total": 37
+  },
+  "tool": "scene_budget",
+  "version": "1.0.0"
+}

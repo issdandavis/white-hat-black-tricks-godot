@@ -1,0 +1,187 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://harbor_end_street_preview.tscn" id="1_kbygv"]
+[ext_resource type="Script" path="res://scripts/harbor_street_dresser.gd" id="2_4ndne"]
+[ext_resource type="Material" path="res://materials/harbor_cherry_blossom.tres" id="3_elsut"]
+[ext_resource type="Material" path="res://materials/harbor_rhodo_shrub.tres" id="4_1dv0a"]
+[ext_resource type="Material" path="res://materials/harbor_fallen_petals.tres" id="5_q2c2x"]
+[ext_resource type="Material" path="res://materials/harbor_wet_sidewalk_kit_slabs.tres" id="6_cpyv1"]
+[ext_resource type="Script" path="res://crowd/crowd_life_spot.gd" id="7_e0rmv"]
+[ext_resource type="Script" path="res://crowd/harbor_crowd_manager.gd" id="8_j2hq4"]
+[ext_resource type="PackedScene" path="res://assets/characters/mara/mara.glb" id="9_7howd"]
+[ext_resource type="PackedScene" path="res://assets/characters/theo/theo.glb" id="10_s7o8n"]
+[ext_resource type="PackedScene" path="res://assets/characters/gus/gus.glb" id="11_co258"]
+
+[node name="HarborEndStreetPopulated" type="Node3D" unique_id=1520525194]
+
+[node name="StreetPreview" type="Node3D" parent="." unique_id=33785364 instance=ExtResource("1_kbygv")]
+script = ExtResource("2_4ndne")
+blossom_material = ExtResource("3_elsut")
+shrub_material = ExtResource("4_1dv0a")
+petal_material = ExtResource("5_q2c2x")
+slab_sidewalk_material = ExtResource("6_cpyv1")
+
+[node name="CrowdFrame" type="Node3D" parent="." unique_id=1729608978]
+transform = Transform3D(1, 0, 0, 0, 0.9975641, 0.06975647, 0, -0.06975647, 0.9975641, 0, 0, 0)
+
+[node name="LifeSpots" type="Node3D" parent="CrowdFrame" unique_id=707021102]
+
+[node name="Books_Window" type="Node3D" parent="CrowdFrame/LifeSpots" unique_id=204060320]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -13.45, 0.15, -5)
+script = ExtResource("7_e0rmv")
+dwell_min = 8.0
+dwell_max = 18.0
+start_occupied = true
+
+[node name="Books_Awning" type="Node3D" parent="CrowdFrame/LifeSpots" unique_id=535256291]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -13.25, 0.15, -9.6)
+script = ExtResource("7_e0rmv")
+spot_type = 3
+dwell_min = 10.0
+dwell_max = 22.0
+
+[node name="Tideline_Window_A" type="Node3D" parent="CrowdFrame/LifeSpots" unique_id=1904301767]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -13.45, 0.15, -12.1)
+script = ExtResource("7_e0rmv")
+dwell_min = 8.0
+dwell_max = 18.0
+start_occupied = true
+
+[node name="Tideline_Chat" type="Node3D" parent="CrowdFrame/LifeSpots" unique_id=1805035633]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -12.75, 0.15, -15.6)
+script = ExtResource("7_e0rmv")
+spot_type = 1
+dwell_min = 14.0
+dwell_max = 30.0
+start_occupied = true
+
+[node name="Tideline_Window_B" type="Node3D" parent="CrowdFrame/LifeSpots" unique_id=1974072630]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -13.45, 0.15, -17.7)
+script = ExtResource("7_e0rmv")
+dwell_max = 14.0
+
+[node name="Tideline_Hardware_Awning" type="Node3D" parent="CrowdFrame/LifeSpots" unique_id=2044910897]
+transform = Transform3D(0.34202015, 0, 0.9396926, 0, 1, 0, -0.9396926, 0, 0.34202015, -13.3, 0.15, -19)
+script = ExtResource("7_e0rmv")
+spot_type = 3
+dwell_min = 12.0
+dwell_max = 26.0
+start_occupied = true
+
+[node name="Hardware_Window_A" type="Node3D" parent="CrowdFrame/LifeSpots" unique_id=783418034]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -13.45, 0.15, -21.2)
+script = ExtResource("7_e0rmv")
+dwell_min = 8.0
+start_occupied = true
+
+[node name="Hardware_Window_B" type="Node3D" parent="CrowdFrame/LifeSpots" unique_id=609279912]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -13.45, 0.15, -23.4)
+script = ExtResource("7_e0rmv")
+dwell_max = 14.0
+
+[node name="Hardware_Chat" type="Node3D" parent="CrowdFrame/LifeSpots" unique_id=717474268]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -12.6, 0.15, -28.4)
+script = ExtResource("7_e0rmv")
+spot_type = 1
+dwell_min = 14.0
+dwell_max = 30.0
+start_occupied = true
+
+[node name="Netside_Window" type="Node3D" parent="CrowdFrame/LifeSpots" unique_id=390986346]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -13.45, 0.15, -33.2)
+script = ExtResource("7_e0rmv")
+dwell_max = 14.0
+
+[node name="Far_Curb_Phone" type="Node3D" parent="CrowdFrame/LifeSpots" unique_id=979039322]
+transform = Transform3D(-0.9396926, 0, 0.3420202, 0, 1, 0, -0.3420202, 0, -0.9396926, -10.8, 0.15, -7.4)
+script = ExtResource("7_e0rmv")
+spot_type = 4
+dwell_max = 14.0
+start_occupied = true
+
+[node name="Far_Curb_Phone_2" type="Node3D" parent="CrowdFrame/LifeSpots" unique_id=2126575458]
+transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, -10.8, 0.15, -36)
+script = ExtResource("7_e0rmv")
+spot_type = 4
+dwell_min = 5.0
+dwell_max = 12.0
+
+[node name="Cherry_Lean" type="Node3D" parent="CrowdFrame/LifeSpots" unique_id=1311363256]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.2, 0.15, -3.6)
+script = ExtResource("7_e0rmv")
+spot_type = 2
+dwell_min = 10.0
+dwell_max = 22.0
+start_occupied = true
+
+[node name="Cherry_Chat" type="Node3D" parent="CrowdFrame/LifeSpots" unique_id=1334879179]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.95, 0.15, -8.2)
+script = ExtResource("7_e0rmv")
+spot_type = 1
+dwell_min = 14.0
+dwell_max = 30.0
+start_occupied = true
+
+[node name="Cherry_Phone" type="Node3D" parent="CrowdFrame/LifeSpots" unique_id=289239180]
+transform = Transform3D(-0.50000006, 0, -0.8660254, 0, 1, 0, 0.8660254, 0, -0.50000006, 2.05, 0.15, -14.5)
+script = ExtResource("7_e0rmv")
+spot_type = 4
+dwell_min = 5.0
+dwell_max = 12.0
+
+[node name="Rockery_Lean" type="Node3D" parent="CrowdFrame/LifeSpots" unique_id=1801677396]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.2, 0.15, -19.5)
+script = ExtResource("7_e0rmv")
+spot_type = 2
+dwell_min = 8.0
+dwell_max = 18.0
+
+[node name="Rockery_Lean_2" type="Node3D" parent="CrowdFrame/LifeSpots" unique_id=990020707]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.2, 0.15, -31)
+script = ExtResource("7_e0rmv")
+spot_type = 2
+dwell_min = 8.0
+dwell_max = 18.0
+
+[node name="Uphill_Phone" type="Node3D" parent="CrowdFrame/LifeSpots" unique_id=473992822]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2, 0.15, 14)
+script = ExtResource("7_e0rmv")
+spot_type = 4
+dwell_min = 5.0
+dwell_max = 12.0
+
+[node name="Cherry_Phone_Near" type="Node3D" parent="CrowdFrame/LifeSpots" unique_id=109237211]
+transform = Transform3D(-0.8660254, 0, -0.50000006, 0, 1, 0, 0.50000006, 0, -0.8660254, 2.05, 0.15, 0.6)
+script = ExtResource("7_e0rmv")
+spot_type = 4
+dwell_max = 14.0
+start_occupied = true
+
+[node name="Books_Corner_Chat" type="Node3D" parent="CrowdFrame/LifeSpots" unique_id=261207316]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -12.55, 0.15, -0.8)
+script = ExtResource("7_e0rmv")
+spot_type = 1
+dwell_min = 14.0
+dwell_max = 30.0
+start_occupied = true
+
+[node name="Cam_CrowdHero" type="Camera3D" parent="CrowdFrame" unique_id=1900618161]
+transform = Transform3D(0.9970312, -0.001291984, 0.07698761, 0, 0.9998592, 0.01677935, -0.07699845, -0.016729536, 0.99689084, -0.7, 1.8, 8.5)
+fov = 54.0
+far = 6000.0
+
+[node name="Cam_CrowdSidewalk" type="Camera3D" parent="CrowdFrame" unique_id=612037326]
+transform = Transform3D(0.95948666, 0.010719978, -0.28155, 0, 0.99927586, 0.0380473, 0.281754, -0.036505874, 0.9587919, -2.1, 1.5, 2.6)
+fov = 50.0
+far = 6000.0
+
+[node name="Cam_CrowdFlow" type="Camera3D" parent="CrowdFrame" unique_id=52101177]
+transform = Transform3D(0.99930555, -0.0054321275, 0.036864165, 0, 0.9893169, 0.14578101, -0.037262242, -0.14567977, 0.9886298, -3.2, 9, 17)
+fov = 56.0
+far = 6000.0
+
+[node name="HarborCrowd" type="Node3D" parent="." unique_id=1753332175]
+script = ExtResource("8_j2hq4")
+body_scenes = Array[PackedScene]([ExtResource("9_7howd"), ExtResource("10_s7o8n"), ExtResource("11_co258")])
+body_ids = PackedStringArray("mara", "theo", "gus")
+obstacles = PackedVector3Array(2.7, 20, 0.16, 2.7, -10, 0.16, 2.7, -40, 0.16, 2.7, -70, 0.16, 2.7, -100, 0.16, 2.7, -130, 0.16)

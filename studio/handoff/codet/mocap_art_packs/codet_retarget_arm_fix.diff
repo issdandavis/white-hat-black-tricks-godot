@@ -1,0 +1,55 @@
+--- a/motion_packs/retarget.py
++++ b/motion_packs/retarget.py
+@@ -63,6 +63,28 @@
+     return pos
+ 
+ 
++def _wrap(a: np.ndarray) -> np.ndarray:
++    return (a + np.pi) % (2.0 * np.pi) - np.pi
++
++
++def _best_xzy(r: np.ndarray, ix: int, iz: int) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
++    """FIX (Graphy 2): XZY Euler has two solutions (x, z, y) and (x+pi, pi-z, y+pi). Pick, per frame, the one that
++    violates the body_spec pitch/roll limits least, so overhead reaches land on -2.8 pitch instead of a wrapped +3.14."""
++    from .body_dofs import DOF_LOWER, DOF_UPPER
++    x1, z1, y1 = matrix_to_euler_xzy(r)
++    x2, z2, y2 = _wrap(x1 + np.pi), _wrap(np.pi - z1), _wrap(y1 + np.pi)
++
++    def near_x(x: np.ndarray) -> np.ndarray:  # 2*pi-equivalent pitch closest to the legal range
++        c = 0.5 * (DOF_LOWER[ix] + DOF_UPPER[ix])
++        return c + _wrap(x - c)
++    x1, x2 = near_x(x1), near_x(x2)
++    def viol(x: np.ndarray, z: np.ndarray) -> np.ndarray:
++        return (np.maximum(0, DOF_LOWER[ix] - x) + np.maximum(0, x - DOF_UPPER[ix])
++                + np.maximum(0, DOF_LOWER[iz] - z) + np.maximum(0, z - DOF_UPPER[iz]))
++    use2 = viol(x2, z2) + 1e-9 < viol(x1, z1)
++    return np.where(use2, x2, x1), np.where(use2, z2, z1), np.where(use2, y2, y1)
++
++
+ def retarget_bvh_to_20dof(
+     bvh: BVHData,
+     clip_id: str,
+@@ -105,8 +127,10 @@
+         r_nk = r_nk @ _joint_rel_matrices(bvh, j_head, ref_idx)
+ 
+     # Arms: T-pose is horizontal (+X left, -X right); body_spec rest pose is arms straight down (-Y).
+-    r_la = np.einsum("ij,tjk->tik", _rot_z(np.array(np.pi / 2.0)), _joint_rel_matrices(bvh, j_l_arm, ref_idx))
+-    r_ra = np.einsum("ij,tjk->tik", _rot_z(np.array(-np.pi / 2.0)), _joint_rel_matrices(bvh, j_r_arm, ref_idx))
++    # FIX (Graphy 2): the T-pose offset must be applied on the RIGHT (rest-frame) side: R_from_down = L_rel @ Rz(+-90deg).
++    # Codet's original Rz @ L turned forward/back arm swings into sideways abduction (arm-forward -> pitch +1.57, roll +1.57).
++    r_la = np.einsum("tij,jk->tik", _joint_rel_matrices(bvh, j_l_arm, ref_idx), _rot_z(np.array(np.pi / 2.0)))
++    r_ra = np.einsum("tij,jk->tik", _joint_rel_matrices(bvh, j_r_arm, ref_idx), _rot_z(np.array(-np.pi / 2.0)))
+     r_lf = _joint_rel_matrices(bvh, j_l_fore, ref_idx)
+     r_rf = _joint_rel_matrices(bvh, j_r_fore, ref_idx)
+ 
+@@ -135,8 +159,8 @@
+     q_raw[:, DOF_INDEX["neck_pitch"]] = nkx
+ 
+     # Shoulders
+-    slx, slz, _ = matrix_to_euler_xzy(r_la)
+-    srx, srz, _ = matrix_to_euler_xzy(r_ra)
++    slx, slz, _ = _best_xzy(r_la, DOF_INDEX["shoulder_l_pitch"], DOF_INDEX["shoulder_l_roll"])
++    srx, srz, _ = _best_xzy(r_ra, DOF_INDEX["shoulder_r_pitch"], DOF_INDEX["shoulder_r_roll"])
+     q_raw[:, DOF_INDEX["shoulder_l_pitch"]] = slx
+     q_raw[:, DOF_INDEX["shoulder_l_roll"]] = slz
+     q_raw[:, DOF_INDEX["shoulder_r_pitch"]] = srx

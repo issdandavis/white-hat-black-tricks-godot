@@ -1,0 +1,26 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/wet_sidewalk.gdshader" id="1_be6an"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_be6an")
+shader_parameter/concrete_color = Color(0.58, 0.57, 0.54, 1)
+shader_parameter/slab_tone_variation = 0.07
+shader_parameter/grit_normal = 0.7
+shader_parameter/procedural_joints = false
+shader_parameter/slab_len_m = 1.5
+shader_parameter/slab_width_m = 3.0
+shader_parameter/joint_width_m = 0.014
+shader_parameter/moss_tint = Color(0.25, 0.33, 0.12, 1)
+shader_parameter/moss_amount = 0.75
+shader_parameter/edge_wear = 0.5
+shader_parameter/wetness = 0.85
+shader_parameter/wet_darken = 0.38
+shader_parameter/rough_dry = 0.82
+shader_parameter/rough_damp = 0.36
+shader_parameter/rough_puddle = 0.05
+shader_parameter/puddle_scale_m = 3.2
+shader_parameter/puddle_coverage = 0.24
+shader_parameter/drain_side_x = 0.0
+shader_parameter/curb_damp = 0.6

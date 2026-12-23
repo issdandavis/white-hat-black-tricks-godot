@@ -37,6 +37,25 @@ uniform float cheek_flush = 0.07;      // albedo warmth on cheeks/nose
 uniform float freckles = 0.0;          // 0 = none
 uniform vec3 freckle_color : source_color = vec3(0.55, 0.32, 0.2);
 
+// ---- Pass 3 (Dec 16): painted face detail (face surface only). detail RGBA = lips, blush, eye socket, stubble;
+// paint RGBA = wrinkle/lip-line normal (RG), spots (B: freckles, moles, age spots), crease cavity (A)
+uniform bool has_face_detail = false;
+uniform sampler2D face_detail_tex : hint_default_black, filter_linear_mipmap_anisotropic;
+uniform sampler2D face_paint_tex : hint_default_black, filter_linear_mipmap_anisotropic;
+uniform vec3 lip_tint : source_color = vec3(0.86, 0.58, 0.58);   // multiplies albedo
+uniform float lip_amt = 0.55;
+uniform float lip_gloss = 0.16;                                   // roughness drop on the lips (natural sheen)
+uniform vec3 blush_tint : source_color = vec3(1.0, 0.80, 0.78);
+uniform float blush_amt = 0.30;
+uniform vec3 socket_tint : source_color = vec3(0.80, 0.70, 0.72);
+uniform float socket_amt = 0.30;
+uniform vec3 stubble_color : source_color = vec3(0.16, 0.12, 0.10);
+uniform float stubble_amt = 0.0;
+uniform vec3 spot_tint : source_color = vec3(0.62, 0.42, 0.30);
+uniform float spot_amt = 0.6;
+uniform float wrinkle_strength = 1.0;
+uniform float cavity_amt = 0.25;
+
 float hash21(vec2 p) { p = fract(p * vec2(234.34, 435.345)); p += dot(p, p + 34.23); return fract(p.x * p.y); }
 
 void fragment() {
@@ -58,11 +77,24 @@ void fragment() {
 		float spot = step(0.78, h) * smoothstep(0.32, 0.12, d) * masks.a * freckles;
 		alb = mix(alb, alb * freckle_color * 1.6, clamp(spot, 0.0, 0.6));
 	}
+	vec4 fd = vec4(0.0);
+	vec4 fp = vec4(0.5, 0.5, 0.0, 0.0);
+	if (has_face_detail) {
+		fd = texture(face_detail_tex, UV);
+		fp = texture(face_paint_tex, UV);
+		alb = mix(alb, alb * blush_tint, fd.g * blush_amt);
+		alb = mix(alb, alb * socket_tint, fd.b * socket_amt);
+		alb = mix(alb, alb * lip_tint, fd.r * lip_amt);
+		alb = mix(alb, alb * spot_tint, clamp(fp.b * spot_amt, 0.0, 0.85));
+		alb = mix(alb, stubble_color, clamp(fd.a * stubble_amt, 0.0, 0.9));
+		alb *= 1.0 - fp.a * cavity_amt;
+	}
 	ALBEDO = alb;
 	// normals: base map + tiling pores (reoriented normal mapping); pores fade in thin/lip areas a little
 	// (normal textures may be imported 2-channel: rebuild z from xy, as Godot's own NORMAL_MAP path does)
 	vec3 n1 = vec3(texture(normal_tex, UV).xy * 2.0 - 1.0, 0.0);
 	n1.xy *= normal_strength;
+	n1.xy += (fp.rg * 2.0 - 1.0) * wrinkle_strength * float(has_face_detail);
 	n1.z = sqrt(max(0.0, 1.0 - dot(n1.xy, n1.xy)));
 	vec3 n2 = vec3(texture(pore_tex, UV * pore_scale).xy * 2.0 - 1.0, 0.0);
 	n2.xy *= pore_strength * (1.0 - 0.5 * thin);
@@ -75,6 +107,9 @@ void fragment() {
 	float r = texture(rough_tex, UV).g * rough_mul;
 	r += (texture(micro_rough_tex, UV * pore_scale).r - 0.5) * 0.18;
 	r -= masks.r * tzone_oil;
+	r -= fd.r * lip_gloss;                  // lips: soft natural sheen
+	r += fd.a * stubble_amt * 0.12;         // stubble reads matte
+	r += fp.a * 0.08;                       // creases hold less oil
 	ROUGHNESS = clamp(r, rough_min, rough_max);
 	METALLIC = 0.0;
 	SPECULAR = specular_level;

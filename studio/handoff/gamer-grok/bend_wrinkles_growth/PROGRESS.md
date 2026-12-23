@@ -1,0 +1,11 @@
+# GRA-50 bend / wrinkles / growth — progress
+Work dir: /workspace/gra50_bend_wrinkles_growth (staging copy goes to /workspace/college-hacker-game/studio/handoff/gamer-grok/bend_wrinkles_growth/)
+- 13:35 PT started. Finger joints frozen (2 keys, <0.05 deg) in type_laptop_desk, talk_excited_explain, check_phone_stand in original + v9c + v10 anim GLBs, both chars. Only pickup_interact has finger motion. Cause: source clips had static fingers; bake_poses overwrote fingers with one static pose per frame.
+- 13:45 PT bend/add_finger_motion.py adds 24fps finger curl deltas on top of baked pose for the 3 clips -> bend/{jules,mara}_tasks_cutscenes_v10_bend.glb. Blender playback measure bend/measure/*.json confirms joints now move (typing PIP up to 11.6 deg, gesture PIP up to 23 deg, phone thumb 14 deg; v10 <=0.5 deg).
+- 14:05 PT wrinkle: wrinkle/bake_wrinkle_attrs.py bakes per-vertex joint coords into UV maps (float; vertex colours were 8-bit -> jagged). wrinkle/wrinkle_render.py = Blender material: strain = flex * palm_depth / zone_len; formula lambda=3.75mm, eps_c=0.112 (h=0.4mm, Ef=100kPa, Es=10kPa, nu 0.45). Renders wrinkle/r/j7_*, j8_*: straight clean, half/bent show transverse crease lines on palm side of joints. Bugs fixed: flexion image not updating; slot read from wrong channel; flexion sign -> use local-X twist.
+- Next: bend strips/video, Godot shader, growth sim.
+- 14:10 PT Godot wrinkle shader (compat, attrs packed into COLOR) verified: wrinkles off vs on straight = identical; half/bent show palm-side crease lines for Jules and Mara. renders in wrinkle/godot/renders.
+- 14:10 PT bend strips rendered; gesture/phone cameras reframed and re-rendering (run_strips2.sh). bend/bend_summary.txt = measured joint ranges.
+- 14:11 PT growth viz: growth/growth_viz.py (matplotlib in .venv) -> growth/renders/*.png + growth_sequence.mp4.
+- 14:21 PT resumed after interrupt. New priority (Issac 2:20 PM): real growth skeleton models -> growth/real_refs/. bend/run_videos.sh still running (pid 580335).
+- 14:37 PT real skeleton stages rendered: growth/real_skel/renders/real_{normal,disuse}_*.png (fixed disuse thickness reference to normal adult). Wrinkle shader softened (strength 0.55, normal_gain 0.5, darken 0.22, narrower envelope 0.62, fwidth anti-speckle); old shader kept as skin_wrinkle_v1_dense.gdshader, old renders in godot/renders_v1_dense.

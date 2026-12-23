@@ -1,0 +1,269 @@
+{
+  "schema": "skatepark_ab_metrics/v1",
+  "policy": "/workspace/shared-tools/skatepark_ml/artifacts/ml_path_bend_policy_skatepark.json",
+  "inference": "ml_path_bender.gd scalar float32 math",
+  "simulation": "deterministic 60 Hz kinematic proxy of LocomotionSkateController steering law (not a Godot physics run)",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "courses": {
+    "flat_cruise": {
+      "description": "Flat plaza cruise with a gentle S drift",
+      "speed_mps": 4.15,
+      "length_m": 30.0,
+      "metrics": {
+        "ml_off": {
+          "lateral_err_m": 0.4893,
+          "lateral_err_max_m": 0.75,
+          "heading_err_deg": 5.9333,
+          "board_gap_m": 0.0,
+          "board_gap_max_m": 0.0,
+          "board_chatter_mps": 0.0,
+          "landing_shock_mps": 0.0,
+          "landing_lateral_err_m": 0.0,
+          "mean_lean_rad": 0.0
+        },
+        "ml_on": {
+          "lateral_err_m": 0.0287,
+          "lateral_err_max_m": 0.1697,
+          "heading_err_deg": 0.89,
+          "board_gap_m": 0.0,
+          "board_gap_max_m": 0.0,
+          "board_chatter_mps": 0.0005,
+          "landing_shock_mps": 0.0,
+          "landing_lateral_err_m": 0.0,
+          "mean_lean_rad": 0.0554
+        },
+        "graphy_reference": {
+          "lateral_err_m": 0.023,
+          "lateral_err_max_m": 0.1697,
+          "heading_err_deg": 0.83,
+          "board_gap_m": 0.0,
+          "board_gap_max_m": 0.0,
+          "board_chatter_mps": 0.0005,
+          "landing_shock_mps": 0.0,
+          "landing_lateral_err_m": 0.0,
+          "mean_lean_rad": 0.0182
+        }
+      },
+      "checks": {
+        "lateral_err_m": {
+          "ml_off": 0.4893,
+          "ml_on": 0.0287,
+          "change_pct": -94.1,
+          "improved": true
+        },
+        "heading_err_deg": {
+          "ml_off": 5.9333,
+          "ml_on": 0.89,
+          "change_pct": -85.0,
+          "improved": true
+        }
+      }
+    },
+    "bumpy_coping": {
+      "description": "Rough asphalt with rounded coping lips every 3.2 m",
+      "speed_mps": 3.9,
+      "length_m": 30.0,
+      "metrics": {
+        "ml_off": {
+          "lateral_err_m": 0.5694,
+          "lateral_err_max_m": 0.75,
+          "heading_err_deg": 8.0467,
+          "board_gap_m": 0.0059,
+          "board_gap_max_m": 0.056,
+          "board_chatter_mps": 0.2741,
+          "landing_shock_mps": 0.0,
+          "landing_lateral_err_m": 0.0,
+          "mean_lean_rad": 0.0
+        },
+        "ml_on": {
+          "lateral_err_m": 0.0483,
+          "lateral_err_max_m": 0.1703,
+          "heading_err_deg": 0.97,
+          "board_gap_m": 0.0007,
+          "board_gap_max_m": 0.0088,
+          "board_chatter_mps": 0.0721,
+          "landing_shock_mps": 0.0,
+          "landing_lateral_err_m": 0.0,
+          "mean_lean_rad": 0.0892
+        },
+        "graphy_reference": {
+          "lateral_err_m": 0.0333,
+          "lateral_err_max_m": 0.1704,
+          "heading_err_deg": 0.85,
+          "board_gap_m": 0.002,
+          "board_gap_max_m": 0.0301,
+          "board_chatter_mps": 0.1483,
+          "landing_shock_mps": 0.0,
+          "landing_lateral_err_m": 0.0,
+          "mean_lean_rad": 0.0306
+        }
+      },
+      "checks": {
+        "lateral_err_m": {
+          "ml_off": 0.5694,
+          "ml_on": 0.0483,
+          "change_pct": -91.5,
+          "improved": true
+        },
+        "heading_err_deg": {
+          "ml_off": 8.0467,
+          "ml_on": 0.97,
+          "change_pct": -87.9,
+          "improved": true
+        },
+        "board_gap_m": {
+          "ml_off": 0.0059,
+          "ml_on": 0.0007,
+          "change_pct": -88.1,
+          "improved": true
+        },
+        "board_chatter_mps": {
+          "ml_off": 0.2741,
+          "ml_on": 0.0721,
+          "change_pct": -73.7,
+          "improved": true
+        }
+      }
+    },
+    "banked_carve": {
+      "description": "S-curve carving through banked transitions and a bowl wall",
+      "speed_mps": 4.4,
+      "length_m": 36.0,
+      "metrics": {
+        "ml_off": {
+          "lateral_err_m": 0.62,
+          "lateral_err_max_m": 0.75,
+          "heading_err_deg": 19.4033,
+          "board_gap_m": 0.0012,
+          "board_gap_max_m": 0.0209,
+          "board_chatter_mps": 0.0107,
+          "landing_shock_mps": 0.0,
+          "landing_lateral_err_m": 0.0,
+          "mean_lean_rad": 0.0
+        },
+        "ml_on": {
+          "lateral_err_m": 0.1756,
+          "lateral_err_max_m": 0.33,
+          "heading_err_deg": 2.5633,
+          "board_gap_m": 0.0005,
+          "board_gap_max_m": 0.0144,
+          "board_chatter_mps": 0.0066,
+          "landing_shock_mps": 0.0,
+          "landing_lateral_err_m": 0.0,
+          "mean_lean_rad": 0.1492
+        },
+        "graphy_reference": {
+          "lateral_err_m": 0.1439,
+          "lateral_err_max_m": 0.2896,
+          "heading_err_deg": 2.18,
+          "board_gap_m": 0.0,
+          "board_gap_max_m": 0.0,
+          "board_chatter_mps": 0.0031,
+          "landing_shock_mps": 0.0,
+          "landing_lateral_err_m": 0.0,
+          "mean_lean_rad": 0.2158
+        }
+      },
+      "checks": {
+        "lateral_err_m": {
+          "ml_off": 0.62,
+          "ml_on": 0.1756,
+          "change_pct": -71.7,
+          "improved": true
+        },
+        "heading_err_deg": {
+          "ml_off": 19.4033,
+          "ml_on": 2.5633,
+          "change_pct": -86.8,
+          "improved": true
+        },
+        "board_gap_m": {
+          "ml_off": 0.0012,
+          "ml_on": 0.0005,
+          "change_pct": -58.3,
+          "improved": true
+        }
+      }
+    },
+    "trick_landing": {
+      "description": "Ollie pop, roll off a 0.75 m ledge, touchdown and recovery",
+      "speed_mps": 4.6,
+      "length_m": 20.0,
+      "metrics": {
+        "ml_off": {
+          "lateral_err_m": 0.5704,
+          "lateral_err_max_m": 0.75,
+          "heading_err_deg": 7.37,
+          "board_gap_m": 0.0017,
+          "board_gap_max_m": 0.0804,
+          "board_chatter_mps": 0.0476,
+          "landing_shock_mps": 0.1084,
+          "landing_lateral_err_m": 0.748,
+          "mean_lean_rad": 0.0,
+          "post_landing_recovery_s": null
+        },
+        "ml_on": {
+          "lateral_err_m": 0.0489,
+          "lateral_err_max_m": 0.1883,
+          "heading_err_deg": 2.21,
+          "board_gap_m": 0.0007,
+          "board_gap_max_m": 0.0239,
+          "board_chatter_mps": 0.0173,
+          "landing_shock_mps": 0.0435,
+          "landing_lateral_err_m": 0.1271,
+          "mean_lean_rad": 0.0826,
+          "post_landing_recovery_s": 0.933
+        },
+        "graphy_reference": {
+          "lateral_err_m": 0.0803,
+          "lateral_err_max_m": 0.3466,
+          "heading_err_deg": 3.1233,
+          "board_gap_m": 0.001,
+          "board_gap_max_m": 0.0412,
+          "board_chatter_mps": 0.0262,
+          "landing_shock_mps": 0.0536,
+          "landing_lateral_err_m": 0.2591,
+          "mean_lean_rad": 0.0501,
+          "post_landing_recovery_s": 1.683
+        }
+      },
+      "checks": {
+        "lateral_err_m": {
+          "ml_off": 0.5704,
+          "ml_on": 0.0489,
+          "change_pct": -91.4,
+          "improved": true
+        },
+        "heading_err_deg": {
+          "ml_off": 7.37,
+          "ml_on": 2.21,
+          "change_pct": -70.0,
+          "improved": true
+        },
+        "board_gap_m": {
+          "ml_off": 0.0017,
+          "ml_on": 0.0007,
+          "change_pct": -58.8,
+          "improved": true
+        },
+        "landing_shock_mps": {
+          "ml_off": 0.1084,
+          "ml_on": 0.0435,
+          "change_pct": -59.9,
+          "improved": true
+        },
+        "landing_lateral_err_m": {
+          "ml_off": 0.748,
+          "ml_on": 0.1271,
+          "change_pct": -83.0,
+          "improved": true
+        }
+      }
+    }
+  },
+  "all_checks_improved": true
+}

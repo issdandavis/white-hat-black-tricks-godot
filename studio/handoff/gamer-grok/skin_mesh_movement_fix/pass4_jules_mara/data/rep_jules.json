@@ -1,0 +1,97 @@
+{
+ "char": "jules",
+ "landmarks": {
+  "ez": 1.6906611918237784,
+  "ey": -0.13233327033873993,
+  "ex": 0.030238663592445918,
+  "ER": 0.01666402867481043,
+  "mz": 1.6182664036750793,
+  "my": -0.1537911742925644,
+  "hy": -0.0481780506670475,
+  "hz": 1.6489351987838745,
+  "nz": 1.5498400926589966,
+  "tip": [
+   1.6499272584915161,
+   -0.17693786323070526
+  ],
+  "cz": 1.5782664036750793
+ },
+ "params": {
+  "eye_s": 1.13,
+  "lid_open": 1.12,
+  "crease": 0.0009,
+  "cheek": 0.0022,
+  "hollow": 0.0009,
+  "under": 0.0018,
+  "jaw": 0.12,
+  "mouth_up": 0.0025,
+  "corner_up": 0.0012,
+  "chin_fwd": 0.0032,
+  "chin_up": 0.0,
+  "nose_n": 0.1,
+  "nose_up": 0.001,
+  "lip_z": 0.06,
+  "lip_fwd": 0.0,
+  "brow": 0.0024,
+  "temple": 0.05,
+  "fore_z": 0.0,
+  "smile_corner": 0.0006
+ },
+ "warped": [
+  "Jules_Body",
+  "Jules_Brow_L",
+  "Jules_Brow_R",
+  "Jules_BrowStrands_L",
+  "Jules_BrowStrands_R",
+  "Jules_Cap",
+  "Jules_CapBrim",
+  "Jules_CapButton",
+  "Jules_Eye_L",
+  "Jules_Eye_R",
+  "Jules_Hair",
+  "Jules_HairCards",
+  "Jules_Lashes",
+  "Jules_Mouth"
+ ],
+ "sculpt_max_move_mm": 10.4576707637018,
+ "sculpt_mean_face_move_mm": 3.1559434306218606,
+ "eye_centre_shift_mm": 3.3514488886030137e-07,
+ "cards_islands": 1066,
+ "cards_kept_under_cap": 1,
+ "hair": {
+  "tufts": 75,
+  "verts": 6300,
+  "faces": 4950,
+  "target": "Jules_Hair"
+ },
+ "collar_top_jag_mm_before": 24.676793033588275,
+ "collar": {
+  "band_verts_smoothed": 250,
+  "rib_verts": 1440,
+  "rib_faces": 1440,
+  "fourier_harmonics": 3
+ },
+ "tee_collar": {
+  "moved_down_mm": 59.125779945159664
+ },
+ "face_images": [
+  "jules_face_albedo",
+  "jules_face_rough",
+  "jules_face_normal"
+ ],
+ "albedo_mottle_rms_before": 0.05363006239257414,
+ "albedo_clean": {
+  "image": "jules_face_albedo",
+  "size": [
+   2048,
+   2048
+  ],
+  "k": 0.85,
+  "saved": "/tmp/p4/glb/tex_jules/jules_face_albedo.png"
+ },
+ "brow_clean": {
+  "image": "jules_brow_rgba_p3old",
+  "from": "/workspace/college-hacker-game/art-work/src/skinfix_dec16_p4/jules_brow_clean.png"
+ },
+ "export": "OK"
+}

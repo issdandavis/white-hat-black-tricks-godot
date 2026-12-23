@@ -98,7 +98,6 @@ __pycache__/
 /studio/lessons
 /studio/art
 /studio/audio
-/studio/handoff/gamer-grok/three_views_ref
 /studio/handoff/gamer-grok/controls_regression/shared-tool
 
 # Full-text copies of Issac's copyrighted books ("no part of this book may be reproduced")
@@ -118,3 +117,55 @@ web-export-prev-*/
 
 # Dec 13, 2026: keep book/chapter files out of the repo
 Chapters/
+
+# ---------------------------------------------------------------------------
+# Dec 22, 2026: Issac asked to push all game files and assets to the public repo.
+# Track the art, audio, render, screenshot and handoff assets that were ignored above,
+# while keeping private material, backups, caches, logs and exports out.
+# ---------------------------------------------------------------------------
+!art-work/
+!art-work/**
+!audio-work/
+!audio-work/**
+!renders/
+!renders/**
+!screenshots-*/
+!screenshots-*/**
+!tools_inbox/
+!tools_inbox/**
+!studio/handoff/**/renders/
+!studio/handoff/**/renders/**
+!*.wav
+!*.mp3
+!*.ogg
+!*.obj
+!*.bin
+!*.kra
+!*.tif
+!*.tiff
+
+# Keep out: engine caches, logs, backups and snapshots
+**/.godot/
+*.log
+**/logs/
+!other-projects/day-at-the-skatepark/assets/logs/
+!other-projects/day-at-the-skatepark/assets/logs/**
+**/*.bak*
+**/*~
+*.blend1
+**/backups/
+backups/
+**/pass1_snapshot/
+**/pass2_snapshot/
+art-work/backups/
+
+# Keep out: private course lessons (audio versions of lessons/)
+audio-work/lessons/
+
+# Keep out: files over GitHub's 100 MB limit (uploaded to the assets-dec22 release instead)
+art-work/research/deep_dive_dec22/gta6_work/Noj01-ScLv8.mp4
+audio-work/third_party/kokoro-onnx/kokoro-v1.0.onnx
+studio/handoff/gamer-grok/bend_wrinkles_growth/growth/real_refs/bodyparts3d/isa_BP3D_4.0_obj_99.zip
+
+# Keep out: private parts list of the dorm sim asset pack
+other-projects/dorm-sim-assets/items.json

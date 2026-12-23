@@ -17,6 +17,14 @@ uniform float specular_level = 0.3;
 uniform float sheen = 0.3;          // fabric fuzz at grazing angles
 uniform float sheen_tint = 0.7;
 uniform float detail_fade_end = 9.0; // metres
+// pass 3 (Dec 16): the weave also drives fibre cavities (albedo) and roughness, plus a soft large-scale
+// wear/lint variation, so fabric stops reading as one flat plastic value
+uniform bool p3_detail = false;
+uniform sampler2D grime_tex : hint_default_white, filter_linear_mipmap, repeat_enable;
+uniform float grime_scale = 2.5;
+uniform float grime_amt = 0.07;
+uniform float weave_cavity = 0.22;
+uniform float weave_rough = 0.10;
 
 void fragment() {
 	ALBEDO = texture(albedo_tex, UV).rgb * albedo_tint.rgb;
@@ -31,6 +39,12 @@ void fragment() {
 	n2.xy = -n2.xy;
 	NORMAL_MAP = normalize(n1 * dot(n1, n2) / n1.z - n2) * 0.5 + 0.5;
 	ROUGHNESS = roughness_val;
+	if (p3_detail) {
+		float w = clamp(length(n2.xy) * 2.2, 0.0, 1.0);
+		float g = texture(grime_tex, UV * grime_scale).r - 0.5;
+		ALBEDO *= (1.0 - weave_cavity * w * fade) * (1.0 + g * grime_amt * 2.0);
+		ROUGHNESS = clamp(roughness_val + weave_rough * (w - 0.3) * fade - g * 0.08, 0.3, 1.0);
+	}
 	METALLIC = 0.0;
 	SPECULAR = specular_level;
 	RIM = sheen;
