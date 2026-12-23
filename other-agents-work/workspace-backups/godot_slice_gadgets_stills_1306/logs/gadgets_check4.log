@@ -1,0 +1,442 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+INFILL {"alley":11,"back":52,"bikes":50,"cars":22,"corner":3,"mural":11,"parking":7,"shops":43} rejected: {"bounds":738,"placed":234,"rules":1474,"slope":198,"solid":2891}
+DENSITY pole 55
+DENSITY meter 74
+DENSITY bollard 228
+DENSITY stop 17
+DENSITY wire 48
+CAMERA_COLLIDERS 3
+TRAFFIC density=off cars=0 (headless: off unless --traffic) net={ "nodes": 21, "lanes": 53, "moves": 98, "kinds": { "none": 5, "stop": 12, "signal": 2, "dead": 2 }, "lane_m": 4246 }
+GADGET_OK   gadget registry loaded (1 gadgets)
+GADGET_OK   scanner starts locked and hidden
+GADGET_OK   crate prompt: [E] take the air-jet blower fan from the parts crate ($4)  ·  parts 0/6
+GADGET_FAIL bench prompt before parts: [E] take the air-jet blower fan from the parts crate ($4)  ·  parts 0/6
+GADGET_OK   no gadget prompt at unpacking spot (-5.0, 3.5, -10.15)
+GADGET_OK   no gadget prompt at unpacking spot (-4.3, 3.5, -10.15)
+GADGET_FAIL no gadget prompt at unpacking spot (-5.3, 3.5, -11.45)
+GADGET_OK   build refused without parts
+GADGET_OK   six parts collected from the crate through [E] (6)
+GADGET_OK   parts cost $20 (30 -> 10)
+GADGET_OK   no duplicate parts after all collected
+GADGET_FAIL bench prompt with all parts: All scanner parts collected. Build it at the bench.
+GADGET_FAIL built at the bench: scanner visible, crate gone
+GADGET_FAIL build credits handiness (0 -> 0)
+GADGET_FAIL scanner prompt: All scanner parts collected. Build it at the bench.
+GADGET_OK   save file holds flags.gadgets
+GADGET_OK   state cleared in memory
+GADGET_FAIL unlock state restored by load
+GADGET_FAIL scan starts from [E] at the scanner
+GADGET_SCAN_RESULT {}
+GADGET_HASH d751713988987e9331980363e24189ce
+GADGET_OK   two seeded scans identical (d751713988987e9331980363e24189ce)
+GADGET_FAIL some pages stuck (0: 0 tapped, 0 wiggled)
+GADGET_FAIL all pages scanned
+GADGET_FAIL finished book recorded in scans
+GADGET_FAIL scan grants study XP (int 0->0, disc 0->0)
+GADGET_FAIL closing the scan frees Jules
+GADGET_FAIL CampusOS scans list shows the book
+GADGET_FAIL scanned note is Markdown with chapters
+GADGET_FAIL CampusOS 'scan 1' command prints the note
+SCRIPT ERROR: Invalid access of index '0' on a base object of type: 'Array'.
+          at: _run (res://tools/gadgets_check.gd:149)
+          GDScript backtrace (most recent call first):
+              [0] _run (res://tools/gadgets_check.gd:149)
+              [1] prompt_at (res://tools/gadgets_check.gd:28)
+              [2] _frames (res://tools/gadgets_check.gd:14)
+WARNING: Adding 'Zeus_Belt' as child to 'Skeleton3D' will make owner 'jules_zeus' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)
+WARNING: Adding 'Zeus_BeltTail' as child to 'Skeleton3D' will make owner 'jules_zeus' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)
+WARNING: Adding 'Zeus_BeltTassel' as child to 'Skeleton3D' will make owner 'jules_zeus' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)
+WARNING: Adding 'Zeus_BoltCardboard' as child to 'Skeleton3D' will make owner 'jules_zeus' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)
+WARNING: Adding 'Zeus_BoltFoil' as child to 'Skeleton3D' will make owner 'jules_zeus' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)
+WARNING: Adding 'Zeus_CottonBeard' as child to 'Skeleton3D' will make owner 'jules_zeus' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)
+WARNING: Adding 'Zeus_Leaves_A' as child to 'Skeleton3D' will make owner 'jules_zeus' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)
+WARNING: Adding 'Zeus_Leaves_B' as child to 'Skeleton3D' will make owner 'jules_zeus' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)
+WARNING: Adding 'Zeus_ShoulderKnot' as child to 'Skeleton3D' will make owner 'jules_zeus' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)
+WARNING: Adding 'Zeus_Skirt' as child to 'Skeleton3D' will make owner 'jules_zeus' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)
+WARNING: Adding 'Zeus_Tee' as child to 'Skeleton3D' will make owner 'jules_zeus' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)
+WARNING: Adding 'Zeus_TogaTorso' as child to 'Skeleton3D' will make owner 'jules_zeus' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)
+WARNING: Adding 'Zeus_WreathBranch' as child to 'Skeleton3D' will make owner 'jules_zeus' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)
+WARNING: Adding 'Knight_Cape' as child to 'Skeleton3D' will make owner 'jules_knight' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)
+WARNING: Adding 'Knight_Cuirass' as child to 'Skeleton3D' will make owner 'jules_knight' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)
+WARNING: Adding 'Knight_Helmet' as child to 'Skeleton3D' will make owner 'jules_knight' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)
+WARNING: Adding 'Knight_Pauldron_L' as child to 'Skeleton3D' will make owner 'jules_knight' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)
+WARNING: Adding 'Knight_Pauldron_R' as child to 'Skeleton3D' will make owner 'jules_knight' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)
+WARNING: Adding 'Knight_PauldronBand_L' as child to 'Skeleton3D' will make owner 'jules_knight' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)
+WARNING: Adding 'Knight_PauldronBand_R' as child to 'Skeleton3D' will make owner 'jules_knight' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)
+WARNING: Adding 'Knight_Plume_A' as child to 'Skeleton3D' will make owner 'jules_knight' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)
+WARNING: Adding 'Knight_Plume_B' as child to 'Skeleton3D' will make owner 'jules_knight' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)
+WARNING: Adding 'Knight_PlumeHolder' as child to 'Skeleton3D' will make owner 'jules_knight' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)
+WARNING: Adding 'Knight_Rivets' as child to 'Skeleton3D' will make owner 'jules_knight' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)
+WARNING: Adding 'Knight_ShieldFace' as child to 'Skeleton3D' will make owner 'jules_knight' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)
+WARNING: Adding 'Knight_ShieldRim' as child to 'Skeleton3D' will make owner 'jules_knight' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)
+WARNING: Adding 'Knight_ShieldStrap' as child to 'Skeleton3D' will make owner 'jules_knight' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)
+WARNING: Adding 'Knight_SwordBlade' as child to 'Skeleton3D' will make owner 'jules_knight' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)
+WARNING: Adding 'Knight_SwordGrip' as child to 'Skeleton3D' will make owner 'jules_knight' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)
+WARNING: Adding 'Knight_SwordGuard' as child to 'Skeleton3D' will make owner 'jules_knight' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)
+WARNING: Adding 'Knight_SwordPommel' as child to 'Skeleton3D' will make owner 'jules_knight' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)
+WARNING: Adding 'Knight_Tee' as child to 'Skeleton3D' will make owner 'jules_knight' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)
+WARNING: Adding 'Knight_Visor' as child to 'Skeleton3D' will make owner 'jules_knight' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)
+WARNING: Adding 'Zeus_Belt' as child to 'Skeleton3D' will make owner 'jules_zeus' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)
+WARNING: Adding 'Zeus_BeltTail' as child to 'Skeleton3D' will make owner 'jules_zeus' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)
+WARNING: Adding 'Zeus_BeltTassel' as child to 'Skeleton3D' will make owner 'jules_zeus' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)
+WARNING: Adding 'Zeus_BoltCardboard' as child to 'Skeleton3D' will make owner 'jules_zeus' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)
+WARNING: Adding 'Zeus_BoltFoil' as child to 'Skeleton3D' will make owner 'jules_zeus' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)
+WARNING: Adding 'Zeus_CottonBeard' as child to 'Skeleton3D' will make owner 'jules_zeus' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)
+WARNING: Adding 'Zeus_Leaves_A' as child to 'Skeleton3D' will make owner 'jules_zeus' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)
+WARNING: Adding 'Zeus_Leaves_B' as child to 'Skeleton3D' will make owner 'jules_zeus' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)
+WARNING: Adding 'Zeus_ShoulderKnot' as child to 'Skeleton3D' will make owner 'jules_zeus' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)
+WARNING: Adding 'Zeus_Skirt' as child to 'Skeleton3D' will make owner 'jules_zeus' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)
+WARNING: Adding 'Zeus_Tee' as child to 'Skeleton3D' will make owner 'jules_zeus' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)
+WARNING: Adding 'Zeus_TogaTorso' as child to 'Skeleton3D' will make owner 'jules_zeus' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)
+WARNING: Adding 'Zeus_WreathBranch' as child to 'Skeleton3D' will make owner 'jules_zeus' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)
+WARNING: Adding 'Knight_Cape' as child to 'Skeleton3D' will make owner 'jules_knight' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)
+WARNING: Adding 'Knight_Cuirass' as child to 'Skeleton3D' will make owner 'jules_knight' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)
+WARNING: Adding 'Knight_Helmet' as child to 'Skeleton3D' will make owner 'jules_knight' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)
+WARNING: Adding 'Knight_Pauldron_L' as child to 'Skeleton3D' will make owner 'jules_knight' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)
+WARNING: Adding 'Knight_Pauldron_R' as child to 'Skeleton3D' will make owner 'jules_knight' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)
+WARNING: Adding 'Knight_PauldronBand_L' as child to 'Skeleton3D' will make owner 'jules_knight' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)
+WARNING: Adding 'Knight_PauldronBand_R' as child to 'Skeleton3D' will make owner 'jules_knight' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)
+WARNING: Adding 'Knight_Plume_A' as child to 'Skeleton3D' will make owner 'jules_knight' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)
+WARNING: Adding 'Knight_Plume_B' as child to 'Skeleton3D' will make owner 'jules_knight' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)
+WARNING: Adding 'Knight_PlumeHolder' as child to 'Skeleton3D' will make owner 'jules_knight' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)
+WARNING: Adding 'Knight_Rivets' as child to 'Skeleton3D' will make owner 'jules_knight' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)
+WARNING: Adding 'Knight_ShieldFace' as child to 'Skeleton3D' will make owner 'jules_knight' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)
+WARNING: Adding 'Knight_ShieldRim' as child to 'Skeleton3D' will make owner 'jules_knight' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)
+WARNING: Adding 'Knight_ShieldStrap' as child to 'Skeleton3D' will make owner 'jules_knight' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)
+WARNING: Adding 'Knight_SwordBlade' as child to 'Skeleton3D' will make owner 'jules_knight' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)
+WARNING: Adding 'Knight_SwordGrip' as child to 'Skeleton3D' will make owner 'jules_knight' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)
+WARNING: Adding 'Knight_SwordGuard' as child to 'Skeleton3D' will make owner 'jules_knight' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)
+WARNING: Adding 'Knight_SwordPommel' as child to 'Skeleton3D' will make owner 'jules_knight' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)
+WARNING: Adding 'Knight_Tee' as child to 'Skeleton3D' will make owner 'jules_knight' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)
+WARNING: Adding 'Knight_Visor' as child to 'Skeleton3D' will make owner 'jules_knight' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] apply (res://scripts/jules_costume.gd:27)
+         [1] set_costume (res://scripts/costume_events.gd:51)
+         [2] _process (res://scripts/costume_events.gd:70)

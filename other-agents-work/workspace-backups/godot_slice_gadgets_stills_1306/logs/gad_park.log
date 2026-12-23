@@ -1,0 +1,80 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PARK physics=DEFAULT rails=9 park_mode=true
+PARK_OK   park builds: park_mode on, 2 rails + 7 coping lips registered
+PARK bowl: max_y=-0.28 min_y=-2.00 worst board-vs-normal dot=0.972 grounded=326 events=["land", "revert", "revert"]
+PARK_OK   bowl: rode up the wall (peak -0.28 m)
+PARK_OK   bowl: stayed in the pit (low -2.00 m)
+PARK_OK   bowl: board stays on the surface normal (worst dot 0.972)
+PARK_OK   bowl: no bail
+PARK_OK   bowl: rolls back in (revert)
+PARK quarter: top=2.92 flew=true events=["land", "combo_bank", "land"]
+PARK_OK   quarter pipe: airs off the lip (peak 2.92 m)
+PARK_OK   quarter pipe: lands clean, no bail
+PARK ollie: apex=0.50 events=["pop", "land"]
+PARK_OK   ollie: apex 0.50 m in 0.4-1.0
+PARK_OK   ollie: pop + clean land
+PARK charge: apexes=[0.50118613243103, 0.65834331512451, 0.87336140871048] charges=[0.033, 0.2, 0.4]
+PARK_OK   charge: nothing pops while the button is held
+PARK_OK   charge: apex grows with the hold (0.50 < 0.66 < 0.87)
+PARK_OK   charge: tap 0.50 m, full 0.87 m
+PARK_OK   charge: pop events carry the charge [0.033, 0.2, 0.4]
+PARK buffer: ["pop", "land", "pop"]
+PARK_OK   landing buffer: a pop pressed just before touchdown fires on touchdown
+PARK combo: ["Indy Grab", "Kickflip"] pts=300 events=["land", "pop", "trick_start", "trick", "trick", "land"] [{ "air_t": 0.1, "fall": 0.049, "from": "", "impact": 0.981, "spin_deg": 0, "switch": false, "speed": 5.0, "seq": 18, "kind": "land", "t_ms": 0, "pos": [-1.0, 0.001, 15.0] }, { "from": "ground", "vy": 4.059, "speed": 4.828, "charge": 0.4, "seq": 19, "kind": "pop", "t_ms": 0, "pos": [-1.0, 0.001, 13.035] }, { "name": "Kickflip", "seq": 20, "kind": "trick_start", "t_ms": 0, "pos": [-1.0, 0.366, 12.552] }, { "name": "Indy Grab", "seq": 21, "kind": "trick", "t_ms": 0, "pos": [-1.0, 0.831, 10.54] }, { "name": "Kickflip", "seq": 22, "kind": "trick", "t_ms": 0, "pos": [-1.0, 0.689, 10.057] }, { "air_t": 0.833, "fall": 0.0, "from": "ground", "impact": 4.116, "spin_deg": 0, "switch": false, "speed": 4.828, "seq": 23, "kind": "land", "t_ms": 0, "pos": [-1.0, 0.001, 8.931] }]
+PARK_OK   combo: Kickflip + Indy Grab landed (["Indy Grab", "Kickflip"])
+PARK_OK   combo: clean landing
+PARK_OK   combo: banks after rolling (score 600)
+PARK 180: ["180"] events=["pop", "land"]
+PARK_OK   180: spun and landed (["180"])
+PARK manual: ticks=140 max|bal|=0.12 names=["Ollie", "Manual"] events=["pop", "land", "manual_start", "manual_end"]
+PARK_OK   manual: held 140 ticks with the meter countered (max |b| 0.12)
+PARK_OK   manual: keeps the combo alive past the bank window (["Ollie", "Manual"])
+PARK_OK   manual: combo with the manual banks after (score 352)
+PARK manual(no input): ["manual_start", "manual_end", "bail(balance)"]
+PARK_OK   manual: no input loses the balance (cause balance)
+PARK revert: ["land", "revert", "revert"] names=["Revert", "Revert"] heading -1.57 -> -1.57 [{ "air_t": 0.3, "fall": 0.792, "from": "", "impact": 4.116, "spin_deg": 0, "switch": false, "speed": 0.6, "seq": 35, "kind": "land", "t_ms": 0, "pos": [-3.91, -1.342, -8.0] }, { "why": "landing", "speed": 0.979, "seq": 36, "kind": "revert", "t_ms": 0, "pos": [-3.951, -1.385, -8.0] }, { "why": "stall", "speed": 1.0, "seq": 37, "kind": "revert", "t_ms": 0, "pos": [-3.92, -1.353, -8.0] }]
+PARK_OK   revert: Ctrl tap just after landing on a transition (no bail)
+PARK_OK   revert: joins the combo (["Revert", "Revert"])
+PARK_OK   revert: combo survives the transition
+PARK lip(quarter pipe): caught=true y=2.61 names=["Lip stall"] events=["lip_start", "lip_end", "land"] [{ "speed": 0.0, "seq": 38, "kind": "lip_start", "t_ms": 0, "pos": [0.0, 2.612, -7.021] }, { "t": 0.85, "bal": 0.123, "seq": 39, "kind": "lip_end", "t_ms": 0, "pos": [0.0, 2.612, -7.021] }, { "air_t": 0.0, "fall": 0.186, "from": "lip", "impact": 4.116, "spin_deg": 0, "switch": false, "speed": 2.5, "seq": 40, "kind": "land", "t_ms": 0, "pos": [0.0, 2.426, -6.679] }]
+PARK_OK   lip stall: quarter pipe caught at the coping (y 2.61)
+PARK_OK   lip stall: quarter pipe hold, drop in, clean land
+PARK_OK   lip stall: quarter pipe scores into the combo
+PARK lip(half-pipe): caught=true y=2.61 names=["Lip stall"] events=["lip_start", "lip_end", "land"] [{ "speed": 0.0, "seq": 41, "kind": "lip_start", "t_ms": 0, "pos": [6.979, 2.612, -8.008] }, { "t": 0.85, "bal": 0.123, "seq": 42, "kind": "lip_end", "t_ms": 0, "pos": [6.979, 2.612, -8.008] }, { "air_t": 0.0, "fall": 0.185, "from": "lip", "impact": 4.116, "spin_deg": 0, "switch": false, "speed": 2.5, "seq": 43, "kind": "land", "t_ms": 0, "pos": [7.321, 2.428, -8.008] }]
+PARK_OK   lip stall: half-pipe caught at the coping (y 2.61)
+PARK_OK   lip stall: half-pipe hold, drop in, clean land
+PARK_OK   lip stall: half-pipe scores into the combo
+PARK lip(bowl coping): caught=true y=0.03 names=["Lip stall", "Ollie"] events=["lip_start", "lip_end", "land"] [{ "speed": 0.0, "seq": 44, "kind": "lip_start", "t_ms": 0, "pos": [-2.95, 0.03, -8.0] }, { "t": 0.85, "bal": 0.123, "seq": 45, "kind": "lip_end", "t_ms": 0, "pos": [-2.95, 0.03, -8.0] }, { "air_t": 0.583, "fall": 1.95, "from": "lip", "impact": 5.479, "spin_deg": 0, "switch": false, "speed": 2.5, "seq": 46, "kind": "land", "t_ms": 0, "pos": [-4.874, -1.92, -8.0] }]
+PARK_OK   lip stall: bowl coping caught at the coping (y 0.03)
+PARK_OK   lip stall: bowl coping hold, drop in, clean land
+PARK_OK   lip stall: bowl coping scores into the combo
+PARK lip(overhold): ["lip_start", "bail(lip_overhold)"]
+PARK_OK   lip stall: held past 1.5 s bails (lip_overhold)
+PARK lip(no input): ["lip_start", "bail(balance)"]
+PARK_OK   lip stall: no balance input loses it (balance)
+PARK badland: ["pop", "bail(landing)"]
+PARK_OK   forced bad landing bails (cause landing)
+PARK_OK   bail: rider up and back on the board, combo cleared
+PARK unfinished: ["pop", "trick_start", "bail(unfinished_trick)"]
+PARK_OK   flip still running at touchdown bails (unfinished_trick)
+PARK wall: ["bail(wall)"]
+PARK_OK   wall hit at speed bails (cause wall)
+PARK_OK   slow wall bump does not bail
+PARK rail(balanced): grind ticks=118 max|bal|=0.11 events=["pop", "grind_start", "grind_end"]
+PARK_OK   rail: grind held to the end with balance countered (118 ticks, max |b| 0.11)
+PARK_OK   rail: balance meter moved but stayed under 1
+PARK rail(no input): ["pop", "grind_start", "grind_end", "bail(balance)"]
+PARK_OK   rail: no input loses balance (cause balance)
+PARK_OK   rail bail: back on the board
+PARK camera: standing fov=60.0 len=4.50  at 9 m/s fov=66.5 len=5.24
+PARK_OK   camera: wider and longer with speed (fov 60.0 -> 66.5, arm 4.50 -> 5.24)
+PARK camera air: arm 4.92 -> 5.70 tilt 0.132
+PARK_OK   camera: leans back and looks up in the air (arm +0.78, tilt 0.13 rad)
+PARK camera runs: bowl=[0, 3.10688825035599, 284] half=[0, 0.0, 0] quarter=[0, 0.0, 0]
+PARK_OK   camera: never inside geometry (bowl 0, half-pipe 0, quarter pipe 0 frames)
+PARK_OK   camera: stays above the rider in the pit (3.11 m over 284 frames)
+PARK_OK   Interiors: skatepark door registered, keeps the board
+SKATEPARK_EVENTS 75
+SKATEPARK_HASH b1a99fdadc5b07956d3e2454e53a93fe
+SKATEPARK_CHECK PASS 51/51

@@ -1,0 +1,187 @@
+[
+ {
+  "plan": {
+   "piece": "wall",
+   "pos": [
+    10.0,
+    0.0,
+    19.7
+   ],
+   "rot": 0,
+   "snap": false
+  },
+  "ok": true,
+  "id": "p0059",
+  "pos": [
+   10.0,
+   0.0,
+   19.7000007629395
+  ],
+  "rot_y": 0.0,
+  "error": null
+ },
+ {
+  "plan": {
+   "piece": "wall",
+   "pos": [
+    8.3,
+    0.0,
+    18.0
+   ],
+   "rot": 90,
+   "snap": false
+  },
+  "ok": false,
+  "id": null,
+  "pos": null,
+  "rot_y": null,
+  "error": {
+   "code": "blocked",
+   "message": "overlaps wall p0059"
+  }
+ },
+ {
+  "plan": {
+   "piece": "roof",
+   "pos": [
+    10.0,
+    3.8,
+    18.0
+   ],
+   "rot": 0,
+   "snap": false
+  },
+  "ok": true,
+  "id": "p0060",
+  "pos": [
+   10.0,
+   3.79999995231628,
+   18.0
+  ],
+  "rot_y": 0.0,
+  "error": null
+ },
+ {
+  "plan": {
+   "piece": "bench",
+   "pos": [
+    9.3,
+    0.0,
+    17.3
+   ],
+   "rot": 90,
+   "snap": false
+  },
+  "ok": true,
+  "id": "p0061",
+  "pos": [
+   9.30000019073486,
+   0.0,
+   17.2999992370605
+  ],
+  "rot_y": 90.0,
+  "error": null
+ },
+ {
+  "plan": {
+   "piece": "bench",
+   "pos": [
+    11.1,
+    0.0,
+    17.3
+   ],
+   "rot": 90,
+   "snap": false
+  },
+  "ok": true,
+  "id": "p0062",
+  "pos": [
+   11.1000003814697,
+   0.0,
+   17.2999992370605
+  ],
+  "rot_y": 90.0,
+  "error": null
+ },
+ {
+  "plan": {
+   "piece": "crate",
+   "pos": [
+    10.2,
+    0.0,
+    16.6
+   ],
+   "rot": 0,
+   "snap": false
+  },
+  "ok": true,
+  "id": "p0063",
+  "pos": [
+   10.1999998092651,
+   0.0,
+   16.6000003814697
+  ],
+  "rot_y": 0.0,
+  "error": null
+ },
+ {
+  "plan": {
+   "piece": "sodium_streetlamp",
+   "pos": [
+    11.6,
+    0.0,
+    16.4
+   ],
+   "rot": 0,
+   "snap": false
+  },
+  "ok": false,
+  "id": null,
+  "pos": null,
+  "rot_y": null,
+  "error": {
+   "code": "blocked",
+   "message": "overlaps roof p0060"
+  }
+ },
+ {
+  "plan": {
+   "piece": "crate",
+   "pos": [
+    9.6,
+    0.0,
+    19.2
+   ],
+   "rot": 0,
+   "snap": false
+  },
+  "ok": false,
+  "id": null,
+  "pos": null,
+  "rot_y": null,
+  "error": {
+   "code": "blocked",
+   "message": "overlaps wall p0059"
+  }
+ },
+ {
+  "plan": {
+   "piece": "crate",
+   "pos": [
+    10.6,
+    0.0,
+    19.2
+   ],
+   "rot": 0,
+   "snap": false
+  },
+  "ok": false,
+  "id": null,
+  "pos": null,
+  "rot_y": null,
+  "error": {
+   "code": "blocked",
+   "message": "overlaps wall p0059"
+  }
+ }
+]

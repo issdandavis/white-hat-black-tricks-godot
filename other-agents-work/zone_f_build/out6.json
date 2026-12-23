@@ -1,0 +1,1898 @@
+[
+ {
+  "req": "lan_status",
+  "reply": {
+   "id": 2.0,
+   "obs": {
+    "arcade": {
+     "active": false,
+     "at_machine": false,
+     "cabinet": "",
+     "hi": {},
+     "plays": 0,
+     "result": null
+    },
+    "area": "Cafe Row",
+    "busy": false,
+    "clock": "07:30",
+    "clock_on": false,
+    "credits": 0,
+    "day": 2,
+    "dialogue": null,
+    "dive": null,
+    "done": false,
+    "events": [],
+    "focus": {
+     "hint": "[E] sleep",
+     "id": "beat:bed"
+    },
+    "in_dive": "",
+    "jules": {
+     "board": "carry",
+     "gait": "walk",
+     "holding": "",
+     "in_room": "",
+     "pos": [
+      -2.4,
+      3.631,
+      -10.1
+     ],
+     "seated": false,
+     "yaw": 0.0
+    },
+    "lan": {
+     "avatars": 7,
+     "bot_name": "new-bot-1",
+     "build": {
+      "authority": "host",
+      "ids": [
+       "p0001",
+       "p0002",
+       "p0003",
+       "p0004",
+       "p0005",
+       "p0006",
+       "p0007",
+       "p0008",
+       "p0009",
+       "p0010",
+       "p0011",
+       "p0012",
+       "p0013",
+       "p0014",
+       "p0015",
+       "p0016",
+       "p0017",
+       "p0018",
+       "p0019",
+       "p0020",
+       "p0021",
+       "p0022",
+       "p0023",
+       "p0024",
+       "p0025",
+       "p0026",
+       "p0027",
+       "p0028",
+       "p0029",
+       "p0030",
+       "p0031",
+       "p0032",
+       "p0033",
+       "p0034",
+       "p0035",
+       "p0036",
+       "p0037",
+       "p0038",
+       "p0039",
+       "p0040",
+       "p0041",
+       "p0042",
+       "p0043",
+       "p0044",
+       "p0045",
+       "p0046",
+       "p0047",
+       "p0048",
+       "p0049",
+       "p0050"
+      ],
+      "pieces": 50
+     },
+     "color": "#6e5cf2",
+     "connected": true,
+     "host": "127.0.0.1",
+     "last_error": "",
+     "peer_count": 8,
+     "peer_id": 1984441564,
+     "peers": [
+      {
+       "anim": "jump",
+       "color": "#f2825c",
+       "host": true,
+       "id": 1,
+       "me": false,
+       "name": "host",
+       "pos": [
+        -2.4,
+        3.631,
+        -10.1
+       ],
+       "yaw": 0.0
+      },
+      {
+       "anim": "build",
+       "color": "#b45cf2",
+       "host": false,
+       "id": 409110410,
+       "me": false,
+       "name": "buy-bot",
+       "pos": [
+        -2.4,
+        3.5,
+        -10.1
+       ],
+       "yaw": 0.0
+      },
+      {
+       "anim": "build",
+       "color": "#5cf2e1",
+       "host": false,
+       "id": 825774209,
+       "me": false,
+       "name": "graphy-2",
+       "pos": [
+        -2.4,
+        3.631,
+        -10.1
+       ],
+       "yaw": 0.0
+      },
+      {
+       "anim": "build",
+       "color": "#f25c89",
+       "host": false,
+       "id": 972359659,
+       "me": false,
+       "name": "peyton",
+       "pos": [
+        -2.4,
+        3.631,
+        -10.1
+       ],
+       "yaw": 0.0
+      },
+      {
+       "anim": "jump",
+       "color": "#f2785c",
+       "host": false,
+       "id": 1367857437,
+       "me": false,
+       "name": "chief-of-staff",
+       "pos": [
+        -2.4,
+        3.631,
+        -10.1
+       ],
+       "yaw": 0.0
+      },
+      {
+       "anim": "build",
+       "color": "#d95cf2",
+       "host": false,
+       "id": 1368007132,
+       "me": false,
+       "name": "melon-diablo",
+       "pos": [
+        -2.4,
+        3.579,
+        -10.1
+       ],
+       "yaw": 0.0
+      },
+      {
+       "anim": "build",
+       "color": "#6e5cf2",
+       "host": false,
+       "id": 1984441564,
+       "me": true,
+       "name": "new-bot-1",
+       "pos": [
+        -2.4,
+        3.631,
+        -10.1
+       ],
+       "yaw": 0.0
+      },
+      {
+       "anim": "jump",
+       "color": "#5cf2b9",
+       "host": false,
+       "id": 2049158641,
+       "me": false,
+       "name": "gamer-grok",
+       "pos": [
+        -2.4,
+        3.631,
+        -10.1
+       ],
+       "yaw": 0.0
+      }
+     ],
+     "port": 7777,
+     "protocol": "whbt-lan/1",
+     "role": "client",
+     "state": "connected",
+     "stats": {
+      "ops_applied": 50,
+      "ops_requested": 0,
+      "snapshots_in": 1,
+      "snapshots_out": 0,
+      "xf_in": 22456,
+      "xf_out": 2908
+     }
+    },
+    "last_bus": {
+     "gone": false,
+     "last_bus": "23:45",
+     "minutes_to_last": 975.0,
+     "next_bus": "07:40"
+    },
+    "license": "TRAINEE",
+    "menu": null,
+    "meters": {
+     "energy": 100,
+     "id_choice": "",
+     "kind_cold": 0,
+     "party_eligible": [],
+     "rule_rebel": 0,
+     "story_day": 1,
+     "today": []
+    },
+    "minute": 450.0,
+    "money": 20,
+    "nearby": [
+     {
+      "bearing_deg": 161.6,
+      "distance": 0.96,
+      "id": "beat:bed",
+      "kind": "object",
+      "name": "your bed",
+      "offers": [
+       {
+        "anim": "lie_down",
+        "minutes": 0,
+        "needs": {
+         "energy": 100
+        },
+        "verb": "sleep"
+       }
+      ],
+      "pos": [
+       -2.7,
+       3.5,
+       -11.0
+      ],
+      "verbs": [
+       "go_to",
+       "interact",
+       "sleep"
+      ]
+     },
+     {
+      "bearing_deg": 91.5,
+      "distance": 1.91,
+      "id": "beat:unpack_box:C",
+      "kind": "object",
+      "name": "the 'SOMEDAY' box",
+      "offers": [
+       {
+        "anim": "gesture",
+        "minutes": 0,
+        "needs": {
+         "fun": 2
+        },
+        "verb": "unpack"
+       }
+      ],
+      "pos": [
+       -4.3,
+       3.5,
+       -10.15
+      ],
+      "verbs": [
+       "go_to",
+       "interact",
+       "unpack"
+      ]
+     },
+     {
+      "bearing_deg": 91.1,
+      "distance": 2.6,
+      "id": "beat:unpack_box:A",
+      "kind": "object",
+      "name": "the 'STUFF (fragile)' box",
+      "offers": [
+       {
+        "anim": "gesture",
+        "minutes": 0,
+        "needs": {
+         "fun": 2
+        },
+        "verb": "unpack"
+       }
+      ],
+      "pos": [
+       -5.0,
+       3.5,
+       -10.15
+      ],
+      "verbs": [
+       "go_to",
+       "interact",
+       "unpack"
+      ]
+     },
+     {
+      "bearing_deg": 135.0,
+      "distance": 3.11,
+      "id": "pc",
+      "kind": "object",
+      "name": "your PC (CampusOS)",
+      "offers": [
+       {
+        "anim": "type",
+        "minutes": 30,
+        "needs": {
+         "energy": -3,
+         "fun": 8
+        },
+        "verb": "use"
+       }
+      ],
+      "pos": [
+       -4.6,
+       3.5,
+       -12.3
+      ],
+      "verbs": [
+       "go_to",
+       "interact",
+       "use"
+      ]
+     },
+     {
+      "bearing_deg": -63.4,
+      "distance": 3.13,
+      "id": "beat:radio",
+      "kind": "object",
+      "name": "the radio",
+      "offers": [
+       {
+        "anim": "gesture",
+        "minutes": 0,
+        "needs": {
+         "fun": 1
+        },
+        "verb": "toggle"
+       }
+      ],
+      "pos": [
+       0.4,
+       3.5,
+       -8.7
+      ],
+      "verbs": [
+       "go_to",
+       "interact",
+       "toggle"
+      ]
+     },
+     {
+      "bearing_deg": 150.7,
+      "distance": 3.35,
+      "id": "beat:day1:phone",
+      "kind": "object",
+      "name": "phone + student ID",
+      "offers": [],
+      "pos": [
+       -4.0,
+       4.36,
+       -12.95
+      ],
+      "verbs": [
+       "go_to",
+       "interact"
+      ]
+     },
+     {
+      "bearing_deg": 19.4,
+      "distance": 4.05,
+      "id": "npc:Dot*",
+      "kind": "person",
+      "name": "Dot*",
+      "offers": [],
+      "pos": [
+       -3.0,
+       0.0,
+       -8.4
+      ],
+      "verbs": [
+       "go_to",
+       "talk"
+      ]
+     },
+     {
+      "bearing_deg": 19.4,
+      "distance": 4.05,
+      "id": "place:laundry_counter",
+      "kind": "place",
+      "name": "laundry counter",
+      "offers": [],
+      "pos": [
+       -3.0,
+       0.0,
+       -8.4
+      ],
+      "verbs": [
+       "go_to"
+      ]
+     },
+     {
+      "bearing_deg": -118.3,
+      "distance": 5.73,
+      "id": "place:washers",
+      "kind": "place",
+      "name": "washers",
+      "offers": [],
+      "pos": [
+       1.5,
+       0.0,
+       -12.2
+      ],
+      "verbs": [
+       "go_to"
+      ]
+     },
+     {
+      "bearing_deg": -103.2,
+      "distance": 9.65,
+      "id": "beat:landing_sit",
+      "kind": "object",
+      "name": "the landing couch",
+      "offers": [
+       {
+        "anim": "sit",
+        "minutes": 10,
+        "needs": {
+         "energy": 5,
+         "fun": 3
+        },
+        "verb": "sit"
+       }
+      ],
+      "pos": [
+       7.0,
+       3.5,
+       -12.3
+      ],
+      "verbs": [
+       "go_to",
+       "interact",
+       "sit"
+      ]
+     },
+     {
+      "bearing_deg": -109.3,
+      "distance": 9.69,
+      "id": "npc:Theo* (3A)",
+      "kind": "person",
+      "name": "Theo* (3A)",
+      "offers": [],
+      "pos": [
+       6.75,
+       3.5,
+       -13.3
+      ],
+      "verbs": [
+       "go_to",
+       "talk"
+      ]
+     },
+     {
+      "bearing_deg": -109.3,
+      "distance": 9.69,
+      "id": "place:landing",
+      "kind": "place",
+      "name": "landing",
+      "offers": [],
+      "pos": [
+       6.75,
+       3.5,
+       -13.3
+      ],
+      "verbs": [
+       "go_to"
+      ]
+     },
+     {
+      "bearing_deg": -31.8,
+      "distance": 11.76,
+      "id": "place:bench",
+      "kind": "place",
+      "name": "bench",
+      "offers": [],
+      "pos": [
+       3.5,
+       0.0,
+       -0.6
+      ],
+      "verbs": [
+       "go_to"
+      ]
+     },
+     {
+      "bearing_deg": 53.3,
+      "distance": 13.71,
+      "id": "beat:stop",
+      "kind": "object",
+      "name": "Cafe Row bus stop timetable",
+      "offers": [
+       {
+        "anim": "watch",
+        "minutes": 1,
+        "needs": {},
+        "verb": "read"
+       }
+      ],
+      "pos": [
+       -13.0,
+       0.0,
+       -2.2
+      ],
+      "verbs": [
+       "go_to",
+       "interact",
+       "read"
+      ]
+     },
+     {
+      "bearing_deg": 55.6,
+      "distance": 13.93,
+      "id": "place:bus_stop",
+      "kind": "place",
+      "name": "bus stop",
+      "offers": [],
+      "pos": [
+       -13.5,
+       0.0,
+       -2.5
+      ],
+      "verbs": [
+       "go_to"
+      ]
+     }
+    ],
+    "needs": {
+     "dive_focus": 78,
+     "dive_parry_window": 0.22,
+     "energy": 100,
+     "fun": 65,
+     "heavy_legs": false,
+     "hunger": 80,
+     "low": [],
+     "mood": "okay",
+     "social": 65
+    },
+    "npc_memory": {},
+    "objective": {
+     "finds": [],
+     "lines": [
+      "FIRST DAY 1/8 \u00b7 Unpack a little",
+      "Put 2 things away from the boxes. A gold outline shows where each goes.",
+      "NEW: WASD walk (a brisk walk is the default) \u00b7 [E] use \u00b7 pick up \u00b7 put down"
+     ],
+     "mission": "FIRST DAY",
+     "step": "unpack",
+     "step_index": 0,
+     "target_dist": 2.6,
+     "target_id": "beat:unpack_box:A",
+     "target_pos": [
+      -5.0,
+      3.5,
+      -10.15
+     ],
+     "title": "Unpack a little"
+    },
+    "perceived": [],
+    "place": "place:laundry_counter",
+    "roster": [
+     {
+      "agentic_id": "",
+      "distance": 4.05,
+      "id": "npc:Dot*",
+      "lod": "rendered",
+      "name": "Dot*",
+      "spot": "laundry_counter"
+     },
+     {
+      "agentic_id": "",
+      "distance": 9.69,
+      "id": "npc:Theo* (3A)",
+      "lod": "rendered",
+      "name": "Theo* (3A)",
+      "spot": "landing"
+     },
+     {
+      "agentic_id": "",
+      "distance": 17.81,
+      "id": "npc:Mara",
+      "lod": "rendered",
+      "name": "Mara",
+      "spot": "cafe_counter"
+     },
+     {
+      "agentic_id": "",
+      "distance": 22.88,
+      "id": "town:Rafa* (Cafe Row regular)",
+      "lod": "rendered",
+      "name": "Rafa* (Cafe Row regular)",
+      "spot": "noodle_bar"
+     }
+    ],
+    "schema_version": 1,
+    "sim_s": 0.0,
+    "step": 37,
+    "summary": null,
+    "toast": "FIRST DAY \u00b7 Harbor State, first-years. The clock is off until the first-class bell. Nothing here is timed yet.",
+    "view": "zero_person"
+   },
+   "obs_hash": "347f33cc8c78003ea7b37923ff73697b633885ce15002a6378154ecb968127cc",
+   "ok": true,
+   "result": {
+    "avatars": 7,
+    "bot_name": "new-bot-1",
+    "build": {
+     "authority": "host",
+     "ids": [
+      "p0001",
+      "p0002",
+      "p0003",
+      "p0004",
+      "p0005",
+      "p0006",
+      "p0007",
+      "p0008",
+      "p0009",
+      "p0010",
+      "p0011",
+      "p0012",
+      "p0013",
+      "p0014",
+      "p0015",
+      "p0016",
+      "p0017",
+      "p0018",
+      "p0019",
+      "p0020",
+      "p0021",
+      "p0022",
+      "p0023",
+      "p0024",
+      "p0025",
+      "p0026",
+      "p0027",
+      "p0028",
+      "p0029",
+      "p0030",
+      "p0031",
+      "p0032",
+      "p0033",
+      "p0034",
+      "p0035",
+      "p0036",
+      "p0037",
+      "p0038",
+      "p0039",
+      "p0040",
+      "p0041",
+      "p0042",
+      "p0043",
+      "p0044",
+      "p0045",
+      "p0046",
+      "p0047",
+      "p0048",
+      "p0049",
+      "p0050"
+     ],
+     "pieces": 50,
+     "records": [
+      {
+       "by": "agent:codet",
+       "category": "structures",
+       "footprint": [
+        4.0,
+        4.0
+       ],
+       "height": 0.2,
+       "id": "p0001",
+       "piece": "floor",
+       "pos": [
+        10.0,
+        -0.200000002980232,
+        2.0
+       ],
+       "rot_y": 0.0,
+       "solid": true,
+       "t_ms": 225750,
+       "wb_asset": "builtin:build_floor"
+      },
+      {
+       "by": "agent:buy-bot",
+       "category": "structures",
+       "footprint": [
+        4.0,
+        4.0
+       ],
+       "height": 0.2,
+       "id": "p0002",
+       "piece": "floor",
+       "pos": [
+        10.0,
+        3.79999995231628,
+        2.0
+       ],
+       "rot_y": 0.0,
+       "solid": true,
+       "t_ms": 250019,
+       "wb_asset": "builtin:build_floor"
+      },
+      {
+       "by": "agent:codet",
+       "category": "structures",
+       "footprint": [
+        4.0,
+        4.0
+       ],
+       "height": 0.2,
+       "id": "p0003",
+       "piece": "floor",
+       "pos": [
+        14.0,
+        -0.200000002980232,
+        2.0
+       ],
+       "rot_y": 0.0,
+       "solid": true,
+       "t_ms": 252948,
+       "wb_asset": "builtin:build_floor"
+      },
+      {
+       "by": "agent:codet",
+       "category": "structures",
+       "footprint": [
+        4.0,
+        4.0
+       ],
+       "height": 0.2,
+       "id": "p0004",
+       "piece": "floor",
+       "pos": [
+        18.0,
+        -0.200000002980232,
+        2.0
+       ],
+       "rot_y": 0.0,
+       "solid": true,
+       "t_ms": 252964,
+       "wb_asset": "builtin:build_floor"
+      },
+      {
+       "by": "agent:codet",
+       "category": "structures",
+       "footprint": [
+        4.0,
+        4.0
+       ],
+       "height": 0.2,
+       "id": "p0005",
+       "piece": "floor",
+       "pos": [
+        22.0,
+        -0.200000002980232,
+        2.0
+       ],
+       "rot_y": 0.0,
+       "solid": true,
+       "t_ms": 252972,
+       "wb_asset": "builtin:build_floor"
+      },
+      {
+       "by": "agent:codet",
+       "category": "structures",
+       "footprint": [
+        4.0,
+        4.0
+       ],
+       "height": 0.2,
+       "id": "p0006",
+       "piece": "floor",
+       "pos": [
+        26.0,
+        -0.200000002980232,
+        2.0
+       ],
+       "rot_y": 0.0,
+       "solid": true,
+       "t_ms": 252980,
+       "wb_asset": "builtin:build_floor"
+      },
+      {
+       "by": "agent:codet",
+       "category": "structures",
+       "footprint": [
+        4.0,
+        4.0
+       ],
+       "height": 0.2,
+       "id": "p0007",
+       "piece": "floor",
+       "pos": [
+        10.0,
+        -0.200000002980232,
+        6.0
+       ],
+       "rot_y": 0.0,
+       "solid": true,
+       "t_ms": 252990,
+       "wb_asset": "builtin:build_floor"
+      },
+      {
+       "by": "agent:codet",
+       "category": "structures",
+       "footprint": [
+        4.0,
+        4.0
+       ],
+       "height": 0.2,
+       "id": "p0008",
+       "piece": "floor",
+       "pos": [
+        26.0,
+        -0.200000002980232,
+        6.0
+       ],
+       "rot_y": 0.0,
+       "solid": true,
+       "t_ms": 252999,
+       "wb_asset": "builtin:build_floor"
+      },
+      {
+       "by": "agent:codet",
+       "category": "structures",
+       "footprint": [
+        4.0,
+        4.0
+       ],
+       "height": 0.2,
+       "id": "p0009",
+       "piece": "floor",
+       "pos": [
+        10.0,
+        -0.200000002980232,
+        10.0
+       ],
+       "rot_y": 0.0,
+       "solid": true,
+       "t_ms": 253008,
+       "wb_asset": "builtin:build_floor"
+      },
+      {
+       "by": "agent:codet",
+       "category": "structures",
+       "footprint": [
+        4.0,
+        4.0
+       ],
+       "height": 0.2,
+       "id": "p0010",
+       "piece": "floor",
+       "pos": [
+        26.0,
+        -0.200000002980232,
+        10.0
+       ],
+       "rot_y": 0.0,
+       "solid": true,
+       "t_ms": 253017,
+       "wb_asset": "builtin:build_floor"
+      },
+      {
+       "by": "agent:codet",
+       "category": "structures",
+       "footprint": [
+        4.0,
+        4.0
+       ],
+       "height": 0.2,
+       "id": "p0011",
+       "piece": "floor",
+       "pos": [
+        10.0,
+        -0.200000002980232,
+        14.0
+       ],
+       "rot_y": 0.0,
+       "solid": true,
+       "t_ms": 253025,
+       "wb_asset": "builtin:build_floor"
+      },
+      {
+       "by": "agent:codet",
+       "category": "structures",
+       "footprint": [
+        4.0,
+        4.0
+       ],
+       "height": 0.2,
+       "id": "p0012",
+       "piece": "floor",
+       "pos": [
+        26.0,
+        -0.200000002980232,
+        14.0
+       ],
+       "rot_y": 0.0,
+       "solid": true,
+       "t_ms": 253035,
+       "wb_asset": "builtin:build_floor"
+      },
+      {
+       "by": "agent:codet",
+       "category": "structures",
+       "footprint": [
+        3.59999990463257,
+        3.59999990463257
+       ],
+       "height": 3.8,
+       "id": "p0013",
+       "piece": "ramp",
+       "pos": [
+        10.0,
+        0.0,
+        6.0
+       ],
+       "rot_y": 0.0,
+       "solid": true,
+       "t_ms": 253044,
+       "wb_asset": "builtin:build_ramp"
+      },
+      {
+       "by": "agent:codet",
+       "category": "structures",
+       "footprint": [
+        4.0,
+        4.0
+       ],
+       "height": 0.2,
+       "id": "p0014",
+       "piece": "floor",
+       "pos": [
+        14.0,
+        3.79999995231628,
+        2.0
+       ],
+       "rot_y": 0.0,
+       "solid": true,
+       "t_ms": 253057,
+       "wb_asset": "builtin:build_floor"
+      },
+      {
+       "by": "agent:codet",
+       "category": "structures",
+       "footprint": [
+        4.0,
+        4.0
+       ],
+       "height": 0.2,
+       "id": "p0015",
+       "piece": "floor",
+       "pos": [
+        18.0,
+        3.79999995231628,
+        2.0
+       ],
+       "rot_y": 0.0,
+       "solid": true,
+       "t_ms": 253066,
+       "wb_asset": "builtin:build_floor"
+      },
+      {
+       "by": "agent:codet",
+       "category": "structures",
+       "footprint": [
+        4.0,
+        4.0
+       ],
+       "height": 0.2,
+       "id": "p0016",
+       "piece": "floor",
+       "pos": [
+        22.0,
+        3.79999995231628,
+        2.0
+       ],
+       "rot_y": 0.0,
+       "solid": true,
+       "t_ms": 253075,
+       "wb_asset": "builtin:build_floor"
+      },
+      {
+       "by": "agent:codet",
+       "category": "structures",
+       "footprint": [
+        4.0,
+        4.0
+       ],
+       "height": 0.2,
+       "id": "p0017",
+       "piece": "floor",
+       "pos": [
+        26.0,
+        3.79999995231628,
+        2.0
+       ],
+       "rot_y": 0.0,
+       "solid": true,
+       "t_ms": 253083,
+       "wb_asset": "builtin:build_floor"
+      },
+      {
+       "by": "agent:codet",
+       "category": "structures",
+       "footprint": [
+        3.59999990463257,
+        0.200000002980232
+       ],
+       "height": 3.8,
+       "id": "p0018",
+       "piece": "wall",
+       "pos": [
+        10.0,
+        0.0,
+        0.100000001490116
+       ],
+       "rot_y": 0.0,
+       "solid": true,
+       "t_ms": 253092,
+       "wb_asset": "builtin:build_wall"
+      },
+      {
+       "by": "agent:codet",
+       "category": "structures",
+       "footprint": [
+        3.59999990463257,
+        0.200000002980232
+       ],
+       "height": 3.8,
+       "id": "p0019",
+       "piece": "wall",
+       "pos": [
+        14.0,
+        0.0,
+        0.100000001490116
+       ],
+       "rot_y": 0.0,
+       "solid": true,
+       "t_ms": 253101,
+       "wb_asset": "builtin:build_wall"
+      },
+      {
+       "by": "agent:codet",
+       "category": "structures",
+       "footprint": [
+        3.59999990463257,
+        0.200000002980232
+       ],
+       "height": 3.8,
+       "id": "p0020",
+       "piece": "wall",
+       "pos": [
+        18.0,
+        0.0,
+        0.100000001490116
+       ],
+       "rot_y": 0.0,
+       "solid": true,
+       "t_ms": 253109,
+       "wb_asset": "builtin:build_wall"
+      },
+      {
+       "by": "agent:codet",
+       "category": "structures",
+       "footprint": [
+        3.59999990463257,
+        0.200000002980232
+       ],
+       "height": 3.8,
+       "id": "p0021",
+       "piece": "wall",
+       "pos": [
+        22.0,
+        0.0,
+        0.100000001490116
+       ],
+       "rot_y": 0.0,
+       "solid": true,
+       "t_ms": 253118,
+       "wb_asset": "builtin:build_wall"
+      },
+      {
+       "by": "agent:codet",
+       "category": "structures",
+       "footprint": [
+        3.59999990463257,
+        0.200000002980232
+       ],
+       "height": 3.8,
+       "id": "p0022",
+       "piece": "wall",
+       "pos": [
+        26.0,
+        0.0,
+        0.100000001490116
+       ],
+       "rot_y": 0.0,
+       "solid": true,
+       "t_ms": 253126,
+       "wb_asset": "builtin:build_wall"
+      },
+      {
+       "by": "agent:codet",
+       "category": "structures",
+       "footprint": [
+        3.59999990463257,
+        0.200000002980232
+       ],
+       "height": 3.8,
+       "id": "p0023",
+       "piece": "wall",
+       "pos": [
+        8.10000038146973,
+        0.0,
+        2.0
+       ],
+       "rot_y": 90.0,
+       "solid": true,
+       "t_ms": 253135,
+       "wb_asset": "builtin:build_wall"
+      },
+      {
+       "by": "agent:codet",
+       "category": "structures",
+       "footprint": [
+        3.59999990463257,
+        0.200000002980232
+       ],
+       "height": 3.8,
+       "id": "p0024",
+       "piece": "wall",
+       "pos": [
+        27.8999996185303,
+        0.0,
+        2.0
+       ],
+       "rot_y": 270.0,
+       "solid": true,
+       "t_ms": 253145,
+       "wb_asset": "builtin:build_wall"
+      },
+      {
+       "by": "agent:codet",
+       "category": "structures",
+       "footprint": [
+        3.59999990463257,
+        0.200000002980232
+       ],
+       "height": 3.8,
+       "id": "p0025",
+       "piece": "wall",
+       "pos": [
+        8.10000038146973,
+        0.0,
+        6.0
+       ],
+       "rot_y": 90.0,
+       "solid": true,
+       "t_ms": 253153,
+       "wb_asset": "builtin:build_wall"
+      },
+      {
+       "by": "agent:codet",
+       "category": "structures",
+       "footprint": [
+        3.59999990463257,
+        0.200000002980232
+       ],
+       "height": 3.8,
+       "id": "p0026",
+       "piece": "wall",
+       "pos": [
+        27.8999996185303,
+        0.0,
+        6.0
+       ],
+       "rot_y": 270.0,
+       "solid": true,
+       "t_ms": 253162,
+       "wb_asset": "builtin:build_wall"
+      },
+      {
+       "by": "agent:codet",
+       "category": "structures",
+       "footprint": [
+        3.59999990463257,
+        0.200000002980232
+       ],
+       "height": 3.8,
+       "id": "p0027",
+       "piece": "wall",
+       "pos": [
+        8.10000038146973,
+        0.0,
+        10.0
+       ],
+       "rot_y": 90.0,
+       "solid": true,
+       "t_ms": 253170,
+       "wb_asset": "builtin:build_wall"
+      },
+      {
+       "by": "agent:codet",
+       "category": "structures",
+       "footprint": [
+        3.59999990463257,
+        0.200000002980232
+       ],
+       "height": 3.8,
+       "id": "p0028",
+       "piece": "wall",
+       "pos": [
+        27.8999996185303,
+        0.0,
+        10.0
+       ],
+       "rot_y": 270.0,
+       "solid": true,
+       "t_ms": 253180,
+       "wb_asset": "builtin:build_wall"
+      },
+      {
+       "by": "agent:codet",
+       "category": "structures",
+       "footprint": [
+        3.59999990463257,
+        0.200000002980232
+       ],
+       "height": 3.8,
+       "id": "p0029",
+       "piece": "wall",
+       "pos": [
+        8.10000038146973,
+        0.0,
+        14.0
+       ],
+       "rot_y": 90.0,
+       "solid": true,
+       "t_ms": 253188,
+       "wb_asset": "builtin:build_wall"
+      },
+      {
+       "by": "agent:codet",
+       "category": "structures",
+       "footprint": [
+        3.59999990463257,
+        0.200000002980232
+       ],
+       "height": 3.8,
+       "id": "p0030",
+       "piece": "wall",
+       "pos": [
+        27.8999996185303,
+        0.0,
+        14.0
+       ],
+       "rot_y": 270.0,
+       "solid": true,
+       "t_ms": 253198,
+       "wb_asset": "builtin:build_wall"
+      },
+      {
+       "by": "agent:codet",
+       "category": "structures",
+       "footprint": [
+        3.59999990463257,
+        0.200000002980232
+       ],
+       "height": 3.8,
+       "id": "p0031",
+       "piece": "doorway",
+       "pos": [
+        18.0,
+        0.0,
+        19.8999996185303
+       ],
+       "rot_y": 180.0,
+       "solid": true,
+       "t_ms": 253312,
+       "wb_asset": "builtin:build_doorway"
+      },
+      {
+       "by": "agent:codet",
+       "category": "structures",
+       "footprint": [
+        4.0,
+        4.0
+       ],
+       "height": 1.8,
+       "id": "p0032",
+       "piece": "roof",
+       "pos": [
+        14.0,
+        7.80000019073486,
+        2.0
+       ],
+       "rot_y": 0.0,
+       "solid": true,
+       "t_ms": 253322,
+       "wb_asset": "builtin:build_roof"
+      },
+      {
+       "by": "agent:codet",
+       "category": "structures",
+       "footprint": [
+        4.0,
+        4.0
+       ],
+       "height": 1.8,
+       "id": "p0033",
+       "piece": "roof",
+       "pos": [
+        18.0,
+        7.80000019073486,
+        2.0
+       ],
+       "rot_y": 0.0,
+       "solid": true,
+       "t_ms": 253332,
+       "wb_asset": "builtin:build_roof"
+      },
+      {
+       "by": "agent:codet",
+       "category": "structures",
+       "footprint": [
+        4.0,
+        4.0
+       ],
+       "height": 1.8,
+       "id": "p0034",
+       "piece": "roof",
+       "pos": [
+        22.0,
+        7.80000019073486,
+        2.0
+       ],
+       "rot_y": 0.0,
+       "solid": true,
+       "t_ms": 253341,
+       "wb_asset": "builtin:build_roof"
+      },
+      {
+       "by": "agent:melon-diablo",
+       "category": "structures",
+       "footprint": [
+        4.0,
+        4.0
+       ],
+       "height": 0.2,
+       "id": "p0035",
+       "piece": "floor",
+       "pos": [
+        14.0,
+        -0.200000002980232,
+        10.0
+       ],
+       "rot_y": 0.0,
+       "solid": true,
+       "t_ms": 262071,
+       "wb_asset": "builtin:build_floor"
+      },
+      {
+       "by": "agent:buy-bot",
+       "catalog_id": "crate",
+       "category": "props",
+       "footprint": [
+        1.0,
+        1.0
+       ],
+       "glb_path": "",
+       "height": 1.0,
+       "id": "p0036",
+       "piece": "crate",
+       "pos": [
+        15.0,
+        0.0,
+        7.0
+       ],
+       "rot_y": 0.0,
+       "solid": true,
+       "source": "primitive",
+       "t_ms": 279992,
+       "wb_builtin": "builtin:crate"
+      },
+      {
+       "by": "agent:buy-bot",
+       "catalog_id": "crate",
+       "category": "props",
+       "footprint": [
+        1.0,
+        1.0
+       ],
+       "glb_path": "",
+       "height": 1.0,
+       "id": "p0037",
+       "piece": "crate",
+       "pos": [
+        14.0,
+        0.0,
+        7.0
+       ],
+       "rot_y": 0.0,
+       "solid": true,
+       "source": "primitive",
+       "t_ms": 283795,
+       "wb_builtin": "builtin:crate"
+      },
+      {
+       "by": "agent:buy-bot",
+       "catalog_id": "crate",
+       "category": "props",
+       "footprint": [
+        1.0,
+        1.0
+       ],
+       "glb_path": "",
+       "height": 1.0,
+       "id": "p0038",
+       "piece": "crate",
+       "pos": [
+        16.0,
+        0.0,
+        7.0
+       ],
+       "rot_y": 0.0,
+       "solid": true,
+       "source": "primitive",
+       "t_ms": 283818,
+       "wb_builtin": "builtin:crate"
+      },
+      {
+       "by": "agent:buy-bot",
+       "catalog_id": "bench",
+       "category": "props",
+       "footprint": [
+        1.79999995231628,
+        0.600000023841858
+       ],
+       "glb_path": "",
+       "height": 0.85,
+       "id": "p0039",
+       "piece": "bench",
+       "pos": [
+        15.0,
+        0.0,
+        8.5
+       ],
+       "rot_y": 0.0,
+       "solid": true,
+       "source": "primitive",
+       "t_ms": 283836,
+       "wb_builtin": "builtin:bench"
+      },
+      {
+       "by": "agent:buy-bot",
+       "catalog_id": "sodium_streetlamp",
+       "category": "props",
+       "footprint": [
+        0.5,
+        0.5
+       ],
+       "glb_path": "",
+       "height": 6.0,
+       "id": "p0040",
+       "piece": "sodium_streetlamp",
+       "pos": [
+        12.5,
+        0.0,
+        6.0
+       ],
+       "rot_y": 0.0,
+       "solid": true,
+       "source": "primitive",
+       "t_ms": 283849,
+       "wb_builtin": "builtin:lamp"
+      },
+      {
+       "by": "agent:buy-bot",
+       "catalog_id": "crate",
+       "category": "props",
+       "footprint": [
+        1.0,
+        1.0
+       ],
+       "glb_path": "",
+       "height": 1.0,
+       "id": "p0041",
+       "piece": "crate",
+       "pos": [
+        21.0,
+        0.0,
+        9.0
+       ],
+       "rot_y": 0.0,
+       "solid": true,
+       "source": "primitive",
+       "t_ms": 283859,
+       "wb_builtin": "builtin:crate"
+      },
+      {
+       "by": "agent:buy-bot",
+       "catalog_id": "crate",
+       "category": "props",
+       "footprint": [
+        1.0,
+        1.0
+       ],
+       "glb_path": "",
+       "height": 1.0,
+       "id": "p0042",
+       "piece": "crate",
+       "pos": [
+        22.0,
+        0.0,
+        9.0
+       ],
+       "rot_y": 0.0,
+       "solid": true,
+       "source": "primitive",
+       "t_ms": 283868,
+       "wb_builtin": "builtin:crate"
+      },
+      {
+       "by": "agent:buy-bot",
+       "catalog_id": "crate",
+       "category": "props",
+       "footprint": [
+        1.0,
+        1.0
+       ],
+       "glb_path": "",
+       "height": 1.0,
+       "id": "p0043",
+       "piece": "crate",
+       "pos": [
+        23.0,
+        0.0,
+        9.0
+       ],
+       "rot_y": 0.0,
+       "solid": true,
+       "source": "primitive",
+       "t_ms": 283877,
+       "wb_builtin": "builtin:crate"
+      },
+      {
+       "by": "agent:buy-bot",
+       "catalog_id": "crate",
+       "category": "props",
+       "footprint": [
+        1.0,
+        1.0
+       ],
+       "glb_path": "",
+       "height": 1.0,
+       "id": "p0044",
+       "piece": "crate",
+       "pos": [
+        21.5,
+        1.0,
+        9.0
+       ],
+       "rot_y": 0.0,
+       "solid": true,
+       "source": "primitive",
+       "t_ms": 283888,
+       "wb_builtin": "builtin:crate"
+      },
+      {
+       "by": "agent:buy-bot",
+       "catalog_id": "crate",
+       "category": "props",
+       "footprint": [
+        1.0,
+        1.0
+       ],
+       "glb_path": "",
+       "height": 1.0,
+       "id": "p0045",
+       "piece": "crate",
+       "pos": [
+        22.5,
+        1.0,
+        9.0
+       ],
+       "rot_y": 0.0,
+       "solid": true,
+       "source": "primitive",
+       "t_ms": 283898,
+       "wb_builtin": "builtin:crate"
+      },
+      {
+       "by": "agent:buy-bot",
+       "catalog_id": "crate",
+       "category": "props",
+       "footprint": [
+        1.0,
+        1.0
+       ],
+       "glb_path": "",
+       "height": 1.0,
+       "id": "p0046",
+       "piece": "crate",
+       "pos": [
+        25.0,
+        0.0,
+        16.0
+       ],
+       "rot_y": 0.0,
+       "solid": true,
+       "source": "primitive",
+       "t_ms": 283909,
+       "wb_builtin": "builtin:crate"
+      },
+      {
+       "by": "agent:buy-bot",
+       "catalog_id": "crate",
+       "category": "props",
+       "footprint": [
+        1.0,
+        1.0
+       ],
+       "glb_path": "",
+       "height": 1.0,
+       "id": "p0047",
+       "piece": "crate",
+       "pos": [
+        26.0,
+        0.0,
+        16.0
+       ],
+       "rot_y": 0.0,
+       "solid": true,
+       "source": "primitive",
+       "t_ms": 283920,
+       "wb_builtin": "builtin:crate"
+      },
+      {
+       "by": "agent:buy-bot",
+       "catalog_id": "crate",
+       "category": "props",
+       "footprint": [
+        1.0,
+        1.0
+       ],
+       "glb_path": "",
+       "height": 1.0,
+       "id": "p0048",
+       "piece": "crate",
+       "pos": [
+        26.0,
+        0.0,
+        17.0
+       ],
+       "rot_y": 0.0,
+       "solid": true,
+       "source": "primitive",
+       "t_ms": 283930,
+       "wb_builtin": "builtin:crate"
+      },
+      {
+       "by": "agent:buy-bot",
+       "catalog_id": "bench",
+       "category": "props",
+       "footprint": [
+        1.79999995231628,
+        0.600000023841858
+       ],
+       "glb_path": "",
+       "height": 0.85,
+       "id": "p0049",
+       "piece": "bench",
+       "pos": [
+        23.0,
+        0.0,
+        17.5
+       ],
+       "rot_y": 90.0,
+       "solid": true,
+       "source": "primitive",
+       "t_ms": 283942,
+       "wb_builtin": "builtin:bench"
+      },
+      {
+       "by": "agent:buy-bot",
+       "catalog_id": "sodium_streetlamp",
+       "category": "props",
+       "footprint": [
+        0.5,
+        0.5
+       ],
+       "glb_path": "",
+       "height": 6.0,
+       "id": "p0050",
+       "piece": "sodium_streetlamp",
+       "pos": [
+        26.5,
+        0.0,
+        18.5
+       ],
+       "rot_y": 0.0,
+       "solid": true,
+       "source": "primitive",
+       "t_ms": 283953,
+       "wb_builtin": "builtin:lamp"
+      }
+     ]
+    },
+    "color": "#6e5cf2",
+    "connected": true,
+    "host": "127.0.0.1",
+    "last_error": "",
+    "peer_count": 8,
+    "peer_id": 1984441564,
+    "peers": [
+     {
+      "anim": "jump",
+      "color": "#f2825c",
+      "host": true,
+      "id": 1,
+      "me": false,
+      "name": "host",
+      "pos": [
+       -2.4,
+       3.631,
+       -10.1
+      ],
+      "yaw": 0.0
+     },
+     {
+      "anim": "build",
+      "color": "#b45cf2",
+      "host": false,
+      "id": 409110410,
+      "me": false,
+      "name": "buy-bot",
+      "pos": [
+       -2.4,
+       3.5,
+       -10.1
+      ],
+      "yaw": 0.0
+     },
+     {
+      "anim": "build",
+      "color": "#5cf2e1",
+      "host": false,
+      "id": 825774209,
+      "me": false,
+      "name": "graphy-2",
+      "pos": [
+       -2.4,
+       3.631,
+       -10.1
+      ],
+      "yaw": 0.0
+     },
+     {
+      "anim": "build",
+      "color": "#f25c89",
+      "host": false,
+      "id": 972359659,
+      "me": false,
+      "name": "peyton",
+      "pos": [
+       -2.4,
+       3.631,
+       -10.1
+      ],
+      "yaw": 0.0
+     },
+     {
+      "anim": "jump",
+      "color": "#f2785c",
+      "host": false,
+      "id": 1367857437,
+      "me": false,
+      "name": "chief-of-staff",
+      "pos": [
+       -2.4,
+       3.631,
+       -10.1
+      ],
+      "yaw": 0.0
+     },
+     {
+      "anim": "build",
+      "color": "#d95cf2",
+      "host": false,
+      "id": 1368007132,
+      "me": false,
+      "name": "melon-diablo",
+      "pos": [
+       -2.4,
+       3.579,
+       -10.1
+      ],
+      "yaw": 0.0
+     },
+     {
+      "anim": "build",
+      "color": "#6e5cf2",
+      "host": false,
+      "id": 1984441564,
+      "me": true,
+      "name": "new-bot-1",
+      "pos": [
+       -2.4,
+       3.631,
+       -10.1
+      ],
+      "yaw": 0.0
+     },
+     {
+      "anim": "jump",
+      "color": "#5cf2b9",
+      "host": false,
+      "id": 2049158641,
+      "me": false,
+      "name": "gamer-grok",
+      "pos": [
+       -2.4,
+       3.631,
+       -10.1
+      ],
+      "yaw": 0.0
+     }
+    ],
+    "port": 7777,
+    "protocol": "whbt-lan/1",
+    "role": "client",
+    "state": "connected",
+    "stats": {
+     "ops_applied": 50,
+     "ops_requested": 0,
+     "snapshots_in": 1,
+     "snapshots_out": 0,
+     "xf_in": 22456,
+     "xf_out": 2908
+    }
+   },
+   "reward_hints": {
+    "objective_dist_delta": 0.0
+   },
+   "sim_s": 0.0,
+   "step": 37
+  }
+ }
+]

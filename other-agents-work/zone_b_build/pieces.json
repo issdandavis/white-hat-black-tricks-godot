@@ -1,0 +1,780 @@
+{
+ "obs": {
+  "arcade": {
+   "active": false,
+   "at_machine": false,
+   "cabinet": "",
+   "hi": {},
+   "plays": 0,
+   "result": null
+  },
+  "area": "Cafe Row",
+  "busy": false,
+  "clock": "07:30",
+  "clock_on": false,
+  "credits": 0,
+  "day": 2,
+  "dialogue": null,
+  "dive": null,
+  "done": false,
+  "events": [],
+  "focus": {
+   "hint": "[E] sleep",
+   "id": "beat:bed"
+  },
+  "in_dive": "",
+  "jules": {
+   "board": "carry",
+   "gait": "walk",
+   "holding": "",
+   "in_room": "",
+   "pos": [
+    -2.4,
+    3.631,
+    -10.1
+   ],
+   "seated": false,
+   "yaw": 0.0
+  },
+  "lan": {
+   "avatars": 8,
+   "bot_name": "gamer-grok",
+   "build": {
+    "authority": "host",
+    "ids": [],
+    "pieces": 0
+   },
+   "color": "#5cf2b9",
+   "connected": true,
+   "host": "127.0.0.1",
+   "last_error": "",
+   "peer_count": 9,
+   "peer_id": 2049158641,
+   "peers": [
+    {
+     "anim": "jump",
+     "color": "#f2825c",
+     "host": true,
+     "id": 1,
+     "me": false,
+     "name": "host",
+     "pos": [
+      -2.4,
+      3.631,
+      -10.1
+     ],
+     "yaw": 0.0
+    },
+    {
+     "anim": "build",
+     "color": "#b45cf2",
+     "host": false,
+     "id": 409110410,
+     "me": false,
+     "name": "buy-bot",
+     "pos": [
+      -2.4,
+      3.631,
+      -10.1
+     ],
+     "yaw": 0.0
+    },
+    {
+     "anim": "jump",
+     "color": "#d45cf2",
+     "host": false,
+     "id": 447240495,
+     "me": false,
+     "name": "codet",
+     "pos": [
+      -2.4,
+      3.631,
+      -10.1
+     ],
+     "yaw": 0.0
+    },
+    {
+     "anim": "build",
+     "color": "#5cf2e1",
+     "host": false,
+     "id": 825774209,
+     "me": false,
+     "name": "graphy-2",
+     "pos": [
+      -2.4,
+      3.631,
+      -10.1
+     ],
+     "yaw": 0.0
+    },
+    {
+     "anim": "build",
+     "color": "#f25c89",
+     "host": false,
+     "id": 972359659,
+     "me": false,
+     "name": "peyton",
+     "pos": [
+      -2.4,
+      3.631,
+      -10.1
+     ],
+     "yaw": 0.0
+    },
+    {
+     "anim": "jump",
+     "color": "#f2785c",
+     "host": false,
+     "id": 1367857437,
+     "me": false,
+     "name": "chief-of-staff",
+     "pos": [
+      -2.4,
+      3.631,
+      -10.1
+     ],
+     "yaw": 0.0
+    },
+    {
+     "anim": "build",
+     "color": "#d95cf2",
+     "host": false,
+     "id": 1368007132,
+     "me": false,
+     "name": "melon-diablo",
+     "pos": [
+      -2.4,
+      3.631,
+      -10.1
+     ],
+     "yaw": 0.0
+    },
+    {
+     "anim": "build",
+     "color": "#6e5cf2",
+     "host": false,
+     "id": 1984441564,
+     "me": false,
+     "name": "new-bot-1",
+     "pos": [
+      -2.4,
+      3.631,
+      -10.1
+     ],
+     "yaw": 0.0
+    },
+    {
+     "anim": "jump",
+     "color": "#5cf2b9",
+     "host": false,
+     "id": 2049158641,
+     "me": true,
+     "name": "gamer-grok",
+     "pos": [
+      -2.4,
+      3.631,
+      -10.1
+     ],
+     "yaw": 0.0
+    }
+   ],
+   "port": 7777,
+   "protocol": "whbt-lan/1",
+   "role": "client",
+   "state": "connected",
+   "stats": {
+    "ops_applied": 0,
+    "ops_requested": 0,
+    "snapshots_in": 1,
+    "snapshots_out": 0,
+    "xf_in": 2181,
+    "xf_out": 291
+   }
+  },
+  "last_bus": {
+   "gone": false,
+   "last_bus": "23:45",
+   "minutes_to_last": 975.0,
+   "next_bus": "07:40"
+  },
+  "license": "TRAINEE",
+  "menu": null,
+  "meters": {
+   "energy": 100,
+   "id_choice": "",
+   "kind_cold": 0,
+   "party_eligible": [],
+   "rule_rebel": 0,
+   "story_day": 1,
+   "today": []
+  },
+  "minute": 450.0,
+  "money": 20,
+  "nearby": [
+   {
+    "bearing_deg": 161.6,
+    "distance": 0.96,
+    "id": "beat:bed",
+    "kind": "object",
+    "name": "your bed",
+    "offers": [
+     {
+      "anim": "lie_down",
+      "minutes": 0,
+      "needs": {
+       "energy": 100
+      },
+      "verb": "sleep"
+     }
+    ],
+    "pos": [
+     -2.7,
+     3.5,
+     -11.0
+    ],
+    "verbs": [
+     "go_to",
+     "interact",
+     "sleep"
+    ]
+   },
+   {
+    "bearing_deg": 91.5,
+    "distance": 1.91,
+    "id": "beat:unpack_box:C",
+    "kind": "object",
+    "name": "the 'SOMEDAY' box",
+    "offers": [
+     {
+      "anim": "gesture",
+      "minutes": 0,
+      "needs": {
+       "fun": 2
+      },
+      "verb": "unpack"
+     }
+    ],
+    "pos": [
+     -4.3,
+     3.5,
+     -10.15
+    ],
+    "verbs": [
+     "go_to",
+     "interact",
+     "unpack"
+    ]
+   },
+   {
+    "bearing_deg": 91.1,
+    "distance": 2.6,
+    "id": "beat:unpack_box:A",
+    "kind": "object",
+    "name": "the 'STUFF (fragile)' box",
+    "offers": [
+     {
+      "anim": "gesture",
+      "minutes": 0,
+      "needs": {
+       "fun": 2
+      },
+      "verb": "unpack"
+     }
+    ],
+    "pos": [
+     -5.0,
+     3.5,
+     -10.15
+    ],
+    "verbs": [
+     "go_to",
+     "interact",
+     "unpack"
+    ]
+   },
+   {
+    "bearing_deg": 135.0,
+    "distance": 3.11,
+    "id": "pc",
+    "kind": "object",
+    "name": "your PC (CampusOS)",
+    "offers": [
+     {
+      "anim": "type",
+      "minutes": 30,
+      "needs": {
+       "energy": -3,
+       "fun": 8
+      },
+      "verb": "use"
+     }
+    ],
+    "pos": [
+     -4.6,
+     3.5,
+     -12.3
+    ],
+    "verbs": [
+     "go_to",
+     "interact",
+     "use"
+    ]
+   },
+   {
+    "bearing_deg": -63.4,
+    "distance": 3.13,
+    "id": "beat:radio",
+    "kind": "object",
+    "name": "the radio",
+    "offers": [
+     {
+      "anim": "gesture",
+      "minutes": 0,
+      "needs": {
+       "fun": 1
+      },
+      "verb": "toggle"
+     }
+    ],
+    "pos": [
+     0.4,
+     3.5,
+     -8.7
+    ],
+    "verbs": [
+     "go_to",
+     "interact",
+     "toggle"
+    ]
+   },
+   {
+    "bearing_deg": 150.7,
+    "distance": 3.35,
+    "id": "beat:day1:phone",
+    "kind": "object",
+    "name": "phone + student ID",
+    "offers": [],
+    "pos": [
+     -4.0,
+     4.36,
+     -12.95
+    ],
+    "verbs": [
+     "go_to",
+     "interact"
+    ]
+   },
+   {
+    "bearing_deg": 19.4,
+    "distance": 4.05,
+    "id": "npc:Dot*",
+    "kind": "person",
+    "name": "Dot*",
+    "offers": [],
+    "pos": [
+     -3.0,
+     0.0,
+     -8.4
+    ],
+    "verbs": [
+     "go_to",
+     "talk"
+    ]
+   },
+   {
+    "bearing_deg": 19.4,
+    "distance": 4.05,
+    "id": "place:laundry_counter",
+    "kind": "place",
+    "name": "laundry counter",
+    "offers": [],
+    "pos": [
+     -3.0,
+     0.0,
+     -8.4
+    ],
+    "verbs": [
+     "go_to"
+    ]
+   },
+   {
+    "bearing_deg": -118.3,
+    "distance": 5.73,
+    "id": "place:washers",
+    "kind": "place",
+    "name": "washers",
+    "offers": [],
+    "pos": [
+     1.5,
+     0.0,
+     -12.2
+    ],
+    "verbs": [
+     "go_to"
+    ]
+   },
+   {
+    "bearing_deg": -103.2,
+    "distance": 9.65,
+    "id": "beat:landing_sit",
+    "kind": "object",
+    "name": "the landing couch",
+    "offers": [
+     {
+      "anim": "sit",
+      "minutes": 10,
+      "needs": {
+       "energy": 5,
+       "fun": 3
+      },
+      "verb": "sit"
+     }
+    ],
+    "pos": [
+     7.0,
+     3.5,
+     -12.3
+    ],
+    "verbs": [
+     "go_to",
+     "interact",
+     "sit"
+    ]
+   },
+   {
+    "bearing_deg": -109.3,
+    "distance": 9.69,
+    "id": "npc:Theo* (3A)",
+    "kind": "person",
+    "name": "Theo* (3A)",
+    "offers": [],
+    "pos": [
+     6.75,
+     3.5,
+     -13.3
+    ],
+    "verbs": [
+     "go_to",
+     "talk"
+    ]
+   },
+   {
+    "bearing_deg": -109.3,
+    "distance": 9.69,
+    "id": "place:landing",
+    "kind": "place",
+    "name": "landing",
+    "offers": [],
+    "pos": [
+     6.75,
+     3.5,
+     -13.3
+    ],
+    "verbs": [
+     "go_to"
+    ]
+   },
+   {
+    "bearing_deg": -31.8,
+    "distance": 11.76,
+    "id": "place:bench",
+    "kind": "place",
+    "name": "bench",
+    "offers": [],
+    "pos": [
+     3.5,
+     0.0,
+     -0.6
+    ],
+    "verbs": [
+     "go_to"
+    ]
+   },
+   {
+    "bearing_deg": 53.3,
+    "distance": 13.71,
+    "id": "beat:stop",
+    "kind": "object",
+    "name": "Cafe Row bus stop timetable",
+    "offers": [
+     {
+      "anim": "watch",
+      "minutes": 1,
+      "needs": {},
+      "verb": "read"
+     }
+    ],
+    "pos": [
+     -13.0,
+     0.0,
+     -2.2
+    ],
+    "verbs": [
+     "go_to",
+     "interact",
+     "read"
+    ]
+   },
+   {
+    "bearing_deg": 55.6,
+    "distance": 13.93,
+    "id": "place:bus_stop",
+    "kind": "place",
+    "name": "bus stop",
+    "offers": [],
+    "pos": [
+     -13.5,
+     0.0,
+     -2.5
+    ],
+    "verbs": [
+     "go_to"
+    ]
+   }
+  ],
+  "needs": {
+   "dive_focus": 78,
+   "dive_parry_window": 0.22,
+   "energy": 100,
+   "fun": 65,
+   "heavy_legs": false,
+   "hunger": 80,
+   "low": [],
+   "mood": "okay",
+   "social": 65
+  },
+  "npc_memory": {},
+  "objective": {
+   "finds": [],
+   "lines": [
+    "FIRST DAY 1/8 \u00b7 Unpack a little",
+    "Put 2 things away from the boxes. A gold outline shows where each goes.",
+    "NEW: WASD walk (a brisk walk is the default) \u00b7 [E] use \u00b7 pick up \u00b7 put down"
+   ],
+   "mission": "FIRST DAY",
+   "step": "unpack",
+   "step_index": 0,
+   "target_dist": 2.6,
+   "target_id": "beat:unpack_box:A",
+   "target_pos": [
+    -5.0,
+    3.5,
+    -10.15
+   ],
+   "title": "Unpack a little"
+  },
+  "perceived": [],
+  "place": "place:laundry_counter",
+  "roster": [
+   {
+    "agentic_id": "",
+    "distance": 4.05,
+    "id": "npc:Dot*",
+    "lod": "rendered",
+    "name": "Dot*",
+    "spot": "laundry_counter"
+   },
+   {
+    "agentic_id": "",
+    "distance": 9.69,
+    "id": "npc:Theo* (3A)",
+    "lod": "rendered",
+    "name": "Theo* (3A)",
+    "spot": "landing"
+   },
+   {
+    "agentic_id": "",
+    "distance": 17.81,
+    "id": "npc:Mara",
+    "lod": "rendered",
+    "name": "Mara",
+    "spot": "cafe_counter"
+   },
+   {
+    "agentic_id": "",
+    "distance": 22.88,
+    "id": "town:Rafa* (Cafe Row regular)",
+    "lod": "rendered",
+    "name": "Rafa* (Cafe Row regular)",
+    "spot": "noodle_bar"
+   }
+  ],
+  "schema_version": 1,
+  "sim_s": 0.0,
+  "step": 6,
+  "summary": null,
+  "toast": "FIRST DAY \u00b7 Harbor State, first-years. The clock is off until the first-class bell. Nothing here is timed yet.",
+  "view": "zero_person"
+ },
+ "obs_hash": "2fa17db0d8ffa9b662d0673c8a52b06e3d6e2705a4e82f53b118834ef46260d3",
+ "ok": true,
+ "result": {
+  "grid": {
+   "cell": 4.0,
+   "fine_rot_deg": 15.0,
+   "fine_step": 0.5,
+   "level": 4.0,
+   "prop_step": 0.5,
+   "rot_deg": 90.0,
+   "thickness": 0.2
+  },
+  "lan_pieces": 0,
+  "props": [
+   {
+    "footprint": [
+     1.20000004768372,
+     1.20000004768372
+    ],
+    "height": 9.0,
+    "id": "fir_a",
+    "label": "PNW Fir",
+    "snap": "free",
+    "solid": true,
+    "source": "primitive"
+   },
+   {
+    "footprint": [
+     1.0,
+     1.0
+    ],
+    "height": 7.0,
+    "id": "alder",
+    "label": "Red Alder",
+    "snap": "free",
+    "solid": true,
+    "source": "primitive"
+   },
+   {
+    "footprint": [
+     0.5,
+     0.5
+    ],
+    "height": 6.0,
+    "id": "sodium_streetlamp",
+    "label": "Sodium Streetlamp",
+    "snap": "free",
+    "solid": true,
+    "source": "primitive"
+   },
+   {
+    "footprint": [
+     2.0,
+     1.60000002384186
+    ],
+    "height": 1.1,
+    "id": "boulder_a",
+    "label": "Mossy Boulder",
+    "snap": "free",
+    "solid": true,
+    "source": "primitive"
+   },
+   {
+    "footprint": [
+     1.79999995231628,
+     0.600000023841858
+    ],
+    "height": 0.85,
+    "id": "bench",
+    "label": "Bench",
+    "snap": "free",
+    "solid": true,
+    "source": "primitive"
+   },
+   {
+    "footprint": [
+     1.0,
+     1.0
+    ],
+    "height": 1.0,
+    "id": "crate",
+    "label": "Crate",
+    "snap": "free",
+    "solid": true,
+    "source": "primitive"
+   }
+  ],
+  "reach": [
+   2.5,
+   18.0
+  ],
+  "structures": [
+   {
+    "footprint": [
+     3.59999990463257,
+     0.200000002980232
+    ],
+    "height": 3.8,
+    "id": "wall",
+    "label": "Wall",
+    "snap": "edge",
+    "solid": true,
+    "source": "structure"
+   },
+   {
+    "footprint": [
+     4.0,
+     4.0
+    ],
+    "height": 0.2,
+    "id": "floor",
+    "label": "Floor / Deck",
+    "snap": "cell",
+    "solid": true,
+    "source": "structure"
+   },
+   {
+    "footprint": [
+     3.59999990463257,
+     3.59999990463257
+    ],
+    "height": 3.8,
+    "id": "ramp",
+    "label": "Ramp / Stairs",
+    "snap": "cell",
+    "solid": true,
+    "source": "structure"
+   },
+   {
+    "footprint": [
+     4.0,
+     4.0
+    ],
+    "height": 1.8,
+    "id": "roof",
+    "label": "Roof / Canopy",
+    "snap": "cell",
+    "solid": true,
+    "source": "structure"
+   },
+   {
+    "footprint": [
+     3.59999990463257,
+     8.0
+    ],
+    "height": 1.25,
+    "id": "platform",
+    "label": "Bridge / Platform",
+    "snap": "cell",
+    "solid": true,
+    "source": "structure"
+   },
+   {
+    "footprint": [
+     3.59999990463257,
+     0.200000002980232
+    ],
+    "height": 3.8,
+    "id": "doorway",
+    "label": "Doorway Wall",
+    "snap": "edge",
+    "solid": true,
+    "source": "structure"
+   }
+  ]
+ },
+ "reward_hints": {
+  "objective_dist_delta": 0.0
+ },
+ "sim_s": 0.0,
+ "step": 6
+}
