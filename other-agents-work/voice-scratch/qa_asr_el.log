@@ -1,0 +1,31 @@
+/workspace/voice-venv/lib/python3.13/site-packages/numpy/_core/fromnumeric.py:3862: RuntimeWarning: Mean of empty slice
+  return _methods._mean(a, axis=axis, dtype=dtype,
+/workspace/voice-venv/lib/python3.13/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+kokoro: 0 checked, 0 ok, mean score nan
+elevenlabs: 479 checked, 454 ok, mean score 0.952
+FAIL vo_j_eff_04 [elevenlabs] score 0.286 wer 1.0 | Hahh. It moved. | Huh.
+FAIL vo_j_eff_07 [elevenlabs] score 0.2 wer 1.0 | Ow. Fine. I'm fine. | It moved.
+FAIL vo_tk_knight_02 [elevenlabs] score 0.167 wer 1.0 | Release the bag, thou rascal of the railing! | Ow! Fine! I'm fine!
+FAIL vo_tk_knight_03 [elevenlabs] score 0.329 wer 0.889 | Hold, sir! The squire's satchel is under my protection! | Release the bag thou rascal of the railing!
+FAIL vo_tan_knight_10 [elevenlabs] score 0.326 wer 1.0 | By my steaming latte, I shall prevail! | for TWO MINUTES.
+FAIL vo_tan_greek_02 [elevenlabs] score 0.357 wer 0.933 | I am the Lord of the Steps, Master of the Cafe, Slayer of Free Samples. | By my steaming latte, I shall prevail!
+FAIL vo_tan_greek_04 [elevenlabs] score 0.289 wer 0.889 | Even the Fates fear my wrath. And my coupon. | I am the lord of the steppes, master of the cafe, slayer of free samples.
+FAIL vo_tan_greek_06 [elevenlabs] score 0.239 wer 1.0 | Fall before me! Or sit. Sitting's fine, too. | Even the fates fear my wrath and my coupon."
+FAIL vo_tan_greek_08 [elevenlabs] score 0.152 wer 1.0 | I'll give you a head start. ...Not really. Run. | fall before me, or sit. Sitting's fine too.
+FAIL vo_mara_b_shrug [elevenlabs] score 0.143 wer 1.0 | Fair. | There, there.
+FAIL vo_ht_r1_st2 [elevenlabs] score 0.706 wer 0.462 | The sensors average point seven one riders a stop. Point seven one. Framed. | The sensors average 0.71 riders a stop, 0.71 framed.
+FAIL vo_ht_r1_break_people [elevenlabs] score 0.71 wer 0.462 | People. On the bus. With names, apparently. I may have said 'nobody' broadly. | People on the bus with names, apparently.
+FAIL vo_ht_r1_loop_1 [elevenlabs] score 0.27 wer 0.75 | As I was saying.. | I may have said nobody, broadly.
+FAIL vo_ht_r1_loop_2 [elevenlabs] score 0.216 wer 0.875 | Where was I? Ah yes. The empty bus. | As I was saying…
+FAIL vo_ht_r2_st2 [elevenlabs] score 0.2 wer 0.857 | Facilities checks the sensors. Regularly. One assumes. | Where was I? Ah yes, the empty bus.
+FAIL vo_ht_tie_1 [elevenlabs] score 0.377 wer 0.714 | The vote is tied. By ancient custom, a tie goes to the defendant. Tabled. | The vote is tied.
+FAIL vo_ht_tainted_after [elevenlabs] score 0.776 wer 0.385 | I could've told you all this from my porch! Item five: the gulls. | I could have told you all this from my porch.
+FAIL npc_priya_idle_3 [elevenlabs] score 0.731 wer 0.375 | Three exams in one week. That's just rude. | Three exams in one week!
+FAIL npc_priya_react_1 [elevenlabs] score 0.167 wer 1.0 | Oh my gosh, I need to sit down. | That's just rude.
+FAIL npc_priya_react_2 [elevenlabs] score 0.273 wer 1.0 | That is not in the syllabus. | Oh my gosh, I need to sit down.
+FAIL npc_felix_idle_3 [elevenlabs] score 0.154 wer 1.0 | Who left a sock on the bleachers again? | Maybe ten.
+FAIL npc_felix_react_1 [elevenlabs] score 0.231 wer 1.0 | That's some serious form! | Who left a sock on the bleachers again?
+FAIL npc_leo_idle_1 [elevenlabs] score 0.794 wer 0.375 | Eleven times thirteen is one forty three. Easy. | 11 times 13 is 143. Easy.
+FAIL snip_11_3 [elevenlabs] score 0.578 wer 0.5 | Nineteen ninety-eight. It was glorious. | 1998. It was glorious.
+FAIL pey_rafa_3 [elevenlabs] score 0.667 wer 1.0 | Ohhh. | Oh...

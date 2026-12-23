@@ -1,0 +1,105 @@
+{
+  "schema": "world_build/chunk_manifest/1",
+  "region": "r0_0",
+  "bounds": [
+    -280.0,
+    100.0,
+    -240.0,
+    140.0
+  ],
+  "ops_hash": "3729c80b98fde3faf44c1d41f3d70aff961299c0a635b0e281d18e3648a1e254",
+  "head_seq": 8,
+  "counts": {
+    "entities": 8,
+    "zones": 0,
+    "paths": 0,
+    "npcs": 0,
+    "npc_total": 0,
+    "multimeshes": 1,
+    "instanced": 1
+  },
+  "multimeshes": [
+    {
+      "node": "mm_kit_fir_b",
+      "asset": "kit:fir_b",
+      "count": 7,
+      "entity_ids": [
+        "tree.001",
+        "tree.002",
+        "tree.003",
+        "tree.004",
+        "tree.005",
+        "tree.006",
+        "tree.007"
+      ],
+      "class": "tree",
+      "visibility_range": [
+        0.0,
+        220.0,
+        30.0
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "path": "kit:fir_a",
+      "license": "CC0",
+      "source": "Graphy 2 World Graphics Kit (prop_catalog.json, prop fir_a)",
+      "kind": "cc0",
+      "allowed": true,
+      "placeholder": false,
+      "catalog_id": "fir_a",
+      "res_path": "res://world_kit/props/fir_a.glb",
+      "visibility_range": 220.0,
+      "multimesh": true,
+      "replaces": "builtin:tree",
+      "placed_as": [
+        "builtin:tree"
+      ]
+    },
+    {
+      "path": "kit:fir_b",
+      "license": "CC0",
+      "source": "Graphy 2 World Graphics Kit (prop_catalog.json, prop fir_b)",
+      "kind": "cc0",
+      "allowed": true,
+      "placeholder": false,
+      "catalog_id": "fir_b",
+      "res_path": "res://world_kit/props/fir_b.glb",
+      "visibility_range": 220.0,
+      "multimesh": true,
+      "replaces": "builtin:tree",
+      "placed_as": [
+        "builtin:tree"
+      ]
+    }
+  ],
+  "scene": "res://world_build/chunks/r0_0.tscn",
+  "catalog": {
+    "path": "/workspace/college-hacker-game/studio/handoff/codet/world_graphics_kit/prop_catalog.json",
+    "kit": "Graphy 2 World Graphics Kit",
+    "install_path": "res://world_kit/",
+    "kit_props": [
+      "fir_a",
+      "fir_b"
+    ],
+    "replaced_builtins": 8
+  },
+  "terrain": {
+    "heightmap": "/workspace/college-hacker-game/studio/handoff/codet/world_graphics_kit/terrain/valley_heightmap.r16",
+    "grid": [
+      1025,
+      1025
+    ],
+    "snapped": {
+      "entities": 8,
+      "npcs": 0,
+      "path_points": 0
+    },
+    "entity_y_range": [
+      1.8850262165410854,
+      3.413593294876474
+    ],
+    "npc_y_range": null
+  }
+}

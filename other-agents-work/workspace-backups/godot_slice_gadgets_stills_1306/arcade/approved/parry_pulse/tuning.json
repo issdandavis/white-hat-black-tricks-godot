@@ -1,0 +1,14 @@
+{
+  "cabinet_id": "parry_pulse",
+  "note": "Default tuning = today's game values (dive_melee.gd, needs.gd dive_timings, DiveEnemy perfect_parry_s), so a lab run starts from the game.",
+  "tunables": {
+    "attacks": 24, "hearts": 3, "ring_chance": 0.3,
+    "tell_min_s": 0.467, "tell_max_s": 0.6, "gap_min_s": 0.45, "gap_max_s": 1.0,
+    "focus_tier": "mid",
+    "parry_window_low_s": 0.18, "parry_window_s": 0.22, "parry_window_high_s": 0.25,
+    "perfect_s": 0.11, "parry_cd_s": 0.35,
+    "dodge_i_s": 0.28, "dodge_cooldown_s": 0.6, "dodge_cooldown_low_extra_s": 0.1,
+    "input_buffer_s": 0.15, "hold_heavy_s": 0.4,
+    "stun_s": 0.4, "perfect_stun_s": 0.8
+  }
+}

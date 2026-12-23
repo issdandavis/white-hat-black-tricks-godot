@@ -1,0 +1,185 @@
+{
+  "schema_version": "1.0",
+  "interior": {
+    "id": "cafe_row_coffee",
+    "district": "cafe_row",
+    "place_id": "cafe_counter",
+    "tier": "shell",
+    "door": {
+      "kind": "hours",
+      "spot": "cafe_front",
+      "hours": [
+        "06:00",
+        "23:00"
+      ]
+    },
+    "gate": {
+      "kind": "none"
+    },
+    "owner": "mara",
+    "gigs": [
+      "rook_arcade_router",
+      "cafe_pos_double_charge"
+    ],
+    "drops": [],
+    "booth": true,
+    "crash_spot": null
+  },
+  "menu": [
+    {
+      "id": "latte",
+      "name": "Latte",
+      "price": 4,
+      "minutes": 5,
+      "needs": {
+        "energy": 35.0,
+        "fun": 2.0
+      },
+      "clears_fatigue": true
+    },
+    {
+      "id": "drip",
+      "name": "Drip coffee",
+      "price": 3,
+      "minutes": 4,
+      "needs": {
+        "energy": 22.0,
+        "fun": 1.0
+      },
+      "clears_fatigue": true
+    },
+    {
+      "id": "mystery_muffin",
+      "name": "Mara's mystery muffin",
+      "price": 2,
+      "minutes": 2,
+      "needs": {
+        "hunger": 15.0,
+        "fun": 3.0
+      },
+      "clears_fatigue": false
+    },
+    {
+      "id": "combo",
+      "name": "Latte + muffin",
+      "price": 5,
+      "minutes": 6,
+      "needs": {
+        "energy": 35.0,
+        "hunger": 15.0,
+        "fun": 4.0
+      },
+      "clears_fatigue": true
+    }
+  ],
+  "gigs": [
+    {
+      "id": "rook_arcade_router",
+      "place": "pixel_arcade",
+      "giver": "rook",
+      "target": "neutral",
+      "tap": "cable_menu",
+      "reward": {
+        "cash": 20
+      },
+      "needs": {
+        "social": 4.0,
+        "fun": 6.0
+      },
+      "meters": {
+        "kind_cold": 0,
+        "rule_rebel": 0
+      }
+    },
+    {
+      "id": "cafe_pos_double_charge",
+      "place": "cafe_row_coffee",
+      "giver": "mara",
+      "target": "neutral",
+      "tap": "terminal",
+      "tap_params": {
+        "grid": [
+          4,
+          4
+        ],
+        "doubles": 3,
+        "soft_timer_s": 45,
+        "wrong_penalty_s": 2,
+        "reshuffle_after_wrong": 3,
+        "permanent_fail": false
+      },
+      "reward": {
+        "cash": 15,
+        "favor": 1,
+        "free_latte": true
+      },
+      "needs": {
+        "social": 4.0
+      },
+      "meters": {
+        "kind_cold": 0,
+        "rule_rebel": 0
+      }
+    }
+  ],
+  "home_events": [
+    {
+      "id": "theo_pizza",
+      "npc": "Theo* (3A)",
+      "needs": {
+        "social": 6.0
+      },
+      "slice": {
+        "hunger": 25.0,
+        "fun": 3.0
+      }
+    },
+    {
+      "id": "theo_laundry_note",
+      "npc": "Theo* (3A)",
+      "needs": {
+        "fun": 2.0
+      },
+      "sets_flag": "loop.note_laundry",
+      "next": "laundry_coin_counter"
+    }
+  ],
+  "ambient": [
+    {
+      "id": "study_pair",
+      "table": [
+        -3.6,
+        0,
+        0.6
+      ],
+      "hours": [
+        "07:00",
+        "12:00"
+      ]
+    },
+    {
+      "id": "retired_regular",
+      "table": [
+        -3.6,
+        0,
+        2.8
+      ],
+      "hours": [
+        "11:00",
+        "15:00"
+      ]
+    },
+    {
+      "id": "skater",
+      "spot": [
+        1.5,
+        0,
+        3.8
+      ],
+      "hours": [
+        "15:00",
+        "19:00"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+ "source": "Graphy 2's art-work/dive/enemies/enemy_stats.json (clip lengths) + docs/design/core_loop.md v2 (Lampwell combat). Tell = the full tell clip, played through.",
+ "parry_window_s": 0.22,
+ "perfect_parry_s": 0.11,
+ "perfect_stun_s": 0.8,
+ "parry_stun_s": 0.45,
+ "enemies": {
+  "wickrunner":   {"glb": "wickrunner", "size_m": 0.65, "radius": 0.45, "hp": 2, "speed": 3.0, "reach": 3.0, "tells": {"lunge": {"clip": "wickrunner_tell", "tell_s": 0.467, "strike": "wickrunner_attack", "strike_s": 0.5, "dash_m": 3.0}}, "recover_s": 0.55, "cooldown_s": 1.5, "hit": "wickrunner_hit", "stagger": "wickrunner_stumble", "defeat": "wickrunner_defeat", "poise": false, "dmg": 1},
+  "plinth_guard": {"glb": "plinth_guard", "size_m": 2.25, "radius": 0.75, "hp": 4, "speed": 1.4, "reach": 2.6, "tells": {"shove": {"clip": "plinth_guard_tell", "tell_s": 0.6, "strike": "plinth_guard_attack", "strike_s": 0.6, "dash_m": 0.8}}, "recover_s": 0.8, "cooldown_s": 2.0, "hit": "plinth_guard_hit", "stagger": "plinth_guard_stagger", "defeat": "plinth_guard_defeat", "poise": true, "shield": true, "dmg": 1},
+  "banner_kite":  {"glb": "banner_kite", "size_m": 0.35, "radius": 0.6, "hp": 2, "speed": 2.6, "reach": 4.0, "hover_m": 2.6, "tells": {"stoop": {"clip": "banner_kite_tell", "tell_s": 0.5, "strike": "banner_kite_attack", "strike_s": 0.6, "dash_m": 3.5}}, "recover_s": 0.9, "cooldown_s": 2.2, "hit": "banner_kite_hit", "stagger": "banner_kite_hit", "defeat": "banner_kite_defeat", "poise": false, "flies": true, "dmg": 1},
+  "seneschal":    {"glb": "seneschal", "size_m": 3.2, "radius": 1.1, "hp": 12, "speed": 1.2, "reach": 3.4, "tells": {"sweep": {"clip": "seneschal_tell_sweep", "tell_s": 0.5, "strike": "seneschal_attack_sweep", "strike_s": 0.8, "dash_m": 0.0}, "call": {"clip": "seneschal_tell_call", "tell_s": 0.6, "strike": "seneschal_call", "strike_s": 1.0, "dash_m": 0.0, "spawns": 3}}, "recover_s": 0.9, "cooldown_s": 1.8, "hit": "seneschal_hit", "stagger": "seneschal_stagger", "stagger_s": 2.0, "defeat": "seneschal_defeat", "poise": true, "boss": true, "dmg": 1}
+ }
+}

@@ -1,0 +1,102 @@
+{
+ "_comment": "Dec 16: unlockable concept devices (Bully chemistry-set style). State lives in GameState.flags.gadgets. Original, fictional in-game.",
+ "gadgets": [
+  {
+   "id": "book_scanner",
+   "name": "Auto Page-Turning Book Scanner",
+   "where": "dorm_bench",
+   "parts": [
+    {
+     "id": "blower",
+     "name": "air-jet blower fan",
+     "price": 4
+    },
+    {
+     "id": "servos",
+     "name": "servo pair",
+     "price": 3
+    },
+    {
+     "id": "wheel",
+     "name": "silicone friction wheel",
+     "price": 2
+    },
+    {
+     "id": "camera",
+     "name": "USB camera",
+     "price": 5
+    },
+    {
+     "id": "leds",
+     "name": "LED strip",
+     "price": 2
+    },
+    {
+     "id": "mcu",
+     "name": "microcontroller board",
+     "price": 4
+    }
+   ],
+   "books": [
+    {
+     "id": "gulls",
+     "title": "Harbor Gulls: A Field Guide",
+     "pages": 12,
+     "chapters": [
+      [
+       "1. Why Gulls",
+       "Harbor gulls are loud, clever, and never sorry. They watch the ferry, the chip stand, and you."
+      ],
+      [
+       "2. Calls",
+       "A long laugh means food. A short yelp means a rival. Silence means the gull is already behind you."
+      ],
+      [
+       "3. Nests on Roofs",
+       "Flat roofs near the harbor are prime real estate. So are lamp tops, if nobody is looking."
+      ]
+     ]
+    },
+    {
+     "id": "tides",
+     "title": "Tides and Timetables",
+     "pages": 10,
+     "chapters": [
+      [
+       "1. The Harbor Clock",
+       "Ferries keep time by the tide, and the last bus keeps time by the ferries. Mostly."
+      ],
+      [
+       "2. Spring Tides",
+       "Twice a month the water climbs the lower steps at the quay. Students count them for fun."
+      ]
+     ]
+    },
+    {
+     "id": "solder",
+     "title": "Soldering for Beginners",
+     "pages": 14,
+     "chapters": [
+      [
+       "1. Hot Iron, Cool Head",
+       "Tin the tip, heat the joint, feed the solder to the joint, not the iron."
+      ],
+      [
+       "2. Servo Wiring",
+       "Signal, power, ground. Check twice; servos forgive once."
+      ],
+      [
+       "3. First Build",
+       "A blinking LED is a finished project. Everything after that is showing off."
+      ]
+     ]
+    }
+   ],
+   "stick_chance": 0.3,
+   "xp": {
+    "build": "build",
+    "scan": "study"
+   }
+  }
+ ]
+}

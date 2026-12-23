@@ -1,0 +1,67 @@
+{
+  "schema": "world_build/chunk_manifest/1",
+  "region": "r6_1",
+  "bounds": [
+    -40.0,
+    140.0,
+    0.0,
+    180.0
+  ],
+  "ops_hash": "d0c2066bc3466af8b3508292988fbcf11c94bbb5893228091b69848034ef9cb9",
+  "head_seq": 1,
+  "counts": {
+    "entities": 1,
+    "zones": 0,
+    "paths": 0,
+    "npcs": 0,
+    "npc_total": 0,
+    "multimeshes": 0,
+    "instanced": 1
+  },
+  "multimeshes": [],
+  "assets": [
+    {
+      "path": "kit:sodium_streetlamp",
+      "license": "original",
+      "source": "Graphy 2 World Graphics Kit (prop_catalog.json, prop sodium_streetlamp)",
+      "kind": "original",
+      "allowed": true,
+      "placeholder": false,
+      "catalog_id": "sodium_streetlamp",
+      "res_path": "res://world_kit/props/sodium_streetlamp.glb",
+      "visibility_range": 120.0,
+      "multimesh": true,
+      "replaces": "builtin:lamp",
+      "placed_as": [
+        "builtin:lamp"
+      ]
+    }
+  ],
+  "scene": "res://world_build/chunks/r6_1.tscn",
+  "catalog": {
+    "path": "/workspace/college-hacker-game/studio/handoff/codet/world_graphics_kit/prop_catalog.json",
+    "kit": "Graphy 2 World Graphics Kit",
+    "install_path": "res://world_kit/",
+    "kit_props": [
+      "sodium_streetlamp"
+    ],
+    "replaced_builtins": 1
+  },
+  "terrain": {
+    "heightmap": "/workspace/college-hacker-game/studio/handoff/codet/world_graphics_kit/terrain/valley_heightmap.r16",
+    "grid": [
+      1025,
+      1025
+    ],
+    "snapped": {
+      "entities": 1,
+      "npcs": 0,
+      "path_points": 0
+    },
+    "entity_y_range": [
+      -0.0371697489663525,
+      -0.0371697489663525
+    ],
+    "npc_y_range": null
+  }
+}

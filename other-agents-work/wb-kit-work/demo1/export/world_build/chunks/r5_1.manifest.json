@@ -1,0 +1,70 @@
+{
+  "schema": "world_build/chunk_manifest/1",
+  "region": "r5_1",
+  "bounds": [
+    -80.0,
+    140.0,
+    -40.0,
+    180.0
+  ],
+  "ops_hash": "de0f91fbd120d3444d4e1152afa3ba3096f39137c652899feca4d6f3440991cd",
+  "head_seq": 5,
+  "counts": {
+    "entities": 1,
+    "zones": 1,
+    "paths": 2,
+    "npcs": 1,
+    "npc_total": 1,
+    "multimeshes": 0,
+    "instanced": 1
+  },
+  "multimeshes": [],
+  "assets": [
+    {
+      "path": "kit:trailhead_sign",
+      "license": "CC0",
+      "source": "Graphy 2 World Graphics Kit (prop_catalog.json, prop trailhead_sign)",
+      "kind": "cc0",
+      "allowed": true,
+      "placeholder": false,
+      "catalog_id": "trailhead_sign",
+      "res_path": "res://world_kit/props/trailhead_sign.glb",
+      "visibility_range": 100.0,
+      "multimesh": false,
+      "replaces": null,
+      "placed_as": [
+        "props/trailhead_sign.glb"
+      ]
+    }
+  ],
+  "scene": "res://world_build/chunks/r5_1.tscn",
+  "catalog": {
+    "path": "/workspace/college-hacker-game/studio/handoff/codet/world_graphics_kit/prop_catalog.json",
+    "kit": "Graphy 2 World Graphics Kit",
+    "install_path": "res://world_kit/",
+    "kit_props": [
+      "trailhead_sign"
+    ],
+    "replaced_builtins": 0
+  },
+  "terrain": {
+    "heightmap": "/workspace/college-hacker-game/studio/handoff/codet/world_graphics_kit/terrain/valley_heightmap.r16",
+    "grid": [
+      1025,
+      1025
+    ],
+    "snapped": {
+      "entities": 1,
+      "npcs": 1,
+      "path_points": 9
+    },
+    "entity_y_range": [
+      -0.04747032514777416,
+      -0.04747032514777416
+    ],
+    "npc_y_range": [
+      -0.02244868260181221,
+      -0.02244868260181221
+    ]
+  }
+}

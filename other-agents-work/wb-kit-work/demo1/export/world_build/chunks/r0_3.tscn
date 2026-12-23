@@ -1,0 +1,74 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://world_build/world_build_chunk.gd" id="1_wb"]
+
+[ext_resource type="Script" path="res://world_build/world_build_multimesh.gd" id="2_wb"]
+
+[ext_resource type="PackedScene" path="res://world_kit/props/fir_b.glb" id="3_wb"]
+
+[ext_resource type="PackedScene" path="res://world_kit/props/fir_a.glb" id="4_wb"]
+
+[sub_resource type="MultiMesh" id="wb_1"]
+transform_format = 1
+instance_count = 6
+buffer = PackedFloat32Array(0.223196, 0, -1.087329, -255.022, 0, 1.11, 0, 6.386458, 1.087329, 0, 0.223196, 252.703, -0.78542, 0, 0.602674, -250.674, 0, 0.99, 0, 5.85447, -0.602674, 0, -0.78542, 254.621, 0.428761, 0, 0.779913, -246.149, 0, 0.89, 0, 6.684505, -0.779913, 0, 0.428761, 246.969, 0.312242, 0, -0.8441, -270.814, 0, 0.9, 0, 7.437561, 0.8441, 0, 0.312242, 252.55, -0.606872, 0, -0.83223, -275.058, 0, 1.03, 0, 7.799148, 0.83223, 0, -0.606872, 254.598, 0.789043, 0, -0.822807, -246.558, 0, 1.14, 0, 7.169641, 0.822807, 0, 0.789043, 237.948)
+
+[node name="WB_r0_3" type="Node3D"]
+script = ExtResource("1_wb")
+metadata/wb_region = "r0_3"
+metadata/wb_ops_hash = "29d0a46f5cea0673808ea820670bcf0a008ca072c9cdd5c468bd75cc71eea800"
+metadata/wb_head_seq = 8
+
+[node name="Zones" type="Node3D" parent="."]
+
+[node name="Paths" type="Node3D" parent="."]
+
+[node name="Entities" type="Node3D" parent="."]
+
+[node name="MultiMeshes" type="Node3D" parent="."]
+
+[node name="NPCSpawns" type="Node3D" parent="."]
+
+[node name="tree_025" parent="Entities" instance=ExtResource("3_wb")]
+transform = Transform3D(0.236307, 0, -0.940776, 0, 0.97, 0, 0.940776, 0, 0.236307, -260.681, 7.292475, 230.034)
+metadata/wb_id = "tree.025"
+metadata/wb_asset = "kit:fir_b"
+metadata/wb_tags = "tree"
+metadata/wb_vis_begin = 0
+metadata/wb_vis_end = 220
+metadata/wb_vis_end_margin = 30
+metadata/wb_vis_fade_mode = 0
+metadata/wb_catalog = "fir_b"
+metadata/wb_placed_asset = "builtin:tree"
+metadata/wb_ground_y = 7.292475
+
+[node name="tree_029" parent="Entities" instance=ExtResource("3_wb")]
+transform = Transform3D(-0.858345, 0, -0.270635, 0, 0.9, 0, 0.270635, 0, -0.858345, -255.125, 7.242299, 235.363)
+metadata/wb_id = "tree.029"
+metadata/wb_asset = "kit:fir_b"
+metadata/wb_tags = "tree"
+metadata/wb_vis_begin = 0
+metadata/wb_vis_end = 220
+metadata/wb_vis_end_margin = 30
+metadata/wb_vis_fade_mode = 0
+metadata/wb_catalog = "fir_b"
+metadata/wb_placed_asset = "builtin:tree"
+metadata/wb_ground_y = 7.242299
+
+[node name="mm_kit_fir_a" type="MultiMeshInstance3D" parent="MultiMeshes"]
+script = ExtResource("2_wb")
+multimesh = SubResource("wb_1")
+instance_xforms = PackedFloat32Array(0.223196, 0, -1.087329, 0, 1.11, 0, 1.087329, 0, 0.223196, -255.022, 6.386458, 252.703, -0.78542, 0, 0.602674, 0, 0.99, 0, -0.602674, 0, -0.78542, -250.674, 5.85447, 254.621, 0.428761, 0, 0.779913, 0, 0.89, 0, -0.779913, 0, 0.428761, -246.149, 6.684505, 246.969, 0.312242, 0, -0.8441, 0, 0.9, 0, 0.8441, 0, 0.312242, -270.814, 7.437561, 252.55, -0.606872, 0, -0.83223, 0, 1.03, 0, 0.83223, 0, -0.606872, -275.058, 7.799148, 254.598, 0.789043, 0, -0.822807, 0, 1.14, 0, 0.822807, 0, 0.789043, -246.558, 7.169641, 237.948)
+source_scene = ExtResource("4_wb")
+visibility_range_begin = 0
+visibility_range_end = 220
+visibility_range_end_margin = 30
+visibility_range_fade_mode = 0
+metadata/wb_asset = "kit:fir_a"
+metadata/wb_count = 6
+metadata/wb_vis_begin = 0
+metadata/wb_vis_end = 220
+metadata/wb_vis_end_margin = 30
+metadata/wb_vis_fade_mode = 0
+metadata/wb_catalog = "fir_a"
+metadata/wb_placed_asset = "builtin:tree"

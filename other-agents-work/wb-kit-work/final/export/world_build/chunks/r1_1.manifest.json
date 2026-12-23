@@ -1,0 +1,168 @@
+{
+  "schema": "world_build/chunk_manifest/1",
+  "region": "r1_1",
+  "bounds": [
+    -240.0,
+    140.0,
+    -200.0,
+    180.0
+  ],
+  "ops_hash": "43e815510cb76e841f217e500d3f5a46836ea7a805951502cf46ef4089ba41a0",
+  "head_seq": 13,
+  "counts": {
+    "entities": 12,
+    "zones": 0,
+    "paths": 1,
+    "npcs": 0,
+    "npc_total": 0,
+    "multimeshes": 2,
+    "instanced": 6
+  },
+  "multimeshes": [
+    {
+      "node": "mm_kit_alder",
+      "asset": "kit:alder",
+      "count": 3,
+      "entity_ids": [
+        "tree.056",
+        "tree.058",
+        "tree.060"
+      ],
+      "class": "tree",
+      "visibility_range": [
+        0.0,
+        220.0,
+        30.0
+      ]
+    },
+    {
+      "node": "mm_kit_fir_b",
+      "asset": "kit:fir_b",
+      "count": 3,
+      "entity_ids": [
+        "tree.059",
+        "tree.062",
+        "tree.063"
+      ],
+      "class": "tree",
+      "visibility_range": [
+        0.0,
+        220.0,
+        30.0
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "path": "kit:boulder_a",
+      "license": "CC0",
+      "source": "Graphy 2 World Graphics Kit (prop_catalog.json, prop boulder_a)",
+      "kind": "cc0",
+      "allowed": true,
+      "placeholder": false,
+      "catalog_id": "boulder_a",
+      "res_path": "res://world_kit/props/boulder_a.glb",
+      "visibility_range": 150.0,
+      "multimesh": true,
+      "replaces": null,
+      "placed_as": [
+        "props/boulder_a.glb"
+      ]
+    },
+    {
+      "path": "kit:fern_cluster",
+      "license": "original",
+      "source": "Graphy 2 World Graphics Kit (prop_catalog.json, prop fern_cluster)",
+      "kind": "original",
+      "allowed": true,
+      "placeholder": false,
+      "catalog_id": "fern_cluster",
+      "res_path": "res://world_kit/props/fern_cluster.glb",
+      "visibility_range": 60.0,
+      "multimesh": true,
+      "replaces": null,
+      "placed_as": [
+        "props/fern_cluster.glb"
+      ]
+    },
+    {
+      "path": "kit:alder",
+      "license": "CC0",
+      "source": "Graphy 2 World Graphics Kit (prop_catalog.json, prop alder)",
+      "kind": "cc0",
+      "allowed": true,
+      "placeholder": false,
+      "catalog_id": "alder",
+      "res_path": "res://world_kit/props/alder.glb",
+      "visibility_range": 220.0,
+      "multimesh": true,
+      "replaces": "builtin:tree",
+      "placed_as": [
+        "builtin:tree"
+      ]
+    },
+    {
+      "path": "kit:fir_a",
+      "license": "CC0",
+      "source": "Graphy 2 World Graphics Kit (prop_catalog.json, prop fir_a)",
+      "kind": "cc0",
+      "allowed": true,
+      "placeholder": false,
+      "catalog_id": "fir_a",
+      "res_path": "res://world_kit/props/fir_a.glb",
+      "visibility_range": 220.0,
+      "multimesh": true,
+      "replaces": "builtin:tree",
+      "placed_as": [
+        "builtin:tree"
+      ]
+    },
+    {
+      "path": "kit:fir_b",
+      "license": "CC0",
+      "source": "Graphy 2 World Graphics Kit (prop_catalog.json, prop fir_b)",
+      "kind": "cc0",
+      "allowed": true,
+      "placeholder": false,
+      "catalog_id": "fir_b",
+      "res_path": "res://world_kit/props/fir_b.glb",
+      "visibility_range": 220.0,
+      "multimesh": true,
+      "replaces": "builtin:tree",
+      "placed_as": [
+        "builtin:tree"
+      ]
+    }
+  ],
+  "scene": "res://world_build/chunks/r1_1.tscn",
+  "catalog": {
+    "path": "/workspace/college-hacker-game/studio/handoff/codet/world_graphics_kit/prop_catalog.json",
+    "kit": "Graphy 2 World Graphics Kit",
+    "install_path": "res://world_kit/",
+    "kit_props": [
+      "alder",
+      "boulder_a",
+      "fern_cluster",
+      "fir_a",
+      "fir_b"
+    ],
+    "replaced_builtins": 8
+  },
+  "terrain": {
+    "heightmap": "/workspace/college-hacker-game/studio/handoff/codet/world_graphics_kit/terrain/valley_heightmap.r16",
+    "grid": [
+      1025,
+      1025
+    ],
+    "snapped": {
+      "entities": 12,
+      "npcs": 0,
+      "path_points": 2
+    },
+    "entity_y_range": [
+      0.22240121356195885,
+      0.9456609117417152
+    ],
+    "npc_y_range": null
+  }
+}

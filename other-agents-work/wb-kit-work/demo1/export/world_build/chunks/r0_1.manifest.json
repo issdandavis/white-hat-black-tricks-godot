@@ -1,0 +1,134 @@
+{
+  "schema": "world_build/chunk_manifest/1",
+  "region": "r0_1",
+  "bounds": [
+    -280.0,
+    140.0,
+    -240.0,
+    180.0
+  ],
+  "ops_hash": "d414694fb0a61f1808092a264aa8cee2a0b311c0cbd96d2486bf48d3a05989d9",
+  "head_seq": 8,
+  "counts": {
+    "entities": 8,
+    "zones": 0,
+    "paths": 0,
+    "npcs": 0,
+    "npc_total": 0,
+    "multimeshes": 2,
+    "instanced": 2
+  },
+  "multimeshes": [
+    {
+      "node": "mm_kit_alder",
+      "asset": "kit:alder",
+      "count": 3,
+      "entity_ids": [
+        "tree.008",
+        "tree.013",
+        "tree.014"
+      ],
+      "class": "tree",
+      "visibility_range": [
+        0.0,
+        220.0,
+        30.0
+      ]
+    },
+    {
+      "node": "mm_kit_fir_a",
+      "asset": "kit:fir_a",
+      "count": 3,
+      "entity_ids": [
+        "tree.009",
+        "tree.012",
+        "tree.015"
+      ],
+      "class": "tree",
+      "visibility_range": [
+        0.0,
+        220.0,
+        30.0
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "path": "kit:alder",
+      "license": "CC0",
+      "source": "Graphy 2 World Graphics Kit (prop_catalog.json, prop alder)",
+      "kind": "cc0",
+      "allowed": true,
+      "placeholder": false,
+      "catalog_id": "alder",
+      "res_path": "res://world_kit/props/alder.glb",
+      "visibility_range": 220.0,
+      "multimesh": true,
+      "replaces": "builtin:tree",
+      "placed_as": [
+        "builtin:tree"
+      ]
+    },
+    {
+      "path": "kit:fir_a",
+      "license": "CC0",
+      "source": "Graphy 2 World Graphics Kit (prop_catalog.json, prop fir_a)",
+      "kind": "cc0",
+      "allowed": true,
+      "placeholder": false,
+      "catalog_id": "fir_a",
+      "res_path": "res://world_kit/props/fir_a.glb",
+      "visibility_range": 220.0,
+      "multimesh": true,
+      "replaces": "builtin:tree",
+      "placed_as": [
+        "builtin:tree"
+      ]
+    },
+    {
+      "path": "kit:fir_b",
+      "license": "CC0",
+      "source": "Graphy 2 World Graphics Kit (prop_catalog.json, prop fir_b)",
+      "kind": "cc0",
+      "allowed": true,
+      "placeholder": false,
+      "catalog_id": "fir_b",
+      "res_path": "res://world_kit/props/fir_b.glb",
+      "visibility_range": 220.0,
+      "multimesh": true,
+      "replaces": "builtin:tree",
+      "placed_as": [
+        "builtin:tree"
+      ]
+    }
+  ],
+  "scene": "res://world_build/chunks/r0_1.tscn",
+  "catalog": {
+    "path": "/workspace/college-hacker-game/studio/handoff/codet/world_graphics_kit/prop_catalog.json",
+    "kit": "Graphy 2 World Graphics Kit",
+    "install_path": "res://world_kit/",
+    "kit_props": [
+      "alder",
+      "fir_a",
+      "fir_b"
+    ],
+    "replaced_builtins": 8
+  },
+  "terrain": {
+    "heightmap": "/workspace/college-hacker-game/studio/handoff/codet/world_graphics_kit/terrain/valley_heightmap.r16",
+    "grid": [
+      1025,
+      1025
+    ],
+    "snapped": {
+      "entities": 8,
+      "npcs": 0,
+      "path_points": 0
+    },
+    "entity_y_range": [
+      1.0529153693116022,
+      6.2185559621324416
+    ],
+    "npc_y_range": null
+  }
+}

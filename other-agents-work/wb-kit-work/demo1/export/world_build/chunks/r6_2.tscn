@@ -1,0 +1,113 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://world_build/world_build_chunk.gd" id="1_wb"]
+
+[ext_resource type="Script" path="res://world_build/world_build_multimesh.gd" id="2_wb"]
+
+[ext_resource type="PackedScene" path="res://world_kit/props/sodium_streetlamp.glb" id="3_wb"]
+
+[sub_resource type="PlaneMesh" id="wb_1"]
+size = Vector2(12, 12)
+
+[sub_resource type="StandardMaterial3D" id="wb_2"]
+albedo_color = Color(0.72549, 0.705882, 0.678431, 1)
+
+[sub_resource type="Curve3D" id="wb_3"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -40, -0.039412, 182.1144, 0, 0, 0, 0, 0, 0, -38.65, -0.055854, 188, 0, 0, 0, 0, 0, 0, -35.07, -0.110068, 204, 0, 0, 0, 0, 0, 0, -31.64, -0.172622, 220),
+"tilts": PackedFloat32Array(0, 0, 0, 0)
+}
+point_count = 4
+
+[sub_resource type="BoxMesh" id="wb_4"]
+size = Vector3(6.038465, 0.04, 8)
+
+[sub_resource type="StandardMaterial3D" id="wb_5"]
+albedo_color = Color(0.333333, 0.333333, 0.372549, 1)
+
+[sub_resource type="BoxMesh" id="wb_6"]
+size = Vector3(16.395711, 0.04, 8)
+
+[sub_resource type="BoxMesh" id="wb_7"]
+size = Vector3(16.363643, 0.04, 8)
+
+[node name="WB_r6_2" type="Node3D"]
+script = ExtResource("1_wb")
+metadata/wb_region = "r6_2"
+metadata/wb_ops_hash = "7b30e929d97d17124ff3b9abb00549b2c83a0f84af0c935c9c6508f2d5d68ad6"
+metadata/wb_head_seq = 3
+
+[node name="Zones" type="Node3D" parent="."]
+
+[node name="Paths" type="Node3D" parent="."]
+
+[node name="Entities" type="Node3D" parent="."]
+
+[node name="MultiMeshes" type="Node3D" parent="."]
+
+[node name="NPCSpawns" type="Node3D" parent="."]
+
+[node name="zone_sidewalk" type="MeshInstance3D" parent="Zones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 0.01, 190)
+mesh = SubResource("wb_1")
+material_override = SubResource("wb_2")
+visibility_range_begin = 0
+visibility_range_end = 500
+visibility_range_end_margin = 50
+visibility_range_fade_mode = 0
+metadata/wb_zone = "sidewalk"
+
+[node name="valley_road_r6_2_0" type="Path3D" parent="Paths"]
+curve = SubResource("wb_3")
+metadata/wb_kind = "street"
+metadata/wb_width = 8
+
+[node name="seg0" type="MeshInstance3D" parent="Paths/valley_road_r6_2_0"]
+transform = Transform3D(0.223567, 0.000609, -0.974688, -0.002723, 0.999996, 0, 0.974685, 0.002654, 0.223568, -39.325, -0.067633, 185.0572)
+mesh = SubResource("wb_4")
+material_override = SubResource("wb_5")
+visibility_range_begin = 0
+visibility_range_end = 300
+visibility_range_end_margin = 30
+visibility_range_fade_mode = 0
+
+[node name="seg1" type="MeshInstance3D" parent="Paths/valley_road_r6_2_0"]
+transform = Transform3D(0.21835, 0.000722, -0.97587, -0.003307, 0.999995, 0, 0.975865, 0.003227, 0.218351, -36.86, -0.102961, 196)
+mesh = SubResource("wb_6")
+material_override = SubResource("wb_5")
+visibility_range_begin = 0
+visibility_range_end = 300
+visibility_range_end_margin = 30
+visibility_range_fade_mode = 0
+
+[node name="seg2" type="MeshInstance3D" parent="Paths/valley_road_r6_2_0"]
+transform = Transform3D(0.209611, 0.000801, -0.977785, -0.003823, 0.999993, 0, 0.977777, 0.003738, 0.209613, -33.355, -0.161345, 212)
+mesh = SubResource("wb_7")
+material_override = SubResource("wb_5")
+visibility_range_begin = 0
+visibility_range_end = 300
+visibility_range_end_margin = 30
+visibility_range_fade_mode = 0
+
+[node name="lamp_10" parent="Entities" instance=ExtResource("3_wb")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -30.15, -0.094594, 190)
+metadata/wb_id = "lamp.10"
+metadata/wb_asset = "kit:sodium_streetlamp"
+metadata/wb_tags = "lamp,allow_on_path"
+metadata/wb_vis_begin = 0
+metadata/wb_vis_end = 120
+metadata/wb_vis_end_margin = 15
+metadata/wb_vis_fade_mode = 0
+metadata/wb_catalog = "sodium_streetlamp"
+metadata/wb_placed_asset = "builtin:lamp"
+metadata/wb_ground_y = -0.094594
+
+[node name="SodiumLight" type="SpotLight3D" parent="Entities/lamp_10" groups=["wk_sodium_light"]]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 8.22, 2.75)
+light_color = Color(1, 0.603922, 0.235294, 1)
+light_energy = 5
+spot_range = 26
+spot_angle = 68
+spot_attenuation = 0.9
+shadow_enabled = false
+metadata/base_energy = 5

@@ -1,0 +1,150 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://world_build/world_build_chunk.gd" id="1_wb"]
+
+[ext_resource type="Script" path="res://world_build/world_build_multimesh.gd" id="2_wb"]
+
+[ext_resource type="PackedScene" path="res://world_kit/props/alder.glb" id="3_wb"]
+
+[ext_resource type="PackedScene" path="res://world_kit/props/fir_a.glb" id="4_wb"]
+
+[ext_resource type="PackedScene" path="res://world_kit/props/fir_b.glb" id="5_wb"]
+
+[sub_resource type="Curve3D" id="wb_1"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -226.7572, 4.016032, 300, 0, 0, 0, 0, 0, 0, -227.9, 4.100783, 301.84, 0, 0, 0, 0, 0, 0, -233.11, 4.597125, 312.65, 0, 0, 0, 0, 0, 0, -240, 5.103126, 320.8692),
+"tilts": PackedFloat32Array(0, 0, 0, 0)
+}
+point_count = 4
+
+[sub_resource type="BoxMesh" id="wb_2"]
+size = Vector3(2.167666, 0.04, 1.6)
+
+[sub_resource type="StandardMaterial3D" id="wb_3"]
+albedo_color = Color(0.882353, 0.803922, 0.627451, 1)
+
+[sub_resource type="BoxMesh" id="wb_4"]
+size = Vector3(12.010269, 0.04, 1.6)
+
+[sub_resource type="BoxMesh" id="wb_5"]
+size = Vector3(10.73701, 0.04, 1.6)
+
+[sub_resource type="MultiMesh" id="wb_6"]
+transform_format = 1
+instance_count = 3
+buffer = PackedFloat32Array(0.795389, 0, 0.421137, -216.374, 0, 0.9, 0, 3.645481, -0.421137, 0, 0.795389, 324.426, 0.373651, 0, 1.129816, -231.826, 0, 1.19, 0, 5.074473, -1.129816, 0, 0.373651, 332.204, 0.767234, 0, 0.843179, -219.254, 0, 1.14, 0, 3.963052, -0.843179, 0, 0.767234, 334.035)
+
+[sub_resource type="MultiMesh" id="wb_7"]
+transform_format = 1
+instance_count = 3
+buffer = PackedFloat32Array(-0.352224, 0, 0.98916, -227.628, 0, 1.05, 0, 4.335212, -0.98916, 0, -0.352224, 327.54, -0.107337, 0, 0.913717, -205.489, 0, 0.92, 0, 2.711501, -0.913717, 0, -0.107337, 318.433, -0.784862, 0, -0.440444, -206.187, 0, 0.9, 0, 2.530265, 0.440444, 0, -0.784862, 311.032)
+
+[node name="WB_r1_5" type="Node3D"]
+script = ExtResource("1_wb")
+metadata/wb_region = "r1_5"
+metadata/wb_ops_hash = "08fb6cd90da9ba8e7193e6bc6f0a5edfb67797a4d9265f6a6209209c450cfd46"
+metadata/wb_head_seq = 9
+
+[node name="Zones" type="Node3D" parent="."]
+
+[node name="Paths" type="Node3D" parent="."]
+
+[node name="Entities" type="Node3D" parent="."]
+
+[node name="MultiMeshes" type="Node3D" parent="."]
+
+[node name="NPCSpawns" type="Node3D" parent="."]
+
+[node name="trail_r1_5_0" type="Path3D" parent="Paths"]
+curve = SubResource("wb_1")
+metadata/wb_kind = "footpath"
+metadata/wb_width = 1.6
+
+[node name="seg0" type="MeshInstance3D" parent="Paths/trail_r1_5_0"]
+transform = Transform3D(-0.527203, 0.020628, -0.849489, 0.039098, 0.999235, 0, 0.848839, -0.033213, -0.527606, -227.3286, 4.038407, 300.92)
+mesh = SubResource("wb_2")
+material_override = SubResource("wb_3")
+visibility_range_begin = 0
+visibility_range_end = 300
+visibility_range_end_margin = 30
+visibility_range_fade_mode = 0
+
+[node name="seg1" type="MeshInstance3D" parent="Paths/trail_r1_5_0"]
+transform = Transform3D(-0.433795, 0.017943, -0.900833, 0.041326, 0.999146, 0, 0.900063, -0.037228, -0.434166, -230.505, 4.328954, 307.245)
+mesh = SubResource("wb_4")
+material_override = SubResource("wb_3")
+visibility_range_begin = 0
+visibility_range_end = 300
+visibility_range_end_margin = 30
+visibility_range_fade_mode = 0
+
+[node name="seg2" type="MeshInstance3D" parent="Paths/trail_r1_5_0"]
+transform = Transform3D(-0.641706, 0.030275, -0.766353, 0.047127, 0.998889, 0, 0.765502, -0.036116, -0.642419, -236.555, 4.830126, 316.7596)
+mesh = SubResource("wb_5")
+material_override = SubResource("wb_3")
+visibility_range_begin = 0
+visibility_range_end = 300
+visibility_range_end_margin = 30
+visibility_range_fade_mode = 0
+
+[node name="tree_090" parent="Entities" instance=ExtResource("3_wb")]
+transform = Transform3D(-0.98529, 0, 0.222045, 0, 1.01, 0, -0.222045, 0, -0.98529, -226.483, 3.842802, 320.513)
+metadata/wb_id = "tree.090"
+metadata/wb_asset = "kit:alder"
+metadata/wb_tags = "tree"
+metadata/wb_vis_begin = 0
+metadata/wb_vis_end = 220
+metadata/wb_vis_end_margin = 30
+metadata/wb_vis_fade_mode = 0
+metadata/wb_catalog = "alder"
+metadata/wb_placed_asset = "builtin:tree"
+metadata/wb_ground_y = 3.842802
+
+[node name="tree_092" parent="Entities" instance=ExtResource("3_wb")]
+transform = Transform3D(-1.102179, 0, 0.291208, 0, 1.14, 0, -0.291208, 0, -1.102179, -206.476, 2.552545, 305.043)
+metadata/wb_id = "tree.092"
+metadata/wb_asset = "kit:alder"
+metadata/wb_tags = "tree"
+metadata/wb_vis_begin = 0
+metadata/wb_vis_end = 220
+metadata/wb_vis_end_margin = 30
+metadata/wb_vis_fade_mode = 0
+metadata/wb_catalog = "alder"
+metadata/wb_placed_asset = "builtin:tree"
+metadata/wb_ground_y = 2.552545
+
+[node name="mm_kit_fir_a" type="MultiMeshInstance3D" parent="MultiMeshes"]
+script = ExtResource("2_wb")
+multimesh = SubResource("wb_6")
+instance_xforms = PackedFloat32Array(0.795389, 0, 0.421137, 0, 0.9, 0, -0.421137, 0, 0.795389, -216.374, 3.645481, 324.426, 0.373651, 0, 1.129816, 0, 1.19, 0, -1.129816, 0, 0.373651, -231.826, 5.074473, 332.204, 0.767234, 0, 0.843179, 0, 1.14, 0, -0.843179, 0, 0.767234, -219.254, 3.963052, 334.035)
+source_scene = ExtResource("4_wb")
+visibility_range_begin = 0
+visibility_range_end = 220
+visibility_range_end_margin = 30
+visibility_range_fade_mode = 0
+metadata/wb_asset = "kit:fir_a"
+metadata/wb_count = 3
+metadata/wb_vis_begin = 0
+metadata/wb_vis_end = 220
+metadata/wb_vis_end_margin = 30
+metadata/wb_vis_fade_mode = 0
+metadata/wb_catalog = "fir_a"
+metadata/wb_placed_asset = "builtin:tree"
+
+[node name="mm_kit_fir_b" type="MultiMeshInstance3D" parent="MultiMeshes"]
+script = ExtResource("2_wb")
+multimesh = SubResource("wb_7")
+instance_xforms = PackedFloat32Array(-0.352224, 0, 0.98916, 0, 1.05, 0, -0.98916, 0, -0.352224, -227.628, 4.335212, 327.54, -0.107337, 0, 0.913717, 0, 0.92, 0, -0.913717, 0, -0.107337, -205.489, 2.711501, 318.433, -0.784862, 0, -0.440444, 0, 0.9, 0, 0.440444, 0, -0.784862, -206.187, 2.530265, 311.032)
+source_scene = ExtResource("5_wb")
+visibility_range_begin = 0
+visibility_range_end = 220
+visibility_range_end_margin = 30
+visibility_range_fade_mode = 0
+metadata/wb_asset = "kit:fir_b"
+metadata/wb_count = 3
+metadata/wb_vis_begin = 0
+metadata/wb_vis_end = 220
+metadata/wb_vis_end_margin = 30
+metadata/wb_vis_fade_mode = 0
+metadata/wb_catalog = "fir_b"
+metadata/wb_placed_asset = "builtin:tree"

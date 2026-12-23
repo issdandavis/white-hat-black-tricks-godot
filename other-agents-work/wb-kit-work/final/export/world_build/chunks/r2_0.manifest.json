@@ -1,0 +1,203 @@
+{
+  "schema": "world_build/chunk_manifest/1",
+  "region": "r2_0",
+  "bounds": [
+    -200.0,
+    100.0,
+    -160.0,
+    140.0
+  ],
+  "ops_hash": "f65e551d62130b4556ca460ebaf3310c657cbb2017d7d7792253401b7c903002",
+  "head_seq": 14,
+  "counts": {
+    "entities": 13,
+    "zones": 0,
+    "paths": 1,
+    "npcs": 0,
+    "npc_total": 0,
+    "multimeshes": 2,
+    "instanced": 6
+  },
+  "multimeshes": [
+    {
+      "node": "mm_kit_alder",
+      "asset": "kit:alder",
+      "count": 4,
+      "entity_ids": [
+        "tree.097",
+        "tree.098",
+        "tree.099",
+        "tree.102"
+      ],
+      "class": "tree",
+      "visibility_range": [
+        0.0,
+        220.0,
+        30.0
+      ]
+    },
+    {
+      "node": "mm_kit_fir_b",
+      "asset": "kit:fir_b",
+      "count": 3,
+      "entity_ids": [
+        "tree.100",
+        "tree.101",
+        "tree.103"
+      ],
+      "class": "tree",
+      "visibility_range": [
+        0.0,
+        220.0,
+        30.0
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "path": "kit:footbridge",
+      "license": "CC0",
+      "source": "Graphy 2 World Graphics Kit (prop_catalog.json, prop footbridge)",
+      "kind": "cc0",
+      "allowed": true,
+      "placeholder": false,
+      "catalog_id": "footbridge",
+      "res_path": "res://world_kit/props/footbridge.glb",
+      "visibility_range": 100.0,
+      "multimesh": false,
+      "replaces": null,
+      "placed_as": [
+        "props/footbridge.glb"
+      ]
+    },
+    {
+      "path": "kit:boulder_a",
+      "license": "CC0",
+      "source": "Graphy 2 World Graphics Kit (prop_catalog.json, prop boulder_a)",
+      "kind": "cc0",
+      "allowed": true,
+      "placeholder": false,
+      "catalog_id": "boulder_a",
+      "res_path": "res://world_kit/props/boulder_a.glb",
+      "visibility_range": 150.0,
+      "multimesh": true,
+      "replaces": null,
+      "placed_as": [
+        "props/boulder_a.glb"
+      ]
+    },
+    {
+      "path": "kit:boulder_b",
+      "license": "CC0",
+      "source": "Graphy 2 World Graphics Kit (prop_catalog.json, prop boulder_b)",
+      "kind": "cc0",
+      "allowed": true,
+      "placeholder": false,
+      "catalog_id": "boulder_b",
+      "res_path": "res://world_kit/props/boulder_b.glb",
+      "visibility_range": 150.0,
+      "multimesh": true,
+      "replaces": null,
+      "placed_as": [
+        "props/boulder_b.glb"
+      ]
+    },
+    {
+      "path": "kit:fern_cluster",
+      "license": "original",
+      "source": "Graphy 2 World Graphics Kit (prop_catalog.json, prop fern_cluster)",
+      "kind": "original",
+      "allowed": true,
+      "placeholder": false,
+      "catalog_id": "fern_cluster",
+      "res_path": "res://world_kit/props/fern_cluster.glb",
+      "visibility_range": 60.0,
+      "multimesh": true,
+      "replaces": null,
+      "placed_as": [
+        "props/fern_cluster.glb"
+      ]
+    },
+    {
+      "path": "kit:fir_a",
+      "license": "CC0",
+      "source": "Graphy 2 World Graphics Kit (prop_catalog.json, prop fir_a)",
+      "kind": "cc0",
+      "allowed": true,
+      "placeholder": false,
+      "catalog_id": "fir_a",
+      "res_path": "res://world_kit/props/fir_a.glb",
+      "visibility_range": 220.0,
+      "multimesh": true,
+      "replaces": "builtin:tree",
+      "placed_as": [
+        "builtin:tree"
+      ]
+    },
+    {
+      "path": "kit:alder",
+      "license": "CC0",
+      "source": "Graphy 2 World Graphics Kit (prop_catalog.json, prop alder)",
+      "kind": "cc0",
+      "allowed": true,
+      "placeholder": false,
+      "catalog_id": "alder",
+      "res_path": "res://world_kit/props/alder.glb",
+      "visibility_range": 220.0,
+      "multimesh": true,
+      "replaces": "builtin:tree",
+      "placed_as": [
+        "builtin:tree"
+      ]
+    },
+    {
+      "path": "kit:fir_b",
+      "license": "CC0",
+      "source": "Graphy 2 World Graphics Kit (prop_catalog.json, prop fir_b)",
+      "kind": "cc0",
+      "allowed": true,
+      "placeholder": false,
+      "catalog_id": "fir_b",
+      "res_path": "res://world_kit/props/fir_b.glb",
+      "visibility_range": 220.0,
+      "multimesh": true,
+      "replaces": "builtin:tree",
+      "placed_as": [
+        "builtin:tree"
+      ]
+    }
+  ],
+  "scene": "res://world_build/chunks/r2_0.tscn",
+  "catalog": {
+    "path": "/workspace/college-hacker-game/studio/handoff/codet/world_graphics_kit/prop_catalog.json",
+    "kit": "Graphy 2 World Graphics Kit",
+    "install_path": "res://world_kit/",
+    "kit_props": [
+      "alder",
+      "boulder_a",
+      "boulder_b",
+      "fern_cluster",
+      "fir_a",
+      "fir_b",
+      "footbridge"
+    ],
+    "replaced_builtins": 8
+  },
+  "terrain": {
+    "heightmap": "/workspace/college-hacker-game/studio/handoff/codet/world_graphics_kit/terrain/valley_heightmap.r16",
+    "grid": [
+      1025,
+      1025
+    ],
+    "snapped": {
+      "entities": 13,
+      "npcs": 0,
+      "path_points": 9
+    },
+    "entity_y_range": [
+      -5.571640035070921,
+      -0.2617152619586882
+    ],
+    "npc_y_range": null
+  }
+}

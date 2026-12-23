@@ -1,0 +1,57 @@
+  mara (af_nova)
+  wrote ../voice/babble/mara/speak_1.ogg    1.60s  peak  -1.7 dBFS      26 KB
+    mara speak_1: 'sitee deema, pifo tayfay.'  (1 take; recogniser heard: 'Citadema P-Folt Address')
+  wrote ../voice/babble/mara/speak_2.ogg    1.15s  peak  -4.7 dBFS      20 KB
+    mara speak_2: 'fole kayke famee?'  (1 take; recogniser heard: '')
+  wrote ../voice/babble/mara/speak_3.ogg    2.11s  peak  -4.7 dBFS      34 KB
+    mara speak_3: 'fetay sepee fitee, dayvi pilay mayki.'  (1 take; recogniser heard: 'Everybody is there. metres are')
+  wrote ../voice/babble/mara/speak_4.ogg    0.92s  peak  -5.5 dBFS      16 KB
+    mara speak_4: 'kosay neke!'  (1 take; recogniser heard: 'Caus-a-ne Seems to be a good idea. analyzing the')
+  wrote ../voice/babble/mara/speak_5.ogg    0.58s  peak  -5.4 dBFS      11 KB
+    mara speak_5: 'setay.'  (1 take; recogniser heard: '')
+  wrote ../voice/babble/mara/bark_happy_1.ogg    0.77s  peak  -6.8 dBFS      14 KB
+  wrote ../voice/babble/mara/bark_happy_2.ogg    0.69s  peak  -7.6 dBFS      13 KB
+  wrote ../voice/babble/mara/bark_surprised_1.ogg    0.54s  peak  -7.0 dBFS      11 KB
+  wrote ../voice/babble/mara/bark_surprised_2.ogg    0.61s  peak  -6.7 dBFS      12 KB
+  wrote ../voice/babble/mara/bark_annoyed_1.ogg    0.97s  peak  -5.9 dBFS      18 KB
+  wrote ../voice/babble/mara/bark_annoyed_2.ogg    1.11s  peak  -4.5 dBFS      20 KB
+  wrote ../voice/babble/mara/bark_laugh_1.ogg    1.53s  peak  -3.7 dBFS      24 KB
+  wrote ../voice/babble/mara/bark_laugh_2.ogg    1.32s  peak  -4.7 dBFS      21 KB
+  wrote ../voice/babble/mara/bark_hmm_1.ogg    0.57s  peak  -6.1 dBFS      12 KB
+  wrote ../voice/babble/mara/bark_hmm_2.ogg    0.62s  peak  -3.6 dBFS      12 KB
+  izack (am_michael)
+  wrote ../voice/babble/izack/speak_1.ogg    2.34s  peak  -2.3 dBFS      41 KB
+    izack speak_1: 'nemuno wahlonoo, dahnovah wohloh.'  (2 takes; recogniser heard: 'Namuda-wala-new, Don Ava-Wolo.')
+  wrote ../voice/babble/izack/speak_2.ogg    1.83s  peak  -1.5 dBFS      31 KB
+    izack speak_2: 'wovohloh dahlomu hahwoomah?'  (1 take; recogniser heard: 'Wavolo amps')
+  wrote ../voice/babble/izack/speak_3.ogg    2.97s  peak  -2.7 dBFS      50 KB
+    izack speak_3: 'loomahhah lovah wohwo, lohe loolo honah.'  (7 takes; recogniser heard: 'innovator-')
+  wrote ../voice/babble/izack/speak_4.ogg    1.29s  peak  -3.2 dBFS      23 KB
+    izack speak_4: 'lenunoh doolehu!'  (2 takes; recogniser heard: '')
+  wrote ../voice/babble/izack/speak_5.ogg    0.73s  peak  -6.0 dBFS      14 KB
+    izack speak_5: 'nelu.'  (2 takes; recogniser heard: 'Nelloo.')
+  wrote ../voice/babble/izack/bark_happy_1.ogg    0.78s  peak  -5.4 dBFS      16 KB
+  wrote ../voice/babble/izack/bark_happy_2.ogg    0.59s  peak  -6.0 dBFS      13 KB
+  wrote ../voice/babble/izack/bark_surprised_1.ogg    0.60s  peak  -5.6 dBFS      13 KB
+  wrote ../voice/babble/izack/bark_surprised_2.ogg    0.54s  peak  -6.9 dBFS      12 KB
+  wrote ../voice/babble/izack/bark_annoyed_1.ogg    0.74s  peak  -3.8 dBFS      17 KB
+  wrote ../voice/babble/izack/bark_annoyed_2.ogg    0.51s  peak  -4.1 dBFS      13 KB
+  wrote ../voice/babble/izack/bark_laugh_1.ogg    1.22s  peak  -2.0 dBFS      20 KB
+  wrote ../voice/babble/izack/bark_laugh_2.ogg    1.15s  peak  -1.5 dBFS      21 KB
+  wrote ../voice/babble/izack/bark_hmm_1.ogg    0.65s  peak  -5.9 dBFS      13 KB
+  wrote ../voice/babble/izack/bark_hmm_2.ogg    0.49s  peak  -2.2 dBFS      11 KB
+  gus (am_onyx)
+  wrote ../voice/babble/gus/speak_1.ogg    2.40s  peak  -4.4 dBFS      36 KB
+    gus speak_1: 'wohho doovoh, gahwuhgoo goho.'  (1 take; recogniser heard: '')
+  wrote ../voice/babble/gus/speak_2.ogg    2.17s  peak  -2.1 dBFS      32 KB
+    gus speak_2: 'vowno mohwo wobohoh?'  (2 takes; recogniser heard: 'Guess what?')
+Traceback (most recent call last):
+  File "/workspace/college-hacker-game/audio-work/tools/make_voices.py", line 235, in <module>
+    render(w, CAST[w])
+    ~~~~~~^^^^^^^^^^^^
+  File "/workspace/college-hacker-game/audio-work/tools/make_voices.py", line 219, in render
+    x, text, heard, tries = speak_line(P, rng, who, i, nw, kind, comma)
+                            ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/college-hacker-game/audio-work/tools/make_voices.py", line 167, in speak_line
+    raise RuntimeError(f"{who} line {i}: no clean take in 10 tries: {tries[-3:]}")
+RuntimeError: gus line 3: no clean take in 10 tries: [('vuhmah nahvuhvo wuhwownuh, wahmuhruh wowhahroh rahrah.', 'dur 4.33'), ('boodooroh doowo dohoguh, wahvah howvah gohnah.', 'dur 3.86'), ('rahnuhmah hoogoh honohvah, woorohrah gohonoh hahvo.', 'dur 4.05')]

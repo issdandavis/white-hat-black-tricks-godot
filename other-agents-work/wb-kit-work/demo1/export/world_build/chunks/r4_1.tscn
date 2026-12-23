@@ -1,0 +1,60 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://world_build/world_build_chunk.gd" id="1_wb"]
+
+[ext_resource type="Script" path="res://world_build/world_build_multimesh.gd" id="2_wb"]
+
+[sub_resource type="Curve3D" id="wb_1"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -80, 0.05, 146.9978, 0, 0, 0, 0, 0, 0, -86.01, 0.05, 143.99, 0, 0, 0, 0, 0, 0, -93.9974, 0.05, 140),
+"tilts": PackedFloat32Array(0, 0, 0)
+}
+point_count = 3
+
+[sub_resource type="BoxMesh" id="wb_2"]
+size = Vector3(6.720637, 0.04, 1.6)
+
+[sub_resource type="StandardMaterial3D" id="wb_3"]
+albedo_color = Color(0.882353, 0.803922, 0.627451, 1)
+
+[sub_resource type="BoxMesh" id="wb_4"]
+size = Vector3(8.928531, 0.04, 1.6)
+
+[node name="WB_r4_1" type="Node3D"]
+script = ExtResource("1_wb")
+metadata/wb_region = "r4_1"
+metadata/wb_ops_hash = "6d12307e49c4b42a3ccaef7497c81a747437de09ca6756789f0b0ddcfe431235"
+metadata/wb_head_seq = 1
+
+[node name="Zones" type="Node3D" parent="."]
+
+[node name="Paths" type="Node3D" parent="."]
+
+[node name="Entities" type="Node3D" parent="."]
+
+[node name="MultiMeshes" type="Node3D" parent="."]
+
+[node name="NPCSpawns" type="Node3D" parent="."]
+
+[node name="trail_r4_1_0" type="Path3D" parent="Paths"]
+curve = SubResource("wb_1")
+metadata/wb_kind = "footpath"
+metadata/wb_width = 1.6
+
+[node name="seg0" type="MeshInstance3D" parent="Paths/trail_r4_1_0"]
+transform = Transform3D(-0.89426, 0, 0.447547, 0, 1, 0, -0.447547, 0, -0.89426, -83.005, 0.03, 145.4939)
+mesh = SubResource("wb_2")
+material_override = SubResource("wb_3")
+visibility_range_begin = 0
+visibility_range_end = 300
+visibility_range_end_margin = 30
+visibility_range_fade_mode = 0
+
+[node name="seg1" type="MeshInstance3D" parent="Paths/trail_r4_1_0"]
+transform = Transform3D(-0.894593, 0, 0.446882, 0, 1, 0, -0.446882, 0, -0.894593, -90.0037, 0.03, 141.995)
+mesh = SubResource("wb_4")
+material_override = SubResource("wb_3")
+visibility_range_begin = 0
+visibility_range_end = 300
+visibility_range_end_margin = 30
+visibility_range_fade_mode = 0

@@ -1,0 +1,194 @@
+{
+  "_doc": "Ambient traffic + street rules (scripts/traffic/traffic_net.gd, ped_net.gd, traffic.gd). Roads come from TownData.ROADS; this file only says what is special. Ranges are along the road's axis (x for east-west roads, z for north-south roads). dir +1 = increasing x/z, -1 = decreasing. offset = lane centre distance to the RIGHT of the travel direction in metres. Right-hand traffic (US). Dec 11 systems pass: the Harbor Transit loop now drives the right-hand lane everywhere and brakes (traffic.gd bus sim), so every street is two-way again except Front St east of Ferry Way: a one-way eastbound street with a kerbside bus lane on its north side (the Cafe Row and Old Mill Square stops are on that kerb).",
+  "drive_side": "right",
+  "stop_line_back": 4.0,
+  "speeds": {
+    "9": 11.0,
+    "7": 9.0,
+    "6": 6.5
+  },
+  "slow_zones": [
+    {
+      "name": "Cafe Row",
+      "x0": -70.0,
+      "z0": -10.0,
+      "x1": 70.0,
+      "z1": 15.0,
+      "speed": 8.0
+    }
+  ],
+  "oneway": [
+    {
+      "road": "Front St",
+      "lo": -63.0,
+      "hi": 150.0,
+      "dir": 1,
+      "offset": 1.1,
+      "why": "one-way eastbound; the north lane is the Harbor Transit bus lane (Cafe Row + Old Mill Square stops on the north kerb), cars keep right of it, clear of the parked cars on Cafe Row"
+    }
+  ],
+  "signals": [
+    {
+      "x": 45.0,
+      "z": 4.5,
+      "offset_s": 0.0
+    },
+    {
+      "x": 95.0,
+      "z": 4.5,
+      "offset_s": 9.0
+    }
+  ],
+  "signal_cycle": {
+    "main_green": 14.0,
+    "yellow": 3.0,
+    "all_red": 1.5,
+    "cross_green": 10.0
+  },
+  "density": {
+    "off": 0,
+    "low": 8,
+    "medium": 16,
+    "high": 26
+  },
+  "max_active": 32,
+  "mix": [
+    [
+      "sedan",
+      0.4
+    ],
+    [
+      "hatchback",
+      0.35
+    ],
+    [
+      "van",
+      0.25
+    ]
+  ],
+  "shuttle": {
+    "route": [
+      [
+        -150.0,
+        4.5
+      ],
+      [
+        -63.0,
+        4.5
+      ],
+      [
+        45.0,
+        4.5
+      ],
+      [
+        95.0,
+        4.5
+      ],
+      [
+        150.0,
+        4.5
+      ],
+      [
+        150.0,
+        -55.0
+      ],
+      [
+        150.0,
+        -110.0
+      ],
+      [
+        150.0,
+        -250.0
+      ],
+      [
+        -150.0,
+        -250.0
+      ],
+      [
+        -150.0,
+        -95.0
+      ]
+    ],
+    "stops": [
+      {
+        "name": "Cafe Row",
+        "x": 11.0,
+        "z": 5.6,
+        "dwell_s": 9.0,
+        "sign": [
+          12.5,
+          9.75
+        ],
+        "curb_offset": 1.5,
+        "pull_in_m": 6.5,
+        "merge_m": 5.0
+      },
+      {
+        "name": "College Hill",
+        "x": 152.25,
+        "z": -185.0,
+        "dwell_s": 9.0,
+        "sign": [
+          156.4,
+          -187.0
+        ],
+        "curb_offset": 0.95,
+        "pull_in_m": 14.0,
+        "merge_m": 14.0
+      }
+    ],
+    "spawn": {
+      "x": -100.0,
+      "z": 6.75
+    },
+    "curb": {
+      "_doc": "campus shuttle pulls out of the lane to the kerb at its stops (curb_offset m to the right, over pull_in_m before the stop: short at Cafe Row to clear the parked cars), then merges back over merge_m after yielding to moving traffic behind it",
+      "yield_look_m": 30.0
+    }
+  },
+  "bus": {
+    "_doc": "Harbor Transit buses while traffic is on: they track the beats.gd timetable but drive physically (brake for cars, buses, Jules, people, red lights and stop signs) and catch up afterwards.",
+    "accel": 1.4,
+    "brake": 3.0,
+    "catch_up": 1.8,
+    "stand_at_cafe_row_s": 2.0,
+    "snap_unseen_m": 120, "snap_hard_m": 420, "snap_lag_m": 160.0,
+    "half_len": 4.6,
+    "half_w": 1.3
+  },
+  "peds": {
+    "_doc": "pedestrian sidewalk graph (scripts/traffic/ped_net.gd): sidewalks run w/2 + sidewalk_m from each road centre line; crosswalks sit w/2 + crosswalk_m from a crossing (on the zebra stripes). Mid-block crosswalks are extra crossings away from junctions.",
+    "sidewalk_m": 1.5,
+    "crosswalk_m": 2.2,
+    "walk_speed_margin_s": 1.5,
+    "hurry": 1.4,
+    "avoid_look_m": 3.2,
+    "avoid_offset_m": 1.2,
+    "midblock": [
+      {
+        "name": "Cafe Row",
+        "road": "Front St",
+        "at": -0.5,
+        "zebra": false
+      },
+      {
+        "name": "College Hill stop",
+        "road": "College Ave",
+        "at": -200.0,
+        "zebra": true
+      },
+      {
+        "name": "Cedar Hall",
+        "road": "Ridge Rd",
+        "at": 60.0,
+        "zebra": true
+      },
+      {
+        "name": "Dive Lab",
+        "road": "Ridge Rd",
+        "at": -4.0,
+        "zebra": true
+      }
+    ]
+  }
+}

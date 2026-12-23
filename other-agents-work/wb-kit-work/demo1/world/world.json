@@ -1,0 +1,120 @@
+{
+  "asset_root": "/workspace/college-hacker-game/studio/handoff/codet/world_graphics_kit",
+  "assets": {
+    "props/alder.glb": {
+      "footprint": [
+        9.262,
+        10.272
+      ],
+      "height": 14.791
+    },
+    "props/boulder_a.glb": {
+      "footprint": [
+        2.52,
+        1.98
+      ],
+      "height": 1.123
+    },
+    "props/boulder_b.glb": {
+      "footprint": [
+        1.398,
+        1.273
+      ],
+      "height": 0.688
+    },
+    "props/fern_cluster.glb": {
+      "footprint": [
+        2.106,
+        2.166
+      ],
+      "height": 0.806
+    },
+    "props/fir_a.glb": {
+      "footprint": [
+        8.87,
+        8.757
+      ],
+      "height": 28.208
+    },
+    "props/fir_b.glb": {
+      "footprint": [
+        7.24,
+        7.28
+      ],
+      "height": 19.205
+    },
+    "props/footbridge.glb": {
+      "footprint": [
+        1.9,
+        12.602
+      ],
+      "height": 1.609
+    },
+    "props/sodium_streetlamp.glb": {
+      "footprint": [
+        0.52,
+        3.43
+      ],
+      "height": 8.61
+    },
+    "props/trailhead_sign.glb": {
+      "footprint": [
+        1.762,
+        0.34
+      ],
+      "height": 2.425
+    }
+  },
+  "catalog": "/workspace/college-hacker-game/studio/handoff/codet/world_graphics_kit/prop_catalog.json",
+  "cols": 8,
+  "created": "2026-12-09T14:29:27-0800",
+  "default_ttl": 300,
+  "godot": {
+    "asset_res_prefix": "res://world_build/assets/",
+    "multimesh_threshold": 3
+  },
+  "heightmap": {
+    "meta": "/workspace/college-hacker-game/studio/handoff/codet/world_graphics_kit/terrain/heightmap_meta.json",
+    "r16": "/workspace/college-hacker-game/studio/handoff/codet/world_graphics_kit/terrain/valley_heightmap.r16"
+  },
+  "min_clearance": 0.25,
+  "name": "harbor_kit_demo",
+  "npc_budget": {
+    "per_region": 4,
+    "total": 24
+  },
+  "origin": [
+    -280.0,
+    100.0
+  ],
+  "path_kinds": [
+    "road",
+    "street",
+    "footpath",
+    "rail",
+    "bus",
+    "skate_line"
+  ],
+  "port_tolerance": 0.5,
+  "region_size": 40.0,
+  "rows": 6,
+  "schema": "world_build/1",
+  "seam_ttl": 60,
+  "seam_width": 4.0,
+  "zone_types": {
+    "caferow": "#f6a37a",
+    "college": "#8fd3ff",
+    "downtown": "#ffd36b",
+    "grass": "#7dbf5a",
+    "heights": "#b9f27c",
+    "lot": "#a39b8f",
+    "park": "#5fa84a",
+    "plaza": "#e8d9b0",
+    "road": "#55555f",
+    "sand": "#e9d48f",
+    "sidewalk": "#b9b4ad",
+    "water": "#3d8fd1",
+    "waterfront": "#7fe7e0",
+    "yards": "#c9b6ff"
+  }
+}

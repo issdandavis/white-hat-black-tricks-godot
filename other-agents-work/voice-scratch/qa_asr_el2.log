@@ -1,0 +1,9 @@
+/workspace/voice-venv/lib/python3.13/site-packages/numpy/_core/fromnumeric.py:3862: RuntimeWarning: Mean of empty slice
+  return _methods._mean(a, axis=axis, dtype=dtype,
+/workspace/voice-venv/lib/python3.13/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+kokoro: 0 checked, 0 ok, mean score nan
+elevenlabs: 479 checked, 476 ok, mean score 0.985
+FAIL vo_mara_b_shrug [elevenlabs] score 0.222 wer 1.0 | Fair. | There.
+FAIL vo_ht_tie_1 [elevenlabs] score 0.377 wer 0.714 | The vote is tied. By ancient custom, a tie goes to the defendant. Tabled. | The vote is tied.
+FAIL pey_rafa_3 [elevenlabs] score 0.667 wer 1.0 | Ohhh. | Oh...
