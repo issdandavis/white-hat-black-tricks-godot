@@ -876,6 +876,8 @@ func _update_focus() -> void:
 		hud_hint.text = "[E] sit on the green couch"
 		return
 	var ns := Needs.focus_at(p)    # Phase 1: noodle bar / arcade / bakery / snack machine / ice cream (1.1 m)
+	if not ns.is_empty() and interiors.replaces_station(str(ns[0]).substr(5)):   # Dec 22: a door opened there
+		ns = []
 	if not ns.is_empty():
 		_focus = ns[0]
 		hud_hint.text = ns[1]
