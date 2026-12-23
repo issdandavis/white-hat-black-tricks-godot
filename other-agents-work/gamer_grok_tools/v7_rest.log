@@ -1,0 +1,26 @@
+shots start 19:55:28 load 8.76 7.43 6.27
+saved /workspace/college-hacker-game/screenshots-town/138_after_cafe_counter.png
+saved /workspace/college-hacker-game/screenshots-town/139_after_mountains_noon.png
+saved /workspace/college-hacker-game/screenshots-town/140_after_mountains_golden.png
+saved /workspace/college-hacker-game/screenshots-town/141_after_bedroom_corner_boxes.png
+saved /workspace/college-hacker-game/screenshots-town/142_after_unpack_holding_gold_outline.png
+saved /workspace/college-hacker-game/screenshots-town/143_after_unpack_shelf_desk_closeup.png
+saved /workspace/college-hacker-game/screenshots-town/144_after_unpack_done_corner.png
+saved /workspace/college-hacker-game/screenshots-town/145_after_unpack_ghost_tower_tags.png
+saved /workspace/college-hacker-game/screenshots-town/146_after_hearing_wide.png
+saved /workspace/college-hacker-game/screenshots-town/147_after_hearing_dean_thunder.png
+saved /workspace/college-hacker-game/screenshots-town/148_after_hearing_holo_card.png
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+ERROR: 359 RID allocations of type 'N10RendererRD15MaterialStorage8MaterialE' were leaked at exit.
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools12BucketMediumE
+SHOTS_OK 19:57:10
+movie frames done 20:01:46
+-rw-r--r-- 1 box box 6910770 Dec  4 20:01 ../renders/unpacking_and_hearing_v7.mp4
+MOVIE_DONE 20:01:50
+BENCH cast=2 flags=[--no-hero] start 20:01:50 load 5.37 7.41 6.86
+exit 0 end 20:03:42 load 8.68 7.76 7.04
+BENCH_CLOSE {"cast":2,"hero":true,"quality":"medium","result":{"day":{"avg_ms":257.1,"draw_calls":1353,"fps":3.89,"objects":1462,"p95_ms":246.0,"triangles":659631},"night":{"avg_ms":322.6,"draw_calls":1543,"fps":3.1,"objects":1710,"p95_ms":511.9,"triangles":744238}}}
+BENCH cast=2 flags=[] start 20:03:42 load 8.68 7.76 7.04
+exit 0 end 20:07:24 load 17.30 13.06 9.31
+/workspace/gamer_grok_tools/bench_close_2_nohero.log:BENCH_CLOSE {"cast":2,"hero":true,"quality":"medium","result":{"day":{"avg_ms":257.1,"draw_calls":1353,"fps":3.89,"objects":1462,"p95_ms":246.0,"triangles":659631},"night":{"avg_ms":322.6,"draw_calls":1543,"fps":3.1,"objects":1710,"p95_ms":511.9,"triangles":744238}}}
+BENCH cast=6 flags=[--no-hero] start 20:07:24 load 17.30 13.06 9.31

@@ -1,0 +1,65 @@
+state: deepest 9.294 pen 3349.6 max move 12.56
+
+== cluster 0 tri 7383 pos [-0.157  0.018  0.973] depth 9.29 (orig 9.25) sample move 4.60 mm exit [ 0.6  -0.41  0.68]; local deepest 9.29
+  [v16] rejects {'deeper': 49, 'ok': 5}
+     best for local spot (loc_depth, global_depth, pen, verdict, R, step, dir): (np.float64(9.272), np.float64(9.286), 3322.7, 'ok', 0.025, 1.0, array([ 0.82,  0.11, -0.57]))
+     best acceptable overall: (np.float64(9.272), np.float64(9.286), 3322.7, 'ok', 0.025, 1.0, array([ 0.82,  0.11, -0.57]))
+  [wide] rejects {'ok': 145, 'deeper': 335}
+     best for local spot (loc_depth, global_depth, pen, verdict, R, step, dir): (np.float64(9.195), np.float64(9.286), 3331.2, 'ok', 0.035, 0.5, array([ 0.83, -0.37, -0.42]))
+     best acceptable overall: (np.float64(9.266), np.float64(9.282), 3243.6, 'ok', 0.05, 2.0, array([ 0.83, -0.37, -0.42]))
+
+== cluster 1 tri 2226 pos [-0.144  0.062  1.006] depth 9.29 (orig 9.10) sample move 3.65 mm exit [ 0.38 -0.92  0.09]; local deepest 9.29
+  [v16] rejects {'ok': 17, 'deeper': 37}
+     best for local spot (loc_depth, global_depth, pen, verdict, R, step, dir): (np.float64(9.229), np.float64(9.294), 3343.1, 'ok', 0.015, 1.0, array([ 0.34, -0.87, -0.37]))
+     best acceptable overall: (np.float64(9.27), np.float64(9.294), 3334.5, 'ok', 0.015, 2.0, array([ 0.75, -0.66,  0.06]))
+  [wide] rejects {'ok': 186, 'deeper': 294}
+     best for local spot (loc_depth, global_depth, pen, verdict, R, step, dir): (np.float64(9.142), np.float64(9.294), 3314.8, 'ok', 0.025, 2.0, array([ 0.18, -0.74, -0.65]))
+     best acceptable overall: (np.float64(9.251), np.float64(9.291), 3320.4, 'ok', 0.05, 0.5, array([ 0.83, -0.37, -0.42]))
+
+== cluster 2 tri 5016 pos [ 0.051 -0.162  1.025] depth 9.16 (orig 9.20) sample move 9.53 mm exit [-0.73 -0.02  0.68]; local deepest 9.16
+  [v16] rejects {'ok': 48, 'deeper': 6}
+     best for local spot (loc_depth, global_depth, pen, verdict, R, step, dir): (np.float64(8.725), np.float64(9.294), 3320.1, 'ok', 0.035, 2.0, array([-0.53,  0.85,  0.  ]))
+     best acceptable overall: (np.float64(8.725), np.float64(9.294), 3320.1, 'ok', 0.035, 2.0, array([-0.53,  0.85,  0.  ]))
+  [wide] rejects {'ok': 371, 'new_deep': 10, 'deeper': 99}
+     best for local spot (loc_depth, global_depth, pen, verdict, R, step, dir): (np.float64(8.602), np.float64(9.294), 3312.4, 'ok', 0.05, 2.0, array([-0.53,  0.85,  0.  ]))
+     best acceptable overall: (np.float64(8.923), np.float64(9.294), 3307.9, 'ok', 0.035, 2.0, array([-0.15,  0.74,  0.65]))
+
+== cluster 3 tri 2264 pos [-0.174  0.004  0.93 ] depth 9.02 (orig 9.02) sample move 0.00 mm exit [ 0.33 -0.92  0.22]; local deepest 9.02
+  [v16] rejects {'ok': 54}
+     best for local spot (loc_depth, global_depth, pen, verdict, R, step, dir): (np.float64(8.148), np.float64(9.294), 3379.0, 'ok', 0.035, 2.0, array([ 0.56, -0.78, -0.3 ]))
+     best acceptable overall: (np.float64(8.867), np.float64(9.294), 3361.2, 'ok', 0.015, 1.0, array([ 0.56, -0.78, -0.3 ]))
+  [wide] rejects {'ok': 420, 'deeper': 60}
+     best for local spot (loc_depth, global_depth, pen, verdict, R, step, dir): (np.float64(8.148), np.float64(9.294), 3379.0, 'ok', 0.035, 2.0, array([ 0.56, -0.78, -0.3 ]))
+     best acceptable overall: (np.float64(9.026), np.float64(9.286), 3321.4, 'ok', 0.05, 2.0, array([ 0.86,  0.47, -0.19]))
+
+== cluster 4 tri 4861 pos [-0.013 -0.157  0.945] depth 7.29 (orig 7.29) sample move 0.00 mm exit [0.47 0.8  0.38]; local deepest 7.29
+  [v16] rejects {'ok': 54}
+     best for local spot (loc_depth, global_depth, pen, verdict, R, step, dir): (np.float64(6.306), np.float64(9.294), 3299.9, 'ok', 0.035, 2.0, array([0.81, 0.52, 0.25]))
+     best acceptable overall: (np.float64(6.385), np.float64(9.294), 3292.0, 'ok', 0.035, 2.0, array([ 0.44,  0.9 , -0.02]))
+  [wide] rejects {'ok': 480}
+     best for local spot (loc_depth, global_depth, pen, verdict, R, step, dir): (np.float64(6.112), np.float64(9.294), 3252.9, 'ok', 0.05, 2.0, array([ 0.44,  0.9 , -0.02]))
+     best acceptable overall: (np.float64(6.112), np.float64(9.294), 3252.9, 'ok', 0.05, 2.0, array([ 0.44,  0.9 , -0.02]))
+
+== cluster 5 tri 2239 pos [-0.157  0.025  0.982] depth 6.32 (orig 9.03) sample move 7.88 mm exit [ 0.93 -0.01  0.38]; local deepest 9.25
+  [v16] rejects {'ok': 15, 'deeper': 39}
+     best for local spot (loc_depth, global_depth, pen, verdict, R, step, dir): (np.float64(8.906), np.float64(9.286), 3314.9, 'ok', 0.025, 1.0, array([ 0.82,  0.11, -0.57]))
+     best acceptable overall: (np.float64(9.005), np.float64(9.286), 3285.5, 'ok', 0.015, 2.0, array([ 0.93, -0.01,  0.38]))
+  [wide] rejects {'ok': 118, 'deeper': 362}
+     best for local spot (loc_depth, global_depth, pen, verdict, R, step, dir): (np.float64(8.685), np.float64(9.241), 3217.6, 'ok', 0.05, 2.0, array([ 0.83, -0.37, -0.42]))
+     best acceptable overall: (np.float64(8.932), np.float64(9.22), 3280.9, 'ok', 0.05, 1.0, array([ 0.83, -0.37, -0.42]))
+
+== cluster 6 tri 9840 pos [-0.135  0.07   1.006] depth 5.13 (orig 4.39) sample move 3.44 mm exit [0.52 0.71 0.47]; local deepest 9.21
+  [v16] rejects {'deeper': 54}
+     best for local spot (loc_depth, global_depth, pen, verdict, R, step, dir): (np.float64(9.14), np.float64(9.493), 3324.9, 'deeper', 0.015, 1.0, array([0.47, 0.88, 0.05]))
+     best acceptable overall: None
+  [wide] rejects {'deeper': 413, 'ok': 67}
+     best for local spot (loc_depth, global_depth, pen, verdict, R, step, dir): (np.float64(9.113), np.float64(9.294), 3344.5, 'ok', 0.008, 1.0, array([ 0.58,  0.09, -0.81]))
+     best acceptable overall: (np.float64(9.265), np.float64(9.294), 3324.7, 'ok', 0.05, 1.0, array([ 0.58,  0.09, -0.81]))
+
+== cluster 7 tri 4863 pos [-0.006 -0.161  0.954] depth 5.07 (orig 5.07) sample move 0.00 mm exit [0.29 0.9  0.32]; local deepest 5.84
+  [v16] rejects {'ok': 54}
+     best for local spot (loc_depth, global_depth, pen, verdict, R, step, dir): (np.float64(5.036), np.float64(9.294), 3284.6, 'ok', 0.035, 2.0, array([0.29, 0.9 , 0.32]))
+     best acceptable overall: (np.float64(5.039), np.float64(9.294), 3283.8, 'ok', 0.035, 2.0, array([0.51, 0.83, 0.23]))
+  [wide] rejects {'ok': 480}
+     best for local spot (loc_depth, global_depth, pen, verdict, R, step, dir): (np.float64(4.57), np.float64(9.294), 3250.5, 'ok', 0.05, 2.0, array([0.29, 0.9 , 0.32]))
+     best acceptable overall: (np.float64(4.574), np.float64(9.294), 3249.3, 'ok', 0.05, 2.0, array([0.51, 0.83, 0.23]))

@@ -1,0 +1,10 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+INGAME_IDE_API_READY port=38657 bind=127.0.0.1 session=/home/box/.local/share/godot/app_userdata/ingame-ide-check/ingame_ide_test/api_session.json
+DBG { "lab": "last_bus", "title": "Does the last bus run empty?", "language": "harbor", "passed": true, "source": "local", "score": 1.0, "checks": { "dean_avg": true, "faulty_rows": true, "busiest_stop": true, "corrected_avg_by_stop": true }, "finding": "Late-shift riders at Cafe Row were averaged away by the headline number.", "error": "", "unlock_tool": "harbornet_transit_log_parser", "first_pass": true }
+INGAME_IDE_API_READY port=39759 bind=127.0.0.1 session=/home/box/.local/share/godot/app_userdata/ingame-ide-check/ingame_ide_test/api_session2.json
+IDE_RESULT {"checks":365,"fail_count":0,"failures":[],"groups":{"api_auth":29,"api_roundtrip":24,"buffer_undo":26,"campus_adapter":10,"core_commands":33,"desk_kbm":18,"embodied_agents":27,"lab_mode":40,"sandbox_escape":19,"sandbox_lang":18,"sandbox_limits":14,"screen_math":36,"vfs":32,"vr_kneeboard":16,"vr_pointer":23}}
+WARNING: 43 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 9 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

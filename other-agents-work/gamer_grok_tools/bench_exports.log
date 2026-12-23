@@ -1,0 +1,31 @@
+MODE [--no-hero] start 19:24:42 load: 4.78 3.15 4.74
+exit 0 end 19:26:14 load: 4.32 3.32 4.65
+BENCH {"quality":"medium","renderer":"forward_plus","result":{"day":{"avg_ms":264.2,"draw_calls":755,"fps":3.79,"objects":871,"p95_ms":212.7,"triangles":387978},"night":{"avg_ms":154.6,"draw_calls":827,"fps":6.47,"objects":998,"p95_ms":213.1,"triangles":416557}},"size":"(1280.0, 720.0)"}
+MODE [] start 19:26:14 load: 4.32 3.32 4.65
+exit 0 end 19:27:32 load: 3.97 3.40 4.56
+BENCH {"quality":"medium","renderer":"forward_plus","result":{"day":{"avg_ms":183.6,"draw_calls":759,"fps":5.45,"objects":875,"p95_ms":220.0,"triangles":388121},"night":{"avg_ms":143.2,"draw_calls":824,"fps":6.98,"objects":995,"p95_ms":182.4,"triangles":416425}},"size":"(1280.0, 720.0)"}
+BENCH_DONE 19:27:32
+web export 19:27:32
+web exit 0
+windows export 19:27:35
+win exit 0
+../web-export:
+total 54200
+drwxr-xr-x  2 box box     4096 Dec  4 19:27 .
+drwxr-xr-x 25 box box     4096 Dec  4 18:56 ..
+-rw-r--r--  1 box box     2695 Dec  4 19:27 index.apple-touch-icon.png
+-rw-r--r--  1 box box     2973 Dec  4 19:27 index.audio.position.worklet.js
+-rw-r--r--  1 box box     7298 Dec  4 19:27 index.audio.worklet.js
+-rw-r--r--  1 box box     5473 Dec  4 19:27 index.html
+-rw-r--r--  1 box box     1328 Dec  4 19:27 index.icon.png
+-rw-r--r--  1 box box   279815 Dec  4 19:27 index.js
+-rw-r--r--  1 box box 15638144 Dec  4 19:27 index.pck
+-rw-r--r--  1 box box    21443 Dec  4 19:27 index.png
+-rw-r--r--  1 box box 39514754 Dec  4 19:27 index.wasm
+
+../windows-export:
+total 185656
+drwxr-xr-x  2 box box      4096 Dec  4 19:27 .
+drwxr-xr-x 25 box box      4096 Dec  4 18:56 ..
+-rw-r--r--  1 box box 190101184 Dec  4 19:27 WhiteHatBlackTricks.exe
+EXPORTS_DONE 19:27:39

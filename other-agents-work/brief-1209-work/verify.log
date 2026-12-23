@@ -1,0 +1,13 @@
+day1: RESULT DONE steps=74 log=/workspace/college-hacker-game/godot_slice/logs/agent_runs/day1_seed1.jsonl
+day2: RESULT DONE steps=100 errors=0 log=/workspace/college-hacker-game/godot_slice/logs/agent_runs/day2_seed1.jsonl
+ctrl: report: /workspace/college-hacker-game/tests/controls_regression/out/report.md controls_regression exit 0 CONTROLS_DONE 12:53:54 
+rep1: REPLAY_DIFFERS first_diff_step=43
+rep2: REPLAY_IDENTICAL
+PASSED   game              4.3s  100 passed
+PASSED   campusos         13.6s  332 passed
+WARNING  drift             0.0s  6 overlap, 1 identical, 5 differ, 3 only_left, 25 only_right
+PASSED   choicescript     26.1s  30 passed
+PASSED   godot_runs        0.7s  49 passed
+PASSED   godot            47.9s  -
+SWORD_INPUT_CHECK fails=0
+VERIFY_DONE

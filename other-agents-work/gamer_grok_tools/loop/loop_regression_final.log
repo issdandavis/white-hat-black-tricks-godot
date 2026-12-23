@@ -1,0 +1,81 @@
+== hbt_checks start 03:57:24
+hbt exit 0
+      > tests/probes.py
+      > tests/test_defender_server.py
+      > tests/test_labs_shell.py
+      > tests/test_nlms_math.py
+      > tests/test_redteam.py
+      > tests/test_reputation_habits.py
+      > tests/test_sandbox.py
+      > tests/test_vfs.py
+    
+    Trees have drifted. This check does not merge or copy either side.
+    Note: the sibling package defender/ (next to campus_os/) is not part of this compare; tools/campusos/defender.py is listed under 'only in tools/campusos' if present.
+PASSED   choicescript     28.6s  30 passed
+PASSED   godot_runs        0.8s  50 passed
+PASSED   godot            53.0s  -
+ALL GREEN (with warnings)
+== controls_regression start 03:59:05
+controls exit 0
+CONTROLS PASS walk=PASS sprint=PASS interact=PASS camera=PASS bindings=PASS
+== play_day1 start 03:59:27
+day1 exit 0
+RESULT DONE steps=62 log=/workspace/college-hacker-game/godot_slice/logs/agent_runs/loop_day1.jsonl
+== play_day2 start 04:03:19
+day2 exit 0
+RESULT DONE steps=100 errors=0 log=/workspace/college-hacker-game/godot_slice/logs/agent_runs/loop_day2.jsonl
+== replay day1 04:04:09
+replay1 exit 0
+copy port=18930 steps=62 sim=466.8s wall=1100.1s speed=0.42 game-s/wall-s end=(3, '07:00', 'done')
+copy port=18931 steps=62 sim=466.8s wall=1096.0s speed=0.43 game-s/wall-s end=(3, '07:00', 'done')
+REPLAY_IDENTICAL
+== replay day2 04:22:35
+replay2 exit 0
+copy port=18940 steps=100 sim=323.6s wall=36.0s speed=8.99 game-s/wall-s end=(4, '07:00', 'done')
+copy port=18941 steps=100 sim=323.6s wall=35.9s speed=9.01 game-s/wall-s end=(4, '07:00', 'done')
+REPLAY_IDENTICAL
+== touch check desktop 04:23:18
+touch1 exit 0
+TOUCH_CONTROLS_CHECK PASS 57/57
+== touch check touch-ui 04:23:26
+touch2 exit 0
+TOUCH_CONTROLS_CHECK PASS 54/54
+== traffic_check 04:23:34
+traffic exit 0
+TRAFFIC_HASH 5c827df5eae94bfdde301d03dec885b6
+TRAFFIC_CHECK PASS 54/54
+== pedestrian_check 04:24:54
+peds exit 0
+PEDS_HASH 0cc85b2533904b6906153397daea0b7e
+PEDS_CHECK PASS 15/15
+== loop_check 04:25:38
+loop exit 0
+LOOP_HASH e3ebedc6a62d512496a9c32718a8a3fe
+LOOP_CHECK PASS 71/71
+loop day1 guard exit 0
+LOOP_CHECK PASS 4/4
+== test_character marlow_quince seed 1 04:26:08
+char marlow_quince 1 exit 0
+PASS shift counter_eve held 19:15-23:30 at arcade (brain only, no fixed slot)
+CHAR_TEST marlow_quince PASS checks=32 failed=0
+== test_character marlow_quince seed 7 04:26:19
+char marlow_quince 7 exit 0
+PASS shift counter_eve held 19:15-23:30 at arcade (brain only, no fixed slot)
+CHAR_TEST marlow_quince PASS checks=32 failed=0
+== test_character marlow_quince seed 11 04:26:30
+char marlow_quince 11 exit 0
+PASS shift counter_eve held 19:15-23:30 at arcade (brain only, no fixed slot)
+CHAR_TEST marlow_quince PASS checks=32 failed=0
+== test_character odessa_vane seed 1 04:26:41
+char odessa_vane 1 exit 1
+FAIL shift roster_check held 17:15-18:30 at rec_center (brain only, no fixed slot)  -- ['17:35 home_b', '17:45 home_b', '17:55 home_b', '18:05 home_b']
+CHAR_TEST odessa_vane FAIL checks=37 failed=1
+== test_character dez seed 1 04:26:58
+char dez 1 exit 0
+PASS views (skipped: headless)
+CHAR_TEST dez PASS checks=34 failed=0
+== test_character hollis seed 1 04:27:07
+char hollis 1 exit 1
+PASS shift supper_and_chat held 19:00-19:40 at fish_bar (brain only, no fixed slot)
+CHAR_TEST hollis FAIL checks=44 failed=2
+LOOP_REGRESSION_DONE 04:27:22

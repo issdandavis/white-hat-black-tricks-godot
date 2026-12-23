@@ -1,0 +1,134 @@
+
+# ---------- v10: FIRST DAY ----------
+func _shots_v10() -> void:
+	await V10Demo.shots_v10(self)
+
+func _movie_v10() -> void:
+	await V10Demo.movie_v10(self)
+
+func _start_day1() -> void:
+	clock.day = maxi(clock.day, 2)
+	day_one.begin()
+
+func _smoke_v10(e: Array[String]) -> void:
+	var d1 := day_one
+	var keep_day := clock.day
+	var keep_couch: String = state.flags["couch_choice"]
+	state.flags["couch_choice"] = "wrestle"
+	clock.day = 9
+	d1.begin()
+	_check(e, d1.active() and d1.step_id() == "unpack" and clock.paused and absf(clock.minute - DayOne.START_MIN) < 0.5, "v10: Day 1 starts off the clock at 07:30 in the room")
+	_check(e, d1.panel != null and d1.hud_lines()[0].begins_with("FIRST DAY 1/8"), "v10: objective tracker shows step 1/8")
+	# beat 1: unpack two things (E)
+	for i in 2:
+		for k in unpack.box_nodes:
+			var rem: Array = unpack.remaining_in(k)
+			if not rem.is_empty():
+				unpack.take(rem[0][0])
+				break
+		unpack.place_held()
+	d1.tick(0.016)
+	_check(e, d1.step_id() == "phone", "v10: unpacking two things moves on to the phone")
+	# beat 2: phone + student ID (J planner)
+	player.stand_up(d1.phone_prop.global_position + Vector3(0.6, -0.7, 0.4))
+	var f := beats.focus()
+	_check(e, not f.is_empty() and f[0] == "day1:phone", "v10: phone focus " + str(f))
+	beats.interact("day1:phone")
+	_check(e, d1.step_id() == "bus" and state.flags["has_phone"] and d1.planner_open and not d1.phone_prop.visible, "v10: phone + ID taken, planner opens")
+	# beat 3: run for the bus, Mara waves (never follows), ride up the Hill
+	player.stand_up(Vector3(-9.0, 0.1, 6.0))
+	d1.tick(0.016)
+	_check(e, d1._mara_waved and npc("Mara").hold, "v10: Mara waits at the stop")
+	player.stand_up(DayOne.BUS_STOP + Vector3(0.5, 0.1, 0.5))
+	f = beats.focus()
+	_check(e, not f.is_empty() and f[0] == "day1:bus", "v10: bus focus " + str(f))
+	beats.interact("day1:bus")
+	_check(e, d1.step_id() == "tour" and player.global_position.distance_to(DayOne.HILL_STOP) < 3.0 and d1.guide.visible, "v10: arrive at College Hill, Dot is waiting")
+	# beat 4: the guide waits ahead; if Jules is far behind she does not move toward Jules
+	var g0 := d1.guide.position
+	player.stand_up(g0 + Vector3(60, 0.2, 0))
+	for i in 10:
+		d1.tick(0.1)
+	_check(e, d1.guide.position.distance_to(g0) < 0.01 and not d1._g_walking, "v10: guide waits (no following)")
+	var guard := 0
+	while d1.step_id() == "tour" and guard < 60:
+		guard += 1
+		if d1._g_walking:
+			d1.guide.position = d1._ground3(DayOne.TOUR_PTS[d1._g_idx].x, DayOne.TOUR_PTS[d1._g_idx].y)
+		player.stand_up(d1.guide.position + Vector3(2.0, 0.2, 0))
+		d1.tick(0.1)
+		d1.tick(0.1)
+	_check(e, d1.step_id() == "class" and not clock.paused and absf(clock.minute - DayOne.BELL_MIN) < 0.5, "v10: tour ends with the bell, clock on at 08:15")
+	_check(e, d1.target() == Academy.DOORS["lab"]["door"], "v10: marker points at the Computer Lab door")
+	# beat 5: first class, first credit
+	var c0 := academy.credits()
+	academy.enter("lab")
+	academy.time_scale = 0.01
+	academy.auto_answers = V10Demo._answers(self)
+	academy.attend("python")
+	guard = 0
+	while academy.in_class != "" and guard < 3000:
+		await get_tree().process_frame
+		guard += 1
+	d1.tick(0.016)
+	academy.time_scale = 1.0
+	_check(e, academy.credits() == c0 + 1 and d1.step_id() == "dive", "v10: first class gives the first credit, on to the Dive Lab")
+	academy.exit_room()
+	# beat 6: Dive Lab Training taste
+	_check(e, d1.target() == Academy.DOORS["dive"]["door"], "v10: marker points at the Dive Lab")
+	academy.enter("dive")
+	dive.auto = true
+	dive.auto_secs = 0.6
+	dive.start("training")
+	guard = 0
+	while dive.active != "" and guard < 600:
+		await get_tree().process_frame
+		guard += 1
+	dive.auto = false
+	dive.auto_secs = -1.0
+	d1.tick(0.016)
+	_check(e, d1.step_id() == "roam", "v10: Training Room run opens free time")
+	academy.exit_room()
+	# beat 7: free roam finds
+	player.stand_up(Vector3(300, TownData.ground_y(300, -100) + 0.3, -100))
+	d1.tick(0.1)
+	var gw := 0
+	while gulls.gulls.is_empty() and gw < 10:
+		await get_tree().process_frame
+		gw += 1
+	if not gulls.gulls.is_empty():
+		var gn: Node3D = gulls.gulls[2]["node"]
+		player.stand_up(gn.global_position + Vector3(5.5, 0.3, 0))
+		for i in 4:
+			d1.tick(1.0)
+	player.stand_up(world.refs["cafe_counter_front"] + Vector3(0, 0.1, 0.3))
+	f = beats.focus()
+	_check(e, not f.is_empty() and f[0] == "day1:latte", "v10: latte focus " + str(f))
+	beats.interact("day1:latte")
+	_check(e, d1.finds().size() == 3, "v10: three first-day finds (%s)" % str(d1.finds()))
+	_check(e, d1.target() == world.refs["bed"], "v10: with all finds done the marker points home")
+	_check(e, d1.way_text().find(" m · ") > 0, "v10: wayfinding line " + d1.way_text())
+	d1.set_marker(false)
+	d1.tick(0.016)
+	_check(e, not d1.beacon.visible, "v10: [B] hides the soft marker")
+	d1.set_marker(true)
+	_set_time(DayOne.GOLDEN_MIN + 1)
+	d1.tick(0.016)
+	_check(e, d1.step_id() == "home", "v10: golden hour -> head home")
+	_set_time(DayOne.LAST_BUS_GONE + 2)
+	player.stand_up(Vector3(60, 0.3, -20))
+	d1.tick(0.016)
+	_check(e, d1._last_bus_warned, "v10: last-bus warning after 23:45 away from home")
+	d1.on_slept()
+	_check(e, state.flags["day1_done"] and not d1.active() and not d1.beacon.visible, "v10: sleeping completes FIRST DAY")
+	_check(e, d1.signs.size() == 6, "v10: six wayfinding signposts")
+	# clean up for the next suites
+	for k in ["day1_step", "day1_done", "day1_finds", "has_phone"]:
+		state.flags.erase(k)
+	state.flags["couch_choice"] = keep_couch
+	state.flags["credits"] = 0
+	state.flags["credit_keys"] = []
+	clock.day = keep_day
+	clock.paused = false
+	npc("Mara").release()
+	player.stand_up(Vector3(2, 0.1, -1.5))

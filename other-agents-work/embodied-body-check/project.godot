@@ -1,0 +1,19 @@
+; Scratch project for tools/embodied_body_godot (generated). Not the game.
+config_version=5
+
+[application]
+config/name="embodied-body-check"
+run/main_scene="res://embodied_demo/demo.tscn"
+config/features=PackedStringArray("4.7", "Forward Plus")
+
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=720
+
+[physics]
+
+3d/default_gravity=9.81
+
+[rendering]
+rendering_device/driver="vulkan"
+anti_aliasing/quality/msaa_3d=2

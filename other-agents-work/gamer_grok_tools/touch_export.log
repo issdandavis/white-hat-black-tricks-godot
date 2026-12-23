@@ -1,0 +1,108 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+INFILL {"alley":10,"back":48,"bikes":62,"cars":21,"corner":3,"mural":12,"parking":8,"shops":44} rejected: {"bounds":739,"placed":240,"rules":1487,"slope":207,"solid":2886}
+DENSITY pole 55
+DENSITY meter 74
+DENSITY bollard 228
+DENSITY stop 19
+DENSITY wire 48
+CAMERA_COLLIDERS 3
+TOUCH_NOTE window (1280, 720) canvas (1280.0, 720.0)
+TOUCH_OK   --touch-ui: overlay on from the start
+TOUCH_OK   --touch-ui: LMB lifted from dive_attack while touch is on
+TOUCH_OK   touch: mouse not captured after a tap
+TOUCH_OK   mode off: saved + overlay inactive
+TOUCH_OK   mode off: LMB binding restored
+TOUCH_OK   mode off: Touch chip only on a touch device
+TOUCH_OK   mode on: saved + overlay active
+TOUCH_OK   mode auto: saved, stays on after a touch / --touch-ui
+TOUCH_OK   load_settings reads touch_controls_mode back
+TOUCH_OK   context town (got town)
+TOUCH_OK   town buttons: Menu Planner Interact Jump Board Punch Sprint
+TOUCH_OK   town target interact r=50 (>= 72 px wide)
+TOUCH_OK   town target jump r=54 (>= 72 px wide)
+TOUCH_OK   town target board r=42 (>= 72 px wide)
+TOUCH_OK   town target punch r=36 (>= 72 px wide)
+TOUCH_OK   town target sprint r=38 (>= 72 px wide)
+TOUCH_OK   Interact shows the prompt verb (Talk)
+TOUCH_OK   Interact shows the prompt verb (Use)
+TOUCH_OK   stick up -> move_forward 0.95
+TOUCH_OK   full push -> jog
+TOUCH_OK   half push right -> analog move_right 0.52, forward released
+TOUCH_OK   right drag (index 1) turns the camera while the stick is held (yaw -0.68 pitch -0.16)
+TOUCH_OK   stick still held during the look drag (multi-touch)
+TOUCH_STILL saved /workspace/college-hacker-game/godot_slice/renders/touch_controls/town_touch.png
+TOUCH_OK   Jump button holds jump
+TOUCH_OK   a drag that starts on a button never turns the camera
+TOUCH_OK   touch-up releases move_* and jump
+TOUCH_OK   Sprint toggle on
+TOUCH_OK   Sprint toggle + stick -> Jules sprints (gait sprint)
+TOUCH_OK   Sprint toggle off
+TOUCH_OK   Menu pauses and releases a held button
+TOUCH_STILL saved /workspace/college-hacker-game/godot_slice/renders/touch_controls/menu_touch.png
+TOUCH_OK   Menu closes back to town
+TOUCH_OK   dialogue: stick + action buttons hidden
+TOUCH_OK   dialogue rows are tap targets (56 px)
+TOUCH_STILL saved /workspace/college-hacker-game/godot_slice/renders/touch_controls/dialogue_touch.png
+TOUCH_OK   tapping choice 2 picks it (got 1)
+TOUCH_OK   context dive (got dive)
+TOUCH_OK   Dive with touch: mouse not captured
+TOUCH_OK   dive buttons: Attack Parry Dodge Rise Log Out Menu
+TOUCH_OK   Attack tap -> light attack (act attack heavy false)
+TOUCH_STILL saved /workspace/college-hacker-game/godot_slice/renders/touch_controls/dive_touch.png
+TOUCH_OK   Attack held 0.45 s -> heavy attack (act attack heavy true)
+TOUCH_OK   Parry button -> dive_parry (parry_t 0.05)
+TOUCH_OK   Dodge button -> dive_dodge (act dodge)
+TOUCH_OK   Rise button -> dive_rise_step
+TOUCH_OK   Dive right drag turns the Dive camera (-0.54)
+TOUCH_OK   Log Out not before 0.5 s
+TOUCH_OK   Log Out held 0.6 s -> exit
+TOUCH_OK   logged out: back to town, nothing held
+WARNING: Can't change the size of a `SubViewport` with a `SubViewportContainer` parent that has `stretch` enabled. Set `SubViewportContainer.stretch` to `false` to allow changing the size manually.
+     at: _internal_set_size (scene/main/viewport.cpp:5627)
+     GDScript backtrace (most recent call first):
+         [0] setup (res://scripts/arcade/arcade_host.gd:51)
+         [1] arcade (res://scripts/main.gd:343)
+         [2] _run (res://tools/agent_client/touch_controls_check.gd:320)
+         [3] _frames (res://tools/agent_client/touch_controls_check.gd:38)
+TOUCH_OK   Parry Pulse: context arcade (got arcade)
+TOUCH_OK   arcade buttons: PARRY DODGE ATTACK Exit
+TOUCH_OK   arcade buttons are big (r >= 60)
+TOUCH_OK   ATTACK holds dive_attack for the cabinet
+TOUCH_OK   PARRY + ATTACK at once (multi-touch)
+TOUCH_STILL saved /workspace/college-hacker-game/godot_slice/renders/touch_controls/arcade_touch.png
+TOUCH_OK   arcade buttons release
+TOUCH_OK   Exit leaves Parry Pulse
+TOUCH_OK   off: desktop bindings back
+TOUCH_NOTE settings file restored (removed, none before)
+TOUCH_CONTROLS_CHECK PASS 54/54
+ERROR: 5 shaders of type SceneForwardClusteredShaderRD were never freed
+   at: ~ShaderRD (servers/rendering/renderer_rd/shader_rd.cpp:1236)
+WARNING: 1145 RIDs of type "UniformBuffer" were leaked.
+   at: _free_rids (servers/rendering/rendering_device.cpp:8686)
+WARNING: 1156 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 1145 RID allocations of type 'N10RendererRD15MaterialStorage8MaterialE' were leaked at exit.
+ERROR: 5 RID allocations of type 'N10RendererRD15MaterialStorage6ShaderE' were leaked at exit.
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools12BucketMediumE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+TOUCH_STILLS_DONE exit 0 21:00:18
+web export 21:00:18
+web exit 0
+total 323868
+drwxr-xr-x  2 box box      4096 Dec 10 21:00 .
+drwxr-xr-x 38 box box      4096 Dec 10 20:56 ..
+-rw-r--r--  1 box box      2695 Dec 10 21:00 index.apple-touch-icon.png
+-rw-r--r--  1 box box      2973 Dec 10 21:00 index.audio.position.worklet.js
+-rw-r--r--  1 box box      7298 Dec 10 21:00 index.audio.worklet.js
+-rw-r--r--  1 box box      5474 Dec 10 21:00 index.html
+-rw-r--r--  1 box box      1328 Dec 10 21:00 index.icon.png
+-rw-r--r--  1 box box    279815 Dec 10 21:00 index.js
+-rw-r--r--  1 box box 291768236 Dec 10 21:00 index.pck
+-rw-r--r--  1 box box     21443 Dec 10 21:00 index.png
+-rw-r--r--  1 box box  39514754 Dec 10 21:00 index.wasm
+-rw-r--r--  1 box box      2062 Dec 10 20:57 serve_lan.py
+TOUCH_EXPORT_DONE 21:00:25

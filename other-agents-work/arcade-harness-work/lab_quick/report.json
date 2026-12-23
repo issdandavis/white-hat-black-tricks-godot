@@ -1,0 +1,336 @@
+{
+  "schema": "arcade-report/1",
+  "harness_version": "0.1.0",
+  "run_id": "parry_pulse-s7-4e085bc9",
+  "cabinet": "parry_pulse",
+  "sim": {
+    "cabinet": "parry_pulse",
+    "kind": "bridge",
+    "port": 18900,
+    "launch": [
+      "/workspace/gamedev/tools/godot/Godot_v4.7.2-stable_linux.x86_64",
+      "--headless",
+      "--path",
+      "/workspace/arcade-harness-work/arcade_lab_snapshot",
+      "--",
+      "--arcade-bridge",
+      "--port",
+      "{port}"
+    ]
+  },
+  "seed": 7,
+  "manifest": {
+    "id": "parry_pulse",
+    "inputs": {
+      "attack": "button (tap = light, hold hold_heavy_s then release = heavy)",
+      "dodge": "button (held bool)",
+      "parry": "button (held bool; press edge = PARRY)"
+    },
+    "targets": {
+      "humanish_win": "0.50-0.80",
+      "naive_win": "<= 0.25",
+      "oracle_win": ">= 0.99",
+      "pro_win": ">= 0.85",
+      "random_spammer_win": "<= 0.05"
+    },
+    "tick_hz": 60.0,
+    "title": "PARRY PULSE",
+    "tunables": {
+      "attacks": 24.0,
+      "dodge_cooldown_low_extra_s": 0.1,
+      "dodge_cooldown_s": 0.6,
+      "dodge_i_s": 0.28,
+      "focus_tier": "mid",
+      "gap_max_s": 1.0,
+      "gap_min_s": 0.45,
+      "hearts": 3.0,
+      "hold_heavy_s": 0.4,
+      "input_buffer_s": 0.15,
+      "parry_cd_s": 0.35,
+      "parry_window_high_s": 0.25,
+      "parry_window_low_s": 0.18,
+      "parry_window_s": 0.22,
+      "perfect_s": 0.11,
+      "perfect_stun_s": 0.8,
+      "ring_chance": 0.3,
+      "stun_s": 0.4,
+      "tell_max_s": 0.6,
+      "tell_min_s": 0.467
+    },
+    "version": 1.0
+  },
+  "config": {
+    "sim": {
+      "cabinet": "parry_pulse",
+      "kind": "bridge",
+      "port": 18900,
+      "launch": [
+        "/workspace/gamedev/tools/godot/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/arcade-harness-work/arcade_lab_snapshot",
+        "--",
+        "--arcade-bridge",
+        "--port",
+        "{port}"
+      ]
+    },
+    "seed": 7,
+    "episodes": 40,
+    "tuning": {},
+    "view": {},
+    "sweep_episodes": 0,
+    "harness": "0.1.0"
+  },
+  "sweep_episodes": 0,
+  "ladder": {
+    "seed": 7,
+    "episodes": 40,
+    "tuning": {},
+    "bots": {
+      "ORACLE": {
+        "episodes": 40,
+        "errors": 0,
+        "wins": 40,
+        "win_rate": 1.0,
+        "win_ci95": [
+          0.9124,
+          1.0
+        ],
+        "mean_score": 7700.68,
+        "sd_score": 816.18,
+        "best_score": 8977,
+        "mean_survival": 1.0,
+        "mean_clear_s": 30.747,
+        "timeouts": 0,
+        "fail_reasons": {
+          "whiff": 3
+        },
+        "error_samples": []
+      },
+      "PRO": {
+        "episodes": 40,
+        "errors": 0,
+        "wins": 40,
+        "win_rate": 1.0,
+        "win_ci95": [
+          0.9124,
+          1.0
+        ],
+        "mean_score": 6212.68,
+        "sd_score": 717.42,
+        "best_score": 7769,
+        "mean_survival": 1.0,
+        "mean_clear_s": 30.806,
+        "timeouts": 0,
+        "fail_reasons": {
+          "whiff": 24,
+          "hit": 5
+        },
+        "error_samples": []
+      },
+      "HUMAN-ISH": {
+        "episodes": 40,
+        "errors": 0,
+        "wins": 33,
+        "win_rate": 0.825,
+        "win_ci95": [
+          0.6805,
+          0.9125
+        ],
+        "mean_score": 4756.12,
+        "sd_score": 1165.89,
+        "best_score": 6364,
+        "mean_survival": 0.949,
+        "mean_clear_s": 30.873,
+        "timeouts": 0,
+        "fail_reasons": {
+          "hit": 60,
+          "whiff": 30
+        },
+        "error_samples": []
+      },
+      "NAIVE": {
+        "episodes": 40,
+        "errors": 0,
+        "wins": 0,
+        "win_rate": 0.0,
+        "win_ci95": [
+          0.0,
+          0.0876
+        ],
+        "mean_score": 1340.0,
+        "sd_score": 894.23,
+        "best_score": 3420,
+        "mean_survival": 0.4479,
+        "mean_clear_s": null,
+        "timeouts": 0,
+        "fail_reasons": {
+          "hit": 120,
+          "whiff": 11
+        },
+        "error_samples": []
+      },
+      "RANDOM": {
+        "episodes": 40,
+        "errors": 0,
+        "wins": 0,
+        "win_rate": 0.0,
+        "win_ci95": [
+          0.0,
+          0.0876
+        ],
+        "mean_score": 81.62,
+        "sd_score": 102.04,
+        "best_score": 415,
+        "mean_survival": 0.1656,
+        "mean_clear_s": null,
+        "timeouts": 0,
+        "fail_reasons": {
+          "whiff": 138,
+          "hit": 120
+        },
+        "error_samples": []
+      },
+      "SPAMMER": {
+        "episodes": 40,
+        "errors": 0,
+        "wins": 0,
+        "win_rate": 0.0,
+        "win_ci95": [
+          0.0,
+          0.0876
+        ],
+        "mean_score": 741.9,
+        "sd_score": 627.16,
+        "best_score": 2410,
+        "mean_survival": 0.3469,
+        "mean_clear_s": null,
+        "timeouts": 0,
+        "fail_reasons": {
+          "whiff": 875,
+          "hit": 120
+        },
+        "error_samples": []
+      }
+    }
+  },
+  "sweeps": [],
+  "rubric": null,
+  "frames_dir": null,
+  "gates": {
+    "P0": {
+      "status": "pass",
+      "contract": {
+        "lint": {
+          "errors": [],
+          "warnings": []
+        },
+        "determinism": {
+          "in_process_identical": true,
+          "hashes": [
+            "2b02dd74dec5e5ce",
+            "2b02dd74dec5e5ce"
+          ],
+          "fresh_processes": {
+            "n": 3,
+            "hashes": [
+              "ffdb583bfc772d85",
+              "ffdb583bfc772d85",
+              "ffdb583bfc772d85"
+            ],
+            "identical": true,
+            "errors": []
+          }
+        }
+      }
+    },
+    "P1": {
+      "status": "fail"
+    },
+    "P2": {
+      "status": "pass"
+    },
+    "P3": {
+      "status": "warn",
+      "rubric_gate_pass": null
+    },
+    "P4": {
+      "status": "pending",
+      "path": "human.md (in the report dir)"
+    },
+    "P5": {
+      "status": "blocked",
+      "mechanic": "parry_pulse",
+      "entries": []
+    }
+  },
+  "findings": [
+    {
+      "id": "P0-sample-size",
+      "gate": "P0",
+      "severity": "info",
+      "title": "Only 240 ladder episodes ran (spec P0 bar: 0 errors in 500)",
+      "detail": "",
+      "suggestion": "Re-run with more --episodes before promotion.",
+      "evidence": {
+        "runs": 240
+      }
+    },
+    {
+      "id": "P1-HUMAN-ISH",
+      "gate": "P1",
+      "severity": "fail",
+      "title": "HUMAN-ISH win rate 82% is outside 50%-80%",
+      "detail": "The cabinet is too easy for the HUMAN-ISH tier at this tuning.",
+      "suggestion": "Narrow the window / shorten tells.",
+      "evidence": {
+        "bot": "HUMAN-ISH",
+        "win_rate": 0.825,
+        "target": [
+          0.5,
+          0.8
+        ],
+        "ci95": [
+          0.6805,
+          0.9125
+        ]
+      }
+    },
+    {
+      "id": "P3-not-run",
+      "gate": "P3",
+      "severity": "warn",
+      "title": "Vision rubric not run",
+      "detail": "",
+      "suggestion": "Run with capture enabled (default) or arcade-test rubric.",
+      "evidence": {}
+    },
+    {
+      "id": "P4-pending",
+      "gate": "P4",
+      "severity": "info",
+      "title": "Human check pending",
+      "detail": "Issac (or a named reviewer) plays 5 minutes and records Fun yes/no in human.md.",
+      "suggestion": "Write 'Fun: yes' or 'Fun: no' plus a note to reports/<cabinet>/<run_id>/human.md.",
+      "evidence": {}
+    },
+    {
+      "id": "P5-blocked",
+      "gate": "P5",
+      "severity": "info",
+      "title": "Port pack not exported: P0-P3 must pass first",
+      "detail": "",
+      "suggestion": "",
+      "evidence": {}
+    }
+  ],
+  "exit_code": 1,
+  "strict": false,
+  "reproduce": "arcade-test run --bridge-port 18900 --bridge-launch '/workspace/gamedev/tools/godot/Godot_v4.7.2-stable_linux.x86_64 --headless --path /workspace/arcade-harness-work/arcade_lab_snapshot -- --arcade-bridge --port {port}' --sim-timeout 30 --cabinet-dir /workspace/arcade-harness-work/arcade_lab_snapshot/cabinets/parry_pulse --episodes 40 --no-sweeps --no-capture --jobs 4 --out /workspace/arcade-harness-work/lab_quick",
+  "artifacts": {
+    "json": "report.json",
+    "md": "report.md",
+    "separation_png": "separation.png"
+  }
+}

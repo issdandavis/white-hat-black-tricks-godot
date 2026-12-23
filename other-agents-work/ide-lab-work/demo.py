@@ -1,0 +1,22 @@
+p='demo/demo.gd'; s=open(p).read()
+a='''	ide.desk.set_fullscreen(true)
+	await _wait(4)
+	out["fullscreen"]'''
+assert a in s
+s=s.replace(a, '''	# lab mode: the story lab opens inside the IDE, brief + terminal pane on the right
+	ide.core.execute("terminal", {"command": "lab"}, "kbm")
+	ide.core.execute("terminal", {"command": "mail"}, "kbm")
+	ide.core.execute("terminal", {"command": "hint"}, "kbm")
+	ide.core.execute("lab_language", {"language": "harbor"}, "kbm")
+	ide.core.execute("lab_submit", {}, "kbm")
+	await _wait(6)
+	ide.desk.set_fullscreen(true)
+	await _wait(4)
+	out["lab_mode"] = await _snap(dir, "ide_lab_mode")
+	ide.core.execute("lab_close", {}, "kbm")
+''' + a, 1)
+open(p,'w').write(s)
+p='verify/run_verify.py'; s=open(p).read()
+s=s.replace('SHOTS = ["desk", "desk_seated", "fullscreen", "vr"]', 'SHOTS = ["desk", "desk_seated", "lab_mode", "fullscreen", "vr"]', 1)
+open(p,'w').write(s)
+print('ok')

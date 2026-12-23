@@ -1,0 +1,145 @@
+{
+  "schema": "arcade-frames/1",
+  "cabinet": "parry_pulse",
+  "seed": 7,
+  "bot": "PRO",
+  "tuning": {},
+  "source": "rendered bridge {\"cabinet\": \"parry_pulse\", \"kind\": \"bridge\", \"port\": 18890, \"launch\": [\"xvfb-run\", \"-a\", \"-s\", \"-screen 0 1280x720x24\", \"/workspace/gamedev/tools/godot/Godot_v4.7.2-stable_linux.x86_64\", \"--rendering-driver\", \"opengl3\", \"--path\", \"/workspace/arcade-harness-work/arcade_lab_snapshot\", \"--\", \"--arcade-bridge\", \"--port\", \"{port}\"]}",
+  "size": [
+    480,
+    270
+  ],
+  "sample_step_ticks": 2,
+  "hud_regions": [
+    [
+      0,
+      0,
+      480,
+      26
+    ],
+    [
+      0,
+      226,
+      480,
+      270
+    ]
+  ],
+  "ignore_regions": [],
+  "hud_fields": {
+    "score": "the six digits after SCORE in the top bar"
+  },
+  "frames": [
+    {
+      "file": "frames/start.png",
+      "moment": "start"
+    },
+    {
+      "file": "frames/end.png",
+      "moment": "end_score"
+    },
+    {
+      "file": "frames/hud_idle.png",
+      "moment": "idle_hud"
+    },
+    {
+      "file": "frames/impact_A_3.png",
+      "moment": "peak_action"
+    }
+  ],
+  "tell_strips": [
+    {
+      "episode": 0,
+      "files": [
+        "frames/tell_e00_0.png",
+        "frames/tell_e00_1.png",
+        "frames/tell_e00_2.png",
+        "frames/tell_e00_3.png",
+        "frames/tell_e00_4.png",
+        "frames/tell_e00_5.png",
+        "frames/tell_e00_6.png"
+      ],
+      "ticks": [
+        38,
+        40,
+        42,
+        44,
+        46,
+        48,
+        50
+      ],
+      "tell_tick": 44,
+      "truth_index": 3,
+      "tell_boxes": null
+    },
+    {
+      "episode": 1,
+      "files": [
+        "frames/tell_e01_0.png",
+        "frames/tell_e01_1.png",
+        "frames/tell_e01_2.png",
+        "frames/tell_e01_3.png",
+        "frames/tell_e01_4.png",
+        "frames/tell_e01_5.png",
+        "frames/tell_e01_6.png"
+      ],
+      "ticks": [
+        124,
+        126,
+        128,
+        130,
+        132,
+        134,
+        136
+      ],
+      "tell_tick": 130,
+      "truth_index": 3,
+      "tell_boxes": null
+    }
+  ],
+  "hud": [
+    {
+      "file": "frames/hud_idle.png",
+      "scale": 1.0,
+      "truth": {
+        "score": "000366"
+      },
+      "text_box": [
+        150,
+        0,
+        330,
+        26
+      ]
+    },
+    {
+      "file": "frames/hud_phone.png",
+      "scale": 0.5,
+      "truth": {
+        "score": "000366"
+      },
+      "text_box": [
+        75,
+        0,
+        165,
+        13
+      ]
+    }
+  ],
+  "impact": {
+    "A": {
+      "files": [
+        "frames/impact_A_0.png",
+        "frames/impact_A_1.png",
+        "frames/impact_A_2.png",
+        "frames/impact_A_3.png",
+        "frames/impact_A_4.png",
+        "frames/impact_A_5.png",
+        "frames/impact_A_6.png"
+      ],
+      "impact_index": 3,
+      "hitstop_frames": 0,
+      "variant": "current view (no B toggle in arcade_lab yet)"
+    }
+  },
+  "replay_identical": true,
+  "frame_count": 24
+}

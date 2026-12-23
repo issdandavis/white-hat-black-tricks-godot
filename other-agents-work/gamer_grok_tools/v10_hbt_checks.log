@@ -1,0 +1,59 @@
+== game ...
+== campusos ...
+== drift ...
+== choicescript ...
+== godot_runs ...
+
+PASSED   game              4.2s  92 passed
+PASSED   campusos         14.4s  332 passed
+WARNING  drift             0.0s  6 overlap, 1 identical, 5 differ, 3 only_left, 25 only_right
+    Drift: campus_os/  vs  tools/campusos/  (read-only; neither tree was written)
+    overlap: 6  identical: 1  differ: 5  only in campus_os: 3  only in tools/campusos: 25
+    
+    Identical overlap:
+      = __main__.py
+    
+    Content diffs (counts are lines added to / removed from the right-hand tree):
+      ≠ __init__.py  2 → 7 lines  +7 -2  (140 B vs 319 B)
+      ≠ cli.py  53 → 82 lines  +70 -41  (2090 B vs 2877 B)
+      ≠ sandbox.py  38 → 767 lines  +763 -34  (1501 B vs 35798 B)
+      ≠ server.py  69 → 117 lines  +101 -53  (2704 B vs 4565 B)
+      ≠ vfs.py  109 → 260 lines  +254 -103  (3740 B vs 10387 B)
+    
+    Only in campus_os/:
+      < _runner.py
+      < inspector.py
+      < transit.py
+    
+    Only in tools/campusos/:
+      > .audit/diff-2026-12-03T04-04-35.patch
+      > .audit/diff-2026-12-03T04-12-41.patch
+      > .audit/outside-manifest.json
+      > .audit/report-2026-12-03T04-04-35.md
+      > .audit/report-2026-12-03T04-12-41.md
+      > README.md
+      > audit_runner.py
+      > campusos
+      > defender.py
+      > habits.py
+      > labs.py
+      > pytest.ini
+      > reputation.py
+      > scripts/audit.py
+      > session.py
+      > shell.py
+      > tests/conftest.py
+      > tests/probes.py
+      > tests/test_defender_server.py
+      > tests/test_labs_shell.py
+      > tests/test_nlms_math.py
+      > tests/test_redteam.py
+      > tests/test_reputation_habits.py
+      > tests/test_sandbox.py
+      > tests/test_vfs.py
+    
+    Trees have drifted. This check does not merge or copy either side.
+    Note: the sibling package defender/ (next to campus_os/) is not part of this compare; tools/campusos/defender.py is listed under 'only in tools/campusos' if present.
+PASSED   choicescript     31.7s  30 passed
+PASSED   godot_runs        0.8s  48 passed
+ALL GREEN (with warnings)

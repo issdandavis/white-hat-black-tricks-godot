@@ -1,0 +1,197 @@
+ M art-work/LICENSES.md
+ M audio-work/LICENSES.md
+ M audio-work/third_party/freesound_cc0/_seen.json
+ M audio-work/third_party/freesound_cc0/fs_sources.json
+ M studio/handoff/gamer-grok/skin_mesh_movement_fix/files/assets/characters/gus/gus.glb
+ M studio/handoff/gamer-grok/skin_mesh_movement_fix/files/assets/characters/jules/jules.glb
+ M studio/handoff/gamer-grok/skin_mesh_movement_fix/files/assets/characters/mara/mara.glb
+ M studio/handoff/gamer-grok/skin_mesh_movement_fix/files/assets/characters/theo/theo.glb
+ M studio/handoff/gamer-grok/skin_mesh_movement_fix/files/scripts/hero_skin.gd
+ M studio/handoff/gamer-grok/skin_mesh_movement_fix/files/shaders/hero_cloth.gdshader
+ M studio/handoff/gamer-grok/skin_mesh_movement_fix/files/shaders/hero_skin.gdshaderinc
+ M studio/handoff/gamer-grok/skin_mesh_movement_fix/files/tools/skinfix/shot.gd
+ M studio/handoff/gamer-grok/skin_mesh_movement_fix/note.md
+ D tests/controls_regression/out/compiled_script.json
+ D tests/controls_regression/out/report.json
+ D tests/controls_regression/out/report.md
+ D tests/controls_regression/out/trace_run1.json
+ D tests/controls_regression/out/trace_run2.json
+?? builds/
+?? docs/research/AI_VILLAGE_NPC_LOGIC_DEC16.md
+?? docs/research/PROTAGONIST_SYSTEM_NEMESIS_DESIGN_DEC16.md
+?? docs/research/SKATEPARK_PLAYTEST_BENCHMARK_DEC17.md
+?? docs/research/YOUTUBE_REF_EUMGRBDTOLC_DEC17.md
+?? docs/research/YOUTUBE_REF_QJ5RZUUHEKO_DEC17.md
+?? godot_slice/assets/skatepark/curved_log_ramp.glb.import
+?? godot_slice/assets/skatepark/curved_log_ramp_log_bark_albedo.png
+?? godot_slice/assets/skatepark/curved_log_ramp_log_bark_albedo.png.import
+?? godot_slice/assets/skatepark/curved_log_ramp_log_bark_normal.png
+?? godot_slice/assets/skatepark/curved_log_ramp_log_bark_normal.png.import
+?? godot_slice/assets/skatepark/curved_log_ramp_log_bark_roughness.png
+?? godot_slice/assets/skatepark/curved_log_ramp_log_bark_roughness.png.import
+?? godot_slice/assets/skatepark/curved_log_ramp_log_endgrain_albedo.png
+?? godot_slice/assets/skatepark/curved_log_ramp_log_endgrain_albedo.png.import
+?? godot_slice/assets/skatepark/curved_log_wall.glb.import
+?? godot_slice/assets/skatepark/curved_log_wall_log_bark_albedo.png
+?? godot_slice/assets/skatepark/curved_log_wall_log_bark_albedo.png.import
+?? godot_slice/assets/skatepark/curved_log_wall_log_bark_normal.png
+?? godot_slice/assets/skatepark/curved_log_wall_log_bark_normal.png.import
+?? godot_slice/assets/skatepark/curved_log_wall_log_bark_roughness.png
+?? godot_slice/assets/skatepark/curved_log_wall_log_bark_roughness.png.import
+?? godot_slice/assets/skatepark/curved_log_wall_log_endgrain_albedo.png
+?? godot_slice/assets/skatepark/curved_log_wall_log_endgrain_albedo.png.import
+?? godot_slice/assets/skatepark/foliage/blossom_alder_foliage_bark_albedo.png
+?? godot_slice/assets/skatepark/foliage/blossom_alder_foliage_bark_albedo.png.import
+?? godot_slice/assets/skatepark/foliage/blossom_alder_foliage_bark_normal.png
+?? godot_slice/assets/skatepark/foliage/blossom_alder_foliage_bark_normal.png.import
+?? godot_slice/assets/skatepark/foliage/douglas_fir_foliage_bark_albedo.png
+?? godot_slice/assets/skatepark/foliage/douglas_fir_foliage_bark_albedo.png.import
+?? godot_slice/assets/skatepark/foliage/douglas_fir_foliage_bark_normal.png
+?? godot_slice/assets/skatepark/foliage/douglas_fir_foliage_bark_normal.png.import
+?? godot_slice/assets/skatepark/harbor_skateboard.glb.import
+?? godot_slice/assets/skatepark/harbor_skateboard_deck_graphic.png
+?? godot_slice/assets/skatepark/harbor_skateboard_deck_graphic.png.import
+?? godot_slice/assets/skatepark/harbor_skateboard_grip_albedo.png
+?? godot_slice/assets/skatepark/harbor_skateboard_grip_albedo.png.import
+?? godot_slice/assets/skatepark/harbor_skateboard_grip_normal.png
+?? godot_slice/assets/skatepark/harbor_skateboard_grip_normal.png.import
+?? godot_slice/assets/skatepark/harbor_skater_hero_beanie_albedo.png
+?? godot_slice/assets/skatepark/harbor_skater_hero_beanie_albedo.png.import
+?? godot_slice/assets/skatepark/harbor_skater_hero_beanie_normal.png
+?? godot_slice/assets/skatepark/harbor_skater_hero_beanie_normal.png.import
+?? godot_slice/assets/skatepark/harbor_skater_hero_beanie_stripe_amber_albedo.png
+?? godot_slice/assets/skatepark/harbor_skater_hero_beanie_stripe_amber_albedo.png.import
+?? godot_slice/assets/skatepark/harbor_skater_hero_hoodie_albedo.png
+?? godot_slice/assets/skatepark/harbor_skater_hero_hoodie_albedo.png.import
+?? godot_slice/assets/skatepark/harbor_skater_hero_hoodie_hood_ochre_albedo.png
+?? godot_slice/assets/skatepark/harbor_skater_hero_hoodie_hood_ochre_albedo.png.import
+?? godot_slice/assets/skatepark/harbor_skater_hero_hoodie_normal.png
+?? godot_slice/assets/skatepark/harbor_skater_hero_hoodie_normal.png.import
+?? godot_slice/assets/skatepark/harbor_skater_hero_jacket_albedo.png
+?? godot_slice/assets/skatepark/harbor_skater_hero_jacket_albedo.png.import
+?? godot_slice/assets/skatepark/harbor_skater_hero_jacket_normal.png
+?? godot_slice/assets/skatepark/harbor_skater_hero_jacket_normal.png.import
+?? godot_slice/assets/skatepark/harbor_skater_hero_pants_albedo.png
+?? godot_slice/assets/skatepark/harbor_skater_hero_pants_albedo.png.import
+?? godot_slice/assets/skatepark/harbor_skater_hero_pants_normal.png
+?? godot_slice/assets/skatepark/harbor_skater_hero_pants_normal.png.import
+?? godot_slice/assets/skatepark/husky_skate/harbor_board_soft.glb.import
+?? godot_slice/assets/skatepark/husky_skate/harbor_board_soft_deck_graphic_soft.png
+?? godot_slice/assets/skatepark/husky_skate/harbor_board_soft_deck_graphic_soft.png.import
+?? godot_slice/assets/skatepark/husky_skate/harbor_board_soft_grip_albedo.png
+?? godot_slice/assets/skatepark/husky_skate/harbor_board_soft_grip_albedo.png.import
+?? godot_slice/assets/skatepark/husky_skate/harbor_board_soft_grip_normal.png
+?? godot_slice/assets/skatepark/husky_skate/harbor_board_soft_grip_normal.png.import
+?? godot_slice/assets/skatepark/husky_skate/harbor_board_soft_ply_albedo.png
+?? godot_slice/assets/skatepark/husky_skate/harbor_board_soft_ply_albedo.png.import
+?? godot_slice/assets/skatepark/husky_skate/harbor_board_stiff.glb.import
+?? godot_slice/assets/skatepark/husky_skate/harbor_board_stiff_deck_graphic_stiff.png
+?? godot_slice/assets/skatepark/husky_skate/harbor_board_stiff_deck_graphic_stiff.png.import
+?? godot_slice/assets/skatepark/husky_skate/harbor_board_stiff_grip_albedo.png
+?? godot_slice/assets/skatepark/husky_skate/harbor_board_stiff_grip_albedo.png.import
+?? godot_slice/assets/skatepark/husky_skate/harbor_board_stiff_grip_normal.png
+?? godot_slice/assets/skatepark/husky_skate/harbor_board_stiff_grip_normal.png.import
+?? godot_slice/assets/skatepark/husky_skate/harbor_board_stiff_ply_albedo.png
+?? godot_slice/assets/skatepark/husky_skate/harbor_board_stiff_ply_albedo.png.import
+?? godot_slice/assets/skatepark/husky_skate/ui_board_soft_icon.png.import
+?? godot_slice/assets/skatepark/husky_skate/ui_board_stiff_icon.png.import
+?? godot_slice/assets/skatepark/props/bike_rack_coastal_concrete_albedo.png
+?? godot_slice/assets/skatepark/props/bike_rack_coastal_concrete_albedo.png.import
+?? godot_slice/assets/skatepark/props/cedar_trash_bin_cedar_albedo.png
+?? godot_slice/assets/skatepark/props/cedar_trash_bin_cedar_albedo.png.import
+?? godot_slice/assets/skatepark/props/cedar_trash_bin_cedar_normal.png
+?? godot_slice/assets/skatepark/props/cedar_trash_bin_cedar_normal.png.import
+?? godot_slice/assets/skatepark/props/harbor_skate_shack_cedar_albedo.png
+?? godot_slice/assets/skatepark/props/harbor_skate_shack_cedar_albedo.png.import
+?? godot_slice/assets/skatepark/props/harbor_skate_shack_cedar_normal.png
+?? godot_slice/assets/skatepark/props/harbor_skate_shack_cedar_normal.png.import
+?? godot_slice/assets/skatepark/props/harbor_skate_shack_cedar_roughness.png
+?? godot_slice/assets/skatepark/props/harbor_skate_shack_cedar_roughness.png.import
+?? godot_slice/assets/skatepark/props/harbor_skate_shack_chalkboard_menu_albedo.png
+?? godot_slice/assets/skatepark/props/harbor_skate_shack_chalkboard_menu_albedo.png.import
+?? godot_slice/assets/skatepark/props/harbor_skate_shack_concrete_albedo.png
+?? godot_slice/assets/skatepark/props/harbor_skate_shack_concrete_albedo.png.import
+?? godot_slice/assets/skatepark/props/harbor_skate_shack_concrete_normal.png
+?? godot_slice/assets/skatepark/props/harbor_skate_shack_concrete_normal.png.import
+?? godot_slice/assets/skatepark/props/harbor_skate_shack_shack_shingles_albedo.png
+?? godot_slice/assets/skatepark/props/harbor_skate_shack_shack_shingles_albedo.png.import
+?? godot_slice/assets/skatepark/props/harbor_skate_shack_shack_shingles_normal.png
+?? godot_slice/assets/skatepark/props/harbor_skate_shack_shack_shingles_normal.png.import
+?? godot_slice/assets/skatepark/props/harbor_skate_shack_shack_shingles_roughness.png
+?? godot_slice/assets/skatepark/props/harbor_skate_shack_shack_shingles_roughness.png.import
+?? godot_slice/renders/gadgets/
+?? godot_slice/renders/skatepark/day_01_morning.png.import
+?? godot_slice/renders/skatepark/day_02_golden_hour.png.import
+?? godot_slice/renders/skatepark/day_03_dusk_lights.png.import
+?? godot_slice/renders/skatepark/husky_carve_proof.png.import
+?? godot_slice/renders/skatepark/husky_trucks_closeup.png.import
+?? godot_slice/scripts/skatepark/articulated_board_rig.gd.uid
+?? godot_slice/scripts/skatepark/carve_lean_pose.gd.uid
+?? godot_slice/scripts/skatepark/husky_skate_physics.gd.uid
+?? godot_slice/scripts/skatepark/husky_skate_rig.gd.uid
+?? godot_slice/scripts/skatepark/moldable_trick_anim.gd.uid
+?? godot_slice/scripts/skatepark/replay_timeline.gd.uid
+?? godot_slice/scripts/skatepark/skatepark_audio.gd.uid
+?? godot_slice/scripts/skatepark/skatepark_blend_bridge.gd.uid
+?? godot_slice/scripts/skatepark/skatepark_coastal_env.gd.uid
+?? godot_slice/scripts/skatepark/skatepark_npc_cast.gd.uid
+?? godot_slice/scripts/skatepark/skatepark_npc_director.gd.uid
+?? godot_slice/scripts/skatepark/skatepark_time_controller.gd.uid
+?? godot_slice/scripts/skatepark/terrain_foot_ik.gd.uid
+?? godot_slice/shaders/coastal_water.gdshader.uid
+?? godot_slice/tools/husky_carve_proof.gd.uid
+?? godot_slice/tools/husky_skate_check.gd.uid
+?? godot_slice/tools/moldable_tricks_check.gd.uid
+?? godot_slice/tools/skatepark_day_stills.gd.uid
+?? godot_slice/tools/skatepark_playtest.gd.uid
+?? studio/handoff/codet/mocap_art_packs/
+?? studio/handoff/gamer-grok/cinematic_intro/
+?? studio/handoff/gamer-grok/day_at_the_skatepark_env/
+?? studio/handoff/gamer-grok/dorm_workbench_upgrade/
+?? studio/handoff/gamer-grok/embodied_body/
+?? studio/handoff/gamer-grok/graphics_prep/
+?? studio/handoff/gamer-grok/harbor_end_crowd_system/
+?? studio/handoff/gamer-grok/harbor_end_seasons_kit/
+?? studio/handoff/gamer-grok/harbor_end_street_mood/
+?? studio/handoff/gamer-grok/husky_skate_meshes/
+?? studio/handoff/gamer-grok/ingame_ide/
+?? studio/handoff/gamer-grok/ml_path_locomotion_skate/
+?? studio/handoff/gamer-grok/motion_packs/
+?? studio/handoff/gamer-grok/skate_shop/
+?? studio/handoff/gamer-grok/skatepark_audio/
+?? studio/handoff/gamer-grok/skatepark_ml/
+?? studio/handoff/gamer-grok/skatepark_npcs/
+?? studio/handoff/gamer-grok/skin_mesh_movement_fix/data/glb_compare_p3.txt
+?? studio/handoff/gamer-grok/skin_mesh_movement_fix/data/p3_mesh_reports/
+?? studio/handoff/gamer-grok/skin_mesh_movement_fix/files/assets/characters/gus/gus_face_detail.png
+?? studio/handoff/gamer-grok/skin_mesh_movement_fix/files/assets/characters/gus/gus_face_paint.png
+?? studio/handoff/gamer-grok/skin_mesh_movement_fix/files/assets/characters/jules/jules_face_detail.png
+?? studio/handoff/gamer-grok/skin_mesh_movement_fix/files/assets/characters/jules/jules_face_paint.png
+?? studio/handoff/gamer-grok/skin_mesh_movement_fix/files/assets/characters/mara/mara_face_detail.png
+?? studio/handoff/gamer-grok/skin_mesh_movement_fix/files/assets/characters/mara/mara_face_paint.png
+?? studio/handoff/gamer-grok/skin_mesh_movement_fix/files/assets/characters/theo/theo_face_detail.png
+?? studio/handoff/gamer-grok/skin_mesh_movement_fix/files/assets/characters/theo/theo_face_paint.png
+?? studio/handoff/gamer-grok/skin_mesh_movement_fix/files/shaders/hero_eye.gdshader
+?? studio/handoff/gamer-grok/skin_mesh_movement_fix/files/shaders/hero_hair.gdshader
+?? studio/handoff/gamer-grok/skin_mesh_movement_fix/files/shaders/hero_hair.gdshaderinc
+?? studio/handoff/gamer-grok/skin_mesh_movement_fix/files/shaders/hero_hair_shell.gdshader
+?? studio/handoff/gamer-grok/skin_mesh_movement_fix/files/shaders/hero_strand.gdshader
+?? studio/handoff/gamer-grok/skin_mesh_movement_fix/files/tools/skinfix/lineup.gd
+?? studio/handoff/gamer-grok/skin_mesh_movement_fix/files/tools/skinfix/render_all_p3.sh
+?? studio/handoff/gamer-grok/skin_mesh_movement_fix/files/tools/skinfix/render_p3.sh
+?? studio/handoff/gamer-grok/skin_mesh_movement_fix/pass2_snapshot/
+?? studio/handoff/gamer-grok/skin_mesh_movement_fix/pass4_jules_mara/
+?? studio/handoff/gamer-grok/skin_mesh_movement_fix/pass5_jules_mara/
+?? studio/handoff/gamer-grok/skin_mesh_movement_fix/previews/p3_cast_lineup_compare.png
+?? studio/handoff/gamer-grok/skin_mesh_movement_fix/previews/p3_cast_lineup_golden.png
+?? studio/handoff/gamer-grok/skin_mesh_movement_fix/previews/p3_compare_collars.png
+?? studio/handoff/gamer-grok/skin_mesh_movement_fix/previews/p3_compare_eyes_brows.png
+?? studio/handoff/gamer-grok/skin_mesh_movement_fix/previews/p3_compare_faces_golden_night.png
+?? studio/handoff/gamer-grok/skin_mesh_movement_fix/previews/p3_compare_hair.png
+?? studio/handoff/gamer-grok/skin_mesh_movement_fix/previews/p3_gameplay_distance_faces.png
+?? studio/handoff/gamer-grok/vehicles/
+?? studio/handoff/gamer-grok/witnessed_npcs/
+?? team-work/codet/shared-tools/shot_diff/examples/art_after/
+?? team-work/codet/shared-tools/shot_diff/examples/art_before/
+?? tools/embodied_body_godot/
+?? tools/ingame_ide_godot/

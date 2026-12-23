@@ -1,0 +1,8 @@
+START 15:29:14 load 29.42
+RESULT NOT_DONE steps=400 log=/workspace/college-hacker-game/godot_slice/logs/agent_runs/day1_seed1.jsonl
+PLAY_EXIT 1 15:31:33 load 34.23
+copy port=18780 steps=400 sim=531.4s wall=129.4s speed=4.11 game-s/wall-s end=(3, '00:14', 'home')
+copy port=18781 steps=400 sim=531.4s wall=117.9s speed=4.51 game-s/wall-s end=(3, '00:14', 'home')
+REPLAY_IDENTICAL
+REPLAY_EXIT 0 15:34:02 load 30.49
+MILESTONE_DONE

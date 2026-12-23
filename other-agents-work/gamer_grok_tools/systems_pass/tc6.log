@@ -1,0 +1,91 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+INFILL {"alley":11,"back":49,"bikes":50,"cars":22,"corner":3,"mural":11,"parking":7,"shops":43} rejected: {"bounds":738,"placed":227,"rules":1466,"slope":206,"solid":2907}
+DENSITY pole 55
+DENSITY meter 74
+DENSITY bollard 228
+DENSITY stop 17
+DENSITY wire 48
+CAMERA_COLLIDERS 3
+TRAFFIC density=off cars=0 (headless: off unless --traffic) net={ "nodes": 21, "lanes": 53, "moves": 98, "kinds": { "none": 5, "stop": 12, "signal": 2, "dead": 2 }, "lane_m": 4246 }
+TRAFFIC_OK   main has a Traffic node
+TRAFFIC_OK   test script run: traffic off by default (headless: off unless --traffic)
+TRAFFIC_OK   bridge state read
+TRAFFIC_NOTE net { "nodes": 21, "lanes": 53, "moves": 98, "kinds": { "none": 5, "stop": 12, "signal": 2, "dead": 2 }, "lane_m": 4246 }
+TRAFFIC_OK   lane graph built: 53 lanes, 98 moves, 21 nodes
+TRAFFIC_OK   2 signalised crossings + 12 all-way stops
+TRAFFIC_OK   lanes + turns follow the ground smoothly (worst step 0.26 m at Upper St (139.5, -111.75))
+TRAFFIC_OK   no building / prop collider in any lane or turn (3646 samples, 0 hits)
+TRAFFIC_OK   medium spawns 16 cars (got 16)
+TRAFFIC_NOTE types { "shuttle": 1, "van": 3, "hatchback": 7, "sedan": 5 }
+TRAFFIC_OK   all four types on the road (sedan, hatchback, van, 1 shuttle)
+TRAFFIC_NOTE 30 s: stats { "honks": 0, "line_stops": 20, "red_stops": 1, "shuttle_dwells": 1, "follow_brake_ticks": 339, "player_stops": 0, "grants": 34, "respawns": 0, "refused_over_cap": 0, "curb_yields": 0, "ped_yields": 0, "bus_brake_ticks": 2358, "bus_red_stops": 0, "bus_stop_signs": 5, "bus_holds": { "car": 238, "cafe_row": 380, "stop": 1699, "bus": 41 }, "bus_snaps": 4, "bus_spawn_waits": 94 } min car gap 1.73 m
+TRAFFIC_OK   cars drive their lanes: 16/16 travelled > 30 m in 30 s
+TRAFFIC_OK   cars stay on the road surface (0 off-road samples)
+TRAFFIC_OK   right-hand lanes respected (0 wrong-side samples)
+TRAFFIC_OK   no two cars ever overlap (min gap 1.73 m)
+TRAFFIC_OK   crossings never run conflicting moves together
+TRAFFIC_OK   cars stop at stop signs (20)
+TRAFFIC_OK   cars stop at red lights (1)
+TRAFFIC_OK   cars brake behind the car ahead (339 ticks)
+TRAFFIC_HASH e1868420b172fb3003df91962041d863
+TRAFFIC_OK   traffic on: Harbor Transit buses drive physically (7 on the road)
+TRAFFIC_NOTE bus 700 held for Jules: closest 4.23 m, stopped true (why player), lag 104.7 m
+TRAFFIC_OK   a Harbor Transit bus brakes and stops for Jules in its lane (closest 4.23 m)
+TRAFFIC_NOTE bus 700 after Jules stepped aside: resumed true, lag 104.7 -> 0.0 m
+TRAFFIC_OK   the bus drives on once Jules steps onto the sidewalk
+TRAFFIC_OK   and catches up with its timetable (lag 104.7 -> 0.0 m)
+TRAFFIC_NOTE shuttle: dwells 1, kerb offset at the stop 0.95 m (wanted 0.95), merged back true, curb yields 0
+TRAFFIC_OK   Harbor State shuttle pauses at its stop (1 dwell)
+TRAFFIC_OK   the shuttle pulls in to the kerb at the stop (0.95 of 0.95 m)
+TRAFFIC_OK   and merges back into its lane afterwards
+TRAFFIC_OK   the kerb pull-in stays on the road surface
+TRAFFIC_OK   kerb merge yields to a moving car behind the shuttle, then pulls out (held true, clear after true)
+TRAFFIC_NOTE pedestrian in the lane: car Car04_hatchback closest 4.11 m, stopped true (hit ped)
+TRAFFIC_OK   cars stop for a pedestrian in the road (closest 4.11 m)
+TRAFFIC_NOTE crosswalk 28 (stop) yield: held true, went after true, ped_yields +1
+TRAFFIC_OK   a car waits at its line while a pedestrian is on the crosswalk its turn crosses
+TRAFFIC_OK   and goes once the crosswalk is clear
+TRAFFIC_NOTE standing: car @AnimatableBody3D@18061 gap 4.12 m, speed 0.00, honks +2, Jules moved 0.00 m, obs { "enabled": true, "density": "low", "count": 8, "cap": 32, "nearest_m": 6.57, "stopped_for_player": true, "honks": 2, "buses_physical": 7, "peds_on_crosswalks": 0 }
+TRAFFIC_OK   car stops for Jules standing in its lane (closest 4.12 m, never touches)
+TRAFFIC_OK   it honks at him
+TRAFFIC_OK   obs.stopped_for_player while it waits
+TRAFFIC_OK   Jules isn't pushed (0.00 m)
+TRAFFIC_OK   Jules steps onto the sidewalk -> the car drives on
+TRAFFIC_NOTE skating: board ride, car gap 4.39 m, car speed 1.30, honks +2
+TRAFFIC_OK   Jules rides his board down the lane
+TRAFFIC_OK   car follows Jules on his board without touching him (closest 4.39 m)
+TRAFFIC_OK   and honks at him
+TRAFFIC_NOTE slam: bail why='Slammed into a car'
+TRAFFIC_OK   skating into a car at speed bails: 'Slammed into a car'
+TRAFFIC_OK   obs.traffic: { "enabled": true, "density": "low", "count": 8, "cap": 32, "nearest_m": 25.53, "stopped_for_player": false, "honks": 4, "buses_physical": 7, "peds_on_crosswalks": 2 }
+TRAFFIC_OK   bridge action traffic_set {density: low} -> 8 cars
+TRAFFIC_OK   traffic_set rejects an unknown density
+TRAFFIC_NOTE soak: stats { "honks": 4, "line_stops": 227, "red_stops": 12, "shuttle_dwells": 4, "follow_brake_ticks": 1795, "player_stops": 1, "grants": 348, "respawns": 0, "refused_over_cap": 0, "curb_yields": 0, "ped_yields": 2, "bus_brake_ticks": 14487, "bus_red_stops": 4, "bus_stop_signs": 49, "bus_holds": { "car": 1952, "cafe_row": 2142, "stop": 9495, "bus": 96, "player": 89, "ped": 101, "signal": 612 }, "bus_snaps": 30, "bus_spawn_waits": 148 }, car-car overlaps 0, car-bus overlaps 0 (min gap 0.55), longest wait 18.4 s
+TRAFFIC_OK   2 min at high density: no car overlaps
+TRAFFIC_OK   cars never overlap a Harbor Transit bus (closest 0.55 m)
+TRAFFIC_OK   no car stuck (longest wait 18.4 s, 0 watchdog respawns)
+TRAFFIC_NOTE buses in the soak: brake ticks 4126, holds { "car": 1952, "cafe_row": 2142, "stop": 9495, "bus": 96, "player": 89, "ped": 101, "signal": 612 }, red stops 4, stop signs 18, snaps 30, right-side samples 1695 (wrong 0)
+TRAFFIC_OK   Harbor Transit buses brake behind cars (258 ticks)
+TRAFFIC_OK   buses stop at red lights (4)
+TRAFFIC_OK   buses stop at stop signs (18)
+TRAFFIC_OK   buses keep to the right-hand lane (1695 samples)
+TRAFFIC_OK   Ferry Way carries traffic (3 cars drove it)
+TRAFFIC_OK   high spawns 26 cars
+TRAFFIC_OK   hard cap 32 respected (32 cars, 6 refused)
+TRAFFIC_OK   off clears every car
+TRAFFIC_NOTE offline seed 4242 stats { "honks": 0, "line_stops": 26, "red_stops": 0, "shuttle_dwells": 1, "follow_brake_ticks": 702, "player_stops": 0, "grants": 46, "respawns": 0, "refused_over_cap": 0, "curb_yields": 0, "ped_yields": 0, "bus_brake_ticks": 0, "bus_red_stops": 0, "bus_stop_signs": 0, "bus_holds": {  }, "bus_snaps": 0, "bus_spawn_waits": 0 }
+TRAFFIC_NOTE offline seed 4242 stats { "honks": 0, "line_stops": 26, "red_stops": 0, "shuttle_dwells": 1, "follow_brake_ticks": 702, "player_stops": 0, "grants": 46, "respawns": 0, "refused_over_cap": 0, "curb_yields": 0, "ped_yields": 0, "bus_brake_ticks": 0, "bus_red_stops": 0, "bus_stop_signs": 0, "bus_holds": {  }, "bus_snaps": 0, "bus_spawn_waits": 0 }
+TRAFFIC_NOTE offline seed 77 stats { "honks": 0, "line_stops": 29, "red_stops": 1, "shuttle_dwells": 1, "follow_brake_ticks": 25, "player_stops": 0, "grants": 46, "respawns": 0, "refused_over_cap": 0, "curb_yields": 0, "ped_yields": 0, "bus_brake_ticks": 0, "bus_red_stops": 0, "bus_stop_signs": 0, "bus_holds": {  }, "bus_snaps": 0, "bus_spawn_waits": 0 }
+TRAFFIC_NOTE offline hashes d382bfd13be7008a0f5a59710bcfcea5 d382bfd13be7008a0f5a59710bcfcea5 3e60a48fcf08eee064e7d8603e23c5da
+TRAFFIC_OK   same seed -> identical traffic after 40 s (offline sim)
+TRAFFIC_OK   different seed -> different traffic
+TRAFFIC_CHECK PASS 54/54
+WARNING: 1162 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 5 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools12BucketMediumE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: 1147 RID allocations of type 'N13RendererDummy15MaterialStorage13DummyMaterialE' were leaked at exit.
+ERROR: 5 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

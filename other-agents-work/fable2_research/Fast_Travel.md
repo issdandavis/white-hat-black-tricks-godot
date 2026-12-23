@@ -1,0 +1,1 @@
+ERR ToolError: Error fetching URL https://fable.fandom.com/wiki/Fast_Travel: Error fetching URL, status code: 404 Not Found

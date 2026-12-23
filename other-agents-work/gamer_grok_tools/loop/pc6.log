@@ -1,0 +1,48 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+INFILL {"alley":11,"back":52,"bikes":50,"cars":22,"corner":3,"mural":11,"parking":7,"shops":43} rejected: {"bounds":738,"placed":234,"rules":1474,"slope":198,"solid":2891}
+DENSITY pole 55
+DENSITY meter 74
+DENSITY bollard 228
+DENSITY stop 17
+DENSITY wire 48
+CAMERA_COLLIDERS 3
+TRAFFIC density=off cars=0 (headless: off unless --traffic) net={ "nodes": 21, "lanes": 53, "moves": 98, "kinds": { "none": 5, "stop": 12, "signal": 2, "dead": 2 }, "lane_m": 4246 }
+PEDS_NOTE ped net { "nodes": 213, "sidewalk_edges": 197, "sidewalk_m": 4949, "crosswalks": 58, "midblock": 4 }
+PEDS_OK   sidewalk graph built (213 nodes, 58 crosswalks)
+PEDS_OK   town walkers route through the street graph
+PEDS_OK   signal crosswalk 8: refused off the walk phase, open on it
+PEDS_NOTE walking samples 7453 (crowd 0), off-road 0 (0.00 %) crowd off 0 (0.00 %); hot spots {  }
+PEDS_NOTE ped stats { "cross_ok": 12, "cross_wait_signal": 2223, "cross_wait_car": 813, "cross_wait_bus": 45 }, car ped_yields 0
+PEDS_OK   walkers actually walked (7453 samples)
+PEDS_OK   sidewalk adherence: 0.00 % of walking time in the road outside crosswalks (< 1 %)
+PEDS_OK   campus crowd adherence: 0.00 %
+PEDS_OK   Cafe Row block: 1022 walking samples, 0 in the road
+PEDS_OK   nobody starts a signal crossing off the walk phase (3 signal starts)
+PEDS_OK   walkers wait for the walk signal (2223 waiting ticks)
+PEDS_OK   walkers do cross (12 crossings)
+PEDS_OK   no ped-car / ped-bus contact (0)
+PEDS_OK   walking townsfolk keep apart (closest 1.11 m)
+PEDS_NOTE mean owed 5.93 m at the end (5.83 m half-way), ~7.4 game min behind on average; total waited 52.5 s over 10 walkers
+PEDS_OK   schedule drift stays bounded: waits are paid back by hurrying (owed 5.83 m -> 5.93 m)
+PEDS_NOTE jt f0 w (50.0, 0.0, -17.71999) side 0.00 path0 (50.0, 0.0, -49.3) cw [-1, -1] player (50.0, 0.070312, -21.66665) ppl 15
+PEDS_NOTE jt f60 w (51.00333, 0.0, -20.97441) side 1.00 path0 (50.0, 0.0, -49.3) cw [-1, -1] player (50.0, 0.070312, -21.66665) ppl 15
+PEDS_NOTE jt f120 w (50.43, 0.0, -24.17441) side 0.43 path0 (50.0, 0.0, -49.3) cw [-1, -1] player (50.0, 0.070312, -21.66665) ppl 15
+PEDS_NOTE jt f180 w (50.0, 0.0, -27.3744) side 0.00 path0 (50.0, 0.0, -49.3) cw [-1, -1] player (50.0, 0.070312, -21.66665) ppl 15
+PEDS_NOTE jt f240 w (50.0, 0.0, -30.5744) side 0.00 path0 (50.0, 0.0, -49.3) cw [-1, -1] player (50.0, 0.070312, -21.66665) ppl 15
+PEDS_NOTE jt f300 w (50.0, 0.0, -33.7744) side 0.00 path0 (50.0, 0.0, -49.3) cw [-1, -1] player (50.0, 0.070312, -21.66665) ppl 15
+PEDS_NOTE jt f360 w (50.0, 0.0, -36.9744) side 0.00 path0 (50.0, 0.0, -49.3) cw [-1, -1] player (50.0, 0.070312, -21.66665) ppl 15
+PEDS_NOTE jt f420 w (50.0, 0.0, -40.17439) side 0.00 path0 (50.0, 0.0, -49.3) cw [-1, -1] player (50.0, 0.070312, -21.66665) ppl 15
+PEDS_NOTE Jules test: Kip* (skater) passed Jules at 1.00 m, moved 25.7 m in 8 s
+PEDS_OK   a walker steps around Jules on the sidewalk (closest 1.00 m)
+PEDS_OK   and keeps going (25.7 m in 8 s)
+PEDS_HASH 4e3e06fefcd219e1d926162b3262a006
+PEDS_CHECK PASS 15/15
+WARNING: 1172 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 9 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools12BucketMediumE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: 1149 RID allocations of type 'N13RendererDummy15MaterialStorage13DummyMaterialE' were leaked at exit.
+ERROR: 5 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

@@ -1,0 +1,65 @@
+{
+  "status": "candidate (blocked on P4 human check)",
+  "entries": [
+    {
+      "key": "parry_window_s",
+      "value": 0.22,
+      "default": 0.22,
+      "cabinet_id": "parry_pulse",
+      "run_id": "parry_pulse-vslice-dec9",
+      "seed_set": {
+        "seed": 7,
+        "episodes": 500,
+        "rule": "derive_seed(seed, 'episode', i) for i < episodes"
+      },
+      "bot": "HUMAN-ISH",
+      "confidence": "high",
+      "why": "HUMAN-ISH 75% at the default is inside the band; keep today's value"
+    },
+    {
+      "key": "input_buffer_s",
+      "value": 0.15,
+      "default": 0.15,
+      "cabinet_id": "parry_pulse",
+      "run_id": "parry_pulse-vslice-dec9",
+      "seed_set": {
+        "seed": 7,
+        "episodes": 500,
+        "rule": "derive_seed(seed, 'episode', i) for i < episodes"
+      },
+      "bot": "HUMAN-ISH",
+      "confidence": "high",
+      "why": "HUMAN-ISH 75% at the default is inside the band; keep today's value"
+    },
+    {
+      "key": "dodge_cooldown_s",
+      "value": 0.6,
+      "default": 0.6,
+      "cabinet_id": "parry_pulse",
+      "run_id": "parry_pulse-vslice-dec9",
+      "seed_set": {
+        "seed": 7,
+        "episodes": 500,
+        "rule": "derive_seed(seed, 'episode', i) for i < episodes"
+      },
+      "bot": "HUMAN-ISH",
+      "confidence": "high",
+      "why": "HUMAN-ISH 75% at the default is inside the band; keep today's value"
+    },
+    {
+      "key": "hold_heavy_s",
+      "value": 0.4,
+      "default": 0.4,
+      "cabinet_id": "parry_pulse",
+      "run_id": "parry_pulse-vslice-dec9",
+      "seed_set": {
+        "seed": 7,
+        "episodes": 500,
+        "rule": "derive_seed(seed, 'episode', i) for i < episodes"
+      },
+      "bot": "HUMAN-ISH",
+      "confidence": "high",
+      "why": "HUMAN-ISH 75% at the default is inside the band; keep today's value"
+    }
+  ]
+}

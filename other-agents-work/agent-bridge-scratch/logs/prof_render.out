@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/workspace/college-hacker-game/godot_slice/tools/agent_client/views_and_profile.py", line 64, in <module>
+    main()
+    ~~~~^^
+  File "/workspace/college-hacker-game/godot_slice/tools/agent_client/views_and_profile.py", line 37, in main
+    b.call("reset", seed=1, start="day1")
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/college-hacker-game/godot_slice/tools/agent_client/bridge_client.py", line 66, in call
+    raise BridgeError("bridge closed the connection")
+bridge_client.BridgeError: bridge closed the connection

@@ -1,0 +1,3044 @@
+{
+  "config": {
+    "giant_file_mb": 4.0,
+    "giant_model_mb": 16.0,
+    "junk_globs": [
+      "*.tmp",
+      "*.temp",
+      "*~",
+      "*.orig",
+      "*.rej",
+      "*.swp",
+      "core",
+      "core.[0-9]*",
+      "nohup.out",
+      "*.pyc",
+      "Thumbs.db",
+      ".DS_Store"
+    ],
+    "license_ignore_globs": [
+      "addons/**",
+      "icon.svg",
+      "renders/**",
+      "logs/**",
+      "docs/**"
+    ],
+    "license_logs": [
+      "../../college-hacker-game/art-work/LICENSES.md"
+    ],
+    "max_texture_dim": 2048,
+    "max_texture_dim_2d": 4096,
+    "nongame_globs": [
+      "renders/**",
+      "logs/**",
+      "docs/**",
+      "addons/**",
+      "tests/**"
+    ],
+    "two_d_globs": [
+      "assets/ui/**",
+      "assets/cutscenes/**",
+      "icon.svg"
+    ],
+    "ui_globs": [
+      "assets/ui/**",
+      "icon.svg"
+    ],
+    "unused_ignore_globs": []
+  },
+  "findings": [
+    {
+      "check": "duplicate_file",
+      "copies": [
+        "assets/characters/jules/costumes/jules_knight_tee_slate.png",
+        "assets/characters/jules/costumes/jules_zeus_tee_slate.png"
+      ],
+      "message": "2 identical copies, 0.03 MB duplicated",
+      "path": "assets/characters/jules/costumes/jules_knight_tee_slate.png",
+      "severity": "warn"
+    },
+    {
+      "check": "duplicate_file",
+      "copies": [
+        "assets/characters/jules/jules_jules_brow_strand_rgba.png",
+        "assets/characters/theo/theo_theo_brow_strand_rgba.png"
+      ],
+      "message": "2 identical copies, 0.02 MB duplicated",
+      "path": "assets/characters/jules/jules_jules_brow_strand_rgba.png",
+      "severity": "warn"
+    },
+    {
+      "check": "duplicate_file",
+      "copies": [
+        "assets/characters/jules/jules_jules_mouth_albedo.png",
+        "assets/characters/mara/mara_mara_mouth_albedo.png",
+        "assets/characters/theo/theo_theo_mouth_albedo.png"
+      ],
+      "message": "3 identical copies, 0.01 MB duplicated",
+      "path": "assets/characters/jules/jules_jules_mouth_albedo.png",
+      "severity": "warn"
+    },
+    {
+      "check": "duplicate_file",
+      "copies": [
+        "assets/harbor_end_map.png",
+        "docs/harbor_end_map.png"
+      ],
+      "message": "2 identical copies, 0.08 MB duplicated",
+      "path": "assets/harbor_end_map.png",
+      "severity": "warn"
+    },
+    {
+      "check": "duplicate_file",
+      "copies": [
+        "assets/props/cafe/cafe_menu_card_wood_light.png",
+        "assets/props/quiet/carved_bird_wood_light.png"
+      ],
+      "message": "2 identical copies, 0.39 MB duplicated",
+      "path": "assets/props/cafe/cafe_menu_card_wood_light.png",
+      "severity": "warn"
+    },
+    {
+      "check": "duplicate_file",
+      "copies": [
+        "assets/props/dorm/ram-klevv-64gb-ddr5_lbl_ram.png",
+        "assets/props/dorm/ram-klevv-64gb-ddr5_module_lbl_ram.png"
+      ],
+      "message": "2 identical copies, 0.01 MB duplicated",
+      "path": "assets/props/dorm/ram-klevv-64gb-ddr5_lbl_ram.png",
+      "severity": "warn"
+    },
+    {
+      "check": "duplicate_file",
+      "copies": [
+        "assets/props/hobby/guitar_case_acoustic_tolex_black.png",
+        "assets/props/hobby/practice_amp_tolex_black.png"
+      ],
+      "message": "2 identical copies, 0.08 MB duplicated",
+      "path": "assets/props/hobby/guitar_case_acoustic_tolex_black.png",
+      "severity": "warn"
+    },
+    {
+      "check": "duplicate_file",
+      "copies": [
+        "assets/props/quiet/notebook_name_log_closed_inspect_nb_cover_2k.png",
+        "assets/props/quiet/notebook_name_log_open_inspect_nb_cover_2k.png"
+      ],
+      "message": "2 identical copies, 2.04 MB duplicated",
+      "path": "assets/props/quiet/notebook_name_log_closed_inspect_nb_cover_2k.png",
+      "severity": "warn"
+    },
+    {
+      "check": "duplicate_file",
+      "copies": [
+        "assets/props/quiet/notebook_name_log_closed_inspect_nb_cover_normal.png",
+        "assets/props/quiet/notebook_name_log_open_inspect_nb_cover_normal.png"
+      ],
+      "message": "2 identical copies, 0.97 MB duplicated",
+      "path": "assets/props/quiet/notebook_name_log_closed_inspect_nb_cover_normal.png",
+      "severity": "warn"
+    },
+    {
+      "bytes": 35887648,
+      "check": "giant_file",
+      "message": "35.89 MB model, 31.29 MB of it embedded textures",
+      "path": "assets/characters/jules/jules.glb",
+      "severity": "warn"
+    },
+    {
+      "bytes": 11697835,
+      "check": "giant_file",
+      "message": "11.7 MB image (2048x2048 RGB)",
+      "path": "assets/characters/jules/jules_jules_face_normal.png",
+      "severity": "warn"
+    },
+    {
+      "bytes": 4751160,
+      "check": "giant_file",
+      "message": "4.75 MB image (1024x1024 RGB)",
+      "path": "assets/characters/jules/jules_jules_shoes_normal.png",
+      "severity": "warn"
+    },
+    {
+      "bytes": 39077584,
+      "check": "giant_file",
+      "message": "39.08 MB model, 34.14 MB of it embedded textures",
+      "path": "assets/characters/mara/mara.glb",
+      "severity": "warn"
+    },
+    {
+      "bytes": 5509887,
+      "check": "giant_file",
+      "message": "5.51 MB image (1024x1024 RGB)",
+      "path": "assets/characters/mara/mara_mara_apron_normal.png",
+      "severity": "warn"
+    },
+    {
+      "bytes": 11677643,
+      "check": "giant_file",
+      "message": "11.68 MB image (2048x2048 RGB)",
+      "path": "assets/characters/mara/mara_mara_face_normal.png",
+      "severity": "warn"
+    },
+    {
+      "bytes": 4760245,
+      "check": "giant_file",
+      "message": "4.76 MB image (1024x1024 RGB)",
+      "path": "assets/characters/mara/mara_mara_shoes_normal.png",
+      "severity": "warn"
+    },
+    {
+      "bytes": 43704804,
+      "check": "giant_file",
+      "message": "43.7 MB model, 32.02 MB of it embedded textures",
+      "path": "assets/characters/theo/theo.glb",
+      "severity": "warn"
+    },
+    {
+      "bytes": 11697635,
+      "check": "giant_file",
+      "message": "11.7 MB image (2048x2048 RGB)",
+      "path": "assets/characters/theo/theo_theo_face_normal.png",
+      "severity": "warn"
+    },
+    {
+      "bytes": 4747351,
+      "check": "giant_file",
+      "message": "4.75 MB image (1024x1024 RGB)",
+      "path": "assets/characters/theo/theo_theo_shoes_normal.png",
+      "severity": "warn"
+    },
+    {
+      "check": "license_unlogged",
+      "examples": [
+        "assets/dive/enemies/banner_kite.glb",
+        "assets/dive/enemies/plinth_guard.glb",
+        "assets/dive/enemies/seneschal.glb",
+        "assets/dive/enemies/wickrunner.glb"
+      ],
+      "message": "4 asset file(s) not covered by folder or file name in the license logs",
+      "path": "assets/dive/enemies/",
+      "severity": "warn"
+    },
+    {
+      "check": "license_unlogged",
+      "examples": [
+        "assets/dive/lampwell/lw_banner.glb",
+        "assets/dive/lampwell/lw_beam_8m.glb",
+        "assets/dive/lampwell/lw_channel_4m.glb",
+        "assets/dive/lampwell/lw_column_8_5m.glb",
+        "assets/dive/lampwell/lw_court_edge_4m.glb"
+      ],
+      "message": "10 asset file(s) not covered by folder or file name in the license logs",
+      "path": "assets/dive/lampwell/",
+      "severity": "warn"
+    },
+    {
+      "check": "license_unlogged",
+      "examples": [
+        "assets/dive/textures/ashlar_albedo_1k.jpg",
+        "assets/dive/textures/ashlar_normal_1k.jpg",
+        "assets/dive/textures/ashlar_orm_1k.jpg",
+        "assets/dive/textures/block_albedo_1k.jpg",
+        "assets/dive/textures/block_normal_1k.jpg"
+      ],
+      "message": "18 asset file(s) not covered by folder or file name in the license logs",
+      "path": "assets/dive/textures/",
+      "severity": "warn"
+    },
+    {
+      "check": "missing_reference_optional",
+      "message": "not found, but the code checks that it exists first (optional content)",
+      "path": "res://assets/characters/skate/skate_clips.json",
+      "referenced_by": [
+        "scripts/skate_clip_player.gd"
+      ],
+      "severity": "warn"
+    },
+    {
+      "check": "missing_reference_optional",
+      "message": "not found, but the code checks that it exists first (optional content)",
+      "path": "res://cabinets",
+      "referenced_by": [
+        "scripts/arcade/arcade_session.gd"
+      ],
+      "severity": "warn"
+    },
+    {
+      "check": "missing_reference_optional",
+      "message": "folder or extension-less path not found (optional mount, lab path or generated folder?)",
+      "path": "res://world_kit",
+      "referenced_by": [
+        "addons/player_build/pb_pieces.gd",
+        "addons/player_build/player_build_controller.gd"
+      ],
+      "severity": "warn"
+    },
+    {
+      "check": "normal_map_flag",
+      "message": "looks like a normal map but compress/normal_map=0",
+      "path": "assets/dive/textures/ashlar_normal_1k.jpg",
+      "severity": "warn"
+    },
+    {
+      "check": "normal_map_flag",
+      "message": "looks like a normal map but compress/normal_map=0",
+      "path": "assets/dive/textures/block_normal_1k.jpg",
+      "severity": "warn"
+    },
+    {
+      "check": "normal_map_flag",
+      "message": "looks like a normal map but compress/normal_map=0",
+      "path": "assets/dive/textures/bronze_normal_1k.jpg",
+      "severity": "warn"
+    },
+    {
+      "check": "normal_map_flag",
+      "message": "looks like a normal map but compress/normal_map=0",
+      "path": "assets/dive/textures/paving_normal_1k.jpg",
+      "severity": "warn"
+    },
+    {
+      "check": "texture_no_mipmaps",
+      "message": "mipmaps/generate=false on a 3D texture (aliasing/shimmer at distance)",
+      "path": "assets/dive/textures/ashlar_albedo_1k.jpg",
+      "severity": "warn"
+    },
+    {
+      "check": "texture_no_mipmaps",
+      "message": "mipmaps/generate=false on a 3D texture (aliasing/shimmer at distance)",
+      "path": "assets/dive/textures/ashlar_normal_1k.jpg",
+      "severity": "warn"
+    },
+    {
+      "check": "texture_no_mipmaps",
+      "message": "mipmaps/generate=false on a 3D texture (aliasing/shimmer at distance)",
+      "path": "assets/dive/textures/ashlar_orm_1k.jpg",
+      "severity": "warn"
+    },
+    {
+      "check": "texture_no_mipmaps",
+      "message": "mipmaps/generate=false on a 3D texture (aliasing/shimmer at distance)",
+      "path": "assets/dive/textures/block_albedo_1k.jpg",
+      "severity": "warn"
+    },
+    {
+      "check": "texture_no_mipmaps",
+      "message": "mipmaps/generate=false on a 3D texture (aliasing/shimmer at distance)",
+      "path": "assets/dive/textures/block_normal_1k.jpg",
+      "severity": "warn"
+    },
+    {
+      "check": "texture_no_mipmaps",
+      "message": "mipmaps/generate=false on a 3D texture (aliasing/shimmer at distance)",
+      "path": "assets/dive/textures/block_orm_1k.jpg",
+      "severity": "warn"
+    },
+    {
+      "check": "texture_no_mipmaps",
+      "message": "mipmaps/generate=false on a 3D texture (aliasing/shimmer at distance)",
+      "path": "assets/dive/textures/bronze_albedo_1k.jpg",
+      "severity": "warn"
+    },
+    {
+      "check": "texture_no_mipmaps",
+      "message": "mipmaps/generate=false on a 3D texture (aliasing/shimmer at distance)",
+      "path": "assets/dive/textures/bronze_normal_1k.jpg",
+      "severity": "warn"
+    },
+    {
+      "check": "texture_no_mipmaps",
+      "message": "mipmaps/generate=false on a 3D texture (aliasing/shimmer at distance)",
+      "path": "assets/dive/textures/bronze_orm_1k.jpg",
+      "severity": "warn"
+    },
+    {
+      "check": "texture_no_mipmaps",
+      "message": "mipmaps/generate=false on a 3D texture (aliasing/shimmer at distance)",
+      "path": "assets/dive/textures/electrum_albedo_1k.jpg",
+      "severity": "warn"
+    },
+    {
+      "check": "texture_no_mipmaps",
+      "message": "mipmaps/generate=false on a 3D texture (aliasing/shimmer at distance)",
+      "path": "assets/dive/textures/electrum_orm_1k.jpg",
+      "severity": "warn"
+    },
+    {
+      "check": "texture_no_mipmaps",
+      "message": "mipmaps/generate=false on a 3D texture (aliasing/shimmer at distance)",
+      "path": "assets/dive/textures/linen_pale_albedo_1k.jpg",
+      "severity": "warn"
+    },
+    {
+      "check": "texture_no_mipmaps",
+      "message": "mipmaps/generate=false on a 3D texture (aliasing/shimmer at distance)",
+      "path": "assets/dive/textures/linen_teal_albedo_1k.jpg",
+      "severity": "warn"
+    },
+    {
+      "check": "texture_no_mipmaps",
+      "message": "mipmaps/generate=false on a 3D texture (aliasing/shimmer at distance)",
+      "path": "assets/dive/textures/paving_albedo_1k.jpg",
+      "severity": "warn"
+    },
+    {
+      "check": "texture_no_mipmaps",
+      "message": "mipmaps/generate=false on a 3D texture (aliasing/shimmer at distance)",
+      "path": "assets/dive/textures/paving_normal_1k.jpg",
+      "severity": "warn"
+    },
+    {
+      "check": "texture_no_mipmaps",
+      "message": "mipmaps/generate=false on a 3D texture (aliasing/shimmer at distance)",
+      "path": "assets/dive/textures/paving_orm_1k.jpg",
+      "severity": "warn"
+    },
+    {
+      "check": "texture_no_mipmaps",
+      "message": "mipmaps/generate=false on a 3D texture (aliasing/shimmer at distance)",
+      "path": "assets/dive/textures/wood_spar_albedo_1k.jpg",
+      "severity": "warn"
+    },
+    {
+      "check": "texture_no_mipmaps",
+      "message": "mipmaps/generate=false on a 3D texture (aliasing/shimmer at distance)",
+      "path": "assets/dive/textures/wood_staff_albedo_1k.jpg",
+      "severity": "warn"
+    },
+    {
+      "check": "texture_no_mipmaps",
+      "message": "mipmaps/generate=false on a 3D texture (aliasing/shimmer at distance)",
+      "path": "assets/harbor_end_map.png",
+      "severity": "warn"
+    },
+    {
+      "check": "texture_not_vram_compressed",
+      "compress_mode": "0",
+      "message": "compress/mode=0 (3D textures should use 2 = VRAM Compressed)",
+      "path": "assets/dive/textures/ashlar_albedo_1k.jpg",
+      "severity": "warn"
+    },
+    {
+      "check": "texture_not_vram_compressed",
+      "compress_mode": "0",
+      "message": "compress/mode=0 (3D textures should use 2 = VRAM Compressed)",
+      "path": "assets/dive/textures/ashlar_normal_1k.jpg",
+      "severity": "warn"
+    },
+    {
+      "check": "texture_not_vram_compressed",
+      "compress_mode": "0",
+      "message": "compress/mode=0 (3D textures should use 2 = VRAM Compressed)",
+      "path": "assets/dive/textures/ashlar_orm_1k.jpg",
+      "severity": "warn"
+    },
+    {
+      "check": "texture_not_vram_compressed",
+      "compress_mode": "0",
+      "message": "compress/mode=0 (3D textures should use 2 = VRAM Compressed)",
+      "path": "assets/dive/textures/block_albedo_1k.jpg",
+      "severity": "warn"
+    },
+    {
+      "check": "texture_not_vram_compressed",
+      "compress_mode": "0",
+      "message": "compress/mode=0 (3D textures should use 2 = VRAM Compressed)",
+      "path": "assets/dive/textures/block_normal_1k.jpg",
+      "severity": "warn"
+    },
+    {
+      "check": "texture_not_vram_compressed",
+      "compress_mode": "0",
+      "message": "compress/mode=0 (3D textures should use 2 = VRAM Compressed)",
+      "path": "assets/dive/textures/block_orm_1k.jpg",
+      "severity": "warn"
+    },
+    {
+      "check": "texture_not_vram_compressed",
+      "compress_mode": "0",
+      "message": "compress/mode=0 (3D textures should use 2 = VRAM Compressed)",
+      "path": "assets/dive/textures/bronze_albedo_1k.jpg",
+      "severity": "warn"
+    },
+    {
+      "check": "texture_not_vram_compressed",
+      "compress_mode": "0",
+      "message": "compress/mode=0 (3D textures should use 2 = VRAM Compressed)",
+      "path": "assets/dive/textures/bronze_normal_1k.jpg",
+      "severity": "warn"
+    },
+    {
+      "check": "texture_not_vram_compressed",
+      "compress_mode": "0",
+      "message": "compress/mode=0 (3D textures should use 2 = VRAM Compressed)",
+      "path": "assets/dive/textures/bronze_orm_1k.jpg",
+      "severity": "warn"
+    },
+    {
+      "check": "texture_not_vram_compressed",
+      "compress_mode": "0",
+      "message": "compress/mode=0 (3D textures should use 2 = VRAM Compressed)",
+      "path": "assets/dive/textures/electrum_albedo_1k.jpg",
+      "severity": "warn"
+    },
+    {
+      "check": "texture_not_vram_compressed",
+      "compress_mode": "0",
+      "message": "compress/mode=0 (3D textures should use 2 = VRAM Compressed)",
+      "path": "assets/dive/textures/electrum_orm_1k.jpg",
+      "severity": "warn"
+    },
+    {
+      "check": "texture_not_vram_compressed",
+      "compress_mode": "0",
+      "message": "compress/mode=0 (3D textures should use 2 = VRAM Compressed)",
+      "path": "assets/dive/textures/linen_pale_albedo_1k.jpg",
+      "severity": "warn"
+    },
+    {
+      "check": "texture_not_vram_compressed",
+      "compress_mode": "0",
+      "message": "compress/mode=0 (3D textures should use 2 = VRAM Compressed)",
+      "path": "assets/dive/textures/linen_teal_albedo_1k.jpg",
+      "severity": "warn"
+    },
+    {
+      "check": "texture_not_vram_compressed",
+      "compress_mode": "0",
+      "message": "compress/mode=0 (3D textures should use 2 = VRAM Compressed)",
+      "path": "assets/dive/textures/paving_albedo_1k.jpg",
+      "severity": "warn"
+    },
+    {
+      "check": "texture_not_vram_compressed",
+      "compress_mode": "0",
+      "message": "compress/mode=0 (3D textures should use 2 = VRAM Compressed)",
+      "path": "assets/dive/textures/paving_normal_1k.jpg",
+      "severity": "warn"
+    },
+    {
+      "check": "texture_not_vram_compressed",
+      "compress_mode": "0",
+      "message": "compress/mode=0 (3D textures should use 2 = VRAM Compressed)",
+      "path": "assets/dive/textures/paving_orm_1k.jpg",
+      "severity": "warn"
+    },
+    {
+      "check": "texture_not_vram_compressed",
+      "compress_mode": "0",
+      "message": "compress/mode=0 (3D textures should use 2 = VRAM Compressed)",
+      "path": "assets/dive/textures/wood_spar_albedo_1k.jpg",
+      "severity": "warn"
+    },
+    {
+      "check": "texture_not_vram_compressed",
+      "compress_mode": "0",
+      "message": "compress/mode=0 (3D textures should use 2 = VRAM Compressed)",
+      "path": "assets/dive/textures/wood_staff_albedo_1k.jpg",
+      "severity": "warn"
+    },
+    {
+      "check": "texture_not_vram_compressed",
+      "compress_mode": "0",
+      "message": "compress/mode=0 (3D textures should use 2 = VRAM Compressed)",
+      "path": "assets/harbor_end_map.png",
+      "severity": "warn"
+    },
+    {
+      "check": "texture_npot",
+      "height": 1150,
+      "message": "1070x1150 is not power-of-two (mipmaps/VRAM compression less effective)",
+      "path": "assets/harbor_end_map.png",
+      "severity": "warn",
+      "width": 1070
+    },
+    {
+      "check": "texture_npot",
+      "height": 1408,
+      "message": "1024x1408 is not power-of-two (mipmaps/VRAM compression less effective)",
+      "path": "assets/posters/poster_athena_study_hall_1024x1408.png",
+      "severity": "warn",
+      "width": 1024
+    },
+    {
+      "check": "texture_npot",
+      "height": 1408,
+      "message": "1024x1408 is not power-of-two (mipmaps/VRAM compression less effective)",
+      "path": "assets/posters/poster_atlas_fitness_1024x1408.png",
+      "severity": "warn",
+      "width": 1024
+    },
+    {
+      "check": "texture_npot",
+      "height": 1408,
+      "message": "1024x1408 is not power-of-two (mipmaps/VRAM compression less effective)",
+      "path": "assets/posters/poster_bike_amnesty_night_1024x1408.png",
+      "severity": "warn",
+      "width": 1024
+    },
+    {
+      "check": "texture_npot",
+      "height": 1408,
+      "message": "1024x1408 is not power-of-two (mipmaps/VRAM compression less effective)",
+      "path": "assets/posters/poster_demeter_harvest_swap_1024x1408.png",
+      "severity": "warn",
+      "width": 1024
+    },
+    {
+      "check": "texture_npot",
+      "height": 1408,
+      "message": "1024x1408 is not power-of-two (mipmaps/VRAM compression less effective)",
+      "path": "assets/posters/poster_joust_night_1024x1408.png",
+      "severity": "warn",
+      "width": 1024
+    },
+    {
+      "check": "texture_npot",
+      "height": 1408,
+      "message": "1024x1408 is not power-of-two (mipmaps/VRAM compression less effective)",
+      "path": "assets/posters/poster_knights_of_the_keyboard_1024x1408.png",
+      "severity": "warn",
+      "width": 1024
+    },
+    {
+      "check": "texture_npot",
+      "height": 1408,
+      "message": "1024x1408 is not power-of-two (mipmaps/VRAM compression less effective)",
+      "path": "assets/posters/poster_lost_dragon_small_1024x1408.png",
+      "severity": "warn",
+      "width": 1024
+    },
+    {
+      "check": "texture_npot",
+      "height": 1408,
+      "message": "1024x1408 is not power-of-two (mipmaps/VRAM compression less effective)",
+      "path": "assets/posters/poster_odyssey_express_1024x1408.png",
+      "severity": "warn",
+      "width": 1024
+    },
+    {
+      "check": "texture_npot",
+      "height": 1408,
+      "message": "1024x1408 is not power-of-two (mipmaps/VRAM compression less effective)",
+      "path": "assets/posters/poster_prometheus_fire_safety_1024x1408.png",
+      "severity": "warn",
+      "width": 1024
+    },
+    {
+      "check": "texture_npot",
+      "height": 1408,
+      "message": "1024x1408 is not power-of-two (mipmaps/VRAM compression less effective)",
+      "path": "assets/posters/poster_starhawk_open_mic_1024x1408.png",
+      "severity": "warn",
+      "width": 1024
+    },
+    {
+      "check": "texture_npot",
+      "height": 592,
+      "message": "420x592 is not power-of-two (mipmaps/VRAM compression less effective)",
+      "path": "assets/props/cafe/cafe_menu_card_menu_card.png",
+      "severity": "warn",
+      "width": 420
+    },
+    {
+      "check": "texture_npot",
+      "height": 160,
+      "message": "512x160 is not power-of-two (mipmaps/VRAM compression less effective)",
+      "path": "assets/props/dorm/crucial-ddr4-16gb_lbl_sodimm.png",
+      "severity": "warn",
+      "width": 512
+    },
+    {
+      "check": "texture_npot",
+      "height": 96,
+      "message": "512x96 is not power-of-two (mipmaps/VRAM compression less effective)",
+      "path": "assets/props/dorm/ram-klevv-64gb-ddr5_lbl_ram.png",
+      "severity": "warn",
+      "width": 512
+    },
+    {
+      "check": "texture_npot",
+      "height": 96,
+      "message": "512x96 is not power-of-two (mipmaps/VRAM compression less effective)",
+      "path": "assets/props/dorm/ram-klevv-64gb-ddr5_module_lbl_ram.png",
+      "severity": "warn",
+      "width": 512
+    },
+    {
+      "check": "texture_npot",
+      "height": 704,
+      "message": "1024x704 is not power-of-two (mipmaps/VRAM compression less effective)",
+      "path": "assets/props/hobby/model_kit_iron_kestrel_kit_art_mech.png",
+      "severity": "warn",
+      "width": 1024
+    },
+    {
+      "check": "texture_npot",
+      "height": 704,
+      "message": "1024x704 is not power-of-two (mipmaps/VRAM compression less effective)",
+      "path": "assets/props/hobby/model_kit_moonhop_kit_art_lander.png",
+      "severity": "warn",
+      "width": 1024
+    },
+    {
+      "check": "texture_npot",
+      "height": 704,
+      "message": "1024x704 is not power-of-two (mipmaps/VRAM compression less effective)",
+      "path": "assets/props/hobby/model_kit_starhawk_kit_art_starhawk.png",
+      "severity": "warn",
+      "width": 1024
+    },
+    {
+      "check": "texture_npot",
+      "height": 200,
+      "message": "400x200 is not power-of-two (mipmaps/VRAM compression less effective)",
+      "path": "assets/props/quiet/notebook_name_log_closed_notebook_label.png",
+      "severity": "warn",
+      "width": 400
+    },
+    {
+      "check": "texture_npot",
+      "height": 2048,
+      "message": "1448x2048 is not power-of-two (mipmaps/VRAM compression less effective)",
+      "path": "assets/props/quiet/notebook_name_log_open_inspect_nb_page_blank_2k.png",
+      "severity": "warn",
+      "width": 1448
+    },
+    {
+      "check": "texture_npot",
+      "height": 1408,
+      "message": "1024x1408 is not power-of-two (mipmaps/VRAM compression less effective)",
+      "path": "assets/props/quiet/notebook_name_log_open_inspect_nb_page_name_log_1k.png",
+      "severity": "warn",
+      "width": 1024
+    },
+    {
+      "bytes": 1732862,
+      "check": "texture_oversized",
+      "height": 512,
+      "message": "4096x512 exceeds 2048px on the long side",
+      "path": "assets/backdrops/mountains_far_4096x512.png",
+      "severity": "warn",
+      "width": 4096
+    },
+    {
+      "bytes": 41470,
+      "check": "texture_oversized",
+      "height": 512,
+      "message": "4096x512 exceeds 2048px on the long side",
+      "path": "assets/backdrops/mountains_far_rim_4096x512.png",
+      "severity": "warn",
+      "width": 4096
+    },
+    {
+      "bytes": 1637501,
+      "check": "texture_oversized",
+      "height": 512,
+      "message": "4096x512 exceeds 2048px on the long side",
+      "path": "assets/backdrops/mountains_mid_4096x512.png",
+      "severity": "warn",
+      "width": 4096
+    },
+    {
+      "bytes": 42899,
+      "check": "texture_oversized",
+      "height": 512,
+      "message": "4096x512 exceeds 2048px on the long side",
+      "path": "assets/backdrops/mountains_mid_rim_4096x512.png",
+      "severity": "warn",
+      "width": 4096
+    },
+    {
+      "bytes": 1353551,
+      "check": "texture_oversized",
+      "height": 512,
+      "message": "4096x512 exceeds 2048px on the long side",
+      "path": "assets/backdrops/mountains_near_4096x512.png",
+      "severity": "warn",
+      "width": 4096
+    },
+    {
+      "bytes": 41544,
+      "check": "texture_oversized",
+      "height": 512,
+      "message": "4096x512 exceeds 2048px on the long side",
+      "path": "assets/backdrops/mountains_near_rim_4096x512.png",
+      "severity": "warn",
+      "width": 4096
+    },
+    {
+      "check": "duplicate_file",
+      "copies": [
+        "logs/agent_runs/char_marlow_quince_first.png",
+        "logs/agent_runs/char_marlow_quince_first_seed11.png",
+        "logs/agent_runs/char_marlow_quince_first_seed7.png"
+      ],
+      "message": "3 identical copies, 1.0 MB duplicated",
+      "path": "logs/agent_runs/char_marlow_quince_first.png",
+      "severity": "info"
+    },
+    {
+      "check": "duplicate_file",
+      "copies": [
+        "logs/agent_runs/char_marlow_quince_second.png",
+        "logs/agent_runs/char_marlow_quince_second_seed11.png"
+      ],
+      "message": "2 identical copies, 0.53 MB duplicated",
+      "path": "logs/agent_runs/char_marlow_quince_second.png",
+      "severity": "info"
+    },
+    {
+      "check": "duplicate_file",
+      "copies": [
+        "logs/agent_runs/char_marlow_quince_third.png",
+        "logs/agent_runs/char_marlow_quince_third_seed11.png",
+        "logs/agent_runs/char_marlow_quince_third_seed7.png"
+      ],
+      "message": "3 identical copies, 1.34 MB duplicated",
+      "path": "logs/agent_runs/char_marlow_quince_third.png",
+      "severity": "info"
+    },
+    {
+      "check": "duplicate_file",
+      "copies": [
+        "logs/agent_runs/day1_arcade_final_actions.json",
+        "logs/agent_runs/day1_arcade_seed1_actions.json",
+        "logs/agent_runs/day1_phase1_seed1_actions.json",
+        "logs/agent_runs/day1_skate_hooks_actions.json",
+        "logs/agent_runs/lan_mp_day1_actions.json"
+      ],
+      "message": "5 identical copies, 0.02 MB duplicated",
+      "path": "logs/agent_runs/day1_arcade_final_actions.json",
+      "severity": "info"
+    },
+    {
+      "check": "duplicate_file",
+      "copies": [
+        "logs/agent_runs/day2_arcade_final_actions.json",
+        "logs/agent_runs/day2_arcade_seed1_actions.json",
+        "logs/agent_runs/day2_phase1_seed1_actions.json",
+        "logs/agent_runs/day2_seed1_actions.json",
+        "logs/agent_runs/day2_skate_hooks_actions.json",
+        "logs/agent_runs/lan_mp_day2_actions.json"
+      ],
+      "message": "6 identical copies, 0.03 MB duplicated",
+      "path": "logs/agent_runs/day2_arcade_final_actions.json",
+      "severity": "info"
+    },
+    {
+      "check": "duplicate_file",
+      "copies": [
+        "logs/agent_runs/skate_hooks/run_a.log",
+        "logs/agent_runs/skate_hooks/run_b.log"
+      ],
+      "message": "2 identical copies, 0.01 MB duplicated",
+      "path": "logs/agent_runs/skate_hooks/run_a.log",
+      "severity": "info"
+    },
+    {
+      "check": "duplicate_file",
+      "copies": [
+        "logs/gad_day1_acts.json",
+        "logs/gad_day1_acts2.json"
+      ],
+      "message": "2 identical copies, 0.0 MB duplicated",
+      "path": "logs/gad_day1_acts.json",
+      "severity": "info"
+    },
+    {
+      "check": "duplicate_file",
+      "copies": [
+        "logs/gad_loop.log",
+        "logs/gad_loop3.log"
+      ],
+      "message": "2 identical copies, 0.01 MB duplicated",
+      "path": "logs/gad_loop.log",
+      "severity": "info"
+    },
+    {
+      "check": "duplicate_file",
+      "copies": [
+        "logs/gad_loop_day1.log",
+        "logs/gad_loop_day1b.log"
+      ],
+      "message": "2 identical copies, 0.0 MB duplicated",
+      "path": "logs/gad_loop_day1.log",
+      "severity": "info"
+    },
+    {
+      "check": "duplicate_file",
+      "copies": [
+        "logs/gad_park.log",
+        "logs/gad_park2.log"
+      ],
+      "message": "2 identical copies, 0.01 MB duplicated",
+      "path": "logs/gad_park.log",
+      "severity": "info"
+    },
+    {
+      "check": "duplicate_file",
+      "copies": [
+        "logs/gadgets_check8.log",
+        "logs/gadgets_check9.log"
+      ],
+      "message": "2 identical copies, 0.0 MB duplicated",
+      "path": "logs/gadgets_check8.log",
+      "severity": "info"
+    },
+    {
+      "check": "embedded_texture_duplicate",
+      "duplicate_mb": 1.07,
+      "message": "4 embedded textures are byte-identical to PNG files beside the model (1.07 MB stored twice on disk)",
+      "path": "assets/characters/jules/costumes/jules_knight.glb",
+      "severity": "info"
+    },
+    {
+      "check": "embedded_texture_duplicate",
+      "duplicate_mb": 0.03,
+      "message": "1 embedded textures are byte-identical to PNG files beside the model (0.03 MB stored twice on disk)",
+      "path": "assets/characters/jules/costumes/jules_scifi.glb",
+      "severity": "info"
+    },
+    {
+      "check": "embedded_texture_duplicate",
+      "duplicate_mb": 0.19,
+      "message": "2 embedded textures are byte-identical to PNG files beside the model (0.19 MB stored twice on disk)",
+      "path": "assets/characters/jules/costumes/jules_zeus.glb",
+      "severity": "info"
+    },
+    {
+      "check": "embedded_texture_duplicate",
+      "duplicate_mb": 31.29,
+      "message": "22 embedded textures are byte-identical to PNG files beside the model (31.29 MB stored twice on disk)",
+      "path": "assets/characters/jules/jules.glb",
+      "severity": "info"
+    },
+    {
+      "check": "embedded_texture_duplicate",
+      "duplicate_mb": 34.14,
+      "message": "21 embedded textures are byte-identical to PNG files beside the model (34.14 MB stored twice on disk)",
+      "path": "assets/characters/mara/mara.glb",
+      "severity": "info"
+    },
+    {
+      "check": "embedded_texture_duplicate",
+      "duplicate_mb": 32.02,
+      "message": "20 embedded textures are byte-identical to PNG files beside the model (32.02 MB stored twice on disk)",
+      "path": "assets/characters/theo/theo.glb",
+      "severity": "info"
+    },
+    {
+      "check": "embedded_texture_duplicate",
+      "duplicate_mb": 0.28,
+      "message": "1 embedded textures are byte-identical to PNG files beside the model (0.28 MB stored twice on disk)",
+      "path": "assets/props/cafe/cafe_bar_towel.glb",
+      "severity": "info"
+    },
+    {
+      "check": "embedded_texture_duplicate",
+      "duplicate_mb": 0.42,
+      "message": "2 embedded textures are byte-identical to PNG files beside the model (0.42 MB stored twice on disk)",
+      "path": "assets/props/cafe/cafe_menu_card.glb",
+      "severity": "info"
+    },
+    {
+      "check": "embedded_texture_duplicate",
+      "duplicate_mb": 0.49,
+      "message": "1 embedded textures are byte-identical to PNG files beside the model (0.49 MB stored twice on disk)",
+      "path": "assets/props/cafe/cafe_serving_tray.glb",
+      "severity": "info"
+    },
+    {
+      "check": "embedded_texture_duplicate",
+      "duplicate_mb": 0.01,
+      "message": "1 embedded textures are byte-identical to PNG files beside the model (0.01 MB stored twice on disk)",
+      "path": "assets/props/dorm/box_ifixit_M00IL8P50.glb",
+      "severity": "info"
+    },
+    {
+      "check": "embedded_texture_duplicate",
+      "duplicate_mb": 0.02,
+      "message": "1 embedded textures are byte-identical to PNG files beside the model (0.02 MB stored twice on disk)",
+      "path": "assets/props/dorm/box_sonnet_GNZEZ75PF.glb",
+      "severity": "info"
+    },
+    {
+      "check": "embedded_texture_duplicate",
+      "duplicate_mb": 0.5,
+      "message": "1 embedded textures are byte-identical to PNG files beside the model (0.5 MB stored twice on disk)",
+      "path": "assets/props/dorm/case-fractal-north-xl.glb",
+      "severity": "info"
+    },
+    {
+      "check": "embedded_texture_duplicate",
+      "duplicate_mb": 0.27,
+      "message": "1 embedded textures are byte-identical to PNG files beside the model (0.27 MB stored twice on disk)",
+      "path": "assets/props/dorm/cpu-ryzen9-9950x.glb",
+      "severity": "info"
+    },
+    {
+      "check": "embedded_texture_duplicate",
+      "duplicate_mb": 0.01,
+      "message": "2 embedded textures are byte-identical to PNG files beside the model (0.01 MB stored twice on disk)",
+      "path": "assets/props/dorm/crucial-ddr4-16gb.glb",
+      "severity": "info"
+    },
+    {
+      "check": "embedded_texture_duplicate",
+      "duplicate_mb": 0.01,
+      "message": "2 embedded textures are byte-identical to PNG files beside the model (0.01 MB stored twice on disk)",
+      "path": "assets/props/dorm/kingston-nv3-2tb.glb",
+      "severity": "info"
+    },
+    {
+      "check": "embedded_texture_duplicate",
+      "duplicate_mb": 0.01,
+      "message": "1 embedded textures are byte-identical to PNG files beside the model (0.01 MB stored twice on disk)",
+      "path": "assets/props/dorm/psu-corsair-rm1000x-shift.glb",
+      "severity": "info"
+    },
+    {
+      "check": "embedded_texture_duplicate",
+      "duplicate_mb": 0.01,
+      "message": "2 embedded textures are byte-identical to PNG files beside the model (0.01 MB stored twice on disk)",
+      "path": "assets/props/dorm/ram-klevv-64gb-ddr5.glb",
+      "severity": "info"
+    },
+    {
+      "check": "embedded_texture_duplicate",
+      "duplicate_mb": 0.01,
+      "message": "2 embedded textures are byte-identical to PNG files beside the model (0.01 MB stored twice on disk)",
+      "path": "assets/props/dorm/ram-klevv-64gb-ddr5_module.glb",
+      "severity": "info"
+    },
+    {
+      "check": "embedded_texture_duplicate",
+      "duplicate_mb": 0.01,
+      "message": "1 embedded textures are byte-identical to PNG files beside the model (0.01 MB stored twice on disk)",
+      "path": "assets/props/dorm/ruggard-case.glb",
+      "severity": "info"
+    },
+    {
+      "check": "embedded_texture_duplicate",
+      "duplicate_mb": 0.01,
+      "message": "2 embedded textures are byte-identical to PNG files beside the model (0.01 MB stored twice on disk)",
+      "path": "assets/props/dorm/ssd-samsung-990pro-2tb.glb",
+      "severity": "info"
+    },
+    {
+      "check": "embedded_texture_duplicate",
+      "duplicate_mb": 0.08,
+      "message": "1 embedded textures are byte-identical to PNG files beside the model (0.08 MB stored twice on disk)",
+      "path": "assets/props/hobby/guitar_case_acoustic.glb",
+      "severity": "info"
+    },
+    {
+      "check": "embedded_texture_duplicate",
+      "duplicate_mb": 0.73,
+      "message": "1 embedded textures are byte-identical to PNG files beside the model (0.73 MB stored twice on disk)",
+      "path": "assets/props/hobby/guitar_case_electric.glb",
+      "severity": "info"
+    },
+    {
+      "check": "embedded_texture_duplicate",
+      "duplicate_mb": 0.03,
+      "message": "1 embedded textures are byte-identical to PNG files beside the model (0.03 MB stored twice on disk)",
+      "path": "assets/props/hobby/model_kit_iron_kestrel.glb",
+      "severity": "info"
+    },
+    {
+      "check": "embedded_texture_duplicate",
+      "duplicate_mb": 0.03,
+      "message": "1 embedded textures are byte-identical to PNG files beside the model (0.03 MB stored twice on disk)",
+      "path": "assets/props/hobby/model_kit_moonhop.glb",
+      "severity": "info"
+    },
+    {
+      "check": "embedded_texture_duplicate",
+      "duplicate_mb": 0.03,
+      "message": "1 embedded textures are byte-identical to PNG files beside the model (0.03 MB stored twice on disk)",
+      "path": "assets/props/hobby/model_kit_starhawk.glb",
+      "severity": "info"
+    },
+    {
+      "check": "embedded_texture_duplicate",
+      "duplicate_mb": 0.67,
+      "message": "3 embedded textures are byte-identical to PNG files beside the model (0.67 MB stored twice on disk)",
+      "path": "assets/props/hobby/practice_amp.glb",
+      "severity": "info"
+    },
+    {
+      "check": "embedded_texture_duplicate",
+      "duplicate_mb": 0.02,
+      "message": "1 embedded textures are byte-identical to PNG files beside the model (0.02 MB stored twice on disk)",
+      "path": "assets/props/hobby/work_caps_stack.glb",
+      "severity": "info"
+    },
+    {
+      "check": "embedded_texture_duplicate",
+      "duplicate_mb": 0.39,
+      "message": "1 embedded textures are byte-identical to PNG files beside the model (0.39 MB stored twice on disk)",
+      "path": "assets/props/quiet/carved_bird.glb",
+      "severity": "info"
+    },
+    {
+      "check": "embedded_texture_duplicate",
+      "duplicate_mb": 3.91,
+      "message": "3 embedded textures are byte-identical to PNG files beside the model (3.91 MB stored twice on disk)",
+      "path": "assets/props/quiet/carved_bird_inspect.glb",
+      "severity": "info"
+    },
+    {
+      "check": "embedded_texture_duplicate",
+      "duplicate_mb": 0.27,
+      "message": "2 embedded textures are byte-identical to PNG files beside the model (0.27 MB stored twice on disk)",
+      "path": "assets/props/quiet/notebook_name_log_closed.glb",
+      "severity": "info"
+    },
+    {
+      "check": "embedded_texture_duplicate",
+      "duplicate_mb": 3.45,
+      "message": "3 embedded textures are byte-identical to PNG files beside the model (3.45 MB stored twice on disk)",
+      "path": "assets/props/quiet/notebook_name_log_closed_inspect.glb",
+      "severity": "info"
+    },
+    {
+      "check": "embedded_texture_duplicate",
+      "duplicate_mb": 5.66,
+      "message": "4 embedded textures are byte-identical to PNG files beside the model (5.66 MB stored twice on disk)",
+      "path": "assets/props/quiet/notebook_name_log_open_inspect.glb",
+      "severity": "info"
+    },
+    {
+      "check": "import_cache_extra_variants",
+      "examples": [
+        "AsphaltDamage001_albedo.png-cccab757445fcb2f83c8444ec2f4a35f.ctex",
+        "AsphaltDamage001_normal.png-bac3bff3c0d78433816056393cdc4eb5.ctex",
+        "ChewingGum001_albedo.png-f80cf37bced611f5b2aebf8e4c6bf2e8.ctex",
+        "ChewingGum001_normal.png-4b6fbf13c6984b69137b9a4ffac0fa8f.ctex",
+        "Leaking001_albedo.png-27166612089ff6c002b6526431a81017.ctex"
+      ],
+      "message": "299 cached files (256.84 MB) sit beside current imports but are not referenced (usually the plain .ctex left from before VRAM compression was switched on)",
+      "path": ".godot/imported/",
+      "severity": "info"
+    },
+    {
+      "check": "junk_file",
+      "message": "temp/cache file (0.01 MB)",
+      "path": "tools/agent_client/__pycache__/",
+      "severity": "info"
+    },
+    {
+      "check": "log_files",
+      "largest": [
+        [
+          73.84,
+          "logs/agent_runs/day2_try1_godot.log"
+        ],
+        [
+          23.86,
+          "logs/agent_runs/arcade_check.jsonl"
+        ],
+        [
+          23.86,
+          "logs/agent_runs/arcade_check_b.jsonl"
+        ],
+        [
+          9.43,
+          "logs/agent_runs/replay_looks_pass_day1/replay_p18781_godot.log"
+        ],
+        [
+          9.43,
+          "logs/agent_runs/looks_pass_day1_godot.log"
+        ]
+      ],
+      "message": "262 log files (189.69 MB) in the project tree",
+      "path": "logs/",
+      "severity": "info"
+    },
+    {
+      "check": "missing_reference_example",
+      "message": "referenced only by an example file",
+      "path": "res://assets/characters/skate/clips/jules_grind_50.res",
+      "referenced_by": [
+        "assets/characters/skate/skate_clips.example.json"
+      ],
+      "severity": "info"
+    },
+    {
+      "check": "missing_reference_example",
+      "message": "referenced only by an example file",
+      "path": "res://assets/characters/skate/clips/jules_land.res",
+      "referenced_by": [
+        "assets/characters/skate/skate_clips.example.json"
+      ],
+      "severity": "info"
+    },
+    {
+      "check": "missing_reference_example",
+      "message": "referenced only by an example file",
+      "path": "res://assets/characters/skate/clips/jules_manual.res",
+      "referenced_by": [
+        "assets/characters/skate/skate_clips.example.json"
+      ],
+      "severity": "info"
+    },
+    {
+      "check": "missing_reference_example",
+      "message": "referenced only by an example file",
+      "path": "res://assets/characters/skate/clips/jules_ollie.res",
+      "referenced_by": [
+        "assets/characters/skate/skate_clips.example.json"
+      ],
+      "severity": "info"
+    },
+    {
+      "check": "stale_import_cache",
+      "examples": [
+        "contact.png-12022651f2a7d948ebfd76b1da43b4a9.ctex",
+        "glyph_kbm_dive_1280x720.png-221a0f1ac88cf9abdef62a962e74b1b5.ctex",
+        "glyph_kbm_dive_1920x1080.png-f44f118c24d82513f8569c886fecc40e.ctex",
+        "glyph_kbm_talk_1280x720.png-c830cfa564915a5ee4d697fda0d0ac2e.ctex",
+        "glyph_kbm_talk_1920x1080.png-938fbd1b4ead62babe10b550157bde1d.ctex",
+        "glyph_pad_pick_1280x720.png-6511c99a79c290d85a1f4398d898c71f.ctex",
+        "glyph_pad_pick_1920x1080.png-562bae40be1effdadfdcfb9d8e9be49c.ctex",
+        "glyph_pad_talk_1280x720.png-7aa1a48c9a0ddc33d883b56dc928f405.ctex",
+        "glyph_pad_talk_1920x1080.png-991f35e80388a3e2c2feb3e8ae8274cf.ctex",
+        "mara_skateboard.glb-b7a19d0eb082bfbfffd2323e2aaed980.scn"
+      ],
+      "message": "15 cached outputs (2.89 MB) belong to older versions or removed sources",
+      "path": ".godot/imported/",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/badge_double.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/badge_hold.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/icon_board.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/icon_bubble.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/icon_chair.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/icon_check.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/icon_cog.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/icon_diamond.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/icon_door.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/icon_gamepad.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/icon_grab.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/icon_keyboard.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/icon_lock.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/icon_map.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/icon_pause.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/icon_phone.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/icon_plus.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/icon_reset.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/icon_smile.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/icon_swap.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_0.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_1.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_2.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_3.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_4.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_5.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_6.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_7.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_8.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_9.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_a.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_alt.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_apostrophe.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_b.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_backslash.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_backspace.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_blank.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_bracketleft.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_bracketright.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_c.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_capslock.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_comma.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_ctrl.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_d.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_delete.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_down.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_e.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_enter.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_equal.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_esc.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_f.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_f1.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_f10.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_f11.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_f12.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_f2.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_f3.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_f4.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_f5.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_f6.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_f7.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_f8.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_f9.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_g.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_grave.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_h.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_i.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_j.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_k.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_l.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_left.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_m.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_minus.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_n.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_o.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_p.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_period.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_q.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_r.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_right.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_s.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_semicolon.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_shift.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_slash.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_space.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_t.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_tab.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_u.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_up.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_v.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_w.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_x.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_y.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/kbd_z.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/mouse_left.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/mouse_middle.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/mouse_move.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/mouse_right.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/pad_dpad.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/pad_dpad_down.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/pad_dpad_left.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/pad_dpad_right.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/pad_dpad_up.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/pad_ls.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/pad_ls_click.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/pad_ls_move.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/pad_rs.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/pad_rs_click.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/pad_rs_look.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/ps_circle.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/ps_create.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/ps_cross.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/ps_l1.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/ps_l2.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/ps_options.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/ps_r1.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/ps_r2.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/ps_square.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/ps_triangle.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/touch_double_tap.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/touch_drag.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/touch_hold.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/touch_stick.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/touch_stick_sprint.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/touch_swipe_down.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/touch_swipe_left.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/touch_swipe_right.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/touch_swipe_up.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/touch_tap.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/xbox_a.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/xbox_b.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/xbox_lb.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/xbox_lt.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/xbox_menu.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/xbox_rb.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/xbox_rt.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/xbox_view.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/xbox_x.png",
+      "severity": "info"
+    },
+    {
+      "check": "ui_mipmaps",
+      "message": "UI texture has mipmaps on (harmless, slightly more memory)",
+      "path": "assets/ui/controls/xbox_y.png",
+      "severity": "info"
+    }
+  ],
+  "project": "/workspace/college-hacker-game/godot_slice",
+  "stats": {
+    "backup_files_kept": 16,
+    "duplicate_groups": 20,
+    "duplicate_wasted_mb": 6.58,
+    "dynamic_references_skipped": 25,
+    "images": 548,
+    "images_mb": 272.01,
+    "import_cache": {
+      "outputs": 1298,
+      "referenced": 984,
+      "stale_mb": 2.89,
+      "stale_old_versions": 15,
+      "total_mb": 1377.58,
+      "unreferenced_current_mb": 256.84,
+      "unreferenced_current_variants": 299
+    },
+    "junk_files": 1,
+    "license_logs": [
+      "../../college-hacker-game/art-work/LICENSES.md",
+      "CREDITS.txt",
+      "docs/art_assets_and_licenses.md"
+    ],
+    "license_uncovered_folders": [
+      {
+        "files": 4,
+        "folder": "assets/dive/enemies"
+      },
+      {
+        "files": 10,
+        "folder": "assets/dive/lampwell"
+      },
+      {
+        "files": 18,
+        "folder": "assets/dive/textures"
+      }
+    ],
+    "log_files": 262,
+    "log_mb": 189.69,
+    "missing_references": 7,
+    "models": [
+      {
+        "animations": 0,
+        "embedded_image_mb": 1.07,
+        "embedded_images": 4,
+        "embedded_images_with_identical_sibling_png": 4,
+        "generate_lods": "true",
+        "mb": 1.7,
+        "meshes": 20,
+        "morph_targets": 0,
+        "path": "assets/characters/jules/costumes/jules_knight.glb",
+        "primitives": 20,
+        "skins": 1,
+        "triangles": 18374
+      },
+      {
+        "animations": 0,
+        "embedded_image_mb": 0.03,
+        "embedded_images": 1,
+        "embedded_images_with_identical_sibling_png": 1,
+        "generate_lods": "true",
+        "mb": 0.81,
+        "meshes": 30,
+        "morph_targets": 0,
+        "path": "assets/characters/jules/costumes/jules_scifi.glb",
+        "primitives": 30,
+        "skins": 1,
+        "triangles": 23072
+      },
+      {
+        "animations": 0,
+        "embedded_image_mb": 0.19,
+        "embedded_images": 2,
+        "embedded_images_with_identical_sibling_png": 2,
+        "generate_lods": "true",
+        "mb": 1.23,
+        "meshes": 13,
+        "morph_targets": 0,
+        "path": "assets/characters/jules/costumes/jules_zeus.glb",
+        "primitives": 13,
+        "skins": 1,
+        "triangles": 31324
+      },
+      {
+        "animations": 24,
+        "embedded_image_mb": 31.29,
+        "embedded_images": 22,
+        "embedded_images_with_identical_sibling_png": 22,
+        "generate_lods": "true",
+        "mb": 35.89,
+        "meshes": 28,
+        "morph_targets": 342,
+        "path": "assets/characters/jules/jules.glb",
+        "primitives": 29,
+        "skins": 1,
+        "triangles": 61066
+      },
+      {
+        "animations": 0,
+        "embedded_image_mb": 0.0,
+        "embedded_images": 0,
+        "embedded_images_with_identical_sibling_png": 0,
+        "generate_lods": "true",
+        "mb": 0.07,
+        "meshes": 1,
+        "morph_targets": 0,
+        "path": "assets/characters/jules/jules_skateboard.glb",
+        "primitives": 4,
+        "skins": 0,
+        "triangles": 2528
+      },
+      {
+        "animations": 22,
+        "embedded_image_mb": 34.14,
+        "embedded_images": 21,
+        "embedded_images_with_identical_sibling_png": 21,
+        "generate_lods": "true",
+        "mb": 39.08,
+        "meshes": 30,
+        "morph_targets": 342,
+        "path": "assets/characters/mara/mara.glb",
+        "primitives": 31,
+        "skins": 1,
+        "triangles": 67770
+      },
+      {
+        "animations": 21,
+        "embedded_image_mb": 32.02,
+        "embedded_images": 20,
+        "embedded_images_with_identical_sibling_png": 20,
+        "generate_lods": "true",
+        "mb": 43.7,
+        "meshes": 31,
+        "morph_targets": 342,
+        "path": "assets/characters/theo/theo.glb",
+        "primitives": 32,
+        "skins": 1,
+        "triangles": 63360
+      },
+      {
+        "animations": 6,
+        "embedded_image_mb": 0.0,
+        "embedded_images": 0,
+        "embedded_images_with_identical_sibling_png": 0,
+        "generate_lods": "true",
+        "mb": 0.1,
+        "meshes": 1,
+        "morph_targets": 0,
+        "path": "assets/dive/enemies/banner_kite.glb",
+        "primitives": 5,
+        "skins": 1,
+        "triangles": 536
+      },
+      {
+        "animations": 7,
+        "embedded_image_mb": 0.0,
+        "embedded_images": 0,
+        "embedded_images_with_identical_sibling_png": 0,
+        "generate_lods": "true",
+        "mb": 0.26,
+        "meshes": 1,
+        "morph_targets": 0,
+        "path": "assets/dive/enemies/plinth_guard.glb",
+        "primitives": 6,
+        "skins": 1,
+        "triangles": 3376
+      },
+      {
+        "animations": 9,
+        "embedded_image_mb": 0.0,
+        "embedded_images": 0,
+        "embedded_images_with_identical_sibling_png": 0,
+        "generate_lods": "true",
+        "mb": 0.35,
+        "meshes": 1,
+        "morph_targets": 0,
+        "path": "assets/dive/enemies/seneschal.glb",
+        "primitives": 8,
+        "skins": 1,
+        "triangles": 5132
+      },
+      {
+        "animations": 7,
+        "embedded_image_mb": 0.0,
+        "embedded_images": 0,
+        "embedded_images_with_identical_sibling_png": 0,
+        "generate_lods": "true",
+        "mb": 0.16,
+        "meshes": 1,
+        "morph_targets": 0,
+        "path": "assets/dive/enemies/wickrunner.glb",
+        "primitives": 4,
+        "skins": 1,
+        "triangles": 1948
+      },
+      {
+        "animations": 0,
+        "embedded_image_mb": 0.0,
+        "embedded_images": 0,
+        "embedded_images_with_identical_sibling_png": 0,
+        "generate_lods": "true",
+        "mb": 0.02,
+        "meshes": 2,
+        "morph_targets": 0,
+        "path": "assets/dive/lampwell/lw_banner.glb",
+        "primitives": 4,
+        "skins": 0,
+        "triangles": 624
+      },
+      {
+        "animations": 0,
+        "embedded_image_mb": 0.0,
+        "embedded_images": 0,
+        "embedded_images_with_identical_sibling_png": 0,
+        "generate_lods": "true",
+        "mb": 0.05,
+        "meshes": 2,
+        "morph_targets": 0,
+        "path": "assets/dive/lampwell/lw_beam_8m.glb",
+        "primitives": 5,
+        "skins": 0,
+        "triangles": 780
+      },
+      {
+        "animations": 0,
+        "embedded_image_mb": 0.0,
+        "embedded_images": 0,
+        "embedded_images_with_identical_sibling_png": 0,
+        "generate_lods": "true",
+        "mb": 0.05,
+        "meshes": 2,
+        "morph_targets": 0,
+        "path": "assets/dive/lampwell/lw_channel_4m.glb",
+        "primitives": 3,
+        "skins": 0,
+        "triangles": 708
+      },
+      {
+        "animations": 0,
+        "embedded_image_mb": 0.0,
+        "embedded_images": 0,
+        "embedded_images_with_identical_sibling_png": 0,
+        "generate_lods": "true",
+        "mb": 0.27,
+        "meshes": 3,
+        "morph_targets": 0,
+        "path": "assets/dive/lampwell/lw_column_8_5m.glb",
+        "primitives": 9,
+        "skins": 0,
+        "triangles": 6764
+      },
+      {
+        "animations": 0,
+        "embedded_image_mb": 0.0,
+        "embedded_images": 0,
+        "embedded_images_with_identical_sibling_png": 0,
+        "generate_lods": "true",
+        "mb": 0.07,
+        "meshes": 3,
+        "morph_targets": 0,
+        "path": "assets/dive/lampwell/lw_court_edge_4m.glb",
+        "primitives": 7,
+        "skins": 0,
+        "triangles": 1044
+      },
+      {
+        "animations": 0,
+        "embedded_image_mb": 0.0,
+        "embedded_images": 0,
+        "embedded_images_with_identical_sibling_png": 0,
+        "generate_lods": "true",
+        "mb": 0.08,
+        "meshes": 2,
+        "morph_targets": 0,
+        "path": "assets/dive/lampwell/lw_lamp_bowl.glb",
+        "primitives": 6,
+        "skins": 0,
+        "triangles": 1868
+      },
+      {
+        "animations": 0,
+        "embedded_image_mb": 0.0,
+        "embedded_images": 0,
+        "embedded_images_with_identical_sibling_png": 0,
+        "generate_lods": "true",
+        "mb": 0.71,
+        "meshes": 5,
+        "morph_targets": 0,
+        "path": "assets/dive/lampwell/lw_lampwell_16m.glb",
+        "primitives": 13,
+        "skins": 0,
+        "triangles": 18068
+      },
+      {
+        "animations": 0,
+        "embedded_image_mb": 0.0,
+        "embedded_images": 0,
+        "embedded_images_with_identical_sibling_png": 0,
+        "generate_lods": "true",
+        "mb": 0.03,
+        "meshes": 3,
+        "morph_targets": 0,
+        "path": "assets/dive/lampwell/lw_paving_4x4.glb",
+        "primitives": 3,
+        "skins": 0,
+        "triangles": 456
+      },
+      {
+        "animations": 0,
+        "embedded_image_mb": 0.0,
+        "embedded_images": 0,
+        "embedded_images_with_identical_sibling_png": 0,
+        "generate_lods": "true",
+        "mb": 0.24,
+        "meshes": 4,
+        "morph_targets": 0,
+        "path": "assets/dive/lampwell/lw_threshold_arch.glb",
+        "primitives": 8,
+        "skins": 0,
+        "triangles": 3688
+      },
+      {
+        "animations": 0,
+        "embedded_image_mb": 0.0,
+        "embedded_images": 0,
+        "embedded_images_with_identical_sibling_png": 0,
+        "generate_lods": "true",
+        "mb": 0.06,
+        "meshes": 3,
+        "morph_targets": 0,
+        "path": "assets/dive/lampwell/lw_wall_4m.glb",
+        "primitives": 6,
+        "skins": 0,
+        "triangles": 912
+      },
+      {
+        "animations": 0,
+        "embedded_image_mb": 0.28,
+        "embedded_images": 1,
+        "embedded_images_with_identical_sibling_png": 1,
+        "generate_lods": "true",
+        "mb": 0.37,
+        "meshes": 3,
+        "morph_targets": 0,
+        "path": "assets/props/cafe/cafe_bar_towel.glb",
+        "primitives": 3,
+        "skins": 0,
+        "triangles": 3600
+      },
+      {
+        "animations": 0,
+        "embedded_image_mb": 0.0,
+        "embedded_images": 0,
+        "embedded_images_with_identical_sibling_png": 0,
+        "generate_lods": "true",
+        "mb": 0.07,
+        "meshes": 6,
+        "morph_targets": 0,
+        "path": "assets/props/cafe/cafe_cup_saucer.glb",
+        "primitives": 6,
+        "skins": 0,
+        "triangles": 2888
+      },
+      {
+        "animations": 0,
+        "embedded_image_mb": 0.42,
+        "embedded_images": 2,
+        "embedded_images_with_identical_sibling_png": 2,
+        "generate_lods": "true",
+        "mb": 0.43,
+        "meshes": 4,
+        "morph_targets": 0,
+        "path": "assets/props/cafe/cafe_menu_card.glb",
+        "primitives": 4,
+        "skins": 0,
+        "triangles": 176
+      },
+      {
+        "animations": 0,
+        "embedded_image_mb": 0.0,
+        "embedded_images": 0,
+        "embedded_images_with_identical_sibling_png": 0,
+        "generate_lods": "true",
+        "mb": 0.03,
+        "meshes": 3,
+        "morph_targets": 0,
+        "path": "assets/props/cafe/cafe_milk_pitcher.glb",
+        "primitives": 3,
+        "skins": 0,
+        "triangles": 1324
+      },
+      {
+        "animations": 0,
+        "embedded_image_mb": 0.0,
+        "embedded_images": 0,
+        "embedded_images_with_identical_sibling_png": 0,
+        "generate_lods": "true",
+        "mb": 0.04,
+        "meshes": 14,
+        "morph_targets": 0,
+        "path": "assets/props/cafe/cafe_napkin_holder.glb",
+        "primitives": 14,
+        "skins": 0,
+        "triangles": 1016
+      },
+      {
+        "animations": 0,
+        "embedded_image_mb": 0.49,
+        "embedded_images": 1,
+        "embedded_images_with_identical_sibling_png": 1,
+        "generate_lods": "true",
+        "mb": 0.54,
+        "meshes": 5,
+        "morph_targets": 0,
+        "path": "assets/props/cafe/cafe_serving_tray.glb",
+        "primitives": 5,
+        "skins": 0,
+        "triangles": 2000
+      },
+      {
+        "animations": 0,
+        "embedded_image_mb": 0.0,
+        "embedded_images": 0,
+        "embedded_images_with_identical_sibling_png": 0,
+        "generate_lods": "true",
+        "mb": 0.1,
+        "meshes": 23,
+        "morph_targets": 0,
+        "path": "assets/props/cafe/cafe_stir_sticks.glb",
+        "primitives": 23,
+        "skins": 0,
+        "triangles": 1400
+      },
+      {
+        "animations": 0,
+        "embedded_image_mb": 0.0,
+        "embedded_images": 0,
+        "embedded_images_with_identical_sibling_png": 0,
+        "generate_lods": "true",
+        "mb": 0.05,
+        "meshes": 4,
+        "morph_targets": 0,
+        "path": "assets/props/cafe/cafe_sugar_jar.glb",
+        "primitives": 4,
+        "skins": 0,
+        "triangles": 1964
+      },
+      {
+        "animations": 0,
+        "embedded_image_mb": 0.0,
+        "embedded_images": 0,
+        "embedded_images_with_identical_sibling_png": 0,
+        "generate_lods": "true",
+        "mb": 0.13,
+        "meshes": 51,
+        "morph_targets": 0,
+        "path": "assets/props/cafe/cafe_tip_jar.glb",
+        "primitives": 51,
+        "skins": 0,
+        "triangles": 3788
+      },
+      {
+        "animations": 0,
+        "embedded_image_mb": 0.0,
+        "embedded_images": 0,
+        "embedded_images_with_identical_sibling_png": 0,
+        "generate_lods": "true",
+        "mb": 0.06,
+        "meshes": 4,
+        "morph_targets": 0,
+        "path": "assets/props/cafe/cafe_togo_cup.glb",
+        "primitives": 4,
+        "skins": 0,
+        "triangles": 2412
+      },
+      {
+        "animations": 0,
+        "embedded_image_mb": 0.0,
+        "embedded_images": 0,
+        "embedded_images_with_identical_sibling_png": 0,
+        "generate_lods": "true",
+        "mb": 0.08,
+        "meshes": 3,
+        "morph_targets": 0,
+        "path": "assets/props/cafe/cafe_wipe_cloths.glb",
+        "primitives": 3,
+        "skins": 0,
+        "triangles": 3600
+      },
+      {
+        "animations": 0,
+        "embedded_image_mb": 0.01,
+        "embedded_images": 1,
+        "embedded_images_with_identical_sibling_png": 1,
+        "generate_lods": "true",
+        "mb": 0.03,
+        "meshes": 7,
+        "morph_targets": 0,
+        "path": "assets/props/dorm/box_ifixit_M00IL8P50.glb",
+        "primitives": 7,
+        "skins": 0,
+        "triangles": 170
+      },
+      {
+        "animations": 0,
+        "embedded_image_mb": 0.02,
+        "embedded_images": 1,
+        "embedded_images_with_identical_sibling_png": 1,
+        "generate_lods": "true",
+        "mb": 0.03,
+        "meshes": 7,
+        "morph_targets": 0,
+        "path": "assets/props/dorm/box_sonnet_GNZEZ75PF.glb",
+        "primitives": 7,
+        "skins": 0,
+        "triangles": 170
+      },
+      {
+        "animations": 0,
+        "embedded_image_mb": 0.5,
+        "embedded_images": 1,
+        "embedded_images_with_identical_sibling_png": 1,
+        "generate_lods": "true",
+        "mb": 0.7,
+        "meshes": 49,
+        "morph_targets": 0,
+        "path": "assets/props/dorm/case-fractal-north-xl.glb",
+        "primitives": 49,
+        "skins": 0,
+        "triangles": 3352
+      },
+      {
+        "animations": 0,
+        "embedded_image_mb": 0.0,
+        "embedded_images": 0,
+        "embedded_images_with_identical_sibling_png": 0,
+        "generate_lods": "true",
+        "mb": 0.01,
+        "meshes": 2,
+        "morph_targets": 0,
+        "path": "assets/props/dorm/case-fractal-north-xl_side_panel.glb",
+        "primitives": 2,
+        "skins": 0,
+        "triangles": 120
+      },
+      {
+        "animations": 0,
+        "embedded_image_mb": 0.27,
+        "embedded_images": 1,
+        "embedded_images_with_identical_sibling_png": 1,
+        "generate_lods": "true",
+        "mb": 0.33,
+        "meshes": 13,
+        "morph_targets": 0,
+        "path": "assets/props/dorm/cpu-ryzen9-9950x.glb",
+        "primitives": 13,
+        "skins": 0,
+        "triangles": 1154
+      },
+      {
+        "animations": 0,
+        "embedded_image_mb": 0.0,
+        "embedded_images": 0,
+        "embedded_images_with_identical_sibling_png": 0,
+        "generate_lods": "true",
+        "mb": 0.15,
+        "meshes": 35,
+        "morph_targets": 0,
+        "path": "assets/props/dorm/cpu-ryzen9-9950x_aio240.glb",
+        "primitives": 35,
+        "skins": 0,
+        "triangles": 5476
+      },
+      {
+        "animations": 0,
+        "embedded_image_mb": 0.01,
+        "embedded_images": 2,
+        "embedded_images_with_identical_sibling_png": 2,
+        "generate_lods": "true",
+        "mb": 0.05,
+        "meshes": 14,
+        "morph_targets": 0,
+        "path": "assets/props/dorm/crucial-ddr4-16gb.glb",
+        "primitives": 14,
+        "skins": 0,
+        "triangles": 474
+      },
+      {
+        "animations": 0,
+        "embedded_image_mb": 0.0,
+        "embedded_images": 0,
+        "embedded_images_with_identical_sibling_png": 0,
+        "generate_lods": "true",
+        "mb": 0.24,
+        "meshes": 56,
+        "morph_targets": 0,
+        "path": "assets/props/dorm/gpu-msi-rtx5080.glb",
+        "primitives": 56,
+        "skins": 0,
+        "triangles": 8384
+      },
+      {
+        "animations": 0,
+        "embedded_image_mb": 0.0,
+        "embedded_images": 0,
+        "embedded_images_with_identical_sibling_png": 0,
+        "generate_lods": "true",
+        "mb": 0.12,
+        "meshes": 9,
+        "morph_targets": 0,
+        "path": "assets/props/dorm/ifixit-antistatic-strap.glb",
+        "primitives": 9,
+        "skins": 0,
+        "triangles": 3464
+      },
+      {
+        "animations": 0,
+        "embedded_image_mb": 0.0,
+        "embedded_images": 0,
+        "embedded_images_with_identical_sibling_png": 0,
+        "generate_lods": "true",
+        "mb": 0.08,
+        "meshes": 32,
+        "morph_targets": 0,
+        "path": "assets/props/dorm/ifixit-essential-toolkit.glb",
+        "primitives": 32,
+        "skins": 0,
+        "triangles": 1900
+      },
+      {
+        "animations": 0,
+        "embedded_image_mb": 0.01,
+        "embedded_images": 2,
+        "embedded_images_with_identical_sibling_png": 2,
+        "generate_lods": "true",
+        "mb": 0.03,
+        "meshes": 6,
+        "morph_targets": 0,
+        "path": "assets/props/dorm/kingston-nv3-2tb.glb",
+        "primitives": 6,
+        "skins": 0,
+        "triangles": 172
+      },
+      {
+        "animations": 0,
+        "embedded_image_mb": 0.0,
+        "embedded_images": 0,
+        "embedded_images_with_identical_sibling_png": 0,
+        "generate_lods": "true",
+        "mb": 0.18,
+        "meshes": 48,
+        "morph_targets": 0,
+        "path": "assets/props/dorm/mobo-asus-proart-x870e.glb",
+        "primitives": 48,
+        "skins": 0,
+        "triangles": 2492
+      },
+      {
+        "animations": 0,
+        "embedded_image_mb": 0.0,
+        "embedded_images": 0,
+        "embedded_images_with_identical_sibling_png": 0,
+        "generate_lods": "true",
+        "mb": 0.01,
+        "meshes": 3,
+        "morph_targets": 0,
+        "path": "assets/props/dorm/planned_price_tag.glb",
+        "primitives": 3,
+        "skins": 0,
+        "triangles": 228
+      },
+      {
+        "animations": 0,
+        "embedded_image_mb": 0.01,
+        "embedded_images": 1,
+        "embedded_images_with_identical_sibling_png": 1,
+        "generate_lods": "true",
+        "mb": 0.13,
+        "meshes": 27,
+        "morph_targets": 0,
+        "path": "assets/props/dorm/psu-corsair-rm1000x-shift.glb",
+        "primitives": 27,
+        "skins": 0,
+        "triangles": 2538
+      },
+      {
+        "animations": 0,
+        "embedded_image_mb": 0.01,
+        "embedded_images": 2,
+        "embedded_images_with_identical_sibling_png": 2,
+        "generate_lods": "true",
+        "mb": 0.04,
+        "meshes": 12,
+        "morph_targets": 0,
+        "path": "assets/props/dorm/ram-klevv-64gb-ddr5.glb",
+        "primitives": 12,
+        "skins": 0,
+        "triangles": 712
+      },
+      {
+        "animations": 0,
+        "embedded_image_mb": 0.01,
+        "embedded_images": 2,
+        "embedded_images_with_identical_sibling_png": 2,
+        "generate_lods": "true",
+        "mb": 0.03,
+        "meshes": 6,
+        "morph_targets": 0,
+        "path": "assets/props/dorm/ram-klevv-64gb-ddr5_module.glb",
+        "primitives": 6,
+        "skins": 0,
+        "triangles": 356
+      },
+      {
+        "animations": 0,
+        "embedded_image_mb": 0.01,
+        "embedded_images": 1,
+        "embedded_images_with_identical_sibling_png": 1,
+        "generate_lods": "true",
+        "mb": 0.05,
+        "meshes": 7,
+        "morph_targets": 0,
+        "path": "assets/props/dorm/ruggard-case.glb",
+        "primitives": 7,
+        "skins": 0,
+        "triangles": 1698
+      },
+      {
+        "animations": 0,
+        "embedded_image_mb": 0.0,
+        "embedded_images": 0,
+        "embedded_images_with_identical_sibling_png": 0,
+        "generate_lods": "true",
+        "mb": 0.03,
+        "meshes": 5,
+        "morph_targets": 0,
+        "path": "assets/props/dorm/sandisk-portable-ssd-2tb.glb",
+        "primitives": 5,
+        "skins": 0,
+        "triangles": 1088
+      },
+      {
+        "animations": 0,
+        "embedded_image_mb": 0.01,
+        "embedded_images": 2,
+        "embedded_images_with_identical_sibling_png": 2,
+        "generate_lods": "true",
+        "mb": 0.02,
+        "meshes": 6,
+        "morph_targets": 0,
+        "path": "assets/props/dorm/ssd-samsung-990pro-2tb.glb",
+        "primitives": 6,
+        "skins": 0,
+        "triangles": 172
+      },
+      {
+        "animations": 4,
+        "embedded_image_mb": 0.0,
+        "embedded_images": 0,
+        "embedded_images_with_identical_sibling_png": 0,
+        "generate_lods": "true",
+        "mb": 0.14,
+        "meshes": 22,
+        "morph_targets": 0,
+        "path": "assets/props/gull/gull.glb",
+        "primitives": 22,
+        "skins": 1,
+        "triangles": 1412
+      },
+      {
+        "animations": 0,
+        "embedded_image_mb": 0.08,
+        "embedded_images": 1,
+        "embedded_images_with_identical_sibling_png": 1,
+        "generate_lods": "true",
+        "mb": 0.31,
+        "meshes": 24,
+        "morph_targets": 0,
+        "path": "assets/props/hobby/guitar_case_acoustic.glb",
+        "primitives": 24,
+        "skins": 0,
+        "triangles": 8720
+      },
+      {
+        "animations": 0,
+        "embedded_image_mb": 0.73,
+        "embedded_images": 1,
+        "embedded_images_with_identical_sibling_png": 1,
+        "generate_lods": "true",
+        "mb": 0.95,
+        "meshes": 24,
+        "morph_targets": 0,
+        "path": "assets/props/hobby/guitar_case_electric.glb",
+        "primitives": 24,
+        "skins": 0,
+        "triangles": 8656
+      },
+      {
+        "animations": 0,
+        "embedded_image_mb": 0.0,
+        "embedded_images": 0,
+        "embedded_images_with_identical_sibling_png": 0,
+        "generate_lods": "true",
+        "mb": 0.1,
+        "meshes": 29,
+        "morph_targets": 0,
+        "path": "assets/props/hobby/knight_figurine.glb",
+        "primitives": 29,
+        "skins": 0,
+        "triangles": 2806
+      },
+      {
+        "animations": 0,
+        "embedded_image_mb": 0.03,
+        "embedded_images": 1,
+        "embedded_images_with_identical_sibling_png": 1,
+        "generate_lods": "true",
+        "mb": 0.04,
+        "meshes": 3,
+        "morph_targets": 0,
+        "path": "assets/props/hobby/model_kit_iron_kestrel.glb",
+        "primitives": 3,
+        "skins": 0,
+        "triangles": 154
+      },
+      {
+        "animations": 0,
+        "embedded_image_mb": 0.03,
+        "embedded_images": 1,
+        "embedded_images_with_identical_sibling_png": 1,
+        "generate_lods": "true",
+        "mb": 0.04,
+        "meshes": 3,
+        "morph_targets": 0,
+        "path": "assets/props/hobby/model_kit_moonhop.glb",
+        "primitives": 3,
+        "skins": 0,
+        "triangles": 154
+      },
+      {
+        "animations": 0,
+        "embedded_image_mb": 0.03,
+        "embedded_images": 1,
+        "embedded_images_with_identical_sibling_png": 1,
+        "generate_lods": "true",
+        "mb": 0.04,
+        "meshes": 3,
+        "morph_targets": 0,
+        "path": "assets/props/hobby/model_kit_starhawk.glb",
+        "primitives": 3,
+        "skins": 0,
+        "triangles": 154
+      },
+      {
+        "animations": 0,
+        "embedded_image_mb": 0.0,
+        "embedded_images": 0,
+        "embedded_images_with_identical_sibling_png": 0,
+        "generate_lods": "true",
+        "mb": 0.05,
+        "meshes": 14,
+        "morph_targets": 0,
+        "path": "assets/props/hobby/model_ship_built_starhawk.glb",
+        "primitives": 14,
+        "skins": 0,
+        "triangles": 1384
+      },
+      {
+        "animations": 0,
+        "embedded_image_mb": 0.67,
+        "embedded_images": 3,
+        "embedded_images_with_identical_sibling_png": 3,
+        "generate_lods": "true",
+        "mb": 0.8,
+        "meshes": 33,
+        "morph_targets": 0,
+        "path": "assets/props/hobby/practice_amp.glb",
+        "primitives": 33,
+        "skins": 0,
+        "triangles": 4002
+      },
+      {
+        "animations": 0,
+        "embedded_image_mb": 0.02,
+        "embedded_images": 1,
+        "embedded_images_with_identical_sibling_png": 1,
+        "generate_lods": "true",
+        "mb": 0.35,
+        "meshes": 51,
+        "morph_targets": 0,
+        "path": "assets/props/hobby/work_caps_stack.glb",
+        "primitives": 51,
+        "skins": 0,
+        "triangles": 10962
+      },
+      {
+        "animations": 0,
+        "embedded_image_mb": 0.39,
+        "embedded_images": 1,
+        "embedded_images_with_identical_sibling_png": 1,
+        "generate_lods": "true",
+        "mb": 0.45,
+        "meshes": 20,
+        "morph_targets": 0,
+        "path": "assets/props/quiet/carved_bird.glb",
+        "primitives": 20,
+        "skins": 0,
+        "triangles": 692
+      },
+      {
+        "animations": 0,
+        "embedded_image_mb": 3.91,
+        "embedded_images": 3,
+        "embedded_images_with_identical_sibling_png": 3,
+        "generate_lods": "true",
+        "mb": 3.99,
+        "meshes": 20,
+        "morph_targets": 0,
+        "path": "assets/props/quiet/carved_bird_inspect.glb",
+        "primitives": 20,
+        "skins": 0,
+        "triangles": 1484
+      },
+      {
+        "animations": 0,
+        "embedded_image_mb": 0.27,
+        "embedded_images": 2,
+        "embedded_images_with_identical_sibling_png": 2,
+        "generate_lods": "true",
+        "mb": 0.3,
+        "meshes": 7,
+        "morph_targets": 0,
+        "path": "assets/props/quiet/notebook_name_log_closed.glb",
+        "primitives": 7,
+        "skins": 0,
+        "triangles": 690
+      },
+      {
+        "animations": 0,
+        "embedded_image_mb": 3.45,
+        "embedded_images": 3,
+        "embedded_images_with_identical_sibling_png": 3,
+        "generate_lods": "true",
+        "mb": 3.49,
+        "meshes": 12,
+        "morph_targets": 0,
+        "path": "assets/props/quiet/notebook_name_log_closed_inspect.glb",
+        "primitives": 12,
+        "skins": 0,
+        "triangles": 910
+      },
+      {
+        "animations": 0,
+        "embedded_image_mb": 5.66,
+        "embedded_images": 4,
+        "embedded_images_with_identical_sibling_png": 4,
+        "generate_lods": "true",
+        "mb": 5.68,
+        "meshes": 6,
+        "morph_targets": 0,
+        "path": "assets/props/quiet/notebook_name_log_open_inspect.glb",
+        "primitives": 6,
+        "skins": 0,
+        "triangles": 372
+      }
+    ],
+    "orphan_imports": 0,
+    "possibly_unused": 0,
+    "res_references": 206
+  },
+  "summary": {
+    "by_check": {
+      "duplicate_file": 20,
+      "embedded_texture_duplicate": 32,
+      "giant_file": 10,
+      "import_cache_extra_variants": 1,
+      "junk_file": 1,
+      "license_unlogged": 3,
+      "log_files": 1,
+      "missing_reference_example": 4,
+      "missing_reference_optional": 3,
+      "normal_map_flag": 4,
+      "stale_import_cache": 1,
+      "texture_no_mipmaps": 19,
+      "texture_not_vram_compressed": 19,
+      "texture_npot": 21,
+      "texture_oversized": 6,
+      "ui_mipmaps": 139
+    },
+    "errors": 0,
+    "info": 190,
+    "warnings": 94
+  },
+  "tool": "godot_asset_lint",
+  "version": "1.0.0"
+}

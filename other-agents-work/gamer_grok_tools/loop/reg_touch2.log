@@ -1,0 +1,82 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+INFILL {"alley":11,"back":52,"bikes":50,"cars":22,"corner":3,"mural":11,"parking":7,"shops":43} rejected: {"bounds":738,"placed":234,"rules":1474,"slope":198,"solid":2891}
+DENSITY pole 55
+DENSITY meter 74
+DENSITY bollard 228
+DENSITY stop 17
+DENSITY wire 48
+CAMERA_COLLIDERS 3
+TRAFFIC density=off cars=0 (headless: off unless --traffic) net={ "nodes": 21, "lanes": 53, "moves": 98, "kinds": { "none": 5, "stop": 12, "signal": 2, "dead": 2 }, "lane_m": 4246 }
+TOUCH_NOTE window (64, 64) canvas (1280.0, 720.0)
+TOUCH_OK   --touch-ui: overlay on from the start
+TOUCH_OK   --touch-ui: LMB lifted from dive_attack while touch is on
+TOUCH_OK   touch: mouse not captured after a tap
+TOUCH_OK   mode off: saved + overlay inactive
+TOUCH_OK   mode off: LMB binding restored
+TOUCH_OK   mode off: Touch chip only on a touch device
+TOUCH_OK   mode on: saved + overlay active
+TOUCH_OK   mode auto: saved, stays on after a touch / --touch-ui
+TOUCH_OK   load_settings reads touch_controls_mode back
+TOUCH_OK   context town (got town)
+TOUCH_OK   town buttons: Menu Planner Interact Jump Board Punch Sprint
+TOUCH_OK   town target interact r=50 (>= 72 px wide)
+TOUCH_OK   town target jump r=54 (>= 72 px wide)
+TOUCH_OK   town target board r=42 (>= 72 px wide)
+TOUCH_OK   town target punch r=36 (>= 72 px wide)
+TOUCH_OK   town target sprint r=38 (>= 72 px wide)
+TOUCH_OK   Interact shows the prompt verb (Talk)
+TOUCH_OK   Interact shows the prompt verb (Use)
+TOUCH_OK   stick up -> move_forward 0.95
+TOUCH_OK   full push -> jog
+TOUCH_OK   half push right -> analog move_right 0.52, forward released
+TOUCH_OK   right drag (index 1) turns the camera while the stick is held (yaw -0.68 pitch -0.16)
+TOUCH_OK   stick still held during the look drag (multi-touch)
+TOUCH_OK   Jump button holds jump
+TOUCH_OK   a drag that starts on a button never turns the camera
+TOUCH_OK   touch-up releases move_* and jump
+TOUCH_OK   Sprint toggle on
+TOUCH_OK   Sprint toggle + stick -> Jules sprints (gait sprint)
+TOUCH_OK   Sprint toggle off
+TOUCH_OK   Menu pauses and releases a held button
+TOUCH_OK   Menu closes back to town
+TOUCH_OK   dialogue: stick + action buttons hidden
+TOUCH_OK   dialogue rows are tap targets (56 px)
+TOUCH_OK   tapping choice 2 picks it (got 1)
+TOUCH_OK   context dive (got dive)
+TOUCH_OK   Dive with touch: mouse not captured
+TOUCH_OK   dive buttons: Attack Parry Dodge Rise Log Out Menu
+TOUCH_OK   Attack tap -> light attack (act attack heavy false)
+TOUCH_OK   Attack held 0.45 s -> heavy attack (act attack heavy true)
+TOUCH_OK   Parry button -> dive_parry (parry_t 0.05)
+TOUCH_OK   Dodge button -> dive_dodge (act dodge)
+TOUCH_OK   Rise button -> dive_rise_step
+TOUCH_OK   Dive right drag turns the Dive camera (-0.54)
+TOUCH_OK   Log Out not before 0.5 s
+TOUCH_OK   Log Out held 0.6 s -> exit
+TOUCH_OK   logged out: back to town, nothing held
+WARNING: Can't change the size of a `SubViewport` with a `SubViewportContainer` parent that has `stretch` enabled. Set `SubViewportContainer.stretch` to `false` to allow changing the size manually.
+     at: _internal_set_size (scene/main/viewport.cpp:5627)
+     GDScript backtrace (most recent call first):
+         [0] setup (res://scripts/arcade/arcade_host.gd:51)
+         [1] arcade (res://scripts/main.gd:356)
+         [2] _run (res://tools/agent_client/touch_controls_check.gd:320)
+         [3] _frames (res://tools/agent_client/touch_controls_check.gd:38)
+TOUCH_OK   Parry Pulse: context arcade (got arcade)
+TOUCH_OK   arcade buttons: PARRY DODGE ATTACK Exit
+TOUCH_OK   arcade buttons are big (r >= 60)
+TOUCH_OK   ATTACK holds dive_attack for the cabinet
+TOUCH_OK   PARRY + ATTACK at once (multi-touch)
+TOUCH_OK   arcade buttons release
+TOUCH_OK   Exit leaves Parry Pulse
+TOUCH_OK   off: desktop bindings back
+TOUCH_NOTE settings file restored (removed, none before)
+TOUCH_CONTROLS_CHECK PASS 54/54
+WARNING: 1160 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools12BucketMediumE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: 1149 RID allocations of type 'N13RendererDummy15MaterialStorage13DummyMaterialE' were leaked at exit.
+ERROR: 5 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

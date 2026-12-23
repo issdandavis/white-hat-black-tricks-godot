@@ -1,0 +1,7 @@
+feat(fp): first-person self body view, live self edit, AI self-model, out-of-body / mirror / VR player modes
+
+- I: VR player (full dive) first-person view from just past the face; body turns to face the view; head hidden for that camera only
+- F3: self edit with a second device (gamepad / mouse / touch), hand joint model, undo/redo, save/load, makeup tints
+- F4: out-of-body headless fly-around for gameplay and editing; F6: live mirror framed on face and upper body
+- AI self-model observation + avoidance layer; AgentBridge self_model / self_model_edit; OpenXR path (untested on headset)
+- tools/fp_body_edit_check.gd, tools/fp_body_edit_stills.gd, renders/fp_body_edit

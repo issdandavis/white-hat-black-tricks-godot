@@ -1,0 +1,3283 @@
+<!DOCTYPE HTML>
+<html lang="ja">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PN9RH8F');</script>
+<!-- End Google Tag Manager -->
+
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+<meta name="apple-mobile-web-app-title" content="CGW">
+<meta name="format-detection" content="telephone=no">
+
+
+<title>実在感を支える画づくりの妙〜『FINAL FANTASY VII REMAKE』（3）VFX＆ライティング</title>
+
+<meta name="description" content="
+世界に冠たるRPG『FINAL FANTASY』（以下、FF）シリーズの中でも屈指の人気を誇る『..." />
+<meta name="keywords" content="特集,CGWORLD,CGワールド,CG,3DCG,映像" />
+<meta property="og:title" content="実在感を支える画づくりの妙〜『FINAL FANTASY VII REMAKE』（3）VFX＆ライティング">
+
+<meta property="og:description" content="
+世界に冠たるRPG『FINAL FANTASY』（以下、FF）シリーズの中でも屈指の人気を誇る『...">
+<meta property="og:site_name" content="CG・映像の専門情報サイト | CGWORLD.jp">
+<meta property="og:type" content="website">
+
+<meta property="og:image" content="https://cgworld.jp/feature/assets_c/2020/12/main-thumb-640x427-16222.jpg">
+
+<meta property="og:url" content="https://cgworld.jp/feature/202012-ffvll-03.html">
+<meta property="fb:app_id" content="105684462869932">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://cgworld.jp/feature/202012-ffvll-03.html" />
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="shortcut icon" href="/assets/image/favicon.ico">
+<link rel="shortcut icon" href="/assets_new2021/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets_new2021/css/colorbox.css">
+<link rel="stylesheet" href="/assets_new2021/css/style.css?20267270322">
+<script src="//ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script type="text/javascript" src="/assets/js/head.js"></script>
+<script type="text/javascript" src="//typesquare.com/accessor/script/typesquare.js?ghCBlsphCdY%3D" charset="utf-8"></script>
+<link rel="stylesheet" href="/assets_new2021/css/old_article.css">
+</head>
+
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PN9RH8F"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<script>
+//Androidの場合のみbodyにclassを追加
+if(/Android/.test(window.navigator.userAgent)){
+	document.getElementsByTagName("body")[0].setAttribute("class","android");
+}
+</script>
+	<div class="wrapper">
+		<!-- header -->
+<header class="header "><!-- ログイン時loginクラス付与 -->
+	<div class="header_left">
+		<div class="header_menu js-menu">
+			<div class="hamburger"><span></span><span></span><span></span></div>
+			<span class="header_menu_text pc_only">MENU</span>
+		</div>
+    	<h1 class="header_title"><a class="header_logo" href="/"><img src="/assets_new2021/img/logo.svg" alt="CGWORLD.JP"></a></h1>
+	</div>
+	<ul class="header_right">
+    	    	<!-- ログイン前表示 -->
+		<li class="header_item header_login_before pc_only">
+			<a class="link modal-open" href="" data-target="modal_account"><i class="link_icon icon-human_add"></i>アカウント作成</a>
+        	<a class="link header_login modal-open" data-target="modal_account"><i class="link_icon icon-login"></i>ログイン</a>
+		</li>
+		<!-- /ログイン前表示 -->
+    			<!-- マイページのみ表示 -->
+		<li class="header_item header_logout header_login_after pc_only">
+			<a class="link" href="/mt/mt-auth.cgi?action=Logout&callback_url=https://cgworld.jp/feature/202012-ffvll-03.html"><i class="link_icon icon-logout"></i>ログアウト</a>
+		</li>
+		<!-- /マイページのみ表示 -->
+		<li class="header_item header_language">
+			<select class="header_language_select" onchange="doGTranslate(this);">
+				<option value="">LANGUAGE</option>
+				<option value="ja|en">English</option>
+				<option value="ja|zh-CN">简体中文</option>
+				<option value="ja|zh-TW">繁體中文</option>
+				<option value="ja|ko">한국어</option>
+				<option value="ja|fr">Français</option>
+				<option value="ja|de">Deutsch</option>
+				<option value="ja|it">Italiano</option>
+				<option value="ja|es">Español</option>
+				<option value="ja|th">แบบไทย</option>
+				<option value="ja|ru">Русский</option>
+				<option value="ja|vi">Tiếng Việt</option>
+			</select>
+			<div id="google_translate_element2" class="header_language_translate"></div>
+		</li>
+		<li class="header_item header_mypage_hidden pc_only">
+        
+        <a class="btn btn_border" href="/stdatabase/">スタジオ一覧</a>
+        <a class="btn btn_red" href="/jobs/">求人</a>
+		</li>
+	</ul>
+
+	<!-- nav -->
+	<nav class="nav">
+	<div class="nav_content">
+        		<!-- ログイン前表示 -->
+		<div class="nav_user header_login_before sp_only">
+			<div class="nav_noid"><i class="nav_noid_icon icon-human"></i>No Account ID</div>
+			<ul class="nav_btns">
+				<li class="nav_btns_item"><a class="link btn_border modal-open" href="" data-target="modal_account"><i class="link_icon icon-human_add"></i>アカウント作成</a></li>
+				<li class="nav_btns_item"><a class="link btn_border modal-open" href="" data-target="modal_account"><i class="link_icon icon-login"></i>ログイン</a></li>
+			</ul>
+		</div>
+		<!-- /ログイン前表示 -->
+        		<ul class="nav_list">
+                    	<li class="nav_item"><a class="nav_link" href="/flashnews/"><i class="nav_link_icon icon-news"></i>ニュース</a></li>
+        	<li class="nav_item"><a class="nav_link" href="/regular/"><i class="nav_link_icon icon-serialization"></i>連載</a></li>
+        	<li class="nav_item"><a class="nav_link" href="/special-feature/"><i class="nav_link_icon icon-star"></i>スペシャルコンテンツ</a></li>
+        	<li class="nav_item"><a class="nav_link" href="/terms/"><i class="nav_link_icon icon-term"></i>CG用語辞典</a></li>
+			<li class="nav_item nav_item_search pc_only">
+				<form method="get" action="https://cgworld.jp/mt/mt-search.cgi">
+<input type="hidden" name="SearchSortBy" value="authored_on" />
+<input type="hidden" name="SearchResultDisplay" value="descend" />
+<input type="hidden" name="IncludeBlogs" value="2,3,4,8,11,35,36,37" />
+<input type="hidden" name="blog_id" value="1" />
+<div class="search">
+<i class="icon-search"></i>
+<input class="search_input" type="text" name="search" placeholder="キーワードを入力して検索">
+</div>
+</form>
+			</li>
+			<li class="nav_item nav_item_category pc_only">
+	<span class="nav_accordion js-accordion">ソフト別</span>
+	<div class="nav_category">
+		<ul class="tag_list pc_only">
+			
+
+	
+	
+
+		
+			
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+
+		
+			
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+
+		
+			
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+
+		
+			
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+
+	
+
+
+        	
+			
+				
+					
+					<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/maya">Maya</a></li>
+        			
+				
+					
+					<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/aftereffects">After Effects</a></li>
+        			
+				
+					
+					<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/3dsmax">3ds Max</a></li>
+        			
+				
+					
+					<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/blender">Blender</a></li>
+        			
+				
+					
+					<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/houdini">Houdini</a></li>
+        			
+				
+					
+					<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/zbrush">ZBrush</a></li>
+        			
+				
+					
+					<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/photoshop">Photoshop</a></li>
+        			
+				
+					
+					<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/substance-3d-painter">Substance 3D Painter</a></li>
+        			
+				
+					
+					<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/unrealengine">Unreal Engine</a></li>
+        			
+				
+					
+					<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/unity">Unity</a></li>
+        			
+				
+			
+        	
+		</ul>
+	</div>
+</li>
+<li class="nav_item nav_item_category pc_only">
+	<span class="nav_accordion js-accordion">作業工程別</span>
+	<div class="nav_category">
+		<ul class="tag_list pc_only">
+			
+
+	
+	
+
+		
+			
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+
+		
+			
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+
+		
+			
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+
+		
+			
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+
+	
+
+
+        	
+			
+				
+					
+					<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/conceptart">コンセプトアート</a></li>
+        			
+				
+					
+					<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/modeling">モデリング</a></li>
+        			
+				
+					
+					<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/animation-process">アニメーション</a></li>
+        			
+				
+					
+					<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/texture">テクスチャ</a></li>
+        			
+				
+					
+					<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/material">マテリアル</a></li>
+        			
+				
+					
+					<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/effect">エフェクト</a></li>
+        			
+				
+					
+					<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/writing">ライティング</a></li>
+        			
+				
+					
+					<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/rendering">レンダリング</a></li>
+        			
+				
+					
+					<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/composite">コンポジット</a></li>
+        			
+				
+					
+					<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/other-process">その他（作業工程別）</a></li>
+        			
+				
+			
+        	
+		</ul>
+	</div>
+</li>
+<li class="nav_item nav_item_category pc_only">
+	<span class="nav_accordion js-accordion">ジャンル別</span>
+	<div class="nav_category">
+		<ul class="tag_list pc_only">
+			
+
+	
+	
+
+		
+			
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+
+		
+			
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+
+		
+			
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+
+		
+			
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+
+	
+
+
+        	
+			
+				
+					
+					<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/game">ゲーム</a></li>
+        			
+				
+					
+					<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/animation-genre">アニメ</a></li>
+        			
+				
+					
+					<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/movie">映画</a></li>
+        			
+				
+					
+					<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/entertainmentmachine">遊技機</a></li>
+        			
+				
+					
+					<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/xr">xR</a></li>
+        			
+				
+					
+					<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/commercial">CM</a></li>
+        			
+				
+					
+					<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/mv-pv">MV/PV</a></li>
+        			
+				
+					
+					<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/manufacture">製造</a></li>
+        			
+				
+					
+					<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/construction">建築</a></li>
+        			
+				
+					
+					<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/apparel">アパレル</a></li>
+        			
+				
+			
+			
+		</ul>
+	</div>
+</li>
+<li class="nav_item nav_item_category pc_only">
+	<span class="nav_accordion js-accordion">テーマ別</span>
+	<div class="nav_category">
+		<ul class="tag_list pc_only">
+			
+
+	
+	
+
+		
+			
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+
+		
+			
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+
+		
+			
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+
+		
+			
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+			
+			
+			
+		
+
+	
+
+
+        	
+			
+				
+					
+					<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/event-report">イベントレポート</a></li>
+        			
+				
+					
+					<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/job-interview">求人企業インタビュー</a></li>
+        			
+				
+					
+					<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/hardware-verification">ハードウェア検証</a></li>
+        			
+				
+					
+					<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/creator-interview">クリエイターインタビュー</a></li>
+        			
+				
+					
+					<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/other-theme">その他（テーマ別）</a></li>
+        			
+				
+			
+        	
+		</ul>
+	</div>
+</li>
+			
+        	
+			
+        	
+			
+        	
+  				<li class="nav_item nav_item_category sp_only">
+    				<span class="nav_accordion js-accordion">ソフト別</span>
+    				<div class="nav_category">
+      					<ul class="tag_list">
+        					
+          						<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/maya/">Maya</a></li>
+        					
+          						<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/3dsmax/">3ds Max</a></li>
+        					
+          						<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/blender/">Blender</a></li>
+        					
+          						<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/houdini/">Houdini</a></li>
+        					
+          						<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/zbrush/">ZBrush</a></li>
+        					
+          						<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/photoshop/">Photoshop</a></li>
+        					
+          						<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/premiere/">Premiere</a></li>
+        					
+          						<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/substance-3d-painter/">Substance 3D Painter</a></li>
+        					
+          						<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/unrealengine/">Unreal Engine</a></li>
+        					
+          						<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/unity/">Unity</a></li>
+        					
+          						<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/aftereffects/">After Effects</a></li>
+        					
+          						<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/arnold/">arnold</a></li>
+        					
+          						<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/keyshot/">KeyShot</a></li>
+        					
+          						<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/lightwave/">LightWave</a></li>
+        					
+          						<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/mari/">Mari</a></li>
+        					
+          						<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/marvelousdesigner/">Marvelous designer</a></li>
+        					
+          						<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/nuke-software/">Nuke</a></li>
+        					
+          						<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/redshift/">Redshift</a></li>
+        					
+          						<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/substance-3d-designer/">Substance 3D Designer</a></li>
+        					
+          						<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/v-ray/">V-Ray</a></li>
+        					
+          						<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/cinema4d/">CINEMA 4D</a></li>
+        					
+          						<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/katana/">KATANA</a></li>
+        					
+          						<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/in-housetool/">インハウスツール</a></li>
+        					
+          						<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/other-software/">その他（ソフト別）</a></li>
+        					
+      					</ul>
+    				</div>
+  				</li>
+        	
+			
+        	
+			
+        	
+			
+			
+        	
+			
+        	
+			
+        	
+			
+        	
+			
+        	
+  				<li class="nav_item nav_item_category sp_only">
+    				<span class="nav_accordion js-accordion">作業工程別</span>
+    				<div class="nav_category">
+      					<ul class="tag_list">
+        					
+          						<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/conceptart/">コンセプトアート</a></li>
+        					
+          						<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/modeling/">モデリング</a></li>
+        					
+          						<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/animation-process/">アニメーション</a></li>
+        					
+          						<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/texture/">テクスチャ</a></li>
+        					
+          						<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/material/">マテリアル</a></li>
+        					
+          						<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/effect/">エフェクト</a></li>
+        					
+          						<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/writing/">ライティング</a></li>
+        					
+          						<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/rendering/">レンダリング</a></li>
+        					
+          						<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/composite/">コンポジット</a></li>
+        					
+          						<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/design-process/">デザイン</a></li>
+        					
+          						<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/lookdev/">ルックデヴ</a></li>
+        					
+          						<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/other-process/">その他（作業工程別）</a></li>
+        					
+      					</ul>
+    				</div>
+  				</li>
+        	
+			
+			
+        	
+			
+        	
+			
+        	
+			
+        	
+  				<li class="nav_item nav_item_category sp_only">
+    				<span class="nav_accordion js-accordion">ジャンル別</span>
+    				<div class="nav_category">
+      					<ul class="tag_list">
+        					
+          						<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/game/">ゲーム</a></li>
+        					
+          						<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/animation-genre/">アニメ</a></li>
+        					
+          						<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/movie/">映画</a></li>
+        					
+          						<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/entertainmentmachine/">遊技機</a></li>
+        					
+          						<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/xr/">xR</a></li>
+        					
+          						<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/commercial/">CM</a></li>
+        					
+          						<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/mv-pv/">MV/PV</a></li>
+        					
+          						<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/manufacture/">製造</a></li>
+        					
+          						<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/construction/">建築</a></li>
+        					
+          						<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/apparel/">アパレル</a></li>
+        					
+          						<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/tvshow/">TV</a></li>
+        					
+          						<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/livevideo/">ライブ映像</a></li>
+        					
+          						<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/car/">自動車</a></li>
+        					
+          						<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/medicalcare/">医療</a></li>
+        					
+          						<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/other-genre/">その他（ジャンル別）</a></li>
+        					
+      					</ul>
+    				</div>
+  				</li>
+        	
+			
+        	
+			
+        
+        	
+			
+        	
+  				<li class="nav_item nav_item_category sp_only">
+    				<span class="nav_accordion js-accordion">テーマ別</span>
+    				<div class="nav_category">
+      					<ul class="tag_list">
+        					
+          						<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/mouse-computer/">マウスコンピューター</a></li>
+        					
+          						<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/pc-koubou/">パソコン工房</a></li>
+        					
+          						<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/sycom/">サイコム</a></li>
+        					
+          						<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/event-report/">イベントレポート</a></li>
+        					
+          						<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/creator_pc/">クリエイターPC</a></li>
+        					
+          						<li class="tag_item"><a class="tag_link" href="https://cgworld.jp/creator-interview/">クリエイターインタビュー</a></li>
+        					
+      					</ul>
+    				</div>
+  				</li>
+        	
+			
+        	
+			
+        	
+			
+        	
+			
+		</ul>
+    	<div class="nav_cta_wrap sp_only">
+        	<div class="nav_btn_flex">
+            	<a class="btn btn_border sp_only" href="/stdatabase/">スタジオ一覧</a>
+    			<a class="btn btn_red sp_only" href="/jobs/">求人</a>
+        	</div>
+    	</div>
+		<ul class="nav_logo">
+			<li class="nav_logo_item"><a class="nav_logo_link" href="https://academy.cgworld.jp/" target="_blank"><img src="/assets_new2021/img/logo01.svg" alt="CGWORLD ONLINE ACADEMY"></a></li>
+			<li class="nav_logo_item"><a class="nav_logo_link" href="https://shop.cgworld.jp/" target="_blank"><img src="/assets_new2021/img/logo02.svg" alt="CGWORLD SHOP"></a></li>
+			<li class="nav_logo_item"><a class="nav_logo_link" href="https://sculptors.jp/" target="_blank"><img src="/assets_new2021/img/logo03.svg" alt="SCULPTOPSLABO"></a></li>
+			<li class="nav_logo_item"><a class="nav_logo_link" href="https://www.borndigital.co.jp/" target="_blank"><img src="/assets_new2021/img/new_logo_04.svg" alt="Born Digital,Inc." class="nav_logo_born"></a></li>
+			<li class="nav_logo_item"><a class="nav_logo_link" href="https://en.cgworld.jp/" target="_blank"><img src="/assets_new2021/img/new_logo_05.svg" alt="CGWORLD Global" class="nav_logo_global"></a></li>
+		</ul>
+        	</div>
+</nav>	<!-- /nav -->
+</header>
+<!-- /header -->
+
+		<div class="wrapper_content">
+			<aside class="banner banner_sides">
+	<div class="banner_side banner_left">
+		<script type="text/javascript">Astaadsfncstx_targetName="_blank";</script>
+		<script type="text/javascript" src="//cdn.astrsk.net/ads00055j31ca7mr1aej/normal.js"></script>
+	</div><!-- /banner_side -->
+	<div class="banner_side banner_right">
+		<script type="text/javascript">Astaadsfncstx_targetName="_blank";</script>
+		<script type="text/javascript" src="//cdn.astrsk.net/ads00055byuy56zo5tro/normal.js"></script>
+	</div><!-- /banner_side -->
+</aside>
+<div class="banner banner_center">
+	<script type="text/javascript">Astaadsfncstx_targetName="_blank";</script>
+	<script type="text/javascript" src="//cdn.astrsk.net/ads00055719sv3wnuwsy/normal.js"></script>
+</div><!-- /banner -->
+			<div class="flex flex_jc_between">
+				<div class="wrapper_main">
+					<ul class="breadcrumb">
+<li class="breadcrumb_item"><a class="breadcrumb_link" href="/">TOP</a></li>
+
+<li class="breadcrumb_item"><a class="breadcrumb_link" href="/article/">特集</a></li>
+<li class="breadcrumb_item">実在感を支える画づくりの妙〜『FINAL FANTASY VII REMAKE』（3）VFX＆ライティング</li>
+
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                	<div class="sp_only" style="background: transparent; width: 100%; min-height: 250px;">
+<ul class="banner_list">
+<li class="banner_item" style="margin:30px 0 0;">
+<script type="text/javascript">Astaadsfncstx_targetName="_blank";</script>
+<script type="text/javascript" src="//cdn.astrsk.net/ads00055kvo09ioy3bif/normal.js"></script>
+</li>
+</ul>
+</div>
+					<article class="article">
+						<div class="article_head">
+              				<time class="text_date article_date">2020/12/23</time>
+                        	
+							<h1 class="article_title">実在感を支える画づくりの妙〜『FINAL FANTASY VII REMAKE』（3）VFX＆ライティング</h1>
+                        	<ul class="article_category">
+                        	
+                        	
+                        	</ul>
+						</div><!-- /article_head -->
+						<figure class="article_mv figure_wide">
+	<img class="figure_contain" src="https://cgworld.jp/feature/assets_c/2020/12/main-thumb-640x427-16222.jpg" alt="">
+</figure>
+
+						<div class="article_detail article-body">
+						<p>
+世界に冠たるRPG『FINAL FANTASY』（以下、FF）シリーズの中でも屈指の人気を誇る『FF VII』（1997）のリメイクとして話題をさらった<a href="https://www.jp.square-enix.com/ffvii_remake/"target="_blank">『FINAL FANTASY VII REMAKE』</a>。本稿では、本誌268号に掲載したメイキングに追加要素を加え、全3回に渡って詳解する。最終回となる第3回は、画面を彩る様々なVFXと、専門チームによるライティングを核に、その画づくりの裏側を探る。
+</p>
+
+<p><small>
+<span>●関連記事</span><br />
+<a href="/feature/202012-ffvll-01.html" target="_blank">UE4の大規模カスタマイズが支えた"懐かしくも新しい『FFVII』"～『FINAL FANTASY VII REMAKE』（1）開発体制＆キャラクター制作</a><br />
+<a href="/feature/202012-ffvll-02.html" target="_blank">キャラクター性や世界観を損なわずリアルに表現～『FINAL FANTASY VII REMAKE』（2）アニメーション＆エンバイロンメント</a>
+</small></p>
+
+<p>
+<small>
+※本記事は<a href="https://cgworld.jp/magazine/cgw268.html" target="_blank">月刊「CGWORLD + digital video」vol. 268（2020年12月号）</a>に掲載された記事にトピックを追加し、再編集したものです<br />
+</small>
+</p>
+
+<!--クレジット-->
+<p class="credit">
+TEXT＿ks<br />
+EDIT＿小村仁美 / Hitomi Komura（CGWORLD）、山田桃子 / Momoko Yamada
+</p>
+
+<!--動画------------>
+<p>
+<iframe width="640" height="360" src="https://www.youtube.com/embed/FbYxZMGdXUc" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</p>
+
+<!--画像------------>
+<p class="mt30">
+<ul class="list01">
+	<li>
+		<a href="/feature/images/making/202012-ffvll-01/info.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-01/info.jpg" alt="" /></a>
+	</li>
+	<li>
+		<small>
+		<span>『FINAL FANTASY VII』</span><br />
+		開発・販売：スクウェア・エニックス<br />
+		リリース：発売中<br />
+		価格：8,980円＋税<br />
+		Platform：PlayStation 4<br />
+		ジャンル：RPG<br />
+		<a href="https://www.jp.square-enix.com/ffvii_remake/"target="_blank">www.jp.square-enix.com/ffvii_remake</a><br/>
+<br/>
+&copy; 1997, 2020 SQUARE ENIX CO., LTD. All Rights Reserved.<br />
+CHARACTER DESIGN: TETSUYA NOMURA/ROBERTO FERRARI<br />
+LOGO ILLUSTRATION: &copy; 1997 YOSHITAKA AMANO<br />
+&copy; 1997, 2019 SQUARE ENIX CO., LTD. All Rights Reserved.<br />
+CHARACTER DESIGN: TETSUYA NOMURA<br />
+&copy;2005, 2009 SQUARE ENIX CO., LTD.All Rights Reserved.<br />
+CHARACTER DESIGN : TETSUYA NOMURA
+		</small>
+	</li>
+</ul>
+</p>
+
+
+<!--見出し--------->
+<h2>
+"実在感"を重視したエフェクト制作
+</h2>
+
+<p>
+エフェクト制作で重視されたのは、フォトリアルさ、または"実在感"だ。「大別して写実的なものとファンタジーなものがありますが、テーマとして考えたのは現実に存在する『煙』『火花』『爆発』などをいかに現実的に考えて構築していくか。キャラクターがいて環境があって、という状況でエフェクトが異空間のものにならないよう、ちゃんとその場にあるものとして見せる、というところからスタートしていきました」（グラフィックス＆VFXディレクター・高井慎太郎氏）。
+</p>
+
+
+<!--prof------------>
+<p class="mt30">
+<ul class="list01">
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/prof01_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/prof01_.jpg" alt="" /></a><br />
+		<br />
+		<small>
+		<span>高井慎太郎／Shintaro Takai</span><br />
+		グラフィックス＆VFXディレクター
+		</small>
+	</li>
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/prof02_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/prof02_.jpg" alt="" /></a><br />
+		<br />
+		<small>
+		<span>角田瑞紀／Mizuki Tsunoda</span><br />
+		リードVFXアーティスト
+		</small>
+
+	</li>
+</ul>
+</p>
+
+<!--prof------------>
+<p class="mt30">
+<ul class="list01">
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/prof03_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/prof03_.jpg" alt="" /></a><br />
+		<br />
+		<small>
+		<span>吉田光陽／Mitsuharu Yoshida</span><br />
+		リードVFXアーティスト
+		</small>
+	</li>
+	<li>
+	</li>
+</ul>
+</p>
+
+
+<p>
+例えばキラキラと輝く回復魔法をはじめファンタジックなエフェクトはFFシリーズらしさを形づくる重要な要素のひとつ。これらも、実際に存在したらこう見えるのではないかという視点で画づくりされている。「ファンタジックなエフェクトはデザインに力を入れて、空中に描かれる光のラインなども、存在はしないけど実際にあったら......という想定でグローの仕方などを調整しています」（リードエフェクトアーティスト・吉田光陽氏）。「PBRでシェーディングされるため、それに合わせて馴染ませたり存在感を出したりしていきました。キャラクターや背景と比べて浮いたビジュアルにならないよう注意しています」（リードエフェクトアーティスト・角田瑞紀氏）。
+</p>
+
+<p>
+本作のエフェクトは「バトルエフェクト」、「環境系エフェクト」、「シネマティック」、「UI/ミニゲーム」の4系統に区分される。コアとなるツールはMaya、HoudiniとUE4のカスケードなど。Houdiniは爆発、炎の連番のほか、水の表現でVATを出力するのに使われている。また、カスケードは後述するように大きくカスタマイズが施されている。
+</p>
+
+<p class="mt30">
+	<a href="/feature/images/making/202012-ffvll-03/ss01.jpg" rel="lightbox">
+	<img src="/feature/images/making/202012-ffvll-03/ss01.jpg" width="" alt="" /></a>
+</p>
+
+<p>
+「アプスの下水津波やティファのカクテルショットでは、Houdiniで流体シミュレーションしたアセットをVATで実装しています。これまでのスプライトエフェクトでは実現が難しかったダイナミックな表現ができたのではないかと思います。Houdiniのシーンは複数のショットに効率良く対応できるようにセットアップされています」（吉田氏）。
+</p>
+
+<p>
+本作の成果を高井氏は次のようにふり返る。「タイトルに要求されるエフェクトの規模に対して、少数精鋭で取り組むことになりました。環境づくりから検証、他セクションとの連携、画づくりの成果など、よくぞここまでという手応えが得られました。しかし発売から半年を経て俯瞰してみると反省点も多く、次はこういうことをしよう、ここを伸ばそうという部分も見えていますので、より高い説得性とビジュアルにつなげていけたらと考えています」（高井氏）。
+</p>
+
+
+
+<!--中見出し------>
+<p>
+<span>
+エフェクトの種類
+</span>
+</p>
+
+<!--画像------------>
+<p class="mt30">
+<ul class="list01">
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/01a_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/01a_.jpg" alt="" /></a>
+	</li>
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/01b_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/01b_.jpg" alt="" /></a>
+	</li>
+</ul>
+</p>
+<p><small>
+▲「バトルエフェクト」の例。ガードスコーピオン戦とジェノバBeat戦
+</small></p>
+
+
+<!--画像------------>
+<p class="mt30">
+<ul class="list01">
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/02a_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/02a_.jpg" alt="" /></a>
+	</li>
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/02b_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/02b_.jpg" alt="" /></a>
+	</li>
+</ul>
+</p>
+<p><small>
+▲「カットシーンエフェクト」（シネマティック）の例
+</small></p>
+
+<!--画像------------>
+<p class="mt30">
+<ul class="list01">
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/03a_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/03a_.jpg" alt="" /></a>
+	</li>
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/03b_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/03b_.jpg" alt="" /></a>
+	</li>
+</ul>
+</p>
+<p><small>
+▲「環境系エフェクト」の例。バトルエフェクトは、ユーザーの操作で任意に呼び出される「1つのアセット」としてつくり込んでいく一方、シネマティックでは決められた特定のカメラからの見映えを重視してつくり込まれる。「シネマティックのエフェクトを調整する際は、カスケード同様シーケンサーも拡張してもらっていて、特定の区間をループしながらエフェクトを調整していくことができました」（吉田氏）。いずれもライティング班との兼ね合いが欠かせず、後述するテストマップ上で意思疎通を図っていた
+</small></p>
+
+
+
+<!--中見出し------>
+<p>
+<span>
+大幅にカスタマイズされたカスケードエディタ
+</span>
+</p>
+
+<!--画像------------>
+<p class="mt30">
+	<a href="/feature/images/making/202012-ffvll-03/04_.jpg" rel="lightbox">
+	<img src="/feature/images/making/202012-ffvll-03/04_.jpg" width="" alt="" /></a>
+</p>
+<p><small>
+▲内製ツールで培われたエフェクト制作ノウハウを活かすために、カスケードエディタを大幅に拡張している。エミッタを階層表示できるパネルを追加したほか、できない・足りない機能は補完し、手数が多いフローは簡略化、別のエディタにアクセスする機会も極力減らすなどオペレーション改善が細かく行われた
+</small></p>
+
+
+<!--画像------------>
+<p class="mt30">
+<ul class="list01">
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/05a_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/05a_.jpg" alt="" /></a>
+	</li>
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/05b_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/05b_.jpg" alt="" /></a>
+	</li>
+</ul>
+</p>
+<p><small>
+▲【左】テクスチャやカリングの設定を、カスケード上からオーバーライドできるようにカスタマイズ。従来はマテリアルパラメータコレクションを介していた操作だ。また、UVのオフセットやスケールなども可能。カラーとまとめられていたルミナンスをパラメータとして独立させている／【右】複雑なエミッタを階層表示する「VfxCascadeEmitter」パネル。Time Lineフィールドで時間軸方向の全体像も把握しやすくなっており、起承転結を考えながらエフェクトを構築していくことが可能
+</small></p>
+
+<!--中見出し------>
+<p>
+<span>
+Houdiniによる爆発・炎
+</span>
+</p>
+
+
+<!--画像------------>
+<p class="mt30">
+<ul class="list01">
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/06a_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/06a_.jpg" alt="" /></a>
+	</li>
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/06b_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/06b_.jpg" alt="" /></a>
+	</li>
+</ul>
+</p>
+<p><small>
+▲【左】Houdiniを用いてエフェクト用連番を作成。画像は爆発の例だが、他に炎、煙などの作成にもHoudiniが用いられた／【右】レンダリングした連番テクスチャ。8x8=64コマのテクスチャシートとして出力されている。左上から時計回りに「エミッシブ（発光）」、「オパシティ（マスク）」「ノーマル」「オクルージョン」。これをカスケード上でスプライトとして利用する
+</small></p>
+
+<!--画像------------>
+<p class="mt30">
+	<a href="/feature/images/making/202012-ffvll-03/07_.jpg" rel="lightbox">
+	<img src="/feature/images/making/202012-ffvll-03/07_.jpg" width="" alt="" /></a>
+</p>
+<p><small>
+▲爆発エフェクトの実機画面
+</small></p>
+
+
+<!--中見出し------>
+<p>
+<span>
+魔法エフェクトの制作工程
+</span>
+</p>
+
+<!--画像------------>
+<p class="mt30">
+<ul class="list01">
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/07a_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/07a_.jpg" alt="" /></a>
+	</li>
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/07b_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/07b_.jpg" alt="" /></a>
+	</li>
+</ul>
+</p>
+<p><small>
+▲エアリスのリミット技（リミットブレイク）「癒しの風」、同じくクラウドの「凶斬り」の実機画面。「癒しの風」は光の帯と葉が拡散したあとキャラクター周辺にオーラとパーティクルが発生するという構成。「凶斬り」は三度の斬撃に合わせて凶の字が浮かび上がる
+</small></p>
+
+
+<!--画像------------>
+<p class="mt30">
+<ul class="list01">
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/08a_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/08a_.jpg" alt="" /></a>
+	</li>
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/08b_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/08b_.jpg" alt="" /></a>
+	</li>
+</ul>
+</p>
+<p><small>
+▲カスケードエディタでの作業画面。主にMesh Data、GPU Spritesの組み合わせでつくられている他、「癒しの風」ではVATも組み込まれている
+</small></p>
+
+<!--画像------------>
+<p class="mt30">
+<ul class="list01">
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/09a_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/09a_.jpg" alt="" /></a>
+	</li>
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/09b_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/09b_.jpg" alt="" /></a>
+	</li>
+</ul>
+</p>
+<p><small>
+▲アニメーションエディタ上で、キャラクターのモーションにエフェクトを紐づける
+</small></p>
+
+<!--中見出し------>
+<p>
+<span>
+召喚獣エフェクトの制作工程
+</span>
+</p>
+
+<!--画像------------>
+<p class="mt30">
+<ul class="list01">
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/10a_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/10a_.jpg" alt="" /></a>
+	</li>
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/10b_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/10b_.jpg" alt="" /></a>
+	</li>
+</ul>
+</p>
+<p><small>
+▲召喚獣の必殺技はカットシーンの一種としてバトルに含まれる。画像は召喚獣・イフリートとシヴァの必殺技の実機映像。ロケーションはそれぞれ「螺旋トンネル」、「列車墓場」
+</small></p>
+
+
+<!--画像------------>
+<p class="mt30">
+<ul class="list01">
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/11a_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/11a_.jpg" alt="" /></a>
+	</li>
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/11b_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/11b_.jpg" alt="" /></a>
+	</li>
+</ul>
+</p>
+<p><small>
+▲作業用テストマップでの表示。エフェクトはこの基準となるテストマップ上で作業することにより、どこのロケーションで再生しても破綻しないよう調整されている
+</small></p>
+
+<!--画像------------>
+<p class="mt30">
+	<a href="/feature/images/making/202012-ffvll-03/12_.jpg" rel="lightbox">
+	<img src="/feature/images/making/202012-ffvll-03/12_.jpg" width="" alt="" /></a>
+</p>
+<p><small>
+▲完成したエフェクトはシーケンサー上で配置されカットシーンとして再生されるが、ロケーションはプレイに依存するため、座標を固定しないようカスタマイズされている。「召喚獣は特別な存在であり、体表の発光で他のモンスターとのちがいを感じさせたり、パーティクルを纏ったりと見映えのする表現を適用しています」（高井氏）
+</small></p>
+
+
+
+<!--中見出し------>
+<p>
+<span>
+VATの活用
+</span>
+</p>
+
+<!--画像------------>
+<p class="mt30">
+<ul class="list01">
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/13a_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/13a_.jpg" alt="" /></a>
+	</li>
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/13b_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/13b_.jpg" alt="" /></a>
+	</li>
+</ul>
+</p>
+<p><small>
+▲Houdiniは爆発や炎、煙の連番の作成に使用したほか、一部の特殊な表現として、流体の作成にも使用した。「ティファがつくるカクテルと、地下下水道でのアプスの津波はHoudiniで流体シミュレーションしてVATで出力しています。これらはチームとしては実戦に用いるのは初のことでしたが、チャレンジとして取り組んでみました」（吉田氏）／画像は地下下水道のボス、アプスが起こす下水津波とそのノードネットワーク。比較的範囲の広い流体SimのVAT化であり、ディテール感を高めるのが難しい
+</small></p>
+
+
+<!--画像------------>
+<p class="mt30">
+<ul class="list01">
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/14a_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/14a_.jpg" alt="" /></a>
+	</li>
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/14b_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/14b_.jpg" alt="" /></a>
+	</li>
+</ul>
+</p>
+<p><small>
+▲ティファのつくるカクテルとそのノードネットワーク。こちらはボトルからグラスへ注がれる・グラスから飲むなど小規模な範囲で数パターンが作成された
+</small></p>
+
+
+<!--中見出し------>
+<p>
+<span>
+プロシージャルに制作されたマテリア
+</span>
+</p>
+
+<!--画像------------>
+<p class="mt30">
+<ul class="list01">
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/15a_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/15a_.jpg" alt="" /></a>
+	</li>
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/15b_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/15b_.jpg" alt="" /></a>
+	</li>
+</ul>
+</p>
+<p><small>
+▲マテリアの"もやもや"はプロシージャルな手法で生成して表現している／【左】4オクターブの3Dパーリンノイズを生成し、VolumeTextureとして出力（この時点では64×4,096の2Dテクスチャ）。このためのインハウスツールが用意されている／【右】【左】をVolumeTextureとして扱えるようUE4を拡張。64×64×64のVolumeTextureとして認識されていることが確認できる
+</small></p>
+
+<!--画像------------>
+<p class="mt30">
+<ul class="list01">
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/16a_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/16a_.jpg" alt="" /></a>
+	</li>
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/16b_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/16b_.jpg" alt="" /></a>
+	</li>
+</ul>
+</p>
+<p><small>
+▲【左】ランタイムでは先ほどのVolumeTextureをシードとしてさらに3オクターブを合成してアニメーションさせている。【右】は実機での表示。なお、マテリアはVFX班の監修対象ではあるが、背景に配置されたりキャラクターが手にもったり武器に埋め込まれたりと多様な立ち回りが求められる。そのためエフェクトとはまったく異なるものとして扱われ、管轄としてはキャラクターに含まれるとのこと
+</small></p>
+
+<!--中見出し------>
+<p>
+<span>
+クラウドの頭痛エフェクト
+</span>
+</p>
+
+
+<!--画像------------>
+<p class="mt30">
+<ul class="list01">
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/17a_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/17a_.jpg" alt="" /></a>
+	</li>
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/17b_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/17b_.jpg" alt="" /></a>
+	</li>
+</ul>
+</p>
+<p><small>
+▲クラウドの記憶がフラッシュバックする際に表示される頭痛エフェクトや、バトル中のウェイトモード（コマンド選択時の彩度が落ちる演出）などのポストエフェクトもVFX班が担当している。「ポストプロセス自体はライティング班と同じものを用いていますが、LUTとは別にパラメータをアニメーションさせるなどして、回想時に瞬発的にノイズが走るなどのエフェクトをつくっています。パラメータはカスケード上からオーバーライドできるようカスタマイズしてもらいました」（吉田氏）
+</small></p>
+
+
+<p>
+<a href="/feature/202012-ffvll-03-2.html" class="btn"><span>次ページ：
+<br />
+国内タイトルでは珍しい独立したライティングチーム</span></a>
+</p>
+
+
+[[SplitPage]]
+
+
+<!--見出し------------------->
+<h2>
+国内タイトルでは珍しい独立したライティングチーム
+</h2>
+
+<p>
+ゲーム部門でライティング専門チームが組織されることは国内タイトルではまだ珍しい。本作のライティングチームは、量産へとフェーズが移行するのと前後して、クオリティアップを目指して編成された。
+</p>
+
+<p>
+「目指すものとして原作が存在していますが、それを単純に再現するわけではない、かと言って一新してまったく新しい世界をつくるわけでもない。原作を引き継ぎつつ、現代的に咀嚼していきました」と語るライティングディレクター・山口威一郎氏は合流当初、まず現実世界に沿ったライティングを試行。しかし現実世界に沿ったライトを模範しても『FFVII』の世界観にはマッチしないと感じ、改めて入念に原作を観察。
+</p>
+
+<!--prof------------>
+<p class="mt30">
+<ul class="list01">
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/prof04_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/prof04_.jpg" alt="" /></a><br />
+		<br />
+		<small>
+		<span>山口威一郎／Iichiro Yamaguchi</span><br />
+		ライティングディレクター
+		</small>
+	</li>
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/prof05_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/prof05_.jpg" alt="" /></a><br />
+		<br />
+		<small>
+		<span>亀川淳史／Atsushi Kamegawa</span><br />
+		シニアライティングアーティスト（フリーランス）
+		</small>
+
+	</li>
+</ul>
+</p>
+
+<p>
+「原作のミッドガルは様々な種類の照明が使われ、ごちゃごちゃとした雰囲気が特徴になっています。カラコレで彩度を抜いたりライトに統一性をもたせるといったことはあまりせず、ロケの特徴を出しています。今作では併せて、そういったSF色の強いルックの映画なども参考にしてイメージを固めていきました」（シニアライティングアーティスト・亀川淳史氏）。
+</p>
+
+<p>
+チームメンバーの多くはプリレンダーCG映像制作出身者で、フォトリアルなライティングに長けたメンバーが揃っていた。「反面、リアルタイムとしての処理負荷を気にする習慣は身についていなかったため、初期にはダイナミックライトを大量に配置してしまい、その後見た目と処理負荷の兼ね合いに試行錯誤するといった場面もありました」（山口氏）。
+</p>
+
+<p class="mt30">
+	<a href="/feature/images/making/202012-ffvll-03/ss03.jpg" rel="lightbox">
+	<img src="/feature/images/making/202012-ffvll-03/ss03.jpg" width="" alt="" /></a>
+</p>
+
+<p>
+そうしたゲーム開発の経験値は、最初に取り組んだ壱番魔晄炉で蓄積されていった。それもあって、冒頭の電車を降りる場面からの一連のシーンはこだわりの込められた仕上がりになっているという。「何もないところから手探りのチーム起ち上げとなりましたが、結果としてリアルタイムであってもプリレンダーに近づけることができたと手応えを得られました。ゆくゆくはプリレンダーに並ぶ画をつくる、というのを目指していきたいと思います」（山口氏）。「ユーザーからの期待の大きさもあり相当のプレッシャーがありましたが、世に出てみるとクラウドが格好良いとか、コルネオの怪しい雰囲気とか、すごく成果を実感できる反応を目にすることができました。そうした声を損なわないよう、さらにその上へとクオリティを押し上げていきたいと思います」（亀川氏）。
+</p>
+
+
+
+<!--中見出し------>
+<p>
+<span>
+方向性の試行錯誤
+</span>
+</p>
+
+<!--画像------------>
+<p class="mt30">
+<ul class="list01">
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/18a_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/18a_.jpg" alt="" /></a>
+	</li>
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/18b_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/18b_.jpg" alt="" /></a>
+	</li>
+</ul>
+</p>
+<p><small>
+▲【左】ライティング作業当初の、演出要素を排除しリアル値だけでライティングした状態。「工業地帯へ取材に出かけ、そこで撮影した光源を調べてゲーム内のライトアセットに適用しました」（山口氏）。データ的にはリアル値を使っているが環境デザインにはあまりマッチせず、ゲーム開始のロケーションとしての印象も弱かった／【右】原作を見直すなどして印象を汲み取り、演出を加えたライティング。「ユーザーが一番最初に目にするロケーションなので、インパクトを重視しています。一部のライトの配置は現実にはあまりない配置となっていますが、画面奥からの強い光で逆光感を強調した、ドラマティックなライティングにしています」（山口氏）
+</small></p>
+
+
+<!--中見出し------>
+<p>
+<span>
+フィールドライティングのながれ
+</span>
+</p>
+
+<!--画像------------>
+<p class="mt30">
+	<a href="/feature/images/making/202012-ffvll-03/19_.jpg" rel="lightbox">
+	<img src="/feature/images/making/202012-ffvll-03/19_.jpg" width="" alt="" /></a>
+</p>
+<p><small>
+▲本作のライティングは、フィールドロケとカットシーンの2つに大別される。2nd Passを終えてENV班からライティング班へ渡ってきた状態のウォールマーケット「屋台通り」のアセット。ロケーションにもよるが、もっとラフに近い段階からライティングが関与し、雰囲気づくりのために仮ライトを仕込むというケースもある
+</small></p>
+
+
+<!--画像------------>
+<p class="mt30">
+<ul class="list01">
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/20a_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/20a_.jpg" alt="" /></a>
+	</li>
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/20b_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/20b_.jpg" alt="" /></a>
+	</li>
+</ul>
+</p>
+<p><small>
+▲段階的にライトを仕込んでいき完成度を高めていく。「どこかを集中して進めるのではなく、ロケーション全体でまず60〜70%に引き上げ、そこから詰めていきます」（亀川氏）
+</small></p>
+
+
+<!--画像------------>
+<p class="mt30">
+	<a href="/feature/images/making/202012-ffvll-03/21_.jpg" rel="lightbox">
+	<img src="/feature/images/making/202012-ffvll-03/21_.jpg" width="" alt="" /></a>
+</p>
+<p><small>
+▲完成した実機画面。薄くフォグを適用し雰囲気を高め、明暗でユーザーの視線や進路を誘導している
+</small></p>
+
+
+<!--画像------------>
+<p class="mt30">
+	<a href="/feature/images/making/202012-ffvll-03/22_.jpg" rel="lightbox">
+	<img src="/feature/images/making/202012-ffvll-03/22_.jpg" width="" alt="" /></a>
+</p>
+<p><small>
+▲同様に、地下下水道のボス・アプスと戦闘する部屋のライティング。ENV班からアセットを受け取りライティングを開始。部屋の中央やなど各所にプレイヤーキャラやアプスを複数配置し、全体のバランスを見ながら作業を進める。この時点ではフォグ感が強く、照明がやや黄味がかっている
+</small></p>
+
+
+<!--画像------------>
+<p class="mt30">
+<ul class="list01">
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/23a_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/23a_.jpg" alt="" /></a>
+	</li>
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/23b_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/23b_.jpg" alt="" /></a>
+	</li>
+</ul>
+</p>
+<p><small>
+▲調整途中の様子。段階的にフォグ感や黄色い照明を弱める方向で修正が重ねられている
+</small></p>
+
+<!--画像------------>
+<p class="mt30">
+<ul class="list01">
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/24a_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/24a_.jpg" alt="" /></a>
+	</li>
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/24b_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/24b_.jpg" alt="" /></a>
+	</li>
+</ul>
+</p>
+<p><small>
+▲【左】フォグ感を強め、やや青緑のトーンに調整。アプスがぶら下がるキャットウォークにも意識的にライトを配置するため仮のアプスが置かれている／【右】完成した実機画面。さらにフォグ感を強め、アプスのシルエットが出るよう調整された
+</small></p>
+
+
+<!--中見出し------>
+<p>
+<span>
+天球の作成
+</span>
+</p>
+
+<!--画像------------>
+<p class="mt30">
+<ul class="list01">
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/25a_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/25a_.jpg" alt="" /></a>
+	</li>
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/25b_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/25b_.jpg" alt="" /></a>
+	</li>
+</ul>
+</p>
+<p><small>
+▲天球は背景アセットをENV班から受け取り【左】、球状にレンダリング、Nukeで合成して作成している【右】。レンダリングにはArnoldを使用。「事前に要素ごとにグループ設定をしてもらっていたので、それをRenderSetupに登録しレイヤーを分けてレンダリングしています」（山口氏）。画像は七番街スラムの例で、Mayaからレンダリングされるレイヤー数は6、テクスチャサイズは8,192✕2,048となっている。昼と夜があるロケーションでは、コンポジット時にできるだけレイヤーを共有する組み方にしておくことでレンダリングコストを抑制。ミッドガルのプレートの上であれば上空は雲や星だが、プレートの下の街で上空に見えるのは、プレートの下面。「プレート上は基本的に夜空で多少ディテールが甘くても大丈夫なので天球テクスチャサイズは4Kでしたが、プレート下ではディテール感を出す必要があり8Kテクスチャを多用しました。さらに8Kでもディテール感が足りないという箇所も多々ありました」（山口氏）
+</small></p>
+
+
+
+<!--中見出し------>
+<p>
+<span>
+カットシーンライティング　
+</span>
+</p>
+
+<!--画像------------>
+<p class="mt30">
+<ul class="list01">
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/26a_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/26a_.jpg" alt="" /></a>
+	</li>
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/26b_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/26b_.jpg" alt="" /></a>
+	</li>
+</ul>
+</p>
+<p><small>
+▲カットシーンライティングは、大きく3つのステップで制作していく。画像はカットライトのない状態
+</small></p>
+
+
+
+<!--画像------------>
+<p class="mt30">
+<ul class="list01">
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/27a_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/27a_.jpg" alt="" /></a>
+	</li>
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/27b_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/27b_.jpg" alt="" /></a>
+	</li>
+</ul>
+</p>
+<p><small>
+▲仮ライト
+</small></p>
+
+<!--画像------------>
+<p class="mt30">
+<ul class="list01">
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/28a_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/28a_.jpg" alt="" /></a>
+	</li>
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/28b_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/28b_.jpg" alt="" /></a>
+	</li>
+</ul>
+</p>
+<p><small>
+▲ブラッシュアップライト
+</small></p>
+
+<!--画像------------>
+<p class="mt30">
+<ul class="list01">
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/29a_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/29a_.jpg" alt="" /></a>
+	</li>
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/29b_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/29b_.jpg" alt="" /></a>
+	</li>
+</ul>
+</p>
+<p><small>
+▲ポストプロセスで全体のトーンを整え、処理負荷対策まで行なった最終的なライティング。処理負荷の高いカットシーンでは、シャドウを抑えるなど負荷と見た目の品質のトレードオフに頭を悩ませることも。「エフェクトやフィールドとで処理負荷の配分があり、それぞれ余裕があれば譲り合って『エフェクトの処理負荷に余裕があるのでもっとライトを追加していいよ』などのやりとりがありました」（亀川氏）。ポストプロセスについては、前述した頭痛エフェクトなどのポストプロセスはVFX班が担当する一方、ライティング班は被写界深度・モーションブラー・輝度値に対するグレアの具合など、カメラに関わるパラメータを管轄した
+</small></p>
+
+
+
+<!--中見出し------>
+<p>
+<span>
+ライティングのためのシーケンサー拡張　
+</span>
+</p>
+
+<!--画像------------>
+<p class="mt30">
+<ul class="list01">
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/30a_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/30a_.jpg" alt="" /></a>
+	</li>
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/30b_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/30b_.jpg" alt="" /></a>
+	</li>
+</ul>
+</p>
+<p><small>
+▲シーケンサーにはライティング作業のための拡張も施されている。【左】ライト／ポスプロ作成ツール「Make Light Track」。「Spot Light Track」「Post Effect Track」などカットシーンライティング作業に必要な要素にチェックを入れて、一括で作成することができる／【右】カットごとに複数のライトを配置してライティングを行なっている様子。左列のリストは階層化されており、「C0090」「C0100」などカット単位でグルーピングされている。キャラクターへのライトは、1人3灯を目安に周辺の状況に合わせて変動
+</small></p>
+
+
+<!--画像------------>
+<p class="mt30">
+	<a href="/feature/images/making/202012-ffvll-03/31_.jpg" rel="lightbox">
+	<img src="/feature/images/making/202012-ffvll-03/31_.jpg" width="" alt="" /></a>
+</p>
+<p><small>
+▲カットごとに、ポスプロ・フィールドライト・エミッシブアセットの強度などを制御している様子。各カットの区切りはタイムライン上に縦線として表現される
+</small></p>
+
+
+
+<!--中見出し------>
+<p>
+<span>
+Shotgunや共有マップによる他班との連携
+</span>
+</p>
+
+<!--画像------------>
+<p class="mt30">
+<ul class="list01">
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/32a_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/32a_.jpg" alt="" /></a>
+	</li>
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/32b_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/32b_.jpg" alt="" /></a>
+	</li>
+</ul>
+</p>
+<p><small>
+▲【左】他班との連携のために、作業ステータスをShotgun上で共有。レイアウト／アニメーション／フェイシャル／VFX／ライティングの状況が逐次投稿されており、各班の情報がひと目でわかるシンプルな構成となっている。ライティング・パイプラインステップには「ライティング」「MasterShot」の2タスクを登録。各イベントのキーとなるショットをマスターショットとして優先的に制作、承認され次第イベントを通した一連のライティングに取りかかる／【右】ライティングのチェックバックにはShotgun上のオーバーレイ・プレーヤを用い、文字・矢印などのアノテーションで指示が行われる。まずマスターショットでOKを受けてから作業に入るため、ここで大きくNGとなることはない
+</small></p>
+
+
+<!--画像------------>
+<p class="mt30">
+<ul class="list01">
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/33a_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/33a_.jpg" alt="" /></a>
+	</li>
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/33b_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/33b_.jpg" alt="" /></a>
+	</li>
+</ul>
+</p>
+<p><small>
+▲各種テストを行うためのベースロケーションを用意し、前ページでも紹介したようにVFX班と共有。このマップはENV班に依頼して作成してもらった軽量な街アセットを配置したものだ。「ゲーム中の基本となるライトやカメラ設定を、昼【左】・夜【右】それぞれ適用しています。ここでエフェクトの輝度感などを早い段階で摺り合わせて作業を進めていくことができました。ライティング班設立にあたってはプロジェクト全体で好意的に受け取ってもらえたことが大きかったと思います。他班がライティングのために動いてくれるなど、ライティングに理解を示して暖かく対応してもらえることが多くありました」（山口氏）
+</small></p>
+
+<!--中見出し------>
+<p>
+<span>
+処理負荷の最適化
+</span>
+</p>
+
+
+<!--画像------------>
+<p class="mt30">
+<ul class="list01">
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/34a_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/34a_.jpg" alt="" /></a>
+	</li>
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/34b_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/34b_.jpg" alt="" /></a>
+	</li>
+</ul>
+</p>
+<p class="mt30">
+	<a href="/feature/images/making/202012-ffvll-03/34c_.jpg" rel="lightbox">
+	<img src="/feature/images/making/202012-ffvll-03/34c_.jpg" width="" alt="" /></a>
+</p>
+<p><small>
+▲ライティング班開設当初は、映像制作のライティングの要領で潤沢にダイナミックライトを配置、質感は十分ながら実機での負荷が過大となってしまった。【上段左】処理負荷対応前のフィールドライト／【上段右】ステーショナリライトのオーバーラップ表示。赤〜白の高負荷領域が画面の大部分を占めている／【下】この状態でプレイすると、17.53FPSと快適とは言えないフレームレートに
+</small></p>
+
+
+
+<!--画像------------>
+<p class="mt30">
+<ul class="list01">
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/35a_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/35a_.jpg" alt="" /></a>
+	</li>
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/35b_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/35b_.jpg" alt="" /></a>
+	</li>
+</ul>
+</p>
+<p class="mt30">
+	<a href="/feature/images/making/202012-ffvll-03/35c_.jpg" rel="lightbox">
+	<img src="/feature/images/making/202012-ffvll-03/35c_.jpg" width="" alt="" /></a>
+</p>
+<p><small>
+▲【上段左】処理負荷対応を終えたフィールドライトと【上段右】オーバーラップ表示。「スタティックライトはベイクするため処理負荷が低いのですが、質感が出ません。そのため、遠景や、近景であれば強めにならないようにして配置しています。ダイナミックライトはそれぞれ近接しないようにし、スポットライトのコーン角度、照射距離、シャドウの精度を調整して、処理負荷を低減しています」（亀川氏）。処理負荷対策後のフレームレートは29.84FPSとなり、グリーンの範囲に収まっている【下】
+</small></p>
+
+<!--中見出し------>
+<p>
+<span>
+オススメのライティングカット
+</span>
+</p>
+
+<!--画像------------>
+<p class="mt30">
+<ul class="list01">
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/36a_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/36a_.jpg" alt="" /></a>
+	</li>
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/36b_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/36b_.jpg" alt="" /></a>
+	</li>
+</ul>
+</p>
+<p><small>
+▲山口氏お気に入りのライティングカットは、壱番魔晄炉爆破後、八番市街地の地下道を抜けた後の広場でのワンシーン。オープンワールドのゲームのように、ユーザーの意思で任意に様々なロケーションを行き来できるのとは異なり、本作では一度通り過ぎたら再度訪れることはできないロケーションが多く存在する。そのため、現実に則してスマートに画づくりしたくらいではユーザーの心に残らない。ここぞという場面では誇張を効かせ、インパクトを重視した。「配置されているエフェクトの炎で得られる光量よりもかなり強いライトを設定しています。ここは魔晄炉爆破の影響をより印象づけたかったので、リアルではなく演出に寄ったライティングにしています」（山口氏）。ほかにも、順当なライティングでは得られないくらい強めにリムライトを当てるなど、カットごとに演出やキャラクターの魅力が際立つよう工夫し、本作の長大なカットシーンを飽きさせないよう誇張を交えながら丁寧に描いている
+</small></p>
+
+<!--画像------------>
+<p class="mt30">
+<ul class="list01">
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/37a_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/37a_.jpg" alt="" /></a>
+	</li>
+	<li>
+		<a href="/feature/images/making/202012-ffvll-03/37b_.jpg" rel="lightbox">
+		<img src="/feature/images/making/202012-ffvll-03/37b_.jpg" alt="" /></a>
+	</li>
+</ul>
+</p>
+<p><small>
+▲亀川氏が印象に残っているライティングとして挙げたのは蜜蜂の館。特にダンスイベントは作中最大級の長尺カットシーンとなっている。「原作から大きく拡張された部分の1つです。ダンスが3曲含まれるといった演出を際立たせるために、ミュージカルやライブ映像を多数鑑賞してイメージを膨らませてライティングしました。」（亀川氏）。また、コルネオは亀川氏お気に入りのキャラクターでもあり、"悪者感""いやらしい雰囲気"が滲み出るようライティング。ユーザーからの反応にはコルネオに関するものも多く、手応えを実感しているという
+</small></p>
+
+
+<br />
+<br />
+
+
+<!--------------------->
+<p>
+<ul class="list01">
+	<li>
+		<a href="https://cgworld.jp/magazine/cgw268.html" target="_blank"><img src="/magazine/images/202011-cgw268info-cover01.jpg" alt="" /></a>
+	</li>
+	<li>
+		<span>月刊CGWORLD + digital video vol.268（2020年12月号）</span>
+		<br />
+		<small>
+		第1特集：百花繚乱！　最新ゲームグラフィックス<br />
+		第2特集：『モンスターストライク THE MOVIE ルシファー 絶望の夜明け』
+		<br />
+		定価：1,540円（税込）
+		<br />
+		判型：A4ワイド
+		<br />
+		総ページ数：128
+		<br />
+		発売日：2020年11月10日<br />
+		</small>
+	</li>
+</ul>
+</p>
+
+
+                    </div><!-- /article_detail -->
+					</article>
+					<ul class="sns">
+						  <li class="sns_item"><a class="sns_link" href="https://www.facebook.com/share.php?u=https://cgworld.jp/feature/202012-ffvll-03.html" target="_blank"><i class="icon-facebook"></i></a></li>
+<li class="sns_item"><a class="sns_link" href="https://twitter.com/share?url=https://cgworld.jp/feature/202012-ffvll-03.html&text=%E5%AE%9F%E5%9C%A8%E6%84%9F%E3%82%92%E6%94%AF%E3%81%88%E3%82%8B%E7%94%BB%E3%81%A5%E3%81%8F%E3%82%8A%E3%81%AE%E5%A6%99%E3%80%9C%E3%80%8EFINAL%20FANTASY%20VII%20REMAKE%E3%80%8F%EF%BC%883%EF%BC%89VFX%EF%BC%86%E3%83%A9%E3%82%A4%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0" target="_blank" style="background: #000;"><img src="https://cgworld.jp/assets_new2021/icon/x_logo.png" alt=""></a></a></li>
+
+
+
+<li class="sns_item"><a class="sns_link" href="https://getpocket.com/edit?url=https://cgworld.jp/feature/202012-ffvll-03.html" target="_blank"><span class="icon-pocket"><span class="path1"></span><span class="path2"></span><span class="path3"></span></span></a></li>
+<li class="sns_item"><a class="sns_link"  href="http://b.hatena.ne.jp/add?mode=confirm&url=https://cgworld.jp/feature/202012-ffvll-03.html" target="_blank"><i class="icon-hatena"></i></a></li>
+						  
+						  <li class="sns_item">
+			<a class="sns_link modal-open" href="" data-target="modal_account"><i class="icon-bookmark"></i></a>
+	</li>
+
+						  
+					</ul>
+					
+						<a class="sns_fixed sns_link sns_bookmark modal-open" href="" data-target="modal_account"><i class="icon-bookmark"></i></a>
+<p class="sp_only text_error"></p>
+					
+                <div class="banner_item top banner_small pc_only flex">
+  <div>
+    <script type="text/javascript">Astaadsfncstx_targetName="_blank";</script>
+    <script type="text/javascript" src="https://cdn.astrsk.net/ads00055w7vpvogppmdx/normal.js"></script>
+  </div>
+  <div>
+    <script type="text/javascript">Astaadsfncstx_targetName="_blank";</script>
+    <script type="text/javascript" src="https://cdn.astrsk.net/ads00055dmqkexwmn8uj/normal.js"></script>
+  </div>
+</div>
+				</div><!-- /wrapper_main -->
+				<div class="wrapper_side pc_only">
+<aside class="banner">
+<ul class="banner_list">
+<li class="banner_item">
+<script>
+	// PC用広告
+    if (!/iPhone|Android.+Mobile/.test(navigator.userAgent)) {
+        document.write('<script type="text/javascript">Astaadsfncstx_targetName="_blank";<\/script>');
+    	document.write('<script type="text/javascript" src="//cdn.astrsk.net/ads00055kvo09ioy3bif/normal.js"><\/script>');
+    }
+</script>
+</li>
+<li class="banner_item banner_small">
+<script>
+	// PC用広告
+    if (!/iPhone|Android.+Mobile/.test(navigator.userAgent)) {
+        document.write('<script type="text/javascript">Astaadsfncstx_targetName="_blank";<\/script>');
+    	document.write('<script type="text/javascript" src="//cdn.astrsk.net/ads00055ivtmwq1dgyva/normal.js"><\/script>');
+    }
+</script>
+</li>
+<li class="banner_item banner_small">
+<script>
+	// PC用広告
+    if (!/iPhone|Android.+Mobile/.test(navigator.userAgent)) {
+        document.write('<script type="text/javascript">Astaadsfncstx_targetName="_blank";<\/script>');
+    	document.write('<script type="text/javascript" src="//cdn.astrsk.net/ads00055494yidt4rjxl/normal.js"><\/script>');
+    }
+</script>
+</li>
+<li class="banner_item banner_small">
+<script>
+	// PC用広告
+    if (!/iPhone|Android.+Mobile/.test(navigator.userAgent)) {
+        document.write('<script type="text/javascript">Astaadsfncstx_targetName="_blank";<\/script>');
+    	document.write('<script type="text/javascript" src="//cdn.astrsk.net/ads00055t9upq4zs5ajg/normal.js"><\/script>');
+    }
+</script>
+</li>
+<li class="banner_item">
+<script>
+	// PC用広告
+    if (!/iPhone|Android.+Mobile/.test(navigator.userAgent)) {
+        document.write('<script type="text/javascript">Astaadsfncstx_targetName="_blank";<\/script>');
+    	document.write('<script type="text/javascript" src="//cdn.astrsk.net/ads00055ic7m10w13f3j/normal.js"><\/script>');
+    }
+</script>
+</li>
+</ul>
+</aside>
+
+  
+  <div class="banner_special_content pc_only">
+		<h2 class="banner_special_title">CGWORLD特設サイト</h2>
+		<div class="banner_special_box">
+      		<script type="text/javascript">Astaadsfncstx_targetName="_blank";</script>
+      		<script type="text/javascript" src="https://cdn.astrsk.net/ads00055bmv2ja1no3e9/normal.js"></script>
+		</div>
+    	<div class="banner_special_box">
+      		<script type="text/javascript">Astaadsfncstx_targetName="_blank";</script>
+			<script type="text/javascript" src="https://cdn.astrsk.net/ads000551sprxkjh1r3i/normal.js"></script>
+		</div>
+	</div>
+	
+	
+	
+  
+
+	
+
+	
+	
+	
+	<section class="special pc_only mt_xs">
+		<div class="special_title flex flex_jc_between">
+			<h2 class="title_bold_small">スペシャルコンテンツ</h2>
+			<a class="link_arrow_small" href="/special-feature/">VIEW MORE</a>
+		</div>
+        <script type="text/javascript">
+			$(function(){
+		     	var keys = [];
+		    	$.getJSON("/assets_new2021/json/sidenav_list.json", function(index){
+		    	for(var key in index){
+            		$('#special_list').append('<li class="special_item"><a class="special_link list_link" href="' + index[key].link + '">' + '<figure class="special_figure figure_wide"><img class="figure_img" src="' + index[key].img + '" alt=""></figure>' + '<time class="text_date" postdate="' + index[key].postdate + '">' + index[key].date + '</time>' + '<p class="list_title_small">' + index[key].title +  '</p></a>' +  '</li>');
+		    	}
+		  	});
+		});		
+		</script>
+		<ul id="special_list" class="special_list">
+		</ul>
+	</section>
+	
+	
+	
+
+
+
+
+
+<div class="ranking">
+	<ul class="tab_list">
+		<li class="tab_list_item col_2 is_active">週間ランキング</li>
+		<li class="tab_list_item col_2">月間ランキング</li>
+	</ul>
+	<div class="tab_area">
+		<div class="tab_content is_show">
+			
+<ul class="ranking_list">
+	
+	<li class="ranking_item ranking_number">
+		<a href="/special-feature/202612-lasengle.html">
+			<time class="text_date ranking_date" postdate="2026-12-10">2026/12/10</time>
+			<p class="list_title_small line_clamp_3">ラセングル求人企画【第3回／全6回】「最強のセルルック」を共に創る。キャラクターが映える背景と、空間づくりを支える技術</p>
+		</a>
+	</li>
+	
+	<li class="ranking_item ranking_number">
+		<a href="/regular/202611-aetier-01.html">
+			<time class="text_date ranking_date" postdate="2026-11-27">2026/11/27</time>
+			<p class="list_title_small line_clamp_3">【After Effectsプラグイン攻略本】Vol.1：AEプラグイン47本、制作現場の目線でつくるTier表！【新連載】</p>
+		</a>
+	</li>
+	
+	<li class="ranking_item ranking_number">
+		<a href="/special-feature/202611-cygames.html">
+			<time class="text_date ranking_date" postdate="2026-11-26">2026/11/26</time>
+			<p class="list_title_small line_clamp_3">大阪Cygamesのモーションキャプチャースタジオが外部利用サービスを開始！ 充実の設備と技術力で多彩な収録ニーズに対応</p>
+		</a>
+	</li>
+	
+	<li class="ranking_item ranking_number">
+		<a href="/special-feature/2609-mouse-daiv-cg2026.html">
+			<time class="text_date ranking_date" postdate="2026-09-25">2026/09/25</time>
+			<p class="list_title_small line_clamp_3">CG制作現場で選ばれるPCの傾向を分析し、業界別・ツール別のオススメPCを解説。 CGプロダクション制作環境一斉調査2026</p>
+		</a>
+	</li>
+	
+	<li class="ranking_item ranking_number">
+		<a href="/special-feature/2611-ano.html">
+			<time class="text_date ranking_date" postdate="2026-12-17">2026/12/17</time>
+			<p class="list_title_small line_clamp_3">個人VTuberが「総監督・脚本・主演兼任のミュージカル」を上演するまで ―― 夕月ティア 3rd ワンマンライブ『虹色の宝物』を支えたUnreal Engineのステージとライブ運用</p>
+		</a>
+	</li>
+	
+</ul>
+
+        <div class="ranking_btn"><a class="link_arrow btn_more" href="/ranking_weekly_list.html">VIEW MORE</a></div>
+		</div><!-- /tab_content -->
+		<div class="tab_content">
+			
+<ul class="ranking_list">
+	
+	<li class="ranking_item ranking_number">
+		<a href="/regular/202611-aetier-01.html">
+			<time class="text_date ranking_date" postdate="2026-11-27">2026/11/27</time>
+			<p class="list_title_small line_clamp_3">【After Effectsプラグイン攻略本】Vol.1：AEプラグイン47本、制作現場の目線でつくるTier表！【新連載】</p>
+		</a>
+	</li>
+	
+	<li class="ranking_item ranking_number">
+		<a href="/special-feature/202612-lasengle.html">
+			<time class="text_date ranking_date" postdate="2026-12-10">2026/12/10</time>
+			<p class="list_title_small line_clamp_3">ラセングル求人企画【第3回／全6回】「最強のセルルック」を共に創る。キャラクターが映える背景と、空間づくりを支える技術</p>
+		</a>
+	</li>
+	
+	<li class="ranking_item ranking_number">
+		<a href="/special-feature/202611-cygames.html">
+			<time class="text_date ranking_date" postdate="2026-11-26">2026/11/26</time>
+			<p class="list_title_small line_clamp_3">大阪Cygamesのモーションキャプチャースタジオが外部利用サービスを開始！ 充実の設備と技術力で多彩な収録ニーズに対応</p>
+		</a>
+	</li>
+	
+	<li class="ranking_item ranking_number">
+		<a href="/special-feature/2611-mouse-kameyama.html">
+			<time class="text_date ranking_date" postdate="2026-11-25">2026/11/25</time>
+			<p class="list_title_small line_clamp_3">低予算ならではの手触りを描きたい。インディー作家・亀山陽平が語る、小規模制作とDAIV</p>
+		</a>
+	</li>
+	
+	<li class="ranking_item ranking_number">
+		<a href="/special-feature/2609-mouse-daiv-cg2026.html">
+			<time class="text_date ranking_date" postdate="2026-09-25">2026/09/25</time>
+			<p class="list_title_small line_clamp_3">CG制作現場で選ばれるPCの傾向を分析し、業界別・ツール別のオススメPCを解説。 CGプロダクション制作環境一斉調査2026</p>
+		</a>
+	</li>
+	
+</ul>
+
+        <div class="ranking_btn"><a class="link_arrow btn_more" href="/ranking_monthly_list.html">VIEW MORE</a></div>
+		</div><!-- /tab_content -->
+	</div><!-- /tab_area -->
+</div><!-- /ranking -->
+
+
+
+
+	
+
+	
+	
+	
+</div><!-- /wrapper_side -->
+			</div><!-- /flex -->
+        <div class="sp_only">
+<ul class="banner_list">
+<li class="banner_item banner_small" style="margin:30px 0 0;">
+<script type="text/javascript">Astaadsfncstx_targetName="_blank";</script>
+<script type="text/javascript" src="//cdn.astrsk.net/ads00055ivtmwq1dgyva/normal.js"></script>
+</li>
+<li class="banner_item banner_small" style="margin:30px 0 0;">
+<script type="text/javascript">Astaadsfncstx_targetName="_blank";</script>
+<script type="text/javascript" src="//cdn.astrsk.net/ads00055494yidt4rjxl/normal.js"></script>
+</li>
+<li class="banner_item banner_small" style="margin:30px 0 0;">
+<script type="text/javascript">Astaadsfncstx_targetName="_blank";</script>
+<script type="text/javascript" src="//cdn.astrsk.net/ads00055t9upq4zs5ajg/normal.js"></script>
+</li>
+</ul>
+</div>
+        <div class="banner_item sp_only">
+<script type="text/javascript">Astaadsfncstx_targetName="_blank";</script>
+<script type="text/javascript" src="https://cdn.astrsk.net/ads00055ic7m10w13f3j/normal.js"></script>
+</div>
+
+
+<script type="text/javascript" src="/SimilarEntries/SimilarEntries.js"></script>
+<script>
+similarEntries.config = {
+    currentId: 14245,
+    limit: 4,
+    relationURL: 'https://cgworld.jp/SimilarEntries/relate.json',
+    templateURL: 'https://cgworld.jp/SimilarEntries/template.json',
+    targetSelector: '#similar_entries',
+    data: {"category":{"BEHINDTHESCENES":["14245"]}},
+    includeCurrent: 0,
+    priority: 'category:1',
+    first: '\n\t<div class=\"contents_wrapper\">\n\t\t<h2 class=\"title\">関連記事</h2>\n        <ul class=\"list_flex list_article\">\n',
+    last: '\n        </ul>\n\t</div><!-- //.contents_wrapper -->\n',
+    each: null
+};
+similarEntries.show(similarEntries.config);
+</script>
+
+
+<section id="similar_entries" class="mt_lg"></section>
+
+<section class="recruit mt_lg">
+	<div class="title_flex">
+    	<h2 class="title">新着求人</h2>
+		<a class="link_text pc_only" href="/jobs/" target="_blank">VIEW MORE<i class="link_blank icon-blank"></i></a>
+	</div>
+	
+	<ul class="list_article recruit_list">
+	
+		
+		
+			
+			
+				<li class="list_item list_article_item recruit_item">
+					<a class="list_link recruit_link" href="https://cgworld.jp/jobs/30481.html" target="_blank">
+                		<span class="text_label recruit_label">東京</span>
+<figure class="list_article_figure figure_general recruit_figure">
+	
+		<img class="figure_img figure_row recruit_img" src="https://cgworld.jp/16d76e9a2ed52efd8f2e1e464c6e60ba44846ea6.jpg" alt="">
+	
+</figure>
+<div class="list_box recruit_box">
+	
+	<p class="text_light_small recruit_text">高いクリエイティビティと技術力を誇るCG制作のプロフェッショナル集団です。</p>
+	<div class="recruit_company">
+		<figure class="recruit_company_figure">
+			
+				<img class="recruit_company_img" src="https://cgworld.jp/8aa4ee701c0f86ce089359a118c0c89c0c2cfa32.jpg" alt="">
+			
+		</figure>
+		<p class="recruit_company_name">トゥエンティイレブン</p>
+	</div>
+</div>
+					</a>
+				</li>
+			
+		
+		
+	
+		
+		
+			
+			
+				<li class="list_item list_article_item recruit_item">
+					<a class="list_link recruit_link" href="https://cgworld.jp/jobs/30702.html" target="_blank">
+                		<span class="text_label recruit_label">北海道/その他</span>
+<figure class="list_article_figure figure_general recruit_figure">
+	
+		<img class="figure_img figure_row recruit_img" src="https://cgworld.jp/74203f3555e2f9c5ac2312564ece0da7b034118b.jpg" alt="">
+	
+</figure>
+<div class="list_box recruit_box">
+	
+	<p class="text_light_small recruit_text">札幌から世界へ！　キャラクターモデリングに特化した3DCGスタジオ</p>
+	<div class="recruit_company">
+		<figure class="recruit_company_figure">
+			
+				<img class="recruit_company_img" src="https://cgworld.jp/d5a955879d32f74dc75a9b7b1ce255bd5318526f.jpg" alt="">
+			
+		</figure>
+		<p class="recruit_company_name">カヤックポラリス</p>
+	</div>
+</div>
+					</a>
+				</li>
+			
+		
+		
+	
+		
+		
+			
+			
+				<li class="list_item list_article_item recruit_item">
+					<a class="list_link recruit_link" href="https://cgworld.jp/jobs/47002.html" target="_blank">
+                		<span class="text_label recruit_label">東京</span>
+<figure class="list_article_figure figure_general recruit_figure">
+	
+		<img class="figure_img figure_row recruit_img" src="https://cgworld.jp/7b82d0dc35fc531369f91087f11a9edd1b8e2d68.png" alt="">
+	
+</figure>
+<div class="list_box recruit_box">
+	
+	<p class="text_light_small recruit_text">高品質な3Dモデルを提供する、ソニー系のモデリング専門スタジオです。</p>
+	<div class="recruit_company">
+		<figure class="recruit_company_figure">
+			
+				<img class="recruit_company_img" src="https://cgworld.jp/9f4588dd7edf35a6a5498cc2361384a9cc4375f1.png" alt="">
+			
+		</figure>
+		<p class="recruit_company_name">モデリングブロス</p>
+	</div>
+</div>
+					</a>
+				</li>
+			
+		
+		
+	
+</ul>
+	
+	<a class="btn_more sp_only" href="/jobs/" target="_blank">VIEW MORE<i class="link_blank icon-blank"></i></a>
+</section>
+
+<div class="banner_special_content sp_only" style="margin-top:60px;">
+<h2 class="banner_special_title">CGWORLD特設サイト</h2>
+<div class="banner_special_box">
+      <script type="text/javascript">Astaadsfncstx_targetName="_blank";</script>
+      <script type="text/javascript" src="https://cdn.astrsk.net/ads00055bmv2ja1no3e9/normal.js"></script>
+</div>
+<div class="banner_special_box">
+      <script type="text/javascript">Astaadsfncstx_targetName="_blank";</script>
+      <script type="text/javascript" src="https://cdn.astrsk.net/ads000551sprxkjh1r3i/normal.js"></script>
+</div>
+</div>
+
+
+<section class="relation mt_lg">
+	<h2 class="title">関連サイト</h2>
+	<ul class="relation_list card">
+		<li class="relation_item"><a class="relation_link" href="https://tutorials.cgworld.jp/" target="_blank"><img class="relation_img" src="/assets_new2021/img/logo01.svg" alt="CGWORLD ONLINE TUTORIALS"></a></li>
+		<li class="relation_item"><a class="relation_link" href="https://shop.cgworld.jp/"  target="_blank"><img class="relation_img relation_img_small" src="/assets_new2021/img/logo02.svg" alt="CGWORLD SHOP"></a></li>
+		<li class="relation_item"><a class="relation_link" href="https://sculptors.jp/"  target="_blank"><img class="relation_img" src="/assets_new2021/img/logo03.svg" alt="SCULPTOPSLABO"></a></li>
+		<li class="relation_item"><a class="relation_link" href="https://www.borndigital.co.jp/" target="_blank"><img class="relation_img relation_img_small" src="/assets_new2021/img/logo04.svg" alt="Born Digital,Inc."></a></li>
+		<li class="relation_item"><a class="relation_link" href="https://3dtotal.jp/" target="_blank"><img class="relation_img" src="/assets_new2021/img/logo05.svg" alt="3dtotal.jp"></a></li>
+	</ul>
+</section>
+
+<div class="ranking mt_lg">
+	<ul class="tab_list sp_only">
+		<li class="tab_list_item col_2 is_active">週間ランキング</li>
+		<li class="tab_list_item col_2">月間ランキング</li>
+	</ul>
+	<div class="tab_area ranking_area">
+		<div class="ranking_content tab_content is_show">
+			<div class="flex flex_ai_center pc_only">
+				<h2 class="title ranking_title">週間ランキング</h2>
+				<a class="link_arrow pc_only" href="/ranking_weekly_list.html">VIEW MORE</a>
+			</div>
+			
+<ul class="ranking_img_list">
+	
+	<li class="list_article_item ranking_img_item ranking_number">
+		<a class="list_column list_link" href="/special-feature/202612-lasengle.html">
+    	<figure class="list_column_figure figure_general">
+      		<img class="figure_img" src="https://cgworld.jp/special-feature/202612-lasengle_1.jpg" alt="">
+    	</figure>
+    	<div class="list_column_content">
+      		<time class="text_date" postdate="2026-12-10">2026/12/10</time>
+      		<p class="list_title line_clamp_3">ラセングル求人企画【第3回／全6回】「最強のセルルック」を共に創る。キャラクターが映える背景と、空間づくりを支える技術</p>
+    	</div>
+		</a>
+	</li>
+	
+	<li class="list_article_item ranking_img_item ranking_number">
+		<a class="list_column list_link" href="/regular/202611-aetier-01.html">
+    	<figure class="list_column_figure figure_general">
+      		<img class="figure_img" src="https://cgworld.jp/regular/AEtier_main_v5.jpg" alt="">
+    	</figure>
+    	<div class="list_column_content">
+      		<time class="text_date" postdate="2026-11-27">2026/11/27</time>
+      		<p class="list_title line_clamp_3">【After Effectsプラグイン攻略本】Vol.1：AEプラグイン47本、制作現場の目線でつくるTier表！【新連載】</p>
+    	</div>
+		</a>
+	</li>
+	
+	<li class="list_article_item ranking_img_item ranking_number">
+		<a class="list_column list_link" href="/special-feature/202611-cygames.html">
+    	<figure class="list_column_figure figure_general">
+      		<img class="figure_img" src="https://cgworld.jp/special-feature/images/202611-cygames/cygames.jpg" alt="">
+    	</figure>
+    	<div class="list_column_content">
+      		<time class="text_date" postdate="2026-11-26">2026/11/26</time>
+      		<p class="list_title line_clamp_3">大阪Cygamesのモーションキャプチャースタジオが外部利用サービスを開始！ 充実の設備と技術力で多彩な収録ニーズに対応</p>
+    	</div>
+		</a>
+	</li>
+	
+	<li class="list_article_item ranking_img_item ranking_number">
+		<a class="list_column list_link" href="/special-feature/2609-mouse-daiv-cg2026.html">
+    	<figure class="list_column_figure figure_general">
+      		<img class="figure_img" src="https://cgworld.jp/special-feature/0613e3fd0f7b2c70902ca092449d18a83dc9b5c3.jpg" alt="">
+    	</figure>
+    	<div class="list_column_content">
+      		<time class="text_date" postdate="2026-09-25">2026/09/25</time>
+      		<p class="list_title line_clamp_3">CG制作現場で選ばれるPCの傾向を分析し、業界別・ツール別のオススメPCを解説。 CGプロダクション制作環境一斉調査2026</p>
+    	</div>
+		</a>
+	</li>
+	
+	<li class="list_article_item ranking_img_item ranking_number">
+		<a class="list_column list_link" href="/special-feature/2611-ano.html">
+    	<figure class="list_column_figure figure_general">
+      		<img class="figure_img" src="https://cgworld.jp/special-feature/df0a0ac1ca009fad3e7a884349b728e4e3652924.jpg" alt="">
+    	</figure>
+    	<div class="list_column_content">
+      		<time class="text_date" postdate="2026-12-17">2026/12/17</time>
+      		<p class="list_title line_clamp_3">個人VTuberが「総監督・脚本・主演兼任のミュージカル」を上演するまで ―― 夕月ティア 3rd ワンマンライブ『虹色の宝物』を支えたUnreal Engineのステージとライブ運用</p>
+    	</div>
+		</a>
+	</li>
+	
+</ul>
+
+			<a class="link_arrow btn_more sp_only" href="">VIEW MORE</a>
+		</div><!-- /tab_content -->
+		<div class="ranking_content tab_content">
+			<div class="flex flex_ai_center pc_only">
+				<h2 class="title ranking_title">月間ランキング</h2>
+				<a class="link_arrow pc_only" href="/ranking_monthly_list.html">VIEW MORE</a>
+			</div>
+			
+<ul class="ranking_img_list">
+	
+	<li class="list_article_item ranking_img_item ranking_number">
+		<a class="list_column list_link" href="/regular/202611-aetier-01.html">
+    	<figure class="list_column_figure figure_general">
+      		<img class="figure_img" src="https://cgworld.jp/regular/AEtier_main_v5.jpg" alt="">
+    	</figure>
+    	<div class="list_column_content">
+      		<time class="text_date" postdate="2026-11-27">2026/11/27</time>
+      		<p class="list_title line_clamp_3">【After Effectsプラグイン攻略本】Vol.1：AEプラグイン47本、制作現場の目線でつくるTier表！【新連載】</p>
+    	</div>
+		</a>
+	</li>
+	
+	<li class="list_article_item ranking_img_item ranking_number">
+		<a class="list_column list_link" href="/special-feature/202612-lasengle.html">
+    	<figure class="list_column_figure figure_general">
+      		<img class="figure_img" src="https://cgworld.jp/special-feature/202612-lasengle_1.jpg" alt="">
+    	</figure>
+    	<div class="list_column_content">
+      		<time class="text_date" postdate="2026-12-10">2026/12/10</time>
+      		<p class="list_title line_clamp_3">ラセングル求人企画【第3回／全6回】「最強のセルルック」を共に創る。キャラクターが映える背景と、空間づくりを支える技術</p>
+    	</div>
+		</a>
+	</li>
+	
+	<li class="list_article_item ranking_img_item ranking_number">
+		<a class="list_column list_link" href="/special-feature/202611-cygames.html">
+    	<figure class="list_column_figure figure_general">
+      		<img class="figure_img" src="https://cgworld.jp/special-feature/images/202611-cygames/cygames.jpg" alt="">
+    	</figure>
+    	<div class="list_column_content">
+      		<time class="text_date" postdate="2026-11-26">2026/11/26</time>
+      		<p class="list_title line_clamp_3">大阪Cygamesのモーションキャプチャースタジオが外部利用サービスを開始！ 充実の設備と技術力で多彩な収録ニーズに対応</p>
+    	</div>
+		</a>
+	</li>
+	
+	<li class="list_article_item ranking_img_item ranking_number">
+		<a class="list_column list_link" href="/special-feature/2611-mouse-kameyama.html">
+    	<figure class="list_column_figure figure_general">
+      		<img class="figure_img" src="https://cgworld.jp/special-feature/web_DSC9940_hoseizumi.png" alt="">
+    	</figure>
+    	<div class="list_column_content">
+      		<time class="text_date" postdate="2026-11-25">2026/11/25</time>
+      		<p class="list_title line_clamp_3">低予算ならではの手触りを描きたい。インディー作家・亀山陽平が語る、小規模制作とDAIV</p>
+    	</div>
+		</a>
+	</li>
+	
+	<li class="list_article_item ranking_img_item ranking_number">
+		<a class="list_column list_link" href="/special-feature/2609-mouse-daiv-cg2026.html">
+    	<figure class="list_column_figure figure_general">
+      		<img class="figure_img" src="https://cgworld.jp/special-feature/0613e3fd0f7b2c70902ca092449d18a83dc9b5c3.jpg" alt="">
+    	</figure>
+    	<div class="list_column_content">
+      		<time class="text_date" postdate="2026-09-25">2026/09/25</time>
+      		<p class="list_title line_clamp_3">CG制作現場で選ばれるPCの傾向を分析し、業界別・ツール別のオススメPCを解説。 CGプロダクション制作環境一斉調査2026</p>
+    	</div>
+		</a>
+	</li>
+	
+</ul>
+
+			<a class="link_arrow btn_more sp_only" href="">VIEW MORE</a>
+		</div><!-- /tab_content -->
+	</div><!-- /tab_area -->
+</div><!-- /ranking -->
+		</div><!-- /wrapper_content -->
+		<div id="modal_account" class="modal">
+  <button class="modal_close modal-close"></button>
+  <div class="modal_container">
+    <div class="modal_header">
+      <p class="modal_header_title">会員登録してもっと便利に<br>CGWORLDを利用しよう！</p>
+    </div>
+    <div class="modal_body">
+      <p class="modal_body_title">会員登録のメリット</p>
+      <ul class="modal_list">
+        <li class="modal_list_item">
+          <img class="modal_list_img" src="/assets_new2021/img/icon_modal_icon01.png" alt="">
+          <div class="modal_list_content">
+            <p class="modal_list_title">記事の保存ができる</p>
+            <p class="modal_list_text">CGWORLD.jpで気になる記事や後で読みたい記事などを保存することができます。<span class="modal_list_note">※最大100件まで保存が可能</span></p>
+          </div>
+        </li>
+        <li class="modal_list_item">
+          <img class="modal_list_img" src="/assets_new2021/img/icon_modal_icon02.png" alt="">
+          <div class="modal_list_content">
+            <p class="modal_list_title">セミナーが探せる</p>
+            <p class="modal_list_text">ボーンデジタルが開催しているセミナー情報を見ることができます。また、自分が登録しているセミナーも管理することができます。</p>
+          </div>
+        </li>
+        <li class="modal_list_item">
+          <img class="modal_list_img" src="/assets_new2021/img/icon_modal_icon03.png" alt="">
+          <div class="modal_list_content">
+            <p class="modal_list_title">CGWORLDメールマガジンの<br>配信・停止管理</p>
+            <p class="modal_list_text">第一・第三水曜日にCGWORLDのランキングや最新の講座情報などをお届けするCGWORLDメールマガジンの配信管理ができます。</p>
+          </div>
+        </li>
+      </ul>
+    </div><!-- /modal_body -->
+    <div class="modal_footer">
+      <div class="modal_footer_btns">
+        <a class="btn modal_btn btn_red" href="https://www.borndigital.co.jp/creatorsid/" target="_blank">今すぐ会員登録</a>
+        <a class="btn btn_border modal_btn bg_white login_link" href="javascript:void(0);">ログイン</a>
+      </div>
+      <p class="modal_footer_text">本会員は「クリエイターズID」と連動しています。<br>クリエイターズIDを持っている方はそのままログインしてご利用いただけます</p>
+    </div>
+  </div><!-- /modal_container -->
+</div><!-- /modal -->
+		<!-- footer -->
+<footer class="footer">
+	<img class="footer_logo" src="/assets_new2021/img/logo_white.svg" alt="CGWORLD.JP">
+	<ul class="footer_list footer_menu flex flex_ai_center flex_jc_center">
+    	<li class="footer_list_item footer_menu_item"><a class="footer_list_link footer_menu_link" href="/flashnews/">ニュース</a></li>
+    	<li class="footer_list_item footer_menu_item"><a class="footer_list_link footer_menu_link" href="/regular/">連載</a></li>
+    	<li class="footer_list_item footer_menu_item"><a class="footer_list_link footer_menu_link" href="/special-feature/">スペシャルコンテンツ</a></li>
+    	<li class="footer_list_item footer_menu_item"><a class="footer_list_link footer_menu_link" href="/terms/">CG用語辞典</a></li>
+	</ul>
+	<ul class="footer_list footer_nav flex flex_jc_between">
+    
+    
+    
+    
+    
+    
+    
+    <li class="footer_list_item footer_nav_item">
+    <span class="footer_list_title footer_nav_accordion js-accordion">ソフト別</span>
+    <div class="footer_category">
+      	<ul class="footer_category_list">
+        	
+         	
+          	<li class="footer_category_item footer_col-2"><a class="footer_category_link" href="https://cgworld.jp/maya/">Maya</a></li>
+          	
+        	
+         	
+          	<li class="footer_category_item footer_col-2"><a class="footer_category_link" href="https://cgworld.jp/3dsmax/">3ds Max</a></li>
+          	
+        	
+         	
+          	<li class="footer_category_item footer_col-2"><a class="footer_category_link" href="https://cgworld.jp/blender/">Blender</a></li>
+          	
+        	
+         	
+          	<li class="footer_category_item footer_col-2"><a class="footer_category_link" href="https://cgworld.jp/houdini/">Houdini</a></li>
+          	
+        	
+         	
+          	<li class="footer_category_item footer_col-2"><a class="footer_category_link" href="https://cgworld.jp/zbrush/">ZBrush</a></li>
+          	
+        	
+         	
+          	<li class="footer_category_item footer_col-2"><a class="footer_category_link" href="https://cgworld.jp/photoshop/">Photoshop</a></li>
+          	
+        	
+         	
+          	<li class="footer_category_item footer_col-2"><a class="footer_category_link" href="https://cgworld.jp/premiere/">Premiere</a></li>
+          	
+        	
+         	
+          	<li class="footer_category_item footer_col-2"><a class="footer_category_link" href="https://cgworld.jp/substance-3d-painter/">Substance 3D Painter</a></li>
+          	
+        	
+         	
+          	<li class="footer_category_item footer_col-2"><a class="footer_category_link" href="https://cgworld.jp/unrealengine/">Unreal Engine</a></li>
+          	
+        	
+         	
+          	<li class="footer_category_item footer_col-2"><a class="footer_category_link" href="https://cgworld.jp/unity/">Unity</a></li>
+          	
+        	
+         	
+          	<li class="footer_category_item footer_col-2"><a class="footer_category_link" href="https://cgworld.jp/aftereffects/">After Effects</a></li>
+          	
+        	
+         	
+          	<li class="footer_category_item footer_col-2"><a class="footer_category_link" href="https://cgworld.jp/arnold/">arnold</a></li>
+          	
+        	
+         	
+          	<li class="footer_category_item footer_col-2"><a class="footer_category_link" href="https://cgworld.jp/keyshot/">KeyShot</a></li>
+          	
+        	
+         	
+          	<li class="footer_category_item footer_col-2"><a class="footer_category_link" href="https://cgworld.jp/lightwave/">LightWave</a></li>
+          	
+        	
+         	
+          	<li class="footer_category_item footer_col-2"><a class="footer_category_link" href="https://cgworld.jp/mari/">Mari</a></li>
+          	
+        	
+         	
+          	<li class="footer_category_item footer_col-2"><a class="footer_category_link" href="https://cgworld.jp/marvelousdesigner/">Marvelous designer</a></li>
+          	
+        	
+         	
+          	<li class="footer_category_item footer_col-2"><a class="footer_category_link" href="https://cgworld.jp/nuke-software/">Nuke</a></li>
+          	
+        	
+         	
+          	<li class="footer_category_item footer_col-2"><a class="footer_category_link" href="https://cgworld.jp/redshift/">Redshift</a></li>
+          	
+        	
+         	
+          	<li class="footer_category_item footer_col-2"><a class="footer_category_link" href="https://cgworld.jp/substance-3d-designer/">Substance 3D Designer</a></li>
+          	
+        	
+         	
+          	<li class="footer_category_item footer_col-2"><a class="footer_category_link" href="https://cgworld.jp/v-ray/">V-Ray</a></li>
+          	
+        	
+         	
+          	<li class="footer_category_item footer_col-2"><a class="footer_category_link" href="https://cgworld.jp/cinema4d/">CINEMA 4D</a></li>
+          	
+        	
+         	
+          	<li class="footer_category_item footer_col-2"><a class="footer_category_link" href="https://cgworld.jp/katana/">KATANA</a></li>
+          	
+        	
+         	
+          	<li class="footer_category_item footer_col-2"><a class="footer_category_link" href="https://cgworld.jp/in-housetool/">インハウスツール</a></li>
+          	
+        	
+         	
+          	<li class="footer_category_item footer_col-2"><a class="footer_category_link" href="https://cgworld.jp/other-software/">その他（ソフト別）</a></li>
+          	
+        	
+      	</ul>
+    	</div>
+    </li>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <li class="footer_list_item footer_nav_item">
+    <span class="footer_list_title footer_nav_accordion js-accordion">作業工程別</span>
+    <div class="footer_category">
+      	<ul class="footer_category_list">
+        	
+         	
+          	<li class="footer_category_item footer_col-2"><a class="footer_category_link" href="https://cgworld.jp/conceptart/">コンセプトアート</a></li>
+          	
+        	
+         	
+          	<li class="footer_category_item footer_col-2"><a class="footer_category_link" href="https://cgworld.jp/modeling/">モデリング</a></li>
+          	
+        	
+         	
+          	<li class="footer_category_item footer_col-2"><a class="footer_category_link" href="https://cgworld.jp/animation-process/">アニメーション</a></li>
+          	
+        	
+         	
+          	<li class="footer_category_item footer_col-2"><a class="footer_category_link" href="https://cgworld.jp/texture/">テクスチャ</a></li>
+          	
+        	
+         	
+          	<li class="footer_category_item footer_col-2"><a class="footer_category_link" href="https://cgworld.jp/material/">マテリアル</a></li>
+          	
+        	
+         	
+          	<li class="footer_category_item footer_col-2"><a class="footer_category_link" href="https://cgworld.jp/effect/">エフェクト</a></li>
+          	
+        	
+         	
+          	<li class="footer_category_item footer_col-2"><a class="footer_category_link" href="https://cgworld.jp/writing/">ライティング</a></li>
+          	
+        	
+         	
+          	<li class="footer_category_item footer_col-2"><a class="footer_category_link" href="https://cgworld.jp/rendering/">レンダリング</a></li>
+          	
+        	
+         	
+          	<li class="footer_category_item footer_col-2"><a class="footer_category_link" href="https://cgworld.jp/composite/">コンポジット</a></li>
+          	
+        	
+         	
+          	<li class="footer_category_item footer_col-2"><a class="footer_category_link" href="https://cgworld.jp/design-process/">デザイン</a></li>
+          	
+        	
+         	
+          	<li class="footer_category_item footer_col-2"><a class="footer_category_link" href="https://cgworld.jp/lookdev/">ルックデヴ</a></li>
+          	
+        	
+         	
+          	<li class="footer_category_item footer_col-2"><a class="footer_category_link" href="https://cgworld.jp/other-process/">その他（作業工程別）</a></li>
+          	
+        	
+      	</ul>
+    	</div>
+    </li>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <li class="footer_list_item footer_nav_item">
+    <span class="footer_list_title footer_nav_accordion js-accordion">ジャンル別</span>
+    <div class="footer_category">
+      	<ul class="footer_category_list">
+        	
+         	
+          	<li class="footer_category_item footer_col-2"><a class="footer_category_link" href="https://cgworld.jp/game/">ゲーム</a></li>
+          	
+        	
+         	
+          	<li class="footer_category_item footer_col-2"><a class="footer_category_link" href="https://cgworld.jp/animation-genre/">アニメ</a></li>
+          	
+        	
+         	
+          	<li class="footer_category_item footer_col-2"><a class="footer_category_link" href="https://cgworld.jp/movie/">映画</a></li>
+          	
+        	
+         	
+          	<li class="footer_category_item footer_col-2"><a class="footer_category_link" href="https://cgworld.jp/entertainmentmachine/">遊技機</a></li>
+          	
+        	
+         	
+          	<li class="footer_category_item footer_col-2"><a class="footer_category_link" href="https://cgworld.jp/xr/">xR</a></li>
+          	
+        	
+         	
+          	<li class="footer_category_item footer_col-2"><a class="footer_category_link" href="https://cgworld.jp/commercial/">CM</a></li>
+          	
+        	
+         	
+          	<li class="footer_category_item footer_col-2"><a class="footer_category_link" href="https://cgworld.jp/mv-pv/">MV/PV</a></li>
+          	
+        	
+         	
+          	<li class="footer_category_item footer_col-2"><a class="footer_category_link" href="https://cgworld.jp/manufacture/">製造</a></li>
+          	
+        	
+         	
+          	<li class="footer_category_item footer_col-2"><a class="footer_category_link" href="https://cgworld.jp/construction/">建築</a></li>
+          	
+        	
+         	
+          	<li class="footer_category_item footer_col-2"><a class="footer_category_link" href="https://cgworld.jp/apparel/">アパレル</a></li>
+          	
+        	
+         	
+          	<li class="footer_category_item footer_col-2"><a class="footer_category_link" href="https://cgworld.jp/tvshow/">TV</a></li>
+          	
+        	
+         	
+          	<li class="footer_category_item footer_col-2"><a class="footer_category_link" href="https://cgworld.jp/livevideo/">ライブ映像</a></li>
+          	
+        	
+         	
+          	<li class="footer_category_item footer_col-2"><a class="footer_category_link" href="https://cgworld.jp/car/">自動車</a></li>
+          	
+        	
+         	
+          	<li class="footer_category_item footer_col-2"><a class="footer_category_link" href="https://cgworld.jp/medicalcare/">医療</a></li>
+          	
+        	
+         	
+          	<li class="footer_category_item footer_col-2"><a class="footer_category_link" href="https://cgworld.jp/other-genre/">その他（ジャンル別）</a></li>
+          	
+        	
+      	</ul>
+    	</div>
+    </li>
+    
+    
+    
+    
+    
+    
+    
+    
+    <li class="footer_list_item footer_nav_item">
+    <span class="footer_list_title footer_nav_accordion js-accordion">テーマ別</span>
+    <div class="footer_category">
+      	<ul class="footer_category_list">
+        	
+         	
+          	<li class="footer_category_item footer_col-2"><a class="footer_category_link" href="https://cgworld.jp/mouse-computer/">マウスコンピューター</a></li>
+          	
+        	
+         	
+          	<li class="footer_category_item footer_col-2"><a class="footer_category_link" href="https://cgworld.jp/pc-koubou/">パソコン工房</a></li>
+          	
+        	
+         	
+          	<li class="footer_category_item footer_col-2"><a class="footer_category_link" href="https://cgworld.jp/sycom/">サイコム</a></li>
+          	
+        	
+         	
+          	<li class="footer_category_item footer_col-2"><a class="footer_category_link" href="https://cgworld.jp/event-report/">イベントレポート</a></li>
+          	
+        	
+         	
+          	<li class="footer_category_item footer_col-2"><a class="footer_category_link" href="https://cgworld.jp/creator_pc/">クリエイターPC</a></li>
+          	
+        	
+         	
+          	<li class="footer_category_item footer_col-2"><a class="footer_category_link" href="https://cgworld.jp/creator-interview/">クリエイターインタビュー</a></li>
+          	
+        	
+      	</ul>
+    	</div>
+    </li>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+	</ul>
+	<ul class="footer_relation">
+    	<li class="footer_relation_item"><a class="footer_relation_link" href="https://academy.cgworld.jp/" target="_blank"><img src="/assets_new2021/img/footer_logo01.svg" alt="CGWORLD ONLINE ACADEMY"></a></li>
+    	<li class="footer_relation_item"><a class="footer_relation_link" href="https://shop.cgworld.jp/" target="_blank"><img src="/assets_new2021/img/footer_logo02.svg" alt="CGWORLD SHOP"></a></li>
+		<li class="footer_relation_item"><a class="footer_relation_link" href="https://sculptors.jp/" target="_blank"><img src="/assets_new2021/img/footer_logo03.svg" alt="SCULPTOPSLABO"></a></li>
+		<li class="footer_relation_item"><a class="footer_relation_link" href="https://www.borndigital.co.jp/" target="_blank"><img src="/assets_new2021/img/footer_logo04.svg" alt="Born Digital,Inc."></a></li>
+		<li class="footer_relation_item"><a class="footer_relation_link" href="https://3dtotal.jp/" target="_blank"><img src="/assets_new2021/img/footer_logo05.svg" alt="3dtotal.jp"></a></li>
+	</ul>
+	<div class="footer_bottom">
+		<div class="flex flex_jc_between">
+			<ul class="footer_under">
+				<li class="footer_under_item"><a class="footer_under_link" href="/aboutus/">CGWORLD.jpとは</a></li>
+				<li class="footer_under_item"><a class="footer_under_link" href="/termofuse/">利用規約</a></li>
+				<li class="footer_under_item"><a class="footer_under_link" href="/special/cgworld-promotion/">広告掲載について</a></li>
+				<li class="footer_under_item"><a class="footer_under_link" href="/contact/">お問い合わせ</a></li>
+            	<li class="footer_under_item"><a class="footer_under_link" href="https://www.borndigital.co.jp/security" target="_blank">情報セキュリティポリシー</a></li>
+                <li class="footer_under_item"><a class="footer_under_link" href="https://www.borndigital.co.jp/privacy" target="_blank">プライバシーポリシー</a></li>
+			</ul>
+			<ul class="footer_sns">
+				<li class="footer_sns_item"><a class="footer_sns_link" href="https://cgworld.jp/atom.xml" target="_blank"><i class="icon-rss"></i></a></li>
+				<li class="footer_sns_item"><a class="footer_sns_link" href="https://www.facebook.com/cgworldjp" target="_blank"><i class="icon-facebook_f"></i></a></li>
+				<li class="footer_sns_item"><a class="footer_sns_link" href="https://twitter.com/CGWjp" target="_blank" style="border: none;"><img src="https://cgworld.jp/assets_new2021/icon/x_logo.png" alt=""></a></li>
+			</ul>
+		</div>
+		<p class="footer_copyright">© 2026 Born Digital, INC. ALL RIGHTS RESERVED.</p>
+	</div>
+</footer>
+<!-- /footer -->
+	</div><!-- /wrapper -->
+
+<script src="/assets_new2021/js/jquery.colorbox-min.js"></script>
+<script src="/assets_new2021/js/ofi.min.js"></script>
+<script src="/assets_new2021/js/slick.min.js"></script>
+<script src="/assets_new2021/js/run_prettify.js"></script>
+
+<script src="/assets_new2021/js/common.js"></script>
+
+<script src="/assets_new2021/js/header.js"></script>
+<script src="/assets_new2021/js/favorite.js"></script>
+<script src="/assets_new2021/js/article_new.js"></script>
+<script src="/assets_new2021/js/relation_replace.js"></script>
+<script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+  ga('create', 'UA-17605053-1', 'auto');
+  ga('send', 'pageview');
+
+</script>
+
+<script type="text/javascript">
+/* <![CDATA[ */
+var google_conversion_id = 967777214;
+var google_custom_params = window.google_tag_params;
+var google_remarketing_only = true;
+/* ]]> */
+</script>
+<script type="text/javascript" src="//www.googleadservices.com/pagead/conversion.js">
+</script>
+<noscript>
+<div style="display:inline;">
+<img height="1" width="1" style="border-style:none;" alt="" src="//googleads.g.doubleclick.net/pagead/viewthroughconversion/967777214/?value=0&amp;guid=ON&amp;script=0"/>
+</div>
+</noscript>
+
+<!-- User Heat Tag -->
+<script type="text/javascript">
+(function(add, cla){window['UserHeatTag']=cla;window[cla]=window[cla]||function(){(window[cla].q=window[cla].q||[]).push(arguments)},window[cla].l=1*new Date();var ul=document.createElement('script');var tag = document.getElementsByTagName('script')[0];ul.async=1;ul.src=add;tag.parentNode.insertBefore(ul,tag);})('//uh.nakanohito.jp/uhj2/uh.js', '_uhtracker');_uhtracker({id:'uhsP1umgSF'});
+</script>
+<!-- End User Heat Tag -->
+<!-- EBiS tag version4.10 start -->
+<script type="text/javascript">
+   (function(a,d,e,b,i,s){ window[i]=window[i]||[];var f=function(a,d,e,b,i,s){
+       var o=a.getElementsByTagName(d)[0],h=a.createElement(d),t='text/javascript';
+       h.type=t;h.async=e;h.onload=function(){ window[i].init(
+           { argument:s, auto:true }
+       );};h._p=o;return h;},h=f(a,d,e,b,i,s),l='//taj',j=b+s+'/cmt.js';h.src=l+'1.'+j;
+h._p.parentNode.insertBefore(h,h._p);h.onerror=function(k){k=f(a,d,e,b,i,s);
+       k.src=l+'2.'+j;k._p.parentNode.insertBefore(k,k._p);};
+   })(document,'script',true,'ebis.ne.jp/','ebis','pwJrqXaw');
+</script>
+<!-- EBiS tag end -->
+<!-- Twitter conversion tracking base code -->
+<script>
+!function(e,t,n,s,u,a){e.twq||(s=e.twq=function(){s.exe?s.exe.apply(s,arguments):s.queue.push(arguments);
+},s.version='1.1',s.queue=[],u=t.createElement(n),u.async=!0,u.src='https://static.ads-twitter.com/uwt.js',
+a=t.getElementsByTagName(n)[0],a.parentNode.insertBefore(u,a))}(window,document,'script');
+twq('config','o7hpu');
+</script>
+<!-- End Twitter conversion tracking base code -->
+<script type="text/javascript" src="/assets_new2021/js/old_article.js"></script>
+<script type="text/javascript">
+function googleTranslateElementInit2() {new google.translate.TranslateElement({pageLanguage: 'ja',autoDisplay: false}, 'google_translate_element2');}
+</script>
+<script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit2"></script>
+<script type="text/javascript">
+/* <![CDATA[ */
+eval(function(p,a,c,k,e,r){e=function(c){return(c<a?'':e(parseInt(c/a)))+((c=c%a)>35?String.fromCharCode(c+29):c.toString(36))};if(!''.replace(/^/,String)){while(c--)r[e(c)]=k[c]||e(c);k=[function(e){return r[e]}];e=function(){return'\\w+'};c=1};while(c--)if(k[c])p=p.replace(new RegExp('\\b'+e(c)+'\\b','g'),k[c]);return p}('6 7(a,b){n{4(2.9){3 c=2.9("o");c.p(b,f,f);a.q(c)}g{3 c=2.r();a.s(\'t\'+b,c)}}u(e){}}6 h(a){4(a.8)a=a.8;4(a==\'\')v;3 b=a.w(\'|\')[1];3 c;3 d=2.x(\'y\');z(3 i=0;i<d.5;i++)4(d[i].A==\'B-C-D\')c=d[i];4(2.j(\'k\')==E||2.j(\'k\').l.5==0||c.5==0||c.l.5==0){F(6(){h(a)},G)}g{c.8=b;7(c,\'m\');7(c,\'m\')}}',43,43,'||document|var|if|length|function|GTranslateFireEvent|value|createEvent||||||true|else|doGTranslate||getElementById|google_translate_element2|innerHTML|change|try|HTMLEvents|initEvent|dispatchEvent|createEventObject|fireEvent|on|catch|return|split|getElementsByTagName|select|for|className|goog|te|combo|null|setTimeout|500'.split('|'),0,{}))
+/* ]]> */
+</script>
+</body>
+</html>

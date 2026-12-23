@@ -1,0 +1,33 @@
+PASS reset
+PASS located  -- Dez* (route tech)
+PASS brain-driven (Codet's kit)
+PASS slot breakfast reached (bakery_counter)  -- 06:40
+PASS slot restock_am reached (campus_vending)  -- 08:40
+PASS smart object used at campus_vending (vending)  -- {'anim': 'gesture', 'day': 2, 'minute': 520.0, 'object': 'vending', 'spot': 'campus_vending', 'verb': 'buy_snack'}
+PASS slot lockers reached (rec_lockers)  -- 11:10
+PASS smart object used at rec_lockers (locker)  -- {'anim': 'gesture', 'day': 2, 'minute': 670.0, 'object': 'locker', 'spot': 'rec_lockers', 'verb': 'store'}
+PASS slot snack reached (campus_vending)  -- 12:40
+PASS smart object used at campus_vending (vending)  -- {'anim': 'gesture', 'day': 2, 'minute': 760.0, 'object': 'vending', 'spot': 'campus_vending', 'verb': 'buy_snack'}
+PASS slot quad_break reached (quad_bench)  -- 13:40
+PASS smart object used at quad_bench (bench)  -- {'anim': 'sit', 'day': 2, 'minute': 820.0, 'object': 'bench', 'spot': 'quad_bench', 'verb': 'sit'}
+PASS slot plaza reached (plaza_bench)  -- 15:40
+PASS smart object used at plaza_bench (bench)  -- {'anim': 'sit', 'day': 2, 'minute': 940.0, 'object': 'bench', 'spot': 'plaza_bench', 'verb': 'sit'}
+PASS slot caferow_bench reached (bench)  -- 18:30
+PASS smart object used at bench (bench)  -- {'anim': 'sit', 'day': 2, 'minute': 1110.0, 'object': 'bench', 'spot': 'bench', 'verb': 'sit'}
+PASS slot home_eve reached (home_b)  -- 20:10
+PASS slot sleep reached (home_b)  -- 22:40
+PASS near: in obs.roster (LOD rendered)  -- {'agentic_id': 'dez', 'distance': 3.0, 'id': 'town:Dez* (route tech)', 'lod': 'rendered', 'name': 'Dez* (route tech)', 'spot': 'campus_vending'}
+PASS near: in obs.nearby with talk verb  -- 3.0
+PASS near: rendered, not far  -- rendered
+PASS far: LOD data (not rendered)  -- 220.08
+PASS far: not in obs.roster / nearby
+PASS far: day keeps moving (data-simulated)  -- campus_vending -> rec_lockers, target rec_lockers
+PASS talk 1 ok
+PASS talk 1: line from the JSON pools  -- Big Red provides. Mostly pretzels.
+PASS talk 1: voice hook fired for that line  -- {'clip': 'res://audio/voice/dez/work_shift_0.ogg', 'has_clip': False, 'key': 'work_shift/0', 'npc': 'dez', 'text': 'Big Red provides. Mostly pretzels.', 'type': 'voice_hook'}
+PASS talk 2 ok
+PASS talk 2: line from the JSON pools  -- Restock day. The granola bars go top row. Nobody reaches the top row.
+PASS talk 2: voice hook fired for that line  -- {'clip': 'res://audio/voice/dez/work_shift_1.ogg', 'has_clip': False, 'key': 'work_shift/1', 'npc': 'dez', 'text': 'Restock day. The granola bars go top row. Nobody reaches the top row.', 'type': 'voice_hook'}
+PASS talk: lines rotate (or a one-line pool)
+PASS views (skipped: headless)
+CHAR_TEST dez PASS checks=32 failed=0

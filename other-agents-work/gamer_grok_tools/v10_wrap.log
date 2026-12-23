@@ -1,0 +1,145 @@
+WRAP start 13:43:29 load 4.60 9.14 11.18
+movie start 13:43:29 load 4.60 9.14 11.18
+godot exit 0 13:52:46
+MOVIE_BEAT cutscene
+MOVIE_BEAT room
+MOVIE_BEAT phone
+MOVIE_BEAT bus
+MOVIE_BEAT tour
+MOVIE_BEAT class
+MOVIE_BEAT dive
+MOVIE_BEAT roam
+MOVIE_BEAT golden
+MOVIE_BEAT done
+-rw-r--r-- 1 box box 24073277 Dec  5 13:52 v10_first_day.mp4
+54.766667
+MOVIE_DONE 13:52:55
+CLIP_DURATION 54.766667
+clip duration 54.77 s
+CLIP_OK
+bench start 13:52:55
+bench exit 1 13:58:20
+13
+# BENCH regression report
+
+- Baseline: `/workspace/gamer_grok_tools/v10_bench_BASE.log`
+  26 sample(s), 26 scene+tier key(s)
+- Candidate: `/workspace/gamer_grok_tools/v10_bench_AFTER.log`
+  13 sample(s), 13 scene+tier key(s)
+- Thresholds: avg or p95 slower by ≥ 5%
+
+## Summary
+
+- Compared: 13
+- Regressions: 0
+- Improvements: 13
+- Unchanged (within threshold): 0
+- Missing from candidate: 13
+- Missing from baseline: 0
+- Malformed / skipped: 0 baseline, 0 candidate
+- Status: **PASS**
+
+## Regressions
+
+None.
+
+## Improvements
+
+| Scene | Quality | Variant | Metric | Baseline | Candidate | Δ ms | Δ % |
+|---|---|---|---|---|---|---|---|
+| aerial_1100 | low | out_off | avg | 122.1ms | 84.4ms | -37.7ms | -30.9% |
+| aerial_1100 | low | out_off | p95 | 185.0ms | 94.2ms | -90.8ms | -49.1% |
+| aerial_1100 | medium | out_off | avg | 155.1ms | 125.6ms | -29.5ms | -19.0% |
+| aerial_1100 | medium | out_off | p95 | 263.5ms | 152.0ms | -111.5ms | -42.3% |
+| aerial_1100 | high | out_off | avg | 229.6ms | 152.2ms | -77.4ms | -33.7% |
+| aerial_1100 | high | out_off | p95 | 305.0ms | 165.2ms | -139.8ms | -45.8% |
+| campus_quad_1100 | low | out_off | avg | 168.7ms | 128.9ms | -39.8ms | -23.6% |
+| campus_quad_1100 | low | out_off | p95 | 244.2ms | 142.0ms | -102.2ms | -41.9% |
+| campus_quad_1100 | medium | out_off | avg | 182.4ms | 165.2ms | -17.2ms | -9.4% |
+| campus_quad_1100 | medium | out_off | p95 | 210.0ms | 181.8ms | -28.2ms | -13.4% |
+| campus_quad_1100 | high | out_off | avg | 290.2ms | 208.4ms | -81.8ms | -28.2% |
+| campus_quad_1100 | high | out_off | p95 | 408.1ms | 244.4ms | -163.7ms | -40.1% |
+| crossroads_1100 | low | out_off | avg | 96.4ms | 67.9ms | -28.5ms | -29.6% |
+| crossroads_1100 | low | out_off | p95 | 132.1ms | 102.1ms | -30.0ms | -22.7% |
+| crossroads_1100 | medium | out_off | avg | 111.5ms | 91.9ms | -19.6ms | -17.6% |
+| crossroads_1100 | medium | out_off | p95 | 139.5ms | 114.4ms | -25.1ms | -18.0% |
+| crossroads_1100 | high | out_off | avg | 153.7ms | 138.4ms | -15.3ms | -10.0% |
+| crossroads_1100 | high | out_off | p95 | 223.3ms | 184.4ms | -38.9ms | -17.4% |
+| pond_2100 | low | out_off | avg | 128.7ms | 96.5ms | -32.2ms | -25.0% |
+| pond_2100 | low | out_off | p95 | 184.0ms | 129.2ms | -54.8ms | -29.8% |
+| pond_2100 | medium | out_off | avg | 161.6ms | 130.6ms | -31.0ms | -19.2% |
+| pond_2100 | medium | out_off | p95 | 189.4ms | 151.4ms | -38.0ms | -20.1% |
+| pond_2100 | high | out_off | avg | 237.1ms | 143.1ms | -94.0ms | -39.6% |
+| pond_2100 | high | out_off | p95 | 303.1ms | 154.8ms | -148.3ms | -48.9% |
+| range_play | medium | out_off | avg | 186.1ms | 109.6ms | -76.5ms | -41.1% |
+| range_play | medium | out_off | p95 | 260.8ms | 157.8ms | -103.0ms | -39.5% |
+
+## Missing from candidate (present only in baseline)
+
+- `aerial_1100 / low / out_on`  (avg 96.5ms, p95 125.8ms)
+- `aerial_1100 / medium / out_on`  (avg 152.7ms, p95 229.9ms)
+- `aerial_1100 / high / out_on`  (avg 182.1ms, p95 201.7ms)
+- `campus_quad_1100 / low / out_on`  (avg 118.5ms, p95 174.6ms)
+- `campus_quad_1100 / medium / out_on`  (avg 140.5ms, p95 163.9ms)
+- `campus_quad_1100 / high / out_on`  (avg 312.8ms, p95 414.0ms)
+- `crossroads_1100 / low / out_on`  (avg 80.7ms, p95 132.2ms)
+- `crossroads_1100 / medium / out_on`  (avg 126.5ms, p95 185.9ms)
+- `crossroads_1100 / high / out_on`  (avg 151.3ms, p95 192.2ms)
+- `pond_2100 / low / out_on`  (avg 99.5ms, p95 140.7ms)
+- `pond_2100 / medium / out_on`  (avg 148.9ms, p95 213.2ms)
+- `pond_2100 / high / out_on`  (avg 223.5ms, p95 427.9ms)
+- `range_play / medium / out_on`  (avg 153.6ms, p95 258.6ms)
+
+## Missing from baseline (present only in candidate)
+
+None.
+report exit 0
+hbt start 13:58:20
+hbt exit 0 13:59:12
+      > .audit/diff-2026-12-03T04-12-41.patch
+      > .audit/outside-manifest.json
+      > .audit/report-2026-12-03T04-04-35.md
+      > .audit/report-2026-12-03T04-12-41.md
+      > README.md
+      > audit_runner.py
+      > campusos
+      > defender.py
+      > habits.py
+      > labs.py
+      > pytest.ini
+      > reputation.py
+      > scripts/audit.py
+      > session.py
+      > shell.py
+      > tests/conftest.py
+      > tests/probes.py
+      > tests/test_defender_server.py
+      > tests/test_labs_shell.py
+      > tests/test_nlms_math.py
+      > tests/test_redteam.py
+      > tests/test_reputation_habits.py
+      > tests/test_sandbox.py
+      > tests/test_vfs.py
+    
+    Trees have drifted. This check does not merge or copy either side.
+    Note: the sibling package defender/ (next to campus_os/) is not part of this compare; tools/campusos/defender.py is listed under 'only in tools/campusos' if present.
+PASSED   choicescript     31.7s  30 passed
+PASSED   godot_runs        0.8s  48 passed
+ALL GREEN (with warnings)
+exports exit 0
+-rw-r--r--  1 box box     2973 Dec  5 13:59 index.audio.position.worklet.js
+-rw-r--r--  1 box box     7298 Dec  5 13:59 index.audio.worklet.js
+-rw-r--r--  1 box box     5473 Dec  5 13:59 index.html
+-rw-r--r--  1 box box     1328 Dec  5 13:59 index.icon.png
+-rw-r--r--  1 box box   279815 Dec  5 13:59 index.js
+-rw-r--r--  1 box box 24267268 Dec  5 13:59 index.pck
+-rw-r--r--  1 box box    21443 Dec  5 13:59 index.png
+-rw-r--r--  1 box box 39514754 Dec  5 13:59 index.wasm
+
+../windows-export:
+total 262676
+drwxr-xr-x  2 box box      4096 Dec  5 13:59 .
+drwxr-xr-x 26 box box      4096 Dec  5 13:50 ..
+-rw-r--r--  1 box box 268967456 Dec  5 13:59 WhiteHatBlackTricks.exe
+EXPORTS_DONE 13:59:20
+WRAP_DONE 13:59:20

@@ -1,0 +1,53 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+Movie Maker mode enabled, recording movie in 1280×720 @ 30 FPS...
+INFILL {"alley":11,"back":52,"bikes":50,"cars":22,"corner":3,"mural":11,"parking":7,"shops":43} rejected: {"bounds":738,"placed":234,"rules":1474,"slope":198,"solid":2891}
+DENSITY pole 55
+DENSITY meter 74
+DENSITY bollard 228
+DENSITY stop 17
+DENSITY wire 48
+AUDIO_CUE 0.06 amb_crt_hum
+AUDIO_CUE 0.82 ui_typing_start
+AUDIO_CUE 5.92 ui_typing_stop
+AUDIO_CUE 6.32 ui_enter_key
+AUDIO_CUE 6.92 glitch_dive_tease
+AUDIO_CUE 8.02 amb_harbor
+AUDIO_CUE 11.52 ui_location_card
+AUDIO_CUE 13.52 sfx_ferry_horn_far
+AUDIO_CUE 16.02 sfx_gull_close
+AUDIO_CUE 21.03 amb_shore_drive
+AUDIO_CUE 29.53 sfx_air_wrench
+AUDIO_CUE 35.03 sfx_bus_brake
+AUDIO_CUE 36.53 ui_location_card
+AUDIO_CUE 38.63 sfx_bus_doors
+AUDIO_CUE 42.23 sfx_skate_rollby
+AUDIO_CUE 45.62 music_mara_sting
+AUDIO_CUE 48.62 glitch_dive_in
+AUDIO_CUE 49.02 amb_dive_drone
+AUDIO_CUE 54.62 glitch_dive_out
+AUDIO_CUE 55.02 music_swell
+AUDIO_CUE 57.52 music_title_hit
+AUDIO_CUE 61.02 ui_press_any_key
+ERROR: 4 shaders of type SceneForwardClusteredShaderRD were never freed
+   at: ~ShaderRD (servers/rendering/renderer_rd/shader_rd.cpp:1236)
+WARNING: 368 RIDs of type "UniformBuffer" were leaked.
+   at: _free_rids (servers/rendering/rendering_device.cpp:8686)
+WARNING: 379 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+--------------------------------------------------------------------------------
+Done recording movie at path: /workspace/intro-cine-logs/movie/intro.avi
+2161 frames at 30 FPS (movie length: 00:01:12:01), recorded in 00:09:11 (13% of real-time speed).
+CPU render time: 24.01 seconds (average: 11.11 ms/frame)
+GPU render time: 467.16 seconds (average: 216.18 ms/frame)
+Encoding time: 22.85 seconds (average: 10.57 ms/frame)
+--------------------------------------------------------------------------------
+ERROR: 368 RID allocations of type 'N10RendererRD15MaterialStorage8MaterialE' were leaked at exit.
+ERROR: 4 RID allocations of type 'N10RendererRD15MaterialStorage6ShaderE' were leaked at exit.
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools12BucketMediumE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+godot rc=0
+ffmpeg rc=0 Wed Dec 16 13:22:18 PST 2026

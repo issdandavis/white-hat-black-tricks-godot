@@ -1,0 +1,1517 @@
+{
+ "format": "agentic_npc.log/1",
+ "meta": {
+  "tool_version": "1.0.0",
+  "catalog_version": "1.1",
+  "seed": 6,
+  "mode": "full",
+  "ticks": 144,
+  "tick_minutes": 10,
+  "start": "D1 06:00",
+  "end": "D2 06:00",
+  "world": "harbor_end_slice",
+  "dialogue_backend": "template",
+  "warnings": [
+   "warning: odessa_vane:$.relationships[0].target: 'wren' is not in this set (kept, but inactive in sims)",
+   "warning: odessa_vane:$.relationships[1].target: 'kip' is not in this set (kept, but inactive in sims)",
+   "warning: odessa_vane:$.relationships[2].target: 'ines' is not in this set (kept, but inactive in sims)",
+   "warning: odessa_vane:$.relationships[3].target: 'theo' is not in this set (kept, but inactive in sims)"
+  ]
+ },
+ "npcs": {
+  "odessa_vane": {
+   "display_name": "Odessa Vane*",
+   "role": "Rec Center equipment-desk keeper and Foam Herald, Harbor State",
+   "placeholder": true,
+   "hash": "2773edec08fe",
+   "start": {
+    "location": "home_b",
+    "goal": null,
+    "needs": {
+     "energy": 0.85,
+     "hunger": 0.7,
+     "social": 0.6,
+     "fun": 0.55,
+     "duty": 0.7,
+     "comfort": 0.7
+    },
+    "facts": [],
+    "relationships": {
+     "ines": {
+      "affinity": 0.5,
+      "familiarity": 0.5
+     },
+     "kip": {
+      "affinity": 0.1,
+      "familiarity": 0.3
+     },
+     "theo": {
+      "affinity": 0.2,
+      "familiarity": 0.2
+     },
+     "wren": {
+      "affinity": 0.4,
+      "familiarity": 0.4
+     }
+    },
+    "top_memories": [
+     {
+      "key": "secret_joust",
+      "text": "Odessa wants to ride in the Foam Joust herself but has never signed her own roster.",
+      "strength": 1.0,
+      "importance": 1.0,
+      "count": 1
+     },
+     {
+      "key": "foam_joust_fair",
+      "text": "Foam Joust Fair runs every 7th day from day 6, 10:00 to 20:00.",
+      "strength": 1.0,
+      "importance": 0.9,
+      "count": 1
+     },
+     {
+      "key": "ledger",
+      "text": "The equipment ledger has a column for 'returned with honor' and a column for 'returned damp'.",
+      "strength": 1.0,
+      "importance": 0.7,
+      "count": 1
+     },
+     {
+      "key": "icarus_rec_steps",
+      "text": "An Icarus House sophomore hangs around the Rec Center steps from 13:00.",
+      "strength": 1.0,
+      "importance": 0.6,
+      "count": 1
+     },
+     {
+      "key": "owl_stamp",
+      "text": "The owl stamp is older than the Rec Center. Nobody knows who bought it.",
+      "strength": 1.0,
+      "importance": 0.5,
+      "count": 1
+     }
+    ]
+   }
+  }
+ },
+ "events": [
+  {
+   "tick": 0,
+   "t": "D1 06:00",
+   "npc": "odessa_vane",
+   "type": "decide",
+   "reason": "start",
+   "goal": "schedule",
+   "total": 1.0616,
+   "plan": [
+    {
+     "action": "sleep",
+     "place": "home_b"
+    }
+   ],
+   "entry": "sleep",
+   "needs": {
+    "energy": 0.8442,
+    "hunger": 0.6892,
+    "social": 0.5917,
+    "fun": 0.5417,
+    "duty": 0.69,
+    "comfort": 0.6942
+   },
+   "kept_progress": false
+  },
+  {
+   "tick": 0,
+   "t": "D1 06:00",
+   "npc": "odessa_vane",
+   "type": "act",
+   "action": "sleep",
+   "place": "home_b",
+   "goal": "schedule",
+   "object": "keeper_bed"
+  },
+  {
+   "tick": 0,
+   "t": "D1 06:00",
+   "npc": "odessa_vane",
+   "type": "use_object",
+   "object": "keeper_bed",
+   "action": "sleep",
+   "place": "home_b"
+  },
+  {
+   "tick": 5,
+   "t": "D1 06:50",
+   "npc": "odessa_vane",
+   "type": "act_end",
+   "action": "sleep",
+   "place": "home_b",
+   "ticks": 6,
+   "interrupted": false,
+   "object": "keeper_bed"
+  },
+  {
+   "tick": 6,
+   "t": "D1 07:00",
+   "npc": "odessa_vane",
+   "type": "decide",
+   "reason": "plan_done",
+   "goal": "schedule",
+   "total": 0.7856,
+   "plan": [
+    {
+     "action": "cook",
+     "place": "home_b"
+    }
+   ],
+   "entry": "morning_home",
+   "needs": {
+    "energy": 0.9763,
+    "hunger": 0.6621,
+    "social": 0.575,
+    "fun": 0.525,
+    "duty": 0.67,
+    "comfort": 0.7092
+   },
+   "kept_progress": false
+  },
+  {
+   "tick": 6,
+   "t": "D1 07:00",
+   "npc": "odessa_vane",
+   "type": "act",
+   "action": "cook",
+   "place": "home_b",
+   "goal": "schedule"
+  },
+  {
+   "tick": 7,
+   "t": "D1 07:10",
+   "npc": "odessa_vane",
+   "type": "act_end",
+   "action": "cook",
+   "place": "home_b",
+   "ticks": 2,
+   "interrupted": false
+  },
+  {
+   "tick": 8,
+   "t": "D1 07:20",
+   "npc": "odessa_vane",
+   "type": "decide",
+   "reason": "plan_done",
+   "goal": "duty",
+   "total": 0.28,
+   "plan": [
+    {
+     "action": "tidy",
+     "place": "home_b"
+    }
+   ],
+   "entry": null,
+   "needs": {
+    "energy": 0.9647,
+    "hunger": 0.6404,
+    "social": 0.5583,
+    "fun": 0.5083,
+    "duty": 0.65,
+    "comfort": 0.6975
+   },
+   "kept_progress": false
+  },
+  {
+   "tick": 8,
+   "t": "D1 07:20",
+   "npc": "odessa_vane",
+   "type": "act",
+   "action": "tidy",
+   "place": "home_b",
+   "goal": "duty"
+  },
+  {
+   "tick": 9,
+   "t": "D1 07:30",
+   "npc": "odessa_vane",
+   "type": "decide",
+   "reason": "schedule_change",
+   "goal": "schedule",
+   "total": 0.7479,
+   "plan": [
+    {
+     "action": "exercise",
+     "place": "quad_bench"
+    }
+   ],
+   "entry": "quad_stretch",
+   "needs": {
+    "energy": 0.9588,
+    "hunger": 0.6296,
+    "social": 0.55,
+    "fun": 0.5,
+    "duty": 0.69,
+    "comfort": 0.7417
+   },
+   "kept_progress": false
+  },
+  {
+   "tick": 9,
+   "t": "D1 07:30",
+   "npc": "odessa_vane",
+   "type": "act_end",
+   "action": "tidy",
+   "place": "home_b",
+   "ticks": 1,
+   "interrupted": true
+  },
+  {
+   "tick": 9,
+   "t": "D1 07:30",
+   "npc": "odessa_vane",
+   "type": "move",
+   "frm": "home_b",
+   "to": "quad_bench",
+   "minutes": 1.558
+  },
+  {
+   "tick": 9,
+   "t": "D1 07:30",
+   "npc": "odessa_vane",
+   "type": "arrive",
+   "place": "quad_bench"
+  },
+  {
+   "tick": 10,
+   "t": "D1 07:40",
+   "npc": "odessa_vane",
+   "type": "act",
+   "action": "exercise",
+   "place": "quad_bench",
+   "goal": "schedule"
+  },
+  {
+   "tick": 10,
+   "t": "D1 07:40",
+   "npc": "odessa_vane",
+   "type": "say",
+   "pool": "exercise",
+   "text": "Morning drills. The geese are judging my footwork.",
+   "source": "schedule",
+   "partner": null
+  },
+  {
+   "tick": 14,
+   "t": "D1 08:20",
+   "npc": "odessa_vane",
+   "type": "decide",
+   "reason": "schedule_change",
+   "goal": "duty",
+   "total": 0.2629,
+   "plan": [
+    {
+     "action": "run_equipment_desk",
+     "place": "rec_center"
+    }
+   ],
+   "entry": null,
+   "needs": {
+    "energy": 0.7297,
+    "hunger": 0.5754,
+    "social": 0.5083,
+    "fun": 0.725,
+    "duty": 0.64,
+    "comfort": 0.8458
+   },
+   "kept_progress": false
+  },
+  {
+   "tick": 14,
+   "t": "D1 08:20",
+   "npc": "odessa_vane",
+   "type": "act_end",
+   "action": "exercise",
+   "place": "quad_bench",
+   "ticks": 4,
+   "interrupted": true
+  },
+  {
+   "tick": 14,
+   "t": "D1 08:20",
+   "npc": "odessa_vane",
+   "type": "move",
+   "frm": "quad_bench",
+   "to": "rec_center",
+   "minutes": 0.663
+  },
+  {
+   "tick": 14,
+   "t": "D1 08:20",
+   "npc": "odessa_vane",
+   "type": "arrive",
+   "place": "rec_center"
+  },
+  {
+   "tick": 15,
+   "t": "D1 08:30",
+   "npc": "odessa_vane",
+   "type": "decide",
+   "reason": "schedule_change",
+   "goal": "schedule",
+   "total": 1.2268,
+   "plan": [
+    {
+     "action": "run_equipment_desk",
+     "place": "rec_center"
+    }
+   ],
+   "entry": "desk_am",
+   "needs": {
+    "energy": 0.7238,
+    "hunger": 0.5646,
+    "social": 0.5,
+    "fun": 0.7167,
+    "duty": 0.63,
+    "comfort": 0.84
+   },
+   "kept_progress": false
+  },
+  {
+   "tick": 15,
+   "t": "D1 08:30",
+   "npc": "odessa_vane",
+   "type": "act",
+   "action": "run_equipment_desk",
+   "place": "rec_center",
+   "goal": "schedule",
+   "object": "equipment_desk"
+  },
+  {
+   "tick": 15,
+   "t": "D1 08:30",
+   "npc": "odessa_vane",
+   "type": "use_object",
+   "object": "equipment_desk",
+   "action": "run_equipment_desk",
+   "place": "rec_center"
+  },
+  {
+   "tick": 15,
+   "t": "D1 08:30",
+   "npc": "odessa_vane",
+   "type": "say",
+   "pool": "run_equipment_desk",
+   "text": "Equipment desk is open. Sign the ledger, please. The ledger likes to be signed.",
+   "source": "schedule",
+   "partner": null
+  },
+  {
+   "tick": 36,
+   "t": "D1 12:00",
+   "npc": "odessa_vane",
+   "type": "decide",
+   "reason": "schedule_change",
+   "goal": "hunger",
+   "total": 0.4581,
+   "plan": [
+    {
+     "action": "eat",
+     "place": "rec_center"
+    }
+   ],
+   "entry": null,
+   "needs": {
+    "energy": 0.6013,
+    "hunger": 0.3371,
+    "social": 0.85,
+    "fun": 0.5417,
+    "duty": 0.99,
+    "comfort": 0.7175
+   },
+   "kept_progress": false
+  },
+  {
+   "tick": 36,
+   "t": "D1 12:00",
+   "npc": "odessa_vane",
+   "type": "act_end",
+   "action": "run_equipment_desk",
+   "place": "rec_center",
+   "ticks": 21,
+   "interrupted": true,
+   "object": "equipment_desk"
+  },
+  {
+   "tick": 36,
+   "t": "D1 12:00",
+   "npc": "odessa_vane",
+   "type": "act",
+   "action": "eat",
+   "place": "rec_center",
+   "goal": "hunger"
+  },
+  {
+   "tick": 36,
+   "t": "D1 12:00",
+   "npc": "odessa_vane",
+   "type": "say",
+   "pool": "eat",
+   "text": "Lunch break. Even the castle quartermaster eats.",
+   "source": "template",
+   "partner": null
+  },
+  {
+   "tick": 38,
+   "t": "D1 12:20",
+   "npc": "odessa_vane",
+   "type": "decide",
+   "reason": "schedule_change",
+   "goal": "schedule",
+   "total": 0.7701,
+   "plan": [
+    {
+     "action": "take_break",
+     "place": "commons_steps"
+    }
+   ],
+   "entry": "lunch",
+   "needs": {
+    "energy": 0.5897,
+    "hunger": 0.7154,
+    "social": 0.8333,
+    "fun": 0.525,
+    "duty": 0.97,
+    "comfort": 0.7392
+   },
+   "kept_progress": false
+  },
+  {
+   "tick": 38,
+   "t": "D1 12:20",
+   "npc": "odessa_vane",
+   "type": "act_end",
+   "action": "eat",
+   "place": "rec_center",
+   "ticks": 2,
+   "interrupted": true
+  },
+  {
+   "tick": 38,
+   "t": "D1 12:20",
+   "npc": "odessa_vane",
+   "type": "move",
+   "frm": "rec_center",
+   "to": "commons_steps",
+   "minutes": 0.3125
+  },
+  {
+   "tick": 38,
+   "t": "D1 12:20",
+   "npc": "odessa_vane",
+   "type": "arrive",
+   "place": "commons_steps"
+  },
+  {
+   "tick": 39,
+   "t": "D1 12:30",
+   "npc": "odessa_vane",
+   "type": "act",
+   "action": "take_break",
+   "place": "commons_steps",
+   "goal": "schedule"
+  },
+  {
+   "tick": 39,
+   "t": "D1 12:30",
+   "npc": "odessa_vane",
+   "type": "say",
+   "pool": "take_break",
+   "text": "Lunch on the Commons steps. Twenty minutes. The desk knows.",
+   "source": "schedule",
+   "partner": null
+  },
+  {
+   "tick": 42,
+   "t": "D1 13:00",
+   "npc": "odessa_vane",
+   "type": "decide",
+   "reason": "schedule_change",
+   "goal": "energy",
+   "total": 0.1975,
+   "plan": [
+    {
+     "action": "sleep",
+     "place": "home_b"
+    }
+   ],
+   "entry": null,
+   "needs": {
+    "energy": 0.5913,
+    "hunger": 0.6721,
+    "social": 0.8,
+    "fun": 0.5417,
+    "duty": 0.93,
+    "comfort": 0.9158
+   },
+   "kept_progress": false
+  },
+  {
+   "tick": 42,
+   "t": "D1 13:00",
+   "npc": "odessa_vane",
+   "type": "act_end",
+   "action": "take_break",
+   "place": "commons_steps",
+   "ticks": 3,
+   "interrupted": true
+  },
+  {
+   "tick": 42,
+   "t": "D1 13:00",
+   "npc": "odessa_vane",
+   "type": "move",
+   "frm": "commons_steps",
+   "to": "home_b",
+   "minutes": 1.3615
+  },
+  {
+   "tick": 42,
+   "t": "D1 13:00",
+   "npc": "odessa_vane",
+   "type": "arrive",
+   "place": "home_b"
+  },
+  {
+   "tick": 43,
+   "t": "D1 13:10",
+   "npc": "odessa_vane",
+   "type": "act",
+   "action": "sleep",
+   "place": "home_b",
+   "goal": "energy",
+   "object": "keeper_bed"
+  },
+  {
+   "tick": 43,
+   "t": "D1 13:10",
+   "npc": "odessa_vane",
+   "type": "use_object",
+   "object": "keeper_bed",
+   "action": "sleep",
+   "place": "home_b"
+  },
+  {
+   "tick": 56,
+   "t": "D1 15:20",
+   "npc": "odessa_vane",
+   "type": "act_end",
+   "action": "sleep",
+   "place": "home_b",
+   "ticks": 14,
+   "interrupted": false,
+   "object": "keeper_bed"
+  },
+  {
+   "tick": 57,
+   "t": "D1 15:30",
+   "npc": "odessa_vane",
+   "type": "decide",
+   "reason": "plan_done",
+   "goal": "schedule",
+   "total": 1.2122,
+   "plan": [
+    {
+     "action": "run_equipment_desk",
+     "place": "rec_center"
+    }
+   ],
+   "entry": "desk_pm",
+   "needs": {
+    "energy": 0.9017,
+    "hunger": 0.6082,
+    "social": 0.7617,
+    "fun": 0.5033,
+    "duty": 0.884,
+    "comfort": 0.945
+   },
+   "kept_progress": false
+  },
+  {
+   "tick": 57,
+   "t": "D1 15:30",
+   "npc": "odessa_vane",
+   "type": "move",
+   "frm": "home_b",
+   "to": "rec_center",
+   "minutes": 1.138
+  },
+  {
+   "tick": 57,
+   "t": "D1 15:30",
+   "npc": "odessa_vane",
+   "type": "arrive",
+   "place": "rec_center"
+  },
+  {
+   "tick": 58,
+   "t": "D1 15:40",
+   "npc": "odessa_vane",
+   "type": "act",
+   "action": "run_equipment_desk",
+   "place": "rec_center",
+   "goal": "schedule",
+   "object": "equipment_desk"
+  },
+  {
+   "tick": 58,
+   "t": "D1 15:40",
+   "npc": "odessa_vane",
+   "type": "use_object",
+   "object": "equipment_desk",
+   "action": "run_equipment_desk",
+   "place": "rec_center"
+  },
+  {
+   "tick": 58,
+   "t": "D1 15:40",
+   "npc": "odessa_vane",
+   "type": "say",
+   "pool": "run_equipment_desk",
+   "text": "Afternoon shift. Foam swords, two balls, one very dented shield. All present.",
+   "source": "schedule",
+   "partner": null
+  },
+  {
+   "tick": 66,
+   "t": "D1 17:00",
+   "npc": "odessa_vane",
+   "type": "decide",
+   "reason": "schedule_change",
+   "goal": "fun",
+   "total": 0.2882,
+   "plan": [
+    {
+     "action": "roster_drills",
+     "place": "rec_center"
+    }
+   ],
+   "entry": null,
+   "needs": {
+    "energy": 0.8492,
+    "hunger": 0.5107,
+    "social": 0.8867,
+    "fun": 0.4283,
+    "duty": 0.99,
+    "comfort": 0.8925
+   },
+   "kept_progress": false
+  },
+  {
+   "tick": 66,
+   "t": "D1 17:00",
+   "npc": "odessa_vane",
+   "type": "act_end",
+   "action": "run_equipment_desk",
+   "place": "rec_center",
+   "ticks": 8,
+   "interrupted": true,
+   "object": "equipment_desk"
+  },
+  {
+   "tick": 66,
+   "t": "D1 17:00",
+   "npc": "odessa_vane",
+   "type": "act",
+   "action": "roster_drills",
+   "place": "rec_center",
+   "goal": "fun",
+   "object": "equipment_desk"
+  },
+  {
+   "tick": 66,
+   "t": "D1 17:00",
+   "npc": "odessa_vane",
+   "type": "use_object",
+   "object": "equipment_desk",
+   "action": "roster_drills",
+   "place": "rec_center"
+  },
+  {
+   "tick": 66,
+   "t": "D1 17:00",
+   "npc": "odessa_vane",
+   "type": "say",
+   "pool": "roster_drills",
+   "text": "Joust roster: three names. One is a dog. The dog is committed.",
+   "source": "template",
+   "partner": null
+  },
+  {
+   "tick": 68,
+   "t": "D1 17:20",
+   "npc": "odessa_vane",
+   "type": "decide",
+   "reason": "schedule_change",
+   "goal": "schedule",
+   "total": 0.773,
+   "plan": [
+    {
+     "action": "roster_drills",
+     "place": "rec_center"
+    }
+   ],
+   "entry": "roster_check",
+   "needs": {
+    "energy": 0.8375,
+    "hunger": 0.489,
+    "social": 0.87,
+    "fun": 0.545,
+    "duty": 0.99,
+    "comfort": 0.8808
+   },
+   "kept_progress": false
+  },
+  {
+   "tick": 68,
+   "t": "D1 17:20",
+   "npc": "odessa_vane",
+   "type": "act_end",
+   "action": "roster_drills",
+   "place": "rec_center",
+   "ticks": 2,
+   "interrupted": true,
+   "object": "equipment_desk"
+  },
+  {
+   "tick": 68,
+   "t": "D1 17:20",
+   "npc": "odessa_vane",
+   "type": "act",
+   "action": "roster_drills",
+   "place": "rec_center",
+   "goal": "schedule",
+   "object": "equipment_desk"
+  },
+  {
+   "tick": 68,
+   "t": "D1 17:20",
+   "npc": "odessa_vane",
+   "type": "use_object",
+   "object": "equipment_desk",
+   "action": "roster_drills",
+   "place": "rec_center"
+  },
+  {
+   "tick": 68,
+   "t": "D1 17:20",
+   "npc": "odessa_vane",
+   "type": "say",
+   "pool": "roster_drills",
+   "text": "Checking the joust roster. Three names. One of them is a dog. Again.",
+   "source": "schedule",
+   "partner": null
+  },
+  {
+   "tick": 75,
+   "t": "D1 18:30",
+   "npc": "odessa_vane",
+   "type": "decide",
+   "reason": "schedule_change",
+   "goal": "hunger",
+   "total": 0.3806,
+   "plan": [
+    {
+     "action": "buy_food",
+     "place": "cafe_counter"
+    },
+    {
+     "action": "eat",
+     "place": "cafe_counter"
+    }
+   ],
+   "entry": null,
+   "needs": {
+    "energy": 0.7967,
+    "hunger": 0.4132,
+    "social": 0.8117,
+    "fun": 0.9533,
+    "duty": 0.99,
+    "comfort": 0.84
+   },
+   "kept_progress": false
+  },
+  {
+   "tick": 75,
+   "t": "D1 18:30",
+   "npc": "odessa_vane",
+   "type": "act_end",
+   "action": "roster_drills",
+   "place": "rec_center",
+   "ticks": 7,
+   "interrupted": true,
+   "object": "equipment_desk"
+  },
+  {
+   "tick": 75,
+   "t": "D1 18:30",
+   "npc": "odessa_vane",
+   "type": "move",
+   "frm": "rec_center",
+   "to": "cafe_counter",
+   "minutes": 1.4604
+  },
+  {
+   "tick": 75,
+   "t": "D1 18:30",
+   "npc": "odessa_vane",
+   "type": "arrive",
+   "place": "cafe_counter"
+  },
+  {
+   "tick": 76,
+   "t": "D1 18:40",
+   "npc": "odessa_vane",
+   "type": "act",
+   "action": "buy_food",
+   "place": "cafe_counter",
+   "goal": "hunger"
+  },
+  {
+   "tick": 76,
+   "t": "D1 18:40",
+   "npc": "odessa_vane",
+   "type": "say",
+   "pool": "buy_food",
+   "text": "One roll, please. Make it a quest-sized roll.",
+   "source": "template",
+   "partner": null
+  },
+  {
+   "tick": 76,
+   "t": "D1 18:40",
+   "npc": "odessa_vane",
+   "type": "act_end",
+   "action": "buy_food",
+   "place": "cafe_counter",
+   "ticks": 1,
+   "interrupted": false
+  },
+  {
+   "tick": 77,
+   "t": "D1 18:50",
+   "npc": "odessa_vane",
+   "type": "decide",
+   "reason": "schedule_change",
+   "goal": "schedule",
+   "total": 0.8136,
+   "plan": [
+    {
+     "action": "buy_food",
+     "place": "bakery_counter"
+    }
+   ],
+   "entry": "bakery",
+   "needs": {
+    "energy": 0.785,
+    "hunger": 0.3915,
+    "social": 0.795,
+    "fun": 0.9367,
+    "duty": 0.97,
+    "comfort": 0.8283
+   },
+   "kept_progress": false
+  },
+  {
+   "tick": 77,
+   "t": "D1 18:50",
+   "npc": "odessa_vane",
+   "type": "move",
+   "frm": "cafe_counter",
+   "to": "bakery_counter",
+   "minutes": 0.4314
+  },
+  {
+   "tick": 77,
+   "t": "D1 18:50",
+   "npc": "odessa_vane",
+   "type": "arrive",
+   "place": "bakery_counter"
+  },
+  {
+   "tick": 78,
+   "t": "D1 19:00",
+   "npc": "odessa_vane",
+   "type": "act",
+   "action": "buy_food",
+   "place": "bakery_counter",
+   "goal": "schedule"
+  },
+  {
+   "tick": 78,
+   "t": "D1 19:00",
+   "npc": "odessa_vane",
+   "type": "say",
+   "pool": "buy_food",
+   "text": "One roll for me, one for the road, and one in case of quests.",
+   "source": "schedule",
+   "partner": null
+  },
+  {
+   "tick": 78,
+   "t": "D1 19:00",
+   "npc": "odessa_vane",
+   "type": "act_end",
+   "action": "buy_food",
+   "place": "bakery_counter",
+   "ticks": 1,
+   "interrupted": false
+  },
+  {
+   "tick": 79,
+   "t": "D1 19:10",
+   "npc": "odessa_vane",
+   "type": "decide",
+   "reason": "plan_done",
+   "goal": "schedule",
+   "total": 0.7937,
+   "plan": [
+    {
+     "action": "buy_food",
+     "place": "bakery_counter"
+    }
+   ],
+   "entry": "bakery",
+   "needs": {
+    "energy": 0.7733,
+    "hunger": 0.3698,
+    "social": 0.7783,
+    "fun": 0.92,
+    "duty": 0.95,
+    "comfort": 0.8167
+   },
+   "kept_progress": false
+  },
+  {
+   "tick": 79,
+   "t": "D1 19:10",
+   "npc": "odessa_vane",
+   "type": "act",
+   "action": "buy_food",
+   "place": "bakery_counter",
+   "goal": "schedule"
+  },
+  {
+   "tick": 79,
+   "t": "D1 19:10",
+   "npc": "odessa_vane",
+   "type": "say",
+   "pool": "buy_food",
+   "text": "One roll, please. Make it a quest-sized roll.",
+   "source": "template",
+   "partner": null
+  },
+  {
+   "tick": 79,
+   "t": "D1 19:10",
+   "npc": "odessa_vane",
+   "type": "act_end",
+   "action": "buy_food",
+   "place": "bakery_counter",
+   "ticks": 1,
+   "interrupted": false
+  },
+  {
+   "tick": 80,
+   "t": "D1 19:20",
+   "npc": "odessa_vane",
+   "type": "decide",
+   "reason": "plan_done",
+   "goal": "schedule",
+   "total": 0.8045,
+   "plan": [
+    {
+     "action": "buy_food",
+     "place": "bakery_counter"
+    }
+   ],
+   "entry": "bakery",
+   "needs": {
+    "energy": 0.7675,
+    "hunger": 0.359,
+    "social": 0.77,
+    "fun": 0.9117,
+    "duty": 0.94,
+    "comfort": 0.8108
+   },
+   "kept_progress": false
+  },
+  {
+   "tick": 80,
+   "t": "D1 19:20",
+   "npc": "odessa_vane",
+   "type": "act",
+   "action": "buy_food",
+   "place": "bakery_counter",
+   "goal": "schedule"
+  },
+  {
+   "tick": 80,
+   "t": "D1 19:20",
+   "npc": "odessa_vane",
+   "type": "say",
+   "pool": "buy_food",
+   "text": "One roll, please. Make it a quest-sized roll.",
+   "source": "template",
+   "partner": null
+  },
+  {
+   "tick": 80,
+   "t": "D1 19:20",
+   "npc": "odessa_vane",
+   "type": "act_end",
+   "action": "buy_food",
+   "place": "bakery_counter",
+   "ticks": 1,
+   "interrupted": false
+  },
+  {
+   "tick": 81,
+   "t": "D1 19:30",
+   "npc": "odessa_vane",
+   "type": "decide",
+   "reason": "plan_done",
+   "goal": "hunger",
+   "total": 0.4551,
+   "plan": [
+    {
+     "action": "eat",
+     "place": "bakery_counter"
+    }
+   ],
+   "entry": null,
+   "needs": {
+    "energy": 0.7617,
+    "hunger": 0.3482,
+    "social": 0.7617,
+    "fun": 0.9033,
+    "duty": 0.93,
+    "comfort": 0.805
+   },
+   "kept_progress": false
+  },
+  {
+   "tick": 81,
+   "t": "D1 19:30",
+   "npc": "odessa_vane",
+   "type": "act",
+   "action": "eat",
+   "place": "bakery_counter",
+   "goal": "hunger"
+  },
+  {
+   "tick": 83,
+   "t": "D1 19:50",
+   "npc": "odessa_vane",
+   "type": "decide",
+   "reason": "schedule_change",
+   "goal": "schedule",
+   "total": 0.818,
+   "plan": [
+    {
+     "action": "read",
+     "place": "library_desk"
+    }
+   ],
+   "entry": "study",
+   "needs": {
+    "energy": 0.75,
+    "hunger": 0.7265,
+    "social": 0.745,
+    "fun": 0.8867,
+    "duty": 0.91,
+    "comfort": 0.8267
+   },
+   "kept_progress": false
+  },
+  {
+   "tick": 83,
+   "t": "D1 19:50",
+   "npc": "odessa_vane",
+   "type": "act_end",
+   "action": "eat",
+   "place": "bakery_counter",
+   "ticks": 2,
+   "interrupted": true
+  },
+  {
+   "tick": 83,
+   "t": "D1 19:50",
+   "npc": "odessa_vane",
+   "type": "move",
+   "frm": "bakery_counter",
+   "to": "library_desk",
+   "minutes": 0.8535
+  },
+  {
+   "tick": 83,
+   "t": "D1 19:50",
+   "npc": "odessa_vane",
+   "type": "arrive",
+   "place": "library_desk"
+  },
+  {
+   "tick": 84,
+   "t": "D1 20:00",
+   "npc": "odessa_vane",
+   "type": "act",
+   "action": "read",
+   "place": "library_desk",
+   "goal": "schedule"
+  },
+  {
+   "tick": 84,
+   "t": "D1 20:00",
+   "npc": "odessa_vane",
+   "type": "say",
+   "pool": "read",
+   "text": "Kinesiology homework. Turns out knights also had knees.",
+   "source": "schedule",
+   "partner": null
+  },
+  {
+   "tick": 92,
+   "t": "D1 21:20",
+   "npc": "odessa_vane",
+   "type": "act_end",
+   "action": "read",
+   "place": "library_desk",
+   "ticks": 9,
+   "interrupted": false
+  },
+  {
+   "tick": 93,
+   "t": "D1 21:30",
+   "npc": "odessa_vane",
+   "type": "decide",
+   "reason": "plan_done",
+   "goal": "hunger",
+   "total": 0.1191,
+   "plan": [
+    {
+     "action": "buy_food",
+     "place": "diner_booth"
+    },
+    {
+     "action": "eat",
+     "place": "diner_booth"
+    }
+   ],
+   "entry": null,
+   "needs": {
+    "energy": 0.6917,
+    "hunger": 0.6182,
+    "social": 0.6617,
+    "fun": 0.9917,
+    "duty": 0.885,
+    "comfort": 0.9942
+   },
+   "kept_progress": false
+  },
+  {
+   "tick": 93,
+   "t": "D1 21:30",
+   "npc": "odessa_vane",
+   "type": "move",
+   "frm": "library_desk",
+   "to": "diner_booth",
+   "minutes": 0.3343
+  },
+  {
+   "tick": 93,
+   "t": "D1 21:30",
+   "npc": "odessa_vane",
+   "type": "arrive",
+   "place": "diner_booth"
+  },
+  {
+   "tick": 94,
+   "t": "D1 21:40",
+   "npc": "odessa_vane",
+   "type": "act",
+   "action": "buy_food",
+   "place": "diner_booth",
+   "goal": "hunger"
+  },
+  {
+   "tick": 94,
+   "t": "D1 21:40",
+   "npc": "odessa_vane",
+   "type": "act_end",
+   "action": "buy_food",
+   "place": "diner_booth",
+   "ticks": 1,
+   "interrupted": false
+  },
+  {
+   "tick": 95,
+   "t": "D1 21:50",
+   "npc": "odessa_vane",
+   "type": "decide",
+   "reason": "schedule_change",
+   "goal": "schedule",
+   "total": 0.7892,
+   "plan": [
+    {
+     "action": "tidy",
+     "place": "home_b"
+    }
+   ],
+   "entry": "wind_down",
+   "needs": {
+    "energy": 0.68,
+    "hunger": 0.5965,
+    "social": 0.645,
+    "fun": 0.975,
+    "duty": 0.865,
+    "comfort": 0.9825
+   },
+   "kept_progress": false
+  },
+  {
+   "tick": 95,
+   "t": "D1 21:50",
+   "npc": "odessa_vane",
+   "type": "move",
+   "frm": "diner_booth",
+   "to": "home_b",
+   "minutes": 1.8061
+  },
+  {
+   "tick": 95,
+   "t": "D1 21:50",
+   "npc": "odessa_vane",
+   "type": "arrive",
+   "place": "home_b"
+  },
+  {
+   "tick": 96,
+   "t": "D1 22:00",
+   "npc": "odessa_vane",
+   "type": "act",
+   "action": "tidy",
+   "place": "home_b",
+   "goal": "schedule"
+  },
+  {
+   "tick": 99,
+   "t": "D1 22:30",
+   "npc": "odessa_vane",
+   "type": "act_end",
+   "action": "tidy",
+   "place": "home_b",
+   "ticks": 4,
+   "interrupted": false
+  },
+  {
+   "tick": 100,
+   "t": "D1 22:40",
+   "npc": "odessa_vane",
+   "type": "decide",
+   "reason": "plan_done",
+   "goal": "schedule",
+   "total": 0.8071,
+   "plan": [
+    {
+     "action": "tidy",
+     "place": "home_b"
+    }
+   ],
+   "entry": "wind_down",
+   "needs": {
+    "energy": 0.6508,
+    "hunger": 0.5423,
+    "social": 0.6033,
+    "fun": 0.9333,
+    "duty": 0.99,
+    "comfort": 0.9942
+   },
+   "kept_progress": false
+  },
+  {
+   "tick": 100,
+   "t": "D1 22:40",
+   "npc": "odessa_vane",
+   "type": "act",
+   "action": "tidy",
+   "place": "home_b",
+   "goal": "schedule"
+  },
+  {
+   "tick": 101,
+   "t": "D1 22:50",
+   "npc": "odessa_vane",
+   "type": "decide",
+   "reason": "schedule_change",
+   "goal": "hunger",
+   "total": 0.2096,
+   "plan": [
+    {
+     "action": "eat",
+     "place": "home_b"
+    }
+   ],
+   "entry": null,
+   "needs": {
+    "energy": 0.645,
+    "hunger": 0.5315,
+    "social": 0.595,
+    "fun": 0.925,
+    "duty": 0.99,
+    "comfort": 0.9942
+   },
+   "kept_progress": false
+  },
+  {
+   "tick": 101,
+   "t": "D1 22:50",
+   "npc": "odessa_vane",
+   "type": "act_end",
+   "action": "tidy",
+   "place": "home_b",
+   "ticks": 1,
+   "interrupted": true
+  },
+  {
+   "tick": 101,
+   "t": "D1 22:50",
+   "npc": "odessa_vane",
+   "type": "act",
+   "action": "eat",
+   "place": "home_b",
+   "goal": "hunger"
+  },
+  {
+   "tick": 102,
+   "t": "D1 23:00",
+   "npc": "odessa_vane",
+   "type": "decide",
+   "reason": "schedule_change",
+   "goal": "schedule",
+   "total": 1.126,
+   "plan": [
+    {
+     "action": "sleep",
+     "place": "home_b"
+    }
+   ],
+   "entry": "sleep",
+   "needs": {
+    "energy": 0.6392,
+    "hunger": 0.7207,
+    "social": 0.5867,
+    "fun": 0.9167,
+    "duty": 0.98,
+    "comfort": 0.9942
+   },
+   "kept_progress": false
+  },
+  {
+   "tick": 102,
+   "t": "D1 23:00",
+   "npc": "odessa_vane",
+   "type": "act_end",
+   "action": "eat",
+   "place": "home_b",
+   "ticks": 1,
+   "interrupted": true
+  },
+  {
+   "tick": 102,
+   "t": "D1 23:00",
+   "npc": "odessa_vane",
+   "type": "act",
+   "action": "sleep",
+   "place": "home_b",
+   "goal": "schedule",
+   "object": "keeper_bed"
+  },
+  {
+   "tick": 102,
+   "t": "D1 23:00",
+   "npc": "odessa_vane",
+   "type": "use_object",
+   "object": "keeper_bed",
+   "action": "sleep",
+   "place": "home_b"
+  }
+ ],
+ "final": {
+  "odessa_vane": {
+   "location": "home_b",
+   "goal": "schedule",
+   "needs": {
+    "energy": 1.0,
+    "hunger": 0.5874,
+    "social": 0.5183,
+    "fun": 0.8483,
+    "duty": 0.898,
+    "comfort": 1.0
+   },
+   "facts": [],
+   "object": "keeper_bed",
+   "relationships": {
+    "ines": {
+     "affinity": 0.5,
+     "familiarity": 0.5
+    },
+    "kip": {
+     "affinity": 0.1,
+     "familiarity": 0.3
+    },
+    "theo": {
+     "affinity": 0.2,
+     "familiarity": 0.2
+    },
+    "wren": {
+     "affinity": 0.4,
+     "familiarity": 0.4
+    }
+   },
+   "top_memories": [
+    {
+     "key": "secret_joust",
+     "text": "Odessa wants to ride in the Foam Joust herself but has never signed her own roster.",
+     "strength": 1.0,
+     "importance": 1.0,
+     "count": 1
+    },
+    {
+     "key": "foam_joust_fair",
+     "text": "Foam Joust Fair runs every 7th day from day 6, 10:00 to 20:00.",
+     "strength": 0.8056,
+     "importance": 0.9,
+     "count": 1
+    },
+    {
+     "key": "ledger",
+     "text": "The equipment ledger has a column for 'returned with honor' and a column for 'returned damp'.",
+     "strength": 0.5223,
+     "importance": 0.7,
+     "count": 1
+    },
+    {
+     "key": "icarus_rec_steps",
+     "text": "An Icarus House sophomore hangs around the Rec Center steps from 13:00.",
+     "strength": 0.4204,
+     "importance": 0.6,
+     "count": 1
+    },
+    {
+     "key": "owl_stamp",
+     "text": "The owl stamp is older than the Rec Center. Nobody knows who bought it.",
+     "strength": 0.3382,
+     "importance": 0.5,
+     "count": 1
+    }
+   ]
+  }
+ }
+}

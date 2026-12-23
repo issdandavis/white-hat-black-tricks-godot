@@ -1,0 +1,86 @@
+== game ...
+== campusos ...
+== drift ...
+== choicescript ...
+== godot_runs ...
+== godot ...
+
+PASSED   game              4.2s  92 passed
+PASSED   campusos         14.2s  332 passed
+WARNING  drift             0.0s  6 overlap, 1 identical, 5 differ, 3 only_left, 25 only_right
+    Drift: campus_os/  vs  tools/campusos/  (read-only; neither tree was written)
+    overlap: 6  identical: 1  differ: 5  only in campus_os: 3  only in tools/campusos: 25
+    
+    Identical overlap:
+      = __main__.py
+    
+    Content diffs (counts are lines added to / removed from the right-hand tree):
+      ≠ __init__.py  2 → 7 lines  +7 -2  (140 B vs 319 B)
+      ≠ cli.py  53 → 82 lines  +70 -41  (2090 B vs 2877 B)
+      ≠ sandbox.py  38 → 767 lines  +763 -34  (1501 B vs 35798 B)
+      ≠ server.py  69 → 117 lines  +101 -53  (2704 B vs 4565 B)
+      ≠ vfs.py  109 → 260 lines  +254 -103  (3740 B vs 10387 B)
+    
+    Only in campus_os/:
+      < _runner.py
+      < inspector.py
+      < transit.py
+    
+    Only in tools/campusos/:
+      > .audit/diff-2026-12-03T04-04-35.patch
+      > .audit/diff-2026-12-03T04-12-41.patch
+      > .audit/outside-manifest.json
+      > .audit/report-2026-12-03T04-04-35.md
+      > .audit/report-2026-12-03T04-12-41.md
+      > README.md
+      > audit_runner.py
+      > campusos
+      > defender.py
+      > habits.py
+      > labs.py
+      > pytest.ini
+      > reputation.py
+      > scripts/audit.py
+      > session.py
+      > shell.py
+      > tests/conftest.py
+      > tests/probes.py
+      > tests/test_defender_server.py
+      > tests/test_labs_shell.py
+      > tests/test_nlms_math.py
+      > tests/test_redteam.py
+      > tests/test_reputation_habits.py
+      > tests/test_sandbox.py
+      > tests/test_vfs.py
+    
+    Trees have drifted. This check does not merge or copy either side.
+    Note: the sibling package defender/ (next to campus_os/) is not part of this compare; tools/campusos/defender.py is listed under 'only in tools/campusos' if present.
+PASSED   choicescript     30.3s  30 passed
+PASSED   godot_runs        0.9s  48 passed
+FAILED   godot            47.1s  -
+    [  66% ] [90m[1mfirst_scan_filesystem[22m | Initializing plugins...[39m[0m
+    [  83% ] [90m[1mfirst_scan_filesystem[22m | Starting file scan...[39m[0m
+    [92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+    [0m
+    [   0% ] [90m[1mupdate_scripts_classes[22m | Started Registering global classes... (10 steps)[39m[0m
+    [   0% ] [90m[1mupdate_scripts_classes[22m | AcademyRooms[39m[0m
+    [   9% ] [90m[1mupdate_scripts_classes[22m | Beats[39m[0m
+    [  18% ] [90m[1mupdate_scripts_classes[22m | CountrysideDress[39m[0m
+    [  27% ] [90m[1mupdate_scripts_classes[22m | DayNight[39m[0m
+    [  36% ] [90m[1mupdate_scripts_classes[22m | HudClean[39m[0m
+    [  45% ] [90m[1mupdate_scripts_classes[22m | InteriorDress[39m[0m
+    [  54% ] [90m[1mupdate_scripts_classes[22m | LooksShots[39m[0m
+    [  63% ] [90m[1mupdate_scripts_classes[22m | PbrLib[39m[0m
+    [  72% ] [90m[1mupdate_scripts_classes[22m | StreetDensity[39m[0m
+    [  81% ] [90m[1mupdate_scripts_classes[22m | WorldBuilder[39m[0m
+    [92m[ DONE ][39m [1mupdate_scripts_classes[22m
+    [0m
+    [   0% ] [90m[1mloading_editor_layout[22m | Started Loading editor (5 steps)[39m[0m
+    [   0% ] [90m[1mloading_editor_layout[22m | Loading editor layout...[39m[0m
+    [  16% ] [90m[1mloading_editor_layout[22m | Loading docks...[39m[0m
+    [92m[ DONE ][39m [1mloading_editor_layout[22m
+    [0m
+    MOVE FAIL move: jules playback = game speed / clip speed (jog x0.96, sprint x1.27)
+    SMOKE FAIL ["move: jules playback = game speed / clip speed (jog x0.96, sprint x1.27)"] npcs=4 spots=13 town_npcs=10 town_spots=38 route_edges=252 bus_loop_m=1428
+    SMOKE FAILED
+FAILURES

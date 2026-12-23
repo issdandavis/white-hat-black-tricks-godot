@@ -1,0 +1,1 @@
+p='verify/run_verify.py'; s=open(p).read(); s=s.replace('"desk_seated": "Desk monitor (seated, KB+M)",', '"desk_seated": "Desk monitor (seated, KB+M)", "lab_mode": "Lab mode (brief + terminal pane)",',1); open(p,'w').write(s)

@@ -1,0 +1,105 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+INFILL {"alley":11,"back":52,"bikes":50,"cars":22,"corner":3,"mural":11,"parking":7,"shops":43} rejected: {"bounds":738,"placed":234,"rules":1474,"slope":198,"solid":2891}
+DENSITY pole 55
+DENSITY meter 74
+DENSITY bollard 228
+DENSITY stop 17
+DENSITY wire 48
+CAMERA_COLLIDERS 3
+TRAFFIC density=off cars=0 (headless: off unless --traffic) net={ "nodes": 21, "lanes": 53, "moves": 98, "kinds": { "none": 5, "stop": 12, "signal": 2, "dead": 2 }, "lane_m": 4246 }
+LOOP_OK   -- --loop starts the loop in 3A (step 'leave')
+LOOP_OK   Jules starts tired + fatigued (Energy 29)
+LOOP_OK   the sim clock runs in free play
+LOOP_NOTE walked to (7.2, 0.075924, -0.646097) (last target (7.2, 0.1, -0.6))
+LOOP_OK   left 3A -> 'coffee run' (step 'cafe')
+LOOP_OK   the street route to the cafe stays on sidewalks / crosswalks (2 waypoints, 0 in the road)
+LOOP_NOTE walked to (14.9677, 0.073086, -3.289009) (last target (15.0, 0.1, -3.3))
+LOOP_OK   free play: the cafe opening is a door (panel up)
+LOOP_OK   [E] go into Cafe Row Coffee
+LOOP_OK   the interior is its own loaded scene (res://scenes/interiors/cafe_row_coffee.tscn)
+LOOP_OK   Jules is inside (far from town)
+LOOP_OK   save state knows he's inside (flags.interior)
+LOOP_OK   inside -> 'order a coffee'
+LOOP_NOTE walked to (-5000.0, 0.073722, 4997.816) (last target (-5000.0, 0.1, 4997.8))
+LOOP_OK   [E] at the counter opens the menu
+LOOP_OK   menu lists latte / drip / muffin / combo (5 rows)
+LOOP_OK   order the latte
+LOOP_OK   coffee: Energy 28 -> 63, fatigue cleared
+LOOP_OK   latte costs $4 ($20 -> $16)
+LOOP_OK   Jules sits at the window table with his cup
+LOOP_OK   Rook* offers the gig (choice menu)
+LOOP_OK   accept the gig
+LOOP_OK   gig accepted -> objective: the arcade router (step 'router')
+LOOP_OK   the goal card tracks the gig ('FREE TIME · Gig: the arcade router')
+LOOP_OK   [E] get up
+LOOP_NOTE walked to (-4999.971, 0.071119, 5003.975) (last target (-5000.0, 0.1, 5004.0))
+LOOP_OK   [E] step back out
+LOOP_OK   interior unloaded
+LOOP_OK   back on the same street spot (0.99 m from where he went in)
+LOOP_OK   the street kept living while inside (traffic +5.9 s, clock +16.7 min)
+LOOP_OK   flags.interior cleared on exit
+LOOP_OK   the route to the arcade crosses Front St on a crosswalk (6 waypoints)
+LOOP_NOTE walked to (-18.6, 0.076355, 11.25733) (last target (-18.6, 0.1, 11.3))
+LOOP_OK   the router box is out for the gig
+LOOP_OK   [E] open the router box
+LOOP_OK   pick the DO NOT TOUCH cable
+LOOP_OK   wrong cable: still on the gig
+LOOP_OK   [E] open the router box again
+LOOP_OK   pick the amber uplink cable
+LOOP_OK   gig done: +$20 ($36)
+LOOP_OK   -> Harbor Pawn for the laptop (step 'pawn')
+LOOP_OK   the route to the pawnshop keeps to sidewalks / crosswalks (6 waypoints)
+LOOP_NOTE walked to (30.0, 0.075453, -2.649252) (last target (30.0, 0.1, -3.4))
+LOOP_OK   [E] go into Harbor Pawn & Loan
+LOOP_OK   the pawnshop is its own loaded scene
+LOOP_NOTE walked to (-5000.0, 0.066302, 4998.638) (last target (-5000.0, 0.1, 4998.6))
+LOOP_OK   [E] buy the used laptop
+LOOP_OK   laptop in the inventory, -$30 ($36 -> $6)
+LOOP_OK   -> head home (step 'home')
+LOOP_NOTE walked to (-5000.0, 0.075584, 5003.483) (last target (-5000.0, 0.1, 5003.5))
+LOOP_OK   [E] back out of the pawnshop
+LOOP_OK   back on Cafe Row at the pawnshop door
+LOOP_NOTE walked to (7.204891, 0.079677, -1.500193) (last target (7.2, 0.1, -1.5))
+LOOP_NOTE walked to (2.566297, 3.579713, -10.11915) (last target (2.6, 3.6, -10.0))
+LOOP_OK   home event fired: Theo* + pizza (step 'pizza')
+LOOP_OK   pizza box on the floor
+LOOP_OK   Theo* is in 3A
+LOOP_OK   [E] grab a slice
+LOOP_OK   slice eaten (Hunger 65 -> 90) -> get online
+LOOP_OK   [L] opens the laptop
+LOOP_OK   the CampusOS terminal opens straight onto HarborNet
+LOOP_OK   surfing: pixelarcade.gg loads (fictional, offline)
+LOOP_OK   loop done after surfing
+LOOP_OK   closing the laptop hands control back
+LOOP_NOTE walked to (7.2, 0.077498, -0.628861) (last target (7.2, 0.1, -0.6))
+LOOP_NOTE walked to (14.96506, 0.072732, -3.288034) (last target (15.0, 0.1, -3.3))
+LOOP_OK   after the loop: back into Cafe Row Coffee
+LOOP_NOTE walked to (-5000.0, 0.073722, 4997.816) (last target (-5000.0, 0.1, 4997.8))
+LOOP_OK   Mara flags the till once Rook's gig is paid
+LOOP_OK   'Order something' from Mara's prompt
+LOOP_OK   order Mara's mystery muffin
+LOOP_OK   muffin: -$2, Hunger 88 -> 99, fatigue NOT cleared (food isn't coffee)
+LOOP_OK   drip coffee: -$3, fatigue cleared
+LOOP_OK   [E] Mara: the till
+LOOP_OK   take a look at the till (Tap)
+LOOP_OK   Tap opens: 4x4 receipts, 3 doubles, player frozen
+LOOP_OK   a wrong tap costs 2 s (45.0 -> 43.0)
+LOOP_OK   three wrong taps reshuffle the roll (no fail)
+LOOP_OK   the 45 s soft timer resets the grid, Tap stays open
+LOOP_OK   REFUND is locked until all 3 doubles are found
+LOOP_OK   REFUND the three doubles
+LOOP_OK   till gig: +$15, free latte banked, control back
+LOOP_OK   the free latte is free (and used up)
+LOOP_OK   the loop took game time (600 -> 850)
+LOOP_NOTE log [["start", 3, 600.0], ["step", "cafe", 610.5], ["step", "coffee", 617.2], ["order", "latte", 4], ["coffee", 628.1, { "energy": 35.0, "fun": 2.0 }], ["step", "gig", 628.1], ["gig_accepted", 631.1], ["step", "router", 631.1], ["gig_paid", 661.1], ["step", "pawn", 661.1], ["laptop", 702.0, 6], ["step", "home", 702.0], ["home_event", 726.0], ["step", "pizza", 726.0], ["pizza", 728.3], ["step", "surf", 728.3], ["surf", "harbornet.home"], ["laptop_open", 728.3], ["surf", "pixelarcade.gg"], ["done", 728.4], ["order", "mystery_muffin", 2], ["order", "drip", 3], ["till_open", 754.8], ["till_paid", 844.9, 3], ["order", "latte", 0]]
+LOOP_HASH e3ebedc6a62d512496a9c32718a8a3fe
+LOOP_CHECK PASS 71/71
+WARNING: 1223 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 16 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools12BucketMediumE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: 1171 RID allocations of type 'N13RendererDummy15MaterialStorage13DummyMaterialE' were leaked at exit.
+ERROR: 5 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

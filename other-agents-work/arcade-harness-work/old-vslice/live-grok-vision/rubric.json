@@ -1,0 +1,645 @@
+{
+  "items": {
+    "V1": {
+      "metric_pass": true,
+      "metric": {
+        "episodes": 10,
+        "pass_episodes": 10,
+        "need": 8,
+        "detail": [
+          {
+            "episode": 0,
+            "kind": "strike",
+            "truth_index": 3,
+            "detected": 3,
+            "pass": true,
+            "changed_px": [
+              14,
+              0,
+              244,
+              250,
+              231,
+              219
+            ],
+            "threshold_px": 60
+          },
+          {
+            "episode": 1,
+            "kind": "strike",
+            "truth_index": 3,
+            "detected": 3,
+            "pass": true,
+            "changed_px": [
+              14,
+              14,
+              226,
+              274,
+              278,
+              300
+            ],
+            "threshold_px": 60
+          },
+          {
+            "episode": 2,
+            "kind": "strike",
+            "truth_index": 3,
+            "detected": 3,
+            "pass": true,
+            "changed_px": [
+              0,
+              0,
+              230,
+              255,
+              253,
+              238
+            ],
+            "threshold_px": 60
+          },
+          {
+            "episode": 3,
+            "kind": "ring",
+            "truth_index": 3,
+            "detected": 3,
+            "pass": true,
+            "changed_px": [
+              14,
+              28,
+              2900,
+              5126,
+              4368,
+              4238
+            ],
+            "threshold_px": 60
+          },
+          {
+            "episode": 4,
+            "kind": "strike",
+            "truth_index": 3,
+            "detected": 3,
+            "pass": true,
+            "changed_px": [
+              14,
+              0,
+              230,
+              255,
+              239,
+              238
+            ],
+            "threshold_px": 60
+          },
+          {
+            "episode": 5,
+            "kind": "strike",
+            "truth_index": 3,
+            "detected": 3,
+            "pass": true,
+            "changed_px": [
+              0,
+              0,
+              238,
+              192,
+              199,
+              191
+            ],
+            "threshold_px": 60
+          },
+          {
+            "episode": 6,
+            "kind": "ring",
+            "truth_index": 3,
+            "detected": 3,
+            "pass": true,
+            "changed_px": [
+              0,
+              0,
+              2900,
+              5126,
+              4368,
+              5116
+            ],
+            "threshold_px": 60
+          },
+          {
+            "episode": 7,
+            "kind": "ring",
+            "truth_index": 3,
+            "detected": 3,
+            "pass": true,
+            "changed_px": [
+              0,
+              0,
+              2914,
+              5126,
+              5312,
+              5030
+            ],
+            "threshold_px": 60
+          },
+          {
+            "episode": 8,
+            "kind": "ring",
+            "truth_index": 3,
+            "detected": 3,
+            "pass": true,
+            "changed_px": [
+              28,
+              0,
+              2900,
+              5126,
+              5326,
+              5030
+            ],
+            "threshold_px": 60
+          },
+          {
+            "episode": 9,
+            "kind": "ring",
+            "truth_index": 3,
+            "detected": 3,
+            "pass": true,
+            "changed_px": [
+              14,
+              0,
+              2900,
+              5632,
+              5324,
+              5018
+            ],
+            "threshold_px": 60
+          }
+        ]
+      },
+      "model": {
+        "asks": 3,
+        "pass_votes": 3,
+        "pass": true,
+        "verdicts": [
+          {
+            "episode": 0,
+            "answer": 3,
+            "pass": true
+          },
+          {
+            "episode": 1,
+            "answer": 3,
+            "pass": true
+          },
+          {
+            "episode": 2,
+            "answer": 3,
+            "pass": true
+          }
+        ]
+      },
+      "pass": true,
+      "disagreement": false,
+      "name": "Tell readability"
+    },
+    "V2": {
+      "metric_pass": true,
+      "metric": {
+        "variants": [
+          {
+            "file": "frames/hud_idle.png",
+            "scale": 1.0,
+            "glyph_px": 13,
+            "contrast": 17.7,
+            "min_glyph_px": 8,
+            "legible": true
+          },
+          {
+            "file": "frames/hud_phone.png",
+            "scale": 0.5,
+            "glyph_px": 6,
+            "contrast": 8.59,
+            "min_glyph_px": 5,
+            "legible": true
+          }
+        ]
+      },
+      "model": {
+        "asks": 3,
+        "pass_votes": 3,
+        "pass": true,
+        "verdicts": [
+          {
+            "file": "frames/hud_idle.png",
+            "answer": {
+              "score": "000470",
+              "timer": "09.1",
+              "hp": "2/3"
+            },
+            "match": {
+              "score": true,
+              "timer": true,
+              "hp": true
+            },
+            "pass": true
+          },
+          {
+            "file": "frames/hud_phone.png",
+            "answer": {
+              "score": "000470",
+              "timer": "09.1",
+              "hp": "2/3"
+            },
+            "match": {
+              "score": true,
+              "timer": true,
+              "hp": true
+            },
+            "pass": true
+          },
+          {
+            "file": "frames/hud_idle.png",
+            "answer": {
+              "score": "000470",
+              "timer": "09.1",
+              "hp": "2/3"
+            },
+            "match": {
+              "score": true,
+              "timer": true,
+              "hp": true
+            },
+            "pass": true
+          }
+        ],
+        "accuracy": 1.0
+      },
+      "pass": true,
+      "disagreement": false,
+      "name": "HUD legibility"
+    },
+    "V3": {
+      "metric_pass": true,
+      "metric": {
+        "A": {
+          "energy": [
+            0.2289,
+            0.2931,
+            4.1998,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            4.0962,
+            0.0177,
+            0.0
+          ],
+          "impact_energy": 4.1998,
+          "held_frames": 4,
+          "declared_hitstop": 4
+        },
+        "B": {
+          "energy": [
+            0.2289,
+            0.2931,
+            0.3347,
+            0.0,
+            0.0177,
+            0.0
+          ],
+          "impact_energy": 0.3347,
+          "held_frames": 3,
+          "declared_hitstop": 0
+        },
+        "ratio_a_over_b": 12.548,
+        "hitstop_ok": true
+      },
+      "model": {
+        "asks": 3,
+        "pass_votes": 3,
+        "pass": true,
+        "verdicts": [
+          {
+            "run": 0,
+            "a_side": "left",
+            "answer": "left",
+            "pass": true
+          },
+          {
+            "run": 1,
+            "a_side": "right",
+            "answer": "right",
+            "pass": true
+          },
+          {
+            "run": 2,
+            "a_side": "left",
+            "answer": "left",
+            "pass": true
+          }
+        ],
+        "position_bias": false
+      },
+      "pass": true,
+      "disagreement": false,
+      "name": "Juice / hit-stop"
+    },
+    "V4": {
+      "metric_pass": true,
+      "metric": {
+        "floor": 3.0,
+        "worst_ratio": 3.77,
+        "detail": [
+          {
+            "episode": 0,
+            "kind": "strike",
+            "tell_rgb": [
+              255,
+              61,
+              107
+            ],
+            "bg_rgb": [
+              20,
+              18,
+              31
+            ],
+            "ratios": {
+              "normal": 5.4,
+              "protan": 3.77,
+              "deutan": 6.48
+            },
+            "min_ratio": 3.77
+          },
+          {
+            "episode": 1,
+            "kind": "strike",
+            "tell_rgb": [
+              255,
+              61,
+              107
+            ],
+            "bg_rgb": [
+              20,
+              18,
+              31
+            ],
+            "ratios": {
+              "normal": 5.4,
+              "protan": 3.77,
+              "deutan": 6.48
+            },
+            "min_ratio": 3.77
+          },
+          {
+            "episode": 2,
+            "kind": "strike",
+            "tell_rgb": [
+              255,
+              61,
+              107
+            ],
+            "bg_rgb": [
+              20,
+              18,
+              31
+            ],
+            "ratios": {
+              "normal": 5.4,
+              "protan": 3.77,
+              "deutan": 6.48
+            },
+            "min_ratio": 3.77
+          },
+          {
+            "episode": 3,
+            "kind": "ring",
+            "tell_rgb": [
+              255,
+              204,
+              64
+            ],
+            "bg_rgb": [
+              20,
+              18,
+              31
+            ],
+            "ratios": {
+              "normal": 12.29,
+              "protan": 11.28,
+              "deutan": 12.9
+            },
+            "min_ratio": 11.28
+          },
+          {
+            "episode": 4,
+            "kind": "strike",
+            "tell_rgb": [
+              255,
+              61,
+              107
+            ],
+            "bg_rgb": [
+              20,
+              18,
+              31
+            ],
+            "ratios": {
+              "normal": 5.4,
+              "protan": 3.77,
+              "deutan": 6.48
+            },
+            "min_ratio": 3.77
+          },
+          {
+            "episode": 5,
+            "kind": "strike",
+            "tell_rgb": [
+              255,
+              61,
+              107
+            ],
+            "bg_rgb": [
+              20,
+              18,
+              31
+            ],
+            "ratios": {
+              "normal": 5.4,
+              "protan": 3.77,
+              "deutan": 6.48
+            },
+            "min_ratio": 3.77
+          },
+          {
+            "episode": 6,
+            "kind": "ring",
+            "tell_rgb": [
+              255,
+              204,
+              64
+            ],
+            "bg_rgb": [
+              20,
+              18,
+              31
+            ],
+            "ratios": {
+              "normal": 12.29,
+              "protan": 11.28,
+              "deutan": 12.9
+            },
+            "min_ratio": 11.28
+          },
+          {
+            "episode": 7,
+            "kind": "ring",
+            "tell_rgb": [
+              255,
+              204,
+              64
+            ],
+            "bg_rgb": [
+              20,
+              18,
+              31
+            ],
+            "ratios": {
+              "normal": 12.29,
+              "protan": 11.28,
+              "deutan": 12.9
+            },
+            "min_ratio": 11.28
+          },
+          {
+            "episode": 8,
+            "kind": "ring",
+            "tell_rgb": [
+              255,
+              204,
+              64
+            ],
+            "bg_rgb": [
+              20,
+              18,
+              31
+            ],
+            "ratios": {
+              "normal": 12.29,
+              "protan": 11.28,
+              "deutan": 12.9
+            },
+            "min_ratio": 11.28
+          },
+          {
+            "episode": 9,
+            "kind": "ring",
+            "tell_rgb": [
+              255,
+              204,
+              64
+            ],
+            "bg_rgb": [
+              20,
+              18,
+              31
+            ],
+            "ratios": {
+              "normal": 12.29,
+              "protan": 11.28,
+              "deutan": 12.9
+            },
+            "min_ratio": 11.28
+          }
+        ]
+      },
+      "script_only": true,
+      "pass": true,
+      "disagreement": false,
+      "name": "Colour and contrast (CVD)"
+    },
+    "V5": {
+      "metric_pass": true,
+      "metric": {
+        "cap": 3,
+        "max_distractors": 2,
+        "detail": [
+          {
+            "episode": 0,
+            "file": "frames/tell_e00_4.png",
+            "distractors": 2
+          },
+          {
+            "episode": 1,
+            "file": "frames/tell_e01_4.png",
+            "distractors": 2
+          },
+          {
+            "episode": 2,
+            "file": "frames/tell_e02_4.png",
+            "distractors": 2
+          },
+          {
+            "episode": 3,
+            "file": "frames/tell_e03_4.png",
+            "distractors": 2
+          },
+          {
+            "episode": 4,
+            "file": "frames/tell_e04_4.png",
+            "distractors": 2
+          },
+          {
+            "episode": 5,
+            "file": "frames/tell_e05_4.png",
+            "distractors": 2
+          },
+          {
+            "episode": 6,
+            "file": "frames/tell_e06_4.png",
+            "distractors": 1
+          },
+          {
+            "episode": 7,
+            "file": "frames/tell_e07_4.png",
+            "distractors": 0
+          },
+          {
+            "episode": 8,
+            "file": "frames/tell_e08_4.png",
+            "distractors": 1
+          },
+          {
+            "episode": 9,
+            "file": "frames/tell_e09_4.png",
+            "distractors": 0
+          }
+        ]
+      },
+      "model": {
+        "asks": 1,
+        "pass_votes": 1,
+        "pass": true,
+        "verdicts": [
+          {
+            "file": "frames/tell_e00_4.png",
+            "answer": 2,
+            "pass": true
+          }
+        ]
+      },
+      "pass": true,
+      "disagreement": false,
+      "name": "Clutter"
+    }
+  },
+  "passed": 5,
+  "of": 5,
+  "gate_pass": true,
+  "runs": 3,
+  "policy": "both",
+  "vision": {
+    "backend": "grok",
+    "model": "grok-4-1-fast-non-reasoning",
+    "calls": 10,
+    "max_calls": 10,
+    "skipped_over_budget": 0,
+    "errors": [],
+    "key_source": "XAI_API_KEY",
+    "base_url": "https://api.x.ai/v1",
+    "mean_latency_s": 0.76
+  },
+  "frames": "examples/vertical-slice"
+}

@@ -1,0 +1,163 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Started Project initialization (5 steps)[39m[0m
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Scanning file structure...[39m[0m
+[  16% ] [90m[1mfirst_scan_filesystem[22m | Loading global class names...[39m[0m
+[  33% ] [90m[1mfirst_scan_filesystem[22m | Verifying GDExtensions...[39m[0m
+[  50% ] [90m[1mfirst_scan_filesystem[22m | Creating autoload scripts...[39m[0m
+[  66% ] [90m[1mfirst_scan_filesystem[22m | Initializing plugins...[39m[0m
+[  83% ] [90m[1mfirst_scan_filesystem[22m | Starting file scan...[39m[0m
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | Started Registering global classes... (5 steps)[39m[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | Gadgets[39m[0m
+[  16% ] [90m[1mupdate_scripts_classes[22m | Beats[39m[0m
+[  33% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  50% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  66% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[92m[ DONE ][39m [1mupdate_scripts_classes[22m
+[0m
+[   0% ] [90m[1m_update_scan_actions[22m | Started Scanning actions... (3 steps)[39m[0m
+[   0% ] [90m[1m_update_scan_actions[22m | job_auto_shop.glb[39m[0m
+[  25% ] [90m[1m_update_scan_actions[22m | job_corner_cafe.glb[39m[0m
+[  50% ] [90m[1m_update_scan_actions[22m | strait_ferry.glb[39m[0m
+[92m[ DONE ][39m [1m_update_scan_actions[22m
+[0m
+[   0% ] [90m[1mreimport[22m | Started (Re)Importing Assets (3 steps)[39m[0m
+[   0% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  25% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  50% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   0% ] [90m[1mreimport[22m | Executing pre-reimport operations...[39m[0m
+[   0% ] [90m[1mreimport[22m | job_auto_shop.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Import Scene (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importing Scene...[39m[0m
+ERROR: Can't open file from path 'res://assets/intro_kit/textures/concrete_cast_nrm.png'.
+   at: get_file_as_bytes (core/io/file_access.cpp:907)
+WARNING: glTF: Image index '0' couldn't be loaded as a buffer of MIME type 'image/png' from URI: res://assets/intro_kit/textures/concrete_cast_nrm.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/gltf/gltf_document.cpp:2389)
+ERROR: Can't open file from path 'res://assets/intro_kit/textures/concrete_cast.png'.
+   at: get_file_as_bytes (core/io/file_access.cpp:907)
+WARNING: glTF: Image index '1' couldn't be loaded as a buffer of MIME type 'image/png' from URI: res://assets/intro_kit/textures/concrete_cast.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/gltf/gltf_document.cpp:2389)
+ERROR: Can't open file from path 'res://assets/intro_kit/textures/shop_floor_epoxy.png'.
+   at: get_file_as_bytes (core/io/file_access.cpp:907)
+WARNING: glTF: Image index '2' couldn't be loaded as a buffer of MIME type 'image/png' from URI: res://assets/intro_kit/textures/shop_floor_epoxy.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/gltf/gltf_document.cpp:2389)
+ERROR: Can't open file from path 'res://assets/intro_kit/textures/corrugated_paint_nrm.png'.
+   at: get_file_as_bytes (core/io/file_access.cpp:907)
+WARNING: glTF: Image index '3' couldn't be loaded as a buffer of MIME type 'image/png' from URI: res://assets/intro_kit/textures/corrugated_paint_nrm.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/gltf/gltf_document.cpp:2389)
+ERROR: Can't open file from path 'res://assets/intro_kit/textures/corrugated_paint.png'.
+   at: get_file_as_bytes (core/io/file_access.cpp:907)
+WARNING: glTF: Image index '4' couldn't be loaded as a buffer of MIME type 'image/png' from URI: res://assets/intro_kit/textures/corrugated_paint.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/gltf/gltf_document.cpp:2389)
+ERROR: Can't open file from path 'res://assets/intro_kit/textures/shop_window.png'.
+   at: get_file_as_bytes (core/io/file_access.cpp:907)
+WARNING: glTF: Image index '5' couldn't be loaded as a buffer of MIME type 'image/png' from URI: res://assets/intro_kit/textures/shop_window.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/gltf/gltf_document.cpp:2389)
+ERROR: Can't open file from path 'res://assets/intro_kit/textures/auto_wall_atlas.png'.
+   at: get_file_as_bytes (core/io/file_access.cpp:907)
+WARNING: glTF: Image index '6' couldn't be loaded as a buffer of MIME type 'image/png' from URI: res://assets/intro_kit/textures/auto_wall_atlas.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/gltf/gltf_document.cpp:2389)
+ERROR: Can't open file from path 'res://assets/intro_kit/textures/weathered_cedar_nrm.png'.
+   at: get_file_as_bytes (core/io/file_access.cpp:907)
+WARNING: glTF: Image index '7' couldn't be loaded as a buffer of MIME type 'image/png' from URI: res://assets/intro_kit/textures/weathered_cedar_nrm.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/gltf/gltf_document.cpp:2389)
+ERROR: Can't open file from path 'res://assets/intro_kit/textures/weathered_cedar.png'.
+   at: get_file_as_bytes (core/io/file_access.cpp:907)
+WARNING: glTF: Image index '8' couldn't be loaded as a buffer of MIME type 'image/png' from URI: res://assets/intro_kit/textures/weathered_cedar.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/gltf/gltf_document.cpp:2389)
+ERROR: Can't open file from path 'res://assets/intro_kit/textures/sign_hookline_auto.png'.
+   at: get_file_as_bytes (core/io/file_access.cpp:907)
+WARNING: glTF: Image index '9' couldn't be loaded as a buffer of MIME type 'image/png' from URI: res://assets/intro_kit/textures/sign_hookline_auto.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/gltf/gltf_document.cpp:2389)
+[   1% ] [90m[1mimport[22m | Running Custom Script...[39m[0m
+[  99% ] [90m[1mimport[22m | Saving...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  25% ] [90m[1mreimport[22m | job_corner_cafe.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Import Scene (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importing Scene...[39m[0m
+ERROR: Can't open file from path 'res://assets/intro_kit/textures/concrete_cast_nrm.png'.
+   at: get_file_as_bytes (core/io/file_access.cpp:907)
+WARNING: glTF: Image index '0' couldn't be loaded as a buffer of MIME type 'image/png' from URI: res://assets/intro_kit/textures/concrete_cast_nrm.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/gltf/gltf_document.cpp:2389)
+ERROR: Can't open file from path 'res://assets/intro_kit/textures/concrete_cast.png'.
+   at: get_file_as_bytes (core/io/file_access.cpp:907)
+WARNING: glTF: Image index '1' couldn't be loaded as a buffer of MIME type 'image/png' from URI: res://assets/intro_kit/textures/concrete_cast.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/gltf/gltf_document.cpp:2389)
+ERROR: Can't open file from path 'res://assets/intro_kit/textures/cafe_floor_checker.png'.
+   at: get_file_as_bytes (core/io/file_access.cpp:907)
+WARNING: glTF: Image index '2' couldn't be loaded as a buffer of MIME type 'image/png' from URI: res://assets/intro_kit/textures/cafe_floor_checker.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/gltf/gltf_document.cpp:2389)
+ERROR: Can't open file from path 'res://assets/intro_kit/textures/clapboard_paint_nrm.png'.
+   at: get_file_as_bytes (core/io/file_access.cpp:907)
+WARNING: glTF: Image index '3' couldn't be loaded as a buffer of MIME type 'image/png' from URI: res://assets/intro_kit/textures/clapboard_paint_nrm.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/gltf/gltf_document.cpp:2389)
+ERROR: Can't open file from path 'res://assets/intro_kit/textures/clapboard_paint.png'.
+   at: get_file_as_bytes (core/io/file_access.cpp:907)
+WARNING: glTF: Image index '4' couldn't be loaded as a buffer of MIME type 'image/png' from URI: res://assets/intro_kit/textures/clapboard_paint.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/gltf/gltf_document.cpp:2389)
+ERROR: Can't open file from path 'res://assets/intro_kit/textures/shop_window.png'.
+   at: get_file_as_bytes (core/io/file_access.cpp:907)
+WARNING: glTF: Image index '5' couldn't be loaded as a buffer of MIME type 'image/png' from URI: res://assets/intro_kit/textures/shop_window.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/gltf/gltf_document.cpp:2389)
+ERROR: Can't open file from path 'res://assets/intro_kit/textures/sign_gull_grind.png'.
+   at: get_file_as_bytes (core/io/file_access.cpp:907)
+WARNING: glTF: Image index '6' couldn't be loaded as a buffer of MIME type 'image/png' from URI: res://assets/intro_kit/textures/sign_gull_grind.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/gltf/gltf_document.cpp:2389)
+ERROR: Can't open file from path 'res://assets/intro_kit/textures/awning_canvas_red.png'.
+   at: get_file_as_bytes (core/io/file_access.cpp:907)
+WARNING: glTF: Image index '7' couldn't be loaded as a buffer of MIME type 'image/png' from URI: res://assets/intro_kit/textures/awning_canvas_red.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/gltf/gltf_document.cpp:2389)
+ERROR: Can't open file from path 'res://assets/intro_kit/textures/weathered_cedar_nrm.png'.
+   at: get_file_as_bytes (core/io/file_access.cpp:907)
+WARNING: glTF: Image index '8' couldn't be loaded as a buffer of MIME type 'image/png' from URI: res://assets/intro_kit/textures/weathered_cedar_nrm.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/gltf/gltf_document.cpp:2389)
+ERROR: Can't open file from path 'res://assets/intro_kit/textures/weathered_cedar.png'.
+   at: get_file_as_bytes (core/io/file_access.cpp:907)
+WARNING: glTF: Image index '9' couldn't be loaded as a buffer of MIME type 'image/png' from URI: res://assets/intro_kit/textures/weathered_cedar.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/gltf/gltf_document.cpp:2389)
+ERROR: Can't open file from path 'res://assets/intro_kit/textures/cafe_menu_board.png'.
+   at: get_file_as_bytes (core/io/file_access.cpp:907)
+WARNING: glTF: Image index '10' couldn't be loaded as a buffer of MIME type 'image/png' from URI: res://assets/intro_kit/textures/cafe_menu_board.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/gltf/gltf_document.cpp:2389)
+[   1% ] [90m[1mimport[22m | Running Custom Script...[39m[0m
+[  99% ] [90m[1mimport[22m | Saving...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  50% ] [90m[1mreimport[22m | strait_ferry.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Import Scene (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importing Scene...[39m[0m
+ERROR: Can't open file from path 'res://assets/intro_kit/textures/concrete_cast_nrm.png'.
+   at: get_file_as_bytes (core/io/file_access.cpp:907)
+WARNING: glTF: Image index '0' couldn't be loaded as a buffer of MIME type 'image/png' from URI: res://assets/intro_kit/textures/concrete_cast_nrm.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/gltf/gltf_document.cpp:2389)
+ERROR: Can't open file from path 'res://assets/intro_kit/textures/concrete_cast.png'.
+   at: get_file_as_bytes (core/io/file_access.cpp:907)
+WARNING: glTF: Image index '1' couldn't be loaded as a buffer of MIME type 'image/png' from URI: res://assets/intro_kit/textures/concrete_cast.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/gltf/gltf_document.cpp:2389)
+ERROR: Can't open file from path 'res://assets/intro_kit/textures/ferry_windows.png'.
+   at: get_file_as_bytes (core/io/file_access.cpp:907)
+WARNING: glTF: Image index '2' couldn't be loaded as a buffer of MIME type 'image/png' from URI: res://assets/intro_kit/textures/ferry_windows.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/gltf/gltf_document.cpp:2389)
+ERROR: Can't open file from path 'res://assets/intro_kit/textures/ferry_name.png'.
+   at: get_file_as_bytes (core/io/file_access.cpp:907)
+WARNING: glTF: Image index '3' couldn't be loaded as a buffer of MIME type 'image/png' from URI: res://assets/intro_kit/textures/ferry_name.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/gltf/gltf_document.cpp:2389)
+[   1% ] [90m[1mimport[22m | Running Custom Script...[39m[0m
+[  99% ] [90m[1mimport[22m | Saving...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  75% ] [90m[1mreimport[22m | Finalizing Asset Import...[39m[0m
+[92m[ DONE ][39m [1mreimport[22m
+[0m
+[   0% ] [90m[1mreimport[22m | Started (Re)Importing Assets (3 steps)[39m[0m
+[   0% ] [90m[1mreimport[22m | Executing post-reimport operations...[39m[0m
+[92m[ DONE ][39m [1mreimport[22m
+[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Started Loading editor (5 steps)[39m[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Loading editor layout...[39m[0m
+[  16% ] [90m[1mloading_editor_layout[22m | Loading docks...[39m[0m
+[92m[ DONE ][39m [1mloading_editor_layout[22m
+[0m

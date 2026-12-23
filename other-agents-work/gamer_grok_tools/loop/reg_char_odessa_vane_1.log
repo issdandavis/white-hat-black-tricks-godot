@@ -1,0 +1,38 @@
+PASS reset
+PASS located  -- Odessa Vane* (equipment desk)
+PASS brain-driven (Codet's kit)
+PASS slot morning_home reached (home_b)  -- 06:40
+PASS smart object used at home_b (bed)  -- {'anim': 'lie_down', 'day': 2, 'minute': 400.0, 'object': 'bed', 'spot': 'home_b', 'verb': 'sleep'}
+PASS slot quad_stretch reached (quad_bench)  -- 07:40
+PASS smart object used at quad_bench (bench)  -- {'anim': 'sit', 'day': 2, 'minute': 460.0, 'object': 'bench', 'spot': 'quad_bench', 'verb': 'sit'}
+PASS slot desk_am reached (rec_center)  -- 08:40
+PASS smart object used at rec_center (counter)  -- {'anim': 'gesture', 'day': 2, 'minute': 520.0, 'object': 'counter', 'spot': 'rec_center', 'verb': 'order'}
+PASS slot lunch reached (commons_steps)  -- 12:25
+PASS slot desk_pm reached (rec_center)  -- 13:25
+PASS smart object used at rec_center (counter)  -- {'anim': 'gesture', 'day': 2, 'minute': 805.0, 'object': 'counter', 'spot': 'rec_center', 'verb': 'order'}
+PASS slot roster_check reached (rec_center)  -- 17:25
+PASS smart object used at rec_center (counter)  -- {'anim': 'gesture', 'day': 2, 'minute': 1045.0, 'object': 'counter', 'spot': 'rec_center', 'verb': 'order'}
+PASS slot bakery reached (bakery_counter)  -- 18:55
+PASS slot study reached (library_desk)  -- 19:55
+PASS slot wind_down reached (home_b)  -- 21:55
+PASS smart object used at home_b (bed)  -- {'anim': 'lie_down', 'day': 2, 'minute': 1315.0, 'object': 'bed', 'spot': 'home_b', 'verb': 'sleep'}
+PASS slot sleep reached (home_b)  -- 23:10
+PASS smart object used at home_b (bed)  -- {'anim': 'lie_down', 'day': 2, 'minute': 1390.0, 'object': 'bed', 'spot': 'home_b', 'verb': 'sleep'}
+PASS near: in obs.roster (LOD rendered)  -- {'agentic_id': 'odessa_vane', 'distance': 3.0, 'id': 'town:Odessa Vane* (equipment desk)', 'lod': 'rendered', 'name': 'Odessa Vane* (equipment desk)', 'spot': 'rec_center'}
+PASS near: in obs.nearby with talk verb  -- 3.0
+PASS near: rendered, not far  -- rendered
+PASS far: LOD data (not rendered)  -- 220.08
+PASS far: not in obs.roster / nearby
+PASS far: day keeps moving (data-simulated)  -- rec_center -> commons_steps, target commons_steps
+PASS talk 1 ok
+PASS talk 1: line from the JSON pools  -- Foam sword, size medium. May it bonk with honor.
+PASS talk 1: voice hook fired for that line  -- {'clip': 'res://audio/voice/odessa_vane/run_equipment_desk_0.ogg', 'has_clip': False, 'key': 'run_equipment_desk/0', 'npc': 'odessa_vane', 'text': 'Foam sword, size medium. May it bonk with honor.', 'type': 'voice_hook'}
+PASS talk 2 ok
+PASS talk 2: line from the JSON pools  -- One shield, slightly dented, full of character.
+PASS talk 2: voice hook fired for that line  -- {'clip': 'res://audio/voice/odessa_vane/run_equipment_desk_1.ogg', 'has_clip': False, 'key': 'run_equipment_desk/1', 'npc': 'odessa_vane', 'text': 'One shield, slightly dented, full of character.', 'type': 'voice_hook'}
+PASS talk: lines rotate (or a one-line pool)
+PASS views (skipped: headless)
+PASS fixed slot desk_am held 08:30-12:00 at rec_center (authored)
+PASS fixed slot desk_pm held 13:15-17:00 at rec_center (authored)
+FAIL shift roster_check held 17:15-18:30 at rec_center (brain only, no fixed slot)  -- ['17:35 home_b', '17:45 home_b', '17:55 home_b', '18:05 home_b']
+CHAR_TEST odessa_vane FAIL checks=37 failed=1

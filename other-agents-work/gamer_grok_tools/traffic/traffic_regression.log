@@ -1,0 +1,43 @@
+== hbt_checks start 12:20:54
+hbt exit 0
+      > tests/probes.py
+      > tests/test_defender_server.py
+      > tests/test_labs_shell.py
+      > tests/test_nlms_math.py
+      > tests/test_redteam.py
+      > tests/test_reputation_habits.py
+      > tests/test_sandbox.py
+      > tests/test_vfs.py
+    
+    Trees have drifted. This check does not merge or copy either side.
+    Note: the sibling package defender/ (next to campus_os/) is not part of this compare; tools/campusos/defender.py is listed under 'only in tools/campusos' if present.
+PASSED   choicescript     57.0s  30 passed
+PASSED   godot_runs        0.8s  50 passed
+PASSED   godot            54.8s  -
+ALL GREEN (with warnings)
+== controls_regression start 12:23:07
+controls exit 0
+CONTROLS PASS walk=PASS sprint=PASS interact=PASS camera=PASS bindings=PASS
+== play_day1 start 12:23:31
+day1 exit 0
+RESULT DONE steps=62 log=/workspace/college-hacker-game/godot_slice/logs/agent_runs/traffic_day1.jsonl
+== play_day2 start 12:28:22
+day2 exit 0
+RESULT DONE steps=100 errors=0 log=/workspace/college-hacker-game/godot_slice/logs/agent_runs/traffic_day2.jsonl
+== replay day1 12:29:04
+replay1 exit 0
+copy port=18930 steps=62 sim=466.8s wall=304.3s speed=1.53 game-s/wall-s end=(3, '07:00', 'done')
+copy port=18931 steps=62 sim=466.8s wall=303.7s speed=1.54 game-s/wall-s end=(3, '07:00', 'done')
+REPLAY_IDENTICAL
+== replay day2 12:34:13
+replay2 exit 0
+copy port=18940 steps=100 sim=323.6s wall=37.1s speed=8.73 game-s/wall-s end=(4, '07:00', 'done')
+copy port=18941 steps=100 sim=323.6s wall=37.4s speed=8.65 game-s/wall-s end=(4, '07:00', 'done')
+REPLAY_IDENTICAL
+== touch check desktop 12:34:55
+touch1 exit 0
+TOUCH_CONTROLS_CHECK PASS 57/57
+== touch check touch-ui 12:35:01
+touch2 exit 0
+TOUCH_CONTROLS_CHECK PASS 54/54
+TRAFFIC_REGRESSION_DONE 12:35:08

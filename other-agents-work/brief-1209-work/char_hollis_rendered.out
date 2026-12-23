@@ -1,0 +1,38 @@
+PASS reset
+PASS located  -- Hollis* (tide keeper)
+PASS brain-driven (Codet's kit)
+PASS slot morning_tea reached (home_b)  -- 06:10
+PASS smart object used at home_b (bed)  -- {'anim': 'lie_down', 'day': 2, 'minute': 370.0, 'object': 'bed', 'spot': 'home_b', 'verb': 'sleep'}
+PASS slot morning_clock reached (pier_end)  -- 07:20
+PASS slot lunch_bench reached (boardwalk_bench)  -- 12:10
+PASS smart object used at boardwalk_bench (bench)  -- {'anim': 'sit', 'day': 2, 'minute': 730.0, 'object': 'bench', 'spot': 'boardwalk_bench', 'verb': 'sit'}
+PASS slot kayak_desk_early reached (kayak_hut)  -- 13:10
+PASS smart object used at kayak_hut (counter)  -- {'anim': 'gesture', 'day': 2, 'minute': 790.0, 'object': 'counter', 'spot': 'kayak_hut', 'verb': 'order'}
+PASS slot afternoon_tea reached (kayak_hut)  -- 15:40
+PASS smart object used at kayak_hut (counter)  -- {'anim': 'gesture', 'day': 2, 'minute': 940.0, 'object': 'counter', 'spot': 'kayak_hut', 'verb': 'order'}
+PASS slot kayak_desk_late reached (kayak_hut)  -- 16:10
+PASS smart object used at kayak_hut (counter)  -- {'anim': 'gesture', 'day': 2, 'minute': 970.0, 'object': 'counter', 'spot': 'kayak_hut', 'verb': 'order'}
+PASS slot evening_clock reached (pier_end)  -- 17:40
+PASS slot supper_and_chat reached (fish_bar)  -- 19:10
+PASS slot fish_bar_chat reached (fish_bar)  -- 19:50
+PASS slot quiet_hours reached (home_b)  -- 20:40
+PASS smart object used at home_b (bed)  -- {'anim': 'lie_down', 'day': 2, 'minute': 1240.0, 'object': 'bed', 'spot': 'home_b', 'verb': 'sleep'}
+PASS slot sleep reached (home_b)  -- 22:40
+PASS smart object used at home_b (bed)  -- {'anim': 'lie_down', 'day': 2, 'minute': 1360.0, 'object': 'bed', 'spot': 'home_b', 'verb': 'sleep'}
+PASS near: in obs.roster (LOD rendered)  -- {'agentic_id': 'hollis', 'distance': 3.0, 'id': 'town:Hollis* (tide keeper)', 'lod': 'rendered', 'name': 'Hollis* (tide keeper)', 'spot': 'pier_end'}
+PASS near: in obs.nearby with talk verb  -- 3.0
+PASS near: rendered, not far  -- rendered
+PASS far: LOD data (not rendered)  -- 220.0
+PASS far: not in obs.roster / nearby
+PASS far: day keeps moving (data-simulated)  -- pier_end -> boardwalk_bench, target boardwalk_bench
+PASS talk 1 ok
+PASS talk 1: line from the JSON pools  -- Wound, checked, still right. It's the only honest clock in town.
+PASS talk 1: voice hook fired for that line  -- {'clip': 'res://audio/voice/hollis/tend_clock_0.ogg', 'has_clip': False, 'key': 'tend_clock/0', 'npc': 'hollis', 'text': "Wound, checked, still right. It's the only honest clock in town.", 'type': 'voice_hook'}
+PASS talk 2 ok
+PASS talk 2: line from the JSON pools  -- Eleven seconds slow. I'll let it have that one.
+PASS talk 2: voice hook fired for that line  -- {'clip': 'res://audio/voice/hollis/tend_clock_1.ogg', 'has_clip': False, 'key': 'tend_clock/1', 'npc': 'hollis', 'text': "Eleven seconds slow. I'll let it have that one.", 'type': 'voice_hook'}
+PASS talk: lines rotate (or a one-line pool)
+PASS view first rendered  -- /home/box/.local/share/godot/app_userdata/White Hat, Black Tricks - One-Block Slice/agent_views/p18794_s00026_first.png
+PASS view second rendered  -- /home/box/.local/share/godot/app_userdata/White Hat, Black Tricks - One-Block Slice/agent_views/p18794_s00026_second.png
+PASS view third rendered  -- /home/box/.local/share/godot/app_userdata/White Hat, Black Tricks - One-Block Slice/agent_views/p18794_s00026_third.png
+CHAR_TEST hollis PASS checks=37 failed=0

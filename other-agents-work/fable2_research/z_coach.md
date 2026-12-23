@@ -1,0 +1,1 @@
+ERR ToolError: Error fetching URL https://fable.fandom.com/wiki/Coach: Error fetching URL, status code: 404 Not Found

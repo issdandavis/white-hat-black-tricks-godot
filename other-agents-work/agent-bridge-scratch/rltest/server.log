@@ -1,0 +1,8 @@
+env_info {'type': 'env_info', 'observation_space': [{'obs': {'size': [1], 'space': 'box'}}], 'action_space': [{'move': {'size': 1, 'action_type': 'continuous'}}], 'n_agents': 1, 'agent_policy_names': ['shared_policy']}
+reset {'type': 'reset', 'obs': [{'obs': [0.0]}], 'info': [{}]}
+step 0 [{'obs': [0.5]}] [-0.5] [False]
+step 1 [{'obs': [1.0]}] [-1.0] [False]
+step 2 [{'obs': [1.5]}] [-1.5] [False]
+step 3 [{'obs': [2.0]}] [-2.0] [False]
+step 4 [{'obs': [2.5]}] [-2.5] [False]
+RL_FAKE_SERVER_OK

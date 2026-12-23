@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<!-- Mirrored from cedec.cesa.or.jp/2020/session/detail/s5e58c8811bc98 by HTTrack Website Copier/3.x [XR&CO'2014], Mon, 11 Jan 2021 04:29:28 GMT -->
+<!-- Added by HTTrack --><meta charset="utf-8" /><!-- /Added by HTTrack -->
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+    <!-- CSRF Token -->
+    <meta name="csrf-token" content="Cj7O5YfvEcKoQVpX1MZIuE6xLxNMLWwCibFAb5KS">
+    
+    
+    
+    <meta property="og:image" content="../../images/banner/official/cedec_2020_ogp.jpg" />
+    <meta property="og:image:url" content="../../images/banner/official/cedec_2020_ogp.jpg" />
+    <meta property="og:image:width" content="360" />
+    <meta property="og:image:height" content="342" />
+    <meta name="csrf-token" content="Cj7O5YfvEcKoQVpX1MZIuE6xLxNMLWwCibFAb5KS"/>
+                <meta property="og:title" content="『FINAL FANTASY VII REMAKE』におけるキャラクターアニメーション技術 ">
+    <meta property="og:description" content="本セッションでは、FINAL FANTASY VII REMAKE で使用されたキャラクターアニメーション技術について説明します。
+主にアニメーションレイヤーの構成や、アセット数を抑えるためのプロシー...">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="s5e58c8811bc98.html">
+    <meta property="og:site_name" content="CEDEC2020">
+    <meta property="og:locale" content="ja_JP">
+    <title>CEDEC2020: 『FINAL FANTASY VII REMAKE』におけるキャラクターアニメーション技術</title>
+    
+            <script src="../../js/app.js" defer></script>
+        <script src="../../js/script_elinvar008c.js?v=1.0.10" defer></script>
+        <link href="../../css/app.css" rel="stylesheet">
+        <link href="../../css/common008c.css?v=1.0.10" rel="stylesheet">
+        <link href="../../css/top008c.css?v=1.0.10" rel="stylesheet">
+        <link href="../../css/session008c.css?v=1.0.10" rel="stylesheet">
+        <link href="../../css/event008c.css?v=1.0.10" rel="stylesheet">
+        <link href="../../slick/slick008c.css?v=1.0.10" rel="stylesheet">
+        <link href="../../slick/slick-theme008c.css?v=1.0.10" rel="stylesheet">
+    
+    <!-- Fonts -->
+    <link rel="dns-prefetch" href="https://fonts.gstatic.com/">
+    <link href="https://fonts.googleapis.com/css?family=Raleway:300,400,600" rel="stylesheet" type="text/css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+    <!-- jquery -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/2.1.4/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/js-cookie/2.2.0/js.cookie.min.js"></script>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.10/jquery.mask.js'></script>
+    <script src="../../slick/slick.min.js" defer></script>
+    </head>
+<body class="session-detail">
+    <script>
+        (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+             (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+             m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+         })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+
+         ga('create', 'UA-9950857-1', 'auto');
+         ga('send', 'pageview');
+    </script>
+    <div id="app">
+        <header>
+        <div class="container-fluid block-header py-0">
+        <div class="container px-0">
+            <div class="row h-nav">
+                <div class="col-12 hide-desktop">
+                    <div class="collapse navbar-collapse small-text" id="navbarSupportedContent">
+<div class="top-mobile-view">
+    <ul class="navbar-nav nav-login-mobile"></ul>
+    <ul class="navbar-nav nav-top-menu mr-auto">
+
+        <li class="nav-item dropdown">
+            <a data-toggle="dropdown" href="#"
+            role="button" aria-haspopup="true" aria-expanded="false"
+            class="nav-link dropdown-toggle">
+                <i class="material-icons icon-remove float-right"> remove </i>
+                <i class="material-icons icon-add float-right"> add </i>
+            概要
+            </a>
+            <div class="dropdown-menu dropdown-phone">
+                <a class="dropdown-item" href="../../outline.html">開催概要</a>
+                <a class="dropdown-item" href="../../outline/board.html">運営委員会</a>
+                <a class="dropdown-item" href="../../news.html">新着情報一覧</a>
+
+                <a class="dropdown-item" href="../../outline/enquete.html">ゲーム開発者のアンケート調査</a>
+                                <a class="dropdown-item" href="../../outline/walkthrough.html">CEDECの歩き方</a>
+                                <a class="dropdown-item" href="../../outline/past.html">過去のCEDEC</a>
+            </div>
+        </li>
+
+                <li class="nav-item dropdown">
+            <a data-toggle="dropdown" href="#"
+            role="button" aria-haspopup="true" aria-expanded="false"
+            class="nav-link dropdown-toggle">
+                <i class="material-icons icon-remove float-right"> remove </i>
+                <i class="material-icons icon-add float-right"> add </i>
+            セッション
+            </a>
+            <div class="dropdown-menu dropdown-phone">
+                <a class="dropdown-item"  href="../../session.html">セッション一覧</a>
+                                    <a class="dropdown-item" href="../timetable.html">セッションタイムテーブル</a>
+                                <a class="dropdown-item" href="../field.html">セッション分野定義</a>
+                <a class="dropdown-item" href="../format.html">セッション形式定義</a>
+                <a class="dropdown-item" href="../platform.html">対象プラットフォーム</a>
+
+                <a class="dropdown-item" href="../live.html">無料ライブ配信セッション</a>
+
+            </div>
+        </li>
+         
+        <li class="nav-item dropdown">
+            <a data-toggle="dropdown" href="#"
+            role="button" aria-haspopup="true" aria-expanded="false"
+            class="nav-link dropdown-toggle">
+                <i class="material-icons icon-remove float-right"> remove </i>
+                <i class="material-icons icon-add float-right"> add </i>
+            イベント
+            </a>
+            <div class="dropdown-menu dropdown-phone">
+                <a class="dropdown-item" href="../../event/awards.html">CEDEC AWARDS</a>
+                <a class="dropdown-item" href="https://peracon.cesa.or.jp/" target="_blank">PERACON2020</a>
+                
+            </div>
+        </li>
+
+        <li>
+
+        </li>
+
+    </ul>
+    <div class="navbar-nav nav-top-menu mr-auto">
+        <a href="../../outline/walkthrough.html">
+        <img class="logo-navbar" src="../../images/navbar_logo.png"/>
+        </a>
+    </div>
+
+
+
+
+
+
+
+</div>
+</div>                </div>
+                <div class="col-2 col-md-2 col-lg-2 pb-lg-3 logo-position d-flex align-items-center justify-content-md-start justify-content-center none-mobile-view h-logo-top">
+                    <div class="logo float-left">
+                                                <a href="../../index.html" title="CEDEC2020">
+                            <img class="logo-size"  alt="CEDEC2020"
+                                 src="../../images/logo.png"/>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-8 col-lg-8 pb-lg-3 pr-md-0 align-self-center h-list-top">
+                    <div class="nav-menu h-nav-menu">
+                        <nav class="navbar navbar-expand-md navbar-laravel px-0">
+    <div class="collapse navbar-collapse small-text none-mobile-view">
+        
+            <div class="container-fluid small-text pr-lg-0">
+                <div class="row">
+                    <div class="col-lg-8 col-md-8 pr-md-0">
+                        <ul class="navbar-nav nav-login-mobile">
+                        </ul>
+                        <ul class="navbar-nav nav-top-menu mr-auto not-koubo">
+                            <li class="nav-item dropdown ml-navbar">
+                                                                    <a class="nav-link down-icon" data-toggle="dropdown" href="#" role="button"
+                                       aria-haspopup="true" aria-expanded="false">
+                                        概要 &nbsp;
+                                    </a>
+                                    <div class="dropdown-menu">
+                                    <a class="dropdown-item" href="../../outline.html">開催概要</a>
+                                    <a class="dropdown-item" href="../../outline/board.html">運営委員会</a>
+                                    <a class="dropdown-item" href="../../news.html">新着情報一覧</a>
+
+                                    <a class="dropdown-item" href="../../outline/enquete.html">ゲーム開発者のアンケート調査</a>
+                                                                        <a class="dropdown-item" href="../../outline/walkthrough.html">CEDECの歩き方</a>
+                                                                        <a class="dropdown-item" href="../../outline/past.html">過去のCEDEC</a>
+                                    </div>
+                                                            </li>
+                            <li class="nav-item dropdown ml-navbar">
+                                                                    <a class="nav-link down-icon" data-toggle="dropdown" href="#" role="button"
+                                       aria-haspopup="true" aria-expanded="false">
+                                        セッション
+                                    </a>
+                                    <div class="dropdown-menu">
+                                    <a class="dropdown-item"  href="../../session.html">セッション一覧</a>
+                                                                                <a class="dropdown-item" href="../timetable.html">セッションタイムテーブル</a>
+                                                                         <a class="dropdown-item" href="../field.html">セッション分野定義</a>
+                                    <a class="dropdown-item" href="../format.html">セッション形式定義</a>
+                                    <a class="dropdown-item" href="../platform.html">対象プラットフォーム</a>
+
+                                    <a class="dropdown-item" href="../live.html">無料ライブ配信セッション</a>
+
+                                    </div>
+                                                            </li>
+                            <li class="nav-item dropdown ml-navbar">
+                                <a class="nav-link down-icon" data-toggle="dropdown" href="#" role="button"
+                                   aria-haspopup="true" aria-expanded="false">
+                                    イベント
+                                </a>
+                                <div class="dropdown-menu">
+                                <a class="dropdown-item" href="../../event/awards.html">CEDEC AWARDS</a>
+                                <a class="dropdown-item" href="https://peracon.cesa.or.jp/" target="_blank">PERACON2020</a>
+                                 
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-4 col-md-4 px-0">
+                        <a href="../../outline/walkthrough.html">
+                        <img class="logo-navbar"
+                             src="../../images/navbar_logo.png"/>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+            </div>
+</nav>
+                    </div>
+                </div>
+                
+
+
+
+
+
+
+
+
+
+
+                            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid hide-desktop block-header">
+        <div class="container">
+            <div class="logo float-left">
+                <a href="../../index.html" title="CEDEC2020">
+                    <img alt="CEDEC2020" src="../../images/logo.png"/>
+                </a>
+            </div>
+            <div class="nav-menu float-right">
+                <nav class="navbar navbar-expand-md navbar-laravel">
+    <button class="navbar-toggler collapsed list-menu" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="">
+            <i class="material-icons icon-clear">
+                clear
+            </i>
+            <i class="material-icons icon-menu">
+                menu
+            </i>
+        </span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        
+
+        
+            
+                
+            
+                
+            
+        
+
+        <ul class="navbar-nav nav-login-mobile">
+
+            
+                
+                    
+                        CEDECの歩き方<br/>
+                        参加者のためのガイド
+                    
+                
+            
+            <li><a class="btn btn-elinvar-long-pink" href="../../faq.html"><span>よくあるご質問</span></a></li>
+            <li><a class="btn btn-elinvar-long-pink" href="../../outline/press.html"><span>報道関係者様へ</span></a></li>
+        </ul>
+
+        
+           
+            
+                   
+                   
+                   
+                   
+                   
+                   
+                   
+                
+                
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                
+            
+            
+                
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                
+                
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                
+            
+            
+                
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                
+                
+                    
+                    
+                    
+                    
+                
+           
+            
+                
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                
+                
+                    
+                    
+                    
+                    
+                
+            
+            
+                
+                    
+                        
+                    
+                    
+                        
+                    
+                        
+                
+                
+                    
+                    
+                    
+                    
+                    
+                
+            
+            
+                
+                    
+                        
+                    
+                        
+                    
+                
+            
+        
+    </div>
+</nav>
+            </div>
+        </div>
+    </div>
+                <div class="container-fluid block-header-content h-detail-session pl-none header-banner" >
+    <div class="container position-relative">
+        <div class="row">
+            <div class="col-lg-8 col-md-7 col-sm-12 col-xs-12">
+                <div class="header-title">
+                    <h1>セッション詳細</h1>
+                    <h1 class="header-sub-title mt-3">SESSION DETAIL</h1>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-5 col-sm-12 col-xs-12 block-header-content-right">
+                <div class="btn-mypage d-none d-md-block d-xs-none">
+                                            
+                        
+                    <!--CEDECの歩き方<br/>
+                                参加者のためのガイド-->
+                        
+                        
+                                    </div>
+
+                            </div>
+        </div>
+    </div>
+</div>            
+
+    <div class="container position-relative px-0">
+        <ol class="breadcrumb">
+    <li class="breadcrumb-item">
+                    <a href="../../index.html">トップ</a>
+            </li>
+                <li class="breadcrumb-item ">
+                            <a href="../../session.html" title="セッション一覧">
+                    セッション一覧
+                </a>
+                    </li>
+            <li class="breadcrumb-item ">
+                            『FINAL FANTASY VII REMAKE』におけるキャラクターアニメーション技術
+                    </li>
+        </ol>
+    </div>
+</header>
+
+        <main class="py-2">
+            <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-12">
+                
+                            </div>
+        </div>
+    </div>
+
+                <div class="container ">
+        <div class="main-content session-content-detail">
+            <div class="row detail-title">
+                <div class="col-12 col-mb-10 text-center mt-3 px-0">
+                    <p class="text-title pt-2 pb-2">『FINAL FANTASY VII REMAKE』におけるキャラクターアニメーション技術</p>
+                </div>
+                            </div>
+            <div class="row hide-mobile">
+                <div class="col-md-12">
+                    <div class="more-info">
+                        <ul class="list-unstyled text-center mt-4">
+                            <li>アイコンの詳細は <a class="text-link underline-link"
+                                            href="../legend.html">こちら</a>
+                            </li>
+                            
+                            
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-8 col-xl-9">
+                    <div class="col-12 pl-0">
+                        <div class="nav-link list btn-top-session ses-type">公募</div>
+                                                    <div class="nav-link list btn-top-session en"><span>主分野:</span> ENG</div>
+                                                                            <div class="nav-link list btn-top-session ses-subcategory va"><span>関連分野: </span>VA</div>
+                                                                                                            <div class="nav-link list btn-top-session ses-keywordtags keywordtags-6">TA</div>
+                                                                                                                                                                            <div class="col-12 pl-0 mt-2">
+
+
+
+                            
+                                                    </div>
+                        <div class="row mt-3 mb-2 ml-none">
+                                                    </div>
+                    </div>
+
+                </div>
+                <div class="col-6 col-lg-2 col-xl-1 ml-auto difficulty">
+                    <img src="../../images/session/2020/detail-1.png">
+                </div>
+                                <div class="col-3 col-lg-1 col-xl-1  bg-white tab-allow ml-auto">
+                    <div class="d-flex flex-row-reverse py-2">
+                                                                                    <img class="bg-white ml-2 img-allow" src="../../images/session/snsOK_B.png">
+                                                                                                                                        <img class="bg-white border-left-tp img-allow"
+                                     src="../../images/session/photoOK_B.png">
+                                                                        </div>
+                </div>
+                                </div>
+                        <div class="row hide-desktop">
+                <div class="col-md-12">
+                    <div class="more-info">
+                        <ul class="list-unstyled text-center mt-4">
+                            <li>アイコンの詳細は <a class="text-link underline-link"
+                                            href="../legend.html">こちら</a>
+                            </li>
+                            
+                            
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-8 col-xl-9">
+                    <div class="col-12 pl-0">
+                        <div class="nav-link list btn-top-session ses-type">公募</div>
+                                                    <div class="nav-link list btn-top-session en"><span>主分野:</span> ENG</div>
+                                                                            <div class="nav-link list btn-top-session ses-subcategory va"><span>関連分野: </span>VA</div>
+                                                                                                            <div class="nav-link list btn-top-session ses-keywordtags keywordtags-6">TA</div>
+                                                                                                                                                    <div class="col-12 pl-0 mt-2">
+                            
+                            
+                            
+                            
+                                                    </div>
+                        <div class="row mt-3 mb-2 ml-none">
+                                                    </div>
+                    </div>
+
+                </div>
+                <div class="col-6 col-lg-2 col-xl-1 ml-auto difficulty">
+                    <img src="../../images/session/2020/detail-1.png">
+                </div>
+                                    <div class="col-3 col-lg-1 col-xl-1  bg-white tab-allow ml-auto">
+                        <div class="d-flex flex-row-reverse py-2">
+                                                                                                <img class="bg-white ml-2 img-allow" src="../../images/session/snsOK_B.png">
+                                                                                                                                                            <img class="bg-white border-left-tp img-allow"
+                                         src="../../images/session/photoOK_B.png">
+                                                                                    </div>
+                    </div>
+                            </div>
+            <div class="row mt-4">
+                <div class="col-sm-12 col-md-12">
+                    <div class="detail-session-box mb-5">
+                        <div class="row detail-session-skill">
+                            <div class="col-12 col-md-2 detail-session-skill-left">
+                                <div class="detail-session-skill ml-2">
+                                    講演形式
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-10 detail-session-skill-right">
+                                <div class="detail-session-skill ml-0 ml-md-4">
+                                    レギュラーセッション
+                                </div>
+                            </div>
+                        </div>
+                                                    <div class="row detail-session-skill">
+                                <div class="col-12 col-md-2 detail-session-skill-left">
+                                    <div class="detail-session-skill ml-2">
+                                        講演時間
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-10 detail-session-skill-right">
+                                    <div class="detail-session-skill ml-0 ml-md-4">
+                                                                                                                            09月02日(水) 14:15
+                                            〜 15:15
+                                                                            </div>
+                                </div>
+                            </div>
+                                                <div class="row detail-session-skill">
+                            <div class="col-12 col-md-2 detail-session-skill-left">
+                                <div class="detail-session-skill ml-2">
+                                 講演ルーム
+                                </div>
+                            </div>
+                            <div class="col-12 col-sm-9 col-md-10 detail-session-skill-right">
+                                <div class="detail-session-skill ml-0 ml-sm-4">
+                                                                            <span>
+                                            第1会場
+                                        </span>
+                                                                                                            </div>
+                            </div>
+                        </div>
+                        <div class="row detail-session-skill">
+                            <div class="col-12 col-sm-3 col-md-2 detail-session-skill-left">
+                                <div class="detail-session-skill ml-2">
+                                    資料公開
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-10 detail-session-skill-right">
+                                <div class="detail-session-skill ml-0 ml-md-4">
+                                    予定あり
+                                </div>
+                            </div>
+                        </div>
+                                                    <div class="row detail-session-skill">
+                                <div class="col-12 col-md-2 detail-session-skill-left">
+                                    <div class="detail-session-skill ml-2">
+                                        受講スキル
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-10 detail-session-skill-right">
+                                    <div class="detail-session-skill ml-0 ml-md-4">
+                                                                                    <p>様々な環境に対応するために、大量のモーションを用意しなければならない状況を改善したい方。</p>
+                                                                            </div>
+                                </div>
+                            </div>
+                        
+                                                    <div class="row detail-session-skill">
+                                <div class="col-12 col-md-2 detail-session-skill-left">
+                                    <div class="detail-session-skill ml-2">
+                                        得られる知見
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-10 detail-session-skill-right">
+                                    <div class="detail-session-skill ml-0 ml-md-4">
+                                                                                    <p>キャラクターアニメーションに関してモーション数を抑えるためのプロシージャル技術に関する知見。</p>
+                                                                                    <p>特にフェイシャルアニメーションについて自動生成でもクオリティラインを下げないための知見。</p>
+                                                                            </div>
+                                </div>
+                            </div>
+                                            </div>
+                </div>
+            </div>
+        </div>
+        <div class="detail-session-content mt-5 mb-3">
+            <strong class="fo-fa-initial large-text">セッションの内容</strong>
+                            <p>本セッションでは、FINAL FANTASY VII REMAKE で使用されたキャラクターアニメーション技術について説明します。</p>
+                            <p>主にアニメーションレイヤーの構成や、アセット数を抑えるためのプロシージャルアニメーションについて取り上げます。</p>
+                            <p>大量のフィールドイベント/バトルアクションを処理する中で、どのようにアセットを構成し、</p>
+                            <p>クオリティラインと自動生成のバランスを取ったのかを具体的に解説致します。</p>
+                            <p>特にフェイシャルアニメーションについては本作で最も多くのプロシージャル技術に取り組んだ部分なので、重点的に解説致します。</p>
+                    </div>
+        
+        <div class="detail-session-author">
+            
+                            <div class="row">
+                    <div class="col-md-12 col-sm-12 col-xs-12 mw-100">
+                        <button class="btn pl-5 pr-3 btn-primary float-right btn-detail mw-100" data-key=0
+                                id='detail-session-profile-multi'>
+                            <div class="btn-text-detail float-right">
+                                <div class="small-text"
+                                     id="text-show-more">講演者情報のすべてを見る </div>
+                                <div class="ml-5 text-plus-large plus-pos"> +</div>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            
+            <div class="row">
+                                                                    <div class="col-md-6 col-sm-6 col-xs-12 mt-3">
+                                                                        <div class="col-12 h-100 border-div">
+                                        <div class="detail-session-profile px-0">
+                                            <div class="detail-session-profile-header">
+                                                <img src="https://s3-ap-northeast-1.amazonaws.com/cedec2020web/speaker/13.jpg">
+                                                <div class="ml-2 ml-lg-0">
+                                                    <p class="fo-fa-initial medium-text">
+                                                        <strong>原 龍</strong></p>
+                                                    <p class="small-text">株式会社スクウェア・エニックス</p>
+                                                    <p class="small-text">第一開発事業本部　ディビジョン１</p>
+                                                    <p class="small-text">リードアニメーションプログラマー</p>
+                                                </div>
+                                            </div>
+                                            <div class="detail-session-profile-see-more-block">
+                                                <span class="detail-session-profile-see-more see-first view-more">もっと見る ></span>
+                                            </div>
+                                            <div class="detail-session-profile-content"
+                                                 id="multiCollapseProfile-0">
+                                                                                                    <p>
+                                                        <講演者プロフィール>
+                                                    </p>
+                                                    <div>
+                                                        2009年に新卒でゲーム開発会社に入社後、ゲームプレイプログラム、社内ライブラリ開発、データベース最適化、UE4の技術サポート等を幅広く担当。<br />
+2017年の FINAL FANTASY VII REMAKE 開発スタッフ募集に合わせて株式会社スクウェア・エニックスに入社。<br />
+今作ではキャラクターアニメーション制御を中心に、各種ツール開発、アーティスト作業環境整備、テクノロジー推進部が提供する技術の導入等を担当。
+                                                    </div>
+                                                                                                                                                    <p style="margin-top:25px;margin-bottom:15px">
+                                                        <受講者へのメッセージ>
+                                                    </p>
+                                                    <div>
+                                                        ゲームグラフィックスは目まぐるしい速度で進化し続けていますが、リアルになればなるほど脳内補完で補える領域が狭まり、ちょっとした違和感が没入感の低下へと繋がります。<br />
+違和感を無くすためにはキャラクターが様々な状況に対して適切な動きをすることが必要ですが、全ての状況を想定してモーションをつけることは現実的ではなく、ランタイムで補正処理を行うためのコントロールリグやアニメーションの自動生成が重要になってきています。<br />
+試行錯誤の連続でしたが、今作で取り組んだ内容の着地点について共有できればと思います。
+                                                    </div>
+                                                
+                                                <div class="detail-session-profile-see-more-block">
+                                                    <span class="detail-session-profile-see-more see-last view-more">閉じる</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                                                                    <div class="col-md-6 col-sm-6 col-xs-12 mt-3">
+                                                                        <div class="col-12 h-100 border-div">
+                                        <div class="detail-session-profile px-0">
+                                            <div class="detail-session-profile-header">
+                                                <img src="https://s3-ap-northeast-1.amazonaws.com/cedec2020web/speaker/14.jpg">
+                                                <div class="ml-2 ml-lg-0">
+                                                    <p class="fo-fa-initial medium-text">
+                                                        <strong>岩澤 晃</strong></p>
+                                                    <p class="small-text">株式会社スクウェア・エニックス</p>
+                                                    <p class="small-text">第一開発事業本部　ディビジョン１</p>
+                                                    <p class="small-text">フェイシャルディレクター</p>
+                                                </div>
+                                            </div>
+                                            <div class="detail-session-profile-see-more-block">
+                                                <span class="detail-session-profile-see-more see-first view-more">もっと見る ></span>
+                                            </div>
+                                            <div class="detail-session-profile-content"
+                                                 id="multiCollapseProfile-1">
+                                                                                                    <p>
+                                                        <講演者プロフィール>
+                                                    </p>
+                                                    <div>
+                                                        2000年にスクウェアに入社。キングダムハーツシリーズ、FFⅦ アドベントチルドレン、クライシス コア -FFⅦ-、The 3rd Birthday、FF零式、ライトニング リターンズ FFXⅢ 、ドラッグ オン ドラグーン3、FFXVの開発に参加し FINAL FANTASY VII REMAKE のフェイシャルディレクターとしてキャラクターの表情全般を担当。<br />
+FFXVのキャラクターセットアップに関するセミナーにてフェイシャルパートを担当。<br />
+https://spark.adobe.com/page/qT5lDllZ9BwdL/<br />
+
+                                                    </div>
+                                                                                                                                                    <p style="margin-top:25px;margin-bottom:15px">
+                                                        <受講者へのメッセージ>
+                                                    </p>
+                                                    <div>
+                                                        FINAL FANTASY VII REMAKE ではカットシーン以外のイベントシーンでも音声解析による自動リップシンクや感情の解析、自然な視線の動きなどを取り入れることでクオリティの差を少なくしようとしました。本セッションではその成果とこれからの課題等を話せたらと思います。<br />
+
+                                                    </div>
+                                                
+                                                <div class="detail-session-profile-see-more-block">
+                                                    <span class="detail-session-profile-see-more see-last view-more">閉じる</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                                        </div>
+
+                                                                            <div class="row mt-3 mb-3">
+                                <div class="col-md-12 col-sm-12 detail-author">
+                                    <strong class="fo-fa-initial large-text">CEDILセッション関連</strong>
+                                    <a href="https://cedil.cesa.or.jp/cedil_sessions/view/2304.html" target="_blank"
+                                       class="view-more text-link underline-link">
+                                        『FINAL FANTASY VII REMAKE』におけるキャラクターアニメーション技術
+                                    </a>
+                                </div>
+                            </div>
+                                    </div>
+        </div>
+    </div>
+    <script type="text/javascript">
+        jQuery(document).ready(function ($) {
+
+            var multi_text_0 = '講演者情報のすべてを見る';
+            var multi_text_1 = '講演者詳細を閉じる';
+
+            let sessionId = 10;
+            let userId = 0;
+            let flagTimeShift = 0;
+            $(".detail-session-author .see-first").click(function () {
+                $(this).parent().next().slideDown(400);
+                $(this).toggle();
+
+                checkMultiContent('block');
+            });
+
+            $(".detail-session-author .see-last").click(function () {
+                $(this).closest('.detail-session-profile-content').slideUp(400);
+                var first = $(this).parents('.detail-session-profile-content').prev();
+                first.children('.see-first').hide(0).delay(300).show(0);
+
+                checkMultiContent('none');
+            });
+
+            function checkMultiContent(key) {
+                var show = true;
+                var hide = true;
+                $(".detail-session-profile-content").each(function () {
+                    if (key == 'block' && $(this).css('display') != 'block') {
+                        show = false;
+                    }
+                    if (key == 'none' && $(this).css('display') != 'block') {
+                        hide = false;
+                    }
+                });
+
+                if (key == 'block' && show) {
+                    $("#detail-session-profile-multi").text(multi_text_1);
+                }
+                if (key == 'none' && hide) {
+                    $("#text-show-more").text(multi_text_0);
+                }
+            }
+
+            $("#detail-session-profile-multi").click(function () {
+                var el = this;
+                if (el.t = !el.t) {
+                    $("#text-show-more").text(multi_text_1);
+                    $('.detail-session-author .see-first').hide();
+                    $('.detail-session-profile-content').slideDown(400);
+                } else {
+                    $("#text-show-more").text(multi_text_0);
+                    $('.detail-session-author .see-first').hide(0).delay(300).show(0);
+                    $('.detail-session-profile-content').slideUp(400);
+                }
+            });
+
+            if ($('#translated').length) {
+                $('#audioTab li a').click(function () {
+                    $.each($('.tab-content iframe'), function () {
+                        $(this).attr('src', $(this).attr('src'));
+                    });
+                });
+            }
+            if(flagTimeShift ==1) {
+                setTimeout(function () {
+                    if (sessionId != 0 && userId != 0) {
+                        $.ajax({
+                            url: 'https://cedec.cesa.or.jp/2020/session/time-shift-view',
+                            type: 'POST',
+                            dataType: 'text',
+                            data: {
+                                _token: $('meta[name="csrf-token"]').attr('content'),
+                                user_id: userId,
+                                session_id: sessionId,
+                            }
+                        }).done(function (result) {
+
+                        });
+                    }
+                }, 120000);
+            };
+        });
+    </script>
+        </main>
+
+        <footer>
+    <div class="container-fluid block-footer">
+        <div class="container">
+                                        <div class="footer-top mt-4">
+                    <ul class="navbar-nav text-decoration-none">
+                        <li><a class="nav-link mr-2" href="../../sponsor-list.html">スポンサーリスト</a></li>
+                        <li><a class="nav-link mr-2 ml-2" href="../../sponsor.html">出展、広告のご案内</a></li>
+                        <li><a class="nav-link mr-2 ml-2" href="../../outline/privacy.html">個人情報保護</a></li>
+                        <li><a class="nav-link mr-2 ml-2" href="../../faq.html">FAQ</a></li>
+                        <li><a class="nav-link mr-2 ml-2" href="../../outline/press.html">報道関係者様へ</a></li>
+                        <li><a class="nav-link mr-2 ml-2" href="../../link.html">関連リンク</a></li>
+                        <li><a class="nav-link mr-2 ml-2" href="../../koubo/sitemap.html">サイトマップ</a></li>
+                    </ul>
+                </div>
+                        
+            <div class="footer-bottom mt-3" >
+                <img class="logo_footer mt-3" alt="CEDEC2020" src="../../images/logo_footer.png" />
+                <p class="copyright text-white mt-3">Copyright &copy;  2020 CESA All rights reserved</p>
+                <p class="copyright mt-3"><a class="text-white" href="https://grevo.net/" >Created by GREVO Co., Ltd.</a></p>
+            </div>
+        </div>
+    </div>
+</footer>    </div>
+</body>
+
+<!-- Mirrored from cedec.cesa.or.jp/2020/session/detail/s5e58c8811bc98 by HTTrack Website Copier/3.x [XR&CO'2014], Mon, 11 Jan 2021 04:29:31 GMT -->
+</html>

@@ -1,0 +1,36 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+INFILL {"alley":11,"back":49,"bikes":50,"cars":22,"corner":3,"mural":11,"parking":7,"shops":43} rejected: {"bounds":738,"placed":227,"rules":1466,"slope":206,"solid":2907}
+DENSITY pole 55
+DENSITY meter 74
+DENSITY bollard 228
+DENSITY stop 17
+DENSITY wire 48
+CAMERA_COLLIDERS 3
+TRAFFIC density=off cars=0 (headless: off unless --traffic) net={ "nodes": 21, "lanes": 53, "moves": 98, "kinds": { "none": 5, "stop": 12, "signal": 2, "dead": 2 }, "lane_m": 4246 }
+LOOP_OK   -- --loop starts the loop in 3A (step 'leave')
+LOOP_OK   Jules starts tired + fatigued (Energy 29)
+LOOP_OK   the sim clock runs in free play
+LOOP_FAIL left 3A -> 'coffee run' (step 'leave')
+LOOP_OK   the street route to the cafe stays on sidewalks / crosswalks (2 waypoints, 0 in the road)
+LOOP_OK   free play: the cafe opening is a door (panel up)
+LOOP_NOTE focus was 'beat:bed' (hint '[E] sleep'), wanted 'beat:interior:enter:cafe_row_coffee'
+LOOP_FAIL [E] go into Cafe Row Coffee
+LOOP_FAIL the interior is its own loaded scene (none)
+LOOP_FAIL Jules is inside (far from town)
+LOOP_FAIL save state knows he's inside (flags.interior)
+LOOP_FAIL inside -> 'order a coffee'
+SCRIPT ERROR: Invalid access to property or key 'counter_front' on a base object of type 'Nil'.
+          at: _play (res://tools/loop_check.gd:196)
+          GDScript backtrace (most recent call first):
+              [0] _play (res://tools/loop_check.gd:196)
+              [1] _frames (res://tools/loop_check.gd:37)
+LOOP_CHECK FAIL 5/11: left 3A -> 'coffee run' (step 'leave'); [E] go into Cafe Row Coffee; the interior is its own loaded scene (none); Jules is inside (far from town); save state knows he's inside (flags.interior); inside -> 'order a coffee'
+WARNING: 1175 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 11 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools12BucketMediumE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: 1149 RID allocations of type 'N13RendererDummy15MaterialStorage13DummyMaterialE' were leaked at exit.
+ERROR: 5 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

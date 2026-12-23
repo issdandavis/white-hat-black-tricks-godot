@@ -1,0 +1,30 @@
+P0 pass
+P1 fail
+P2 pass
+P3 pass
+P4 pending
+P5 blocked
+  ORACLE     win 100.0%
+  PRO        win 100.0%
+  HUMAN-ISH  win  84.0%
+  NAIVE      win   0.4%
+  RANDOM     win   0.0%
+  SPAMMER    win   0.0%
+  rubric 5/5
+report: examples/vertical-slice/arcade-lab-godot/report.md  (exit 1)
+EXIT 1
+P0 pass
+P1 pass
+P2 pass
+P3 pass
+P4 pending
+P5 candidate (blocked on P4 human check)
+  ORACLE     win 100.0%
+  PRO        win 100.0%
+  HUMAN-ISH  win  67.4%
+  NAIVE      win   0.4%
+  RANDOM     win   0.0%
+  SPAMMER    win   0.0%
+  rubric 5/5
+report: examples/vertical-slice/arcade-lab-godot-window-0.19/report.md  (exit 0)
+EXIT 0

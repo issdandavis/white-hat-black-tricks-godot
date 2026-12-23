@@ -1,0 +1,369 @@
+WorkerThreadPool: 8 threads, 2 max low-priority.
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+TextServer: Added interface "Dummy"
+TextServer: Added interface "ICU / HarfBuzz / Graphite (Built-in)"
+SDL: Init OK!
+Using "default" pen tablet driver...
+
+TextServer: Primary interface set to: "ICU / HarfBuzz / Graphite (Built-in)".
+CORE API HASH: 2004498165
+EDITOR API HASH: 1696660745
+SceneTreeFTI: traversal method DEFAULT
+Loaded system CA certificates
+Loading resource: res://ingame_ide_tests/tests.tscn remapped: res://ingame_ide_tests/tests.tscn
+Loading resource: res://ingame_ide_tests/test_runner.gd remapped: res://ingame_ide_tests/test_runner.gd
+Completed load for: 'res://ingame_ide_tests/test_runner.gd' remapped 'res://ingame_ide_tests/test_runner.gd' at thread -1
+Completed load for: 'res://ingame_ide_tests/tests.tscn' remapped 'res://ingame_ide_tests/tests.tscn' at thread -1
+Loading resource: res://addons/ingame_ide/fonts/IBMPlexMono-Regular.ttf remapped: res://addons/ingame_ide/fonts/IBMPlexMono-Regular.ttf
+Loading resource: res://.godot/imported/IBMPlexMono-Regular.ttf-bf701c9e0f56606d032f2de5182247ae.fontdata remapped: res://.godot/imported/IBMPlexMono-Regular.ttf-bf701c9e0f56606d032f2de5182247ae.fontdata
+Completed load for: 'res://addons/ingame_ide/fonts/IBMPlexMono-Regular.ttf' remapped 'res://addons/ingame_ide/fonts/IBMPlexMono-Regular.ttf' at thread -1
+INGAME_IDE_API_READY port=33651 bind=127.0.0.1 session=/home/box/.local/share/godot/app_userdata/ingame-ide-check/ingame_ide_test/api_session.json
+Socket error: 111.
+Connection to remote host failed.
+INGAME_IDE_API_READY port=40853 bind=127.0.0.1 session=/home/box/.local/share/godot/app_userdata/ingame-ide-check/ingame_ide_test/api_session2.json
+IDE_RESULT {"checks":365,"fail_count":0,"failures":[],"groups":{"api_auth":29,"api_roundtrip":24,"buffer_undo":26,"campus_adapter":10,"core_commands":33,"desk_kbm":18,"embodied_agents":27,"lab_mode":40,"sandbox_escape":19,"sandbox_lang":18,"sandbox_limits":14,"screen_math":36,"vfs":32,"vr_kneeboard":16,"vr_pointer":23}}
+WARNING: 43 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 9 resources still in use at exit.
+   at: clear (core/io/resource.cpp:817)
+XR: Clearing primary interface
+XR: Removed interface "Native mobile"
+XR: Removed interface "OpenXR"
+Leaked instance: GDScriptNativeClass:9223372052742800278 - Reference count: 9
+Leaked instance: GDScript:9223372065124386275 - Reference count: 4
+Leaked instance: GDScript:9223372065359267301 - Reference count: 12
+Leaked instance: GDScript:9223372065543816678 - Reference count: 2
+Leaked instance: GDScript:9223372065996801511 - Reference count: 1
+Leaked instance: GDScript:9223372068530161138 - Reference count: 4
+Leaked instance: GDScript:9223372068647601651 - Reference count: 2
+Leaked instance: GDScript:9223372069268358649 - Reference count: 4
+Leaked instance: GDScript:9223372069385799162 - Reference count: 4
+Leaked instance: GDScript:9223372070409209339 - Reference count: 4
+Leaked instance: RefCounted:9223372300408063502 - Reference count: 1
+Leaked instance: RefCounted:9223372300391286287 - Reference count: 1
+Leaked instance: RefCounted:9223372302236780056 - Reference count: 1
+Leaked instance: RefCounted:9223372302253557273 - Reference count: 1
+Leaked instance: RefCounted:9223372300357731903 - Reference count: 1
+Leaked instance: RefCounted:9223372307118949975 - Reference count: 1
+Leaked instance: RefCounted:9223372300441618041 - Reference count: 2
+Leaked instance: RefCounted:9223372366157973150 - Reference count: 1
+Leaked instance: RefCounted:9223372366225082015 - Reference count: 1
+Leaked instance: RefCounted:9223372348256683681 - Reference count: 1
+Leaked instance: RefCounted:9223372366191527587 - Reference count: 1
+Leaked instance: RefCounted:9223372323275409083 - Reference count: 1
+Leaked instance: RefCounted:9223372366241859266 - Reference count: 1
+Leaked instance: RefCounted:9223372366208304835 - Reference count: 1
+Leaked instance: RefCounted:9223372338358126452 - Reference count: 1
+Leaked instance: RefCounted:9223372338324572021 - Reference count: 2
+Leaked instance: RefCounted:9223372331513022335 - Reference count: 1
+Leaked instance: RefCounted:9223372377549703051 - Reference count: 1
+Leaked instance: RefCounted:9223372363070965646 - Reference count: 1
+Leaked instance: RefCounted:9223372300374509813 - Reference count: 2
+Leaked instance: RefCounted:9223372377566480984 - Reference count: 2
+Leaked instance: RefCounted:9223372377583258201 - Reference count: 1
+Leaked instance: RefCounted:9223372377600035418 - Reference count: 1
+Leaked instance: RefCounted:9223372377633589852 - Reference count: 2
+Leaked instance: RefCounted:9223372379428751975 - Reference count: 1
+Leaked instance: RefCounted:9223372379445529192 - Reference count: 1
+Leaked instance: RefCounted:9223372384294144878 - Reference count: 1
+Leaked instance: RefCounted:9223372384361253743 - Reference count: 1
+Leaked instance: RefCounted:9223372384327699312 - Reference count: 1
+Leaked instance: RefCounted:9223372384344476529 - Reference count: 1
+Leaked instance: RefCounted:9223372384378030962 - Reference count: 1
+Leaked instance: RefCounted:9223372389746740269 - Reference count: 1
+Leaked instance: RefCounted:9223372389696408713 - Reference count: 1
+Hint: Leaked instances typically happen when nodes are removed from the scene tree (with `remove_child()`) but not freed (with `free()` or `queue_free()`).
+Resource still in use: res://addons/ingame_ide/ide_buffer.gd (GDScript)
+Resource still in use: res://addons/ingame_ide/ide_vfs.gd (GDScript)
+Resource still in use: res://addons/ingame_ide/ide_language_adapter.gd (GDScript)
+Resource still in use: res://addons/ingame_ide/ide_lab_catalog.gd (GDScript)
+Resource still in use: res://addons/ingame_ide/harbor_script.gd (GDScript)
+Resource still in use: res://addons/ingame_ide/campus_adapter.gd (GDScript)
+Resource still in use: res://addons/ingame_ide/ide_labs.gd (GDScript)
+Resource still in use: res://addons/ingame_ide/harbor_adapter.gd (GDScript)
+Resource still in use: res://addons/ingame_ide/ide_core.gd (GDScript)
+Orphan StringName: persist (static: 0, total: 7)
+Orphan StringName: _lex (static: 0, total: 1)
+Orphan StringName: select_all (static: 0, total: 1)
+Orphan StringName: IdeHarborAdapter (static: 0, total: 3)
+Orphan StringName: insert (static: 0, total: 1)
+Orphan StringName: anchor (static: 0, total: 15)
+Orphan StringName: backspace (static: 0, total: 1)
+Orphan StringName: _mul (static: 0, total: 1)
+Orphan StringName: run_to_end (static: 0, total: 1)
+Orphan StringName: _not (static: 0, total: 1)
+Orphan StringName: break_coalescing (static: 0, total: 1)
+Orphan StringName: IdeVfs (static: 0, total: 3)
+Orphan StringName: is_agent_active (static: 0, total: 1)
+Orphan StringName: _num (static: 0, total: 1)
+Orphan StringName: MAX_OUTPUT (static: 0, total: 1)
+Orphan StringName: _call (static: 0, total: 1)
+Orphan StringName: _py_results (static: 0, total: 6)
+Orphan StringName: _accept (static: 0, total: 1)
+Orphan StringName: get_cursor_lc (static: 0, total: 1)
+Orphan StringName: normalize (static: 0, total: 1)
+Orphan StringName: submit (static: 0, total: 1)
+Orphan StringName: _check_harbor (static: 0, total: 1)
+Orphan StringName: BAKED_LAST_BUS_HINTS (static: 0, total: 1)
+Orphan StringName: exists (static: 0, total: 1)
+Orphan StringName: _py_wait (static: 0, total: 7)
+Orphan StringName: list (static: 0, total: 1)
+Orphan StringName: _py_bridge (static: 0, total: 7)
+Orphan StringName: undo (static: 0, total: 1)
+Orphan StringName: step (static: 0, total: 4)
+Orphan StringName: dirty (static: 0, total: 15)
+Orphan StringName: stop (static: 0, total: 4)
+Orphan StringName: _run (static: 0, total: 1)
+Orphan StringName: event (static: 0, total: 6)
+Orphan StringName: _record (static: 0, total: 1)
+Orphan StringName: max_list (static: 0, total: 7)
+Orphan StringName: _seq (static: 0, total: 7)
+Orphan StringName: _cerr (static: 0, total: 7)
+Orphan StringName: IdeCore (static: 0, total: 3)
+Orphan StringName: SNIPPETS (static: 0, total: 1)
+Orphan StringName: _print (static: 0, total: 3)
+Orphan StringName: _grade (static: 0, total: 1)
+Orphan StringName: _undo (static: 0, total: 14)
+Orphan StringName: _tag (static: 0, total: 4)
+Orphan StringName: error (static: 0, total: 7)
+Orphan StringName: _segment_ok (static: 0, total: 1)
+Orphan StringName: adapters (static: 0, total: 6)
+Orphan StringName: delete_forward (static: 0, total: 1)
+Orphan StringName: path (static: 0, total: 15)
+Orphan StringName: has_selection (static: 0, total: 1)
+Orphan StringName: max_stack (static: 0, total: 7)
+Orphan StringName: _next (static: 0, total: 1)
+Orphan StringName: host_functions (static: 0, total: 6)
+Orphan StringName: load_all (static: 0, total: 1)
+Orphan StringName: run_cpu_usec (static: 0, total: 7)
+Orphan StringName: _index (static: 0, total: 1)
+Orphan StringName: save_path (static: 0, total: 5)
+Orphan StringName: agent_activity (static: 0, total: 6)
+Orphan StringName: gd_string_array (static: 0, total: 1)
+Orphan StringName: read_text (static: 0, total: 1)
+Orphan StringName: _py_jobs (static: 0, total: 6)
+Orphan StringName: word_before_cursor (static: 0, total: 1)
+Orphan StringName: files (static: 0, total: 4)
+Orphan StringName: MAX_FILE_BYTES (static: 0, total: 1)
+Orphan StringName: args (static: 0, total: 6)
+Orphan StringName: _solution (static: 0, total: 1)
+Orphan StringName: KEYWORDS (static: 0, total: 1)
+Orphan StringName: to_text (static: 0, total: 1)
+Orphan StringName: _loops (static: 0, total: 6)
+Orphan StringName: list_labs (static: 0, total: 1)
+Orphan StringName: run_wall_ms (static: 0, total: 7)
+Orphan StringName: output_seq (static: 0, total: 7)
+Orphan StringName: can_undo (static: 0, total: 1)
+Orphan StringName: _py_next (static: 0, total: 1)
+Orphan StringName: max_steps (static: 0, total: 7)
+Orphan StringName: _error (static: 0, total: 4)
+Orphan StringName: _peek (static: 0, total: 1)
+Orphan StringName: _type_name (static: 0, total: 1)
+Orphan StringName: IdeBuffer (static: 0, total: 3)
+Orphan StringName: BAKED_LAST_BUS_CSV (static: 0, total: 1)
+Orphan StringName: core (static: 0, total: 6)
+Orphan StringName: line_start (static: 0, total: 1)
+Orphan StringName: language (static: 0, total: 7)
+Orphan StringName: COALESCE_MAX (static: 0, total: 1)
+Orphan StringName: offset_to_lc (static: 0, total: 1)
+Orphan StringName: events_since (static: 0, total: 1)
+Orphan StringName: DEV_ROOT (static: 0, total: 1)
+Orphan StringName: emit_event (static: 0, total: 1)
+Orphan StringName: checking (static: 0, total: 7)
+Orphan StringName: last_error (static: 0, total: 3)
+Orphan StringName: _unary (static: 0, total: 1)
+Orphan StringName: start (static: 0, total: 5)
+Orphan StringName: state (static: 0, total: 7)
+Orphan StringName: baked_campusos (static: 0, total: 1)
+Orphan StringName: completions (static: 0, total: 1)
+Orphan StringName: MAX_EVENTS (static: 0, total: 1)
+Orphan StringName: read (static: 0, total: 1)
+Orphan StringName: redo (static: 0, total: 1)
+Orphan StringName: active (static: 0, total: 7)
+Orphan StringName: steps_used (static: 0, total: 2)
+Orphan StringName: replace (static: 0, total: 1)
+Orphan StringName: line_count (static: 0, total: 1)
+Orphan StringName: agent_summary (static: 0, total: 1)
+Orphan StringName: _frames (static: 0, total: 6)
+Orphan StringName: active_path (static: 0, total: 7)
+Orphan StringName: _norm (static: 0, total: 1)
+Orphan StringName: COMMANDS (static: 0, total: 1)
+Orphan StringName: hs_literal (static: 0, total: 1)
+Orphan StringName: PyLit (static: 0, total: 1)
+Orphan StringName: PLAYER_SOURCES (static: 0, total: 1)
+Orphan StringName: _common_prefix (static: 0, total: 1)
+Orphan StringName: _eq (static: 0, total: 1)
+Orphan StringName: _ip (static: 0, total: 7)
+Orphan StringName: _is (static: 0, total: 1)
+Orphan StringName: _or (static: 0, total: 1)
+Orphan StringName: _rt (static: 0, total: 1)
+Orphan StringName: _redo (static: 0, total: 14)
+Orphan StringName: _emit (static: 0, total: 1)
+Orphan StringName: steps (static: 0, total: 7)
+Orphan StringName: _fn_depth (static: 0, total: 7)
+Orphan StringName: shared (static: 0, total: 6)
+Orphan StringName: last_bus_truth (static: 0, total: 1)
+Orphan StringName: output (static: 0, total: 6)
+Orphan StringName: BAKED_LAST_BUS_MAIL (static: 0, total: 1)
+Orphan StringName: _builtin (static: 0, total: 1)
+Orphan StringName: PASS_PERCENT (static: 0, total: 1)
+Orphan StringName: compile (static: 0, total: 1)
+Orphan StringName: _stack (static: 0, total: 6)
+Orphan StringName: setup (static: 0, total: 1)
+Orphan StringName: _state (static: 0, total: 4)
+Orphan StringName: is_async (static: 0, total: 2)
+Orphan StringName: _on_finished (static: 0, total: 1)
+Orphan StringName: _record_name (static: 0, total: 7)
+Orphan StringName: ctx (static: 0, total: 6)
+Orphan StringName: MARK (static: 0, total: 1)
+Orphan StringName: text (static: 0, total: 15)
+Orphan StringName: cursor (static: 0, total: 15)
+Orphan StringName: parse_csv (static: 0, total: 1)
+Orphan StringName: adapter_for (static: 0, total: 1)
+Orphan StringName: version (static: 0, total: 15)
+Orphan StringName: _expect_id (static: 0, total: 1)
+Orphan StringName: can_redo (static: 0, total: 1)
+Orphan StringName: seed_starter_files (static: 0, total: 1)
+Orphan StringName: err (static: 0, total: 1)
+Orphan StringName: HsBuiltin (static: 0, total: 1)
+Orphan StringName: _term (static: 0, total: 1)
+Orphan StringName: lc_to_offset (static: 0, total: 1)
+Orphan StringName: _exec_one (static: 0, total: 1)
+Orphan StringName: _primary (static: 0, total: 1)
+Orphan StringName: Op (static: 0, total: 1)
+Orphan StringName: Q3 (static: 0, total: 1)
+Orphan StringName: HsIter (static: 0, total: 1)
+Orphan StringName: _p (static: 0, total: 7)
+Orphan StringName: tick (static: 0, total: 2)
+Orphan StringName: _is_ident_start (static: 0, total: 1)
+Orphan StringName: id (static: 0, total: 3)
+Orphan StringName: run_error (static: 0, total: 7)
+Orphan StringName: ok (static: 0, total: 1)
+Orphan StringName: extensions (static: 0, total: 3)
+Orphan StringName: vm (static: 0, total: 6)
+Orphan StringName: parse_campusos (static: 0, total: 1)
+Orphan StringName: max_string (static: 0, total: 7)
+Orphan StringName: current_indent (static: 0, total: 1)
+Orphan StringName: HsFn (static: 0, total: 1)
+Orphan StringName: run_path (static: 0, total: 7)
+Orphan StringName: _vfs_writes (static: 0, total: 7)
+Orphan StringName: _push (static: 0, total: 1)
+Orphan StringName: _py_text (static: 0, total: 7)
+Orphan StringName: delete (static: 0, total: 1)
+Orphan StringName: BUILTINS (static: 0, total: 1)
+Orphan StringName: _finish (static: 0, total: 2)
+Orphan StringName: last_seq (static: 0, total: 1)
+Orphan StringName: _expr (static: 0, total: 1)
+Orphan StringName: _if_stmt (static: 0, total: 1)
+Orphan StringName: HARBOR_STARTERS (static: 0, total: 1)
+Orphan StringName: status (static: 0, total: 1)
+Orphan StringName: _init (static: 0, total: 3)
+Orphan StringName: _statement (static: 0, total: 1)
+Orphan StringName: MAX_FILES (static: 0, total: 1)
+Orphan StringName: read_only (static: 0, total: 4)
+Orphan StringName: execute (static: 0, total: 1)
+Orphan StringName: _py_tag (static: 0, total: 7)
+Orphan StringName: _buffer_info (static: 0, total: 1)
+Orphan StringName: _int_eq (static: 0, total: 1)
+Orphan StringName: _block (static: 0, total: 1)
+Orphan StringName: max_vfs_writes (static: 0, total: 7)
+Orphan StringName: command (static: 0, total: 1)
+Orphan StringName: ops (static: 0, total: 6)
+Orphan StringName: _toks (static: 0, total: 6)
+Orphan StringName: _fn_decl (static: 0, total: 1)
+Orphan StringName: selected_text (static: 0, total: 1)
+Orphan StringName: strip_bbcode (static: 0, total: 1)
+Orphan StringName: _truthy (static: 0, total: 1)
+Orphan StringName: IdeLanguageAdapter (static: 0, total: 3)
+Orphan StringName: run_state (static: 0, total: 7)
+Orphan StringName: BAKED_LAST_BUS_STARTER (static: 0, total: 1)
+Orphan StringName: panel_open (static: 0, total: 7)
+Orphan StringName: load_from_disk (static: 0, total: 1)
+Orphan StringName: catalog (static: 0, total: 6)
+Orphan StringName: _changed (static: 0, total: 1)
+Orphan StringName: clipboard (static: 0, total: 7)
+Orphan StringName: _persist (static: 0, total: 1)
+Orphan StringName: _on_py (static: 0, total: 1)
+Orphan StringName: run_steps (static: 0, total: 7)
+Orphan StringName: _fail (static: 0, total: 1)
+Orphan StringName: IdeCampusAdapter (static: 0, total: 3)
+Orphan StringName: HARBOR_LAST_BUS_STARTER (static: 0, total: 1)
+Orphan StringName: _close (static: 0, total: 1)
+Orphan StringName: terminal (static: 0, total: 1)
+Orphan StringName: _plain (static: 0, total: 1)
+Orphan StringName: _is_word (static: 0, total: 1)
+Orphan StringName: write (static: 0, total: 1)
+Orphan StringName: vfs (static: 0, total: 6)
+Orphan StringName: _pop_last (static: 0, total: 1)
+Orphan StringName: move (static: 0, total: 1)
+Orphan StringName: set_text (static: 0, total: 1)
+Orphan StringName: MAX_UNDO (static: 0, total: 1)
+Orphan StringName: save_to_disk (static: 0, total: 1)
+Orphan StringName: max_depth (static: 0, total: 7)
+Orphan StringName: active_buffer (static: 0, total: 1)
+Orphan StringName: term_lines (static: 0, total: 6)
+Orphan StringName: _events (static: 0, total: 6)
+Orphan StringName: selection_range (static: 0, total: 1)
+Orphan StringName: find_source (static: 0, total: 1)
+Orphan StringName: baked_last_bus (static: 0, total: 1)
+Orphan StringName: bridge (static: 0, total: 4)
+Orphan StringName: RefCounted (static: 1, total: 2)
+Orphan StringName: _cursor_info (static: 0, total: 1)
+Orphan StringName: limits (static: 0, total: 6)
+Orphan StringName: AGENT_INDICATOR_S (static: 0, total: 1)
+Orphan StringName: lines (static: 0, total: 6)
+Orphan StringName: MAX_PATH (static: 0, total: 1)
+Orphan StringName: harbor_stub (static: 0, total: 1)
+Orphan StringName: _print_line (static: 0, total: 1)
+Orphan StringName: _recorded (static: 0, total: 6)
+Orphan StringName: IdeLabs (static: 0, total: 3)
+Orphan StringName: _add (static: 0, total: 2)
+Orphan StringName: _expect (static: 0, total: 1)
+Orphan StringName: _submit_source (static: 0, total: 7)
+Orphan StringName: _and (static: 0, total: 1)
+Orphan StringName: last_result (static: 0, total: 6)
+Orphan StringName: lab_dir (static: 0, total: 1)
+Orphan StringName: triple (static: 0, total: 1)
+Orphan StringName: _check_python (static: 0, total: 1)
+Orphan StringName: set_cursor_offset (static: 0, total: 1)
+Orphan StringName: terminal_open (static: 0, total: 7)
+Orphan StringName: _buf (static: 0, total: 1)
+Orphan StringName: MAX_SEGMENT (static: 0, total: 1)
+Orphan StringName: _postfix (static: 0, total: 1)
+Orphan StringName: lab_path (static: 0, total: 1)
+Orphan StringName: order (static: 0, total: 4)
+Orphan StringName: _cmp (static: 0, total: 1)
+Orphan StringName: IdeLabCatalog (static: 0, total: 3)
+Orphan StringName: DIR (static: 0, total: 1)
+Orphan StringName: _for_stmt (static: 0, total: 1)
+Orphan StringName: PING_HOSTS (static: 0, total: 1)
+Orphan StringName: buffers (static: 0, total: 6)
+Orphan StringName: set_language (static: 0, total: 1)
+Orphan StringName: LAB_COMMANDS (static: 0, total: 1)
+Orphan StringName: get_state (static: 0, total: 1)
+Orphan StringName: _set_keep_goal (static: 0, total: 1)
+Orphan StringName: hint (static: 0, total: 1)
+Orphan StringName: _err (static: 0, total: 1)
+Orphan StringName: _counter (static: 0, total: 9)
+Orphan StringName: _globals (static: 0, total: 6)
+Orphan StringName: HarborScript (static: 0, total: 3)
+Orphan StringName: _bridge (static: 0, total: 1)
+Orphan StringName: literal_after (static: 0, total: 1)
+Orphan StringName: sources (static: 0, total: 4)
+Orphan StringName: _binop (static: 0, total: 1)
+Orphan StringName: labs (static: 0, total: 11)
+Orphan StringName: run_adapter (static: 0, total: 7)
+Orphan StringName: parse_last_bus (static: 0, total: 1)
+Orphan StringName: _lang_of (static: 0, total: 1)
+Orphan StringName: _cap_str (static: 0, total: 1)
+Orphan StringName: line_end (static: 0, total: 1)
+Orphan StringName: max_output_lines (static: 0, total: 7)
+Orphan StringName: register_adapter (static: 0, total: 1)
+Orphan StringName: _save_open_lab_files (static: 0, total: 1)
+Orphan StringName: changed (static: 0, total: 2)
+Orphan StringName: _patch (static: 0, total: 1)
+Orphan StringName: output_lines (static: 0, total: 7)
+Orphan StringName: BAKED_CAMPUSOS (static: 0, total: 1)
+Orphan StringName: _lex_fail (static: 0, total: 1)
+Orphan StringName: _goal_col (static: 0, total: 15)
+StringName: 284 unclaimed string names at exit.

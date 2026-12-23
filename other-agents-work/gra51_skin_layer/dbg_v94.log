@@ -1,0 +1,51 @@
+state deepest 9.258 pen 2642.0 maxmove 16.38 newly_deep 0
+thickness change on shell pairs, moved: max 0.00 mm; thickness now pct [2.54 3.29 3.98 4.   5.32]
+edge stretch pct [0.904 1.    1.    1.    1.276]
+
+== cluster 0 tri 2234 pos [-0.16   0.018  0.974] depth 9.26 exit [-0.33 -0.92  0.21]
+  [v16] verdicts {'deeper': 45}
+     best acceptable global depth: None
+     best local-spot depth (loc, global, verdict, R, step, dir): (np.float64(9.29), np.float64(9.29), 'deeper', 0.015, 1.0, [-0.29, -0.92, -0.25])
+     "deeper" rejections: distance of the new deepest sample from this cluster centre: median 3.6 mm, share within 12 mm 100%
+  [wide] verdicts {'ok': 73, 'deeper': 237}
+     best acceptable global depth: (np.float64(9.187), 2638.3, 0.015, 1.0, [-0.82, -0.28, -0.5])
+     best local-spot depth (loc, global, verdict, R, step, dir): (np.float64(9.18), np.float64(9.19), 'ok', 0.015, 1.0, [-0.82, -0.28, -0.5])
+     "deeper" rejections: distance of the new deepest sample from this cluster centre: median 3.9 mm, share within 12 mm 100%
+
+== cluster 1 tri 2226 pos [-0.142  0.064  1.009] depth 9.19 exit [ 0.53 -0.55  0.64]
+  [v16] verdicts {'ok': 26, 'deeper': 19}
+     best acceptable global depth: (np.float64(9.258), 2642.4, 0.015, 1.0, [0.53, -0.55, 0.64])
+     best local-spot depth (loc, global, verdict, R, step, dir): (np.float64(9.0), np.float64(9.26), 'ok', 0.025, 1.0, [0.85, -0.34, 0.4])
+     "deeper" rejections: distance of the new deepest sample from this cluster centre: median 3.4 mm, share within 12 mm 100%
+  [wide] verdicts {'ok': 180, 'deeper': 130}
+     best acceptable global depth: (np.float64(9.251), 2613.8, 0.05, 2.0, [0.18, -0.74, -0.65])
+     best local-spot depth (loc, global, verdict, R, step, dir): (np.float64(8.91), np.float64(9.26), 'ok', 0.05, 1.0, [0.83, -0.37, -0.42])
+     "deeper" rejections: distance of the new deepest sample from this cluster centre: median 3.4 mm, share within 12 mm 97%
+
+== cluster 2 tri 5016 pos [ 0.05  -0.159  1.021] depth 9.03 exit [ 0.63  0.2  -0.75]
+  [v16] verdicts {'ok': 45}
+     best acceptable global depth: (np.float64(9.258), 2641.9, 0.015, 1.0, [0.63, 0.2, -0.75])
+     best local-spot depth (loc, global, verdict, R, step, dir): (np.float64(8.34), np.float64(9.26), 'ok', 0.035, 1.5, [0.21, 0.25, -0.94])
+  [wide] verdicts {'ok': 248, 'deeper': 52, 'new_deep': 10}
+     best acceptable global depth: (np.float64(9.258), 2642.0, 0.008, 1.0, [0.1, -0.26, 0.96])
+     best local-spot depth (loc, global, verdict, R, step, dir): (np.float64(8.38), np.float64(9.26), 'ok', 0.035, 2.0, [-0.02, 0.27, -0.96])
+     "deeper" rejections: distance of the new deepest sample from this cluster centre: median 0.0 mm, share within 12 mm 100%
+
+== cluster 3 tri 2264 pos [-0.174  0.004  0.931] depth 8.87 exit [ 0.33 -0.92  0.22]
+  [v16] verdicts {'ok': 23, 'new_deep': 22}
+     best acceptable global depth: (np.float64(9.258), 2651.3, 0.015, 1.0, [0.33, -0.92, 0.22])
+     best local-spot depth (loc, global, verdict, R, step, dir): (np.float64(8.04), np.float64(9.26), 'new_deep', 0.035, 2.0, [0.72, -0.68, 0.16])
+  [wide] verdicts {'ok': 215, 'new_deep': 35, 'deeper': 60}
+     best acceptable global depth: (np.float64(9.232), 2638.9, 0.05, 1.0, [0.18, -0.74, -0.65])
+     best local-spot depth (loc, global, verdict, R, step, dir): (np.float64(8.01), np.float64(9.23), 'new_deep', 0.05, 2.0, [0.18, -0.74, -0.65])
+     "deeper" rejections: distance of the new deepest sample from this cluster centre: median 44.1 mm, share within 12 mm 25%
+
+== cluster 4 tri 2239 pos [-0.157  0.025  0.983] depth 5.57 exit [ 0.93 -0.01  0.38]
+  [v16] verdicts {'deeper': 45}
+     best acceptable global depth: None
+     best local-spot depth (loc, global, verdict, R, step, dir): (np.float64(8.23), np.float64(9.87), 'deeper', 0.035, 2.0, [0.83, 0.44, 0.34])
+     "deeper" rejections: distance of the new deepest sample from this cluster centre: median 15.1 mm, share within 12 mm 0%
+  [wide] verdicts {'ok': 42, 'deeper': 268}
+     best acceptable global depth: (np.float64(9.196), 2657.9, 0.015, 1.0, [-0.29, -0.36, -0.88])
+     best local-spot depth (loc, global, verdict, R, step, dir): (np.float64(7.93), np.float64(10.3), 'deeper', 0.05, 2.0, [0.86, 0.47, -0.19])
+     "deeper" rejections: distance of the new deepest sample from this cluster centre: median 12.3 mm, share within 12 mm 14%

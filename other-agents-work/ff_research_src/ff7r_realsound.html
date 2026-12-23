@@ -1,0 +1,2665 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>『FF7リメイク』各キャラの眼や口の動きを自動生成した技術とは？｜Real Sound｜リアルサウンド テック</title>
+<meta name='robots' content='max-image-preview:large' />
+	<style>img:is([sizes="auto" i], [sizes^="auto," i]) { contain-intrinsic-size: 3000px 1500px }</style>
+	<link rel="preload" as="image" href="https://realsound.jp/wp-content/uploads/2020/09/cedec2020_ff1.jpg" fetchpriority="high">
+<meta name="description" content="今年はコロナ禍の影響からオンライン開催となったCEDEC2020。本稿では各セッションから「『FINAL FANTASY VII REMAKE』におけるキャラクターアニメーション技術」の模様を記す。 　登壇者はスクウェア・エニックス第1開発事業本部ディビジョン1の原龍（リードアニメ…(1/2)">
+<meta name="keywords" content="FINAL FANTASY VII REMAKE,真狩祐志,FF7リメイク">
+<link rel="canonical" href="https://realsound.jp/tech/2020/09/post-615829.html">
+<link rel="amphtml" href="https://realsound.jp/tech/2020/09/post-615829.html/amp">
+<meta property="fb:app_id" content="507615522626918">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="article">
+<meta property="og:title" content="『FF7リメイク』各キャラの眼や口の動きを自動生成した技術とは？">
+<meta property="og:description" content="今年はコロナ禍の影響からオンライン開催となったCEDEC2020。本稿では各セッションから「『FINAL FANTASY VII REMAKE』におけるキャラクターアニメーション技術」の模様を記す。 　登壇者はスクウェア・エニックス第1開発事業本部ディビジョン1の原龍（リードアニメ…">
+<meta property="og:url" content="https://realsound.jp/tech/2020/09/post-615829.html">
+<meta property="og:site_name" content="Real Sound｜リアルサウンド テック">
+<meta property="og:image" content="https://realsound.jp/wp-content/uploads/2020/09/cedec2020_ff1.jpg">
+<meta property="og:image:secure_url" content="https://realsound.jp/wp-content/uploads/2020/09/cedec2020_ff1.jpg">
+<meta property="article:content_tier" content="free">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@realsound_tech">
+<meta name="twitter:url" content="https://realsound.jp/tech/2020/09/post-615829.html">
+<meta name="twitter:title" content="『FF7リメイク』各キャラの眼や口の動きを自動生成した技術とは？">
+<meta name="twitter:description" content="今年はコロナ禍の影響からオンライン開催となったCEDEC2020。本稿では各セッションから「『FINAL FANTASY VII REMAKE』におけるキャラクターアニメーション技術」の模様を記す。 　登壇者はスクウェア・エニックス第1開発事業本部ディビジョン1の原龍（リードアニメ…">
+<meta name="twitter:image" content="https://realsound.jp/wp-content/uploads/2020/09/cedec2020_ff1.jpg">
+<link rel="icon" href="https://realsound.jp/wp-content/themes/realsound2026/assets/image/common/favicon.ico">
+<link rel="icon" href="https://realsound.jp/wp-content/themes/realsound2026/assets/image/common/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="https://realsound.jp/wp-content/themes/realsound2026/assets/image/common/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="alternate" type="application/atom+xml" title="Real Sound フィード" href="https://realsound.jp/tech/atom.xml">
+  <script type="application/ld+json">
+{"@context":"https:\/\/schema.org","@graph":[{"@type":"Organization","@id":"https:\/\/realsound.jp\/#organization","url":"https:\/\/blueprint.co.jp\/","logo":"https:\/\/blueprint.co.jp\/wp-content\/themes\/blueprint-2022\/asset\/img\/apple-touch-icon.png","name":"株式会社 blueprint","description":"ウェブメディアの運営。書籍の発行および販売。イベントの企画制作。","email":"contact@realsound.jp","telephone":"+81-03-6452-5160","address":{"@type":"PostalAddress","streetAddress":"道玄坂 1-22-7 5F\/6F","addressLocality":"渋谷区","addressCountry":"JP","addressRegion":"東京都","postalCode":"150-0043"},"image":"https:\/\/blueprint.co.jp\/wp-content\/themes\/blueprint-2022\/asset\/img\/apple-touch-icon.png"},{"@type":"WebSite","@id":"https:\/\/realsound.jp\/#website","url":"https:\/\/realsound.jp","name":"Real Sound｜リアルサウンド","description":"YouTube・ガジェット・ゲーム・AIなど“エンタメ×テクノロジー”の最新情報やインタビュー・コラムなどをお届けします。","publisher":{"@id":"https:\/\/realsound.jp\/#organization"},"potentialAction":{"@type":"SearchAction","target":"https:\/\/realsound.jp\/?s={search_term_string}","query-input":"required name=search_term_string"},"copyrightHolder":{"@id":"https:\/\/realsound.jp\/#organization"}},{"@type":["NewsArticle"],"@id":"https:\/\/realsound.jp\/tech\/2020\/09\/post-615829.html#newsarticle","isPartOf":{"@id":"https:\/\/realsound.jp\/tech\/2020\/09\/post-615829.html#webpage"},"headline":"『FF7リメイク』各キャラの眼や口の動きを自動生成した技術とは？","datePublished":"2020-09-09T07:00:12+09:00","dateModified":"2020-09-09T04:16:00+09:00","mainEntityOfPage":{"@id":"https:\/\/realsound.jp\/tech\/2020\/09\/post-615829.html#webpage"},"publisher":{"@id":"https:\/\/realsound.jp\/#organization"},"image":{"@id":"https:\/\/realsound.jp\/tech\/2020\/09\/post-615829.html#primaryimage"},"keywords":["FINAL FANTASY VII REMAKE","真狩祐志","FF7リメイク"],"inLanguage":"ja-JP","copyrightHolder":{"@id":"https:\/\/realsound.jp\/#organization"},"isAccessibleForFree":true,"author":{"@id":"https:\/\/realsound.jp\/#\/schema\/person\/about\/615829"},"thumbnailUrl":"https:\/\/realsound.jp\/wp-content\/uploads\/2020\/09\/cedec2020_ff1.jpg"},{"@type":["Person"],"@id":"https:\/\/realsound.jp\/#\/schema\/person\/about\/615829","name":"真狩祐志","image":{"@type":"ImageObject","@id":"https:\/\/realsound.jp\/tech\/2020\/09\/post-615829.html#person-image","url":"https:\/\/realsound.jp\/wp-content\/themes\/realsound2026\/assets\/image\/common\/icon_schema_600_600.png","contentUrl":"https:\/\/realsound.jp\/wp-content\/themes\/realsound2026\/assets\/image\/common\/icon_schema_600_600.png","inLanguage":"ja-JP"},"description":"","sameAs":[],"worksFor":"https:\/\/realsound.jp\/#organization","jobTitle":["writer"]},{"@type":["WebPage"],"@id":"https:\/\/realsound.jp\/tech\/2020\/09\/post-615829.html#webpage","url":"https:\/\/realsound.jp\/tech\/2020\/09\/post-615829.html","inLanguage":"ja-JP","name":"『FF7リメイク』各キャラの眼や口の動きを自動生成した技術とは？｜Real Sound｜リアルサウンド テック","datePublished":"2020-09-09T07:00:12+09:00","dateModified":"2020-09-09T04:16:00+09:00","description":"今年はコロナ禍の影響からオンライン開催となったCEDEC2020。本稿では各セッションから「『FINAL FANTASY VII REMAKE』におけるキャラクターアニメーション技術」の模様を記す。 　登壇者はスクウェア・エニックス第1開発事業本部ディビジョン1の原龍（リードアニメ…(1\/2)","isPartOf":{"@id":"https:\/\/realsound.jp\/#website"},"breadcrumb":{"@id":"https:\/\/realsound.jp\/tech\/2020\/09\/post-615829.html#breadcrumb"},"primaryImageOfPage":{"@id":"https:\/\/realsound.jp\/tech\/2020\/09\/post-615829.html#primaryimage"},"potentialAction":{"@type":"ReadAction","target":["https:\/\/realsound.jp\/tech\/2020\/09\/post-615829.html"]}},{"@type":"ImageObject","inLanguage":"ja-JP","@id":"https:\/\/realsound.jp\/tech\/2020\/09\/post-615829.html#primaryimage","url":"https:\/\/realsound.jp\/wp-content\/uploads\/2020\/09\/cedec2020_ff1.jpg","contentUrl":"https:\/\/realsound.jp\/wp-content\/uploads\/2020\/09\/cedec2020_ff1.jpg","width":640,"height":360},{"@type":"BreadcrumbList","@id":"https:\/\/realsound.jp\/tech\/2020\/09\/post-615829.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"HOME","item":"https:\/\/realsound.jp\/"},{"@type":"ListItem","position":2,"name":"TECH","item":"https:\/\/realsound.jp\/tech"},{"@type":"ListItem","position":3,"name":"コラム","item":"https:\/\/realsound.jp\/tech\/category\/column"},{"@type":"ListItem","position":4,"name":"『FF7R』各キャラを自動生成した技術とは？","item":"https:\/\/realsound.jp\/tech\/2020\/09\/post-615829.html"}]}]}
+</script>
+<meta http-equiv="x-dns-prefetch-control" content="on">
+<link rel="preconnect" href="https://www.google.com">
+<link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+<link rel="dns-prefetch" href="https://i.ytimg.com">
+<link rel="dns-prefetch" href="https://cdn.taboola.com">
+<meta id="data_adtype" data-adtype="adsense" data-media="tech" data-page="post">
+<script>
+(() => {
+  const device = window.matchMedia('(min-width: 768px)').matches ? 'pc' : 'sp';
+  // 入れた script やイベントから呼んだ document.write は、解析中でも、
+  // 読み込みを待った後などはページを開き直して中身を全て消す（GMO の
+  // loader.js など）。解析中に、ここで入れたもの以外の script から呼んだ
+  // ときだけ通す。
+  // 入れた script は前に待つ script があるかで結果が変わるので、まとめて止める
+  const inserted = new WeakSet();
+  for (const name of ['write', 'writeln']) {
+    const original = document[name];
+    document[name] = function (...markup) {
+      if (document.readyState === 'loading' && document.currentScript !== null && !inserted.has(document.currentScript)) {
+        return original.apply(this, markup);
+      }
+      console.warn(`document.${name} を止めました`);
+    };
+  }
+  let queue = Promise.resolve();
+  const runScript = (placeholder, original) =>
+    new Promise((resolve) => {
+      const script = document.createElement('script');
+      for (const attribute of original.attributes) {
+        script.setAttribute(attribute.name, attribute.value);
+      }
+      script.text = original.text;
+      const shouldWait = original.hasAttribute('src') && !original.hasAttribute('async') && !original.hasAttribute('defer');
+      if (shouldWait) {
+        script.addEventListener('load', resolve);
+        script.addEventListener('error', resolve);
+      }
+      inserted.add(script);
+      placeholder.replaceWith(script);
+      if (!shouldWait) {
+        resolve();
+      }
+    });
+  const activate = () => {
+    for (const template of document.querySelectorAll('template[data-ad-device]')) {
+      if (template.dataset.adDevice !== device) {
+        template.remove();
+        continue;
+      }
+      const fragment = document.importNode(template.content, true);
+      // そのまま入れると script が順番を待たずに動くので、印に替えておき、
+      // 他の要素を入れた後に、順に作り直して入れる
+      const scripts = [...fragment.querySelectorAll('script')].map((original) => {
+        const placeholder = document.createComment('');
+        original.replaceWith(placeholder);
+        return [placeholder, original];
+      });
+      template.replaceWith(fragment);
+      for (const [placeholder, original] of scripts) {
+        queue = queue.then(() => runScript(placeholder, original));
+      }
+    }
+    // 呼び出しの script が残ると、本文の `* + *` などで要素として数えられ、
+    // 前後の間が変わるため、呼び終えたら消す
+    document.currentScript?.remove();
+  };
+  window.rsAdDevice = { activate };
+})();
+</script>
+<link rel='stylesheet' id='wp-block-library-css' href='https://realsound.jp/wp-includes/css/dist/block-library/style.min.css?ver=6.8.11' media='all' />
+<style id='classic-theme-styles-inline-css'>
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+</style>
+<style id='global-styles-inline-css'>
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgba(6,147,227,1) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgba(252,185,0,1) 0%,rgba(255,105,0,1) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgba(255,105,0,1) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgba(255, 255, 255, 1), 6px 6px rgba(0, 0, 0, 1);--wp--preset--shadow--crisp: 6px 6px 0px rgba(0, 0, 0, 1);}:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}:where(.wp-block-columns.is-layout-flex){gap: 2em;}:where(.wp-block-columns.is-layout-grid){gap: 2em;}:where(.wp-block-post-template.is-layout-flex){gap: 1.25em;}:where(.wp-block-post-template.is-layout-grid){gap: 1.25em;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+:where(.wp-block-post-template.is-layout-flex){gap: 1.25em;}:where(.wp-block-post-template.is-layout-grid){gap: 1.25em;}
+:where(.wp-block-columns.is-layout-flex){gap: 2em;}:where(.wp-block-columns.is-layout-grid){gap: 2em;}
+:root :where(.wp-block-pullquote){font-size: 1.5em;line-height: 1.6;}
+</style>
+<link rel='stylesheet' id='rs-main-style-css' href='https://realsound.jp/wp-content/themes/realsound2026/assets/style/main.css?ver=1797577259' media='all' />
+<!--n2css--><!--n2js--><template data-ad-device="pc"><!--pc_head_end-->
+
+<!--//pc_head_end-->
+<!--header-flux-ads-uam-->
+<script async src="https://fundingchoicesmessages.google.com/i/pub-8547575683716908?ers=1"></script><script>(function() {function signalGooglefcPresent() {if (!window.frames['googlefcPresent']) {if (document.body) {const iframe = document.createElement('iframe'); iframe.style = 'width: 0; height: 0; border: none; z-index: -1000; left: -1000px; top: -1000px;'; iframe.style.display = 'none'; iframe.name = 'googlefcPresent'; document.body.appendChild(iframe);} else {setTimeout(signalGooglefcPresent, 0);}}}signalGooglefcPresent();})();</script>
+<!--//header-flux-ads-uam-->
+</template><template data-ad-device="sp"><!--sp_head_end-->
+
+<!--//sp_head_end-->
+<!--header-flux-ads-uam-->
+<script type="text/javascript">window.googletag = window.googletag || {};window.googletag.cmd = window.googletag.cmd || [];</script>
+<script async src="https://fundingchoicesmessages.google.com/i/pub-8547575683716908?ers=1"></script><script>(function() {function signalGooglefcPresent() {if (!window.frames['googlefcPresent']) {if (document.body) {const iframe = document.createElement('iframe'); iframe.style = 'width: 0; height: 0; border: none; z-index: -1000; left: -1000px; top: -1000px;'; iframe.style.display = 'none'; iframe.name = 'googlefcPresent'; document.body.appendChild(iframe);} else {setTimeout(signalGooglefcPresent, 0);}}}signalGooglefcPresent();})();</script>
+<script>googletag.cmd.push(function() {googletag.defineSlot('/114625292/rs_sp_sticky', [[320, 100], [1, 1]], 'div-gpt-ad-1659943407618-0').addService(googletag.pubads());googletag.defineSlot('/114625292/rs_sp_inline01', [[336, 250], [300, 250]], 'div-gpt-ad-1754468891281-0').addService(googletag.pubads());googletag.defineSlot('/114625292/rs_sp_inline01_tech', [[300, 250], [336, 280]], 'div-gpt-ad-1746000165927-0').addService(googletag.pubads());googletag.defineSlot('/114625292/rs_sp-img_inline01_tech', [[300, 250], [336, 280]], 'div-gpt-ad-1746000215884-0').addService(googletag.pubads());googletag.pubads().enableSingleRequest();googletag.enableServices();});</script>
+<!--//header-flux-ads-uam-->
+</template><script>
+window.rsAdDevice.activate();
+</script>
+
+<!--taboola-->
+<script type="text/javascript">window._taboola = window._taboola || [];_taboola.push({article:'auto'});!function (e, f, u, i) {if (!document.getElementById(i)){e.async = 1;e.src = u;e.id = i;f.parentNode.insertBefore(e, f);}}(document.createElement('script'),document.getElementsByTagName('script')[0],'//cdn.taboola.com/libtrc/realsound/loader.js','tb_loader_script');if(window.performance && typeof window.performance.mark == 'function'){window.performance.mark('tbl_ic');}</script>
+<!--//taboola-->
+</head>
+<body
+  class="wp-singular tech-template-default single single-tech postid-615829 wp-theme-realsound2026"   data-department="tech">
+<template data-ad-device="pc"><!--pc_head_end_overlay-->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4337364228821047" crossorigin="anonymous"></script>
+<!--//pc_head_end_overlay-->
+</template><template data-ad-device="sp"><!--sp_head_end_overlay-->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4337364228821047" crossorigin="anonymous"></script>
+<!--//sp_head_end_overlay-->
+</template><script>
+window.rsAdDevice.activate();
+</script>
+
+<!--gtm-->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-57JRFKG"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-57JRFKG');</script>
+<!--//gtm-->
+<header class="Header-Default">
+  <a
+  class="Header-Logo"
+  href="/"
+   data-department="tech">
+  <img
+    class="Header-Logo-Image"
+    src="https://realsound.jp/wp-content/themes/realsound2026/assets/image/common/logo_tech.svg"
+    alt="Real Sound Tech"
+    width="216"
+    height="60"
+  >
+  <img
+    class="Header-Logo-WhiteImage"
+    src="https://realsound.jp/wp-content/themes/realsound2026/assets/image/common/logo_tech_white.svg"
+    alt="Real Sound Tech"
+    width="145"
+    height="40"
+  >
+</a>
+      <div class="Header-Default-Content">
+      <nav
+  class="Header-GlobalNav"
+  aria-label="グローバルナビゲーション"
+  >
+  <ul class="Header-GlobalNav-List">
+                <li class="Header-GlobalNav-Item" data-department="music">
+        <a
+          class="Header-GlobalNav-Link"
+          href="/music"
+                  >MUSIC</a>
+      </li>
+                <li class="Header-GlobalNav-Item" data-department="movie">
+        <a
+          class="Header-GlobalNav-Link"
+          href="/movie"
+                  >MOVIE</a>
+      </li>
+                <li class="Header-GlobalNav-Item" data-department="tech">
+        <a
+          class="Header-GlobalNav-Link"
+          href="/tech"
+           aria-current="true"        >TECH</a>
+      </li>
+                <li class="Header-GlobalNav-Item" data-department="book">
+        <a
+          class="Header-GlobalNav-Link"
+          href="/book"
+                  >BOOK</a>
+      </li>
+      </ul>
+</nav>
+      <button
+  class="Header-SearchButton"
+  type="button"
+  aria-expanded="false"
+  aria-controls="header-search-modal"
+  >検索</button>
+      <search class="Header-SearchModal" id="header-search-modal" aria-label="ヘッダーの検索" hidden>
+  <form class="Header-SearchModal-Form" method="get" action="https://realsound.jp/">
+    <ul class="Header-SearchModal-List">
+                      <li class="Header-SearchModal-Item">
+          <input
+            class="Header-SearchModal-Checkbox"
+            id="header-search-music"
+            type="checkbox"
+            name="pt[]"
+            value="music"
+                      >
+          <label
+            class="Header-SearchModal-Label"
+            for="header-search-music"
+          >MUSIC</label>
+        </li>
+                      <li class="Header-SearchModal-Item">
+          <input
+            class="Header-SearchModal-Checkbox"
+            id="header-search-movie"
+            type="checkbox"
+            name="pt[]"
+            value="movie"
+                      >
+          <label
+            class="Header-SearchModal-Label"
+            for="header-search-movie"
+          >MOVIE</label>
+        </li>
+                      <li class="Header-SearchModal-Item">
+          <input
+            class="Header-SearchModal-Checkbox"
+            id="header-search-tech"
+            type="checkbox"
+            name="pt[]"
+            value="tech"
+                      >
+          <label
+            class="Header-SearchModal-Label"
+            for="header-search-tech"
+          >TECH</label>
+        </li>
+                      <li class="Header-SearchModal-Item">
+          <input
+            class="Header-SearchModal-Checkbox"
+            id="header-search-book"
+            type="checkbox"
+            name="pt[]"
+            value="book"
+                      >
+          <label
+            class="Header-SearchModal-Label"
+            for="header-search-book"
+          >BOOK</label>
+        </li>
+          </ul>
+    <div class="Header-SearchModal-Field">
+      <label class="Header-SearchModal-KeywordLabel" for="header-search-modal-keyword">キーワード</label>
+      <input
+        class="Header-SearchModal-Input"
+        id="header-search-modal-keyword"
+        type="search"
+        name="s"
+        value=""
+        placeholder="Type something..."
+      >
+      <button class="Header-SearchModal-Button" type="submit">検索する</button>
+    </div>
+  </form>
+</search>
+      <nav class="Header-SubNav" aria-label="カテゴリ" data-department="tech">
+  <ul class="Header-SubNav-List">
+          <li class="Header-SubNav-Item">
+        <a class="Header-SubNav-Link" href="/tech">ALL</a>
+      </li>
+          <li class="Header-SubNav-Item">
+        <a class="Header-SubNav-Link" href="/tech/category/special">SPECIAL</a>
+      </li>
+          <li class="Header-SubNav-Item">
+        <a class="Header-SubNav-Link" href="/tech/category/series">SERIES</a>
+      </li>
+          <li class="Header-SubNav-Item">
+        <a class="Header-SubNav-Link" href="/tech/category/interview">INTERVIEW</a>
+      </li>
+          <li class="Header-SubNav-Item">
+        <a class="Header-SubNav-Link" href="/tech/category/column">COLUMN</a>
+      </li>
+          <li class="Header-SubNav-Item">
+        <a class="Header-SubNav-Link" href="/tech/category/news">NEWS</a>
+      </li>
+      </ul>
+</nav>
+    </div>
+    <button class="Header-MenuButton" type="button" aria-expanded="false" aria-controls="header-menu">メニュー</button>
+  <nav class="Header-Menu" id="header-menu" aria-label="メニュー" hidden>
+  <search class="Header-Menu-Search" aria-label="ヘッダーの検索">
+    <form class="Header-Menu-SearchForm" method="get" action="https://realsound.jp/">
+      <ul class="Header-Menu-MediaList">
+                            <li class="Header-Menu-MediaItem">
+            <input
+              class="Header-Menu-MediaCheckbox"
+              id="header-menu-music"
+              type="checkbox"
+              name="pt[]"
+              value="music"
+                          >
+            <label
+              class="Header-Menu-MediaLabel"
+              for="header-menu-music"
+            >MUSIC</label>
+          </li>
+                            <li class="Header-Menu-MediaItem">
+            <input
+              class="Header-Menu-MediaCheckbox"
+              id="header-menu-movie"
+              type="checkbox"
+              name="pt[]"
+              value="movie"
+                          >
+            <label
+              class="Header-Menu-MediaLabel"
+              for="header-menu-movie"
+            >MOVIE</label>
+          </li>
+                            <li class="Header-Menu-MediaItem">
+            <input
+              class="Header-Menu-MediaCheckbox"
+              id="header-menu-tech"
+              type="checkbox"
+              name="pt[]"
+              value="tech"
+                          >
+            <label
+              class="Header-Menu-MediaLabel"
+              for="header-menu-tech"
+            >TECH</label>
+          </li>
+                            <li class="Header-Menu-MediaItem">
+            <input
+              class="Header-Menu-MediaCheckbox"
+              id="header-menu-book"
+              type="checkbox"
+              name="pt[]"
+              value="book"
+                          >
+            <label
+              class="Header-Menu-MediaLabel"
+              for="header-menu-book"
+            >BOOK</label>
+          </li>
+              </ul>
+      <div class="Header-Menu-SearchField">
+        <label class="Header-Menu-KeywordLabel" for="header-menu-keyword">キーワード</label>
+        <input
+          class="Header-Menu-Input"
+          id="header-menu-keyword"
+          type="search"
+          name="s"
+          value=""
+        >
+        <button class="Header-Menu-Button" type="submit">検索する</button>
+      </div>
+    </form>
+  </search>
+  <ul class="Header-Menu-DepartmentList">
+          <li class="Header-Menu-DepartmentItem" data-department="music">
+        <a class="Header-Menu-DepartmentLink" href="/music">
+          <img
+            class="Header-Menu-DepartmentImage"
+            src="https://realsound.jp/wp-content/themes/realsound2026/assets/image/common/logo_music_white.svg"
+            alt="Real Sound Music"
+            width="145"
+            height="40"
+            loading="lazy"
+          >
+        </a>
+        <ul class="Header-Menu-CategoryList">
+                      <li class="Header-Menu-CategoryItem">
+              <a class="Header-Menu-CategoryLink" href="/music">ALL</a>
+            </li>
+                      <li class="Header-Menu-CategoryItem">
+              <a class="Header-Menu-CategoryLink" href="/category/news">NEWS</a>
+            </li>
+                      <li class="Header-Menu-CategoryItem">
+              <a class="Header-Menu-CategoryLink" href="/category/special">SPECIAL</a>
+            </li>
+                      <li class="Header-Menu-CategoryItem">
+              <a class="Header-Menu-CategoryLink" href="/category/interview">INTERVIEW</a>
+            </li>
+                      <li class="Header-Menu-CategoryItem">
+              <a class="Header-Menu-CategoryLink" href="/category/column">COLUMN</a>
+            </li>
+                      <li class="Header-Menu-CategoryItem">
+              <a class="Header-Menu-CategoryLink" href="/category/series">SERIES</a>
+            </li>
+                  </ul>
+                <details class="Header-Menu-GenreDetails">
+          <summary class="Header-Menu-GenreSummary">ジャンル別</summary>
+          <ul class="Header-Menu-GenreList">
+                          <li class="Header-Menu-GenreItem">
+                <a class="Header-Menu-GenreLink" href="/category/genre/j-pop">JPOP</a>
+              </li>
+                          <li class="Header-Menu-GenreItem">
+                <a class="Header-Menu-GenreLink" href="/category/genre/rock">バンド・ROCK</a>
+              </li>
+                          <li class="Header-Menu-GenreItem">
+                <a class="Header-Menu-GenreLink" href="/category/genre/rap-hiphop-rb">RAP・HIPHOP・R&amp;B</a>
+              </li>
+                          <li class="Header-Menu-GenreItem">
+                <a class="Header-Menu-GenreLink" href="/category/genre/global">グローバル</a>
+              </li>
+                          <li class="Header-Menu-GenreItem">
+                <a class="Header-Menu-GenreLink" href="/category/genre/boys-group">男性グループ</a>
+              </li>
+                          <li class="Header-Menu-GenreItem">
+                <a class="Header-Menu-GenreLink" href="/category/genre/girls-group">女性グループ</a>
+              </li>
+                          <li class="Header-Menu-GenreItem">
+                <a class="Header-Menu-GenreLink" href="/category/genre/virtual">バーチャル</a>
+              </li>
+                          <li class="Header-Menu-GenreItem">
+                <a class="Header-Menu-GenreLink" href="/category/genre/vocaloid">ボカロ・歌い手</a>
+              </li>
+                          <li class="Header-Menu-GenreItem">
+                <a class="Header-Menu-GenreLink" href="/category/genre/anime-song">アニメソング</a>
+              </li>
+                          <li class="Header-Menu-GenreItem">
+                <a class="Header-Menu-GenreLink" href="/category/genre/voice-actor">声優</a>
+              </li>
+                      </ul>
+        </details>
+              </li>
+          <li class="Header-Menu-DepartmentItem" data-department="movie">
+        <a class="Header-Menu-DepartmentLink" href="/movie">
+          <img
+            class="Header-Menu-DepartmentImage"
+            src="https://realsound.jp/wp-content/themes/realsound2026/assets/image/common/logo_movie_white.svg"
+            alt="Real Sound Movie"
+            width="145"
+            height="40"
+            loading="lazy"
+          >
+        </a>
+        <ul class="Header-Menu-CategoryList">
+                      <li class="Header-Menu-CategoryItem">
+              <a class="Header-Menu-CategoryLink" href="/movie">ALL</a>
+            </li>
+                      <li class="Header-Menu-CategoryItem">
+              <a class="Header-Menu-CategoryLink" href="/movie/category/news">NEWS</a>
+            </li>
+                      <li class="Header-Menu-CategoryItem">
+              <a class="Header-Menu-CategoryLink" href="/movie/category/interview">INTERVIEW</a>
+            </li>
+                      <li class="Header-Menu-CategoryItem">
+              <a class="Header-Menu-CategoryLink" href="/movie/category/review">REVIEW</a>
+            </li>
+                      <li class="Header-Menu-CategoryItem">
+              <a class="Header-Menu-CategoryLink" href="/movie/category/column-report">REPORT&amp;COLUMN</a>
+            </li>
+                  </ul>
+              </li>
+          <li class="Header-Menu-DepartmentItem" data-department="tech">
+        <a class="Header-Menu-DepartmentLink" href="/tech">
+          <img
+            class="Header-Menu-DepartmentImage"
+            src="https://realsound.jp/wp-content/themes/realsound2026/assets/image/common/logo_tech_white.svg"
+            alt="Real Sound Tech"
+            width="145"
+            height="40"
+            loading="lazy"
+          >
+        </a>
+        <ul class="Header-Menu-CategoryList">
+                      <li class="Header-Menu-CategoryItem">
+              <a class="Header-Menu-CategoryLink" href="/tech">ALL</a>
+            </li>
+                      <li class="Header-Menu-CategoryItem">
+              <a class="Header-Menu-CategoryLink" href="/tech/category/special">SPECIAL</a>
+            </li>
+                      <li class="Header-Menu-CategoryItem">
+              <a class="Header-Menu-CategoryLink" href="/tech/category/interview">INTERVIEW</a>
+            </li>
+                      <li class="Header-Menu-CategoryItem">
+              <a class="Header-Menu-CategoryLink" href="/tech/category/column">COLUMN</a>
+            </li>
+                      <li class="Header-Menu-CategoryItem">
+              <a class="Header-Menu-CategoryLink" href="/tech/category/news">NEWS</a>
+            </li>
+                      <li class="Header-Menu-CategoryItem">
+              <a class="Header-Menu-CategoryLink" href="/tech/category/series">SERIES</a>
+            </li>
+                  </ul>
+                <details class="Header-Menu-GenreDetails">
+          <summary class="Header-Menu-GenreSummary">ジャンル別</summary>
+          <ul class="Header-Menu-GenreList">
+                          <li class="Header-Menu-GenreItem">
+                <a class="Header-Menu-GenreLink" href="/tech/category/genre/game">ゲーム</a>
+              </li>
+                          <li class="Header-Menu-GenreItem">
+                <a class="Header-Menu-GenreLink" href="/tech/category/genre/gadget">ガジェット</a>
+              </li>
+                          <li class="Header-Menu-GenreItem">
+                <a class="Header-Menu-GenreLink" href="/tech/category/genre/home_appliance">家電</a>
+              </li>
+                          <li class="Header-Menu-GenreItem">
+                <a class="Header-Menu-GenreLink" href="/tech/category/genre/technology">テクノロジー</a>
+              </li>
+                          <li class="Header-Menu-GenreItem">
+                <a class="Header-Menu-GenreLink" href="/tech/category/genre/virtual">バーチャル</a>
+              </li>
+                          <li class="Header-Menu-GenreItem">
+                <a class="Header-Menu-GenreLink" href="/tech/category/genre/video_creator">動画クリエイター</a>
+              </li>
+                          <li class="Header-Menu-GenreItem">
+                <a class="Header-Menu-GenreLink" href="/tech/category/genre/audio">音楽</a>
+              </li>
+                          <li class="Header-Menu-GenreItem">
+                <a class="Header-Menu-GenreLink" href="/tech/category/genre/video">映像</a>
+              </li>
+                          <li class="Header-Menu-GenreItem">
+                <a class="Header-Menu-GenreLink" href="/tech/category/genre/youtube_report">YouTubeレポ</a>
+              </li>
+                      </ul>
+        </details>
+              </li>
+          <li class="Header-Menu-DepartmentItem" data-department="book">
+        <a class="Header-Menu-DepartmentLink" href="/book">
+          <img
+            class="Header-Menu-DepartmentImage"
+            src="https://realsound.jp/wp-content/themes/realsound2026/assets/image/common/logo_book_white.svg"
+            alt="Real Sound Book"
+            width="145"
+            height="40"
+            loading="lazy"
+          >
+        </a>
+        <ul class="Header-Menu-CategoryList">
+                      <li class="Header-Menu-CategoryItem">
+              <a class="Header-Menu-CategoryLink" href="/book">ALL</a>
+            </li>
+                      <li class="Header-Menu-CategoryItem">
+              <a class="Header-Menu-CategoryLink" href="/book/category/news">NEWS</a>
+            </li>
+                      <li class="Header-Menu-CategoryItem">
+              <a class="Header-Menu-CategoryLink" href="/book/category/interview">INTERVIEW</a>
+            </li>
+                      <li class="Header-Menu-CategoryItem">
+              <a class="Header-Menu-CategoryLink" href="/book/category/review-column">REVIEW &amp; COLUMN</a>
+            </li>
+                      <li class="Header-Menu-CategoryItem">
+              <a class="Header-Menu-CategoryLink" href="/authors">AUTHORS</a>
+            </li>
+                      <li class="Header-Menu-CategoryItem">
+              <a class="Header-Menu-CategoryLink" href="/book/category/series">SERIES</a>
+            </li>
+                  </ul>
+              </li>
+      </ul>
+  <div class="Header-Menu-Bottom">
+    <ul class="Header-Menu-AboutList">
+              <li class="Header-Menu-AboutItem">
+          <a class="Header-Menu-AboutLink" href="/about.html">About us</a>
+        </li>
+              <li class="Header-Menu-AboutItem">
+          <a class="Header-Menu-AboutLink" href="/media-kit">Media kit</a>
+        </li>
+          </ul>
+    <ul class="Header-Menu-SiteList">
+                      <li class="Header-Menu-SiteItem">
+          <a
+            class="Header-Menu-SiteLink"
+            href="/tech/about.html"
+                      >リアルサウンドテックとは</a>
+        </li>
+                      <li class="Header-Menu-SiteItem">
+          <a
+            class="Header-Menu-SiteLink"
+            href="/tech/publisher.html"
+                      >編集部・運営情報</a>
+        </li>
+                      <li class="Header-Menu-SiteItem">
+          <a
+            class="Header-Menu-SiteLink"
+            href="/tech/contact"
+                      >情報提供・記事へのお問い合わせ</a>
+        </li>
+                      <li class="Header-Menu-SiteItem">
+          <a
+            class="Header-Menu-SiteLink"
+            href="/tech/contact/adindex.html"
+                      >広告に関するお問い合わせ</a>
+        </li>
+                      <li class="Header-Menu-SiteItem">
+          <a
+            class="Header-Menu-SiteLink"
+            href="https://blueprint.co.jp/recruit"
+             target="_blank"          >採用情報</a>
+        </li>
+                      <li class="Header-Menu-SiteItem">
+          <a
+            class="Header-Menu-SiteLink"
+            href="/privacy"
+                      >プライバシーポリシー</a>
+        </li>
+                      <li class="Header-Menu-SiteItem">
+          <a
+            class="Header-Menu-SiteLink"
+            href="/cookie"
+                      >クッキーポリシー</a>
+        </li>
+                      <li class="Header-Menu-SiteItem">
+          <a
+            class="Header-Menu-SiteLink"
+            href="/optout"
+                      >外部送信ポリシー</a>
+        </li>
+                      <li class="Header-Menu-SiteItem">
+          <a
+            class="Header-Menu-SiteLink"
+            href="/distribution"
+                      >記事配信先メディア</a>
+        </li>
+                      <li class="Header-Menu-SiteItem">
+          <a
+            class="Header-Menu-SiteLink"
+            href="/keywords"
+                      >キーワード索引</a>
+        </li>
+          </ul>
+    <a class="Header-Menu-LogoLink" href="/">
+      <img
+        class="Header-Menu-LogoImage"
+        src="https://realsound.jp/wp-content/themes/realsound2026/assets/image/common/logo_white.svg"
+        alt="Real Sound"
+        width="152"
+        height="23"
+        loading="lazy"
+      >
+    </a>
+    <small class="Header-Menu-Copyright">© realsound.jp</small>
+  </div>
+</nav>
+</header>
+        <template data-ad-device="pc">
+      <div class="Ad-Slot" data-placement="header">
+                      <div
+          class="Ad-Slot-Item"
+           id="ad_header" data-ad-part="pc_header"        >
+          <!--pc_header_tech-->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4337364228821047" crossorigin="anonymous"></script>
+<ins class="adsbygoogle"
+     style="display:inline-block;width:970px;height:90px"
+     data-ad-client="ca-pub-4337364228821047"
+     data-ad-slot="2607419567"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+<!--//pc_header_tech-->
+        </div>
+          </div>
+      </template>
+    <script>
+window.rsAdDevice.activate();
+</script>
+<div class="Layout-Body">
+  <div
+  class="Breadcrumbs-Default"
+   data-department="tech">
+  <nav class="Breadcrumbs-Default-Nav" aria-label="パンくずリスト">
+    <ol class="Breadcrumbs-Default-List">
+                        <li class="Breadcrumbs-Default-Item">
+            <a class="Breadcrumbs-Default-Link" href="https://realsound.jp/">HOME</a>
+          </li>
+                                <li class="Breadcrumbs-Default-Item">
+            <a class="Breadcrumbs-Default-Link" href="https://realsound.jp/tech">TECH</a>
+          </li>
+                                <li class="Breadcrumbs-Default-Item">
+            <a class="Breadcrumbs-Default-Link" href="https://realsound.jp/tech/category/column">コラム</a>
+          </li>
+                                <li class="Breadcrumbs-Default-Item" aria-current="page">『FF7R』各キャラを自動生成した技術とは？</li>
+                  </ol>
+  </nav>
+</div>
+      <div class="Layout-TwoColumn">
+      <main class="Layout-TwoColumn-Main">
+        <article
+          class="ArticleDetail-Article"
+                  >
+          <div class="ArticleDetail-Article-Top">
+            <hgroup class="ArticleDetail-Heading">
+      <p class="ArticleDetail-Heading-Label">COLUMN</p>
+    <h1 class="ArticleDetail-Heading-Title">『FF7リメイク』各キャラの眼や口の動きを自動生成した技術とは？</h1>
+</hgroup>
+            <ul class="ArticleDetail-TagList" data-department="tech">
+      <li class="ArticleDetail-TagList-Item">
+      <a class="ArticleDetail-TagList-Link" href="https://realsound.jp/tag/final-fantasy-vii-remake">FINAL FANTASY VII REMAKE</a>
+    </li>
+      <li class="ArticleDetail-TagList-Item">
+      <a class="ArticleDetail-TagList-Link" href="https://realsound.jp/person/about/998996">真狩祐志</a>
+    </li>
+      <li class="ArticleDetail-TagList-Item">
+      <a class="ArticleDetail-TagList-Link" href="https://realsound.jp/tag/ff7%e3%83%aa%e3%83%a1%e3%82%a4%e3%82%af">FF7リメイク</a>
+    </li>
+  </ul>
+          </div>
+          <div class="ArticleDetail-Article-Content">
+            <div class="ArticleDetail-Article-Main">
+              <div class="ArticleDetail-Article-Entry">
+                <div class="ArticleDetail-Meta" data-department="tech">
+      <div class="ArticleDetail-Meta-Image">
+      <div
+  class="ImageFrame-Default"
+   data-fit="contain" data-background="blur">
+      <img
+      class="ImageFrame-Default-BlurImage"
+      src="https://realsound.jp/wp-content/uploads/2020/09/cedec2020_ff1.jpg"
+      alt=""
+      width="810"
+      height="540"
+          >
+    <img
+    class="ImageFrame-Default-MainImage"
+    src="https://realsound.jp/wp-content/uploads/2020/09/cedec2020_ff1.jpg"
+    alt=""
+    width="810"
+    height="540"
+      >
+</div>
+    </div>
+    <div class="ArticleDetail-Meta-Content">
+    <p class="ArticleDetail-Meta-Date">
+      <time datetime="2020-09-09">2020.09.09</time>
+    </p>
+              <p class="ArticleDetail-Meta-Text">文 = 真狩祐志</p>
+      </div>
+</div>
+                <div
+  class="ArticleDetail-Body"
+  data-department="tech"
+>
+  <template data-ad-device="sp"><div class="paragraphAd" id="inline01" data-ad-part="sp_header"><!--sp_header_tech--><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4337364228821047" crossorigin="anonymous"></script><ins class="adsbygoogle"     style="display:inline-block;width:336px;height:280px"     data-ad-client="ca-pub-4337364228821047"     data-ad-slot="4331699198"></ins><script>     (adsbygoogle = window.adsbygoogle || []).push({});</script><!--//sp_header_tech--></div></template><script>
+window.rsAdDevice.activate();
+</script>
+
+<p>　今年はコロナ禍の影響からオンライン開催となったCEDEC2020。本稿では各セッションから「『FINAL FANTASY VII REMAKE』におけるキャラクターアニメーション技術」の模様を記す。</p>
+<figure class="wp-caption aligncenter"><img fetchpriority="high" decoding="async" src="/wp-content/uploads/2020/09/cedec2020_ff2.jpg" alt="『FINAL FANTASY VII REMAKE』におけるキャラクターアニメーション技術。" width="640" height="360" /><figcaption class="wp-caption-text">『FINAL FANTASY VII REMAKE』におけるキャラクターアニメーション技術。</figcaption></figure>
+<p>
+ 　登壇者はスクウェア・エニックス第1開発事業本部ディビジョン1の原龍（リードアニメーションプログラマー）と岩澤晃（フェイシャルディレクター）の2名（本稿は主に岩澤がフェイシャルアニメーションについて語った後半で構成している）。</p>
+<h4 class="line">眼球の移動、まばたきなどを自動生成する方法</h4>
+<figure class="wp-caption aligncenter"><img decoding="async" src="/wp-content/uploads/2020/09/cedec2020_ff3.jpg" alt="応用としてGaze Diversion（無意識に視線を逸らす）もあるが、今作では行っていない。" width="640" height="360" /><figcaption class="wp-caption-text">応用としてGaze Diversion（無意識に視線を逸らす）もあるが、今作では行っていない。</figcaption></figure>
+<p>
+ 　フェイシャルアニメーションのうち、まず眼の動きから解説。視線を移動させる時、眼球が短い時間で移動と停止を繰り返している状態をSaccade（サッカード：眼球移動）と呼んでいる。一度に移動する角度には制限をかける一方、視線を向けた状態で対象物がゆっくりと移動する場合のみ、リニアに動くようにしている。</p>
+<p>　また視線を固定している時でも、眼球が止まることなく細かく動いている状態をMicro Saccadeと呼んでいる。Micro SaccadeはSaccadeよりも移動と停止の周期が速いため、動きの幅を小さくしている（今作では行っていないが、感情の変化などでMicro Saccadeの周期や幅を変えることは効果的だと考えている）。</p><template data-ad-device="sp"><div class="paragraphAd" data-ad-part="sp_infeed_in_paragraph"><!--sp_infeed_in_paragraph_tech--><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4337364228821047" crossorigin="anonymous"></script><ins class="adsbygoogle"     style="display:block; text-align:center;"     data-ad-layout="in-article"     data-ad-format="fluid"     data-ad-client="ca-pub-4337364228821047"     data-ad-slot="8178575830"></ins><script>     (adsbygoogle = window.adsbygoogle || []).push({});</script><!--//sp_infeed_in_paragraph_tech--></div></template><script>
+window.rsAdDevice.activate();
+</script>
+
+
+<figure class="wp-caption aligncenter"><img decoding="async" src="/wp-content/uploads/2020/09/cedec2020_ff4.jpg" alt="まぶたとSaccadeの連動を、さらに細かく設定するような感覚。" width="640" height="360" /><figcaption class="wp-caption-text">まぶたとSaccadeの連動を、さらに細かく設定するような感覚。</figcaption></figure>
+<p>
+ 　まばたきにもパターンがあり、時間経過によって発生する周期性まばたき、急な眼球運動によって発生する反射性まばたきがある。前者は2秒から10秒でランダム発生、後者は対象位置が大きく移動すると発生する（完全に閉じたまばたきが発生した場合は、Saccadeの移動角度制限を無視）。</p>
+<p>　まばたきのアニメーションは、目を閉じたポーズモーションをブレンド、時間とブレンド率のカーブはアセットで設定している。まばたきは常に完全に閉じるわけでもなく、0.5～1のランダムバイアスをブレンド率にかけている（今後は、まばたきの速さや周期を感情によって変えることも考えていきたいと思っている）。</p>
+<figure class="wp-caption aligncenter"><img loading="lazy" decoding="async" src="/wp-content/uploads/2020/09/cedec2020_ff5.jpg" alt="専用のフェイシャルアニメーションが存在する場合、自動生成されたSaccadeは無視される。" width="640" height="360" /><figcaption class="wp-caption-text">専用のフェイシャルアニメーションが存在する場合、自動生成されたSaccadeは無視される。</figcaption></figure>
+<p>
+ 　そしてキャラクターの体の動きからも、Saccadeの自動生成を試みた。体が激しく動いているようなボディモーションでは、体幹と顔の向きからSaccadeを自動生成している。もともとカットシーンなど手付けでアニメーションの作業をする際、Maya上で使用しているツールが、フィールドギミックやバトルアクションでも有効だったためUnreal Engine 4でも実装した（生成されたSaccadeはUE4でも調整が可能）。</p>
+<p>
+</div>
+                        <template data-ad-device="pc">
+      <div class="Ad-Slot" data-placement="article-body">
+                      <div
+          class="Ad-Slot-Item entryBottomAd"
+           data-ad-part="pc_entry_middle"        >
+          <!--pc_entry_middle-->
+<div style="width: 100%;">
+<!-- rs_pc_under-article_multiplex -->
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-format="autorelaxed"
+     data-ad-client="ca-pub-4337364228821047"
+     data-ad-slot="4301265132"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+</div>
+<!--//pc_entry_middle-->
+        </div>
+          </div>
+      </template>
+          <template data-ad-device="sp">
+      <div class="Ad-Slot" data-placement="article-body">
+                      <div
+          class="Ad-Slot-Item"
+           data-ad-part="sp_author_detail"        >
+          <!--sp_author_detail-->
+
+<!--//sp_author_detail-->
+        </div>
+                      <div
+          class="Ad-Slot-Item textadArea"
+           data-ad-part="sp_article_text_ad"        >
+          <!--sp_article_text_ad-->
+<div id="taboola-below-article-thumbnails-sp-zero"></div>
+<script type="text/javascript">
+	window._taboola = window._taboola || [];
+	_taboola.push({
+		mode: 'thumbnails-textlinks-a',
+		container: 'taboola-below-article-thumbnails-sp-zero',
+		placement: 'Below Article Thumbnails SP Zero',
+		target_type: 'mix'
+	});
+</script>
+<!--//sp_article_text_ad-->
+        </div>
+          </div>
+      </template>
+    <script>
+window.rsAdDevice.activate();
+</script>
+                                  <section
+  class="ArticleDetail-RelatedLinks"
+   data-department="tech">
+  <h2 class="ArticleDetail-RelatedLinks-Heading">関連リンク</h2>
+  <ul class="ArticleDetail-RelatedLinks-List">
+          <li class="ArticleDetail-RelatedLinks-Item">
+        <a
+          class="ArticleDetail-RelatedLinks-Link"
+          href="https://realsound.jp/tech/2020/05/post-551611.html"
+                  >
+          <p class="ArticleDetail-RelatedLinks-Title">『聖剣伝説3 ToM』は“リメイクもの”の傑作か？</p>
+        </a>
+      </li>
+          <li class="ArticleDetail-RelatedLinks-Item">
+        <a
+          class="ArticleDetail-RelatedLinks-Link"
+          href="https://realsound.jp/tech/2020/04/post-543102.html"
+                  >
+          <p class="ArticleDetail-RelatedLinks-Title">『FF7R』は本当に“駄作”なのか？</p>
+        </a>
+      </li>
+          <li class="ArticleDetail-RelatedLinks-Item">
+        <a
+          class="ArticleDetail-RelatedLinks-Link"
+          href="https://realsound.jp/tech/2020/04/post-539285.html"
+                  >
+          <p class="ArticleDetail-RelatedLinks-Title">『FF7』、なぜ時を越え愛される？</p>
+        </a>
+      </li>
+          <li class="ArticleDetail-RelatedLinks-Item">
+        <a
+          class="ArticleDetail-RelatedLinks-Link"
+          href="https://realsound.jp/tech/2020/04/post-537935.html"
+                  >
+          <p class="ArticleDetail-RelatedLinks-Title">中川翔子『FF7リメイク』実況プレイ</p>
+        </a>
+      </li>
+          <li class="ArticleDetail-RelatedLinks-Item">
+        <a
+          class="ArticleDetail-RelatedLinks-Link"
+          href="https://realsound.jp/tech/2018/05/post-193013.html"
+                  >
+          <p class="ArticleDetail-RelatedLinks-Title">FF7の音楽はなぜ愛される？</p>
+        </a>
+      </li>
+      </ul>
+</section>
+                          <template data-ad-device="sp">
+      <div class="Ad-Slot" data-placement="related-links">
+                      <div
+          class="Ad-Slot-Item"
+           data-ad-part="taboola_sp_widget"        >
+          <!--taboola_sp_widget-->
+<div id="taboola-below-article-thumbnails-sp-widget"></div><script type="text/javascript">window._taboola = window._taboola || [];_taboola.push({mode: "thumbs-widget-1x1",container: "taboola-below-article-thumbnails-sp-widget",placement: "Below Article Thumbnails SP Widget",target_type: "mix"});</script>
+<!--//taboola_sp_widget-->
+        </div>
+          </div>
+      </template>
+    <script>
+window.rsAdDevice.activate();
+</script>
+                  <a
+  class="ArticleDetail-NextPage"
+   href="https://realsound.jp/tech/2020/09/post-615829_2.html" data-department="tech">
+  <p class="ArticleDetail-NextPage-Text">次のページ</p>
+      <p class="ArticleDetail-NextPage-Title">ボイスの音量、感情の解析から自動生成する方法</p>
+  </a>
+                              </div>
+                              <section
+  class="ArticlePhotos-Default"
+   data-department="tech">
+  <h2 class="ArticlePhotos-Default-Heading">記事内の画像</h2>
+  <ul class="ArticlePhotos-Default-List">
+                        <li class="ArticlePhotos-Default-Item">
+          <a class="ArticlePhotos-Default-Link" href="https://realsound.jp/tech/2020/09/post-615829.html/photo/cedec2020_ff1">
+            <div class="ArticlePhotos-Default-Image">
+              <div
+  class="ImageFrame-Default"
+   data-fit="cover">
+    <img
+    class="ImageFrame-Default-MainImage"
+    src="https://realsound.jp/wp-content/uploads/2020/09/cedec2020_ff1.jpg"
+    alt="『FF7リメイク』各キャラの眼や口の動きを自動生成した技術とは？"
+    width="102"
+    height="64"
+     loading="lazy"  >
+</div>
+            </div>
+          </a>
+        </li>
+                              <li class="ArticlePhotos-Default-Item">
+          <a class="ArticlePhotos-Default-Link" href="https://realsound.jp/tech/2020/09/post-615829.html/photo/cedec2020_ff2">
+            <div class="ArticlePhotos-Default-Image">
+              <div
+  class="ImageFrame-Default"
+   data-fit="cover">
+    <img
+    class="ImageFrame-Default-MainImage"
+    src="https://realsound.jp/wp-content/uploads/2020/09/cedec2020_ff2.jpg"
+    alt="『FINAL FANTASY VII REMAKE』におけるキャラクターアニメーション技術。"
+    width="102"
+    height="64"
+     loading="lazy"  >
+</div>
+            </div>
+          </a>
+        </li>
+                              <li class="ArticlePhotos-Default-Item">
+          <a class="ArticlePhotos-Default-Link" href="https://realsound.jp/tech/2020/09/post-615829.html/photo/cedec2020_ff3">
+            <div class="ArticlePhotos-Default-Image">
+              <div
+  class="ImageFrame-Default"
+   data-fit="cover">
+    <img
+    class="ImageFrame-Default-MainImage"
+    src="https://realsound.jp/wp-content/uploads/2020/09/cedec2020_ff3.jpg"
+    alt="応用としてGaze Diversion（無意識に視線を逸らす）もあるが、今作では行っていない。"
+    width="102"
+    height="64"
+     loading="lazy"  >
+</div>
+            </div>
+          </a>
+        </li>
+                              <li class="ArticlePhotos-Default-Item">
+          <a class="ArticlePhotos-Default-Link" href="https://realsound.jp/tech/2020/09/post-615829.html/photo/cedec2020_ff4">
+            <div class="ArticlePhotos-Default-Image">
+              <div
+  class="ImageFrame-Default"
+   data-fit="cover">
+    <img
+    class="ImageFrame-Default-MainImage"
+    src="https://realsound.jp/wp-content/uploads/2020/09/cedec2020_ff4.jpg"
+    alt="まぶたとSaccadeの連動を、さらに細かく設定するような感覚。"
+    width="102"
+    height="64"
+     loading="lazy"  >
+</div>
+            </div>
+          </a>
+        </li>
+                              <li class="ArticlePhotos-Default-Item">
+          <a class="ArticlePhotos-Default-Link" href="https://realsound.jp/tech/2020/09/post-615829.html/photo/cedec2020_ff5">
+            <div class="ArticlePhotos-Default-Image">
+              <div
+  class="ImageFrame-Default"
+   data-fit="cover">
+    <img
+    class="ImageFrame-Default-MainImage"
+    src="https://realsound.jp/wp-content/uploads/2020/09/cedec2020_ff5.jpg"
+    alt="専用のフェイシャルアニメーションが存在する場合、自動生成されたSaccadeは無視される。"
+    width="102"
+    height="64"
+     loading="lazy"  >
+</div>
+            </div>
+          </a>
+        </li>
+                              <li class="ArticlePhotos-Default-Item">
+          <a class="ArticlePhotos-Default-Link" href="https://realsound.jp/tech/2020/09/post-615829.html/photo/cedec2020_ff6">
+            <div class="ArticlePhotos-Default-Image">
+              <div
+  class="ImageFrame-Default"
+   data-fit="cover">
+    <img
+    class="ImageFrame-Default-MainImage"
+    src="https://realsound.jp/wp-content/uploads/2020/09/cedec2020_ff6.jpg"
+    alt="例えばエアリスのリップをクラウドのボイスで再生しても壊れない。"
+    width="102"
+    height="64"
+     loading="lazy"  >
+</div>
+            </div>
+          </a>
+        </li>
+                              <li class="ArticlePhotos-Default-Item">
+          <a class="ArticlePhotos-Default-Link" href="https://realsound.jp/tech/2020/09/post-615829.html/photo/cedec2020_ff7">
+            <div class="ArticlePhotos-Default-Image">
+              <div
+  class="ImageFrame-Default"
+   data-fit="cover">
+    <img
+    class="ImageFrame-Default-MainImage"
+    src="https://realsound.jp/wp-content/uploads/2020/09/cedec2020_ff7.jpg"
+    alt="動いているがボイスと合っていないというのは、目視で確認する必要があるため確認コストが高い。"
+    width="102"
+    height="64"
+     loading="lazy"  >
+</div>
+            </div>
+          </a>
+        </li>
+                              <li class="ArticlePhotos-Default-Item">
+          <a class="ArticlePhotos-Default-Link" href="https://realsound.jp/tech/2020/09/post-615829.html/photo/cedec2020_ff8">
+            <div class="ArticlePhotos-Default-Image">
+              <div
+  class="ImageFrame-Default"
+   data-fit="cover">
+    <img
+    class="ImageFrame-Default-MainImage"
+    src="https://realsound.jp/wp-content/uploads/2020/09/cedec2020_ff8.jpg"
+    alt="今までリアルタイムイベントのキャラクターの感情は手動で行っていた。"
+    width="102"
+    height="64"
+     loading="lazy"  >
+</div>
+            </div>
+          </a>
+        </li>
+                              <li class="ArticlePhotos-Default-Item">
+          <a class="ArticlePhotos-Default-Link" href="https://realsound.jp/tech/2020/09/post-615829.html/photo/cedec2020_ff9">
+            <div class="ArticlePhotos-Default-Image">
+              <div
+  class="ImageFrame-Default"
+   data-fit="cover">
+    <img
+    class="ImageFrame-Default-MainImage"
+    src="https://realsound.jp/wp-content/uploads/2020/09/cedec2020_ff9.jpg"
+    alt="感情パラメーターの変化に合わせて、円環モデルの中でサンプリングする位置が変わる。怒りの時は他の感情よりも速く変化するなど、感情によって微妙に調整。"
+    width="102"
+    height="64"
+     loading="lazy"  >
+</div>
+            </div>
+          </a>
+        </li>
+            </ul>
+</section>
+                <div class="ArticleDetail-Related">
+    <ul class="ArticleDetail-TagList" data-department="tech">
+      <li class="ArticleDetail-TagList-Item">
+      <a class="ArticleDetail-TagList-Link" href="https://realsound.jp/tag/final-fantasy-vii-remake">FINAL FANTASY VII REMAKE</a>
+    </li>
+      <li class="ArticleDetail-TagList-Item">
+      <a class="ArticleDetail-TagList-Link" href="https://realsound.jp/person/about/998996">真狩祐志</a>
+    </li>
+      <li class="ArticleDetail-TagList-Item">
+      <a class="ArticleDetail-TagList-Link" href="https://realsound.jp/tag/ff7%e3%83%aa%e3%83%a1%e3%82%a4%e3%82%af">FF7リメイク</a>
+    </li>
+  </ul>
+</div>
+                                <div class="BackLink-Default">
+  <a
+  class="Button-Mini"
+  href="https://realsound.jp/tech/category/column"
+  >一覧に戻る</a>
+</div>
+                          </div>
+            <div class="Share-Default">
+  <p class="Share-Default-Text">SHARE</p>
+  <ul class="Share-Default-List">
+          <li class="Share-Default-Item">
+        <a
+          class="Share-Default-Link"
+          href="https://www.facebook.com/share.php?u=https%3A%2F%2Frealsound.jp%2Ftech%2F2020%2F09%2Fpost-615829.html"
+          target="_blank"
+          rel="noreferrer"
+        >
+          <img
+            class="Share-Default-Image"
+            src="https://realsound.jp/wp-content/themes/realsound2026/assets/image/common/icon-share-facebook.svg"
+            alt="Facebook でシェア"
+            width="24"
+            height="24"
+          >
+        </a>
+      </li>
+          <li class="Share-Default-Item">
+        <a
+          class="Share-Default-Link"
+          href="https://x.com/share?url=https%3A%2F%2Frealsound.jp%2Ftech%2F2020%2F09%2Fpost-615829.html&#038;via=realsound_tech&#038;related=realsound_tech&#038;text=%E3%80%8EFF7%E3%83%AA%E3%83%A1%E3%82%A4%E3%82%AF%E3%80%8F%E5%90%84%E3%82%AD%E3%83%A3%E3%83%A9%E3%81%AE%E7%9C%BC%E3%82%84%E5%8F%A3%E3%81%AE%E5%8B%95%E3%81%8D%E3%82%92%E8%87%AA%E5%8B%95%E7%94%9F%E6%88%90%E3%81%97%E3%81%9F%E6%8A%80%E8%A1%93%E3%81%A8%E3%81%AF%EF%BC%9F"
+          target="_blank"
+          rel="noreferrer"
+        >
+          <img
+            class="Share-Default-Image"
+            src="https://realsound.jp/wp-content/themes/realsound2026/assets/image/common/icon-x.svg"
+            alt="X でシェア"
+            width="24"
+            height="24"
+          >
+        </a>
+      </li>
+          <li class="Share-Default-Item">
+        <a
+          class="Share-Default-Link"
+          href="https://b.hatena.ne.jp/add?mode=confirm&#038;url=https%3A%2F%2Frealsound.jp%2Ftech%2F2020%2F09%2Fpost-615829.html&#038;title=%E3%80%8EFF7%E3%83%AA%E3%83%A1%E3%82%A4%E3%82%AF%E3%80%8F%E5%90%84%E3%82%AD%E3%83%A3%E3%83%A9%E3%81%AE%E7%9C%BC%E3%82%84%E5%8F%A3%E3%81%AE%E5%8B%95%E3%81%8D%E3%82%92%E8%87%AA%E5%8B%95%E7%94%9F%E6%88%90%E3%81%97%E3%81%9F%E6%8A%80%E8%A1%93%E3%81%A8%E3%81%AF%EF%BC%9F"
+          target="_blank"
+          rel="noreferrer"
+        >
+          <img
+            class="Share-Default-Image"
+            src="https://realsound.jp/wp-content/themes/realsound2026/assets/image/common/icon-share-hatena.svg"
+            alt="はてなブックマークに追加"
+            width="24"
+            height="24"
+          >
+        </a>
+      </li>
+          <li class="Share-Default-Item">
+        <a
+          class="Share-Default-Link"
+          href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Frealsound.jp%2Ftech%2F2020%2F09%2Fpost-615829.html"
+          target="_blank"
+          rel="noreferrer"
+        >
+          <img
+            class="Share-Default-Image"
+            src="https://realsound.jp/wp-content/themes/realsound2026/assets/image/common/icon-share-line.svg"
+            alt="LINE で送る"
+            width="24"
+            height="24"
+          >
+        </a>
+      </li>
+      </ul>
+</div>
+          </div>
+        </article>
+                <template data-ad-device="pc">
+      <div class="Ad-Slot" data-placement="article-bottom">
+                      <div
+          class="Ad-Slot-Item"
+           data-ad-part="taboola"        >
+          <!--taboola_below-->
+<div id="taboola-below-article-thumbnails-desktop"></div><script type="text/javascript">window._taboola = window._taboola || [];_taboola.push({"mode":"alternating-thumbnails-a","container":"taboola-below-article-thumbnails-desktop","placement":"Below article Thumbnails Desktop","target_type":"mix"});</script>
+<!--//taboola_below-->
+        </div>
+                      <div
+          class="Ad-Slot-Item"
+           id="ad_entryBottom" data-ad-part="pc_entry_bottom"        >
+          <!--pc_entry_bottom-->
+<div style="width: 100%;">
+<!-- rs_pc_multiplex -->
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-format="autorelaxed"
+     data-ad-client="ca-pub-4337364228821047"
+　  data-matched-content-rows-num="2"
+     data-matched-content-columns-num="2"
+     data-matched-content-ui-type="image_stacked"
+     data-ad-slot="3366124858"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+</div>
+<!--//pc_entry_bottom-->
+        </div>
+          </div>
+      </template>
+          <template data-ad-device="sp">
+      <div class="Ad-Slot" data-placement="article-bottom">
+                      <div
+          class="Ad-Slot-Item"
+           data-ad-part="sp_adsense1"        >
+          <!--sp_adsense1_tech-->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4337364228821047"
+     crossorigin="anonymous"></script>
+<!-- rs_sp_inline02 -->
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-4337364228821047"
+     data-ad-slot="3879248872"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+<!--//sp_adsense1_tech-->
+        </div>
+                      <div
+          class="Ad-Slot-Item"
+           data-ad-part="taboola"        >
+          <!--taboola_below-->
+<div id="taboola-below-article-thumbnails-sp"></div><script type="text/javascript">window._taboola = window._taboola || [];_taboola.push({"mode":"alternating-thumbnails-a","container":"taboola-below-article-thumbnails-sp","placement":"Below article Thumbnails SP","target_type":"mix"});</script>
+<!--//taboola_below-->
+        </div>
+                      <div
+          class="Ad-Slot-Item"
+           id="inline03" data-ad-part="sp_adsense2"        >
+          <!--sp_adsense2_tech-->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4337364228821047" crossorigin="anonymous"></script>
+<!-- rs_sp_inline03 -->
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-4337364228821047"
+     data-ad-slot="1037581162"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+
+<!--//sp_adsense2_tech-->
+        </div>
+          </div>
+      </template>
+    <script>
+window.rsAdDevice.activate();
+</script>
+      </main>
+      <aside class="Layout-TwoColumn-Sidebar">
+        <div class="Layout-TwoColumn-SidebarInner">
+          <div class="Sidebar-Media">
+          <template data-ad-device="pc">
+      <div class="Ad-Slot" data-placement="sidebar-top">
+                      <div
+          class="Ad-Slot-Item"
+           data-ad-part="pc_side_1"        >
+          <!--pc_side_1_tech-->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4337364228821047" crossorigin="anonymous"></script>
+<ins class="adsbygoogle"
+     style="display:inline-block;width:300px;height:600px"
+     data-ad-client="ca-pub-4337364228821047"
+     data-ad-slot="7380820662"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+
+<!--//pc_side_1_tech-->
+        </div>
+          </div>
+      </template>
+    <script>
+window.rsAdDevice.activate();
+</script>
+  <section
+  class="Sidebar-MediaRanking"
+   data-department="tech">
+  <h2 class="Sidebar-MediaRanking-Heading">RANKING</h2>
+  <ol class="Sidebar-MediaRanking-List">
+                <li class="Sidebar-MediaRanking-Item" data-department="tech">
+        <a class="Sidebar-MediaRanking-Link" href="https://realsound.jp/tech/2026/12/post-2611227.html">
+                      <div
+              class="Sidebar-MediaRanking-Image"
+                          >
+              <div
+  class="ImageFrame-Default"
+   data-fit="contain" data-background="blur">
+      <img
+      class="ImageFrame-Default-BlurImage"
+      src="https://realsound.jp/wp-content/uploads/2026/12/20261213-tsujichan-99.jpeg"
+      alt=""
+      width="315"
+      height="210"
+       loading="lazy"    >
+    <img
+    class="ImageFrame-Default-MainImage"
+    src="https://realsound.jp/wp-content/uploads/2026/12/20261213-tsujichan-99.jpeg"
+    alt=""
+    width="315"
+    height="210"
+     loading="lazy"  >
+</div>
+            </div>
+                    <div class="Sidebar-MediaRanking-Body">
+                          <div class="Sidebar-MediaRanking-Labels">
+                <p class="Sidebar-MediaRanking-TypeLabel">NEWS</p>
+              </div>
+                        <p class="Sidebar-MediaRanking-Title">辻希美、第5子・夢空ちゃんと大掃除</p>
+          </div>
+        </a>
+      </li>
+                <li class="Sidebar-MediaRanking-Item" data-department="tech">
+        <a class="Sidebar-MediaRanking-Link" href="https://realsound.jp/tech/2026/12/post-2620478.html">
+                      <div
+              class="Sidebar-MediaRanking-Image"
+                          >
+              <div
+  class="ImageFrame-Default"
+   data-fit="contain" data-background="blur">
+      <img
+      class="ImageFrame-Default-BlurImage"
+      src="https://realsound.jp/wp-content/uploads/2026/12/20261218-nishinomiki-99.jpeg"
+      alt=""
+      width="315"
+      height="210"
+       loading="lazy"    >
+    <img
+    class="ImageFrame-Default-MainImage"
+    src="https://realsound.jp/wp-content/uploads/2026/12/20261218-nishinomiki-99.jpeg"
+    alt=""
+    width="315"
+    height="210"
+     loading="lazy"  >
+</div>
+            </div>
+                    <div class="Sidebar-MediaRanking-Body">
+                          <div class="Sidebar-MediaRanking-Labels">
+                <p class="Sidebar-MediaRanking-TypeLabel">NEWS</p>
+              </div>
+                        <p class="Sidebar-MediaRanking-Title">西野未姫、ワンオペ育児の苦労語る</p>
+          </div>
+        </a>
+      </li>
+                <li class="Sidebar-MediaRanking-Item" data-department="tech">
+        <a class="Sidebar-MediaRanking-Link" href="https://realsound.jp/tech/2026/12/post-2617735.html">
+                      <div
+              class="Sidebar-MediaRanking-Image"
+                          >
+              <div
+  class="ImageFrame-Default"
+   data-fit="contain" data-background="none">
+    <img
+    class="ImageFrame-Default-MainImage"
+    src="https://realsound.jp/wp-content/uploads/2026/12/20261217-agelessinterview-10-700x468.jpeg"
+    alt=""
+    width="315"
+    height="210"
+     loading="lazy"  >
+</div>
+            </div>
+                    <div class="Sidebar-MediaRanking-Body">
+                          <div class="Sidebar-MediaRanking-Labels">
+                <p class="Sidebar-MediaRanking-TypeLabel">COLUMN</p>
+              </div>
+                        <p class="Sidebar-MediaRanking-Title">小田切ヒロ×玉野P『エイジレスボーイズ』対談</p>
+          </div>
+        </a>
+      </li>
+                <li class="Sidebar-MediaRanking-Item" data-department="tech">
+        <a class="Sidebar-MediaRanking-Link" href="https://realsound.jp/tech/2026/12/post-2620824.html">
+                    <div class="Sidebar-MediaRanking-Body">
+                          <div class="Sidebar-MediaRanking-Labels">
+                <p class="Sidebar-MediaRanking-TypeLabel">COLUMN</p>
+              </div>
+                        <p class="Sidebar-MediaRanking-Title">LE SSERAFIMはなぜ世界を熱狂させるのか？</p>
+          </div>
+        </a>
+      </li>
+                <li class="Sidebar-MediaRanking-Item" data-department="tech">
+        <a class="Sidebar-MediaRanking-Link" href="https://realsound.jp/tech/2026/12/post-2620609.html">
+                    <div class="Sidebar-MediaRanking-Body">
+                          <div class="Sidebar-MediaRanking-Labels">
+                <p class="Sidebar-MediaRanking-TypeLabel">NEWS</p>
+              </div>
+                        <p class="Sidebar-MediaRanking-Title">渡辺美奈代、ソロデビュー40周年を祝うVlog公開</p>
+          </div>
+        </a>
+      </li>
+                <li class="Sidebar-MediaRanking-Item" data-department="tech">
+        <a class="Sidebar-MediaRanking-Link" href="https://realsound.jp/tech/2026/12/post-2619750.html">
+                    <div class="Sidebar-MediaRanking-Body">
+                          <div class="Sidebar-MediaRanking-Labels">
+                <p class="Sidebar-MediaRanking-TypeLabel">NEWS</p>
+              </div>
+                        <p class="Sidebar-MediaRanking-Title">森香澄、意外な私生活を告白</p>
+          </div>
+        </a>
+      </li>
+                <li class="Sidebar-MediaRanking-Item" data-department="tech">
+        <a class="Sidebar-MediaRanking-Link" href="https://realsound.jp/tech/2026/12/post-2617087.html">
+                    <div class="Sidebar-MediaRanking-Body">
+                          <div class="Sidebar-MediaRanking-Labels">
+                <p class="Sidebar-MediaRanking-TypeLabel">NEWS</p>
+              </div>
+                        <p class="Sidebar-MediaRanking-Title">『パックマン』×「らぶいーず」初コラボ</p>
+          </div>
+        </a>
+      </li>
+                <li class="Sidebar-MediaRanking-Item" data-department="tech">
+        <a class="Sidebar-MediaRanking-Link" href="https://realsound.jp/tech/2026/12/post-2615229.html">
+                    <div class="Sidebar-MediaRanking-Body">
+                          <div class="Sidebar-MediaRanking-Labels">
+                <p class="Sidebar-MediaRanking-TypeLabel">NEWS</p>
+              </div>
+                        <p class="Sidebar-MediaRanking-Title">ヒカル、“40億”のマンションを売却か</p>
+          </div>
+        </a>
+      </li>
+                <li class="Sidebar-MediaRanking-Item" data-department="tech">
+        <a class="Sidebar-MediaRanking-Link" href="https://realsound.jp/tech/2026/12/post-2619414.html">
+                    <div class="Sidebar-MediaRanking-Body">
+                          <div class="Sidebar-MediaRanking-Labels">
+                <p class="Sidebar-MediaRanking-TypeLabel">NEWS</p>
+              </div>
+                        <p class="Sidebar-MediaRanking-Title">辻本達規＆松井珠理奈、夫婦で高山旅行Vlog</p>
+          </div>
+        </a>
+      </li>
+                <li class="Sidebar-MediaRanking-Item" data-department="tech">
+        <a class="Sidebar-MediaRanking-Link" href="https://realsound.jp/tech/2026/12/post-2619887.html">
+                    <div class="Sidebar-MediaRanking-Body">
+                          <div class="Sidebar-MediaRanking-Labels">
+                <p class="Sidebar-MediaRanking-TypeLabel">NEWS</p>
+              </div>
+                        <p class="Sidebar-MediaRanking-Title">『FGO』クリスマスイベント開催</p>
+          </div>
+        </a>
+      </li>
+      </ol>
+</section>
+  <section
+  class="Sidebar-NewPosts"
+   data-department="tech">
+  <h2 class="Sidebar-NewPosts-Heading">NEW TOPICS</h2>
+  <ul class="Sidebar-NewPosts-List">
+                <li class="Sidebar-NewPosts-Item" data-department="tech">
+        <a class="Sidebar-NewPosts-Link" href="https://realsound.jp/tech/2026/12/post-2621679.html">
+          <div
+            class="Sidebar-NewPosts-Image"
+                      >
+            <div
+  class="ImageFrame-Default"
+   data-fit="contain" data-background="none">
+    <img
+    class="ImageFrame-Default-MainImage"
+    src="https://realsound.jp/wp-content/uploads/2026/12/20261220-yazawa-99-702x468.jpg"
+    alt=""
+    width="180"
+    height="120"
+     loading="lazy"  >
+</div>
+          </div>
+          <div class="Sidebar-NewPosts-Body">
+                          <div class="Sidebar-NewPosts-Labels">
+                                                  <p class="Sidebar-NewPosts-TypeLabel">NEWS</p>
+                              </div>
+                        <p class="Sidebar-NewPosts-Title">コンセント3個口・Type-C・Type-Aがひとつに　ヤザワコーポレーションがコード付き極小USBタップを発売</p>
+            <p class="Sidebar-NewPosts-Date">
+              <time datetime="2026-12-20">2026.12.20</time>
+            </p>
+          </div>
+        </a>
+      </li>
+                <li class="Sidebar-NewPosts-Item" data-department="tech">
+        <a class="Sidebar-NewPosts-Link" href="https://realsound.jp/tech/2026/12/post-2620994.html">
+          <div
+            class="Sidebar-NewPosts-Image"
+                      >
+            <div
+  class="ImageFrame-Default"
+   data-fit="contain" data-background="none">
+    <img
+    class="ImageFrame-Default-MainImage"
+    src="https://realsound.jp/wp-content/uploads/2026/12/20261218-swatch-99-624x468.jpg"
+    alt=""
+    width="180"
+    height="120"
+     loading="lazy"  >
+</div>
+          </div>
+          <div class="Sidebar-NewPosts-Body">
+                          <div class="Sidebar-NewPosts-Labels">
+                                                  <p class="Sidebar-NewPosts-TypeLabel">NEWS</p>
+                              </div>
+                        <p class="Sidebar-NewPosts-Title">羊を描いた22Kゴールド製ローターを搭載　ブランパン『ヴィルレ トラディショナル チャイニーズ カレンダー』2027年モデル</p>
+            <p class="Sidebar-NewPosts-Date">
+              <time datetime="2026-12-20">2026.12.20</time>
+            </p>
+          </div>
+        </a>
+      </li>
+                <li class="Sidebar-NewPosts-Item" data-department="tech">
+        <a class="Sidebar-NewPosts-Link" href="https://realsound.jp/tech/2026/12/post-2620985.html">
+          <div
+            class="Sidebar-NewPosts-Image"
+                      >
+            <div
+  class="ImageFrame-Default"
+   data-fit="contain" data-background="blur">
+      <img
+      class="ImageFrame-Default-BlurImage"
+      src="https://realsound.jp/wp-content/uploads/2026/12/20261218-kikuchiami-99.jpeg"
+      alt=""
+      width="180"
+      height="120"
+       loading="lazy"    >
+    <img
+    class="ImageFrame-Default-MainImage"
+    src="https://realsound.jp/wp-content/uploads/2026/12/20261218-kikuchiami-99.jpeg"
+    alt=""
+    width="180"
+    height="120"
+     loading="lazy"  >
+</div>
+          </div>
+          <div class="Sidebar-NewPosts-Body">
+                          <div class="Sidebar-NewPosts-Labels">
+                                                  <p class="Sidebar-NewPosts-TypeLabel">NEWS</p>
+                              </div>
+                        <p class="Sidebar-NewPosts-Title">菊地亜美、マレーシアから一時帰国で怒涛の1週間　盛りだくさんの内容にファン「長尺vlog嬉しすぎる」</p>
+            <p class="Sidebar-NewPosts-Date">
+              <time datetime="2026-12-20">2026.12.20</time>
+            </p>
+          </div>
+        </a>
+      </li>
+                <li class="Sidebar-NewPosts-Item" data-department="tech">
+        <a class="Sidebar-NewPosts-Link" href="https://realsound.jp/tech/2026/12/post-2620609.html">
+          <div
+            class="Sidebar-NewPosts-Image"
+                      >
+            <div
+  class="ImageFrame-Default"
+   data-fit="contain" data-background="blur">
+      <img
+      class="ImageFrame-Default-BlurImage"
+      src="https://realsound.jp/wp-content/uploads/2026/12/20261218-minayo-99.jpeg"
+      alt=""
+      width="180"
+      height="120"
+       loading="lazy"    >
+    <img
+    class="ImageFrame-Default-MainImage"
+    src="https://realsound.jp/wp-content/uploads/2026/12/20261218-minayo-99.jpeg"
+    alt=""
+    width="180"
+    height="120"
+     loading="lazy"  >
+</div>
+          </div>
+          <div class="Sidebar-NewPosts-Body">
+                          <div class="Sidebar-NewPosts-Labels">
+                                                  <p class="Sidebar-NewPosts-TypeLabel">NEWS</p>
+                              </div>
+                        <p class="Sidebar-NewPosts-Title">渡辺美奈代、ソロデビュー40周年を祝うVlog公開　「長くステイしたくなっちゃう」星野リゾートの豪華スイート満喫</p>
+            <p class="Sidebar-NewPosts-Date">
+              <time datetime="2026-12-20">2026.12.20</time>
+            </p>
+          </div>
+        </a>
+      </li>
+                <li class="Sidebar-NewPosts-Item" data-department="tech">
+        <a class="Sidebar-NewPosts-Link" href="https://realsound.jp/tech/2026/12/post-2620660.html">
+          <div
+            class="Sidebar-NewPosts-Image"
+                      >
+            <div
+  class="ImageFrame-Default"
+   data-fit="contain" data-background="none">
+    <img
+    class="ImageFrame-Default-MainImage"
+    src="https://realsound.jp/wp-content/uploads/2026/12/20261218-bayoutuber-99-702x395.jpeg"
+    alt=""
+    width="180"
+    height="120"
+     loading="lazy"  >
+</div>
+          </div>
+          <div class="Sidebar-NewPosts-Body">
+                          <div class="Sidebar-NewPosts-Labels">
+                                                  <p class="Sidebar-NewPosts-TypeLabel">NEWS</p>
+                              </div>
+                        <p class="Sidebar-NewPosts-Title">“世界初男性VTuber”ばあちゃるの後継者は誰だ？　新人男性VTuber「帳区」4名が襲名選手権に挑むコラボ動画公開</p>
+            <p class="Sidebar-NewPosts-Date">
+              <time datetime="2026-12-19">2026.12.19</time>
+            </p>
+          </div>
+        </a>
+      </li>
+      </ul>
+</section>
+          <template data-ad-device="pc">
+      <div class="Ad-Slot" data-placement="sidebar-bottom">
+                      <div
+          class="Ad-Slot-Item"
+           data-ad-part="pc_side_2"        >
+          <!--pc_side_2-->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4337364228821047" crossorigin="anonymous"></script>
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-4337364228821047"
+     data-ad-slot="4990197712"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+<!--//pc_side_2-->
+        </div>
+                      <div
+          class="Ad-Slot-Item"
+           data-ad-part="pc_side_3"        >
+          <!--pc_side_3-->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4337364228821047" crossorigin="anonymous"></script>
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-4337364228821047"
+     data-ad-slot="6159344507"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+
+<!--//pc_side_3-->
+        </div>
+          </div>
+      </template>
+    <script>
+window.rsAdDevice.activate();
+</script>
+</div>
+        </div>
+      </aside>
+    </div>
+    <div class="ArticleLists-Default">
+      <section
+  class="ArticleLists-Section"
+  >
+  <h2 class="ArticleLists-Section-Heading">「コラム」の最新記事</h2>
+  <ul class="ArticleLists-Section-List">
+                <li
+        class="ArticleLists-Section-Item"
+         data-department="tech"      >
+        <a class="ArticleLists-Section-Link" href="https://realsound.jp/tech/2026/12/post-2620266.html">
+          <div
+            class="ArticleLists-Section-Image"
+                      >
+            <div
+  class="ImageFrame-Default"
+   data-fit="contain" data-background="none">
+    <img
+    class="ImageFrame-Default-MainImage"
+    src="https://realsound.jp/wp-content/uploads/2026/12/20261221-gacha-99-702x395.jpg"
+    alt=""
+    width="336"
+    height="224"
+     loading="lazy"  >
+</div>
+          </div>
+                                <p class="ArticleLists-Section-TypeLabel">COLUMN</p>
+                    <p class="ArticleLists-Section-Title">変化するソシャゲの「ガチャ事情」　“天井すり抜け”を廃止した『白銀の城』や『アズプロ』の例から考える</p>
+          <p class="ArticleLists-Section-Date">
+            <time datetime="2026-12-19">2026.12.19</time>
+          </p>
+        </a>
+      </li>
+                <li
+        class="ArticleLists-Section-Item"
+         data-department="tech"      >
+        <a class="ArticleLists-Section-Link" href="https://realsound.jp/tech/2026/12/post-2619798.html">
+          <div
+            class="ArticleLists-Section-Image"
+                      >
+            <div
+  class="ImageFrame-Default"
+   data-fit="contain" data-background="none">
+    <img
+    class="ImageFrame-Default-MainImage"
+    src="https://realsound.jp/wp-content/uploads/2026/12/20261218-redmajic-99-624x468.jpeg"
+    alt=""
+    width="336"
+    height="224"
+     loading="lazy"  >
+</div>
+          </div>
+                                <p class="ArticleLists-Section-TypeLabel">SERIES</p>
+                    <p class="ArticleLists-Section-Title">水冷と空冷を搭載、背面も光る！ ギミックも面白いゲーミングスマホ『REDMAGIC 12 Pro』日本上陸</p>
+          <p class="ArticleLists-Section-Date">
+            <time datetime="2026-12-19">2026.12.19</time>
+          </p>
+        </a>
+      </li>
+                <li
+        class="ArticleLists-Section-Item"
+         data-department="tech"      >
+        <a class="ArticleLists-Section-Link" href="https://realsound.jp/tech/2026/12/post-2617190.html">
+          <div
+            class="ArticleLists-Section-Image"
+                      >
+            <div
+  class="ImageFrame-Default"
+   data-fit="contain" data-background="none">
+    <img
+    class="ImageFrame-Default-MainImage"
+    src="https://realsound.jp/wp-content/uploads/2026/12/20261218-amenochihareonnna-99-662x468.jpg"
+    alt=""
+    width="336"
+    height="224"
+     loading="lazy"  >
+</div>
+          </div>
+                                <p class="ArticleLists-Section-TypeLabel">COLUMN</p>
+                    <p class="ArticleLists-Section-Title">ゲームフリークの新作は“魔法少女×洗濯”!?　日常を遊びに変える『雨のちハレ女』先行プレイレポート</p>
+          <p class="ArticleLists-Section-Date">
+            <time datetime="2026-12-18">2026.12.18</time>
+          </p>
+        </a>
+      </li>
+                <li
+        class="ArticleLists-Section-Item"
+         data-department="tech"      >
+        <a class="ArticleLists-Section-Link" href="https://realsound.jp/tech/2026/12/post-2619757.html">
+          <div
+            class="ArticleLists-Section-Image"
+                      >
+            <div
+  class="ImageFrame-Default"
+   data-fit="contain" data-background="none">
+    <img
+    class="ImageFrame-Default-MainImage"
+    src="https://realsound.jp/wp-content/uploads/2026/12/20261218-intel-99-624x468.jpeg"
+    alt=""
+    width="336"
+    height="224"
+     loading="lazy"  >
+</div>
+          </div>
+                                <p class="ArticleLists-Section-TypeLabel">COLUMN</p>
+                    <p class="ArticleLists-Section-Title">インテルが今年を総括　AI需要の拡大を追い風に「Nova Lake」など2027年の製品展開を説明</p>
+          <p class="ArticleLists-Section-Date">
+            <time datetime="2026-12-18">2026.12.18</time>
+          </p>
+        </a>
+      </li>
+      </ul>
+</section>
+      <section
+  class="ArticleLists-Section"
+  >
+  <h2 class="ArticleLists-Section-Heading">いま、読まれている記事</h2>
+  <ul class="ArticleLists-Section-List">
+                <li
+        class="ArticleLists-Section-Item"
+         data-department="tech"      >
+        <a class="ArticleLists-Section-Link" href="https://realsound.jp/tech/2026/12/post-2611227.html">
+          <div
+            class="ArticleLists-Section-Image"
+                      >
+            <div
+  class="ImageFrame-Default"
+   data-fit="contain" data-background="blur">
+      <img
+      class="ImageFrame-Default-BlurImage"
+      src="https://realsound.jp/wp-content/uploads/2026/12/20261213-tsujichan-99.jpeg"
+      alt=""
+      width="336"
+      height="224"
+       loading="lazy"    >
+    <img
+    class="ImageFrame-Default-MainImage"
+    src="https://realsound.jp/wp-content/uploads/2026/12/20261213-tsujichan-99.jpeg"
+    alt=""
+    width="336"
+    height="224"
+     loading="lazy"  >
+</div>
+          </div>
+                                <p class="ArticleLists-Section-TypeLabel">NEWS</p>
+                    <p class="ArticleLists-Section-Title">辻希美、第5子・夢空ちゃんと大掃除</p>
+          <p class="ArticleLists-Section-Date">
+            <time datetime="2026-12-13">2026.12.13</time>
+          </p>
+        </a>
+      </li>
+                <li
+        class="ArticleLists-Section-Item"
+         data-department="tech"      >
+        <a class="ArticleLists-Section-Link" href="https://realsound.jp/tech/2026/12/post-2620478.html">
+          <div
+            class="ArticleLists-Section-Image"
+                      >
+            <div
+  class="ImageFrame-Default"
+   data-fit="contain" data-background="blur">
+      <img
+      class="ImageFrame-Default-BlurImage"
+      src="https://realsound.jp/wp-content/uploads/2026/12/20261218-nishinomiki-99.jpeg"
+      alt=""
+      width="336"
+      height="224"
+       loading="lazy"    >
+    <img
+    class="ImageFrame-Default-MainImage"
+    src="https://realsound.jp/wp-content/uploads/2026/12/20261218-nishinomiki-99.jpeg"
+    alt=""
+    width="336"
+    height="224"
+     loading="lazy"  >
+</div>
+          </div>
+                                <p class="ArticleLists-Section-TypeLabel">NEWS</p>
+                    <p class="ArticleLists-Section-Title">西野未姫、ワンオペ育児の苦労語る</p>
+          <p class="ArticleLists-Section-Date">
+            <time datetime="2026-12-19">2026.12.19</time>
+          </p>
+        </a>
+      </li>
+                <li
+        class="ArticleLists-Section-Item"
+         data-department="tech"      >
+        <a class="ArticleLists-Section-Link" href="https://realsound.jp/tech/2026/12/post-2617735.html">
+          <div
+            class="ArticleLists-Section-Image"
+                      >
+            <div
+  class="ImageFrame-Default"
+   data-fit="contain" data-background="none">
+    <img
+    class="ImageFrame-Default-MainImage"
+    src="https://realsound.jp/wp-content/uploads/2026/12/20261217-agelessinterview-10-700x468.jpeg"
+    alt=""
+    width="336"
+    height="224"
+     loading="lazy"  >
+</div>
+          </div>
+                                <p class="ArticleLists-Section-TypeLabel">COLUMN</p>
+                    <p class="ArticleLists-Section-Title">小田切ヒロ×玉野P『エイジレスボーイズ』対談</p>
+          <p class="ArticleLists-Section-Date">
+            <time datetime="2026-12-17">2026.12.17</time>
+          </p>
+        </a>
+      </li>
+                <li
+        class="ArticleLists-Section-Item"
+         data-department="tech"      >
+        <a class="ArticleLists-Section-Link" href="https://realsound.jp/tech/2026/12/post-2620824.html">
+          <div
+            class="ArticleLists-Section-Image"
+                      >
+            <div
+  class="ImageFrame-Default"
+   data-fit="contain" data-background="blur">
+      <img
+      class="ImageFrame-Default-BlurImage"
+      src="https://realsound.jp/wp-content/uploads/2026/12/20261218-lesserafimtourabema-10-702x395.jpg"
+      alt=""
+      width="336"
+      height="224"
+       loading="lazy"    >
+    <img
+    class="ImageFrame-Default-MainImage"
+    src="https://realsound.jp/wp-content/uploads/2026/12/20261218-lesserafimtourabema-10-702x395.jpg"
+    alt=""
+    width="336"
+    height="224"
+     loading="lazy"  >
+</div>
+          </div>
+                                <p class="ArticleLists-Section-TypeLabel">COLUMN</p>
+                    <p class="ArticleLists-Section-Title">LE SSERAFIMはなぜ世界を熱狂させるのか？</p>
+          <p class="ArticleLists-Section-Date">
+            <time datetime="2026-12-19">2026.12.19</time>
+          </p>
+        </a>
+      </li>
+      </ul>
+</section>
+            <section
+  class="ArticleLists-Section"
+  >
+  <h2 class="ArticleLists-Section-Heading">同じタグの記事</h2>
+  <ul class="ArticleLists-Section-List">
+                <li
+        class="ArticleLists-Section-Item"
+         data-department="book"      >
+        <a class="ArticleLists-Section-Link" href="https://realsound.jp/book/2026/12/post-2614394.html">
+          <div
+            class="ArticleLists-Section-Image"
+                      >
+            <div
+  class="ImageFrame-Default"
+   data-fit="contain" data-background="blur">
+      <img
+      class="ImageFrame-Default-BlurImage"
+      src="https://realsound.jp/wp-content/uploads/2026/12/20261216-imart-00-625x468.jpg"
+      alt=""
+      width="336"
+      height="224"
+       loading="lazy"    >
+    <img
+    class="ImageFrame-Default-MainImage"
+    src="https://realsound.jp/wp-content/uploads/2026/12/20261216-imart-00-625x468.jpg"
+    alt=""
+    width="336"
+    height="224"
+     loading="lazy"  >
+</div>
+          </div>
+                                <p class="ArticleLists-Section-TypeLabel">EVENT</p>
+                    <p class="ArticleLists-Section-Title">マンガ市場の成長鈍化、KADOKAWAはどう乗り越える？　「IMART2026」基調講演レポ</p>
+          <p class="ArticleLists-Section-Date">
+            <time datetime="2026-12-17">2026.12.17</time>
+          </p>
+        </a>
+      </li>
+                <li
+        class="ArticleLists-Section-Item"
+         data-department="tech"      >
+        <a class="ArticleLists-Section-Link" href="https://realsound.jp/tech/2026/06/post-2414698.html">
+          <div
+            class="ArticleLists-Section-Image"
+                      >
+            <div
+  class="ImageFrame-Default"
+   data-fit="contain" data-background="none">
+    <img
+    class="ImageFrame-Default-MainImage"
+    src="https://realsound.jp/wp-content/uploads/2026/06/20260603-killgames-99-702x284.jpeg"
+    alt=""
+    width="336"
+    height="224"
+     loading="lazy"  >
+</div>
+          </div>
+                                <p class="ArticleLists-Section-TypeLabel">COLUMN</p>
+                    <p class="ArticleLists-Section-Title">米カリフォルニアで「ゲーム保護法案」が前進　運営型ゲームの“終わり方”をめぐる論争と日本の事情とは</p>
+          <p class="ArticleLists-Section-Date">
+            <time datetime="2026-06-03">2026.06.03</time>
+          </p>
+        </a>
+      </li>
+                <li
+        class="ArticleLists-Section-Item"
+         data-department="movie"      >
+        <a class="ArticleLists-Section-Link" href="https://realsound.jp/movie/2025/08/post-2134860.html">
+          <div
+            class="ArticleLists-Section-Image"
+                      >
+            <div
+  class="ImageFrame-Default"
+   data-fit="contain" data-background="none">
+    <img
+    class="ImageFrame-Default-MainImage"
+    src="https://realsound.jp/wp-content/uploads/2025/08/20250825-panty-02-331x468.jpg"
+    alt=""
+    width="336"
+    height="224"
+     loading="lazy"  >
+</div>
+          </div>
+                                <p class="ArticleLists-Section-TypeLabel">ANIME</p>
+                    <p class="ArticleLists-Section-Title">『Newパンスト』で話題の“逆作画崩壊”を考察　絵柄にみるワールドワイドな文化的背景</p>
+          <p class="ArticleLists-Section-Date">
+            <time datetime="2025-08-26">2025.08.26</time>
+          </p>
+        </a>
+      </li>
+                <li
+        class="ArticleLists-Section-Item"
+         data-department="movie"      >
+        <a class="ArticleLists-Section-Link" href="https://realsound.jp/movie/2025/04/post-1996841.html">
+          <div
+            class="ArticleLists-Section-Image"
+                      >
+            <div
+  class="ImageFrame-Default"
+   data-fit="contain" data-background="none">
+    <img
+    class="ImageFrame-Default-MainImage"
+    src="https://realsound.jp/wp-content/uploads/2025/04/20250419-anpan-03-1-702x395.jpg"
+    alt=""
+    width="336"
+    height="224"
+     loading="lazy"  >
+</div>
+          </div>
+                                <p class="ArticleLists-Section-TypeLabel">DRAMA</p>
+                    <p class="ArticleLists-Section-Title">『あんぱん』OP映像は朝ドラ“らしくない”？　過去作のタイトルバック映像と比較検証</p>
+          <p class="ArticleLists-Section-Date">
+            <time datetime="2025-04-21">2025.04.21</time>
+          </p>
+        </a>
+      </li>
+      </ul>
+</section>
+  </div>
+            <template data-ad-device="sp">
+      <div class="Ad-Slot" data-placement="footer">
+                      <div
+          class="Ad-Slot-Item"
+           data-ad-part="sp_ranking_text1_logly"        >
+          <!--sp_ranking_text1_logly-->
+<div id="taboola-ranking-widget-sp1"></div>
+<script type="text/javascript">
+  window._taboola = window._taboola || [];
+  _taboola.push({
+    mode: 'thumbnails-textlinks-c',
+    container: 'taboola-ranking-widget-sp1',
+    placement: 'Ranking Widget SP1',
+    target_type: 'mix'
+  });
+</script>
+<!--//sp_ranking_text1_logly-->
+        </div>
+                      <div
+          class="Ad-Slot-Item"
+           data-ad-part="sp_ranking_text2_logly"        >
+          <!--sp_ranking_text2_logly-->
+<div id="taboola-ranking-widget-sp2"></div>
+<script type="text/javascript">
+  window._taboola = window._taboola || [];
+  _taboola.push({
+    mode: 'thumbnails-textlinks-c',
+    container: 'taboola-ranking-widget-sp2',
+    placement: 'Ranking Widget SP2',
+    target_type: 'mix'
+  });
+</script>
+
+<!--//sp_ranking_text2_logly-->
+        </div>
+                      <div
+          class="Ad-Slot-Item"
+           data-ad-part="sp_premiumpost_bottom"        >
+          <!--sp_premiumpost_bottom-->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4337364228821047"
+     crossorigin="anonymous"></script>
+<!-- rs_sp_inline03 -->
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-4337364228821047"
+     data-ad-slot="1037581162"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+<!--//sp_premiumpost_bottom-->
+        </div>
+                      <div
+          class="Ad-Slot-Item"
+           data-ad-part="sp_inline04"        >
+          <!--sp_inline04-->
+<!-- rs_sp_inline04_multiplex -->
+<div style="min-height: 250px; width: 100%;">
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-format="autorelaxed"
+     data-ad-client="ca-pub-4337364228821047"
+　  data-matched-content-rows-num="4"
+     data-matched-content-columns-num="1"
+     data-matched-content-ui-type="image_stacked"
+     data-ad-slot="5800209320"></ins>
+</div>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+<!--//sp_inline04-->
+        </div>
+          </div>
+      </template>
+    <script>
+window.rsAdDevice.activate();
+</script>
+  </div>
+<footer class="Footer-Default">
+  <search class="Footer-Search" aria-label="フッターの検索">
+  <form class="Footer-Search-Form" method="get" action="https://realsound.jp/">
+    <label class="Footer-Search-KeywordLabel" for="footer-search-keyword">キーワード</label>
+    <input
+      class="Footer-Search-Input"
+      id="footer-search-keyword"
+      type="search"
+      name="s"
+      value=""
+    >
+    <button class="Footer-Search-Button" type="submit">検索する</button>
+  </form>
+</search>
+  <ul class="Footer-Departments">
+      <li class="Footer-Departments-Item" data-department="music">
+      <a class="Footer-Departments-LogoLink" href="/music">
+        <img
+          class="Footer-Departments-Image"
+          src="https://realsound.jp/wp-content/themes/realsound2026/assets/image/common/logo_music.svg"
+          alt="Real Sound Music"
+          width="312"
+          height="86"
+          loading="lazy"
+        >
+      </a>
+      <ul class="Footer-Departments-CategoryList">
+                  <li class="Footer-Departments-CategoryItem">
+            <a class="Footer-Departments-CategoryLink" href="/music">ALL</a>
+          </li>
+                  <li class="Footer-Departments-CategoryItem">
+            <a class="Footer-Departments-CategoryLink" href="/category/news">NEWS</a>
+          </li>
+                  <li class="Footer-Departments-CategoryItem">
+            <a class="Footer-Departments-CategoryLink" href="/category/special">SPECIAL</a>
+          </li>
+                  <li class="Footer-Departments-CategoryItem">
+            <a class="Footer-Departments-CategoryLink" href="/category/interview">INTERVIEW</a>
+          </li>
+                  <li class="Footer-Departments-CategoryItem">
+            <a class="Footer-Departments-CategoryLink" href="/category/column">COLUMN</a>
+          </li>
+                  <li class="Footer-Departments-CategoryItem">
+            <a class="Footer-Departments-CategoryLink" href="/category/series">SERIES</a>
+          </li>
+              </ul>
+      <ul class="Footer-Departments-SnsList">
+                  <li class="Footer-Departments-SnsItem">
+            <a
+              class="Footer-Departments-SnsLink"
+              href="https://x.com/realsoundjp"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <img
+                class="Footer-Departments-SnsImage"
+                src="https://realsound.jp/wp-content/themes/realsound2026/assets/image/common/icon-x.svg"
+                alt="X"
+                width="24"
+                height="24"
+                loading="lazy"
+              >
+            </a>
+          </li>
+                  <li class="Footer-Departments-SnsItem">
+            <a
+              class="Footer-Departments-SnsLink"
+              href="https://www.instagram.com/realsoundjp/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <img
+                class="Footer-Departments-SnsImage"
+                src="https://realsound.jp/wp-content/themes/realsound2026/assets/image/common/icon-instagram.svg"
+                alt="Instagram"
+                width="24"
+                height="24"
+                loading="lazy"
+              >
+            </a>
+          </li>
+                  <li class="Footer-Departments-SnsItem">
+            <a
+              class="Footer-Departments-SnsLink"
+              href="https://www.facebook.com/realsoundjp"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <img
+                class="Footer-Departments-SnsImage"
+                src="https://realsound.jp/wp-content/themes/realsound2026/assets/image/common/icon-facebook.svg"
+                alt="Facebook"
+                width="24"
+                height="24"
+                loading="lazy"
+              >
+            </a>
+          </li>
+                  <li class="Footer-Departments-SnsItem">
+            <a
+              class="Footer-Departments-SnsLink"
+              href="https://www.youtube.com/@RealSoundMusic"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <img
+                class="Footer-Departments-SnsImage"
+                src="https://realsound.jp/wp-content/themes/realsound2026/assets/image/common/icon-youtube.svg"
+                alt="YouTube"
+                width="24"
+                height="24"
+                loading="lazy"
+              >
+            </a>
+          </li>
+              </ul>
+    </li>
+      <li class="Footer-Departments-Item" data-department="movie">
+      <a class="Footer-Departments-LogoLink" href="/movie">
+        <img
+          class="Footer-Departments-Image"
+          src="https://realsound.jp/wp-content/themes/realsound2026/assets/image/common/logo_movie.svg"
+          alt="Real Sound Movie"
+          width="312"
+          height="86"
+          loading="lazy"
+        >
+      </a>
+      <ul class="Footer-Departments-CategoryList">
+                  <li class="Footer-Departments-CategoryItem">
+            <a class="Footer-Departments-CategoryLink" href="/movie">ALL</a>
+          </li>
+                  <li class="Footer-Departments-CategoryItem">
+            <a class="Footer-Departments-CategoryLink" href="/movie/category/news">NEWS</a>
+          </li>
+                  <li class="Footer-Departments-CategoryItem">
+            <a class="Footer-Departments-CategoryLink" href="/movie/category/interview">INTERVIEW</a>
+          </li>
+                  <li class="Footer-Departments-CategoryItem">
+            <a class="Footer-Departments-CategoryLink" href="/movie/category/review">REVIEW</a>
+          </li>
+                  <li class="Footer-Departments-CategoryItem">
+            <a class="Footer-Departments-CategoryLink" href="/movie/category/column-report">REPORT&amp;COLUMN</a>
+          </li>
+              </ul>
+      <ul class="Footer-Departments-SnsList">
+                  <li class="Footer-Departments-SnsItem">
+            <a
+              class="Footer-Departments-SnsLink"
+              href="https://x.com/realsound_m"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <img
+                class="Footer-Departments-SnsImage"
+                src="https://realsound.jp/wp-content/themes/realsound2026/assets/image/common/icon-x.svg"
+                alt="X"
+                width="24"
+                height="24"
+                loading="lazy"
+              >
+            </a>
+          </li>
+                  <li class="Footer-Departments-SnsItem">
+            <a
+              class="Footer-Departments-SnsLink"
+              href="https://www.instagram.com/realsound_m/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <img
+                class="Footer-Departments-SnsImage"
+                src="https://realsound.jp/wp-content/themes/realsound2026/assets/image/common/icon-instagram.svg"
+                alt="Instagram"
+                width="24"
+                height="24"
+                loading="lazy"
+              >
+            </a>
+          </li>
+                  <li class="Footer-Departments-SnsItem">
+            <a
+              class="Footer-Departments-SnsLink"
+              href="https://www.facebook.com/realsoundmovie"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <img
+                class="Footer-Departments-SnsImage"
+                src="https://realsound.jp/wp-content/themes/realsound2026/assets/image/common/icon-facebook.svg"
+                alt="Facebook"
+                width="24"
+                height="24"
+                loading="lazy"
+              >
+            </a>
+          </li>
+                  <li class="Footer-Departments-SnsItem">
+            <a
+              class="Footer-Departments-SnsLink"
+              href="https://www.youtube.com/@RealSoundMovie"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <img
+                class="Footer-Departments-SnsImage"
+                src="https://realsound.jp/wp-content/themes/realsound2026/assets/image/common/icon-youtube.svg"
+                alt="YouTube"
+                width="24"
+                height="24"
+                loading="lazy"
+              >
+            </a>
+          </li>
+                  <li class="Footer-Departments-SnsItem">
+            <a
+              class="Footer-Departments-SnsLink"
+              href="https://www.tiktok.com/@realsound_m"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <img
+                class="Footer-Departments-SnsImage"
+                src="https://realsound.jp/wp-content/themes/realsound2026/assets/image/common/icon-tiktok.svg"
+                alt="TikTok"
+                width="24"
+                height="24"
+                loading="lazy"
+              >
+            </a>
+          </li>
+              </ul>
+    </li>
+      <li class="Footer-Departments-Item" data-department="tech">
+      <a class="Footer-Departments-LogoLink" href="/tech">
+        <img
+          class="Footer-Departments-Image"
+          src="https://realsound.jp/wp-content/themes/realsound2026/assets/image/common/logo_tech.svg"
+          alt="Real Sound Tech"
+          width="312"
+          height="86"
+          loading="lazy"
+        >
+      </a>
+      <ul class="Footer-Departments-CategoryList">
+                  <li class="Footer-Departments-CategoryItem">
+            <a class="Footer-Departments-CategoryLink" href="/tech">ALL</a>
+          </li>
+                  <li class="Footer-Departments-CategoryItem">
+            <a class="Footer-Departments-CategoryLink" href="/tech/category/special">SPECIAL</a>
+          </li>
+                  <li class="Footer-Departments-CategoryItem">
+            <a class="Footer-Departments-CategoryLink" href="/tech/category/interview">INTERVIEW</a>
+          </li>
+                  <li class="Footer-Departments-CategoryItem">
+            <a class="Footer-Departments-CategoryLink" href="/tech/category/column">COLUMN</a>
+          </li>
+                  <li class="Footer-Departments-CategoryItem">
+            <a class="Footer-Departments-CategoryLink" href="/tech/category/news">NEWS</a>
+          </li>
+                  <li class="Footer-Departments-CategoryItem">
+            <a class="Footer-Departments-CategoryLink" href="/tech/category/series">SERIES</a>
+          </li>
+              </ul>
+      <ul class="Footer-Departments-SnsList">
+                  <li class="Footer-Departments-SnsItem">
+            <a
+              class="Footer-Departments-SnsLink"
+              href="https://x.com/realsound_tech"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <img
+                class="Footer-Departments-SnsImage"
+                src="https://realsound.jp/wp-content/themes/realsound2026/assets/image/common/icon-x.svg"
+                alt="X"
+                width="24"
+                height="24"
+                loading="lazy"
+              >
+            </a>
+          </li>
+                  <li class="Footer-Departments-SnsItem">
+            <a
+              class="Footer-Departments-SnsLink"
+              href="https://www.instagram.com/realsound_tech/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <img
+                class="Footer-Departments-SnsImage"
+                src="https://realsound.jp/wp-content/themes/realsound2026/assets/image/common/icon-instagram.svg"
+                alt="Instagram"
+                width="24"
+                height="24"
+                loading="lazy"
+              >
+            </a>
+          </li>
+                  <li class="Footer-Departments-SnsItem">
+            <a
+              class="Footer-Departments-SnsLink"
+              href="https://www.facebook.com/techrealsound"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <img
+                class="Footer-Departments-SnsImage"
+                src="https://realsound.jp/wp-content/themes/realsound2026/assets/image/common/icon-facebook.svg"
+                alt="Facebook"
+                width="24"
+                height="24"
+                loading="lazy"
+              >
+            </a>
+          </li>
+                  <li class="Footer-Departments-SnsItem">
+            <a
+              class="Footer-Departments-SnsLink"
+              href="https://www.youtube.com/@RealSoundTech"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <img
+                class="Footer-Departments-SnsImage"
+                src="https://realsound.jp/wp-content/themes/realsound2026/assets/image/common/icon-youtube.svg"
+                alt="YouTube"
+                width="24"
+                height="24"
+                loading="lazy"
+              >
+            </a>
+          </li>
+                  <li class="Footer-Departments-SnsItem">
+            <a
+              class="Footer-Departments-SnsLink"
+              href="https://www.tiktok.com/@realsoundtech"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <img
+                class="Footer-Departments-SnsImage"
+                src="https://realsound.jp/wp-content/themes/realsound2026/assets/image/common/icon-tiktok.svg"
+                alt="TikTok"
+                width="24"
+                height="24"
+                loading="lazy"
+              >
+            </a>
+          </li>
+              </ul>
+    </li>
+      <li class="Footer-Departments-Item" data-department="book">
+      <a class="Footer-Departments-LogoLink" href="/book">
+        <img
+          class="Footer-Departments-Image"
+          src="https://realsound.jp/wp-content/themes/realsound2026/assets/image/common/logo_book.svg"
+          alt="Real Sound Book"
+          width="312"
+          height="86"
+          loading="lazy"
+        >
+      </a>
+      <ul class="Footer-Departments-CategoryList">
+                  <li class="Footer-Departments-CategoryItem">
+            <a class="Footer-Departments-CategoryLink" href="/book">ALL</a>
+          </li>
+                  <li class="Footer-Departments-CategoryItem">
+            <a class="Footer-Departments-CategoryLink" href="/book/category/news">NEWS</a>
+          </li>
+                  <li class="Footer-Departments-CategoryItem">
+            <a class="Footer-Departments-CategoryLink" href="/book/category/interview">INTERVIEW</a>
+          </li>
+                  <li class="Footer-Departments-CategoryItem">
+            <a class="Footer-Departments-CategoryLink" href="/book/category/review-column">REVIEW &amp; COLUMN</a>
+          </li>
+                  <li class="Footer-Departments-CategoryItem">
+            <a class="Footer-Departments-CategoryLink" href="/authors">AUTHORS</a>
+          </li>
+                  <li class="Footer-Departments-CategoryItem">
+            <a class="Footer-Departments-CategoryLink" href="/book/category/series">SERIES</a>
+          </li>
+              </ul>
+      <ul class="Footer-Departments-SnsList">
+                  <li class="Footer-Departments-SnsItem">
+            <a
+              class="Footer-Departments-SnsLink"
+              href="https://x.com/realsound_b"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <img
+                class="Footer-Departments-SnsImage"
+                src="https://realsound.jp/wp-content/themes/realsound2026/assets/image/common/icon-x.svg"
+                alt="X"
+                width="24"
+                height="24"
+                loading="lazy"
+              >
+            </a>
+          </li>
+                  <li class="Footer-Departments-SnsItem">
+            <a
+              class="Footer-Departments-SnsLink"
+              href="https://www.instagram.com/realsound_b/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <img
+                class="Footer-Departments-SnsImage"
+                src="https://realsound.jp/wp-content/themes/realsound2026/assets/image/common/icon-instagram.svg"
+                alt="Instagram"
+                width="24"
+                height="24"
+                loading="lazy"
+              >
+            </a>
+          </li>
+                  <li class="Footer-Departments-SnsItem">
+            <a
+              class="Footer-Departments-SnsLink"
+              href="https://www.facebook.com/rsb010101"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <img
+                class="Footer-Departments-SnsImage"
+                src="https://realsound.jp/wp-content/themes/realsound2026/assets/image/common/icon-facebook.svg"
+                alt="Facebook"
+                width="24"
+                height="24"
+                loading="lazy"
+              >
+            </a>
+          </li>
+                  <li class="Footer-Departments-SnsItem">
+            <a
+              class="Footer-Departments-SnsLink"
+              href="https://www.youtube.com/@RealSoundBook"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <img
+                class="Footer-Departments-SnsImage"
+                src="https://realsound.jp/wp-content/themes/realsound2026/assets/image/common/icon-youtube.svg"
+                alt="YouTube"
+                width="24"
+                height="24"
+                loading="lazy"
+              >
+            </a>
+          </li>
+              </ul>
+    </li>
+  </ul>
+  <div class="Footer-Default-Bottom">
+    <ul class="Footer-AboutLinks">
+      <li class="Footer-AboutLinks-Item">
+      <a class="Footer-AboutLinks-Link" href="/about.html">About us</a>
+    </li>
+      <li class="Footer-AboutLinks-Item">
+      <a class="Footer-AboutLinks-Link" href="/media-kit">Media kit</a>
+    </li>
+  </ul>
+    <a class="Footer-Logo" href="/">
+  <img
+    class="Footer-Logo-Image"
+    src="https://realsound.jp/wp-content/themes/realsound2026/assets/image/common/logo.svg"
+    alt="Real Sound"
+    width="158"
+    height="24"
+    loading="lazy"
+  >
+</a>
+    <ul class="Footer-SiteLinks">
+          <li class="Footer-SiteLinks-Item">
+      <a
+        class="Footer-SiteLinks-Link"
+        href="/tech/about.html"
+              >リアルサウンドテックとは</a>
+    </li>
+          <li class="Footer-SiteLinks-Item">
+      <a
+        class="Footer-SiteLinks-Link"
+        href="/tech/publisher.html"
+              >編集部・運営情報</a>
+    </li>
+          <li class="Footer-SiteLinks-Item">
+      <a
+        class="Footer-SiteLinks-Link"
+        href="/tech/contact"
+              >情報提供・記事へのお問い合わせ</a>
+    </li>
+          <li class="Footer-SiteLinks-Item">
+      <a
+        class="Footer-SiteLinks-Link"
+        href="/tech/contact/adindex.html"
+              >広告に関するお問い合わせ</a>
+    </li>
+          <li class="Footer-SiteLinks-Item">
+      <a
+        class="Footer-SiteLinks-Link"
+        href="https://blueprint.co.jp/recruit"
+         target="_blank"      >採用情報</a>
+    </li>
+          <li class="Footer-SiteLinks-Item">
+      <a
+        class="Footer-SiteLinks-Link"
+        href="/privacy"
+              >プライバシーポリシー</a>
+    </li>
+          <li class="Footer-SiteLinks-Item">
+      <a
+        class="Footer-SiteLinks-Link"
+        href="/cookie"
+              >クッキーポリシー</a>
+    </li>
+          <li class="Footer-SiteLinks-Item">
+      <a
+        class="Footer-SiteLinks-Link"
+        href="/optout"
+              >外部送信ポリシー</a>
+    </li>
+          <li class="Footer-SiteLinks-Item">
+      <a
+        class="Footer-SiteLinks-Link"
+        href="/distribution"
+              >記事配信先メディア</a>
+    </li>
+          <li class="Footer-SiteLinks-Item">
+      <a
+        class="Footer-SiteLinks-Link"
+        href="/keywords"
+              >キーワード索引</a>
+    </li>
+  </ul>
+    <small class="Footer-Copyright">© realsound.jp</small>
+  </div>
+</footer>
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"\/*"},{"not":{"href_matches":["\/wp-*.php","\/wp-admin\/*","\/wp-content\/uploads\/*","\/wp-content\/*","\/wp-content\/plugins\/*","\/wp-content\/themes\/realsound2026\/*","\/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<script src="https://realsound.jp/wp-content/themes/realsound2026/assets/script/main.js?ver=1797504032" id="rs-main-script-js" defer data-wp-strategy="defer"></script>
+<template data-ad-device="pc"><!--pc_overlay-->
+
+<!--//pc_overlay-->
+<!--taboola_flush-->
+<script type="text/javascript">window._taboola = window._taboola || [];_taboola.push({flush: true});</script>
+<!--//taboola_flush-->
+<!--pc_body_end-->
+<div id="taboola-video"></div>
+<script type="text/javascript">
+  window._taboola = window._taboola || [];
+  _taboola.push({
+    mode: 'rbox-only-video',
+    placement: 'Slider - Video',
+    container: 'taboola-video'
+  });
+</script>
+<!--//pc_body_end-->
+</template><template data-ad-device="sp"><!--taboola_flush-->
+<script type="text/javascript">window._taboola = window._taboola || [];_taboola.push({flush: true});</script>
+<!--//taboola_flush-->
+<!--sp_body_end-->
+<div id="taboola-video"></div>
+<script type="text/javascript">
+  window._taboola = window._taboola || [];
+  _taboola.push({
+    mode: 'rbox-only-video',
+    placement: 'Slider - Video',
+    container: 'taboola-video'
+  });
+</script>
+<!--//sp_body_end-->
+</template><script>
+window.rsAdDevice.activate();
+</script>
+
+</body>
+</html>
+
+<!--
+Performance optimized by W3 Total Cache. Learn more: https://www.boldgrid.com/w3-total-cache/?utm_source=w3tc&utm_medium=footer_comment&utm_campaign=free_plugin
+
+オブジェクトキャッシュ 38/124 オブジェクトが Memcached を使用中
+Memcached (SSL caching disabled)  を使用したページ キャッシュ
+データベースキャッシュ 3/35 クエリーが0.055秒で Memcached を使用中
+
+Served from: realsound.jp @ 2026-12-20 18:11:51 by W3 Total Cache
+-->
