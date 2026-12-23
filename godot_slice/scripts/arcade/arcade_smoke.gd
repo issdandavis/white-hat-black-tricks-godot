@@ -11,7 +11,7 @@ static func run(main: Node, e: Array[String]) -> void:
 	var snap = (main.state.flags.get("arcade", {}) as Dictionary).duplicate(true)
 	var froze0: bool = main.player.frozen
 	var h: ArcadeHost = main.arcade()
-	chk.call(h.session.ids() == ["parry_pulse"], "approved ids %s" % [h.session.ids()])
+	chk.call(h.session.ids() == ["parry_pulse", "fry_guard"], "approved ids %s" % [h.session.ids()])
 	chk.call(h.open_modal("parry_pulse", 5), "open_modal")
 	chk.call(h.is_open and main.player.frozen and h.view != null and h.vp.render_target_update_mode == SubViewport.UPDATE_ALWAYS and h.vp.size == Vector2i(480, 270), "modal open, player frozen, view attached, viewport 480x270 (%s)" % [h.vp.size])
 	for i in 30:

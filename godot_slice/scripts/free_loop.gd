@@ -526,8 +526,16 @@ func _lab(v: VBoxContainer, size: int, col: Color) -> Label:
 	v.add_child(l)
 	return l
 
-## World target of the current step (for the card's way line and the tests).
+## World target of the current step (for the card's way line and the tests). In a room that has nothing to do with
+## the step the way leads out first.
 func target() -> Vector3:
+	var it: Interiors = main.interiors
+	var here: bool = it.inside() and it.node != null
+	if here and it.current != {"coffee": "cafe_row_coffee", "gig": "cafe_row_coffee", "pawn": "harbor_pawn"}.get(step_id(), ""):
+		return main.player.global_position if step_id() == "surf" else Interiors.BASE + it.node.exit_door
+	return _step_target()
+
+func _step_target() -> Vector3:
 	if step_id() == "pawn" and Inventory.has(state, "laptop"):
 		_advance_from("pawn")
 	match step_id():

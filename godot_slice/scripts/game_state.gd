@@ -113,9 +113,14 @@ func save(clock: DayNight, player_pos: Vector3, player_yaw: float) -> bool:
 static func has_save() -> bool:
 	return FileAccess.file_exists(save_path)
 
+## Dec 22: what the player built, kept beside the save.
+static func builds_path() -> String:
+	return save_path.get_basename() + "_builds.json"
+
 static func delete_save() -> void:
-	if has_save():
-		DirAccess.remove_absolute(ProjectSettings.globalize_path(save_path))
+	for p in [save_path, builds_path()]:
+		if FileAccess.file_exists(p):
+			DirAccess.remove_absolute(ProjectSettings.globalize_path(p))
 
 ## Returns the raw dict (or {}), and fills this state's fields.
 func load_save() -> Dictionary:

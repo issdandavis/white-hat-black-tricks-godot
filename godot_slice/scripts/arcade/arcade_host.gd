@@ -12,6 +12,18 @@ extends CanvasLayer
 const ROOT := "res://arcade/approved"
 const INDEX := "res://arcade/approved/index.json"
 const DEFAULT_CABINET := "parry_pulse"
+## Buttons and help line of a cabinet whose cabinet.json has no "actions" / "prompts" (Parry Pulse).
+## Never use `interact` as a game button: [E] closes the result.
+const DEFAULT_ACTIONS := {"parry": ["dive_parry"], "dodge": ["dive_dodge"], "attack": ["dive_attack"]}
+const DEFAULT_PROMPTS := {
+	"keys": "PARRY [C / right-click]   DODGE [Space]   ATTACK [F / click] tap / hold",
+	"pad": "PARRY [LB]   DODGE [A]   ATTACK [X] tap / hold",
+	"touch": "tap PARRY · DODGE (left)   ATTACK (right) tap / hold",   # Dec 10 mobile: the on-screen buttons
+}
+const RESULT_MIN_S := 0.7     # a result stays up at least this long (a late button must not close it)
+
+## The player stepped back from the machine (after a result, or in the middle of a round).
+signal closed(cabinet: String, result: Dictionary)
 
 var main: Node
 var session := ArcadeSession.new(ROOT, INDEX)
@@ -22,6 +34,8 @@ var backdrop: ColorRect
 var hint: Label
 var is_open := false          # the human modal (never true in bridge runs)
 var _shown := ""
+var _result_s := 0.0          # how long the result has been up
+var _sounds := {}             # path -> its player
 
 func setup(m: Node) -> ArcadeHost:
 	main = m
@@ -74,6 +88,22 @@ func attach_view() -> void:
 		vp.add_child(view)
 		view.set("sim", session.sim)
 		_shown = session.cabinet
+		if view.has_signal("sound"):
+			view.connect("sound", _play_sound)
+
+## A cabinet names its sounds in cabinet.json ("sounds": {"stomp": "res://audio/..."}); its view only says which one.
+func _play_sound(id: String) -> void:
+	var path := str(session.manifest.get("sounds", {}).get(id, ""))
+	if not is_open or path == "" or not ResourceLoader.exists(path):
+		return
+	if not _sounds.has(path):
+		var p := AudioStreamPlayer.new()
+		p.stream = load(path)
+		p.bus = "SFX"
+		p.volume_db = -6.0
+		add_child(p)
+		_sounds[path] = p
+	(_sounds[path] as AudioStreamPlayer).play()
 
 ## Human play from the Cafe Row machine. Returns false (and changes nothing) if no cabinet is approved.
 func open_modal(cabinet := DEFAULT_CABINET, s := 1) -> bool:
@@ -84,9 +114,8 @@ func open_modal(cabinet := DEFAULT_CABINET, s := 1) -> bool:
 		return false
 	attach_view()
 	if view:
-		view.set("prompts", "PARRY [LB]   DODGE [A]   ATTACK [X] tap / hold" if InputConfig.last_device == "pad" else "PARRY [C / right-click]   DODGE [Space]   ATTACK [F / click] tap / hold")
-		if TouchControls.is_active():   # Dec 10 mobile: the on-screen buttons
-			view.set("prompts", "tap PARRY · DODGE (left)   ATTACK (right) tap / hold")
+		var device := "touch" if TouchControls.is_active() else ("pad" if InputConfig.last_device == "pad" else "keys")
+		view.set("prompts", str(session.manifest.get("prompts", DEFAULT_PROMPTS).get(device, "")))
 	is_open = true
 	backdrop.visible = true
 	cont.visible = true
@@ -97,7 +126,7 @@ func open_modal(cabinet := DEFAULT_CABINET, s := 1) -> bool:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	return true
 
-func _physics_process(_d: float) -> void:
+func _physics_process(d: float) -> void:
 	if not is_open or session.sim == null:
 		return
 	if session.active and Input.is_action_just_pressed("ui_cancel"):
@@ -107,11 +136,17 @@ func _physics_process(_d: float) -> void:
 	if not session.active or session.sim.is_done():
 		if session.active:
 			_finish()
-			hint.text = "Back: return to Cafe Row" if TouchControls.is_active() else "[E] / Esc: back to Cafe Row"
-		elif Input.is_action_just_pressed("interact") or Input.is_action_just_pressed("ui_cancel"):
+			_result_s = 0.0
+			hint.text = "Back: step back from the machine" if TouchControls.is_active() else "[E] / Esc: step back from the machine"
+			return
+		_result_s += d
+		if _result_s >= RESULT_MIN_S and (Input.is_action_just_pressed("interact") or Input.is_action_just_pressed("ui_cancel")):
 			_close()
 		return
-	var inp := {"parry": Input.is_action_pressed("dive_parry"), "dodge": Input.is_action_pressed("dive_dodge"), "attack": Input.is_action_pressed("dive_attack")}
+	var acts: Dictionary = session.manifest.get("actions", DEFAULT_ACTIONS)
+	var inp := {}
+	for k in acts:
+		inp[k] = acts[k].any(func(a): return Input.is_action_pressed(a))
 	var r := session.step(inp, 1)
 	if view and view.has_method("show_events"):
 		view.show_events(r.get("events", []))
@@ -132,6 +167,11 @@ func _close() -> void:
 	hint.visible = false
 	vp.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	main.player.frozen = false
+	closed.emit(session.cabinet, session.last_result)
+
+## Best score on this cabinet so far (0 = never played).
+static func hi(st: GameState, cabinet: String) -> int:
+	return int(save_block(st)["hi"].get(cabinet, 0))
 
 ## Save a finished (or abandoned) run: plays + 1, best score per cabinet. Returns true on a new high score.
 static func record(st: GameState, r: Dictionary) -> bool:

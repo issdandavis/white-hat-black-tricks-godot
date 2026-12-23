@@ -6,7 +6,8 @@ extends Node
 ## scene and puts Jules back on the same street spot facing out. The outdoor sim never stops: the clock,
 ## needs, traffic, buses and pedestrians keep running while he's inside (so nothing needs restoring
 ## except Jules). Saving inside stores flags.interior; loading such a save puts him back at the door.
-## Each interior scene's root script exposes spawn / exit_door (room-local) and setup(main).
+## Each interior scene's root script exposes spawn / exit_door (room-local) and setup(main). It may also have
+## focus(room-local place) -> [key, hint] and interact(key) for the things in the room.
 
 const BASE := Vector3(-5000, 0, 5000)
 const DOORS := {
@@ -23,6 +24,11 @@ const DOORS := {
 		"open": 0, "close": 1441, "panel": [Vector3(40.0, 1.2, -4.0), Vector3(3.2, 2.4, 0.25)],
 		"sign": "SKATEPARK", "facade": Vector3(5.0, 3.2, 0.2), "always": true, "keep_board": true,
 		"exit_hint": "[E] back out to Front St"},
+	# Dec 22: the Pixel Arcade. Its door is part of the painted shop front, so there is no panel, only an OPEN sign
+	"pixel_arcade": {"scene": "res://scenes/interiors/pixel_arcade.tscn", "title": "Pixel Arcade",
+		"door": Vector3(-16.0, 0.0, 12.4), "out": Vector3(-16.0, 0.15, 11.6), "out_yaw": 0.0,
+		"open": 540, "close": 1440, "open_sign": Vector3(-16.0, 1.75, 12.8), "station": "arcade",
+		"exit_hint": "[E] step back out onto Front St", "closed_line": "(Locked. In the dark the machines are playing without me.)"},
 }
 const REACH := 1.7
 const FADE_S := 0.35
@@ -37,12 +43,28 @@ var ret := {}                        # {pos, yaw, board}
 var gate: Callable                   # (door id) -> bool: is this door a loaded-interior door right now?
 var log_events: Array = []
 var _panels := {}                    # door id -> StaticBody3D closing the street opening while gated
+var _open_signs := {}                # door id -> the OPEN sign of a door the town already has
 
 func setup(m: Node) -> Interiors:
 	main = m
 	name = "Interiors"
 	for id in DOORS:
 		var d: Dictionary = DOORS[id]
+		if d.has("open_sign"):
+			var os := Label3D.new()
+			os.text = "OPEN"
+			os.font_size = 72
+			os.pixel_size = 0.0034
+			os.modulate = Color(1.0, 0.85, 0.95)
+			os.outline_size = 16
+			os.outline_modulate = Color(1.0, 0.25, 0.7)
+			os.position = d["open_sign"]
+			os.rotation.y = float(d["out_yaw"]) + PI
+			os.visible = false
+			main.add_child(os)
+			_open_signs[id] = os
+		if not d.has("panel"):
+			continue
 		var pnl := StaticBody3D.new()
 		pnl.name = "Door_" + id
 		var cs := CollisionShape3D.new()
@@ -105,9 +127,18 @@ func tick(_delta: float) -> void:
 		if pnl.visible != on:
 			pnl.visible = on
 			pnl.collision_layer = 1 if on else 0
+	for id in _open_signs:
+		_open_signs[id].visible = gated(id) and door_open(id, main.clock.minute)
 
 func inside() -> bool:
 	return current != ""
+
+## Is the machine in the street (needs.gd station) replaced by a room Jules can walk into?
+func replaces_station(key: String) -> bool:
+	for id in DOORS:
+		if str(DOORS[id].get("station", "")) == key and gated(id):
+			return true
+	return false
 
 func local(p: Vector3) -> Vector3:
 	return p - BASE
@@ -117,6 +148,10 @@ func focus(p: Vector3) -> Array:
 	if current != "":
 		if node and local(p).distance_to(node.exit_door) < REACH:
 			return ["interior:exit", str(DOORS[current].get("exit_hint", "[E] step back out onto Cafe Row"))]
+		if node and node.has_method("focus"):      # the room's own things
+			var rf: Array = node.focus(local(p))
+			if not rf.is_empty():
+				return ["interior:room:" + str(rf[0]), rf[1]]
 		return []
 	for id in DOORS:
 		if not gated(id):
@@ -133,8 +168,11 @@ func interact(key: String) -> void:
 		exit_interior()
 	elif key.begins_with("interior:enter:"):
 		enter(key.substr(15))
+	elif key.begins_with("interior:room:"):
+		if node and node.has_method("interact"):
+			node.interact(key.substr(14))
 	elif key.begins_with("interior:closed:"):
-		main.say("JULES", "(Locked. Chairs up on the tables.)")
+		main.say("JULES", str(DOORS[key.substr(16)].get("closed_line", "(Locked. Chairs up on the tables.)")))
 
 func enter(id: String) -> bool:
 	if current != "" or not DOORS.has(id):

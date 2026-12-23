@@ -101,6 +101,7 @@ var touch: TouchControls        # Dec 10 mobile: on-screen touch controls (hidde
 var interiors: Interiors        # Dec 12: loaded interior scenes (scripts/interiors/interiors.gd)
 var gadgets: Gadgets            # Dec 16: unlockable concept devices (scripts/gadgets/gadgets.gd)
 var free_loop: FreeLoop         # Dec 12: the free-play loop (scripts/free_loop.gd); -- --loop or after DAY TWO
+var daily_gigs: DailyGigs       # Dec 22: one paid gig a day after the loop (scripts/daily_gigs.gd); -- --gigs
 var traffic: Traffic            # Dec 11: ambient AI traffic (scripts/traffic/); off in scripted runs unless -- --traffic
 var street_spots: StreetSkateSpots   # Dec 18 M1: Front St <-> Cafe Row street skate spots
 var living_routine: LivingTownRoutine # Dec 18 M1: 4 class/NPC schedule slots, skate commute/needs, street skate audio
@@ -244,6 +245,8 @@ func _ready() -> void:
 	add_child(gadgets)
 	free_loop = FreeLoop.new().setup(self)
 	add_child(free_loop)
+	daily_gigs = DailyGigs.new().setup(self)
+	add_child(daily_gigs)
 	cutscenes = CutscenePlayer.new()
 	add_child(cutscenes)
 	# Dec 10: Player Build Mode, after setup_input() + day_one.setup() (the builder reads the finished InputMap).
@@ -251,6 +254,7 @@ func _ready() -> void:
 	player_build = NetBuildController.new()
 	player_build.setup(self, player, player.camera, {"slot": "playtest", "toggle_key": KEY_K, "free_toggle": false})
 	player_build.piece_placed.connect(_on_piece_placed)
+	player_build.build_saved.connect(func(_path, _count): if GameState.has_save(): _save_builds())
 	lan = LanMultiplayer.ensure(self)   # null (and no network at all) unless a LAN flag was given
 	traffic = Traffic.new()          # Dec 11: ambient AI traffic, after beats (it yields to the Harbor Transit buses)
 	add_child(traffic)
@@ -269,6 +273,9 @@ func _ready() -> void:
 	elif "--loop" in args:
 		GameState.pending = {}    # Dec 12: straight into the free-play loop (Day 3 morning, in 3A)
 		call_deferred("_start_loop")
+	elif "--gigs" in args:
+		GameState.pending = {}    # Dec 22: a free morning with the first loop done and the daily gigs on
+		call_deferred("_start_gigs")
 	elif "--skatepark" in args:
 		GameState.pending = {}    # Dec 17: direct entry into "A Day at the Skatepark" vertical slice
 		call_deferred("_start_skatepark")
@@ -431,7 +438,25 @@ func fade_flash() -> void:
 func save_game() -> void:
 	var pos: Vector3 = HomeBase.EXIT if beats.mode == "home_visit" else player.global_position
 	if state.save(clock, pos, player.yaw):
+		_save_builds()
 		toast("Game saved (F9 loads).")
+
+## Dec 22: what the player built belongs to the save: written beside it, and back with it. In a LAN session the host
+## keeps the build, so nothing is written or read here.
+func _save_builds() -> void:
+	if player_build != null and not player_build.net_on():
+		player_build.build_log.save(GameState.builds_path())
+
+func _load_builds() -> void:
+	if player_build == null or player_build.net_on():
+		return
+	var path := GameState.builds_path()
+	if not FileAccess.file_exists(path):
+		path = player_build.default_path()      # a save from before Dec 22: take what Ctrl+S had kept
+	if FileAccess.file_exists(path):
+		player_build.load_build(path)
+	else:
+		player_build.clear()
 
 ## Dec 9 arcade: the cabinet host, created lazily so a run that never plays has no extra node.
 func arcade() -> ArcadeHost:
@@ -485,8 +510,10 @@ func load_game() -> void:
 	day_one.sync_after_load()
 	day_two.sync_after_load()
 	interiors.sync_after_load()
+	daily_gigs.sync_after_load()
 	if gadgets:
 		gadgets.sync_after_load()
+	_load_builds()
 	amb.set_radio(state.flags["radio_on"])
 	toast("Loaded  ·  " + HudClean.clock_line(self, ""))
 
@@ -692,6 +719,7 @@ func _process(delta: float) -> void:
 	day_two.tick(delta)
 	interiors.tick(delta)
 	free_loop.tick(delta)
+	daily_gigs.tick(delta)
 	if living_routine != null:
 		living_routine.tick(delta)
 	if player.model is HeroModel:
@@ -865,6 +893,8 @@ func _update_focus() -> void:
 		hud_hint.text = "[E] sit on the green couch"
 		return
 	var ns := Needs.focus_at(p)    # Phase 1: noodle bar / arcade / bakery / snack machine / ice cream (1.1 m)
+	if not ns.is_empty() and interiors.replaces_station(str(ns[0]).substr(5)):   # Dec 22: a door opened there
+		ns = []
 	if not ns.is_empty():
 		_focus = ns[0]
 		hud_hint.text = ns[1]
@@ -2856,6 +2886,9 @@ func _shots_v10_cutscene() -> void:
 
 func _start_loop() -> void:
 	free_loop.start_loop()
+
+func _start_gigs() -> void:
+	daily_gigs.start_gigs()
 
 func _start_skatepark() -> void:
 	clock.day = maxi(clock.day, 3)

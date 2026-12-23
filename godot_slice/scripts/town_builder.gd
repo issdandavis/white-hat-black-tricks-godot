@@ -886,9 +886,24 @@ func route_between(a: Vector3, b: Vector3) -> Array[Vector3]:
 	out.push_front(graph_pos[s])
 	return out
 
+## Openings in the east edge (centre z, width): the gate road and the hill trail lead out to Cedar Ridge.
+const EAST_EDGE_X := 185.0
+const EAST_GAPS := [[-250.0, 9.0], [4.5, 16.0]]
+
 func _bounds(town: Node3D) -> void:
-	for b in [[Vector3(600, 30, 1), Vector3(-90, 10, -305)], [Vector3(600, 30, 1), Vector3(-90, 10, 175)],
-			[Vector3(1, 30, 500), Vector3(-365, 10, -65)], [Vector3(1, 30, 500), Vector3(185, 10, -65)]]:
+	var boxes := [[Vector3(600, 30, 1), Vector3(-90, 10, -305)], [Vector3(600, 30, 1), Vector3(-90, 10, 175)],
+			[Vector3(1, 30, 500), Vector3(-365, 10, -65)]]
+	# east: one long wall from z -315 to 185, cut where the two roads leave town
+	var z0 := -315.0
+	for g in EAST_GAPS + [[185.0, 0.0]]:
+		var z1: float = g[0] - g[1] * 0.5
+		boxes.append([Vector3(1, 30, z1 - z0), Vector3(EAST_EDGE_X, 10, (z0 + z1) * 0.5)])
+		z0 = g[0] + g[1] * 0.5
+	# between this edge and the countryside (its ground starts at x 190) lies a strip of town grass: shut both its
+	# ends, or a player coming in from the country could drop into the harbour or off the north edge
+	for z in [-300.5, 70.0]:
+		boxes.append([Vector3(6, 30, 1), Vector3(187.5, 10, z)])
+	for b in boxes:
 		var sb := StaticBody3D.new()
 		var cs := CollisionShape3D.new()
 		var sh := BoxShape3D.new()
