@@ -1,0 +1,49 @@
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+
+================ REPAIRING JULES ================
+03:04:42 | INFO: Data are loaded, start creating Blender stuff
+03:04:42 | INFO: Blender create Mesh node Cube.001
+03:04:42 | INFO: Blender create Mesh node Cube.002
+03:04:42 | INFO: Blender create Mesh node base
+03:04:43 | INFO: Blender create Mesh node Jules_Brow_L
+03:04:43 | INFO: Blender create Mesh node Jules_Brow_R
+03:04:43 | INFO: Blender create Mesh node Jules_BrowStrands_L.001
+03:04:43 | INFO: Blender create Mesh node Jules_BrowStrands_R.001
+03:04:44 | INFO: Blender create Mesh node base.008
+03:04:44 | INFO: Blender create Mesh node Jules_CapBrim
+03:04:44 | INFO: Blender create Mesh node Sphere.004
+03:04:44 | INFO: Blender create Mesh node Cylinder.001
+03:04:44 | INFO: Blender create Mesh node Cylinder
+03:04:44 | INFO: Blender create Mesh node Sphere
+03:04:44 | INFO: Blender create Mesh node Sphere.002
+03:04:44 | INFO: Blender create Mesh node base.007
+03:04:44 | INFO: Blender create Mesh node Jules_HairCards.001
+03:04:44 | INFO: Blender create Mesh node base.004
+03:04:45 | INFO: Blender create Mesh node Torus
+03:04:45 | INFO: Blender create Mesh node base.005
+03:04:45 | INFO: Blender create Mesh node base.002
+03:04:45 | INFO: Blender create Mesh node base.001
+03:04:45 | INFO: Blender create Mesh node Jules_Shoes.001
+03:04:46 | INFO: Blender create Mesh node sole.002
+03:04:46 | INFO: Blender create Mesh node sole.003
+03:04:46 | INFO: Blender create Mesh node strap.001
+03:04:46 | INFO: Blender create Mesh node strap
+03:04:46 | INFO: Blender create Mesh node Torus.001
+03:04:46 | INFO: Blender create Mesh node Cube.003
+03:04:51 | INFO: glTF import finished in 8.55s
+Traceback (most recent call last):
+  File "/workspace/jules-mara-mesh-upgrade/scripts/repair_jules_mara.py", line 508, in <module>
+    process_mara()
+    ^^^^^^^^^^^^
+NameError: name 'process_mara' is not defined
+  [FIX] Deleted stray unweighted Icosphere at origin
+  [FIX] Jules_Hoodie: deleted 4 stray thumb islands (72 verts), removed bad vgs=['hand_l', 'index_01_l', 'index_02_l', 'index_03_l', 'middle_01_l', 'middle_02_l', 'middle_03_l', 'pinky_01_l', 'pinky_02_l', 'pinky_03_l', 'ring_01_l', 'ring_02_l', 'ring_03_l', 'thumb_01_l', 'thumb_02_l', 'thumb_03_l', 'hand_r', 'index_01_r', 'index_02_r', 'index_03_r', 'middle_01_r', 'middle_02_r', 'middle_03_r', 'pinky_01_r', 'pinky_02_r', 'pinky_03_r', 'ring_01_r', 'ring_02_r', 'ring_03_r', 'thumb_01_r', 'thumb_02_r', 'thumb_03_r']
+  [FIX] Backpack stray isl=1(9v); removed zero-area faces: pocket=40, zip=24, soles=64
+  [FIX] Jules_Strap_L: pushed=90, pulled=330, transferred weights from Jules_Hoodie
+  [FIX] Jules_Strap_R: pushed=90, pulled=330, transferred weights from Jules_Hoodie
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+
+Blender quit

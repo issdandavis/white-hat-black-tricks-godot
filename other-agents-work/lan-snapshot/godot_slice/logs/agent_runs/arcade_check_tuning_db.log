@@ -1,0 +1,28 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok   no data/tuning/dive_melee.json in the project (defaults in force)
+  ok   no overrides
+  ok   Focus < 40: parry 0.18, dodge +0.10
+  ok   Focus 40-79: parry 0.22
+  ok   Focus >= 80: parry 0.25
+  ok   parry_window_mid == DiveMelee.PARRY_WIN (0.22)
+  ok   input_buffer == BUFFER_S (0.15)
+  ok   heavy_hold == HEAVY_HOLD_S (0.40)
+  ok   DiveMelee live values default to 0.22 / 0.15 / 0.40
+  ok   pack overrides parry_window_mid only (low tier untouched)
+  ok   pack values {value} and bare numbers both read
+ERROR: Parse JSON failed. Error at line 0: Expected key
+   at: parse_string (core/io/json.cpp:629)
+   GDScript backtrace (most recent call first):
+       [0] _load (res://scripts/tuning_db.gd:65)
+       [1] get_val (res://scripts/tuning_db.gd:20)
+       [2] _initialize (res://tools/agent_client/tuning_db_check.gd:35)
+WARNING: TuningDB: /home/box/.local/share/godot/app_userdata/White Hat, Black Tricks - One-Block Slice/tuning_db_check/broken.json is not a JSON object; using defaults
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _load (res://scripts/tuning_db.gd:74)
+         [1] get_val (res://scripts/tuning_db.gd:20)
+         [2] _initialize (res://tools/agent_client/tuning_db_check.gd:35)
+  ok   missing key / broken file -> default
+  ok   back to defaults after reload
+TUNING_DB_CHECK PASS

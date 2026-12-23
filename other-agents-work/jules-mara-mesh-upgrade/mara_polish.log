@@ -1,0 +1,113 @@
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+================ POLISHING MARA ================
+03:11:19 | INFO: Data are loaded, start creating Blender stuff
+03:11:19 | INFO: Blender create Mesh node Mara_Apron
+03:11:19 | INFO: Blender create Mesh node Torus.002
+03:11:19 | INFO: Blender create Mesh node Torus.001
+03:11:19 | INFO: Blender create Mesh node Mara_ApronPocket
+03:11:19 | INFO: Blender create Mesh node astrap.001
+03:11:19 | INFO: Blender create Mesh node astrap
+03:11:19 | INFO: Blender create Mesh node Cube.002
+03:11:19 | INFO: Blender create Mesh node Cube.001
+03:11:19 | INFO: Blender create Mesh node base.008
+03:11:19 | INFO: Blender create Mesh node base
+03:11:20 | INFO: Blender create Mesh node Mara_Brow_L
+03:11:20 | INFO: Blender create Mesh node Mara_Brow_R
+03:11:20 | INFO: Blender create Mesh node Mara_BrowStrands_L
+03:11:20 | INFO: Blender create Mesh node Mara_BrowStrands_R
+03:11:20 | INFO: Blender create Mesh node Sphere.004
+03:11:20 | INFO: Blender create Mesh node Sphere.005
+03:11:20 | INFO: Blender create Mesh node Sphere.006
+03:11:20 | INFO: Blender create Mesh node Sphere
+03:11:20 | INFO: Blender create Mesh node Sphere.002
+03:11:21 | INFO: Blender create Mesh node base.007
+03:11:21 | INFO: Blender create Mesh node Sphere.007
+03:11:21 | INFO: Blender create Mesh node Mara_HairCards
+03:11:21 | INFO: Blender create Mesh node Torus
+03:11:21 | INFO: Blender create Mesh node base.002
+03:11:21 | INFO: Blender create Mesh node base.001
+03:11:22 | INFO: Blender create Mesh node base.005
+03:11:22 | INFO: Blender create Mesh node Mara_Shoes
+03:11:22 | INFO: Blender create Mesh node sole.002
+03:11:22 | INFO: Blender create Mesh node sole.003
+03:11:22 | INFO: Blender create Mesh node base.004
+03:11:26 | INFO: glTF import finished in 7.43s
+  [FIX] Mara_Apron: pushed outside Top=52v, Pants=16v, transferred lockstep weights
+  [FIX] Mara_ApronStrap_L: pushed=14, clean neckline preserved, transferred weights from Mara_Top
+  [FIX] Mara_ApronStrap_R: pushed=14, clean neckline preserved, transferred weights from Mara_Top
+  [FIX] Mara_Body: cleaned hand weights (contam fixed=1), smoothed knuckle weights & normals
+INFO Draco is available, use library at /workspace/gamedev/tools/blender/blender-5.3.0-linux-x64/lib/libbf_intern_draco_bridge.so
+INFO MeshOptimizer is available, use library at /workspace/gamedev/tools/blender/blender-5.3.0-linux-x64/lib/libbf_intern_meshopt_bridge.so
+03:11:36 | INFO: Starting glTF 2.0 export
+03:11:36 | INFO: Extracting primitive: Mara_Apron
+03:11:37 | INFO: Primitives created: 1
+03:11:37 | INFO: Extracting primitive: Torus.002
+03:11:37 | INFO: Primitives created: 1
+03:11:37 | INFO: Extracting primitive: Torus.001
+03:11:37 | INFO: Primitives created: 1
+03:11:37 | INFO: Extracting primitive: Mara_ApronPocket
+03:11:37 | INFO: Primitives created: 1
+03:11:37 | INFO: Extracting primitive: astrap.001
+03:11:37 | INFO: Primitives created: 1
+03:11:37 | INFO: Extracting primitive: astrap
+03:11:37 | INFO: Primitives created: 1
+03:11:37 | INFO: Extracting primitive: Cube.002
+03:11:37 | INFO: Primitives created: 1
+03:11:37 | INFO: Extracting primitive: Cube.001
+03:11:37 | INFO: Primitives created: 1
+03:11:37 | INFO: Extracting primitive: base.008
+03:11:37 | INFO: Primitives created: 1
+03:11:37 | INFO: Extracting primitive: base
+03:11:47 | INFO: Primitives created: 2
+03:11:48 | INFO: Extracting primitive: Mara_Brow_L
+03:11:48 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:11:48 | INFO: Primitives created: 1
+03:11:48 | INFO: Extracting primitive: Mara_Brow_R
+03:11:48 | INFO: Primitives created: 1
+03:11:48 | INFO: Extracting primitive: Mara_BrowStrands_L
+03:11:48 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:11:48 | INFO: Primitives created: 1
+03:11:48 | INFO: Extracting primitive: Mara_BrowStrands_R
+03:11:48 | INFO: Primitives created: 1
+03:11:48 | INFO: Extracting primitive: Sphere.004
+03:11:49 | INFO: Primitives created: 1
+03:11:49 | INFO: Extracting primitive: Sphere.005
+03:11:49 | INFO: Primitives created: 1
+03:11:49 | INFO: Extracting primitive: Sphere.006
+03:11:49 | INFO: Primitives created: 1
+03:11:49 | INFO: Extracting primitive: Sphere
+03:11:49 | INFO: Primitives created: 1
+03:11:49 | INFO: Extracting primitive: Sphere.002
+03:11:49 | INFO: Primitives created: 1
+03:11:49 | INFO: Extracting primitive: base.007
+03:11:49 | INFO: Primitives created: 1
+03:11:49 | INFO: Extracting primitive: Sphere.007
+03:11:49 | INFO: Primitives created: 1
+03:11:49 | INFO: Extracting primitive: Mara_HairCards
+03:11:54 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+03:11:55 | INFO: Primitives created: 1
+03:11:56 | INFO: Extracting primitive: Torus
+03:11:56 | INFO: Primitives created: 1
+03:11:56 | INFO: Extracting primitive: base.002
+03:11:56 | INFO: Primitives created: 1
+03:11:56 | INFO: Extracting primitive: base.001
+03:11:57 | INFO: Primitives created: 1
+03:11:57 | INFO: Extracting primitive: base.005
+03:11:57 | INFO: Primitives created: 1
+03:11:57 | INFO: Extracting primitive: Mara_Shoes
+03:11:58 | INFO: Primitives created: 1
+03:11:58 | INFO: Extracting primitive: sole.002
+03:11:58 | INFO: Primitives created: 1
+03:11:59 | INFO: Extracting primitive: sole.003
+03:11:59 | INFO: Primitives created: 1
+03:11:59 | INFO: Extracting primitive: base.004
+03:11:59 | INFO: Primitives created: 1
+03:14:26 | INFO: Finished glTF 2.0 export in 169.9408459663391 s
+
+  [OK] Exported /workspace/jules-mara-mesh-upgrade/exports/mara.glb (39.35 MB), bones=55
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+
+Blender quit

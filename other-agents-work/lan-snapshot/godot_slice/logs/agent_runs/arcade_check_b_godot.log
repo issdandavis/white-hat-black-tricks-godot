@@ -1,0 +1,27 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+AGENT_BRIDGE_READY port=19131 fast=true headless=true log=/workspace/college-hacker-game/godot_slice/logs/agent_runs/arcade_check_b.jsonl
+AGENT_BRIDGE_CLIENT connected
+INFILL {"alley":10,"back":48,"bikes":62,"cars":21,"corner":3,"mural":12,"parking":8,"shops":44} rejected: {"bounds":739,"placed":240,"rules":1487,"slope":207,"solid":2886}
+DENSITY pole 55
+DENSITY meter 74
+DENSITY bollard 228
+DENSITY stop 19
+DENSITY wire 48
+CAMERA_COLLIDERS 3
+WARNING: Can't change the size of a `SubViewport` with a `SubViewportContainer` parent that has `stretch` enabled. Set `SubViewportContainer.stretch` to `false` to allow changing the size manually.
+     at: _internal_set_size (scene/main/viewport.cpp:5627)
+     GDScript backtrace (most recent call first):
+         [0] setup (res://scripts/arcade/arcade_host.gd:51)
+         [1] arcade (res://scripts/main.gd:286)
+         [2] _arcade (res://scripts/agent_bridge.gd:249)
+         [3] _handle (res://scripts/agent_bridge.gd:178)
+         [4] _process (res://scripts/agent_bridge.gd:111)
+WARNING: 1186 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 10 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools12BucketMediumE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: 1145 RID allocations of type 'N13RendererDummy15MaterialStorage13DummyMaterialE' were leaked at exit.
+ERROR: 5 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

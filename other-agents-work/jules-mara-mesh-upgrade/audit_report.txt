@@ -1,0 +1,210 @@
+
+================ AUDIT: JULES (34.37 MB) ================
+Armatures: ['Jules_Rig'] | Bones: [55]
+
+Meshes (29):
+  - Icosphere: verts=42, faces=80, islands=1, flat=80, zeroA=0, custN=False, unw=42, >4=0, mats=[]
+  - Jules_Backpack: verts=1309, faces=1728, islands=2, flat=0, zeroA=0, custN=True, unw=0, >4=0, mats=['Jules_Backpack']
+      isl[0]: v=1300, c=(0.0, 0.161, 1.254), sz=(0.3, 0.15, 0.42)
+      isl[1]: v=9, c=(0.131, 0.104, 1.063), sz=(0.006, 0.006, 0.006)
+      TINY ISLANDS (<40v): [(9, (0.131, 0.104, 1.063), (0.006, 0.006, 0.006))]
+  - Jules_BackpackPocket: verts=178, faces=300, islands=1, flat=0, zeroA=40, custN=True, unw=0, >4=0, mats=['Jules_Backpack']
+  - Jules_Body: verts=8712, faces=15880, islands=12, flat=0, zeroA=0, custN=True, unw=0, >4=0, mats=['Jules_Skin_GLB', 'Jules_Face_GLB']
+      isl[0]: v=3121, c=(0.0, -0.064, 1.684), sz=(0.176, 0.225, 0.231)
+      isl[1]: v=1817, c=(-0.528, -0.297, 1.05), sz=(0.13, 0.188, 0.157)
+      isl[2]: v=1817, c=(0.528, -0.297, 1.05), sz=(0.13, 0.188, 0.157)
+      isl[3]: v=446, c=(0.0, -0.106, 1.622), sz=(0.08, 0.105, 0.09)
+      isl[4]: v=343, c=(0.0, -0.023, 1.56), sz=(0.385, 0.153, 0.115)
+      isl[5]: v=308, c=(-0.031, -0.132, 1.69), sz=(0.032, 0.03, 0.03)
+      isl[6]: v=308, c=(0.031, -0.132, 1.69), sz=(0.032, 0.03, 0.03)
+      isl[7]: v=203, c=(-0.464, -0.129, 1.177), sz=(0.141, 0.226, 0.172)
+      isl[8]: v=203, c=(0.464, -0.129, 1.177), sz=(0.141, 0.226, 0.172)
+      isl[9]: v=52, c=(-0.03, -0.005, 1.615), sz=(0.06, 0.067, 0.075)
+      isl[10]: v=52, c=(0.03, -0.005, 1.615), sz=(0.06, 0.067, 0.075)
+      isl[11]: v=42, c=(0.0, -0.087, 1.581), sz=(0.11, 0.052, 0.03)
+  - Jules_BrowStrands_L: verts=600, faces=300, islands=150, flat=60, zeroA=0, custN=True, unw=0, >4=0, mats=['Jules_BrowStrands']
+      islands(top3): [(4, (0.035, -0.156, 1.712), (0.005, 0.002, 0.004)), (4, (0.05, -0.149, 1.707), (0.005, 0.003, 0.002)), (4, (0.033, -0.157, 1.713), (0.005, 0.001, 0.004))] ... smallest3: [(4, (0.047, -0.15, 1.711), (0.005, 0.002, 0.003)), (4, (0.051, -0.145, 1.709), (0.005, 0.004, 0.003)), (4, (0.045, -0.151, 1.712), (0.006, 0.003, 0.001))]
+  - Jules_BrowStrands_R: verts=600, faces=300, islands=150, flat=50, zeroA=0, custN=True, unw=0, >4=0, mats=['Jules_BrowStrands']
+      islands(top3): [(4, (-0.055, -0.142, 1.7), (0.004, 0.003, 0.001)), (4, (-0.056, -0.14, 1.703), (0.004, 0.005, 0.002)), (4, (-0.024, -0.159, 1.718), (0.005, 0.002, 0.007))] ... smallest3: [(4, (-0.015, -0.161, 1.701), (0.004, 0.004, 0.004)), (4, (-0.028, -0.159, 1.711), (0.004, 0.001, 0.005)), (4, (-0.051, -0.148, 1.704), (0.006, 0.003, 0.002))]
+  - Jules_Brow_L: verts=100, faces=144, islands=1, flat=0, zeroA=0, custN=True, unw=0, >4=0, mats=['Jules_Brows']
+  - Jules_Brow_R: verts=100, faces=144, islands=1, flat=0, zeroA=0, custN=True, unw=0, >4=0, mats=['Jules_Brows']
+  - Jules_Cap: verts=580, faces=1116, islands=1, flat=0, zeroA=0, custN=True, unw=0, >4=0, mats=['Jules_Cap_GLB']
+  - Jules_CapBrim: verts=1394, faces=2784, islands=1, flat=0, zeroA=0, custN=True, unw=0, >4=0, mats=['Jules_Cap']
+  - Jules_CapButton: verts=559, faces=960, islands=1, flat=0, zeroA=0, custN=True, unw=0, >4=0, mats=['Jules_Cap']
+  - Jules_Drawstring_L: verts=34, faces=28, islands=3, flat=0, zeroA=0, custN=True, unw=0, >4=0, mats=['Jules_Drawstring']
+      isl[0]: v=18, c=(0.035, -0.106, 1.46), sz=(0.012, 0.021, 0.161)
+      isl[1]: v=8, c=(0.032, -0.098, 1.54), sz=(0.006, 0.006, 0.001)
+      isl[2]: v=8, c=(0.038, -0.113, 1.38), sz=(0.006, 0.006, 0.001)
+      TINY ISLANDS (<40v): [(18, (0.035, -0.106, 1.46), (0.012, 0.021, 0.161)), (8, (0.032, -0.098, 1.54), (0.006, 0.006, 0.001)), (8, (0.038, -0.113, 1.38), (0.006, 0.006, 0.001))]
+  - Jules_Drawstring_R: verts=34, faces=28, islands=3, flat=0, zeroA=0, custN=True, unw=0, >4=0, mats=['Jules_Drawstring']
+      isl[0]: v=18, c=(-0.035, -0.106, 1.46), sz=(0.012, 0.021, 0.161)
+      isl[1]: v=8, c=(-0.032, -0.098, 1.54), sz=(0.006, 0.006, 0.001)
+      isl[2]: v=8, c=(-0.038, -0.113, 1.38), sz=(0.006, 0.006, 0.001)
+      TINY ISLANDS (<40v): [(18, (-0.035, -0.106, 1.46), (0.012, 0.021, 0.161)), (8, (-0.032, -0.098, 1.54), (0.006, 0.006, 0.001)), (8, (-0.038, -0.113, 1.38), (0.006, 0.006, 0.001))]
+  - Jules_Eye_L: verts=1023, faces=1840, islands=1, flat=0, zeroA=0, custN=True, unw=0, >4=0, mats=['Jules_Eye']
+  - Jules_Eye_R: verts=1023, faces=1840, islands=1, flat=0, zeroA=0, custN=True, unw=0, >4=0, mats=['Jules_Eye']
+  - Jules_Hair: verts=538, faces=880, islands=9, flat=0, zeroA=0, custN=True, unw=0, >4=0, mats=['Jules_Hair_GLB']
+      isl[0]: v=502, c=(0.0, -0.051, 1.715), sz=(0.159, 0.204, 0.175)
+      isl[1]: v=6, c=(-0.027, -0.061, 1.632), sz=(0.009, 0.005, 0.008)
+      isl[2]: v=6, c=(0.027, -0.061, 1.632), sz=(0.009, 0.005, 0.008)
+      isl[3]: v=4, c=(-0.014, -0.058, 1.637), sz=(0.005, 0.0, 0.002)
+      isl[4]: v=4, c=(-0.024, -0.058, 1.63), sz=(0.003, 0.001, 0.005)
+      isl[5]: v=4, c=(-0.005, -0.059, 1.638), sz=(0.004, 0.001, 0.001)
+      isl[6]: v=4, c=(0.014, -0.058, 1.637), sz=(0.005, 0.0, 0.002)
+      isl[7]: v=4, c=(0.024, -0.058, 1.63), sz=(0.003, 0.001, 0.005)
+      isl[8]: v=4, c=(0.005, -0.059, 1.638), sz=(0.004, 0.001, 0.001)
+  - Jules_HairCards: verts=3364, faces=1682, islands=841, flat=1602, zeroA=0, custN=True, unw=0, >4=0, mats=['Jules_HairCards']
+      islands(top3): [(4, (0.049, 0.017, 1.663), (0.009, 0.009, 0.01)), (4, (-0.07, -0.023, 1.66), (0.003, 0.012, 0.01)), (4, (-0.03, 0.034, 1.674), (0.011, 0.009, 0.013))] ... smallest3: [(4, (0.078, -0.055, 1.702), (0.003, 0.012, 0.012)), (4, (0.079, -0.061, 1.699), (0.007, 0.012, 0.009)), (4, (0.047, 0.005, 1.641), (0.006, 0.011, 0.012))]
+  - Jules_HoodRoll: verts=380, faces=648, islands=2, flat=0, zeroA=0, custN=True, unw=0, >4=0, mats=['Jules_Hoodie']
+      isl[0]: v=346, c=(0.0, 0.05, 1.532), sz=(0.232, 0.119, 0.081)
+      isl[1]: v=34, c=(-0.085, 0.008, 1.549), sz=(0.062, 0.035, 0.046)
+      TINY ISLANDS (<40v): [(34, (-0.085, 0.008, 1.549), (0.062, 0.035, 0.046))]
+  - Jules_Hoodie: verts=5552, faces=10680, islands=5, flat=0, zeroA=0, custN=True, unw=0, >4=0, mats=['Jules_Hoodie_GLB']
+      *** NON-BODY MESH HAS HAND/FINGER WEIGHTS: {'thumb_03_r': 36, 'thumb_02_r': 4, 'hand_r': 6, 'thumb_03_l': 36, 'thumb_02_l': 4, 'hand_l': 6}
+      isl[0]: v=5480, c=(-0.0, -0.041, 1.216), sz=(0.911, 0.291, 0.687)
+      isl[1]: v=28, c=(-0.455, -0.342, 1.069), sz=(0.006, 0.022, 0.005)
+      isl[2]: v=28, c=(0.455, -0.342, 1.069), sz=(0.006, 0.022, 0.005)
+      isl[3]: v=8, c=(-0.454, -0.348, 1.067), sz=(0.005, 0.007, 0.003)
+      isl[4]: v=8, c=(0.454, -0.348, 1.067), sz=(0.005, 0.007, 0.003)
+      TINY ISLANDS (<40v): [(28, (-0.455, -0.342, 1.069), (0.006, 0.022, 0.005)), (28, (0.455, -0.342, 1.069), (0.006, 0.022, 0.005)), (8, (-0.454, -0.348, 1.067), (0.005, 0.007, 0.003)), (8, (0.454, -0.348, 1.067), (0.005, 0.007, 0.003))]
+  - Jules_Jeans: verts=2794, faces=5316, islands=1, flat=0, zeroA=0, custN=True, unw=0, >4=0, mats=['Jules_Jeans_GLB']
+  - Jules_Lashes: verts=250, faces=368, islands=4, flat=0, zeroA=0, custN=True, unw=0, >4=0, mats=['Jules_Lashes']
+      isl[0]: v=65, c=(0.034, -0.148, 1.692), sz=(0.032, 0.014, 0.008)
+      isl[1]: v=65, c=(-0.034, -0.148, 1.691), sz=(0.032, 0.014, 0.008)
+      isl[2]: v=60, c=(0.033, -0.145, 1.684), sz=(0.03, 0.012, 0.007)
+      isl[3]: v=60, c=(-0.033, -0.145, 1.684), sz=(0.03, 0.012, 0.008)
+  - Jules_Mouth: verts=389, faces=640, islands=3, flat=0, zeroA=0, custN=True, unw=0, >4=0, mats=['Jules_Mouth_GLB']
+      isl[0]: v=253, c=(0.0, -0.112, 1.612), sz=(0.045, 0.07, 0.027)
+      isl[1]: v=68, c=(0.0, -0.129, 1.612), sz=(0.068, 0.047, 0.021)
+      isl[2]: v=68, c=(0.0, -0.13, 1.628), sz=(0.067, 0.048, 0.02)
+  - Jules_Shoes: verts=5065, faces=9328, islands=2, flat=0, zeroA=0, custN=True, unw=0, >4=0, mats=['Jules_Shoes_GLB']
+      isl[0]: v=2539, c=(-0.213, -0.07, 0.083), sz=(0.113, 0.268, 0.117)
+      isl[1]: v=2526, c=(0.213, -0.07, 0.083), sz=(0.113, 0.268, 0.117)
+  - Jules_Sole_L: verts=1514, faces=988, islands=263, flat=809, zeroA=32, custN=True, unw=0, >4=0, mats=['Jules_Sole.001']
+      islands(top3): [(54, (0.213, -0.071, -0.0), (0.115, 0.272, 0.0)), (54, (0.213, -0.071, 0.026), (0.115, 0.272, 0.0)), (22, (0.158, -0.05, 0.0), (0.009, 0.103, 0.001))] ... smallest3: [(3, (0.204, -0.21, 0.024), (0.002, 0.001, 0.001)), (3, (0.197, -0.209, 0.024), (0.002, 0.001, 0.001)), (3, (0.198, 0.068, 0.024), (0.002, 0.001, 0.001))]
+      TINY ISLANDS (<40v): [(22, (0.158, -0.05, 0.0), (0.009, 0.103, 0.001)), (22, (0.155, -0.05, 0.003), (0.008, 0.103, 0.002)), (22, (0.155, -0.05, 0.013), (0.007, 0.103, 0.018)), (22, (0.156, -0.05, 0.001), (0.008, 0.103, 0.001)), (22, (0.158, -0.05, 0.026), (0.009, 0.103, 0.001)), (22, (0.155, -0.05, 0.023), (0.008, 0.103, 0.002)), (22, (0.156, -0.05, 0.025), (0.008, 0.103, 0.001)), (16, (0.165, -0.147, 0.0), (0.022, 0.072, 0.001)), (16, (0.163, -0.148, 0.003), (0.021, 0.072, 0.002)), (16, (0.162, -0.148, 0.013), (0.02, 0.072, 0.018))]
+  - Jules_Sole_R: verts=1514, faces=988, islands=263, flat=809, zeroA=32, custN=True, unw=0, >4=0, mats=['Jules_Sole.001']
+      islands(top3): [(54, (-0.213, -0.071, -0.0), (0.115, 0.272, 0.0)), (54, (-0.213, -0.071, 0.026), (0.115, 0.272, 0.0)), (22, (-0.158, -0.05, 0.0), (0.009, 0.103, 0.001))] ... smallest3: [(3, (-0.197, -0.209, 0.024), (0.002, 0.001, 0.001)), (3, (-0.204, -0.21, 0.024), (0.002, 0.001, 0.001)), (3, (-0.205, 0.068, 0.024), (0.002, 0.001, 0.001))]
+      TINY ISLANDS (<40v): [(22, (-0.158, -0.05, 0.0), (0.009, 0.103, 0.001)), (22, (-0.155, -0.05, 0.003), (0.008, 0.103, 0.002)), (22, (-0.155, -0.05, 0.013), (0.007, 0.103, 0.018)), (22, (-0.156, -0.05, 0.001), (0.008, 0.103, 0.001)), (22, (-0.158, -0.05, 0.026), (0.009, 0.103, 0.001)), (22, (-0.155, -0.05, 0.023), (0.008, 0.103, 0.002)), (22, (-0.156, -0.05, 0.025), (0.008, 0.103, 0.001)), (16, (-0.165, -0.147, 0.0), (0.022, 0.072, 0.001)), (16, (-0.162, -0.148, 0.013), (0.02, 0.072, 0.018)), (16, (-0.164, -0.148, 0.001), (0.021, 0.073, 0.001))]
+  - Jules_Strap_L: verts=528, faces=940, islands=1, flat=0, zeroA=0, custN=True, unw=0, >4=0, mats=['Jules_Backpack']
+  - Jules_Strap_R: verts=528, faces=940, islands=1, flat=0, zeroA=0, custN=True, unw=0, >4=0, mats=['Jules_Backpack']
+  - Jules_TeeCollar: verts=107, faces=168, islands=1, flat=0, zeroA=0, custN=True, unw=0, >4=0, mats=['Jules_Tee']
+  - Jules_ZipPull_Coral: verts=72, faces=108, islands=1, flat=0, zeroA=24, custN=True, unw=0, >4=0, mats=['Jules_ZipPull_Coral']
+
+Materials (20):
+  {'name': 'Jules_Backpack', 'bc': (0.017, 0.019, 0.024, 1.0), 'rough': 0.6, 'nrm': 'none', 'spec': 0.5, 'met': 0.0, 'alpha': 1.0}
+  {'name': 'Jules_BrowStrands', 'bc': 'IMG:jules_brow_strand_rgba(64x512)', 'rough': 0.7, 'nrm': 'none', 'spec': 0.12, 'met': 0.0, 'alpha': 'LINKED'}
+  {'name': 'Jules_Brows', 'bc': 'IMG:jules_brow_rgba(1024x256)', 'rough': 0.6, 'nrm': 'none', 'spec': 0.5, 'met': 0.0, 'alpha': 'LINKED'}
+  {'name': 'Jules_Cap', 'bc': (0.019, 0.032, 0.068, 1.0), 'rough': 0.8, 'nrm': 'none', 'spec': 0.5, 'met': 0.0, 'alpha': 1.0}
+  {'name': 'Jules_Cap_GLB', 'bc': 'IMG:jules_cap_albedo(1024x1024)', 'rough': 0.8, 'nrm': 'NORMAL_MAP(str=1.0)', 'spec': 0.5, 'met': 0.0, 'alpha': 1.0}
+  {'name': 'Jules_Drawstring', 'bc': (0.254, 0.266, 0.296, 1.0), 'rough': 0.8, 'nrm': 'none', 'spec': 0.5, 'met': 0.0, 'alpha': 1.0}
+  {'name': 'Jules_Eye', 'bc': 'IMG:jules_eye_albedo(1024x512)', 'rough': 0.08, 'nrm': 'none', 'spec': 0.5, 'met': 0.0, 'alpha': 1.0}
+  {'name': 'Jules_Face_GLB', 'bc': 'IMG:jules_face_albedo(2048x2048)', 'rough': 'NODE:SEPARATE_COLOR', 'nrm': 'NORMAL_MAP(str=1.5)', 'spec': 0.5, 'met': 'LINKED', 'alpha': 1.0}
+  {'name': 'Jules_HairCards', 'bc': 'IMG:jules_hair_cards_rgba(2048x1024)', 'rough': 0.7, 'nrm': 'NORMAL_MAP(str=0.25)', 'spec': 0.1, 'met': 0.0, 'alpha': 'LINKED'}
+  {'name': 'Jules_Hair_GLB', 'bc': 'IMG:jules_hair_albedo(1024x1024)', 'rough': 0.85, 'nrm': 'NORMAL_MAP(str=1.0)', 'spec': 0.08, 'met': 0.0, 'alpha': 1.0}
+  {'name': 'Jules_Hoodie', 'bc': (0.042, 0.047, 0.058, 1.0), 'rough': 0.92, 'nrm': 'none', 'spec': 0.5, 'met': 0.0, 'alpha': 1.0}
+  {'name': 'Jules_Hoodie_GLB', 'bc': 'IMG:jules_hoodie_albedo(1024x1024)', 'rough': 0.92, 'nrm': 'NORMAL_MAP(str=1.0)', 'spec': 0.5, 'met': 0.0, 'alpha': 1.0}
+  {'name': 'Jules_Jeans_GLB', 'bc': 'IMG:jules_jeans_albedo(1024x1024)', 'rough': 0.85, 'nrm': 'NORMAL_MAP(str=1.0)', 'spec': 0.5, 'met': 0.0, 'alpha': 1.0}
+  {'name': 'Jules_Lashes', 'bc': (0.01, 0.006, 0.004, 1.0), 'rough': 0.6, 'nrm': 'none', 'spec': 0.5, 'met': 0.0, 'alpha': 0.22}
+  {'name': 'Jules_Mouth_GLB', 'bc': 'IMG:jules_mouth_albedo(512x512)', 'rough': 0.25, 'nrm': 'none', 'spec': 0.5, 'met': 0.0, 'alpha': 1.0}
+  {'name': 'Jules_Shoes_GLB', 'bc': 'IMG:jules_shoes_albedo(1024x1024)', 'rough': 0.5, 'nrm': 'NORMAL_MAP(str=1.0)', 'spec': 0.5, 'met': 0.0, 'alpha': 1.0}
+  {'name': 'Jules_Skin_GLB', 'bc': 'IMG:jules_body_albedo(2048x2048)', 'rough': 'NODE:SEPARATE_COLOR', 'nrm': 'NORMAL_MAP(str=2.0)', 'spec': 0.5, 'met': 'LINKED', 'alpha': 1.0}
+  {'name': 'Jules_Sole.001', 'bc': (0.8, 0.78, 0.73, 1.0), 'rough': 0.6, 'nrm': 'none', 'spec': 0.5, 'met': 0.0, 'alpha': 1.0}
+  {'name': 'Jules_Tee', 'bc': (0.694, 0.687, 0.651, 1.0), 'rough': 0.9, 'nrm': 'none', 'spec': 0.5, 'met': 0.0, 'alpha': 1.0}
+  {'name': 'Jules_ZipPull_Coral', 'bc': (1.0, 0.047, 0.147, 1.0), 'rough': 0.35, 'nrm': 'none', 'spec': 0.5, 'met': 0.0, 'alpha': 1.0}
+
+================ AUDIT: MARA (37.27 MB) ================
+Armatures: ['Mara_Rig'] | Bones: [55]
+
+Meshes (31):
+  - Icosphere: verts=42, faces=80, islands=1, flat=80, zeroA=0, custN=False, unw=42, >4=0, mats=[]
+  - Mara_Apron: verts=1426, faces=2848, islands=1, flat=0, zeroA=0, custN=True, unw=0, >4=0, mats=['Mara_Apron_GLB']
+  - Mara_ApronBow_L: verts=119, faces=192, islands=1, flat=0, zeroA=0, custN=True, unw=0, >4=0, mats=['Mara_ApronTies']
+  - Mara_ApronBow_R: verts=119, faces=192, islands=1, flat=0, zeroA=0, custN=True, unw=0, >4=0, mats=['Mara_ApronTies']
+  - Mara_ApronPocket: verts=322, faces=640, islands=1, flat=0, zeroA=0, custN=True, unw=0, >4=0, mats=['Mara_Apron']
+  - Mara_ApronStrap_L: verts=528, faces=940, islands=1, flat=0, zeroA=0, custN=True, unw=0, >4=0, mats=['Mara_ApronTies']
+  - Mara_ApronStrap_R: verts=528, faces=940, islands=1, flat=0, zeroA=0, custN=True, unw=0, >4=0, mats=['Mara_ApronTies']
+  - Mara_ApronTail_L: verts=14, faces=12, islands=1, flat=0, zeroA=0, custN=True, unw=0, >4=0, mats=['Mara_ApronTies']
+      TINY ISLANDS (<40v): [(14, (0.03, 0.066, 0.913), (0.044, 0.004, 0.112))]
+  - Mara_ApronTail_R: verts=14, faces=12, islands=1, flat=0, zeroA=0, custN=True, unw=0, >4=0, mats=['Mara_ApronTies']
+      TINY ISLANDS (<40v): [(14, (-0.03, 0.066, 0.913), (0.044, 0.004, 0.112))]
+  - Mara_ApronTies: verts=32, faces=52, islands=2, flat=0, zeroA=0, custN=True, unw=0, >4=0, mats=['Mara_ApronTies']
+      isl[0]: v=16, c=(-0.019, 0.052, 0.989), sz=(0.038, 0.008, 0.011)
+      isl[1]: v=16, c=(0.019, 0.052, 0.989), sz=(0.038, 0.008, 0.011)
+      TINY ISLANDS (<40v): [(16, (-0.019, 0.052, 0.989), (0.038, 0.008, 0.011)), (16, (0.019, 0.052, 0.989), (0.038, 0.008, 0.011))]
+  - Mara_Body: verts=8989, faces=16324, islands=14, flat=0, zeroA=0, custN=True, unw=0, >4=0, mats=['Mara_Skin_GLB', 'Mara_Face_GLB']
+      isl[0]: v=3121, c=(0.0, -0.057, 1.55), sz=(0.18, 0.212, 0.221)
+      isl[1]: v=1817, c=(-0.454, -0.227, 0.949), sz=(0.108, 0.152, 0.136)
+      isl[2]: v=1817, c=(0.454, -0.227, 0.949), sz=(0.108, 0.152, 0.136)
+      isl[3]: v=446, c=(0.0, -0.093, 1.486), sz=(0.077, 0.098, 0.079)
+      isl[4]: v=406, c=(0.0, -0.015, 1.414), sz=(0.361, 0.138, 0.137)
+      isl[5]: v=308, c=(-0.03, -0.114, 1.546), sz=(0.032, 0.029, 0.032)
+      isl[6]: v=308, c=(0.03, -0.114, 1.545), sz=(0.032, 0.029, 0.032)
+      isl[7]: v=262, c=(-0.387, -0.085, 1.077), sz=(0.145, 0.203, 0.181)
+      isl[8]: v=262, c=(0.387, -0.085, 1.077), sz=(0.145, 0.203, 0.181)
+      isl[9]: v=52, c=(-0.029, -0.008, 1.476), sz=(0.058, 0.059, 0.065)
+      isl[10]: v=52, c=(0.029, -0.008, 1.476), sz=(0.058, 0.059, 0.065)
+      isl[11]: v=48, c=(-0.173, -0.022, 0.126), sz=(0.055, 0.065, 0.049)
+      isl[12]: v=48, c=(0.173, -0.022, 0.126), sz=(0.055, 0.065, 0.049)
+      isl[13]: v=42, c=(0.0, -0.073, 1.449), sz=(0.095, 0.035, 0.03)
+  - Mara_BrowStrands_L: verts=520, faces=260, islands=130, flat=60, zeroA=0, custN=True, unw=0, >4=0, mats=['Mara_BrowStrands']
+      islands(top3): [(4, (0.013, -0.144, 1.557), (0.003, 0.003, 0.004)), (4, (0.045, -0.135, 1.562), (0.005, 0.002, 0.002)), (4, (0.019, -0.146, 1.567), (0.004, 0.001, 0.006))] ... smallest3: [(4, (0.024, -0.144, 1.563), (0.005, 0.002, 0.004)), (4, (0.046, -0.134, 1.558), (0.004, 0.002, 0.001)), (4, (0.054, -0.123, 1.557), (0.003, 0.003, 0.003))]
+  - Mara_BrowStrands_R: verts=520, faces=260, islands=130, flat=77, zeroA=0, custN=True, unw=0, >4=0, mats=['Mara_BrowStrands']
+      islands(top3): [(4, (-0.025, -0.143, 1.56), (0.006, 0.003, 0.004)), (4, (-0.041, -0.138, 1.562), (0.005, 0.001, 0.002)), (4, (-0.043, -0.136, 1.566), (0.004, 0.002, 0.002))] ... smallest3: [(4, (-0.019, -0.146, 1.57), (0.003, 0.001, 0.005)), (4, (-0.027, -0.144, 1.569), (0.005, 0.0, 0.006)), (4, (-0.026, -0.144, 1.566), (0.005, 0.0, 0.004))]
+  - Mara_Brow_L: verts=100, faces=144, islands=1, flat=0, zeroA=0, custN=True, unw=0, >4=0, mats=['Mara_Brows']
+  - Mara_Brow_R: verts=100, faces=144, islands=1, flat=0, zeroA=0, custN=True, unw=0, >4=0, mats=['Mara_Brows']
+  - Mara_Button_1: verts=89, faces=120, islands=1, flat=0, zeroA=0, custN=True, unw=0, >4=0, mats=['Mara_Button']
+  - Mara_Button_2: verts=89, faces=120, islands=1, flat=0, zeroA=0, custN=True, unw=0, >4=0, mats=['Mara_Button']
+  - Mara_Button_3: verts=89, faces=120, islands=1, flat=0, zeroA=0, custN=True, unw=0, >4=0, mats=['Mara_Button']
+  - Mara_Eye_L: verts=1023, faces=1840, islands=1, flat=0, zeroA=0, custN=True, unw=0, >4=0, mats=['Mara_Eye']
+  - Mara_Eye_R: verts=1023, faces=1840, islands=1, flat=0, zeroA=0, custN=True, unw=0, >4=0, mats=['Mara_Eye']
+  - Mara_Hair: verts=725, faces=1188, islands=4, flat=0, zeroA=0, custN=True, unw=0, >4=0, mats=['Mara_Hair_GLB']
+      isl[0]: v=599, c=(0.0, -0.039, 1.555), sz=(0.162, 0.182, 0.216)
+      isl[1]: v=102, c=(0.0, -0.054, 1.479), sz=(0.06, 0.011, 0.056)
+      isl[2]: v=12, c=(-0.053, -0.044, 1.463), sz=(0.009, 0.031, 0.033)
+      isl[3]: v=12, c=(0.053, -0.044, 1.463), sz=(0.009, 0.031, 0.033)
+  - Mara_HairBun: verts=491, faces=840, islands=1, flat=0, zeroA=0, custN=True, unw=0, >4=0, mats=['Mara_Hair']
+  - Mara_HairCards: verts=12662, faces=11230, islands=716, flat=50, zeroA=0, custN=True, unw=0, >4=0, mats=['Mara_HairCards']
+      islands(top3): [(24, (0.0, 0.057, 1.65), (0.106, 0.056, 0.072)), (24, (0.007, 0.064, 1.627), (0.086, 0.09, 0.069)), (24, (0.006, 0.058, 1.638), (0.099, 0.049, 0.09))] ... smallest3: [(8, (0.041, 0.003, 1.442), (0.004, 0.005, 0.013)), (8, (0.008, 0.02, 1.444), (0.006, 0.003, 0.012)), (8, (0.017, 0.018, 1.443), (0.006, 0.003, 0.012))]
+  - Mara_HairTie: verts=225, faces=384, islands=1, flat=0, zeroA=0, custN=True, unw=0, >4=0, mats=['Mara_HairTie_Magenta']
+  - Mara_Lashes: verts=250, faces=368, islands=4, flat=0, zeroA=0, custN=True, unw=0, >4=0, mats=['Mara_Lashes']
+      isl[0]: v=65, c=(0.033, -0.131, 1.548), sz=(0.033, 0.012, 0.009)
+      isl[1]: v=65, c=(-0.033, -0.131, 1.549), sz=(0.033, 0.012, 0.009)
+      isl[2]: v=60, c=(0.032, -0.129, 1.54), sz=(0.03, 0.01, 0.008)
+      isl[3]: v=60, c=(-0.032, -0.129, 1.54), sz=(0.03, 0.01, 0.008)
+  - Mara_Mouth: verts=389, faces=640, islands=3, flat=0, zeroA=0, custN=True, unw=0, >4=0, mats=['Mara_Mouth_GLB']
+      isl[0]: v=253, c=(0.0, -0.093, 1.479), sz=(0.045, 0.072, 0.027)
+      isl[1]: v=68, c=(0.0, -0.111, 1.476), sz=(0.069, 0.046, 0.02)
+      isl[2]: v=68, c=(0.0, -0.113, 1.491), sz=(0.069, 0.048, 0.018)
+  - Mara_Pants: verts=2930, faces=5572, islands=1, flat=0, zeroA=0, custN=True, unw=0, >4=0, mats=['Mara_Pants_GLB']
+  - Mara_Shoes: verts=5065, faces=9328, islands=2, flat=0, zeroA=0, custN=True, unw=0, >4=0, mats=['Mara_Shoes_GLB']
+      isl[0]: v=2539, c=(-0.18, -0.087, 0.064), sz=(0.112, 0.232, 0.085)
+      isl[1]: v=2526, c=(0.18, -0.087, 0.064), sz=(0.112, 0.232, 0.085)
+  - Mara_Sole_L: verts=1538, faces=988, islands=275, flat=807, zeroA=28, custN=True, unw=0, >4=0, mats=['Mara_Sole']
+      islands(top3): [(54, (0.18, -0.087, 0.0), (0.114, 0.236, 0.0)), (54, (0.18, -0.087, 0.022), (0.114, 0.236, 0.0)), (20, (0.13, -0.065, 0.0), (0.016, 0.081, 0.001))] ... smallest3: [(3, (0.16, -0.208, 0.02), (0.002, 0.001, 0.001)), (3, (0.146, 0.011, 0.02), (0.001, 0.001, 0.001)), (3, (0.177, 0.033, 0.02), (0.002, 0.001, 0.001))]
+      TINY ISLANDS (<40v): [(20, (0.13, -0.065, 0.0), (0.016, 0.081, 0.001)), (20, (0.128, -0.065, 0.003), (0.014, 0.081, 0.002)), (20, (0.127, -0.065, 0.011), (0.014, 0.081, 0.014)), (20, (0.129, -0.065, 0.001), (0.015, 0.081, 0.001)), (20, (0.13, -0.065, 0.022), (0.016, 0.081, 0.001)), (20, (0.128, -0.065, 0.019), (0.014, 0.081, 0.002)), (20, (0.129, -0.065, 0.021), (0.015, 0.081, 0.001)), (18, (0.131, -0.149, 0.0), (0.019, 0.071, 0.001)), (18, (0.128, -0.15, 0.003), (0.018, 0.072, 0.002)), (18, (0.128, -0.15, 0.011), (0.017, 0.072, 0.014))]
+  - Mara_Sole_R: verts=1538, faces=988, islands=275, flat=805, zeroA=29, custN=True, unw=0, >4=0, mats=['Mara_Sole']
+      islands(top3): [(54, (-0.18, -0.087, 0.0), (0.114, 0.236, 0.0)), (54, (-0.18, -0.087, 0.022), (0.114, 0.236, 0.0)), (20, (-0.13, -0.065, 0.0), (0.016, 0.081, 0.001))] ... smallest3: [(3, (-0.146, 0.011, 0.02), (0.001, 0.001, 0.001)), (3, (-0.16, -0.208, 0.02), (0.002, 0.001, 0.001)), (3, (-0.184, 0.033, 0.02), (0.002, 0.001, 0.001))]
+      TINY ISLANDS (<40v): [(20, (-0.13, -0.065, 0.0), (0.016, 0.081, 0.001)), (20, (-0.128, -0.065, 0.003), (0.014, 0.081, 0.002)), (20, (-0.127, -0.065, 0.011), (0.014, 0.081, 0.014)), (20, (-0.129, -0.065, 0.001), (0.015, 0.081, 0.001)), (20, (-0.13, -0.065, 0.022), (0.016, 0.081, 0.001)), (20, (-0.128, -0.065, 0.019), (0.014, 0.081, 0.002)), (20, (-0.129, -0.065, 0.021), (0.015, 0.081, 0.001)), (18, (-0.131, -0.149, 0.0), (0.019, 0.071, 0.001)), (18, (-0.128, -0.15, 0.003), (0.018, 0.072, 0.002)), (18, (-0.128, -0.15, 0.011), (0.017, 0.072, 0.014))]
+  - Mara_Top: verts=4788, faces=9244, islands=1, flat=0, zeroA=0, custN=True, unw=0, >4=0, mats=['Mara_Top_GLB']
+
+Materials (19):
+  {'name': 'Mara_Apron', 'bc': (0.07, 0.07, 0.034, 1.0), 'rough': 0.88, 'nrm': 'none', 'spec': 0.5, 'met': 0.0, 'alpha': 1.0}
+  {'name': 'Mara_ApronTies', 'bc': (0.047, 0.047, 0.024, 1.0), 'rough': 0.85, 'nrm': 'none', 'spec': 0.5, 'met': 0.0, 'alpha': 1.0}
+  {'name': 'Mara_Apron_GLB', 'bc': 'IMG:mara_apron_albedo(1024x1024)', 'rough': 0.88, 'nrm': 'NORMAL_MAP(str=1.0)', 'spec': 0.5, 'met': 0.0, 'alpha': 1.0}
+  {'name': 'Mara_BrowStrands', 'bc': 'IMG:mara_brow_strand_rgba(64x512)', 'rough': 0.7, 'nrm': 'none', 'spec': 0.12, 'met': 0.0, 'alpha': 'LINKED'}
+  {'name': 'Mara_Brows', 'bc': 'IMG:mara_brow_rgba(1024x256)', 'rough': 0.6, 'nrm': 'none', 'spec': 0.5, 'met': 0.0, 'alpha': 'LINKED'}
+  {'name': 'Mara_Button', 'bc': (0.042, 0.023, 0.016, 1.0), 'rough': 0.4, 'nrm': 'none', 'spec': 0.5, 'met': 0.0, 'alpha': 1.0}
+  {'name': 'Mara_Eye', 'bc': 'IMG:mara_eye_albedo(1024x512)', 'rough': 0.08, 'nrm': 'none', 'spec': 0.5, 'met': 0.0, 'alpha': 1.0}
+  {'name': 'Mara_Face_GLB', 'bc': 'IMG:mara_face_albedo(2048x2048)', 'rough': 'NODE:SEPARATE_COLOR', 'nrm': 'NORMAL_MAP(str=1.5)', 'spec': 0.5, 'met': 'LINKED', 'alpha': 1.0}
+  {'name': 'Mara_Hair', 'bc': (0.032, 0.01, 0.009, 1.0), 'rough': 0.85, 'nrm': 'none', 'spec': 0.08, 'met': 0.0, 'alpha': 1.0}
+  {'name': 'Mara_HairCards', 'bc': 'IMG:mara_hair_cards_rgba(2048x1024)', 'rough': 0.6, 'nrm': 'none', 'spec': 0.1, 'met': 0.0, 'alpha': 'LINKED'}
+  {'name': 'Mara_HairTie_Magenta', 'bc': (0.392, 0.032, 0.15, 1.0), 'rough': 0.5, 'nrm': 'none', 'spec': 0.5, 'met': 0.0, 'alpha': 1.0}
+  {'name': 'Mara_Hair_GLB', 'bc': 'IMG:mara_hair_albedo(1024x1024)', 'rough': 0.85, 'nrm': 'NORMAL_MAP(str=1.0)', 'spec': 0.08, 'met': 0.0, 'alpha': 1.0}
+  {'name': 'Mara_Lashes', 'bc': (0.013, 0.007, 0.005, 1.0), 'rough': 0.6, 'nrm': 'none', 'spec': 0.5, 'met': 0.0, 'alpha': 0.22}
+  {'name': 'Mara_Mouth_GLB', 'bc': 'IMG:mara_mouth_albedo(512x512)', 'rough': 0.25, 'nrm': 'none', 'spec': 0.5, 'met': 0.0, 'alpha': 1.0}
+  {'name': 'Mara_Pants_GLB', 'bc': 'IMG:mara_pants_albedo(1024x1024)', 'rough': 0.85, 'nrm': 'NORMAL_MAP(str=1.0)', 'spec': 0.5, 'met': 0.0, 'alpha': 1.0}
+  {'name': 'Mara_Shoes_GLB', 'bc': 'IMG:mara_shoes_albedo(1024x1024)', 'rough': 0.5, 'nrm': 'NORMAL_MAP(str=1.0)', 'spec': 0.5, 'met': 0.0, 'alpha': 1.0}
+  {'name': 'Mara_Skin_GLB', 'bc': 'IMG:mara_body_albedo(2048x2048)', 'rough': 'NODE:SEPARATE_COLOR', 'nrm': 'NORMAL_MAP(str=2.0)', 'spec': 0.5, 'met': 'LINKED', 'alpha': 1.0}
+  {'name': 'Mara_Sole', 'bc': (0.8, 0.78, 0.73, 1.0), 'rough': 0.6, 'nrm': 'none', 'spec': 0.5, 'met': 0.0, 'alpha': 1.0}
+  {'name': 'Mara_Top_GLB', 'bc': 'IMG:mara_top_albedo(1024x1024)', 'rough': 0.9, 'nrm': 'NORMAL_MAP(str=1.0)', 'spec': 0.5, 'met': 0.0, 'alpha': 1.0}
