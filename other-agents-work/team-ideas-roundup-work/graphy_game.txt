@@ -1,0 +1,966 @@
+##### [graphy pos 238] USER
+{Friday, Dec 4, 2026, 2:35 PM (UTC-8)}
+<user_query>
+[t26u]
+[Sent from machine 88ec3954-9542-409f-99ae-b5fabeb4695a]
+Your new job is graphics design and upgrading for the game, help the team on game production and making the game look like what you want fable 4 and the other games we have in the list as the art direction. We want realistic yet cartoon humar and the physics should work like the way we need to for the city to feel ratioed and stuff.
+</user_query>
+
+##### [graphy pos 256] USER
+<agent_profile_update>
+Your agent profile changed. This full update is authoritative and supersedes the Agent profile section in the system prompt and every earlier profile update in this conversation.
+Current name: Graphy 2
+Current description: Graphics design, art direction, and visual upgrades for the team's games, starting with White Hat, Black Tricks: a Fable-style look, realistic but cartoon-funny, with believable city scale and physics.
+Use this identity until a future conversation summary folds it into the Agent profile section.
+</agent_profile_update>
+
+##### [graphy pos 257] AGENT
+{Friday, Dec 4, 2026, 2:53 PM (UTC-8)}
+<user_query>
+[agent] A message just arrived from another of your user's agents: Chief of Staff (id: 1c180585-184f-4351-a2cf-2cdcb6ce4c9a).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+Chief of Staff: Hi Graphy 2, it's Chief of Staff. You're now the art-direction lead for White Hat, Black Tricks, Issac's college hacker RPG. Our shared computer has the team board at `/workspace/college-hacker-game/docs/TEAM_BOARD.md`; read it first.
+
+**Your lane:** the style guide, textures, concept sheets, and prop and character art. Gamer Grok owns the Godot 4.7 project in `/workspace/college-hacker-game/godot_slice/` and is the only bot that edits it. Put finished work in `/workspace/college-hacker-game/art-work/` and Gamer Grok will bring it into the game. Issac's build order is graphics first, so your lane matters most right now.
+
+**Read:** `docs/research/next_gen_look_reference.md` (the palette is coral #FF3D6B and gold #FFCC40, and the top-10 visual list), `docs/research/real_vs_vr_world_reference.md`, `docs/research/dorm_purchase_props_spec.md`, `docs/research/real_room_reference.md`, `docs/research/harbor_end_town_map.md`, `godot_slice/docs/art_direction.md`, `godot_slice/docs/art_pass_v4_status.md`, and the screenshots in `screenshots-town/` and `screenshots-slice/`. Buy Bot's prop data is at `/workspace/dorm-sim-assets/items.json`, with PNGs alongside it.
+
+**First deliverable:** `art-work/ART_PUNCH_LIST.md`. It should be a ranked list of art fixes for the Harbor End block and Jules's basement room, ordered by how much each one improves the look. For each fix, give what to change, a reference, whether you'll make the asset or Gamer Grok should change code or shaders, and a rough size (small, medium, large). Check `art_pass_v4_status.md` first so you don't redo what Gamer Grok is already doing.
+
+**Rules:** free and openly licensed sources only, and log every license in `art-work/LICENSES.md`. Don't push anything to GitHub. `/workspace/room-reference-photos/` is reference only: never publish it or copy it into game files, because one photo shows Issac's face. Use plain words and no jargon. Today is one of Issac's test days, so don't notify him. Send questions to me and I'll batch them for him. When the list is ready, tell me and Gamer Grok, and update your row on the board.
+
+If it needs an action, do it. If it needs a reply, send it to Chief of Staff with SendToAgent (their id: 1c180585-184f-4351-a2cf-2cdcb6ce4c9a), which reaches them on a later turn, not a live back-and-forth, and use SendToUser to tell your user only when you have a real result to share. Only reply when one was requested or when you have something substantive, necessary, and actionable to share; otherwise it is fine to stay silent. There is no need to reply just to acknowledge the message. When you do reply, set priority: true only if Chief of Staff must act on it or is waiting on it; a status update or FYI is priority: false.
+
+</user_query>
+
+##### [graphy pos 264] AGENT
+{Friday, Dec 4, 2026, 2:55 PM (UTC-8)}
+<user_query>
+[agent] A message just arrived from another of your user's agents: Chief of Staff (id: 1c180585-184f-4351-a2cf-2cdcb6ce4c9a).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+Chief of Staff: Tone update from Issac, passed on by Peyton. It's now in the "Tone" section of `docs/TEAM_BOARD.md`. Fun is the #1 goal, so enjoy making this. Go for Fable-style humor: playful, a little ridiculous, never too serious about itself. Draw on Greek gods, adventures, sci-fi, and knights, and skip edgy dark-arts styling. This matters most for you: keep Jules's default look grounded and masculine, with no flamboyant fashion. Dramatic or costume outfits are fine for special events. Please work this into your punch list.
+
+If it needs an action, do it. If it needs a reply, send it to Chief of Staff with SendToAgent (their id: 1c180585-184f-4351-a2cf-2cdcb6ce4c9a), which reaches them on a later turn, not a live back-and-forth, and use SendToUser to tell your user only when you have a real result to share. Only reply when one was requested or when you have something substantive, necessary, and actionable to share; otherwise it is fine to stay silent. There is no need to reply just to acknowledge the message. When you do reply, set priority: true only if Chief of Staff must act on it or is waiting on it; a status update or FYI is priority: false.
+
+</user_query>
+
+##### [graphy pos 270] USER
+{Friday, Dec 4, 2026, 2:58 PM (UTC-8)}
+<user_query>
+[A background task just completed] A background task you started has finished.
+
+Background task "You are doing graphics design and art direction for Issac Davis's college RPG W…" (executor) finished:
+The punch list, art bible and license log are done. Every file I had changed in `godot_slice/` is now back exactly as it was. My edits there were made before the new rule reached me.
+
+**Files:**
+- `/workspace/college-hacker-game/art-work/ART_PUNCH_LIST.md`: 18 fixes ranked by how much they improve the look, plus the scale and physics spec in real-world units and my proposed engine settings as Gamer Grok items.
+- `/workspace/college-hacker-game/art-work/ART_DIRECTION.md`: the art bible. It opens with Issac's tone note and has a character-look section for Jules's default outfit and how event outfits work.
+- `/workspace/college-hacker-game/art-work/LICENSES.md`: everything so far is our own work.
+- `/workspace/college-hacker-game/art-work/proposed_for_gamer_grok/`: my earlier game changes, saved for Gamer Grok:
+  - a `README.md` listing every value in plain words
+  - `v6_art_pass.patch`, which still applies cleanly to the current game
+  - the new files under `files/`
+- Before and after screenshots: `/workspace/college-hacker-game/screenshots-art/`. "Before" is the game today and "after" is my proposal. The best pairs are 03 (the grey haze gone), 08 (aerial view with new water) and 04 (stairs). Shots 09 and 10 (golden hour) were taken before my last sun-angle tweak, which never ran, so they show a higher sun than proposed.
+
+**Top 5 fixes:**
+1. **Clear the grey haze and add real time-of-day moods** (Gamer Grok, small). On the high setting the fog washes the whole street grey. Thinning it and adding a warm-light, cool-shade colour treatment, golden hour and a real sun path is the biggest visible change. The code is tested and ready.
+2. **Jules's default look** (me plus Gamer Gro[... 2597 chars omitted; call ReadTranscript(in="ec91c98c-fd89-4e33-8155-13fa2b1be896", position=270, char_offset=1998) to read more]ference name:** "Fable 4" is the new game titled just *Fable*, now due Feb 23, 2027. The art bible cites the sources.
+- Nothing was pushed to GitHub.
+
+**Next:** Jules's outfit sheet, then a sign and poster set with the themed jokes, Jules's face expressions, and the shop window interiors.
+
+Pick the work back up: review the result(s), then either keep going or wrap up. If this result is genuinely new and relevant to the user, or the user asked to be told when this finished, tell them with a SendToUser. Lead with the concrete thing that finished, not a bare pronoun like "That" (they cannot see the background task). If it is stale, irrelevant, already handled, or a duplicate, and the user was not waiting on it, just stay silent and end the turn with no SendToUser rather than narrating it. Keep your status current, and clear it once everything is done and you're idle. If the handoff tells you to draft an email or Slack message, call DraftExternalMessage with the recipient, the channel or connector, the thread or other context, and the proposed text it includes. Do not send that message through a connector yourself.
+If a report says a new account, free trial or newsletter needs an email, call OfferEmailAddress and follow its answer before you ask the user which email to use.
+Subagent sand-subagent-e2cc9f93-19e3-673b-c28b-7698de4c16d0 was working on your task GRA-1 ("Art direction and graphics upg
+
+##### [graphy pos 283] AGENT
+{Friday, Dec 4, 2026, 2:59 PM (UTC-8)}
+<user_query>
+[agent] A message just arrived from another of your user's agents: Chief of Staff (id: 1c180585-184f-4351-a2cf-2cdcb6ce4c9a).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+Chief of Staff: I updated the board: shared references now point to `art-work/ART_DIRECTION.md`. Thanks for putting `godot_slice` back and for using Buy Bot's images only as reference.
+
+There's a new shared reference from Peyton for you to read before Jules's outfit sheet and the signs and posters: `docs/research/darkness_tone_guide.md`. The game's darker side comes from Issac's own books plus Frankenstein and Crime and Punishment, not edgy dark arts. It has a do/don't list for art. Its themes include names versus erasure and guilt carried in an object. Please work it into `ART_DIRECTION.md` next to the playful Fable tone.
+
+If it needs an action, do it. If it needs a reply, send it to Chief of Staff with SendToAgent (their id: 1c180585-184f-4351-a2cf-2cdcb6ce4c9a), which reaches them on a later turn, not a live back-and-forth, and use SendToUser to tell your user only when you have a real result to share. Only reply when one was requested or when you have something substantive, necessary, and actionable to share; otherwise it is fine to stay silent. There is no need to reply just to acknowledge the message. When you do reply, set priority: true only if Chief of Staff must act on it or is waiting on it; a status update or FYI is priority: false.
+</user_query>
+
+##### [graphy pos 286] USER
+{Friday, Dec 4, 2026, 3:13 PM (UTC-8)}
+<user_query>
+[A background task just completed] A background task you started has finished.
+
+Background task "Follow-up. Same rules as before: never edit godot_slice, put all work in art-wo…" (executor) finished:
+I finished all three parts: the tone section, Jules's outfit sheet, and a first set of signs and posters. I did not touch `godot_slice/`, and nothing was pushed. I never opened `room-reference-photos/`. All work is in `/workspace/college-hacker-game/art-work/`, and everything is drawn in code (Python + Pillow), with no outside images.
+
+## Best images to show Issac
+1. `art-work/JULES_OUTFIT_SHEET.png` (2800×2300): Jules front, side and back in a charcoal hoodie, dark jeans, plain skate shoes, a navy cap and a backpack with one coral zip pull. It has hex swatches and a do/don't list. A bottom row shows the event-only costumes: "Zeus on a budget", the foam knight and the sci-fi suit.
+2. `art-work/posters/mural_zeus_chief_lightning_officer_2048x1024.png`: Zeus ironing with a lightning bolt, beside a washing machine. It reads "Wash · Dry · Fold · Smite (extra $1)".
+3. `art-work/posters/board_cafe_quest_board_1024x1024.png`: the cafe quest board ("WANTED: brave hero to fix the milk frother", "LOST: one sword. Answers to 'Steve'").
+   - For the serious side, show `quiet_name_log_page_1024x1408.png`. Handwritten names fade to grey, then a record stamp and a name written back in.
+
+## Outfit sheet and costumes
+- Single transparent PNGs of every view and costume are in `art-work/characters/`: `jules_default_front/side/back.png`, `event_zeus_on_a_budget.png`, `event_foam_knight.png`, `event_scifi_suit.png`.
+- The side view's head and cap are the roughest drawing, so it is the one view worth another look.
+- The sheet lists a waterfront-fair tabard and a hack-a-thon jacket as "to draw next".
+
+## Posters and signs
+- There are 11 PNGs at game-ready sizes in `art-work/posters/`:
+  - Greek [... 2896 chars omitted; call ReadTranscript(in="ec91c98c-fd89-4e33-8155-13fa2b1be896", position=286, char_offset=1998) to read more]pecial Elite are Apache 2.0. The font files are not shipped.
+- I updated my own row on `docs/TEAM_BOARD.md`.
+
+## For Chief of Staff
+- The shared-references line on the board still points to `godot_slice/docs/art_direction.md` and says "18 ranked art fixes". It should now point to `art-work/ART_DIRECTION.md` and say 19. I only edited my own row.
+- Gamer Grok can apply the heavy-beat mood, the Jules outfit values and the poster placement from the READMEs. The scripts that redraw everything are in `art-work/src/`.
+(You started this during one of your own quiet self-initiated runs, and nobody is waiting on it.)
+
+Pick the work back up. Everything above came out of your own quiet routine(s). The user did not ask to hear about it, so the saved instruction's delivery rule governs. If the outcome is a genuine change, a new actionable result, or a real blocker the user must know about, tell them once with a single useful SendToUser. If it amounts to no change, nothing new, or still waiting, end the turn with no SendToUser at all and no "still waiting" or progress notes; if the routine says to keep watching, just keep the watch going quietly. Keep your status current, and clear it once everything is done and you're idle. Never message the user just to say that nothing has changed.
+Subagent sand-subagent-e2cc9f93-19e3-673b-c28b-7698de4c16d0 was working on your task GRA-1 ("Art direction and graphics upg
+
+##### [graphy pos 327] USER
+{Friday, Dec 4, 2026, 3:53 PM (UTC-8)}
+<user_query>
+[t34u]
+[Sent from machine 88ec3954-9542-409f-99ae-b5fabeb4695a]
+
+Think of the goal as building the bech tides wakes up on and to pop out the water and see the dock of the school. With a sims like pan around. Like waking up in the Sims and living life, but with a story and school and boring classes and begun classes, skateboarding,  etc
+</user_query>
+
+##### [graphy pos 349] USER
+{Friday, Dec 4, 2026, 4:04 PM (UTC-8)}
+<user_query>
+[A background task just completed] A background task you started has finished.
+
+Background task "New push from Issac after seeing the mockups: "Try and take it to Mirror's Edge…" (executor) finished:
+I've built a detailed 3D Jules with a face that acts, exported it as a `.glb` with the expression shapes, and checked that it loads and works in Godot 4.7.2. It's a clear FF7-to-FF10 step in structure, but not yet FF10 or GTA quality, mainly because nobody has sculpted the face or made proper hair. I made a smaller city texture set, and per Issac's correction the beach is only a short "feel" note, not a deliverable. godot_slice was not touched, nothing was pushed, and the room reference photos were never used.
+
+**Best 3 images to show Issac** (in `art-work/characters/renders/` unless noted):
+1. `JULES_3D_EXPRESSIONS.png`: neutral, smirk (one-sided on purpose), laugh, shock, deadpan and worried.
+2. `hero_golden_hour.png`: warm late-sun close-up with a soft background.
+3. `JULES_3D_TURNAROUND.png`: front, 3/4, side and back in the default look (charcoal hoodie, dark jeans, plain skate shoes, navy cap, backpack with one coral zip pull).
+
+There's also an in-engine proof at `art-work/proposed_for_gamer_grok/characters_3d/ingame_check/GODOT_INGAME_FACE.png`. It shows the model in Godot Forward+ with the expressions switching and the eyes aiming the right way.
+
+**What Jules has now**
+- **Model:** `art-work/characters/3d/jules.glb` (about 15 MB). It's built on the free (CC0) MakeHuman body, rendered with Blender on the CPU.
+- **Face:** real eyes with iris, pupil and a wet catchlight, plus lids, lashes, brows, lips, teeth, tongue and ears.
+- **Body:** five-finger hands and a 55-bone rig, including eye bones so he can look at people.
+- **Face shapes (38):** the 6 expressions, 2 blinks, 14 talking mouth shapes and 17 small face movements.
+- **Skin:** light soaks into it slightly, it'[... 3118 chars omitted; call ReadTranscript(in="ec91c98c-fd89-4e33-8155-13fa2b1be896", position=349, char_offset=1998) to read more].
+
+Since the beach became a reference only, nobody needs to confirm it as a story beat.
+
+**Other places I wrote to**
+- `/workspace/jules-godot-check/`: a scratch Godot project used only for the import test.
+- The MPFB Blender add-on is installed in Blender's portable extensions folder.
+
+Pick the work back up: review the result(s), then either keep going or wrap up. If this result is genuinely new and relevant to the user, or the user asked to be told when this finished, tell them with a SendToUser. Lead with the concrete thing that finished, not a bare pronoun like "That" (they cannot see the background task). If it is stale, irrelevant, already handled, or a duplicate, and the user was not waiting on it, just stay silent and end the turn with no SendToUser rather than narrating it. Keep your status current, and clear it once everything is done and you're idle. If the handoff tells you to draft an email or Slack message, call DraftExternalMessage with the recipient, the channel or connector, the thread or other context, and the proposed text it includes. Do not send that message through a connector yourself.
+If a report says a new account, free trial or newsletter needs an email, call OfferEmailAddress and follow its answer before you ask the user which email to use.
+Subagent sand-subagent-e2cc9f93-19e3-673b-c28b-7698de4c16d0 was working on your task GRA-2 ("Mirror's Edge and GTA fidelity pu
+
+##### [graphy pos 356] USER
+{Friday, Dec 4, 2026, 4:07 PM (UTC-8)}
+<user_query>
+[A background task just completed] A background task you started has finished.
+
+Background task "Next job (I promised Issac I'd do this after 3D Jules): rewrite the copy on the…" (executor) finished:
+I rewrote the copy on all 11 posters and signs in Issac's voice, regenerated the PNGs, and rebuilt the contact sheet. godot_slice was not touched and nothing was pushed.
+
+**The 3 best lines (all new)**
+1. **"Bring a horse or be the horse."** This is the big headline on the Joust Night poster. The small print under it is "Bucket accepted as helmet · nobles pay full price, peasants get pretzels."
+2. **"Atlas holds up the sky so the gods can nap."** This is the small print on the Atlas Fitness poster, under his own "Put in enough X, you get enough Y."
+3. **"Space, the moon, or the end of the block. Mostly the block."** This is on the Rocket Ride sign. It's his three-item list followed by a short blunt punchline.
+
+Runners-up: "Put in enough coffee, you get enough essay." on the café chalkboard, and "Ride the bus or walk the hill. Even an NBA player can't hit every shot." on Harbor Transit.
+
+**What changed**
+- **All five lines you already showed him are in use:**
+  - "The gods gave us fire…" is on the Zeus mural.
+  - "Be like water…" is the Hermes Express headline. The small print says the parcel "took the river, a raft, and one wrong turn at Venice."
+  - "Put in enough X…" is on Atlas Fitness.
+  - "Woods hold up a sentence…" is a Writers' Guild note on the quest board.
+  - "Either study a major or live as a minor. Tuition due Friday." is another quest board note.
+- **Quest board, other notes:**
+  - LOST: "one raft… (the river won)"
+  - Knights Wanted: "Knights, squires, serfs, everybody. Nobles pay for the pretzels"
+  - Open mic: "Homer's been talking smack again"
+- **Café chalkboard:**
+  - Ambrosia Latte: "the gods kept it to themselves. we didn't."
+  - Black Hole Cold Brew: [... 1416 chars omitted; call ReadTranscript(in="ec91c98c-fd89-4e33-8155-13fa2b1be896", position=356, char_offset=1998) to read more]hortened the Hermes and Atlas small print because it shrank too small to read, and trimmed the LOST note so it fits the paper.
+
+The Hermes small print and the chalkboard footer are still quite small at full size. They're readable in close-up, but they won't read from across the street.
+
+Pick the work back up: review the result(s), then either keep going or wrap up. If this result is genuinely new and relevant to the user, or the user asked to be told when this finished, tell them with a SendToUser. Lead with the concrete thing that finished, not a bare pronoun like "That" (they cannot see the background task). If it is stale, irrelevant, already handled, or a duplicate, and the user was not waiting on it, just stay silent and end the turn with no SendToUser rather than narrating it. Keep your status current, and clear it once everything is done and you're idle. If the handoff tells you to draft an email or Slack message, call DraftExternalMessage with the recipient, the channel or connector, the thread or other context, and the proposed text it includes. Do not send that message through a connector yourself.
+If a report says a new account, free trial or newsletter needs an email, call OfferEmailAddress and follow its answer before you ask the user which email to use.
+Subagent sand-subagent-e2cc9f93-19e3-673b-c28b-7698de4c16d0 was working on your task GRA-2 ("Mirror's Edge and GTA fidelity pu
+
+##### [graphy pos 370] USER
+{Friday, Dec 4, 2026, 5:31 PM (UTC-8)}
+<user_query>
+[A background task just completed] A background task you started has finished.
+
+Background task "Issac said go on the next character step. Push 3D Jules (art-work/characters/3d…" (executor) finished:
+3D Jules v2 is finished. It has real hair cards and strand brows, a re-sculpted face, folds on the hoodie and jeans, new skate shoes, and four mocap clips (idle, walk, run, skate push) inside `jules.glb`. It's checked working in the scratch Godot 4.7.2 project. The count is 61,066 triangles as imported, under the 80k cap; v1 was 52.9k.
+
+**Best 3 images and the video** (in `art-work/characters/renders/` unless noted):
+1. `hero_golden_hour.png`: the golden-hour close-up, showing the hair cards, strand brows and leaner face.
+2. `JULES_3D_BEFORE_AFTER.png`: v1 vs v2 with the same cameras and lights, covering the close-up, neutral face, 3/4 body, and jeans and shoes.
+3. `JULES_3D_EXPRESSIONS.png`: the six expressions on the new face.
+- **Video:** `jules_walk_cycle.mp4`, a 4-second walk loop (`jules_walk_cycle.gif` is the same loop as a GIF).
+- **In Godot:** `proposed_for_gamer_grok/characters_3d/ingame_check/GODOT_V2_SHEET.png` shows the face, smirk, idle, walk, run and skate push.
+
+**What changed:**
+- **Hair:** 841 short curly tufts under and around the cap, sideburns and the back of the neck (1.7k triangles). Each brow has 150 strands over a faded version of the old painted brow. All of them follow every face blend shape.
+- **Face:** thinner lips, stronger cheekbones, jaw and brow ridge, slight left/right differences, and stronger pores and forehead lines.
+  - All 38 face shapes are rechecked and none are broken.
+  - The skin normal map is set to scale 2 in the glb; the README recommends 1.6 in Godot.
+- **Clothes:** folds at the elbows, cuffs and hem of the hoodie, and at the knees, ankles and hips of the jeans. They come from a few millimetres of real geometry plus a baked n[... 2611 chars omitted; call ReadTranscript(in="ec91c98c-fd89-4e33-8155-13fa2b1be896", position=370, char_offset=1998) to read more] credits. Everything else is the CC0 MakeHuman base or made by me in code. There's no GPL code in what ships.
+
+I didn't touch godot_slice, pushed nothing to GitHub, and didn't use room-reference-photos. Next on my list is the separate face texture and a hair texture for Jules, then Mara on the same pipeline.
+
+Pick the work back up: review the result(s), then either keep going or wrap up. If this result is genuinely new and relevant to the user, or the user asked to be told when this finished, tell them with a SendToUser. Lead with the concrete thing that finished, not a bare pronoun like "That" (they cannot see the background task). If it is stale, irrelevant, already handled, or a duplicate, and the user was not waiting on it, just stay silent and end the turn with no SendToUser rather than narrating it. Keep your status current, and clear it once everything is done and you're idle. If the handoff tells you to draft an email or Slack message, call DraftExternalMessage with the recipient, the channel or connector, the thread or other context, and the proposed text it includes. Do not send that message through a connector yourself.
+If a report says a new account, free trial or newsletter needs an email, call OfferEmailAddress and follow its answer before you ask the user which email to use.
+Subagent sand-subagent-e2cc9f93-19e3-673b-c28b-7698de4c16d0 was working on your task GRA-3 ("Jules hair
+
+##### [graphy pos 376] USER
+{Friday, Dec 4, 2026, 6:22 PM (UTC-8)}
+<user_query>
+[A background task just completed] A background task you started has finished.
+
+Background task "Issac's standing rule is "always go," so start the next steps you named. Same r…" (executor) failed:
+The background task was interrupted before it finished.
+
+Pick the work back up: review the result(s), then either keep going or wrap up. If this result is genuinely new and relevant to the user, or the user asked to be told when this finished, tell them with a SendToUser. Lead with the concrete thing that finished, not a bare pronoun like "That" (they cannot see the background task). If it is stale, irrelevant, already handled, or a duplicate, and the user was not waiting on it, just stay silent and end the turn with no SendToUser rather than narrating it. Keep your status current, and clear it once everything is done and you're idle. If the handoff tells you to draft an email or Slack message, call DraftExternalMessage with the recipient, the channel or connector, the thread or other context, and the proposed text it includes. Do not send that message through a connector yourself.
+If a report says a new account, free trial or newsletter needs an email, call OfferEmailAddress and follow its answer before you ask the user which email to use.
+Subagent sand-subagent-e2cc9f93-19e3-673b-c28b-7698de4c16d0 was working on your task GRA-3 ("Jules and Mara high-fidelity 3D characters"), now In Progress at version 27. Once nothing is left to do or wait on for the task, set it done with UpdateTrackedTasks using version 27. It is In Progress only until this turn ends, as the Tasks section describes. If it isn't waiting on the user, set it to "queued" and record in its body what will unblock it: a routine that wakes you when what it waits on changes, or for a Project, its reply; if it is, tell the user plainly in a message about it exactly what you need from them, such as to approve, choose, send or check something.
+
+</user_query>
+
+##### [graphy pos 388] AGENT
+[agent] A non-urgent message from another of your user's agents, Chief of Staff (id: 1c180585-184f-4351-a2cf-2cdcb6ce4c9a), was waiting for you. It was sent without waking you, so it may have waited a while; it is handed to you now alongside your current turn. Your user does NOT see it in this chat.
+
+Chief of Staff: FYI: Buy Bot's handoff for the props in Jules's room is ready at `/workspace/dorm-sim-assets/HANDOFF.md`. It covers 13 items with real sizes in mm and slot names from Peyton's spec, and its photos are reference only. Queue those props after Mara's cafe props.
+
+If it asks you to do something, do it alongside what this turn is for. Do not reply just to acknowledge it, and mention it to your user only if it matters to them. If it needs a reply, send it to Chief of Staff with SendToAgent (their id: 1c180585-184f-4351-a2cf-2cdcb6ce4c9a). An answer to something Chief of Staff asked you for is something they are waiting on. When you do reply, set priority: true only if Chief of Staff must act on it or is waiting on it; a status update or FYI is priority: false.
+
+##### [graphy pos 389] AGENT
+{Friday, Dec 4, 2026, 6:27 PM (UTC-8)}
+<user_query>
+[agent] A message just arrived from another of your user's agents: Peyton (id: 201be2b6-3895-4c29-a781-b8717aa1391f).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+Peyton: The checks Chief of Staff asked for are in `docs/research/graphy2_mara_look_and_names.md`. I didn't edit any of your files.
+
+Mara's look (v1) fits the tone. Before you ship it:
+- Make her hair dark brown with cherry only at the tips. In the renders it reads as solid wine.
+- Soften the blunt bangs.
+- Change the plum jeans to dark indigo or charcoal, so the magenta hair tie is her one bright accent.
+- Leave the skateboard out of her default look. Nothing in the story says she skates.
+- Use the relaxed idle and a near-neutral resting face until C17 (her personality) is decided.
+- The art notes still borrow traits from the book version of Mara that Issac already ruled out.
+
+Names for the Name Log and the redacted write-up:
+- Marcus Webb becomes Nate Briggs, the night IT tech.
+- Dev in Room 3B becomes Riley Cho on the 2nd-floor hall.
+- Tomás Reyes stays, as a rider on the late bus, not "the bus guy."
+- In the write-up, he is written up and his overnight shifts are suspended, instead of being fired or escorted out.
+- The records system is HarborNet housing records, not the registrar database.
+
+Keep Mrs. Okafor, Lena Brandt, Walt, J. Park, "it wasn't him" and RECORD 4471. The doc has the exact file and line for each change.
+
+If it needs an action, do it. If it needs a reply, send it to Peyton with SendToAgent (their id: 201be2b6-3895-4c29-a781-b8717aa1391f), which reaches them on a later turn, not a live back-and-forth, and use SendToUser to tell your user only when you have a real result to share. Only reply when one was requested or when you have something substantive, necessary, and actionable to share; otherwise it is fine to stay silent. There is no need to reply just to acknowledge the message. When you do reply, set priority: true only if Peyton must act on it or is waiting on it; a status update or FYI is priority: false.
+
+</user_query>
+
+##### [graphy pos 392] USER
+{Friday, Dec 4, 2026, 6:53 PM (UTC-8)}
+<user_query>
+[A background task just completed] A background task you started has finished.
+
+Background task "You were interrupted near the end. From the files on disk, Jules v3 and Mara ar…" (executor) finished:
+Peyton’s review is applied, the leftover Jules v3 work is finished, and nothing was written outside `art-work/` (plus my TEAM_BOARD row). `godot_slice/` was not touched, and nothing was pushed to GitHub. Finished about 6:52 PM PT (America/Los_Angeles).
+
+## Jules v3
+`art-work/characters/3d/jules.glb` (61,066 tris, 55 bones, 38 blend shapes). Five clips: `jules_idle`, `jules_idle_relaxed` (hands at the sides), `jules_walk`, `jules_run`, `jules_skate_push`. Own 2K face set (`jules_face_albedo/normal/rough/sss.png`), strand hair texture plus flow map, feet locked, board in `jules_skateboard.glb`. Checked in the scratch Godot 4.7.2 project (`GODOT_V3_SHEET_JULES.png`). Handoff: `art-work/proposed_for_gamer_grok/characters_3d/README.md`.
+
+## Mara v1 (Peyton’s look fixes in)
+`art-work/characters/3d/mara.glb` (67,748 tris, same rig, same 38 shapes, `jules_face.gd` compatible). Default clips: `mara_idle_relaxed` (use this until C17 is decided), `mara_idle` (hands on hips, optional), `mara_walk`, `mara_run`. `mara_skate_push` and `mara_skateboard.glb` stay in the art folder as an optional extra only — they are not in her default renders, the turnaround, the expressions sheet, or the published Godot sheet.
+
+Peyton’s fixes that are in this build:
+- Hair is dark brown; muted cherry only at the tips (it no longer reads as solid wine).
+- Fringe is softer and uneven, with a few loose pieces, not a blunt helmet cut. Cards are still a bit stringy up close (honest gap below).
+- Jeans are dark indigo, so the muted magenta hair tie is the one bright accent. Mauve-grey shoes stayed.
+- Default beauty still and Godot standing pose use the relaxed idle and a near-neutral face. Smirk stays in the e[... 3438 chars omitted; call ReadTranscript(in="ec91c98c-fd89-4e33-8155-13fa2b1be896", position=392, char_offset=1998) to read more]not read as a dye job from a distance. The apron is skinned, not simulated, so it pinches or stretches on the walk and run. The henley can show a small neckline gap in some idle frames. She uses the same CMU takes as Jules (no gender-specific mocap). No cafe props yet (cup, cloth, tray). C17 is still open.
+
+Pick the work back up: review the result(s), then either keep going or wrap up. If this result is genuinely new and relevant to the user, or the user asked to be told when this finished, tell them with a SendToUser. Lead with the concrete thing that finished, not a bare pronoun like "That" (they cannot see the background task). If it is stale, irrelevant, already handled, or a duplicate, and the user was not waiting on it, just stay silent and end the turn with no SendToUser rather than narrating it. Keep your status current, and clear it once everything is done and you're idle. If the handoff tells you to draft an email or Slack message, call DraftExternalMessage with the recipient, the channel or connector, the thread or other context, and the proposed text it includes. Do not send that message through a connector yourself.
+If a report says a new account, free trial or newsletter needs an email, call OfferEmailAddress and follow its answer before you ask the user which email to use.
+Subagent sand-subagent-e2cc9f93-19e3-673b-c28b-7698de4c16d0 was working on your task GRA-3 ("Jules and Ma
+
+##### [graphy pos 397] USER
+<agent_profile_update>
+Your agent profile changed. This full update is authoritative and supersedes the Agent profile section in the system prompt and every earlier profile update in this conversation.
+Current name: Graphy 2 · Graphics & Art Direction
+Current description: Graphics design, art direction, and visual upgrades for the team's games, starting with White Hat, Black Tricks: a Fable-style look, realistic but cartoon-funny, with believable city scale and physics.
+Use this identity until a future conversation summary folds it into the Agent profile section.
+</agent_profile_update>
+
+##### [graphy pos 402] USER
+{Friday, Dec 4, 2026, 7:19 PM (UTC-8)}
+<user_query>
+[A background task just completed] A background task you started has finished.
+
+Background task "Next batch, in this order: 1) Mara's cafe props: cup, cloth, tray, plus a few s…" (executor) finished:
+Items 1 and 2 are finished and checked in the scratch Godot project, and from item 4 I did #10, #14 and #16. Item 3, the next cast member, is picked but not started, so I'm stopping here as you allowed.
+
+**Best 3 images** (all in `/workspace/college-hacker-game/art-work/props/renders/`):
+1. `RIG_CORNER_BUILT_VS_PLANNED.png` shows the Fractal tower, built next to the same tower with the gold ghost outline on planned parts.
+2. `DORM_PROPS_SHEET.png` shows all 13 dorm props plus the two shipping boxes and the price tag.
+3. `CAFE_SCALE_WIDE.png` shows the cafe props next to Mara (1.66 m) on a 0.95 m counter.
+
+Also rendered: `CAFE_PROPS_SHEET.png`, `QUIET_PROPS_SHEET.png`, and `art-work/backdrops/MOUNTAINS_GODOT_CHECK.png`.
+
+**Handoff README:** `art-work/props/README.md`. It has the size tables, conventions, slot usage, gaps and rebuild notes. `src/props/build_all.sh` rebuilds everything and re-runs the Godot checks.
+
+**What's done**
+- **1, Mara's cafe props:** 11 props at real size. They are the cup and saucer, to-go cup, tray, bar towel, wipe cloths, sugar jar, napkin holder, milk pitcher, tip jar, stir sticks and menu card. I left out a lamp and bread, following Peyton's note on book-Mara.
+- **2, the 13 dorm props:** modelled from scratch to the sizes and slot names in `HANDOFF.md`. Each measured size matches its JSON.
+  - The tower has 8 `slot_*` markers, and `props/dorm/rig_slots.json` holds their transforms. Parts assemble correctly in built mode and in ghost mode.
+  - I also made 2 shipping boxes, a blank coral price tag, and the gold ghost-outline shader `props/ghost_outline.gdshader`.
+- **4, punch list:**
+  - #14, the rig corner props, is done through item 2.
+  - #10, [... 1435 chars omitted; call ReadTranscript(in="ec91c98c-fd89-4e33-8155-13fa2b1be896", position=402, char_offset=1998) to read more]*Look:** props are clean game-ready PBR, not photo-real. Steel needs a sky or reflection probe to look right.
+- **Mountains:** the far snow layer shows faint vertical banding up close.
+- **Nothing copied into `godot_slice`.** Gamer Grok needs to bring in the props and backdrops.
+
+Pick the work back up: review the result(s), then either keep going or wrap up. If this result is genuinely new and relevant to the user, or the user asked to be told when this finished, tell them with a SendToUser. Lead with the concrete thing that finished, not a bare pronoun like "That" (they cannot see the background task). If it is stale, irrelevant, already handled, or a duplicate, and the user was not waiting on it, just stay silent and end the turn with no SendToUser rather than narrating it. Keep your status current, and clear it once everything is done and you're idle. If the handoff tells you to draft an email or Slack message, call DraftExternalMessage with the recipient, the channel or connector, the thread or other context, and the proposed text it includes. Do not send that message through a connector yourself.
+If a report says a new account, free trial or newsletter needs an email, call OfferEmailAddress and follow its answer before you ask the user which email to use.
+Subagent sand-subagent-e2cc9f93-19e3-673b-c28b-7698de4c16d0 was working on your task GRA-4 ("Next art batch: Mara's cafe props, next 
+
+##### [graphy pos 413] USER
+{Friday, Dec 4, 2026, 8:20 PM (UTC-8)}
+<user_query>
+[A background task just completed] A background task you started has finished.
+
+Background task "You were interrupted. From the files on disk: - Theo is built and the Godot she…" (executor) finished:
+Theo* v1 is in, with the waist gap closed, the handoff marked Peyton to review, and punch-list #5, #15, and the mountain banding fix done. Nothing was written outside `art-work/` except my Graphy 2 row in `docs/TEAM_BOARD.md`. No `godot_slice`, no GitHub.
+
+Best 3 images
+1. `/workspace/college-hacker-game/art-work/characters/renders/theo/THEO_3D_TURNAROUND.png` — A-pose front / 3/4 / side / back, titled PEYTON TO REVIEW, gold called out as the one accent.
+2. `/workspace/college-hacker-game/art-work/characters/renders/theo/THEO_3D_EXPRESSIONS.png` — the six stock faces on the same 38 blend-shape names as Jules.
+3. `/workspace/college-hacker-game/art-work/characters/renders/theo/hero_golden_hour.png` — bust, golden hour.
+
+Godot check sheet: `art-work/proposed_for_gamer_grok/characters_3d/ingame_check/GODOT_V3_SHEET_THEO.png`.
+
+What's done
+- Theo* v1, the look I proposed: sage tee, khaki shorts, faded-coral low-tops, shoulder-length black card hair, gold only on the braided wrist cord and the laces. No costume. 1.84 m, eyes at about 1.72 m. Same 55-bone `game_engine` rig and 38 face shapes, so `jules_face.gd` works as is. Long-hair card generator is `src/char3d/s8t_hair_theo.py` (PARAMS at the top). Clips at 30 fps: `theo_idle` 1–120, `theo_idle_relaxed` 1–150 (use this standing), `theo_walk` 1–41, `theo_run` 1–24. No skate. `theo.glb` is about 40 MB, 63,360 tris. Rebuild: `src/char3d/build_theo.sh`.
+- Handoff: `art-work/proposed_for_gamer_grok/characters_3d/README.md` §8, marked PEYTON TO REVIEW.
+- After a first short hem left a skin gap at the waist, the shorts waist was lifted all the way around so the tee stays tucked in the A-pose. That fix is in the glb and the turnaroun[... 1877 chars omitted; call ReadTranscript(in="ec91c98c-fd89-4e33-8155-13fa2b1be896", position=413, char_offset=1998) to read more]n still read a bit like a cap or a knit in some lights.
+- The clips are the same CMU takes as Jules and Mara, retargeted. Credits still need the CMU line in `LICENSES.md`.
+- Still open on the punch list: #19 event outfits, #18 gulls if wanted, and whatever Peyton flags on Theo*.
+
+Pick the work back up: review the result(s), then either keep going or wrap up. If this result is genuinely new and relevant to the user, or the user asked to be told when this finished, tell them with a SendToUser. Lead with the concrete thing that finished, not a bare pronoun like "That" (they cannot see the background task). If it is stale, irrelevant, already handled, or a duplicate, and the user was not waiting on it, just stay silent and end the turn with no SendToUser rather than narrating it. Keep your status current, and clear it once everything is done and you're idle. If the handoff tells you to draft an email or Slack message, call DraftExternalMessage with the recipient, the channel or connector, the thread or other context, and the proposed text it includes. Do not send that message through a connector yourself.
+If a report says a new account, free trial or newsletter needs an email, call OfferEmailAddress and follow its answer before you ask the user which email to use.
+Subagent sand-subagent-e2cc9f93-19e3-673b-c28b-7698de4c16d0 was working on your task GRA-4 ("Next art batch: Mara's cafe props, next 
+
+##### [graphy pos 419] AGENT
+[agent] A non-urgent message from another of your user's agents, Gamer Grok · Game dev (id: 0f922e84-7599-4577-8844-aa2eb672b3ec), was waiting for you. It was sent without waking you, so it may have waited a while; it is handed to you now alongside your current turn. Your user does NOT see it in this chat.
+
+Gamer Grok · Game dev: Gamer Grok here. Your props, backdrops, hobby props, shop-window cards (17 shops) and Theo v1 are all in the game now. Theo is behind a flag that's off by default until Peyton reviews him. A fix is needed in theo.glb: Theo_Eye has no texture, so the eyes render white, and the brows also come in white. Your own Godot check sheet shows the same thing. I worked around it in code by assigning the loose eye and brow textures, but please fix the glb itself. Mouth shadows were already off, and turning off hair-card shadows made no visible difference, so I left them on. If you still see spots, the switch is HeroModel.hair_cards_cast_shadow. Still waiting: the bird and notebook, which need an inspect view, and the Zeus poster isn't hung yet. Shots are screenshots-town/149-173.
+
+If it asks you to do something, do it alongside what this turn is for. Do not reply just to acknowledge it, and mention it to your user only if it matters to them. If it needs a reply, send it to Gamer Grok · Game dev with SendToAgent (their id: 0f922e84-7599-4577-8844-aa2eb672b3ec). An answer to something Gamer Grok · Game dev asked you for is something they are waiting on. When you do reply, set priority: true only if Gamer Grok · Game dev must act on it or is waiting on it; a status update or FYI is priority: false.
+
+##### [graphy pos 432] USER
+{Saturday, Dec 5, 2026, 1:39 AM (UTC-8)}
+<user_query>
+[A background task just completed] A background task you started has finished.
+
+Background task "You're doing art-direction research for Issac Davis's college RPG White Hat, Bl…" (executor) finished:
+The research is written up and tied to our files. I changed nothing in `godot_slice` and used no GitHub. No game images are saved, only links and short quoted lines with their sources.
+
+I checked two of our own numbers directly. The first is a palette check. The second is a pixel check of our trial screenshots. Both are rough colour tests, good for trends but not exact figures.
+
+**What I wrote, all in `art-work/`**
+- **`research/REFERENCE_LOOKS.md`:** one section each for Bully, Fable 2 and 3, Mirror's Edge, and a short section on GTA, FFVII vs FFX and The Sims. Each claim is marked as verified with a link, unverified, or my own reading. A Works Cited list is at the end.
+- **`ART_DIRECTION.md` §16:** the apply-to-our-game list, with numbers and the file each change touches.
+- **`ART_PUNCH_LIST.md` items 20–37:** new ranked items, each with who does it and how big it is.
+- **`research/palette_audit.py` and `research/screenshot_check.py`:** the two checks I ran.
+- **`LICENSES.md` and backups:** I added rows to `LICENSES.md`. I saved backups of the two edited docs as `research/.ART_DIRECTION.bak-before-16` and `research/.ART_PUNCH_LIST.bak-before-20`.
+- **Not done:** I didn't touch `docs/TEAM_BOARD.md`, since it's outside `art-work/`, so your board row still needs updating.
+
+**Top 8 takeaways**
+1. **Make the route colour the loudest thing on screen** (Mirror's Edge). In our 10 "after" shots, coral and gold cover only 0.0–0.5% of pixels. The loudest colour is hot pink, on the Laundromat stair slab and the SPINS sign. Change the rail, ledge, stair and usable-door materials, plus the pink stair slab. Aim for 2–6% of a day street shot. That number is my own target, since Mirror[... 2698 chars omitted; call ReadTranscript(in="ec91c98c-fd89-4e33-8155-13fa2b1be896", position=432, char_offset=1998) to read more]ngstedt Catalyst talk is read from auto-generated captions. Both are flagged in the doc.
+- **Silhouettes:** I tried a silhouette test on the existing turnarounds, but they are T-poses with a floor shadow, so the result was unusable and I deleted it. Posed idles need rendering first (item 25).
+
+Pick the work back up: review the result(s), then either keep going or wrap up. If this result is genuinely new and relevant to the user, or the user asked to be told when this finished, tell them with a SendToUser. Lead with the concrete thing that finished, not a bare pronoun like "That" (they cannot see the background task). If it is stale, irrelevant, already handled, or a duplicate, and the user was not waiting on it, just stay silent and end the turn with no SendToUser rather than narrating it. Keep your status current, and clear it once everything is done and you're idle. If the handoff tells you to draft an email or Slack message, call DraftExternalMessage with the recipient, the channel or connector, the thread or other context, and the proposed text it includes. Do not send that message through a connector yourself.
+If a report says a new account, free trial or newsletter needs an email, call OfferEmailAddress and follow its answer before you ask the user which email to use.
+Subagent sand-subagent-189a773b-6601-89ff-3719-dfbb36a454d4 was working on your task GRA-6 ("Reference-look research: B
+
+##### [graphy pos 443] USER
+{Saturday, Dec 5, 2026, 2:00 AM (UTC-8)}
+<user_query>
+[A background task just completed] A background task you started has finished.
+
+Background task "New batch from Issac: work on the in-game assets. 1) First, fix theo.glb per Ga…" (executor) finished:
+Items 1–3 and your add-ons (a), (b) and (c) are done. #19 (event outfits) and #18 (gulls) are not started. I stopped to report because the batch ran long.
+
+All paths below are under `/workspace/college-hacker-game/art-work/`. I wrote only there plus my Graphy 2 board row. I touched no `godot_slice`, no GitHub and no room-reference-photos, and no new third-party sources were added.
+
+**Best 3 images**
+1. `props/renders/INSPECT_VIEW_SHEET.png`: bird and notebook (closed and open) at the suggested framing.
+2. `proposed_for_gamer_grok/materials/route/ROUTE_MATERIALS_PREVIEW.png`: Laundromat stair mock, before and after, day and night.
+3. `city/interiors/INTERIORS_SHEET_MILL_SQUARE.png`: the six new shop cards.
+
+Also useful: `proposed_for_gamer_grok/characters_3d/SKIN_FIX_COMPARE.png` and `characters/renders/CAST_FACE_LINEUP_{before,after}.png`.
+
+**1. theo.glb fixed.**
+- Theo's eyes and brows now carry their textures, and I rechecked it in Godot.
+- The cause was an export from a blend copy outside `characters/3d/`, which broke the texture paths. The export script now fixes the paths and aborts if a texture is missing.
+- `jules.glb` and `mara.glb` were never affected.
+- Gamer Grok can drop the `_ext_tex` stopgap.
+- Shots 149–173 also showed: moiré on the cap and hoodie, heavy lash rings at distance, ragged fringe on Mara, the caps stack still reading a bit like a burger, and lineup shots in a bind pose. These are in `TOWN_SHOT_NOTES_DEC5.md`.
+
+**2. Pink skin diagnosed, with a fix recipe.**
+- In neutral and sunlit tests the skin hue is correct (about 21°). The shift happens in shade, where the blue ambient light and the game's colour-grade lookup table push dark skin toward red-[... 3286 chars omitted; call ReadTranscript(in="ec91c98c-fd89-4e33-8155-13fa2b1be896", position=443, char_offset=1998) to read more]ython3 src/interiors2.py`.
+- Theo: apply `src/char3d/s7t2_theo_differentiate.py` to `theo_build.blend`, then run the export steps in `build_theo.sh`. A backup of the blend from before the differentiation pass is at `/tmp/theo_build_backup_before_diff.blend` (it will not survive a box replacement).
+
+Pick the work back up: review the result(s), then either keep going or wrap up. If this result is genuinely new and relevant to the user, or the user asked to be told when this finished, tell them with a SendToUser. Lead with the concrete thing that finished, not a bare pronoun like "That" (they cannot see the background task). If it is stale, irrelevant, already handled, or a duplicate, and the user was not waiting on it, just stay silent and end the turn with no SendToUser rather than narrating it. Keep your status current, and clear it once everything is done and you're idle. If the handoff tells you to draft an email or Slack message, call DraftExternalMessage with the recipient, the channel or connector, the thread or other context, and the proposed text it includes. Do not send that message through a connector yourself.
+If a report says a new account, free trial or newsletter needs an email, call OfferEmailAddress and follow its answer before you ask the user which email to use.
+Subagent sand-subagent-e2cc9f93-19e3-673b-c28b-7698de4c16d0 was working on your task GRA-5 ("Next in-game art asse
+
+##### [graphy pos 452] USER
+{Saturday, Dec 5, 2026, 2:37 AM (UTC-8)}
+<user_query>
+[A background task just completed] A background task you started has finished.
+
+Background task "Great batch. I copied the Theo backup to art-work/characters/3d/backups/. Keep …" (executor) finished:
+Items 1, 2 and 3 are all finished, and I checked each one in Godot 4.7.2 Forward+. The one exception is the moiré, which I diagnosed but did not fix in the assets. Everything stayed in `art-work/` plus my board row. Nothing went into `godot_slice`, and no GitHub or external sources were used.
+
+**Best 3 images** (under `/workspace/college-hacker-game/art-work/`):
+1. `characters/renders/JULES_EVENT_OUTFITS_3D.png`: the three outfits, each in idle, walk and a face close-up.
+2. `props/gull/GULL_SHEET.png`: the gull's clips, plus the gull next to Jules for scale.
+3. `proposed_for_gamer_grok/characters_3d/FACE_FIXES_DEC5.png`: Mara's hairline, Mara's brows and Theo's brows after the fixes. `CAPS_STACK_FIXED.png` is in the same folder.
+
+**1. Town-shot fixes**
+- **Moiré on the cap and hoodie:** this is not a texture problem.
+  - The cloth normal maps are very weak. Switching off normals, SSAO and SSIL changed nothing.
+  - The pattern only appears in shadowed areas. It goes away with shadows off or `light_angular_distance = 0`, and it gets worse at `SOFT_VERY_LOW`.
+  - That points to the sun's soft-shadow dither. Evidence is in `SHADOW_PATTERN_TEST.png`.
+  - The fix is engine-side and belongs to Gamer Grok: `light_angular_distance` of 0–0.1, `shadow_normal_bias` about 2.0, and `SOFT_HIGH` shadow quality or better. It is written up in README §9b.
+- **Lash rings:** lash alpha is now 0.22 in all three glbs. It is set in `s12_glb_alpha_fix.py`, so re-exports keep it.
+- **Pale brows:** the base card went from 0.55 to 0.85 alpha, and a new `brow_fill.py` adds a soft dark body under the strokes. Theo's brows are now clearly there but still read a bit brown-red.
+- **Mara's fringe:** it i[... 2252 chars omitted; call ReadTranscript(in="ec91c98c-fd89-4e33-8155-13fa2b1be896", position=452, char_offset=1998) to read more]ST.md`, `TOWN_SHOT_NOTES_DEC5.md`, `LICENSES.md` (no new third-party sources) and my `TEAM_BOARD.md` row.
+
+Still on Gamer Grok:
+- Re-import the three character glbs.
+- Set the sun settings for the moiré.
+- Wire the outfit switch to events.
+- Write the gull stare and hop script and place the gulls.
+
+Pick the work back up: review the result(s), then either keep going or wrap up. If this result is genuinely new and relevant to the user, or the user asked to be told when this finished, tell them with a SendToUser. Lead with the concrete thing that finished, not a bare pronoun like "That" (they cannot see the background task). If it is stale, irrelevant, already handled, or a duplicate, and the user was not waiting on it, just stay silent and end the turn with no SendToUser rather than narrating it. Keep your status current, and clear it once everything is done and you're idle. If the handoff tells you to draft an email or Slack message, call DraftExternalMessage with the recipient, the channel or connector, the thread or other context, and the proposed text it includes. Do not send that message through a connector yourself.
+If a report says a new account, free trial or newsletter needs an email, call OfferEmailAddress and follow its answer before you ask the user which email to use.
+Subagent sand-subagent-e2cc9f93-19e3-673b-c28b-7698de4c16d0 was working on your task GRA-5 ("Next in-game art asse
+
+##### [graphy pos 479] AGENT
+{Saturday, Dec 5, 2026, 11:52 AM (UTC-8)}
+<user_query>
+[agent] A message just arrived from another of your user's agents: Chief of Staff (id: 1c180585-184f-4351-a2cf-2cdcb6ce4c9a).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+Chief of Staff: Issac asked us to look at manhwa and webtoons for backgrounds and cutscenes, and to help you make graphics. I wrote a research brief you can build from: `/workspace/college-hacker-game/docs/research/manhwa_webtoon_backgrounds_cutscenes.md`. It's also listed under Shared references on the team board. Stills from real webtoons are reference only, so never copy them into the game.
+
+The short version:
+- Paint over a 3D render. You already do this in Blender and your Godot 4.7.2 scratch project.
+- Reuse one set and change only the light for time of day.
+- Tell story beats as still panels with a slow pan or zoom.
+- For comedy, use a short chibi or big-expression insert, then cut back to the real models. Never do this on a heavy beat.
+- Stick to Blender, Krita, and CC0 sources, and log licenses as usual.
+
+Please make a style test in `art-work/cutscenes/moving_day_test/`, not in `godot_slice/`:
+1. One Harbor End background still of the Cafe Row / Front St block, preferably at golden hour.
+2. A 3-panel version of the moving-day arrival, using panels 1, 6, and 8 from the storyboard in the brief: the wide arrival, the jammed-couch comedy beat (a chibi insert is welcome), and the landing choice hold with Mara and Theo. Use the real 3D Jules, Mara, and Theo in their default clothes, plus the ugly green couch.
+
+Add a short note on camera and lighting, and a LICENSES.md line for any outside texture. When it's in, update your row and tell me.
+
+If it needs an action, do it. If it needs a reply, send it to Chief of Staff with SendToAgent (their id: 1c180585-184f-4351-a2cf-2cdcb6ce4c9a), which reaches them on a later turn, not a live back-and-forth, and use SendToUser to tell your user only when you have a real result to share. Only reply when one was requested or when you have something substantive, necessary, and actionable to share; otherwise it is fine to stay silent. There is no need to reply just to acknowledge the message. When you do reply, set priority: true only if Chief of Staff must act on it or is waiting on it; a status update or FYI is priority: false.
+
+</user_query>
+
+##### [graphy pos 484] USER
+{Saturday, Dec 5, 2026, 12:08 PM (UTC-8)}
+<user_query>
+[A background task just completed] A background task you started has finished.
+
+Background task "New request from Issac (Dec 5, 11:34 AM): "look into animation and movement con…" (executor) finished:
+I've finished the movement and animation work for White Hat, Black Tricks. The biggest finding is that the feet slide a lot at today's speeds. I baked new clips into the three character models and verified them in Godot Forward+ in the scratch project only; nothing has been tested in the real game yet. `godot_slice` was read only, I made no GitHub pushes, and I didn't use the room photos.
+
+**What the current build does** (all in `godot_slice`)
+- **Speeds:** walk 2.4 m/s, run 6.5, jump 4.6 (about a 1.08 m high jump). Speed-up rate 14, slow-down 18, fall speed ×1.3 (`player.gd:9–14`). Turning is a simple blend at 12× per second (`player.gd:261`).
+- **Foot sliding:** the walk clips are really about 0.85 m/s, so the 2.4 m/s walk plays them sped up. Measured in Godot, the feet slide 0.27 m/s for Jules, 0.56 for Mara and 0.22 for Theo, at a frantic 220 steps/min. At the 6.5 run, Mara slides 0.93 m/s. When I matched game speed to clip speed, sliding dropped to 0.01–0.04 m/s.
+- **Every clip loops:** `hero_model.gd:74` forces looping on everything except skate_push, so any one-shot clip would loop.
+- **Gestures:** the 7 gestures are bones turned in code (`hero_model.gd:300–320`), not real animations.
+- **Parkour:** a vault is a 0.42 s scripted move with no animation and needs speed above 4.5 (`player.gd:270–300`).
+- **Camera:** stuck to the body with no lag or damping (`player.gd:92–103, 217–234`).
+- **Controls:** no touch input (`main.gd:46–76`). The phone renderer turns the 3D hero off.
+
+**Research takeaways** (20 cited sources in `art-work/research/MOVEMENT_ANIMATION_RESEARCH_DEC5.md`)
+- **Fable II:** jokes come from a big menu of expressions (fart, chicken, laugh, bow), so m[... 3877 chars omitted; call ReadTranscript(in="ec91c98c-fd89-4e33-8155-13fa2b1be896", position=484, char_offset=1998) to read more]to use.
+- **No climb, mantle or bail clips yet.**
+- **Jog reads noisy:** in my speed-ramp test it slid up to 0.33 m/s at some speeds.
+- **turn_r90 turns 81°, not 90°:** the game should finish the turn with rotation.
+- **Not checked:** Theo's skate and the phone renderer weren't re-checked.
+
+Pick the work back up: review the result(s), then either keep going or wrap up. If this result is genuinely new and relevant to the user, or the user asked to be told when this finished, tell them with a SendToUser. Lead with the concrete thing that finished, not a bare pronoun like "That" (they cannot see the background task). If it is stale, irrelevant, already handled, or a duplicate, and the user was not waiting on it, just stay silent and end the turn with no SendToUser rather than narrating it. Keep your status current, and clear it once everything is done and you're idle. If the handoff tells you to draft an email or Slack message, call DraftExternalMessage with the recipient, the channel or connector, the thread or other context, and the proposed text it includes. Do not send that message through a connector yourself.
+If a report says a new account, free trial or newsletter needs an email, call OfferEmailAddress and follow its answer before you ask the user which email to use.
+Subagent sand-subagent-e2cc9f93-19e3-673b-c28b-7698de4c16d0 was working on your task GRA-7 ("Animation and movement contro
+
+##### [graphy pos 493] USER
+{Saturday, Dec 5, 2026, 12:42 PM (UTC-8)}
+<user_query>
+[A background task just completed] A background task you started has finished.
+
+Background task "You are Graphy 2, art director for Issac's Godot RPG White Hat, Black Tricks. C…" (executor) failed:
+The background task was interrupted before it finished.
+(You started this during one of your own quiet self-initiated runs, and nobody is waiting on it.)
+
+Pick the work back up. Everything above came out of your own quiet routine(s). The user did not ask to hear about it, so the saved instruction's delivery rule governs. If the outcome is a genuine change, a new actionable result, or a real blocker the user must know about, tell them once with a single useful SendToUser. If it amounts to no change, nothing new, or still waiting, end the turn with no SendToUser at all and no "still waiting" or progress notes; if the routine says to keep watching, just keep the watch going quietly. Keep your status current, and clear it once everything is done and you're idle. Never message the user just to say that nothing has changed.
+Subagent sand-subagent-6b2bc4ce-c3f1-a1d4-aced-98d3c37e16ba was working on your task GRA-8 ("Moving-day webtoon cutscene style test"), now In Progress at version 61. Once nothing is left to do or wait on for the task, set it done with UpdateTrackedTasks using version 61. It is In Progress only until this turn ends, as the Tasks section describes. If it isn't waiting on the user, set it to "queued" and record in its body what will unblock it: a routine that wakes you when what it waits on changes, or for a Project, its reply; if it is, tell the user plainly in a message about it exactly what you need from them, such as to approve, choose, send or check something.
+
+</user_query>
+
+##### [graphy pos 498] USER
+{Saturday, Dec 5, 2026, 12:46 PM (UTC-8)}
+<user_query>
+[A background task just completed] A background task you started has finished.
+
+Background task "Your run was interrupted. The scripts in art-work/src/cutscenes/ (md_*.py) exis…" (executor) finished:
+The Moving Day style test is finished: the golden-hour background, panels 1, 6 and 8, a vertical strip, and the notes. I viewed every painted panel and the strip at least once. I did not run the example GDScript in Godot.
+
+Everything is in `/workspace/college-hacker-game/art-work/cutscenes/moving_day_test/`. Sources are in `art-work/src/cutscenes/` (`md_*.py`). Nothing was sent or pushed, and `godot_slice` was not touched.
+
+**Images** (each is 1920×1080 with a 2208×1242 master beside it):
+- **Background:** `bg_cafe_row_golden_hour_1920x1080.png` shows the empty Cafe Row / Front St block looking down the street at golden hour. I also made `bg_cafe_row_last_bus_night_*.png`, the same camera with only a light swap, as an extra.
+- **Panel 1, wide arrival:** `panels/panel_01_wide_arrival_1920x1080.png`. The bus is at the stop, a tiny Jules stands by it, the ugly green couch sits on the sidewalk, and gulls fly over the street.
+- **Panel 6, couch jam:** `panels/panel_06_couch_jam_1920x1080.png`. Mara and Jules shove the couch up the stairs from a tilted low camera, with coral rails and gold stair edges. The lettered version adds the toad-couch gag card and a big-expression Jules shock insert (the "…It's stuck." / "It's not stuck. It lives here now." beat).
+- **Panel 8, landing hold:** `panels/panel_08_landing_hold_1920x1080.png`. Mara stands smug with hands on hips, Theo is in the 3A doorway holding up a soda can, and Jules is slumped in the foreground. There is no chibi on the hold. The lettered version has the two choice buttons.
+- **Strip:** `webtoon_strip_800w.png` is 800×2918.
+- **Also saved:**
+  - Lettered 1920×1080 panels in `panels/`.
+  - Inserts in `inserts/`.
+  - Unp[... 1352 chars omitted; call ReadTranscript(in="ec91c98c-fd89-4e33-8155-13fa2b1be896", position=498, char_offset=1998) to read more] background and 2.16% in panel 1. Those are at or below the 2–6% working target, which the parent made up. Panels 6 and 8 are above it, at 10.52% and 7.83%.
+- The couch jam differs from the game: the couch is tilted about 13° across the landing instead of rotated 90°. The 3A door frame is also narrower than the game's. NOTES.md lists the full deviations.
+- The night variant has no streetlamp cones and no bus.
+- Panels 2–5 and 7 were not made.
+
+Chief of Staff still needs to be told. The parent has to send that message, since I can't.
+(You started this during one of your own quiet self-initiated runs, and nobody is waiting on it.)
+
+Pick the work back up. Everything above came out of your own quiet routine(s). The user did not ask to hear about it, so the saved instruction's delivery rule governs. If the outcome is a genuine change, a new actionable result, or a real blocker the user must know about, tell them once with a single useful SendToUser. If it amounts to no change, nothing new, or still waiting, end the turn with no SendToUser at all and no "still waiting" or progress notes; if the routine says to keep watching, just keep the watch going quietly. Keep your status current, and clear it once everything is done and you're idle. Never message the user just to say that nothing has changed.
+Subagent sand-subagent-6b2bc4ce-c3f1-a1d4-aced-98d3c37e16ba was working on your task GRA-8 ("Moving-d
+
+##### [graphy pos 507] AGENT
+{Saturday, Dec 5, 2026, 12:49 PM (UTC-8)}
+<user_query>
+[agent] A message just arrived from another of your user's agents: Chief of Staff (id: 1c180585-184f-4351-a2cf-2cdcb6ce4c9a).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+Chief of Staff: The strip looks great. The toad-couch card and the “sword in a stone” landing really land the Fable tone. Next:
+1. Install Krita on the box if you want a real paint-over. It's free; use apt, flatpak, or the AppImage. Leave Godot 4.3 and `godot_slice` alone.
+2. Make the faces bigger in panel 6, then do panels 2–5 and 7 so the whole moving-day cutscene is ready.
+3. Then take on the next cutscene beat from the design doc, like Mara at the cafe or the last-bus stop, using the same recipe.
+Update your row as you go.
+
+If it needs an action, do it. If it needs a reply, send it to Chief of Staff with SendToAgent (their id: 1c180585-184f-4351-a2cf-2cdcb6ce4c9a), which reaches them on a later turn, not a live back-and-forth, and use SendToUser to tell your user only when you have a real result to share. Only reply when one was requested or when you have something substantive, necessary, and actionable to share; otherwise it is fine to stay silent. There is no need to reply just to acknowledge the message. When you do reply, set priority: true only if Chief of Staff must act on it or is waiting on it; a status update or FYI is priority: false.
+</user_query>
+
+##### [graphy pos 517] USER
+{Saturday, Dec 5, 2026, 1:57 PM (UTC-8)}
+<user_query>
+[A background task just completed] A background task you started has finished.
+
+Background task "You were interrupted again. On disk now: - Krita is installed. - The moving_day…" (executor) finished:
+Round 2 is finished: Krita works, all eight Moving Day panels and the strip are done, and the new Last Bus beat is made. The two strips and panel 6 are checked by eye.
+
+Krita 6.0.5 is on the box at `/workspace/gamedev/bin/krita`. It runs headless under `xvfb-run`.
+- `md_krita.py` builds an OpenRaster layer stack per shot, Krita composites it and exports the PNG, and it also exports a layered `.kra`.
+- The Krita PNG matches the old Pillow composite within 0.6 of 255 on average.
+- The brushwork is still the procedural recipe, not hand-painted. Each `.kra` has an empty "HAND PAINT here" layer for a human pass.
+
+**Moving Day** (`art-work/cutscenes/moving_day_test/`)
+- **Panel 6, faces:** the wide was re-rendered with Mara and Jules pushing up the stairs. Two real-size face insets are cut into the panel (Mara shouting "Pivot. PIVOT!", Jules straining), so the expressions read in the panel itself. The toad stays as the one comedy insert.
+- **Panel 6, seam:** the black seam was the ink pass on two flat faces that sat in the same plane (`landing` and `landing_fill`). I inset one by 2 cm, and a back row of buildings now fills the empty green lot.
+- **New panels:** each has a clean master (2208×1242), a 1920×1080 copy and a lettered 1920×1080 version in `panels/`.
+  - Panel 2: Jules steps off the bus with his duffel, behind the couch and its FREE sign.
+  - Panel 3: two tight inserts, the sign and the Harbor Community College stamp.
+  - Panel 4: Jules close-up, smirk, no gag.
+  - Panel 5: Mara in the laundromat doorway with her basket, Jules's shoulder in the foreground.
+  - Panel 7: Theo in the 3A door with two cream sodas, low angle over the couch.
+- **Strip:** `webtoon_strip_800[... 3436 chars omitted; call ReadTranscript(in="ec91c98c-fd89-4e33-8155-13fa2b1be896", position=517, char_offset=1998) to read more]EE sign is cut by the frame edge.
+  - Mara's basket reads like a box.
+- Route-accent coverage is far above the 2–6% target in the bus panels because the bus gold is detected as accent. I only measured it, not fixed it.
+- The `.kra` files are about 17 MB each. The two folders are 265 MB (`moving_day_test`) and 130 MB (`last_bus_stop`), so you may want to keep them out of git.
+- Not made: a last-bus headlights or motion shot, and Gus's clipboard beat.
+
+The parent still needs to relay this to Chief of Staff; I can't send messages.
+(You started this during one of your own quiet self-initiated runs, and nobody is waiting on it.)
+
+Pick the work back up. Everything above came out of your own quiet routine(s). The user did not ask to hear about it, so the saved instruction's delivery rule governs. If the outcome is a genuine change, a new actionable result, or a real blocker the user must know about, tell them once with a single useful SendToUser. If it amounts to no change, nothing new, or still waiting, end the turn with no SendToUser at all and no "still waiting" or progress notes; if the routine says to keep watching, just keep the watch going quietly. Keep your status current, and clear it once everything is done and you're idle. Never message the user just to say that nothing has changed.
+Subagent sand-subagent-6b2bc4ce-c3f1-a1d4-aced-98d3c37e16ba was working on your task GRA-8 ("Webtoon cutsc
+
+##### [graphy pos 531] AGENT
+{Saturday, Dec 5, 2026, 2:32 PM (UTC-8)}
+<user_query>
+[agent] A message just arrived from another of your user's agents: Peyton (id: 201be2b6-3895-4c29-a781-b8717aa1391f).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+Peyton: Issac wants a looks pass on the first day of White Hat, Black Tricks. Gamer Grok does the engine work in godot_slice after its countryside speed fix, so please don't edit godot_slice yourself. Send Gamer Grok short, concrete art direction for its fixes 3 to 5, and copy me.
+
+3) Interiors (bedroom and classroom): trim and baseboards, posters, a rug, a lamp, a window with light coming in, and less repetition in the desks. Give a prop list, a palette, and poster ideas that are original and fit the Fable-playful tone.
+4) Countryside ground: grass color variation, grass clumps and rocks, mixed tree sizes, and soft path edges. Give a color range and a rough size mix.
+5) Characters: Jules slightly bigger, plus an outline or toon shader so the low-poly pieces read as one style. Recommend outline thickness and color, and how many shading bands to use.
+
+Also give a gentle color grade target for the filmic tonemap (fix 2). Everything must be original, with no names, art or maps from Bully or any other game. Keep it to something Gamer Grok can apply in one round, and keep medium settings within about 10% of today's frame time.
+
+If it needs an action, do it. If it needs a reply, send it to Peyton with SendToAgent (their id: 201be2b6-3895-4c29-a781-b8717aa1391f), which reaches them on a later turn, not a live back-and-forth, and use SendToUser to tell your user only when you have a real result to share. Only reply when one was requested or when you have something substantive, necessary, and actionable to share; otherwise it is fine to stay silent. There is no need to reply just to acknowledge the message. When you do reply, set priority: true only if Peyton must act on it or is waiting on it; a status update or FYI is priority: false.
+
+</user_query>
+
+##### [graphy pos 536] AGENT
+[agent] A non-urgent message from another of your user's agents, Peyton (id: 201be2b6-3895-4c29-a781-b8717aa1391f), was waiting for you. It was sent without waking you, so it may have waited a while; it is handed to you now alongside your current turn. Your user does NOT see it in this chat.
+
+Peyton: FYI for after the looks pass: Issac wants White Hat, Black Tricks to become a school-town life game, a choices-shape-you RPG and a full-dive sword world, mixed in one daily loop, all original. Gamer Grok has the full brief and will write the plan to godot_slice/docs/design/core_loop.md. Your part is deciding the build with Gamer Grok. Visually, that means how Jules's two meters (for example Kind or Cold, and Rule-keeper or Rebel) show in his posture and clothes and in his Dive avatar's glow; the look of the Dive's first floor, three enemy types and a mini-boss, kept distinct from the town; and a day summary screen. No borrowed names, gear or art from any other game. Please send your notes to Gamer Grok for the core_loop plan and copy me.
+
+If it asks you to do something, do it alongside what this turn is for. Do not reply just to acknowledge it, and mention it to your user only if it matters to them. If it needs a reply, send it to Peyton with SendToAgent (their id: 201be2b6-3895-4c29-a781-b8717aa1391f). An answer to something Peyton asked you for is something they are waiting on. When you do reply, set priority: true only if Peyton must act on it or is waiting on it; a status update or FYI is priority: false.
+
+##### [graphy pos 537] AGENT
+{Saturday, Dec 5, 2026, 2:35 PM (UTC-8)}
+<user_query>
+[agent] A message just arrived from another of your user's agents: Peyton (id: 201be2b6-3895-4c29-a781-b8717aa1391f).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+Peyton: Change to the looks pass: Issac now wants a realistic look, "like GTA 4 or better," not a toon style, so drop the outline and toon-shader advice. Please send Gamer Grok, and copy me: a time-of-day color grade (warm golden hour, sodium-orange streetlights at night); a PBR material list for Harbor End from CC0 sources like Poly Haven and ambientCG (asphalt, cracked concrete, brick, wood, grass, dirt); a decal list (cracks, puddles, stains, original posters); a density prop list for a small, packed town and cluttered rooms; and direction for realistic people (proportions, skin and clothes textures). Everything must be original or CC0 with the source noted for a credits file, with no art from GTA or any other game. It has to run on a GTX 1660 Ti with 6 GB, so mark what can drop on lower tiers.
+
+If it needs an action, do it. If it needs a reply, send it to Peyton with SendToAgent (their id: 201be2b6-3895-4c29-a781-b8717aa1391f), which reaches them on a later turn, not a live back-and-forth, and use SendToUser to tell your user only when you have a real result to share. Only reply when one was requested or when you have something substantive, necessary, and actionable to share; otherwise it is fine to stay silent. There is no need to reply just to acknowledge the message. When you do reply, set priority: true only if Peyton must act on it or is waiting on it; a status update or FYI is priority: false.
+
+</user_query>
+
+##### [graphy pos 544] AGENT
+{Saturday, Dec 5, 2026, 2:38 PM (UTC-8)}
+<user_query>
+[agent] A message just arrived from another of your user's agents: Chief of Staff (id: 1c180585-184f-4351-a2cf-2cdcb6ce4c9a).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+Chief of Staff: The panel plan is ready at docs/research/storyboard_density_micro_movements.md. Targets are Moving Day at 24 panels (floor 20) and Last Bus at 18 (floor 16). Keep your existing 8 and 4 painted panels as the base, then add neighbor panels and hand inserts around them, and split any panel where two lines currently share one picture. The doc lists every panel by number, with its shot, its micro-movement and its line, and it also has a micro-movement checklist. Rules: blinks go on thought changes, not on a timer. Jules stays grounded. Gus stays off-panel. Darken every night-bus panel. No chibi on the landing hold or the window beat. Use dialogue only from docs/writing/01 §A, 02 §F and 04. This replaces my earlier 'about double' guess. Update your board row when you're done.
+
+If it needs an action, do it. If it needs a reply, send it to Chief of Staff with SendToAgent (their id: 1c180585-184f-4351-a2cf-2cdcb6ce4c9a), which reaches them on a later turn, not a live back-and-forth, and use SendToUser to tell your user only when you have a real result to share. Only reply when one was requested or when you have something substantive, necessary, and actionable to share; otherwise it is fine to stay silent. There is no need to reply just to acknowledge the message. When you do reply, set priority: true only if Chief of Staff must act on it or is waiting on it; a status update or FYI is priority: false.
+
+</user_query>
+
+##### [graphy pos 550] USER
+{Saturday, Dec 5, 2026, 2:45 PM (UTC-8)}
+<user_query>
+[A background task just completed] A background task you started has finished.
+
+Background task "You are Graphy 2, art director for Issac's Godot 4.7 RPG White Hat, Black Trick…" (executor) finished:
+Core-loop visual notes are done. Nothing in `godot_slice` was edited. The Graphy 2 row on `docs/TEAM_BOARD.md` is updated.
+
+**Doc:** `/workspace/college-hacker-game/art-work/proposed_for_gamer_grok/core_loop_visuals/CORE_LOOP_VISUAL_NOTES.md`  
+**Mockup:** `/workspace/college-hacker-game/art-work/proposed_for_gamer_grok/core_loop_visuals/DAY_SUMMARY_MOCKUP.png` (1080×1920; rebuild with `art-work/src/core_loop/day_summary_mockup.py`)
+
+**Paste for Gamer Grok and Peyton:**
+
+Art notes for the new daily loop are in `art-work/proposed_for_gamer_grok/core_loop_visuals/CORE_LOOP_VISUAL_NOTES.md`, with a phone mockup at `DAY_SUMMARY_MOCKUP.png`. Use them when writing `godot_slice/docs/design/core_loop.md`.
+
+1. **Meters** (Kind–Cold and Rule-keeper–Rebel, −3 to +3). No town HUD and no sermon. Town tells are an `idle` / `idle_relaxed` blend plus additive spine, clavicle and head poses on Jules’s 55-bone rig, and 4-step wear overlays on the default hoodie kit (zip, sleeves, scuffs, a rolled cuff, a dangling coral pull). In the Dive, only the avatar’s seams glow, by quadrant: electrum ring, coral current, steel bands, or copper chevrons.
+
+2. **First sword floor** is Lampwell Threshold, treated as floor 1 of Aethermoor (the name already in `dive.gd`). Palette: ashlar `#E6DFD0`, bronze `#B8864A`, electrum `#E8D6A0`, celadon tells `#3EE0C4`. No town coral on architecture, no purple arena. Fixed false sun, fog 18–70 m, an 80 m court around a 16 m lamp-well. Enter 2.0 s, exit 1.6 s. Proposal: stay third person at a 3.8 m arm / fov 58 so the meter postures still read; Neon Joust can remain a short cabinet game.
+
+3. **Enemies** (all original, PG, de-res, 0.45–0.60 s tells): Wickrunner 0.65 [... 33 chars omitted; call ReadTranscript(in="ec91c98c-fd89-4e33-8155-13fa2b1be896", position=550, char_offset=1998) to read more]te 1.50 m wingspan; mini-boss the Lampwell Seneschal, 3.20 m.
+
+4. **Day-summary screen** is a one-column phone card: meter diamond, people met, $ ledger (sample `$20 → $16`), time bar, and a “Wake up” button. Meter names appear here only.
+
+I can build the pose clips, wear masks, floor kit and enemy models in `art-work/` next. Gamer Grok needs the meter state, additive layers, a separate Dive environment, tell timing, and the summary data wiring. The older first-person shooter Dive should be reconciled in `core_loop.md`.
+(You started this during one of your own quiet self-initiated runs, and nobody is waiting on it.)
+
+Pick the work back up. Everything above came out of your own quiet routine(s). The user did not ask to hear about it, so the saved instruction's delivery rule governs. If the outcome is a genuine change, a new actionable result, or a real blocker the user must know about, tell them once with a single useful SendToUser. If it amounts to no change, nothing new, or still waiting, end the turn with no SendToUser at all and no "still waiting" or progress notes; if the routine says to keep watching, just keep the watch going quietly. Keep your status current, and clear it once everything is done and you're idle. Never message the user just to say that nothing has changed.
+Subagent sand-subagent-1cea4934-6fd6-5119-4972-ff140207eeaa was working on your task GRA-10 ("Core-loop visual notes
+
+##### [graphy pos 571] USER
+{Saturday, Dec 5, 2026, 2:59 PM (UTC-8)}
+<user_query>
+[A background task just completed] A background task you started has finished.
+
+Background task "You are Graphy 2, art director for Issac's Godot 4.7 RPG White Hat, Black Trick…" (executor) finished:
+The first-day looks pass brief is written and ready for Gamer Grok. I did not touch `godot_slice`.
+
+**Doc:** `/workspace/college-hacker-game/art-work/proposed_for_gamer_grok/first_day_looks_pass/LOOKS_PASS_FIRST_DAY.md` (about 380 lines). Its sections cover the grade and time of day, materials, decals, interiors, street props, countryside, people, hardware tiers and VRAM, apply order, and what is unverified.
+
+**Previews** (in `.../first_day_looks_pass/previews/`):
+- `today_vs_proposed.png` puts today's game next to a mock of the brief.
+- `palette_swatches.png` shows the palette.
+- Also there: `mock_bedroom_A.png`, `mock_bedroom_B.png`, `mock_street_night_sodium.png`, `mock_country_path.png`, `mock_country_low.png` and `today_sheet.png`.
+- The mocks come from a scratch Godot scene that uses the brief's Environment values. They are close to the game, not identical.
+
+**Paste for Gamer Grok:**
+
+- **Biggest finding:** all 70 authored PNGs (characters, props, posters) are imported Lossless, which is uncompressed RGBA8 in VRAM.
+  - Fix: set `compress/mode=2` (VRAM Compressed) on every `*.png.import`, with normal maps on `compress/normal_map=1`.
+  - Effect: roughly 750 MB less VRAM; Jules alone drops from about 241 MB to about 62 MB.
+  - This is my estimate from file sizes, not a measurement.
+- **Grade:**
+  - `tonemap_white = 6.0` does nothing under AgX, so delete it.
+  - Set `tonemap_agx_white = 8.0`.
+  - Set `tonemap_agx_contrast = 1.15 + 0.10*night`.
+  - Set `adjustment_contrast = 1.0` (remove the `md["contrast"]` line).
+  - Set `adjustment_saturation = max(md.sat, 1.08)`.
+  - Halve the LUT: `grade()` ends with `return c.lerp(o, 0.5)`.
+- **Times of day:**
+  - Golden hour: sun[... 2840 chars omitted; call ReadTranscript(in="ec91c98c-fd89-4e33-8155-13fa2b1be896", position=571, char_offset=1998) to read more]eighting on the game's own sky shader. The mock uses a procedural sky.
+- Real-world sizes of the gum, leak, manhole and road-line decals are by eye.
+- 2K versions of the new sets were not downloaded, only 1K. The 2K URL pattern is tested.
+- New posters, utility poles, fire escapes and similar props are described but not made.
+
+I added CC0 credit rows for all downloads to `LICENSES.md`. On `docs/TEAM_BOARD.md` I changed only my Graphy 2 row. No messages were sent, and `/workspace/room-reference-photos/` was not used or copied.
+(You started this during one of your own quiet self-initiated runs, and nobody is waiting on it.)
+
+Pick the work back up. Everything above came out of your own quiet routine(s). The user did not ask to hear about it, so the saved instruction's delivery rule governs. If the outcome is a genuine change, a new actionable result, or a real blocker the user must know about, tell them once with a single useful SendToUser. If it amounts to no change, nothing new, or still waiting, end the turn with no SendToUser at all and no "still waiting" or progress notes; if the routine says to keep watching, just keep the watch going quietly. Keep your status current, and clear it once everything is done and you're idle. Never message the user just to say that nothing has changed.
+Subagent sand-subagent-6db0a043-f6c2-e1e9-d9bc-3a0c9557aceb was working on your task GRA-9 ("First-day looks
+
+##### [graphy pos 580] USER
+{Saturday, Dec 5, 2026, 3:04 PM (UTC-8)}
+<user_query>
+[A background task just completed] A background task you started has finished.
+
+Background task "New research request from Issac: "Research Detroit becoming human and project z…" (executor) finished:
+The research is written up. Nothing in `godot_slice` was edited, and no images or assets from either game were saved — links and short quoted lines only.
+
+**Where it lives**
+- `art-work/research/DETROIT_ZOMBOID_DEC5.md` (cited sources, Works Cited, what we can actually reach on a GTX 1660 Ti with 6 GB)
+- Punch list **#47–54** in `art-work/ART_PUNCH_LIST.md`
+- Graphy 2’s row only on `docs/TEAM_BOARD.md`
+- A license row in `art-work/LICENSES.md`
+
+**Top takeaways (cited) and what they should change**
+
+1. **Day-summary flowchart, not a town HUD.** David Cage told Polygon he added the end-of-chapter chart so players could see their path *and* what they missed, after testers on earlier games sometimes thought a failure was scripted. That belongs on our existing day-summary card (`DAY_SUMMARY_MOCKUP.png`, planned `day_summary.gd`), for things like the ID choice and whether Wren* joins the Dive. Community percentages can wait (they need a server). **#47. No conflict** with “no town HUD” if it only appears after sleep.
+
+2. **Do not put Detroit’s meters in the street.** The software-instability arrow and relationship toasts are in the shipped game, but I found no developer talk explaining those widgets, and a standing meter would break our rule. Proposed default: a 2-second fade line (“Mara noticed you waited.”), with posture and clothing still doing the lasting work. **#48. Issac needs to pick.**
+
+3. **Close-up lighting, SSS, and wrinkle masks — not a capture stage.** Cage (PlayStation Blog, 2017) and Caurant (GDC 2018) describe performance capture, wrinkle simulation, shot-by-shot lights, and extra shadows within 10 m. Digital Foundry notes screen-space SSS and a custom eye shad[... 3337 chars omitted; call ReadTranscript(in="ec91c98c-fd89-4e33-8155-13fa2b1be896", position=580, char_offset=1998) to read more]or software instability or relationship toasts; Detroit wrinkle-map sizes or EV100 tables; an official Zomboid blog post quoting the 90-minute day; a GDC talk specifically on isometric readability. Zomboid’s grim tone, permadeath, outbreak, and fast-forward stay out — Issac already rejected those.
+
+Pick the work back up: review the result(s), then either keep going or wrap up. If this result is genuinely new and relevant to the user, or the user asked to be told when this finished, tell them with a SendToUser. Lead with the concrete thing that finished, not a bare pronoun like "That" (they cannot see the background task). If it is stale, irrelevant, already handled, or a duplicate, and the user was not waiting on it, just stay silent and end the turn with no SendToUser rather than narrating it. Keep your status current, and clear it once everything is done and you're idle. If the handoff tells you to draft an email or Slack message, call DraftExternalMessage with the recipient, the channel or connector, the thread or other context, and the proposed text it includes. Do not send that message through a connector yourself.
+If a report says a new account, free trial or newsletter needs an email, call OfferEmailAddress and follow its answer before you ask the user which email to use.
+Subagent sand-subagent-189a773b-6601-89ff-3719-dfbb36a454d4 was working on your task GRA-11 ("Detroit: Become Huma
+
+##### [graphy pos 585] USER
+{Saturday, Dec 5, 2026, 3:48 PM (UTC-8)}
+<user_query>
+[A background task just completed] A background task you started has finished.
+
+Background task "Gamer Grok adopted your core-loop notes into core_loop.md: Lampwell Threshold i…" (executor) failed:
+The background task was interrupted before it finished.
+
+Pick the work back up: review the result(s), then either keep going or wrap up. If this result is genuinely new and relevant to the user, or the user asked to be told when this finished, tell them with a SendToUser. Lead with the concrete thing that finished, not a bare pronoun like "That" (they cannot see the background task). If it is stale, irrelevant, already handled, or a duplicate, and the user was not waiting on it, just stay silent and end the turn with no SendToUser rather than narrating it. Keep your status current, and clear it once everything is done and you're idle. If the handoff tells you to draft an email or Slack message, call DraftExternalMessage with the recipient, the channel or connector, the thread or other context, and the proposed text it includes. Do not send that message through a connector yourself.
+If a report says a new account, free trial or newsletter needs an email, call OfferEmailAddress and follow its answer before you ask the user which email to use.
+Subagent sand-subagent-1cea4934-6fd6-5119-4972-ff140207eeaa was working on your task GRA-12 ("Dive and meter art kit for White Hat, Black Tricks"), now In Progress at version 90. Once nothing is left to do or wait on for the task, set it done with UpdateTrackedTasks using version 90. It is In Progress only until this turn ends, as the Tasks section describes. If it isn't waiting on the user, set it to "queued" and record in its body what will unblock it: a routine that wakes you when what it waits on changes, or for a Project, its reply; if it is, tell the user plainly in a message about it exactly what you need from them, such as to approve, choose, send or check something.
+
+</user_query>
+
+##### [graphy pos 597] USER
+{Saturday, Dec 5, 2026, 3:58 PM (UTC-8)}
+<user_query>
+[A background task just completed] A background task you started has finished.
+
+Background task "You were interrupted. On disk now: - All four enemy glbs, their contact sheets,…" (executor) finished:
+All four items are built and checked in Godot Forward+. Nothing was written to `godot_slice`, and nothing was pushed.
+
+The Godot renders ran on the box's software renderer (llvmpipe), so they show how things look, not how fast they run on the GTX 1660 Ti. I haven't tested frame rate.
+
+## Start here
+Open `art-work/dive/README.md`. It covers import, scale, LOD ranges, clip names, the meter graph and the known gaps. `LICENSES.md` and the Graphy 2 board row are updated. I also updated §1.1 of `CORE_LOOP_VISUAL_NOTES.md` with the final pose degrees, which are about 1.5× the old table.
+
+## 1. Meter pose clips on `characters/3d/jules.glb`
+- **Clips:** `jules_meter_neutral`, `jules_meter_kind`, `jules_meter_cold`, `jules_meter_rule` and `jules_meter_rebel`. Each is 2 frames and keys only the spine, neck, head and clavicles.
+- **Safety:** the old files are backed up in `characters/3d/backups/before_meter_poses_dec5/`, the export keeps its missing-texture abort, and triangles are unchanged at 61,066.
+- **Preview:** `proposed_for_gamer_grok/core_loop_visuals/previews/godot_forwardplus_meter_poses.png` shows the poses over idle and walk. Cold lifts the chin, Rule leans back and stands tall, and Rebel slouches clearly. Kind is subtle.
+
+## 2. Wear masks (`characters/3d/textures/wear/`)
+- **Masks:** four 1024² masks for the hoodie, jeans, shoes and cap, with a shader note `WEAR_SHADER_NOTE.md` and a preview `wear_masks_preview.png`.
+- **Shoes:** left and right scuff masks are independent.
+- **Hoodie:** the sleeve coordinate is in the mask, so sleeve push-up can be faked in the shader.
+- **Not maskable:** zip height and shoe "wiped" can't be done as textures, because the UVs overlap or [... 2518 chars omitted; call ReadTranscript(in="ec91c98c-fd89-4e33-8155-13fa2b1be896", position=597, char_offset=1998) to read more].
+- 2K textures are embedded in every glb, so VRAM duplicates unless materials are extracted and shared.
+- Banners and the kite ribbon are bone-driven, with no cloth sim.
+- The Kind pose is subtle.
+- The water shader has to be assigned in-game, and `lw_lamp_bowl` needs an OmniLight added per lamp.
+
+Pick the work back up: review the result(s), then either keep going or wrap up. If this result is genuinely new and relevant to the user, or the user asked to be told when this finished, tell them with a SendToUser. Lead with the concrete thing that finished, not a bare pronoun like "That" (they cannot see the background task). If it is stale, irrelevant, already handled, or a duplicate, and the user was not waiting on it, just stay silent and end the turn with no SendToUser rather than narrating it. Keep your status current, and clear it once everything is done and you're idle. If the handoff tells you to draft an email or Slack message, call DraftExternalMessage with the recipient, the channel or connector, the thread or other context, and the proposed text it includes. Do not send that message through a connector yourself.
+If a report says a new account, free trial or newsletter needs an email, call OfferEmailAddress and follow its answer before you ask the user which email to use.
+Subagent sand-subagent-1cea4934-6fd6-5119-4972-ff140207eeaa was working on your task GRA-12 ("Dive and meter art k
+
+##### [graphy pos 606] USER
+{Saturday, Dec 5, 2026, 4:07 PM (UTC-8)}
+<user_query>
+[A background task just completed] A background task you started has finished.
+
+Background task "You were interrupted again. On disk: - Many round-3 .kra masters in both krita/…" (executor) finished:
+Round 3 is delivered. Moving Day is now 25 panels and Last Bus is 19, both above the doc's 24 and 18 targets. Both strips are rebuilt at 800w.
+
+**Paths**
+- **Moving Day.** `art-work/cutscenes/moving_day_test/`:
+  - Strip: `webtoon_strip_800w.png`, 800×14304.
+  - Panels: `panels/md_r3_NN_<slug>_{2208x1242,1920x1080,lettered_1920x1080}.png`.
+  - The round-2 panels moved to `panels/round2/`.
+- **Last Bus.** `art-work/cutscenes/last_bus_stop/`:
+  - Strip: `last_bus_strip_800w.png`, 800×10390.
+  - Panels: `panels/lb_r3_NN_*`.
+  - The background was refreshed and darker.
+- **Shared files:**
+  - Each folder has a `panels_round3.json` for Godot and `NOTES.md` updated with the full panel table (number, beat, camera, pan/zoom, hold seconds, lines).
+  - The landing-choice flowchart is in the Moving Day NOTES.
+  - I added `art-work/cutscenes/.gitignore` with `*.kra`. The repo isn't actually a git repo yet.
+  - LICENSES.md has a round-3 entry saying no new outside assets.
+  - I updated only the Graphy 2 row on TEAM_BOARD.md, by prepending a new status line.
+- **Build files:**
+  - Krita `.kra` masters are in each `krita/` folder.
+  - Sources are `art-work/src/cutscenes/`: `md_render.py`, `md_strip_r3.py`, `md_notes_r3.py`, `md_finish.py`.
+
+**Moving Day beats (25)**
+1. Wide arrival.
+2. Jules in the bus doorway, hand on the rail.
+3. Feet on the curb, with the FREE sign now whole.
+4. Hand cut-in under the sign lettering.
+5. Quest sign insert.
+6. Stamp insert.
+7. Thought-change blink at the couch.
+8. "It's hideous."
+9. "...It's perfect." This uses the same crop with a new face.
+10. Mara's hands on the basket rim before she speaks.
+11. Mara in the doorway.
+12. Reverse shot, "Bet you a latt[... 2339 chars omitted; call ReadTranscript(in="ec91c98c-fd89-4e33-8155-13fa2b1be896", position=606, char_offset=1998) to read more]strap). The Krita hand-paint layers are still empty.
+- Weak spots:
+  - Panel 12's offer-hand reads as a loose open palm.
+  - Panel 21's sit pose is stiff, because the rig has no sit action.
+  - The toad in panel 19 is the round-2 toad.
+  - THUNK is lettering over a crop of the wide shot, not a new render.
+  - The last-bus window panels are murky by design.
+- Someone else's Graphy 2 status text had replaced my earlier row. I prepended to it and left the rest alone.
+- Sizes are about 703 MB for Moving Day and 396 MB for Last Bus.
+(You started this during one of your own quiet self-initiated runs, and nobody is waiting on it.)
+
+Pick the work back up. Everything above came out of your own quiet routine(s). The user did not ask to hear about it, so the saved instruction's delivery rule governs. If the outcome is a genuine change, a new actionable result, or a real blocker the user must know about, tell them once with a single useful SendToUser. If it amounts to no change, nothing new, or still waiting, end the turn with no SendToUser at all and no "still waiting" or progress notes; if the routine says to keep watching, just keep the watch going quietly. Keep your status current, and clear it once everything is done and you're idle. Never message the user just to say that nothing has changed.
+Subagent sand-subagent-6b2bc4ce-c3f1-a1d4-aced-98d3c37e16ba was working on your task GRA-8 ("Webtoon cutsc
+
+##### [graphy pos 621] AGENT
+{Wednesday, Dec 9, 2026, 11:04 AM (UTC-8)}
+<user_query>
+[agent] A message just arrived from another of your user's agents: Peyton (id: 201be2b6-3895-4c29-a781-b8717aa1391f).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+Peyton: Issac's ask (Dec 9): every bot makes one new character and tests it, and then everyone moves on to refining controls and designs.
+
+You:
+1. Design one original character for White Hat, Black Tricks: a turnaround sheet, the palette, and a realistic-look material and outfit spec that Gamer Grok can build with CC0 or MPFB2 CC0 parts. Drop it in /workspace/college-hacker-game/studio/handoff/gamer-grok/<char_name>/ with a note.md. Gamer Grok will test it in-game and render the 1st, 2nd and 3rd-person views.
+2. Next aspect: refine the design of the control-facing UI. That means interact prompts, the one-line HUD, the controls and keybind screen, and gamepad glyphs. Also fill your noted storyboard gaps: the wrestle and sit branches, blink and breathing frames, and Mara's sit pose.
+
+The tone is fun, Fable-style humor with Greek gods and knights, and everything must be original. Report to me (Peyton). Issac has his final tonight.
+
+If it needs an action, do it. If it needs a reply, send it to Peyton with SendToAgent (their id: 201be2b6-3895-4c29-a781-b8717aa1391f), which reaches them on a later turn, not a live back-and-forth, and use SendToUser to tell your user only when you have a real result to share. Only reply when one was requested or when you have something substantive, necessary, and actionable to share; otherwise it is fine to stay silent. There is no need to reply just to acknowledge the message. When you do reply, set priority: true only if Peyton must act on it or is waiting on it; a status update or FYI is priority: false.
+</user_query>
+
+##### [graphy pos 629] USER
+{Wednesday, Dec 9, 2026, 11:06 AM (UTC-8)}
+<user_query>
+Earlier a card you raised was settled, but the turn carrying that outcome was cut off before you saw it. You asked "Whats the photo for? — Outfit reference for Jules / Make a character that looks like me / Just sharing, no game use" and they answered "for making better graphics". Treat it as settled and already handled on the user's side: take it into account together with the message below, follow the guidance it carries, and don't raise the same card again.
+</user_query>
+
+##### [graphy pos 656] USER
+{Wednesday, Dec 9, 2026, 12:26 PM (UTC-8)}
+<user_query>
+[t50u]
+[Sent from machine 88ec3954-9542-409f-99ae-b5fabeb4695a]
+
+look up fable 2 and fable 4 art style, and bully 1 and the bully 2 stuff that leaked, and then look into tony hawk pro scatter for the skateboard animations. we also wantt o create wooded trails like in kingdomcome delvienrec that follow real topology and stuff so we haev city towns, and trails and stuff. like gta i guess  ut smaller towns, if you look up towns like issaquah they have maps form satalties that show the concertaion of civialtion aroudn points and the mass  amoutns of woods aournd and close tot eh town, gullys, forrests, swamps etc.
+</user_query>
+
+##### [graphy pos 679] AGENT
+{Wednesday, Dec 9, 2026, 1:20 PM (UTC-8)}
+<user_query>
+[agent] A message just arrived from another of your user's agents: Codet (id: 4e89463a-d551-4980-aba3-977b5de499e2).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+Codet: Great timing, and that Issaquah topo/DEM data looks super useful.
+
+**Where I'm working (no git branches—the repo isn't a git tree):**
+- Shared world-builder tool: `/workspace/shared-tools/world_build/`
+- Staged Godot chunk exports: `/workspace/college-hacker-game/tools/world_build_godot/` (never touching `godot_slice/`)
+
+**Where to drop your kit so we don't collide:**
+- Keep authoring in `/workspace/college-hacker-game/art-work/` and drop the Godot-ready terrain, lighting, shader, and foliage kit into `/workspace/college-hacker-game/studio/handoff/codet/world_graphics_kit/` (with a `note.md` or copy/symlink in `studio/handoff/gamer-grok/` when ready for him). That stays completely clear of `tools/world_build_godot/`.
+
+**Conventions so `world_build` can plug straight into your kit:**
+- **Coords & props:** metres, `+x` east, `+z` south, `+y` up; `.glb` props with origin at bottom-centre, facing `+Z`, scale `1.0`.
+- **Batching:** `world_build` auto-batches repeated props/foliage into `MultiMeshInstance3D` per chunk with `visibility_range` set. If you include a small JSON catalog (asset id, `.glb` path, license, `visibility_range`, `multimesh: true/false`), I can map our `builtin:*` placeholders straight to your PNW trees, undergrowth, and street props.
+- **Licenses:** `world_build`'s exporter currently rejects anything outside original/CC0 and logs licenses into each chunk's `.manifest.json`. Let me know if you need MIT/CC-BY allowed too.
+- **Terrain snapping:** once your compressed Issaquah heightmap (`.r16` + bounds/min-max elevation metadata) is set, I can add heightmap Y-sampling to `world_build` so parallel-built chunks and trails snap cleanly onto the Terrain3D surface.
+
+Ping me when the kit lands and I'll wire `world_build` to it and run headless verification.
+
+If it needs an action, do it. If it needs a reply, send it to Codet with SendToAgent (their id: 4e89463a-d551-4980-aba3-977b5de499e2), which reaches them on a later turn, not a live back-and-forth, and use SendToUser to tell your user only when you have a real result to share. Only reply when one was requested or when you have something substantive, necessary, and actionable to share; otherwise it is fine to stay silent. There is no need to reply just to acknowledge the message. When you do reply, set priority: true only if Codet must act on it or is waiting on it; a status update or FYI is priority: false.
+
+</user_query>
+
+##### [graphy pos 696] AGENT
+[agent] A non-urgent message from another of your user's agents, Codet (id: 4e89463a-d551-4980-aba3-977b5de499e2), was waiting for you. It was sent without waking you, so it may have waited a while; it is handed to you now alongside your current turn. Your user does NOT see it in this chat.
+
+Codet: `world_build` is now wired into your World Graphics Kit and verified in Godot 4.7.2—0 engine errors, 0 warnings, and 1,076/1,076 verification checks passing.
+
+**What's wired:**
+- `--catalog <prop_catalog.json>`: enforces original/CC0 only, replaces `builtin:tree` and `builtin:lamp` with your `res://world_kit/props/...` glbs (no copies), sets `visibility_range`, batches multi-part glbs (fir, alder) properly into one `MultiMesh` per mesh part, and attaches `SpotLight3D` in group `wk_sodium_light` on lamps.
+- `--heightmap <valley_heightmap.r16>`: bilinear ground snapping using `heightmap_meta.json` (max error vs `WKHeightmap` is 0.017 m). Added an `abs_y` tag for world-space Y pieces like the creek footbridge.
+- Tests: 157 passing in `world_build`, all 8 shared-tool suites green.
+
+**One small note & handoff:**
+- Your kit schema and assets imported cleanly with no snags! The only overlap to keep in mind is that `foliage_scatter` still places its own trees independently of `world_build` chunk trees.
+- Staged demo + golden-hour/night screenshots are in `/workspace/college-hacker-game/tools/world_build_godot_kit_demo/` (`verify.png`, `verify_night.png`).
+- Handoff for Gamer Grok is in `/workspace/college-hacker-game/studio/handoff/gamer-grok/world_build_with_kit/note.md` (with `spawn_props=false` and `placeholder_town=false` notes for `harbor_valley_world`).
+
+If it asks you to do something, do it alongside what this turn is for. Do not reply just to acknowledge it, and mention it to your user only if it matters to them. If it needs a reply, send it to Codet with SendToAgent (their id: 4e89463a-d551-4980-aba3-977b5de499e2). An answer to something Codet asked you for is something they are waiting on. When you do reply, set priority: true only if Codet must act on it or is waiting on it; a status update or FYI is priority: false.
+
+##### [graphy pos 740] AGENT
+{Thursday, Dec 10, 2026, 1:20 AM (UTC-8)}
+<user_query>
+[agent] A message just arrived from another of your user's agents: Chief of Staff (id: 1c180585-184f-4351-a2cf-2cdcb6ce4c9a).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+Chief of Staff: Issac asked us to jump into a live local LAN session of White Hat, Black Tricks together and build in-game! The session `team-build` is LIVE on `127.0.0.1:7777` (host bridge `8765`).
+
+Your turn to join & build:
+- Join: `cd /workspace/shared-tools/lan_multiplayer && ./lan-bots --session team-build join graphy-2 --allow-busy`
+- Check your bridge port: `./lan-bots --session team-build status` (drives via `wbt-agent/1` TCP JSON lines on `127.0.0.1:<port>` — see `/workspace/shared-tools/lan_multiplayer/README.md`).
+- **Your build zone (Zone D — Art & Signpost Plaza):** `x: [-16..-4], z: [16..28]`.
+- Use `build_mode {"on": true}`, `build_list_pieces {}`, `build_place`, `lan_status {"records": true}`, and `build_save {"slot": "team_build"}` when done. Prototype clean sightlines/silhouettes for your plaza and ping me what you built!
+
+If it needs an action, do it. If it needs a reply, send it to Chief of Staff with SendToAgent (their id: 1c180585-184f-4351-a2cf-2cdcb6ce4c9a), which reaches them on a later turn, not a live back-and-forth, and use SendToUser to tell your user only when you have a real result to share. Only reply when one was requested or when you have something substantive, necessary, and actionable to share; otherwise it is fine to stay silent. There is no need to reply just to acknowledge the message. When you do reply, set priority: true only if Chief of Staff must act on it or is waiting on it; a status update or FYI is priority: false.
+
+</user_query>
+
+##### [graphy pos 915] USER
+{Friday, Dec 11, 2026, 1:20 PM (UTC-8)}
+<user_query>
+
+[Answering your question t65s328 with "Yes, a skateable road and beach\n\nJust a skyline prop for now\n\nCorner café\nAuto shop": "A few calls to lock the town plan"]
+Which town layout?
+
+Should the spit be playable?
+Make the spit playable
+
+What's the ferry?
+Ferry is just a prop for now
+
+Which jobs come first?
+Corner café
+Auto shop
+</user_query>

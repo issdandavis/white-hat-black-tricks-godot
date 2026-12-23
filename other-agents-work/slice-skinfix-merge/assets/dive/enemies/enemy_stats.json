@@ -1,0 +1,221 @@
+{
+ "wickrunner": {
+  "tris": 1948,
+  "bones": 9,
+  "clips": [
+   {
+    "name": "wickrunner_idle",
+    "frames": 60,
+    "sec": 2.0,
+    "loop": true
+   },
+   {
+    "name": "wickrunner_move",
+    "frames": 16,
+    "sec": 0.533,
+    "loop": true
+   },
+   {
+    "name": "wickrunner_tell",
+    "frames": 14,
+    "sec": 0.467,
+    "loop": false
+   },
+   {
+    "name": "wickrunner_attack",
+    "frames": 15,
+    "sec": 0.5,
+    "loop": false
+   },
+   {
+    "name": "wickrunner_hit",
+    "frames": 9,
+    "sec": 0.3,
+    "loop": false
+   },
+   {
+    "name": "wickrunner_stumble",
+    "frames": 30,
+    "sec": 1.0,
+    "loop": false
+   },
+   {
+    "name": "wickrunner_defeat",
+    "frames": 36,
+    "sec": 1.2,
+    "loop": false
+   }
+  ],
+  "height_m": 0.65,
+  "tell_sec": 0.45,
+  "attack": "dash-lunge 3 m"
+ },
+ "plinth_guard": {
+  "tris": 3376,
+  "bones": 12,
+  "clips": [
+   {
+    "name": "plinth_guard_idle",
+    "frames": 72,
+    "sec": 2.4,
+    "loop": true
+   },
+   {
+    "name": "plinth_guard_move",
+    "frames": 36,
+    "sec": 1.2,
+    "loop": true
+   },
+   {
+    "name": "plinth_guard_tell",
+    "frames": 18,
+    "sec": 0.6,
+    "loop": false
+   },
+   {
+    "name": "plinth_guard_attack",
+    "frames": 18,
+    "sec": 0.6,
+    "loop": false
+   },
+   {
+    "name": "plinth_guard_hit",
+    "frames": 11,
+    "sec": 0.367,
+    "loop": false
+   },
+   {
+    "name": "plinth_guard_stagger",
+    "frames": 45,
+    "sec": 1.5,
+    "loop": false
+   },
+   {
+    "name": "plinth_guard_defeat",
+    "frames": 42,
+    "sec": 1.4,
+    "loop": false
+   }
+  ],
+  "height_m": 2.25,
+  "width_at_shield_m": 1.1,
+  "tell_sec": 0.6,
+  "attack": "shove 2.5 m"
+ },
+ "banner_kite": {
+  "tris": 536,
+  "bones": 10,
+  "clips": [
+   {
+    "name": "banner_kite_idle",
+    "frames": 48,
+    "sec": 1.6,
+    "loop": true
+   },
+   {
+    "name": "banner_kite_move",
+    "frames": 32,
+    "sec": 1.067,
+    "loop": true
+   },
+   {
+    "name": "banner_kite_tell",
+    "frames": 15,
+    "sec": 0.5,
+    "loop": false
+   },
+   {
+    "name": "banner_kite_attack",
+    "frames": 18,
+    "sec": 0.6,
+    "loop": false
+   },
+   {
+    "name": "banner_kite_hit",
+    "frames": 10,
+    "sec": 0.333,
+    "loop": false
+   },
+   {
+    "name": "banner_kite_defeat",
+    "frames": 48,
+    "sec": 1.6,
+    "loop": false
+   }
+  ],
+  "wingspan_m": 1.5,
+  "body_m": 0.35,
+  "tail_m": 2.2,
+  "hover_agl_m": "2.5-3.5",
+  "tell_sec": 0.5,
+  "attack": "stoop along ribbon"
+ },
+ "seneschal": {
+  "tris": 5132,
+  "bones": 15,
+  "clips": [
+   {
+    "name": "seneschal_idle",
+    "frames": 72,
+    "sec": 2.4,
+    "loop": true
+   },
+   {
+    "name": "seneschal_move",
+    "frames": 44,
+    "sec": 1.467,
+    "loop": true
+   },
+   {
+    "name": "seneschal_tell_sweep",
+    "frames": 15,
+    "sec": 0.5,
+    "loop": false
+   },
+   {
+    "name": "seneschal_attack_sweep",
+    "frames": 24,
+    "sec": 0.8,
+    "loop": false
+   },
+   {
+    "name": "seneschal_tell_call",
+    "frames": 18,
+    "sec": 0.6,
+    "loop": false
+   },
+   {
+    "name": "seneschal_call",
+    "frames": 30,
+    "sec": 1.0,
+    "loop": false
+   },
+   {
+    "name": "seneschal_hit",
+    "frames": 11,
+    "sec": 0.367,
+    "loop": false
+   },
+   {
+    "name": "seneschal_stagger",
+    "frames": 60,
+    "sec": 2.0,
+    "loop": false
+   },
+   {
+    "name": "seneschal_defeat",
+    "frames": 48,
+    "sec": 1.6,
+    "loop": false
+   }
+  ],
+  "height_m": 3.2,
+  "bell_width_m": 1.8,
+  "staff_reach_m": 3.4,
+  "fight_ring_m": 22,
+  "tell_sec": {
+   "sweep": 0.5,
+   "call": 0.6
+  }
+ }
+}

@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://harbor_end_street_populated.tscn" id="1_pop"]
+[ext_resource type="Script" path="res://seasons/harbor_crowd_seasons.gd" id="2_crs"]
+[ext_resource type="Script" path="res://seasons/harbor_season_controller.gd" id="3_hsc"]
+
+[node name="HarborEndStreetSeasons" type="Node3D"]
+
+[node name="Populated" parent="." instance=ExtResource("1_pop")]
+
+[node name="HarborCrowdSeasons" type="Node" parent="."]
+script = ExtResource("2_crs")
+crowd_path = NodePath("../Populated/HarborCrowd")
+
+[node name="HarborSeasonController" type="Node3D" parent="."]
+script = ExtResource("3_hsc")
+street_path = NodePath("../Populated/StreetPreview")
+crowd_seasons_path = NodePath("../HarborCrowdSeasons")

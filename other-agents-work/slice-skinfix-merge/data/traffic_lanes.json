@@ -1,0 +1,35 @@
+{
+  "_doc": "Ambient traffic lane rules (scripts/traffic/traffic_net.gd). Roads come from TownData.ROADS; this file only says what is special. Ranges are along the road's axis (x for east-west roads, z for north-south roads). dir +1 = increasing x/z, -1 = decreasing. offset = lane centre distance to the RIGHT of the travel direction in metres (negative = left of the centre line). Right-hand traffic (US). The Harbor Transit loop (scripts/bus_loop.gd) runs one way round Front St, College Ave, Ridge Rd, Yard Rd and the west half of Shore Dr, so those stretches are one-way for cars in the bus's direction with cars in the lane the bus does not use.",
+  "drive_side": "right",
+  "stop_line_back": 4.0,
+  "speeds": {"9": 11.0, "7": 9.0, "6": 6.5},
+  "slow_zones": [
+    {"name": "Cafe Row", "x0": -70.0, "z0": -10.0, "x1": 70.0, "z1": 15.0, "speed": 8.0}
+  ],
+  "exclude": [
+    {"road": "Ferry Way", "lo": -1000.0, "hi": 1000.0, "why": "the Harbor Transit depot shed stands over it"}
+  ],
+  "oneway": [
+    {"road": "Front St", "lo": -63.0, "hi": 150.0, "dir": 1, "offset": 1.1, "why": "bus loop eastbound in the north lane; cars keep right of the centre line, clear of the parked cars on Cafe Row"},
+    {"road": "College Ave", "lo": -250.0, "hi": 4.5, "dir": -1, "offset": 2.25, "why": "bus loop northbound on the west side"},
+    {"road": "Ridge Rd", "lo": -263.0, "hi": 150.0, "dir": -1, "offset": 2.25, "why": "bus loop westbound on the south side"},
+    {"road": "Yard Rd", "lo": -250.0, "hi": 57.0, "dir": 1, "offset": 2.25, "why": "bus loop southbound on the east side"},
+    {"road": "Shore Dr", "lo": -263.0, "hi": -63.0, "dir": 1, "offset": -2.0, "why": "bus loop eastbound in the south lane; cars use the north lane of this one-way stretch"}
+  ],
+  "signals": [
+    {"x": 45.0, "z": 4.5, "offset_s": 0.0},
+    {"x": 95.0, "z": 4.5, "offset_s": 9.0}
+  ],
+  "signal_cycle": {"main_green": 14.0, "yellow": 3.0, "all_red": 1.5, "cross_green": 10.0},
+  "density": {"off": 0, "low": 8, "medium": 16, "high": 26},
+  "max_active": 32,
+  "mix": [["sedan", 0.4], ["hatchback", 0.35], ["van", 0.25]],
+  "shuttle": {
+    "route": [[-150.0, 4.5], [-63.0, 4.5], [45.0, 4.5], [95.0, 4.5], [150.0, 4.5], [150.0, -55.0], [150.0, -110.0], [150.0, -250.0], [-150.0, -250.0], [-150.0, -95.0]],
+    "stops": [
+      {"name": "Cafe Row", "x": 11.0, "z": 5.6, "dwell_s": 9.0, "sign": [12.5, 9.75]},
+      {"name": "College Hill", "x": 152.25, "z": -185.0, "dwell_s": 9.0, "sign": [156.4, -187.0]}
+    ],
+    "spawn": {"x": -100.0, "z": 6.75}
+  }
+}

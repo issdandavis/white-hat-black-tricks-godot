@@ -1,0 +1,26 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+BOUND road_mats=1 walk_mats=2 canopy_meshes=3 canopy_mats=3 shrub_mats=1 petal_meshes=10 windows=1 lenses=1 backdrops=3 snow_hosts=21 lamps=8 sky=true env=true
+SPAWNED rigged=28 far=44
+   layers: canopy_visible=true recolor=0.00 petals=true snow_hosts_on=0 road(wet=0.90 snow=0.00 leaves=0.00) sun(e=2.10) lamps=3.0 rain=true snowfall=false
+   attach: umbrellas_checked=5 min_canopy_over_head=0.40 m max_canopy_offset=0.27 m max_grip_gap=0.073 m | head_props_checked=0 max_head_prop_offset=0.000 m | feet_y[-0.000, 0.096]
+SEASON SPRING apply=3.8 ms  sim=0.758 ms/tick (crowd + wardrobe)  props={ "umbrellas": 7, "umbrellas_up": 5, "beanies": 0, "scarves": 0, "collars": 0, "caps": 0, "glasses": 0, "packs": 3, "agents": 28 }  checks_failed=0
+RENDER spring Cam_CrowdHero (1280, 720) -> /workspace/street-mood-preview/renders/render_season_spring.png err=0
+RENDER spring Cam_CrowdSidewalk (1280, 720) -> /workspace/street-mood-preview/renders/debug/season_spring_sidewalk.png err=0
+   layers: canopy_visible=true recolor=1.00 petals=false snow_hosts_on=0 road(wet=0.00 snow=0.00 leaves=0.00) sun(e=3.10) lamps=0.0 rain=false snowfall=false
+   FAIL detached glasses on Crowd_17_local_denim d=0.29
+   attach: umbrellas_checked=0 min_canopy_over_head=0.00 m max_canopy_offset=0.00 m max_grip_gap=0.000 m | head_props_checked=19 max_head_prop_offset=0.286 m | feet_y[-0.002, 0.108]
+SEASON SUMMER apply=11.0 ms  sim=0.677 ms/tick (crowd + wardrobe)  props={ "umbrellas": 0, "umbrellas_up": 0, "beanies": 0, "scarves": 0, "collars": 0, "caps": 7, "glasses": 12, "packs": 10, "agents": 28 }  checks_failed=1
+RENDER summer Cam_CrowdHero (1280, 720) -> /workspace/street-mood-preview/renders/render_season_summer.png err=0
+RENDER summer Cam_CrowdSidewalk (1280, 720) -> /workspace/street-mood-preview/renders/debug/season_summer_sidewalk.png err=0
+   layers: canopy_visible=true recolor=1.00 petals=true snow_hosts_on=0 road(wet=0.55 snow=0.00 leaves=0.55) sun(e=2.60) lamps=2.5 rain=false snowfall=false
+   attach: umbrellas_checked=0 min_canopy_over_head=0.00 m max_canopy_offset=0.00 m max_grip_gap=0.000 m | head_props_checked=6 max_head_prop_offset=0.146 m | feet_y[-0.016, 0.124]
+   FAIL feet grounding
+SEASON FALL apply=10.1 ms  sim=0.655 ms/tick (crowd + wardrobe)  props={ "umbrellas": 0, "umbrellas_up": 0, "beanies": 6, "scarves": 3, "collars": 0, "caps": 0, "glasses": 0, "packs": 1, "agents": 28 }  checks_failed=1
+RENDER fall Cam_CrowdHero (1280, 720) -> /workspace/street-mood-preview/renders/render_season_fall.png err=0
+RENDER fall Cam_CrowdSidewalk (1280, 720) -> /workspace/street-mood-preview/renders/debug/season_fall_sidewalk.png err=0
+   layers: canopy_visible=false recolor=0.00 petals=false snow_hosts_on=21 road(wet=0.72 snow=0.72 leaves=0.00) sun(e=0.75) lamps=9.0 rain=false snowfall=true
+   FAIL detached beanie on Crowd_03_enzo_ferrante d=0.32
+   attach: umbrellas_checked=0 min_canopy_over_head=0.00 m max_canopy_offset=0.00 m max_grip_gap=0.000 m | head_props_checked=17 max_head_prop_offset=0.320 m | feet_y[-0.002, 0.111]
+SEASON WINTER apply=10.6 ms  sim=0.625 ms/tick (crowd + wardrobe)  props={ "umbrellas": 0, "umbrellas_up": 0, "beanies": 18, "scarves": 19, "collars": 6, "caps": 0, "glasses": 0, "packs": 2, "agents": 28 }  checks_failed=1

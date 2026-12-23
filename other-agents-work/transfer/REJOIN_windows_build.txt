@@ -1,0 +1,35 @@
+White Hat, Black Tricks — private Windows play build (5 Dec 2026)
+================================================================
+
+This zip is private. It includes Issac's real parts list (data/dorm_items.json).
+Do not post, upload, or share it.
+
+Files
+-----
+white_hat_black_tricks_windows_2026-12-05.zip.part000
+white_hat_black_tricks_windows_2026-12-05.zip.part001
+white_hat_black_tricks_windows_2026-12-05.zip.part002
+white_hat_black_tricks_windows_2026-12-05.zip.part003
+
+Put all four parts in the same folder, then in Command Prompt in that folder:
+
+copy /b white_hat_black_tricks_windows_2026-12-05.zip.part000 + white_hat_black_tricks_windows_2026-12-05.zip.part001 + white_hat_black_tricks_windows_2026-12-05.zip.part002 + white_hat_black_tricks_windows_2026-12-05.zip.part003 white_hat_black_tricks_windows_2026-12-05.zip
+
+certutil -hashfile white_hat_black_tricks_windows_2026-12-05.zip SHA256
+
+The SHA-256 must be:
+
+152138a533539db096a8692695991e29181b7844a96926c062f193094b55daec
+
+If it does not match, do not unzip. Download the parts again and retry.
+
+The zip is 359737432 bytes. Inside it is one folder, WhiteHatBlackTricks/, with:
+
+  WhiteHatBlackTricks.exe
+  PLAY_ME.txt
+
+Read PLAY_ME.txt before you run the game. It has the keys (F2 quality, F1 debug)
+and the two one-line commands that time Medium and High at the six spots and
+write looks_pass\issac_medium\times_medium.json and
+looks_pass\issac_high\times_high.json next to the exe. Please send those two
+files back.

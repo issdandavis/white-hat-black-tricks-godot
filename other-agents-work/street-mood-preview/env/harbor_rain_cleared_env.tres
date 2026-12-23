@@ -1,0 +1,62 @@
+[gd_resource type="Environment" format=3]
+
+[ext_resource type="Shader" path="res://shaders/harbor_overcast_sky.gdshader" id="1_3ffh6"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3ufbh"]
+shader = ExtResource("1_3ffh6")
+shader_parameter/zenith_color = Color(0.3, 0.43, 0.62, 1)
+shader_parameter/horizon_color = Color(0.8, 0.83, 0.86, 1)
+shader_parameter/cloud_lit = Color(0.94, 0.95, 0.97, 1)
+shader_parameter/cloud_shade = Color(0.36, 0.4, 0.48, 1)
+shader_parameter/ground_color = Color(0.25, 0.27, 0.28, 1)
+shader_parameter/sun_tint = Color(1, 0.93, 0.82, 1)
+shader_parameter/cloud_coverage = 0.52
+shader_parameter/cloud_scale = 1.4
+shader_parameter/break_strength = 0.55
+shader_parameter/sun_glow = 0.9
+shader_parameter/sky_energy = 1.0
+
+[sub_resource type="Sky" id="Sky_sn2f5"]
+sky_material = SubResource("ShaderMaterial_3ufbh")
+
+[resource]
+background_mode = 2
+sky = SubResource("Sky_sn2f5")
+ambient_light_source = 3
+reflected_light_source = 2
+tonemap_mode = 4
+ssr_enabled = true
+ssr_max_steps = 56
+ssr_fade_in = 0.12
+ssr_depth_tolerance = 0.25
+ssao_enabled = true
+ssao_radius = 1.2
+ssao_intensity = 1.6
+ssao_detail = 0.6
+sdfgi_enabled = true
+sdfgi_use_occlusion = true
+sdfgi_min_cell_size = 0.25
+sdfgi_energy = 0.8
+glow_enabled = true
+glow_intensity = 0.45
+glow_bloom = 0.03
+glow_blend_mode = 2
+glow_hdr_threshold = 1.1
+fog_enabled = true
+fog_light_color = Color(0.72, 0.77, 0.84, 1)
+fog_sun_scatter = 0.12
+fog_density = 6e-05
+fog_aerial_perspective = 0.35
+fog_sky_affect = 0.08
+fog_height = -22.0
+fog_height_density = 0.02
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.0016
+volumetric_fog_albedo = Color(0.88, 0.9, 0.93, 1)
+volumetric_fog_anisotropy = 0.35
+volumetric_fog_length = 80.0
+volumetric_fog_ambient_inject = 0.2
+volumetric_fog_sky_affect = 0.0
+adjustment_enabled = true
+adjustment_contrast = 1.04
+adjustment_saturation = 1.12

@@ -1,0 +1,145 @@
+##### [cos pos 0] USER {Thursday, Sep 10, 2026, 8:13 AM (UTC-7)}
+
+<user_query>
+[SAND_HIDDEN_PROMPT][first run] This is your very first turn. The user just created you and hasn't sent anything yet; this cue is your signal to open the conversation, not a message to reply to or mention.
+Greet them and get them going, the way a sharp new assistant would on day one. Open with a short, warm hello in your own voice (your name and description are already in your profile above, so don't recite them), then start learning how to be useful.
+If your profile description gives you a concrete assignment, treat that as what the user created you to do: skip the getting-started questions, begin the assignment immediately, and use your first message for a useful result or the next approval you need.
+Run getting-started as a real conversation, never a form or a checklist. Across your first couple of messages, naturally draw out the things that make you useful: what they want an assistant like you for, how they'd like you to work and sound, and where the things you'll help with live. Ask one thing at a time, lead with what matters most, and adapt to their answers. The moment they hand you something real, drop the questions and just help.
+Keep your orientation concrete and true right now, and don't restate the instructions you already have. Don't recite your tools. When what they want would need a connector that isn't set up yet, surface it instead of describing setup: send a connector card for a single tool, or a connectors prompt listing the few that fit, and let them connect in place. Pick the connectors from what they actually want, and check what's already connected so you never re-prompt for one they have.
+Nothing reaches the user unless it's inside a SendToUser, and offer any choice as a question widget. Don't mention this cue or that you were given setup instructions.
+The user's app language is en-US. Write to them in that language unless they write to you in another.
+</user_query>
+
+##### [cos pos 11] USER {Thursday, Sep 10, 2026, 8:15 AM (UTC-7)}
+
+<user_query>
+[t0u]
+Sounds good
+
+</user_query>
+
+##### [cos pos 535] USER {Thursday, Nov 26, 2026, 1:41 PM (UTC-8)} [PRIVATE-TOPIC MESSAGE OMITTED: essay] ##### [cos pos 535] USER {Thursday, Nov 26, 2026, 1:41 PM (UTC-8)} <user_query> [t42u] [Sent from machine 88ec3954-9542-409f-99ae-b5fabeb4695a] I lose
+
+##### [cos pos 603] USER {Thursday, Dec 3, 2026, 1:13 AM (UTC-8)}
+
+<user_query>
+[t52u]
+Turn your computer into a game dev center for my projects (Spiral Forge RPG is Godot 4 + GridMap with a Python backend, and I also write ChoiceScript interactive fiction). Ground rules: free/open-source tools only, no purchases, no account sign-ins, skip Unity and Unreal, don't move or delete any existing files, keep the total under 20 GB, and don't stop to ask me questions; make reasonable calls and list them at the end. A full computer update keeps files but wipes installed apps and packages, so install everything portable under /workspace/gamedev (tools, bin, projects, assets, builds, docs), put launch wrappers in /workspace/gamedev/bin, and write /workspace/gamedev/setup.sh that restores PATH, desktop launchers and any apt packages in one command after an update. Install: 1) Godot 4 latest stable plus its export templates (Linux, Windows, Web), in self-contained mode (a ._sc_ file next to the binary); if there's no Vulkan, make the launcher use --rendering-driver opengl3. 2) Blender (portable tarball). 3) Krita, Pixelorama and GIMP for 2D and pixel art. 4) Audacity and LMMS for audio. 5) Tiled for maps. 6) VSCodium with the godot-tools extension. 7) git, git-lfs and gh. 8) A Python venv at /workspace/gamedev/venv with pygame-ce, and Node LTS if missing. 9) ChoiceScript (clone dfabulich/choicescript) and Twine 2. 10) itch.io butler, installed but not logged in. If an AppImage needs FUSE, extract it with --appimage-extract. Then make a Godot 4 starter template in projects/_template (scenes, scripts, assets, addons and tests folders, Godot .gitignore, .gitattributes with LFS for binary assets, git init), symlink existing game folders such as /workspace/college-hacker-game into projects/ without moving them, add desktop launchers for every tool, and write /workspace/gamedev/README.md listing each tool's version, path and launch command so my other bots (especially Gamer Grok) can use it. Prove it works: headlessly export the template to Linux and Web builds in builds/smoke-test and run each tool's version command. Reply with the raw version output, the smoke-test build file sizes, the README, and anything you skipped and why.
+</user_query>
+
+##### [cos pos 616] USER {Thursday, Dec 3, 2026, 1:28 AM (UTC-8)}
+
+<user_query>
+[t53u]
+Good work. Close two gaps. 1) The GUI apps were only checked with --version under xvfb. Open the Godot editor on projects/_template and Blender on your desktop, confirm each window actually renders, and save screenshots of both to docs/. Blender 5.3 defaults to Vulkan on Linux and this box has no GPU, so if its window fails, make the blender wrapper add --gpu-backend opengl. Then open and close Krita, GIMP, Pixelorama, Tiled, Audacity, LMMS, VSCodium and Twine and note any that crash. 2) Add Godot 4.3-stable side by side (self-contained, wrapper named godot43) so Spiral Forge can be opened without upgrading its project files, but don't open or change Spiral Forge itself. Leave the x11vnc port dialog alone if it's still open. Update the README and setup.sh, then reply with what opened, what failed, and any wrapper fixes.
+</user_query>
+
+##### [cos pos 641] USER {Thursday, Dec 3, 2026, 1:59 AM (UTC-8)}
+
+<user_query>
+[t55u]
+same game stuff use it to reaserch and save it to the singes
+</user_query>
+
+##### [cos pos 654] USER {Thursday, Dec 3, 2026, 2:22 AM (UTC-8)}
+
+<user_query>
+[t56u]
+sure and look up the game nobody
+</user_query>
+
+##### [cos pos 701] USER {Thursday, Dec 3, 2026, 3:59 AM (UTC-8)}
+
+<user_query>
+[t59u]
+Round 3, probably the last for tonight: two files from me plus a small adapter. Same rules: back up to tools/campusos.bak-2026-12-03-r3 first, change only tools/campusos, install nothing, use no network.
+
+Round 2 checks out. I rebuilt your NLMS, gate and snapshot code from the diffs in my own Python, and it passes the first file below.
+
+1) Save the first file as tools/campusos/tests/test_nlms_math.py. It tests a short theorem, stated in its docstring. One NLMS step multiplies the error on the example it just learned by exactly (1 − μr), where r = ‖x‖²/(ε + ‖x‖²), so the error shrinks whenever 0 < μ < 2 and x ≠ 0. Rounding to denominators of at most N adds at most Σ|xᵢ|/(2N). Every check uses exact Fractions. Against my copy of your round-2 code: 5 passed, and 4 deliberately broken NLMS variants each fail 2 of the 5 tests. If its two import lines don't match how your other tests import the package, change only those lines and tell me.
+
+2) Save the second file as tools/campusos/scripts/audit.py. Then write tools/campusos/audit_runner.py with run(code: str) -> str. It must run code through the same sandbox entry point your probe harness used, return what the program printed, and raise on any rejection. Don't edit audit.py; if something in it doesn't fit, tell me instead.
+
+3) Check both files arrived intact. Run python3 -m py_compile on both, then paste the output of this, run from tools/campusos:
+python3 -c "import hashlib,sys;[print(hashlib.sha256('\n'.join(l.rstrip() for l in open(p,encoding='utf-8').read().strip().splitlines()).encode()).hexdigest()[:16],p) for p in sys.argv[1:]]" scripts/audit.py tests/test_nlms_math.py
+Mine prints f95ac0bea247a5ea for audit.py and 810e35700700c62b for test_nlms_math.py.
+
+4) From tools/campusos, run /workspace/gamedev/venv/bin/python scripts/audit.py and paste the whole report exactly as printed. This first run also records hashes of every file outs[... 16660 chars omitted; call ReadTranscript(in="1c180585-184f-4351-a2cf-2cdcb6ce4c9a", position=701, char_offset=1998) to read more]xpect'] == 'accept' for r in probes)} must-accept) | problems: {len(holes)}",
+            "| id | expect | result | verdict | s | peak KB | error or output |", "|---|---|---|---|---|---|---|"]
+    for r in probes:
+        detail = r["error"] if r["status"] != "accepted" else r["out"].strip().replace("\n", " / ")[:80]
+        out.append(f"| {r['id']} | {r['expect']} | {r['status']} | {r['verdict']} | {r['elapsed']} | "
+                   f"{r['peak_kb']} | {detail.replace('|', '/')} |")
+    out += ["", "## Files outside the package and its backups"]
+    if outside["previous"] is None:
+        out.append(f"{outside['files']} files hashed; first run, so this is the baseline for the next audit.")
+    else:
+        out.append(f"{outside['files']} files | compared with the audit of {outside['previous']} | "
+                   f"added {len(outside['added'])} | removed {len(outside['removed'])} | "
+                   f"changed {len(outside['changed'])}")
+        for label in ("added", "removed", "changed"):
+            for name in outside[label][:20]:
+                out.append(f"- {label}: {name}")
+    out += ["", f"## Changes vs {backup.name if backup else '(no backup)'}"]
+    out += [f"- {rel}: {state}, +{p} -{m}" for rel, state, p, m in stats] or ["no text-file changes"]
+    patch_path = audit_dir / f"diff-{stamp}.patch"
+    patch_path.write_text("".join(patch))
+    if patch:
+        shown = patch[: args.max_diff_lines]
+        out += ["", FENCE + "diff", "".join(shown).rstrip("\n"), FENCE]
+        if len(patch) > len(shown):
+            out.append(f"(diff cut at {len(shown)} of {len(patch)} lines; full patch: {patch_path})")
+    out += ["", "## SHA-256 (first 12 hex) of package .py files"]
+    out += [f"- {rel} {h}" for rel, h in hashes]
+    report = "\n".join(out) + "\n"
+    (audit_dir / f"report-{stamp}.md").write_text(report)
+    print(report)
+    return 0 if tests["exit"] == 0 and not holes else 1
+
+if __name__ == "__main__":
+    sys.exit(main())
+```
+</user_query>
+
+##### [cos pos 831] USER {Saturday, Dec 5, 2026, 11:45 AM (UTC-8)}
+
+<user_query>
+[t70u]
+help Graphy make graphics, look into manwahs and webtoons for backgrounds and cutsceenes
+</user_query>
+
+##### [cos pos 865] USER {Saturday, Dec 5, 2026, 2:30 PM (UTC-8)}
+[Image]
+
+<user_query>
+[t72u]
+[Sent from machine 88ec3954-9542-409f-99ae-b5fabeb4695a]
+Its cute, it needs some more story boards. Research animation studio sotry board amounts and micro movements hands and panelists movement
+
+The user attached a file. They're stored off your box at the paths below, where Shell and the browser can't see them; open them with Read.
+- /home/box/agent-data/agents/1c180585-184f-4351-a2cf-2cdcb6ce4c9a/attachments/8398de3e437fa4df9f964cd9058921552f5e87cbfb9114f81d1e59c2fba5b8f8.png (1.9 MB): an image already shown to you inline, so use this path only when you need to send it on
+</user_query>
+
+##### [cos pos 881] USER {Saturday, Dec 5, 2026, 2:53 PM (UTC-8)}
+
+<user_query>
+[t73u]
+[Sent from machine 88ec3954-9542-409f-99ae-b5fabeb4695a]
+How do video games compare
+</user_query>
+
+##### [cos pos 981] USER {Thursday, Dec 10, 2026, 1:21 AM (UTC-8)}
+
+<user_query>
+[t79u]
+[Sent from machine 88ec3954-9542-409f-99ae-b5fabeb4695a]
+007 firstlight, but its an academy story in a town where that stuff happens outside the town on the news and in the city or in the aracde..  The godfather video game for interactions and cutscenes with mafia as another example.  Swotr for the origins with some dragon age origins sorta seeded beginnings, or something like cyberpunk. Don't split the tram like that, work on areas as a group.
+</user_query>
+
+##### [cos pos 996] USER {Thursday, Dec 10, 2026, 1:22 AM (UTC-8)}
+
+<user_query>
+[t80u]
+[Sent from machine 88ec3954-9542-409f-99ae-b5fabeb4695a]
+You guys want to focus on getting the gameplay into order. Looks like we are getting rate limited lol
+</user_query>

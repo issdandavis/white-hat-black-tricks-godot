@@ -1,0 +1,288 @@
+{
+  "schema_version": "1.0",
+  "id": "ines",
+  "archetype": "librarian",
+  "identity": {
+    "display_name": "Ines*",
+    "placeholder": true,
+    "role": "librarian at the Old Mill Square Free Library",
+    "job": "librarian",
+    "home": "home_a",
+    "pronouns": "she/her",
+    "age_band": "adult",
+    "speed": 1.9,
+    "bio": "Dry, pleased with her own jokes, and pleased with anyone who actually reads. The ladder is her running gag. Never mean, edgy or occult.",
+    "tags": [
+      "old_mill",
+      "library",
+      "town_council"
+    ],
+    "notes": "Placeholder name (*). Suggested full name 'Ines Callaway' is [NEW] and not used here. She stays at the desk and never seeks Jules.",
+    "engine_name": "Ines* (librarian)"
+  },
+  "personality": {
+    "traits": {
+      "openness": 0.8,
+      "conscientiousness": 0.9,
+      "extraversion": 0.35,
+      "agreeableness": 0.65,
+      "neuroticism": 0.25
+    },
+    "quirks": [
+      "treats the rolling ladder as a colleague",
+      "late fees in copper drachmas (a joke, never real money)",
+      "brings the bus schedule to council. Again."
+    ]
+  },
+  "needs": {
+    "energy": {
+      "start": 0.85,
+      "decay_per_hour": 0.035,
+      "weight": 1.2
+    },
+    "hunger": {
+      "start": 0.7,
+      "decay_per_hour": 0.07,
+      "weight": 1.1
+    },
+    "social": {
+      "start": 0.6,
+      "decay_per_hour": 0.035,
+      "weight": 0.6
+    },
+    "fun": {
+      "start": 0.6,
+      "decay_per_hour": 0.04,
+      "weight": 0.8
+    },
+    "duty": {
+      "start": 0.6,
+      "decay_per_hour": 0.06,
+      "weight": 1.1
+    },
+    "comfort": {
+      "start": 0.75,
+      "decay_per_hour": 0.035,
+      "weight": 0.8
+    }
+  },
+  "drives": [
+    {
+      "id": "everyone_reads",
+      "need": "duty",
+      "multiplier": 1.15,
+      "description": "Pleased with anyone who actually reads."
+    }
+  ],
+  "schedule": [
+    {
+      "id": "sleep",
+      "from": "22:30",
+      "to": "07:00",
+      "place": "home_a",
+      "action": "sleep",
+      "priority": 1.4,
+      "days": [
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri",
+        "sat",
+        "sun"
+      ]
+    },
+    {
+      "id": "desk_am",
+      "from": "08:30",
+      "to": "12:30",
+      "place": "library_desk",
+      "action": "work_shift",
+      "line": "Library's open. The good study carrels go by nine.",
+      "days": [
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri",
+        "sat",
+        "sun"
+      ]
+    },
+    {
+      "id": "desk_pm",
+      "from": "13:30",
+      "to": "18:00",
+      "place": "library_desk",
+      "action": "work_shift",
+      "line": "Overdue? It's summer. I'm in a forgiving mood.",
+      "days": [
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri",
+        "sat",
+        "sun"
+      ]
+    },
+    {
+      "id": "council",
+      "from": "18:00",
+      "to": "20:00",
+      "days": [
+        "tue",
+        "thu"
+      ],
+      "place": "civic_steps",
+      "action": "attend_meeting",
+      "line": "Town council tonight. Bus schedule's on the agenda. Again."
+    }
+  ],
+  "relationships": [
+    {
+      "target": "mara",
+      "affinity": 0.3,
+      "familiarity": 0.35,
+      "label": "cafe regular"
+    },
+    {
+      "target": "theo",
+      "affinity": 0.1,
+      "familiarity": 0.2,
+      "label": "has three overdue epics"
+    }
+  ],
+  "knowledge": [
+    {
+      "key": "night_owl",
+      "fact": "Night Owl does a lunch special. Nobody knows why it's called Night Owl at noon.",
+      "importance": 0.6,
+      "need_hint": "hunger",
+      "canon": "canon",
+      "shareable": true
+    },
+    {
+      "key": "council_bus",
+      "fact": "The bus schedule is on the council agenda. Again.",
+      "importance": 0.8,
+      "canon": "canon",
+      "shareable": true
+    },
+    {
+      "key": "ladder",
+      "fact": "The rolling ladder sticks on the third shelf.",
+      "importance": 0.7,
+      "canon": "new_needs_ok",
+      "shareable": true
+    },
+    {
+      "key": "late_fees",
+      "fact": "Late fees are copper drachmas, a rapport hit, or a recital. Never real money.",
+      "importance": 1.0,
+      "canon": "canon",
+      "shareable": true
+    },
+    {
+      "key": "saw:mara@cafe_counter",
+      "fact": "Mara runs the Cafe Row counter. The coffee is worth the walk.",
+      "importance": 0.6,
+      "canon": "canon",
+      "shareable": true
+    }
+  ],
+  "dialogue": {
+    "style": {
+      "voice": "dry, precise, secretly delighted by readers",
+      "humor": "dry",
+      "register": "mixed",
+      "max_words": 22,
+      "catchphrases": [
+        "Quiet, please. The books are thinking."
+      ],
+      "taboo": [
+        "occult",
+        "stupid"
+      ]
+    },
+    "lines": {
+      "work_shift": [
+        "Quiet, please. The books are thinking.",
+        "The ladder and I have an understanding. The ladder disagrees.",
+        "Overdue? It's summer. I'm in a forgiving mood."
+      ],
+      "read": [
+        "Chapter twelve. Someone is about to make a terrible decision. Delightful."
+      ],
+      "attend_meeting": [
+        "Item four: the bus schedule. Again. I brought a chart. Again."
+      ],
+      "eat": [
+        "Lunch special. The owl does not explain itself.",
+        "Eating with a book. The book brought a plot twist."
+      ],
+      "buy_food": [
+        "One lunch special, please. Yes, the owl one."
+      ],
+      "chat": [
+        "{partner}. Read anything good? Lie to me if you must."
+      ],
+      "rain": [
+        "Rain. Excellent reading weather. Close the door, please."
+      ],
+      "town_council": [
+        "Council's on. Bring snacks and patience."
+      ],
+      "idle": [
+        "Shelving is a contact sport."
+      ],
+      "reflect": [
+        "Noted. Filed. Cross-referenced."
+      ]
+    }
+  },
+  "actions": {
+    "allowed": [
+      "idle",
+      "sleep",
+      "buy_food",
+      "cook",
+      "eat",
+      "work_shift",
+      "read",
+      "attend_meeting",
+      "chat",
+      "people_watch",
+      "take_break",
+      "shelter",
+      "tidy"
+    ],
+    "custom": []
+  },
+  "guardrails": {
+    "never_seek_player": true,
+    "content_rating": "PG-13"
+  },
+  "tuning": {
+    "schedule_adherence": 0.9,
+    "randomness": 0.04,
+    "stm_capacity": 10,
+    "ltm_capacity": 48,
+    "memory_decay": 0.015,
+    "reflect_every_ticks": 36,
+    "chattiness": 0.5
+  },
+  "meta": {
+    "sources": [
+      "docs/writing/01_moving_day_couch.md",
+      "docs/writing/02_mara_cafe_counter.md",
+      "docs/writing/15_tabletop_night.md",
+      "docs/writing/17_librarian_ines.md",
+      "godot_slice/scripts/npc_roster.gd",
+      "godot_slice/scripts/town_roster.gd",
+      "docs/research/story_canon_conflicts.md (C17)"
+    ],
+    "author": "Codet (agentic_npc starter)",
+    "status": "draft for Issac/Gamer Grok review"
+  }
+}

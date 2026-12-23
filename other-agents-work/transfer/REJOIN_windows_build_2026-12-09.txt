@@ -1,0 +1,48 @@
+White Hat, Black Tricks — private Windows play build (9 Dec 2026, Day 2 + controls pass)
+======================================================================================
+
+This build is private. It includes Issac's real parts list (data/dorm_items.json).
+Do not post, upload, or share it.
+
+Parts (8)
+---------
+white_hat_black_tricks_windows_2026-12-09.zip.part000   99614720 bytes
+white_hat_black_tricks_windows_2026-12-09.zip.part001   99614720 bytes
+white_hat_black_tricks_windows_2026-12-09.zip.part002   99614720 bytes
+white_hat_black_tricks_windows_2026-12-09.zip.part003   99614720 bytes
+white_hat_black_tricks_windows_2026-12-09.zip.part004   99614720 bytes
+white_hat_black_tricks_windows_2026-12-09.zip.part005   99614720 bytes
+white_hat_black_tricks_windows_2026-12-09.zip.part006   99614720 bytes
+white_hat_black_tricks_windows_2026-12-09.zip.part007    1845551 bytes
+
+Full zip: white_hat_black_tricks_windows_2026-12-09.zip
+  Size:    699148591 bytes
+  SHA-256: ad9b2b8864945d8b12ce10ea2f689aa9ac7db53e0f987d0e43a6a264f0ed693b
+
+Inside the zip (2 files, no folders):
+  WhiteHatBlackTricks.exe   699145920 bytes
+    SHA-256: 9ca3bb4c63aba2a942722c470360be1c467849c6099f683f88541cdea353e90f
+  PLAY_ME.txt               2325 bytes
+
+Rejoin on Windows
+-----------------
+Put all eight parts in the same folder, open Command Prompt in that folder, and run:
+
+copy /b white_hat_black_tricks_windows_2026-12-09.zip.part000 + white_hat_black_tricks_windows_2026-12-09.zip.part001 + white_hat_black_tricks_windows_2026-12-09.zip.part002 + white_hat_black_tricks_windows_2026-12-09.zip.part003 + white_hat_black_tricks_windows_2026-12-09.zip.part004 + white_hat_black_tricks_windows_2026-12-09.zip.part005 + white_hat_black_tricks_windows_2026-12-09.zip.part006 + white_hat_black_tricks_windows_2026-12-09.zip.part007 white_hat_black_tricks_windows_2026-12-09.zip
+
+Check the zip
+-------------
+certutil -hashfile white_hat_black_tricks_windows_2026-12-09.zip SHA256
+
+The SHA-256 must be:
+ad9b2b8864945d8b12ce10ea2f689aa9ac7db53e0f987d0e43a6a264f0ed693b
+
+If it does not match, do not unzip. Download the parts again and retry.
+
+Then
+----
+Unzip white_hat_black_tricks_windows_2026-12-09.zip and read PLAY_ME.txt before
+you run WhiteHatBlackTricks.exe. It has the keys (F2 quality, F1 debug) and the
+two one-line commands that time Medium and High at the six spots and write
+looks_pass\issac_medium\times_medium.json and looks_pass\issac_high\times_high.json
+next to the exe. Please send those two files back.
