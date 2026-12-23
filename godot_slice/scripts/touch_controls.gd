@@ -286,9 +286,18 @@ func _layout() -> void:
 			buttons.append(_btn("simrun", "Run", "run", C + Vector2(-96, -238), 40, "hold", lime))
 			buttons.append(_btn("simout", "Log Out", "interact", top + Vector2(-60, 92), 34, "hold", rose))
 		"arcade":
-			buttons.append(_btn("a_parry", "PARRY", "dive_parry", Vector2(maxf(84.0, inset.x + 54), 300), 66, "hold", teal))
-			buttons.append(_btn("a_dodge", "DODGE", "dive_dodge", Vector2(maxf(84.0, inset.x + 54), 480), 66, "hold", lime))
-			buttons.append(_btn("a_attack", "ATTACK", "dive_attack", Vector2(minf(W - 84.0, W - inset.x - 54), 390), 72, "hold", gold, "hold = heavy"))
+			var acts: Dictionary = main.arcade_host.session.manifest.get("actions", {})
+			if acts.has("stomp"):      # Fry Guard: one turn button per thumb, STOMP under both
+				var lx := maxf(84.0, inset.x + 54)
+				var rx := minf(W - 84.0, W - inset.x - 54)
+				buttons.append(_btn("a_left", "LEFT", acts["left"][0], Vector2(lx, 300), 66, "hold", teal))
+				buttons.append(_btn("a_right", "RIGHT", acts["right"][0], Vector2(rx, 300), 66, "hold", teal))
+				buttons.append(_btn("a_stomp", "STOMP", acts["stomp"][0], Vector2(rx, 480), 66, "hold", gold))
+				buttons.append(_btn("a_stomp_l", "STOMP", acts["stomp"][0], Vector2(lx, 480), 66, "hold", gold))
+			else:
+				buttons.append(_btn("a_parry", "PARRY", "dive_parry", Vector2(maxf(84.0, inset.x + 54), 300), 66, "hold", teal))
+				buttons.append(_btn("a_dodge", "DODGE", "dive_dodge", Vector2(maxf(84.0, inset.x + 54), 480), 66, "hold", lime))
+				buttons.append(_btn("a_attack", "ATTACK", "dive_attack", Vector2(minf(W - 84.0, W - inset.x - 54), 390), 72, "hold", gold, "hold = heavy"))
 			buttons.append(_btn("a_exit", "Exit", "ui_cancel", top + Vector2(-170, 0), 24, "hold", rose))
 		"arcade_done":
 			buttons.append(_btn("a_back", "Back", "interact", Vector2(minf(W - 84.0, W - inset.x - 54), 390), 66, "hold", gold))

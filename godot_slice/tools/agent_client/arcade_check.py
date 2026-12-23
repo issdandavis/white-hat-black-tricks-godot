@@ -100,7 +100,7 @@ def game_session(port, seed, logdir, out):
         # --- list
         lst = call("arcade_list")
         cabs = {c["id"]: c for c in lst["result"]["cabinets"]}
-        check(list(cabs) == ["parry_pulse"], "arcade_list -> %s" % list(cabs))
+        check(list(cabs) == ["parry_pulse", "fry_guard"], "arcade_list -> %s" % list(cabs))
         tn = cabs.get("parry_pulse", {}).get("tunables", {})
         check(tn.get("parry_window_s") == 0.22 and tn.get("input_buffer_s") == 0.15 and tn.get("hold_heavy_s") == 0.4
               and tn.get("parry_window_low_s") == 0.18 and tn.get("parry_window_high_s") == 0.25,
