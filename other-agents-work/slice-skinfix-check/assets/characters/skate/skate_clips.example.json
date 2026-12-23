@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "note": "Example only (not loaded). Copy to skate_clips.json once the clip builder bakes real Animation resources.",
+  "rig": "jules_55",
+  "clips": {
+    "ollie":  {"res": "res://assets/characters/skate/clips/jules_ollie.res", "heroes": ["jules"], "loop": false, "blend": 0.06,
+               "speed": 1.0, "scale_by": {"param": "vy", "ref": 3.5, "mode": "inverse", "min": 0.7, "max": 1.4}},
+    "land":   {"res": "res://assets/characters/skate/clips/jules_land.res", "heroes": ["jules"], "loop": false, "blend": 0.05},
+    "manual": {"res": "res://assets/characters/skate/clips/jules_manual.res", "heroes": ["jules"], "loop": true, "blend": 0.12},
+    "grind_50": {"res": "res://assets/characters/skate/clips/jules_grind_50.res", "heroes": ["jules"], "loop": true, "blend": 0.08}
+  }
+}

@@ -1,0 +1,526 @@
+{
+  "activities": [
+    "skating",
+    "warming_up",
+    "sitting_ledge",
+    "filming",
+    "resting_boombox",
+    "watching_bowl",
+    "snacking",
+    "chatting"
+  ],
+  "adjacency": {
+    "boombox_curb": [
+      "rail_bench_overlook",
+      "snack_shade",
+      "flatground_warmup"
+    ],
+    "bowl_lip": [
+      "ramp_deck",
+      "rail_bench_overlook"
+    ],
+    "flatground_warmup": [
+      "snack_shade",
+      "boombox_curb",
+      "ramp_deck"
+    ],
+    "rail_bench_overlook": [
+      "bowl_lip",
+      "ramp_deck",
+      "boombox_curb"
+    ],
+    "ramp_deck": [
+      "bowl_lip",
+      "rail_bench_overlook",
+      "flatground_warmup"
+    ],
+    "snack_shade": [
+      "boombox_curb",
+      "flatground_warmup"
+    ]
+  },
+  "audio_cues": {
+    "board_tap": "sfx_board_tap",
+    "check_in": "sfx_voice_concern",
+    "cheer": "sfx_crowd_cheer_small",
+    "cheer_big": "sfx_crowd_cheer_big",
+    "clap": "sfx_clap",
+    "encourage": "sfx_voice_encourage",
+    "film": "sfx_phone_shutter",
+    "gather": "sfx_crowd_callout",
+    "head_turn": "",
+    "impressed": "sfx_voice_murmur",
+    "kneel_check": "sfx_voice_concern",
+    "milestone_3": "sfx_crowd_cheer_small",
+    "milestone_5": "sfx_crowd_roar",
+    "nod": "",
+    "retrieve_board": "sfx_board_pickup",
+    "sidestep": "sfx_voice_heads_up",
+    "wince_hard": "sfx_crowd_ooh_loud",
+    "wince_minor": "sfx_crowd_ooh_soft"
+  },
+  "bail_severities": [
+    "minor",
+    "hard"
+  ],
+  "barks": {
+    "board_tap": [
+      "*tap tap tap*",
+      "*board tap*",
+      "*tap tap*"
+    ],
+    "check_in": [
+      "You alright?",
+      "Hey, you okay? Need a hand?",
+      "Shake it off, you good?"
+    ],
+    "cheer": [
+      "Let's go!",
+      "Clean!",
+      "Yes {name}!",
+      "That was buttery!"
+    ],
+    "cheer_big": [
+      "OHHH! HUGE!",
+      "No way! {trick}!",
+      "That's the one!",
+      "HUGE air!"
+    ],
+    "clap": [
+      "*clap clap*",
+      "Nice!",
+      "Smooth."
+    ],
+    "encourage": [
+      "Shake it off!",
+      "Run it back!",
+      "You'll stick it next try!",
+      "Everybody bails!"
+    ],
+    "film": [
+      "Got it on film!",
+      "That's going in the edit!",
+      "Hold on, replaying that.",
+      "Clipped it!"
+    ],
+    "gather": [
+      "Yo, come see this!",
+      "Everybody to the {zone}!",
+      "Get over here!"
+    ],
+    "head_turn": [
+      "",
+      ""
+    ],
+    "impressed": [
+      "Whoa.",
+      "Smooth carve.",
+      "Okay, style."
+    ],
+    "kneel_check": [
+      "Don't move yet, you okay?",
+      "Easy, take a second.",
+      "Anything hurt?"
+    ],
+    "milestone_3": [
+      "Three in a row!",
+      "Combo's building!",
+      "Keep it rolling!"
+    ],
+    "milestone_5": [
+      "FIVE COMBO! Park's watching!",
+      "Unreal chain!",
+      "Somebody get this on video!"
+    ],
+    "nod": [
+      "*nods*",
+      "Clean line.",
+      "Nice carve."
+    ],
+    "retrieve_board": [
+      "I got your board!",
+      "Here's your board, champ.",
+      "Board's coming back!"
+    ],
+    "sidestep": [
+      "Whoa, heads up!",
+      "Watch it!",
+      "Coming through!"
+    ],
+    "wince_hard": [
+      "OOOH!",
+      "Ohh, that hurt.",
+      "Yikes..."
+    ],
+    "wince_minor": [
+      "Ooh.",
+      "Ah, close one.",
+      "You good?"
+    ]
+  },
+  "cast": [
+    {
+      "empathy": 0.5,
+      "favorite_spot": "bowl_lip",
+      "filmer": 0.2,
+      "hype": 0.9,
+      "name": "Marisol Vega",
+      "npc_id": "marisol",
+      "role": "bowl local",
+      "schedule": {
+        "dusk": [
+          "bowl_lip",
+          "skating"
+        ],
+        "golden_hour": [
+          "bowl_lip",
+          "skating"
+        ],
+        "midday": [
+          "bowl_lip",
+          "skating"
+        ],
+        "morning": [
+          "flatground_warmup",
+          "warming_up"
+        ]
+      },
+      "style": "fast bowl carver"
+    },
+    {
+      "empathy": 0.4,
+      "favorite_spot": "rail_bench_overlook",
+      "filmer": 0.1,
+      "hype": 0.6,
+      "name": "Theo Kang",
+      "npc_id": "theo_k",
+      "role": "street / rail skater",
+      "schedule": {
+        "dusk": [
+          "rail_bench_overlook",
+          "sitting_ledge"
+        ],
+        "golden_hour": [
+          "rail_bench_overlook",
+          "skating"
+        ],
+        "midday": [
+          "rail_bench_overlook",
+          "skating"
+        ],
+        "morning": null
+      },
+      "style": "technical rail grinder"
+    },
+    {
+      "empathy": 0.5,
+      "favorite_spot": "rail_bench_overlook",
+      "filmer": 0.95,
+      "hype": 0.7,
+      "name": "Priya Raman",
+      "npc_id": "priya",
+      "role": "filmer",
+      "schedule": {
+        "dusk": [
+          "boombox_curb",
+          "chatting"
+        ],
+        "golden_hour": [
+          "bowl_lip",
+          "filming"
+        ],
+        "midday": [
+          "rail_bench_overlook",
+          "filming"
+        ],
+        "morning": null
+      },
+      "style": "fisheye filmer"
+    },
+    {
+      "empathy": 0.6,
+      "favorite_spot": "boombox_curb",
+      "filmer": 0.1,
+      "hype": 0.8,
+      "name": "Gus Okafor",
+      "npc_id": "gus",
+      "role": "boombox DJ",
+      "schedule": {
+        "dusk": [
+          "boombox_curb",
+          "resting_boombox"
+        ],
+        "golden_hour": [
+          "boombox_curb",
+          "resting_boombox"
+        ],
+        "midday": [
+          "boombox_curb",
+          "resting_boombox"
+        ],
+        "morning": [
+          "boombox_curb",
+          "resting_boombox"
+        ]
+      },
+      "style": "old-school cruiser"
+    },
+    {
+      "empathy": 0.75,
+      "favorite_spot": "ramp_deck",
+      "filmer": 0.3,
+      "hype": 0.95,
+      "name": "June Park",
+      "npc_id": "june",
+      "role": "hype friend",
+      "schedule": {
+        "dusk": [
+          "boombox_curb",
+          "chatting"
+        ],
+        "golden_hour": [
+          "ramp_deck",
+          "skating"
+        ],
+        "midday": [
+          "ramp_deck",
+          "skating"
+        ],
+        "morning": null
+      },
+      "style": "ramp airs"
+    },
+    {
+      "empathy": 0.95,
+      "favorite_spot": "snack_shade",
+      "filmer": 0.1,
+      "hype": 0.5,
+      "name": "Dev Osei",
+      "npc_id": "dev",
+      "role": "older mentor",
+      "schedule": {
+        "dusk": null,
+        "golden_hour": [
+          "rail_bench_overlook",
+          "watching_bowl"
+        ],
+        "midday": [
+          "snack_shade",
+          "snacking"
+        ],
+        "morning": [
+          "snack_shade",
+          "snacking"
+        ]
+      },
+      "style": "mellow coach"
+    },
+    {
+      "empathy": 0.7,
+      "favorite_spot": "flatground_warmup",
+      "filmer": 0.2,
+      "hype": 0.6,
+      "name": "Lena Fischer",
+      "npc_id": "lena",
+      "role": "beginner regular",
+      "schedule": {
+        "dusk": null,
+        "golden_hour": null,
+        "midday": [
+          "flatground_warmup",
+          "skating"
+        ],
+        "morning": [
+          "flatground_warmup",
+          "warming_up"
+        ]
+      },
+      "style": "learning ollies"
+    },
+    {
+      "empathy": 0.6,
+      "favorite_spot": "ramp_deck",
+      "filmer": 0.4,
+      "hype": 0.75,
+      "name": "Nico Alvarez",
+      "npc_id": "nico",
+      "role": "ramp local",
+      "schedule": {
+        "dusk": [
+          "rail_bench_overlook",
+          "sitting_ledge"
+        ],
+        "golden_hour": [
+          "bowl_lip",
+          "watching_bowl"
+        ],
+        "midday": [
+          "ramp_deck",
+          "watching_bowl"
+        ],
+        "morning": null
+      },
+      "style": "transition skater"
+    }
+  ],
+  "clips": {
+    "board_tap": "UAL1_PickUp_Table",
+    "carry_board": "UAL2_Walk_Carry_Loop",
+    "check_in": "18_08",
+    "clap": "UAL1_Interact",
+    "encourage": "141_16",
+    "film": "UAL2_Idle_TalkingPhone_Loop",
+    "head_turn": "UAL1_Idle_Loop",
+    "hype_big": "UAL2_Yes",
+    "hype_call": "UAL2_Idle_Rail_Call",
+    "hype_dance": "UAL1_Dance_Loop",
+    "idle_chatting": "UAL1_Sitting_Talking_Loop",
+    "idle_filming": "UAL2_Idle_TalkingPhone_Loop",
+    "idle_resting_boombox": "82_05",
+    "idle_sitting_ledge": "UAL2_Idle_Rail_Loop",
+    "idle_skating": "134_06",
+    "idle_snacking": "UAL2_Consume",
+    "idle_stand": "UAL1_Idle_Loop",
+    "idle_warming_up": "111_32",
+    "idle_watching_bowl": "UAL2_Idle_FoldArms_Loop",
+    "impressed": "UAL2_Idle_FoldArms_Loop",
+    "jog": "UAL1_Jog_Fwd_Loop",
+    "kneel_check": "UAL1_Fixing_Kneeling",
+    "nod": "UAL2_Yes",
+    "retrieve_board": "02_06",
+    "sidestep": "127_13",
+    "walk": "UAL1_Walk_Loop",
+    "wince_hard": "UAL2_Hit_Knockback",
+    "wince_minor": "UAL1_Hit_Chest"
+  },
+  "event_types": [
+    "trick_landed",
+    "trick_combo_milestone",
+    "bail",
+    "carve_line",
+    "near_miss"
+  ],
+  "payload_keys": [
+    "npc_id",
+    "target_zone",
+    "facing_target",
+    "reaction_type",
+    "intensity",
+    "bark_text",
+    "animation_clip_id",
+    "emotion_tag",
+    "duration_s",
+    "audio_cue"
+  ],
+  "phase_info": {
+    "dusk": {
+      "base_energy": 0.45,
+      "clock": "20:00",
+      "crowd_density": 0.75,
+      "label": "Dusk",
+      "note": "Wind-down: crew drifts to the boombox curb and benches, a last bowl lap or two."
+    },
+    "golden_hour": {
+      "base_energy": 0.85,
+      "clock": "17:30",
+      "crowd_density": 0.875,
+      "label": "Golden hour",
+      "note": "Peak energy and best light; filmers chase the bowl, crowd gathers at the lip."
+    },
+    "midday": {
+      "base_energy": 0.65,
+      "clock": "13:00",
+      "crowd_density": 1.0,
+      "label": "Midday",
+      "note": "Full crew: bowl session, rail line, filmer out, boombox on."
+    },
+    "morning": {
+      "base_energy": 0.35,
+      "clock": "08:30",
+      "crowd_density": 0.5,
+      "label": "Morning",
+      "note": "Quiet warm-ups on the flat; a couple of regulars stretch and sip coffee."
+    }
+  },
+  "phases": [
+    "morning",
+    "midday",
+    "golden_hour",
+    "dusk"
+  ],
+  "schema_version": "skatepark_npcs/1.0",
+  "tuning": {
+    "bail_return_cooldown_s": {
+      "hard": 8.0,
+      "minor": 4.0
+    },
+    "big_air_m": 1.2,
+    "big_clip_air_m": 1.0,
+    "combo_window_s": 4.0,
+    "cooldown_s": {
+      "bail": 3.0,
+      "milestone": 4.0,
+      "pass": 1.0,
+      "trick": 1.5
+    },
+    "hype_decay_per_s": 0.03,
+    "milestone_counts": [
+      3,
+      5
+    ],
+    "near_radius_m": 6.0,
+    "sight_radius_m": 26.0
+  },
+  "zone_ids": [
+    "flatground_warmup",
+    "bowl_lip",
+    "rail_bench_overlook",
+    "boombox_curb",
+    "ramp_deck",
+    "snack_shade"
+  ],
+  "zones": {
+    "boombox_curb": {
+      "label": "Boombox curb",
+      "pos": [
+        -8.0,
+        -8.0
+      ]
+    },
+    "bowl_lip": {
+      "label": "Bowl lip",
+      "pos": [
+        12.0,
+        -4.0
+      ]
+    },
+    "flatground_warmup": {
+      "label": "Flatground warm-up pad",
+      "pos": [
+        -14.0,
+        6.0
+      ]
+    },
+    "rail_bench_overlook": {
+      "label": "Rail & bench overlook",
+      "pos": [
+        2.0,
+        -10.0
+      ]
+    },
+    "ramp_deck": {
+      "label": "Ramp deck",
+      "pos": [
+        8.0,
+        8.0
+      ]
+    },
+    "snack_shade": {
+      "label": "Snack shack shade",
+      "pos": [
+        -16.0,
+        -2.0
+      ]
+    }
+  }
+}

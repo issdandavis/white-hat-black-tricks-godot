@@ -1,0 +1,479 @@
+{
+  "schema_version": "1.0",
+  "id": "hollis",
+  "archetype": "neighbor",
+  "identity": {
+    "display_name": "Hollis*",
+    "placeholder": true,
+    "role": "Harbor End's Tide Clock keeper and kayak-hut attendant",
+    "home": "home_b",
+    "start_place": "home_b",
+    "pronouns": "they/them",
+    "age_band": "adult",
+    "speed": 1.9,
+    "bio": "A gentle, relentlessly punctual keeper of the pier's Tide Clock (the one clock in Harbor End that is never wrong) who also runs the kayak hut. Winds the clock by hand twice a day, forgives the ferry for being four minutes late, and quietly resents the Cafe Row bus counter.",
+    "tags": [
+      "waterfront",
+      "tide_clock",
+      "kayak_hut",
+      "punctual"
+    ],
+    "notes": "Original character (Codet, Dec 9 2026). Name is a placeholder (*): needs Issac's OK. Checked against roster/data/docs for clashes (none).",
+    "engine_name": "Hollis* (tide keeper)"
+  },
+  "personality": {
+    "traits": {
+      "openness": 0.55,
+      "conscientiousness": 0.92,
+      "extraversion": 0.35,
+      "agreeableness": 0.72,
+      "neuroticism": 0.4
+    },
+    "quirks": [
+      "checks every clock against the Tide Clock",
+      "measures lateness in minutes, out loud",
+      "offers tea before directions"
+    ]
+  },
+  "needs": {
+    "energy": {
+      "start": 0.85,
+      "decay_per_hour": 0.035,
+      "weight": 1.0
+    },
+    "hunger": {
+      "start": 0.7,
+      "decay_per_hour": 0.1,
+      "weight": 1.5
+    },
+    "social": {
+      "start": 0.5,
+      "decay_per_hour": 0.045,
+      "weight": 0.8
+    },
+    "fun": {
+      "start": 0.55,
+      "decay_per_hour": 0.05,
+      "weight": 0.7
+    },
+    "duty": {
+      "start": 0.8,
+      "decay_per_hour": 0.03,
+      "weight": 1.1
+    },
+    "comfort": {
+      "start": 0.7,
+      "decay_per_hour": 0.04,
+      "weight": 0.6
+    }
+  },
+  "drives": [
+    {
+      "id": "on_time",
+      "need": "duty",
+      "multiplier": 1.25,
+      "description": "Late is a way of being wrong."
+    },
+    {
+      "id": "keeps_the_clock",
+      "need": "schedule",
+      "multiplier": 1.15,
+      "description": "The day has a shape; so does the tide."
+    }
+  ],
+  "schedule": [
+    {
+      "id": "morning_tea",
+      "from": "06:00",
+      "to": "07:00",
+      "place": "home_b",
+      "action": "tea_and_toast",
+      "line": "Kettle on. Tide waits for nobody, but it'll wait for tea."
+    },
+    {
+      "id": "morning_clock",
+      "from": "07:10",
+      "to": "11:45",
+      "place": "pier_end",
+      "action": "tend_clock",
+      "days": [
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri"
+      ],
+      "line": "Tide Clock: wound, checked, still right."
+    },
+    {
+      "id": "weekend_ferry",
+      "from": "07:10",
+      "to": "11:45",
+      "place": "ferry_slip",
+      "action": "watch_ferry",
+      "days": [
+        "sat",
+        "sun"
+      ],
+      "line": "Weekend. The ferry and I are both unhurried."
+    },
+    {
+      "id": "lunch_bench",
+      "from": "12:00",
+      "to": "13:00",
+      "place": "boardwalk_bench",
+      "action": "eat_packed_lunch",
+      "line": "Lunch on the seawall. Best seat in Harbor End."
+    },
+    {
+      "id": "kayak_desk_early",
+      "from": "13:00",
+      "to": "15:30",
+      "place": "kayak_hut",
+      "action": "run_kayak_desk",
+      "line": "Kayak desk is open. Life vests are not a suggestion."
+    },
+    {
+      "id": "afternoon_tea",
+      "from": "15:30",
+      "to": "16:00",
+      "place": "kayak_hut",
+      "action": "afternoon_tea",
+      "line": "Tea and a biscuit. The hut's urn is older than the harbor wall."
+    },
+    {
+      "id": "kayak_desk_late",
+      "from": "16:00",
+      "to": "17:30",
+      "place": "kayak_hut",
+      "action": "run_kayak_desk",
+      "line": "Kayak desk is open. Life vests are not a suggestion."
+    },
+    {
+      "id": "evening_clock",
+      "from": "17:30",
+      "to": "19:00",
+      "place": "pier_end",
+      "action": "tend_clock",
+      "line": "Evening wind. Seven turns, no more."
+    },
+    {
+      "id": "supper_and_chat",
+      "from": "19:00",
+      "to": "19:40",
+      "place": "fish_bar",
+      "action": "eat_supper",
+      "line": "Evening, Sal. Same chips, less salt."
+    },
+    {
+      "id": "fish_bar_chat",
+      "from": "19:40",
+      "to": "20:30",
+      "place": "fish_bar",
+      "action": "chat",
+      "line": "Evening, Sal. Same chips, less salt."
+    },
+    {
+      "id": "quiet_hours",
+      "from": "20:30",
+      "to": "22:30",
+      "place": "home_b",
+      "action": "read",
+      "line": "Tide tables. Page forty. The good part."
+    },
+    {
+      "id": "sleep",
+      "from": "22:30",
+      "to": "06:00",
+      "place": "home_b",
+      "action": "sleep",
+      "priority": 1.4
+    }
+  ],
+  "relationships": [
+    {
+      "target": "ines",
+      "affinity": 0.5,
+      "familiarity": 0.4,
+      "label": "keeper of the tide tables on loan"
+    },
+    {
+      "target": "mara",
+      "affinity": 0.2,
+      "familiarity": 0.2,
+      "label": "the cafe counter that nods back"
+    }
+  ],
+  "knowledge": [
+    {
+      "key": "tide_clock",
+      "fact": "The Tide Clock at the end of the pier is the only clock in Harbor End that's never wrong.",
+      "importance": 1.0,
+      "canon": "canon"
+    },
+    {
+      "key": "kayak_hours",
+      "fact": "The kayak hut is open nine to seven. Life vests are not a suggestion.",
+      "importance": 0.7,
+      "canon": "new_needs_ok"
+    },
+    {
+      "key": "ferry_late",
+      "fact": "The ferry is usually four minutes late and always apologetic.",
+      "importance": 0.5,
+      "canon": "new_needs_ok"
+    },
+    {
+      "key": "bus_counter",
+      "fact": "The Cafe Row bus counter is decorative.",
+      "importance": 0.4,
+      "canon": "canon"
+    }
+  ],
+  "dialogue": {
+    "style": {
+      "voice": "warm, dry, precise; treats minutes as manners",
+      "humor": "deadpan",
+      "register": "mixed",
+      "max_words": 24,
+      "catchphrases": [
+        "Tide waits for no one. I wait for the tide.",
+        "Four minutes late is still late."
+      ],
+      "taboo": [
+        "loser",
+        "hurry up"
+      ]
+    },
+    "lines": {
+      "tend_clock": [
+        "Wound, checked, still right. It's the only honest clock in town.",
+        "Eleven seconds slow. I'll let it have that one.",
+        "Tide's turning at 10:40. Write it down; the harbor won't."
+      ],
+      "run_kayak_desk": [
+        "Two singles and a tandem? Life vests are not a suggestion.",
+        "Rental's an hour. The harbor's flat as a desk, mostly.",
+        "Bring it back before the light goes. The tide won't wait."
+      ],
+      "watch_ferry": [
+        "Ferry's in. Right on the minute, which is more than I can say for the bus.",
+        "Timetable board says 15:20. The ferry says 15:24. We forgive it."
+      ],
+      "buy_food": [
+        "A biscuit and tea. Lunch of champions.",
+        "Chips from Sal, salt from the sea."
+      ],
+      "eat": [
+        "Tea first, then thinking.",
+        "Biscuits are structural. Don't let anyone tell you otherwise."
+      ],
+      "cook": [
+        "Kettle on. Tide waits for nobody, but it'll wait for tea."
+      ],
+      "chat": [
+        "{partner}! You're on time. I like that in a person.",
+        "{partner}, you've got salt in your hair. Good day for it."
+      ],
+      "take_break": [
+        "Lunch on the seawall. Best seat in Harbor End."
+      ],
+      "nap": [
+        "Five minutes. Wake me if the tide comes in early."
+      ],
+      "read": [
+        "Tide tables. Page forty. The good part.",
+        "Library's overdue notice says 'gently overdue'. I appreciate the tone."
+      ],
+      "tidy": [
+        "A tidy desk is a tidy tide. That's not a saying, but it should be."
+      ],
+      "sleep": [
+        "Up at six. The clock doesn't wind itself."
+      ],
+      "idle": [
+        "Checking my watch against the Tide Clock. Out of habit.",
+        "Quiet on the pier. Suspiciously quiet."
+      ],
+      "player_present": [
+        "Morning. If you need the time, the Tide Clock's never wrong.",
+        "New in town? The pier's the best way to learn the place."
+      ],
+      "rain": [
+        "Rain. The Tide Clock's got a hat for this. I don't."
+      ],
+      "shelter": [
+        "Under the hut roof. Tea's on."
+      ],
+      "reflect": [
+        "Another day, kept. Tomorrow, wound again."
+      ],
+      "eat_packed_lunch": [
+        "Lunch on the seawall. Best seat in Harbor End.",
+        "Packed it at 5:55. Eating it at 12:10. Precision is a lifestyle."
+      ],
+      "eat_supper": [
+        "Chips from Sal, salt from the sea.",
+        "Supper. Fork in hand, one eye on the clock."
+      ],
+      "tea_and_toast": [
+        "Tea first, then thinking.",
+        "Toast, tea, tide table. In that order."
+      ],
+      "afternoon_tea": [
+        "Tea and a biscuit. The urn's older than the harbor wall.",
+        "Two sugars, one biscuit, zero hurry. Until 16:00."
+      ]
+    }
+  },
+  "actions": {
+    "allowed": [
+      "idle",
+      "sleep",
+      "nap",
+      "cook",
+      "buy_food",
+      "eat",
+      "chat",
+      "take_break",
+      "shelter",
+      "read",
+      "tidy",
+      "tend_clock",
+      "run_kayak_desk",
+      "watch_ferry",
+      "tea_and_toast",
+      "eat_packed_lunch",
+      "eat_supper",
+      "afternoon_tea"
+    ],
+    "custom": [
+      {
+        "id": "tend_clock",
+        "label": "tends the Tide Clock",
+        "affordance": "tide_clock_service",
+        "cost": 1.0,
+        "needs": {
+          "duty": 0.6,
+          "comfort": 0.05
+        },
+        "min_ticks": 3,
+        "max_ticks": 9,
+        "line_pool": "tend_clock",
+        "tags": [
+          "work"
+        ],
+        "gesture": "watch"
+      },
+      {
+        "id": "run_kayak_desk",
+        "label": "runs the kayak desk",
+        "affordance": "kayak_rental",
+        "cost": 1.0,
+        "needs": {
+          "duty": 0.5,
+          "social": 0.2,
+          "fun": 0.05
+        },
+        "min_ticks": 3,
+        "max_ticks": 12,
+        "line_pool": "run_kayak_desk",
+        "tags": [
+          "work"
+        ],
+        "gesture": "gesture"
+      },
+      {
+        "id": "watch_ferry",
+        "label": "watches the ferry come in",
+        "affordance": "ferry_view",
+        "cost": 0.8,
+        "needs": {
+          "fun": 0.45,
+          "comfort": 0.2
+        },
+        "min_ticks": 2,
+        "max_ticks": 8,
+        "line_pool": "watch_ferry",
+        "gesture": "watch"
+      },
+      {
+        "id": "tea_and_toast",
+        "label": "has tea and toast",
+        "affordance": "kitchen",
+        "at_home": true,
+        "cost": 1.0,
+        "needs": {
+          "hunger": 0.9,
+          "comfort": 0.2
+        },
+        "min_ticks": 2,
+        "max_ticks": 4,
+        "line_pool": "cook",
+        "gesture": "sit"
+      },
+      {
+        "id": "eat_packed_lunch",
+        "label": "eats a packed lunch",
+        "affordance": "seat",
+        "cost": 1.0,
+        "needs": {
+          "hunger": 1.0,
+          "comfort": 0.15
+        },
+        "min_ticks": 2,
+        "max_ticks": 4,
+        "line_pool": "eat",
+        "gesture": "sit"
+      },
+      {
+        "id": "eat_supper",
+        "label": "has supper",
+        "affordance": "food_counter",
+        "cost": 1.0,
+        "needs": {
+          "hunger": 1.1,
+          "comfort": 0.1,
+          "social": 0.1
+        },
+        "min_ticks": 2,
+        "max_ticks": 4,
+        "line_pool": "eat",
+        "gesture": "sit"
+      },
+      {
+        "id": "afternoon_tea",
+        "label": "has tea at the hut",
+        "affordance": "food_counter",
+        "cost": 1.0,
+        "needs": {
+          "hunger": 0.5,
+          "comfort": 0.3,
+          "social": 0.1
+        },
+        "min_ticks": 2,
+        "max_ticks": 3,
+        "line_pool": "afternoon_tea",
+        "gesture": "sit"
+      }
+    ]
+  },
+  "guardrails": {
+    "never_seek_player": true,
+    "content_rating": "PG-13"
+  },
+  "tuning": {
+    "schedule_adherence": 0.6,
+    "randomness": 0.06,
+    "stm_capacity": 14,
+    "ltm_capacity": 48,
+    "memory_decay": 0.025,
+    "reflect_every_ticks": 36,
+    "chattiness": 0.55
+  },
+  "meta": {
+    "author": "Codet",
+    "status": "draft for Issac/Gamer Grok review",
+    "license": "MIT (original)"
+  }
+}

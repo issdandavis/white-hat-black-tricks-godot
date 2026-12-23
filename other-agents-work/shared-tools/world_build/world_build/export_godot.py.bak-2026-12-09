@@ -1,0 +1,739 @@
+"""Export a snapshot for Godot 4, staged as a self-contained world_build/ folder.
+
+Default layout (Gamer Grok's spec) under <out_dir>/world_build/:
+  chunks/<region>.tscn             one scene per region (glbs instanced by path; repeated
+                                   foliage/props as MultiMeshInstance3D; visibility_range set)
+  chunks/<region>.manifest.json    sidecar: region id, bounds, ops hash (log head), assets + licenses
+  assets/...                       copies of every referenced non-builtin asset
+  world_build_chunk.gd             applies visibility_range to instanced glb descendants
+  world_build_multimesh.gd         fills MultiMesh.mesh from a glb and applies instance transforms
+  EXPORT_MANIFEST.json             world-level index of chunks, hashes, licenses
+
+Optional (--with-loader / --format loader|all):
+  <name>.world.json + world_build_loader.gd
+
+Optional (--format combined|all): a single <name>.tscn of the whole world (legacy).
+
+Copy the world_build/ folder into a Godot project root; paths resolve under res://world_build/.
+Only original or CC0 assets are exported (builtins are allowed as placeholders).
+"""
+
+import json
+import math
+import os
+import re
+import shutil
+
+from . import checks as C
+from . import licenses as Lic
+from .errors import BadInput, OpRejected
+from .model import BUILTIN_ASSETS
+
+RES_ROOT = "res://world_build/"
+NODE_BAD = re.compile(r"[.:@/\"%]")
+
+
+def node_name(s):
+    return NODE_BAD.sub("_", s)
+
+
+def _f(v):
+    s = f"{v:.6f}".rstrip("0").rstrip(".")
+    return "0" if s in ("-0", "") else s
+
+
+def _color(h, a=1.0):
+    r, g, b = (int(h[i:i + 2], 16) / 255 for i in (1, 3, 5))
+    return f"Color({_f(r)}, {_f(g)}, {_f(b)}, {_f(a)})"
+
+
+def _xform(rot_y_deg, scale, x, y, z):
+    a = math.radians(rot_y_deg)
+    c, s = math.cos(a) * scale, math.sin(a) * scale
+    # Godot text format lists basis rows: [c 0 s / 0 1 0 / -s 0 c] for rotation about +Y
+    vals = [c, 0, s, 0, scale, 0, -s, 0, c, x, y, z]
+    return "Transform3D(" + ", ".join(_f(v) for v in vals) + ")"
+
+
+def _gd_str(s):
+    return json.dumps(s)
+
+
+def world_data(snap, cfg, res_prefix):
+    """Flatten a snapshot into export data (world coords, metres, +x east, +z south, y up)."""
+    ents, zones, paths, npcs = [], [], [], []
+    for rid in sorted(snap["regions"]):
+        st = snap["regions"][rid]["state"]
+        for e in sorted(st["entities"].values(), key=lambda e: e["seq"]):
+            b = BUILTIN_ASSETS.get(e["asset"])
+            ents.append({"id": e["id"], "node_name": node_name(e["id"]), "region": rid, "asset": e["asset"],
+                         "res_path": "" if b else res_prefix + e["asset"], "builtin": e["asset"] if b else "",
+                         "shape": b["shape"] if b else "box", "color": b["color"] if b else "#b07d48",
+                         "pos": e["pos"], "rot_y": e["rot_y"], "scale": e["scale"], "footprint": e["footprint"],
+                         "height": e["height"], "tags": e["tags"], "solid": e["solid"]})
+        for i, z in enumerate(st["zones"]):
+            zones.append({"id": z["id"], "node_name": node_name(z["id"]), "region": rid, "zone": z["zone"],
+                          "rect": z["rect"], "order": i, "color": cfg.zone_types.get(z["zone"], "#888888")})
+        for p in sorted(st["paths"].values(), key=lambda p: p["seq"]):
+            paths.append({"id": p["id"], "node_name": node_name(p["id"]), "region": rid, "kind": p["kind"],
+                          "width": p["width"], "points": p["points"], "tags": p["tags"]})
+        for n in sorted(st["npcs"].values(), key=lambda n: n["seq"]):
+            npcs.append({"id": n["id"], "node_name": node_name(n["id"]), "region": rid, "archetype": n["archetype"],
+                         "pos": n["pos"], "rot_y": n["rot_y"], "count": n["count"], "tags": n["tags"]})
+    return {"schema": "world_build/godot/1", "world": cfg.name, "region_size": cfg.region_size,
+            "grid": [cfg.cols, cfg.rows], "origin": cfg.origin, "snapshot": snap.get("name"),
+            "heads": {rid: r["head_seq"] for rid, r in snap["regions"].items()},
+            "entities": ents, "zones": zones, "paths": paths, "npcs": npcs}
+
+
+def write_tscn(data, path):
+    ext, subs, nodes = [], [], []
+    ext_ids, sub_ids = {}, {}
+
+    def ext_res(res_path):
+        if res_path not in ext_ids:
+            ext_ids[res_path] = f"{len(ext_ids) + 1}_wb"
+            ext.append(f'[ext_resource type="PackedScene" path="{res_path}" id="{ext_ids[res_path]}"]')
+        return ext_ids[res_path]
+
+    def sub_res(key, block):
+        if key not in sub_ids:
+            sub_ids[key] = f"wb_{len(sub_ids) + 1}"
+            subs.append(block.replace("@ID@", sub_ids[key]))
+        return sub_ids[key]
+
+    def mat(color):
+        return sub_res(("mat", color), f'[sub_resource type="StandardMaterial3D" id="@ID@"]\nalbedo_color = {_color(color)}')
+
+    root = node_name(f"WorldBuild_{data['world']}")
+    nodes.append(f'[node name="{root}" type="Node3D"]\nmetadata/wb_world = {_gd_str(data["world"])}\n'
+                 f'metadata/wb_snapshot = {_gd_str(data["snapshot"] or "")}')
+    regions = sorted({x["region"] for k in ("entities", "zones", "paths", "npcs") for x in data[k]})
+    for rid in regions:
+        nodes.append(f'[node name="{rid}" type="Node3D" parent="."]')
+        for g in ("Zones", "Paths", "Entities", "NPCSpawns"):
+            nodes.append(f'[node name="{g}" type="Node3D" parent="{rid}"]')
+    for z in data["zones"]:
+        x0, z0, x1, z1 = z["rect"]
+        mesh = sub_res(("plane", round(x1 - x0, 4), round(z1 - z0, 4)),
+                       f'[sub_resource type="PlaneMesh" id="@ID@"]\nsize = Vector2({_f(x1 - x0)}, {_f(z1 - z0)})')
+        nodes.append(f'[node name="{z["node_name"]}" type="MeshInstance3D" parent="{z["region"]}/Zones"]\n'
+                     f'transform = {_xform(0, 1, (x0 + x1) / 2, 0.01 + 0.002 * z["order"], (z0 + z1) / 2)}\n'
+                     f'mesh = SubResource("{mesh}")\nmaterial_override = SubResource("{mat(z["color"])}")\n'
+                     f'metadata/wb_zone = {_gd_str(z["zone"])}')
+    for p in data["paths"]:
+        pts = ", ".join(f"0, 0, 0, 0, 0, 0, {_f(q[0])}, 0.05, {_f(q[1])}" for q in p["points"])
+        tilts = ", ".join("0" for _ in p["points"])
+        curve = sub_res(("curve", p["id"]), f'[sub_resource type="Curve3D" id="@ID@"]\n_data = {{\n'
+                        f'"points": PackedVector3Array({pts}),\n"tilts": PackedFloat32Array({tilts})\n}}\n'
+                        f'point_count = {len(p["points"])}')
+        par = f'{p["region"]}/Paths'
+        nodes.append(f'[node name="{p["node_name"]}" type="Path3D" parent="{par}"]\ncurve = SubResource("{curve}")\n'
+                     f'metadata/wb_kind = {_gd_str(p["kind"])}\nmetadata/wb_width = {_f(p["width"])}')
+        col = {"road": "#46464f", "street": "#55555f", "footpath": "#e1cda0", "bus": "#ffcc40"}.get(p["kind"], "#ff3d6b")
+        for i in range(len(p["points"]) - 1):
+            (ax, az), (bx, bz) = p["points"][i], p["points"][i + 1]
+            ln = math.hypot(bx - ax, bz - az)
+            mesh = sub_res(("seg", round(ln, 4), p["width"]), f'[sub_resource type="BoxMesh" id="@ID@"]\n'
+                           f'size = Vector3({_f(ln)}, 0.04, {_f(p["width"])})')
+            nodes.append(f'[node name="seg{i}" type="MeshInstance3D" parent="{par}/{p["node_name"]}"]\n'
+                         f'transform = {_xform(math.degrees(math.atan2(-(bz - az), bx - ax)), 1, (ax + bx) / 2, 0.03, (az + bz) / 2)}\n'
+                         f'mesh = SubResource("{mesh}")\nmaterial_override = SubResource("{mat(col)}")')
+    for e in data["entities"]:
+        par = f'{e["region"]}/Entities'
+        meta = (f'metadata/wb_id = {_gd_str(e["id"])}\nmetadata/wb_asset = {_gd_str(e["asset"])}\n'
+                f'metadata/wb_tags = {_gd_str(",".join(e["tags"]))}')
+        xf = _xform(e["rot_y"], e["scale"], e["pos"][0], e["pos"][1], e["pos"][2])
+        if e["res_path"]:
+            nodes.append(f'[node name="{e["node_name"]}" parent="{par}" instance=ExtResource("{ext_res(e["res_path"])}")]\n'
+                         f'transform = {xf}\n{meta}')
+        else:
+            w, d = e["footprint"]
+            h = e["height"]
+            if e["shape"] == "cylinder":
+                mesh = sub_res(("cyl", w, h), f'[sub_resource type="CylinderMesh" id="@ID@"]\n'
+                               f'top_radius = {_f(w / 2)}\nbottom_radius = {_f(w / 2)}\nheight = {_f(h)}')
+            else:
+                mesh = sub_res(("box", w, d, h), f'[sub_resource type="BoxMesh" id="@ID@"]\nsize = Vector3({_f(w)}, {_f(h)}, {_f(d)})')
+            nodes.append(f'[node name="{e["node_name"]}" type="Node3D" parent="{par}"]\ntransform = {xf}\n{meta}')
+            nodes.append(f'[node name="Mesh" type="MeshInstance3D" parent="{par}/{e["node_name"]}"]\n'
+                         f'transform = {_xform(0, 1, 0, h / 2, 0)}\nmesh = SubResource("{mesh}")\n'
+                         f'material_override = SubResource("{mat(e["color"])}")')
+    for n in data["npcs"]:
+        nodes.append(f'[node name="{n["node_name"]}" type="Marker3D" parent="{n["region"]}/NPCSpawns" groups=["wb_npc_spawn"]]\n'
+                     f'transform = {_xform(n["rot_y"], 1, n["pos"][0], n["pos"][1], n["pos"][2])}\n'
+                     f'metadata/wb_archetype = {_gd_str(n["archetype"])}\nmetadata/wb_count = {n["count"]}\n'
+                     f'metadata/wb_tags = {_gd_str(",".join(n["tags"]))}')
+    head = f"[gd_scene load_steps={len(ext) + len(subs) + 1} format=3]"
+    text = "\n\n".join([head] + ext + subs + nodes) + "\n"
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(text)
+    return {"ext_resources": len(ext), "sub_resources": len(subs), "nodes": len(nodes)}
+
+
+LOADER_GD = r'''class_name WorldBuildLoader
+extends Node3D
+## Builds a world_build export (shared-tools/world_build) at runtime from its .world.json.
+## Generated file: re-export with `wb export` instead of editing by hand.
+## Coordinates: metres, +x east, +z south, y up (same as godot_slice/scripts/town_data.gd).
+
+@export_file("*.json") var data_path: String = "res://world_build/__NAME__.world.json"
+@export var build_on_ready: bool = true
+@export var draw_zones: bool = true
+@export var draw_paths: bool = true
+
+var npc_spawns: Array[Marker3D] = []
+
+func _ready() -> void:
+	if build_on_ready:
+		build()
+
+## Builds everything; returns the number of nodes created (0 on error).
+func build() -> int:
+	var f := FileAccess.open(data_path, FileAccess.READ)
+	if f == null:
+		push_error("WorldBuildLoader: cannot open %s" % data_path)
+		return 0
+	var data: Variant = JSON.parse_string(f.get_as_text())
+	if typeof(data) != TYPE_DICTIONARY or data.get("schema", "") != "world_build/godot/1":
+		push_error("WorldBuildLoader: %s is not a world_build export" % data_path)
+		return 0
+	var made := 0
+	if draw_zones:
+		for z in data["zones"]:
+			add_child(_make_zone(z))
+			made += 1
+	if draw_paths:
+		for p in data["paths"]:
+			add_child(_make_path(p))
+			made += 1
+	for e in data["entities"]:
+		add_child(_make_entity(e))
+		made += 1
+	for n in data["npcs"]:
+		var m := Marker3D.new()
+		m.name = String(n["node_name"])
+		m.position = _v3(n["pos"])
+		m.rotation.y = deg_to_rad(float(n["rot_y"]))
+		m.set_meta("wb_archetype", n["archetype"])
+		m.set_meta("wb_count", int(n["count"]))
+		m.add_to_group("wb_npc_spawn")
+		add_child(m)
+		npc_spawns.append(m)
+		made += 1
+	return made
+
+func _v3(a: Array) -> Vector3:
+	return Vector3(float(a[0]), float(a[1]), float(a[2]))
+
+func _mat(hex: String) -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.albedo_color = Color(hex)
+	return m
+
+func _make_entity(e: Dictionary) -> Node3D:
+	var node: Node3D = null
+	var res_path: String = e.get("res_path", "")
+	if res_path != "" and ResourceLoader.exists(res_path):
+		var ps: Resource = load(res_path)
+		if ps is PackedScene:
+			node = (ps as PackedScene).instantiate() as Node3D
+	if node == null:
+		node = _placeholder(e)
+		if res_path != "":
+			push_warning("WorldBuildLoader: missing %s, using a placeholder box" % res_path)
+	node.name = String(e["node_name"])
+	node.position = _v3(e["pos"])
+	node.rotation.y = deg_to_rad(float(e["rot_y"]))
+	node.scale = Vector3.ONE * float(e["scale"])
+	node.set_meta("wb_id", e["id"])
+	node.set_meta("wb_tags", e["tags"])
+	return node
+
+func _placeholder(e: Dictionary) -> Node3D:
+	var root := Node3D.new()
+	var mi := MeshInstance3D.new()
+	var fp: Array = e["footprint"]
+	var h := float(e["height"])
+	if e.get("shape", "box") == "cylinder":
+		var c := CylinderMesh.new()
+		c.top_radius = float(fp[0]) / 2.0
+		c.bottom_radius = float(fp[0]) / 2.0
+		c.height = h
+		mi.mesh = c
+	else:
+		var b := BoxMesh.new()
+		b.size = Vector3(float(fp[0]), h, float(fp[1]))
+		mi.mesh = b
+	mi.position.y = h / 2.0
+	mi.material_override = _mat(String(e.get("color", "#b07d48")))
+	root.add_child(mi)
+	return root
+
+func _make_zone(z: Dictionary) -> Node3D:
+	var r: Array = z["rect"]
+	var mi := MeshInstance3D.new()
+	mi.name = String(z["node_name"])
+	var pm := PlaneMesh.new()
+	pm.size = Vector2(float(r[2]) - float(r[0]), float(r[3]) - float(r[1]))
+	mi.mesh = pm
+	mi.position = Vector3((float(r[0]) + float(r[2])) / 2.0, 0.01 + 0.002 * float(z["order"]), (float(r[1]) + float(r[3])) / 2.0)
+	mi.material_override = _mat(String(z["color"]))
+	mi.set_meta("wb_zone", z["zone"])
+	return mi
+
+func _make_path(p: Dictionary) -> Node3D:
+	var path := Path3D.new()
+	path.name = String(p["node_name"])
+	path.curve = Curve3D.new()
+	var pts: Array = p["points"]
+	for q in pts:
+		path.curve.add_point(Vector3(float(q[0]), 0.05, float(q[1])))
+	var w := float(p["width"])
+	var col := "#ff3d6b"
+	match String(p["kind"]):
+		"road": col = "#46464f"
+		"street": col = "#55555f"
+		"footpath": col = "#e1cda0"
+		"bus": col = "#ffcc40"
+	for i in range(pts.size() - 1):
+		var a := Vector2(float(pts[i][0]), float(pts[i][1]))
+		var b := Vector2(float(pts[i + 1][0]), float(pts[i + 1][1]))
+		var seg := MeshInstance3D.new()
+		var bm := BoxMesh.new()
+		bm.size = Vector3(a.distance_to(b), 0.04, w)
+		seg.mesh = bm
+		seg.position = Vector3((a.x + b.x) / 2.0, 0.03, (a.y + b.y) / 2.0)
+		seg.rotation.y = atan2(-(b.y - a.y), b.x - a.x)
+		seg.material_override = _mat(col)
+		path.add_child(seg)
+	path.set_meta("wb_kind", p["kind"])
+	path.set_meta("wb_width", w)
+	return path
+'''
+
+
+
+CHUNK_GD = 'extends Node3D\n## Applies visibility_range to VisualInstance3D descendants of instanced glbs.\n## Generated by shared-tools/world_build; re-export rather than edit.\n\nfunc _ready() -> void:\n\t_walk(self, _vis_of(self))\n\nfunc _vis_of(n: Node) -> Dictionary:\n\tvar d := {"begin": 0.0, "end": -1.0, "end_margin": 0.0, "fade_mode": 0}\n\tif n.has_meta("wb_vis_begin"):\n\t\td["begin"] = float(n.get_meta("wb_vis_begin"))\n\tif n.has_meta("wb_vis_end"):\n\t\td["end"] = float(n.get_meta("wb_vis_end"))\n\tif n.has_meta("wb_vis_end_margin"):\n\t\td["end_margin"] = float(n.get_meta("wb_vis_end_margin"))\n\tif n.has_meta("wb_vis_fade_mode"):\n\t\td["fade_mode"] = int(n.get_meta("wb_vis_fade_mode"))\n\treturn d\n\nfunc _apply(vi: VisualInstance3D, vis: Dictionary) -> void:\n\tif float(vis.get("end", -1.0)) <= 0.0:\n\t\treturn\n\tvi.visibility_range_begin = float(vis["begin"])\n\tvi.visibility_range_end = float(vis["end"])\n\tvi.visibility_range_end_margin = float(vis["end_margin"])\n\tvi.visibility_range_fade_mode = int(vis["fade_mode"])\n\nfunc _walk(n: Node, inherited: Dictionary) -> void:\n\tvar vis := inherited\n\tif n.has_meta("wb_vis_end"):\n\t\tvis = _vis_of(n)\n\tif n is VisualInstance3D:\n\t\t_apply(n as VisualInstance3D, vis)\n\tfor c in n.get_children():\n\t\t_walk(c, vis)\n'
+
+MULTIMESH_GD = "extends MultiMeshInstance3D\n## Fills MultiMesh.mesh from an instanced glb (first MeshInstance3D) and applies packed transforms.\n## Generated by shared-tools/world_build; re-export rather than edit.\n## instance_xforms: 12 floats per instance in tscn Transform3D order\n## (xx, yx, zx, xy, yy, zy, xz, yz, zz, xo, yo, zo). The MultiMesh buffer is written in\n## Godot's 3x Vector4 row layout (basis.x + origin.x, basis.y + origin.y, basis.z + origin.z).\n\n@export var source_scene: PackedScene\n@export var instance_xforms: PackedFloat32Array = PackedFloat32Array()\n\nfunc _ready() -> void:\n\tif multimesh == null:\n\t\tmultimesh = MultiMesh.new()\n\t\tmultimesh.transform_format = MultiMesh.TRANSFORM_3D\n\tif source_scene != null and multimesh.mesh == null:\n\t\tvar inst := source_scene.instantiate()\n\t\tvar mi := _find_mesh(inst)\n\t\tif mi != null:\n\t\t\tmultimesh.mesh = mi.mesh\n\t\t\tif mi.material_override != null:\n\t\t\t\tmaterial_override = mi.material_override\n\t\t\telif mi.get_active_material(0) != null:\n\t\t\t\tmaterial_override = mi.get_active_material(0)\n\t\tinst.free()\n\tvar n := int(instance_xforms.size() / 12)\n\tif n > 0:\n\t\tvar buf := PackedFloat32Array()\n\t\tbuf.resize(n * 12)\n\t\tvar i := 0\n\t\twhile i < n:\n\t\t\tvar o := i * 12\n\t\t\t# ctor order -> 3xVector4 buffer rows\n\t\t\t# xx,yx,zx, xy,yy,zy, xz,yz,zz, xo,yo,zo\n\t\t\tbuf[o] = instance_xforms[o]\n\t\t\tbuf[o + 1] = instance_xforms[o + 3]\n\t\t\tbuf[o + 2] = instance_xforms[o + 6]\n\t\t\tbuf[o + 3] = instance_xforms[o + 9]\n\t\t\tbuf[o + 4] = instance_xforms[o + 1]\n\t\t\tbuf[o + 5] = instance_xforms[o + 4]\n\t\t\tbuf[o + 6] = instance_xforms[o + 7]\n\t\t\tbuf[o + 7] = instance_xforms[o + 10]\n\t\t\tbuf[o + 8] = instance_xforms[o + 2]\n\t\t\tbuf[o + 9] = instance_xforms[o + 5]\n\t\t\tbuf[o + 10] = instance_xforms[o + 8]\n\t\t\tbuf[o + 11] = instance_xforms[o + 11]\n\t\t\ti += 1\n\t\tif multimesh.instance_count != 0:\n\t\t\tmultimesh.instance_count = 0\n\t\tmultimesh.transform_format = MultiMesh.TRANSFORM_3D\n\t\tmultimesh.instance_count = n\n\t\tmultimesh.buffer = buf\n\nfunc _find_mesh(n: Node) -> MeshInstance3D:\n\tif n is MeshInstance3D and (n as MeshInstance3D).mesh != null:\n\t\treturn n as MeshInstance3D\n\tfor c in n.get_children():\n\t\tvar f := _find_mesh(c)\n\t\tif f != null:\n\t\t\treturn f\n\treturn null\n"
+
+DEFAULT_MULTIMESH_THRESHOLD = 6
+DEFAULT_MULTIMESH_EXCLUDE_TAGS = ("unique", "hero", "animated", "building", "shop", "house")
+CLASS_PRIORITY = ("building", "shop", "house", "tree", "foliage", "nature", "skate",
+                  "lamp", "bench", "street", "prop")
+DEFAULT_VIS = {
+    "default": {"begin": 0.0, "end": 150.0, "end_margin": 20.0, "fade_mode": 0},
+    "tree": {"begin": 0.0, "end": 220.0, "end_margin": 30.0, "fade_mode": 0},
+    "foliage": {"begin": 0.0, "end": 220.0, "end_margin": 30.0, "fade_mode": 0},
+    "nature": {"begin": 0.0, "end": 220.0, "end_margin": 30.0, "fade_mode": 0},
+    "prop": {"begin": 0.0, "end": 100.0, "end_margin": 15.0, "fade_mode": 0},
+    "street": {"begin": 0.0, "end": 120.0, "end_margin": 15.0, "fade_mode": 0},
+    "lamp": {"begin": 0.0, "end": 120.0, "end_margin": 15.0, "fade_mode": 0},
+    "bench": {"begin": 0.0, "end": 100.0, "end_margin": 15.0, "fade_mode": 0},
+    "skate": {"begin": 0.0, "end": 100.0, "end_margin": 15.0, "fade_mode": 0},
+    "building": {"begin": 0.0, "end": 400.0, "end_margin": 40.0, "fade_mode": 0},
+    "shop": {"begin": 0.0, "end": 400.0, "end_margin": 40.0, "fade_mode": 0},
+    "house": {"begin": 0.0, "end": 400.0, "end_margin": 40.0, "fade_mode": 0},
+    "zone": {"begin": 0.0, "end": 500.0, "end_margin": 50.0, "fade_mode": 0},
+    "path": {"begin": 0.0, "end": 300.0, "end_margin": 30.0, "fade_mode": 0},
+}
+
+
+def godot_settings(cfg):
+    g = dict(cfg.godot or {})
+    vis = dict(DEFAULT_VIS)
+    for k, v in (g.get("visibility_range") or {}).items():
+        base = dict(vis.get(k) or vis["default"])
+        base.update({kk: float(vv) if kk != "fade_mode" else int(vv) for kk, vv in v.items()})
+        vis[k] = base
+    thr = g.get("multimesh_threshold", DEFAULT_MULTIMESH_THRESHOLD)
+    excl = tuple(g.get("multimesh_exclude_tags", DEFAULT_MULTIMESH_EXCLUDE_TAGS))
+    return {"visibility": vis, "threshold": int(thr), "exclude_tags": excl}
+
+
+def asset_class(entity):
+    tags = entity.get("tags") or []
+    for c in CLASS_PRIORITY:
+        if c in tags:
+            return c
+    a = entity.get("asset") or ""
+    if a.startswith("builtin:"):
+        name = a.split(":", 1)[1]
+        if name in DEFAULT_VIS:
+            return name
+    if a.startswith("props/"):
+        return "prop"
+    return "default"
+
+
+def vis_for(settings, cls):
+    return dict(settings["visibility"].get(cls) or settings["visibility"]["default"])
+
+
+def _vis_lines(vis):
+    return (f"visibility_range_begin = {_f(vis['begin'])}\n"
+            f"visibility_range_end = {_f(vis['end'])}\n"
+            f"visibility_range_end_margin = {_f(vis['end_margin'])}\n"
+            f"visibility_range_fade_mode = {int(vis.get('fade_mode', 0))}")
+
+
+def _vis_meta(vis):
+    return (f"metadata/wb_vis_begin = {_f(vis['begin'])}\n"
+            f"metadata/wb_vis_end = {_f(vis['end'])}\n"
+            f"metadata/wb_vis_end_margin = {_f(vis['end_margin'])}\n"
+            f"metadata/wb_vis_fade_mode = {int(vis.get('fade_mode', 0))}")
+
+
+def _xform_floats(rot_y_deg, scale, x, y, z):
+    """12 floats in tscn Transform3D constructor order (xx,yx,zx, xy,yy,zy, xz,yz,zz, xo,yo,zo)."""
+    a = math.radians(rot_y_deg)
+    c, s = math.cos(a) * scale, math.sin(a) * scale
+    return [c, 0, s, 0, scale, 0, -s, 0, c, x, y, z]
+
+
+def _multimesh_buffer_floats(rot_y_deg, scale, x, y, z):
+    """12 floats in Godot MultiMesh TRANSFORM_3D buffer order (3 x Vector4 rows):
+    basis.x.x, basis.x.y, basis.x.z, origin.x,  ... y ...,  ... z ...
+    """
+    a = math.radians(rot_y_deg)
+    c, s = math.cos(a) * scale, math.sin(a) * scale
+    # basis.x = (c, 0, -s), basis.y = (0, scale, 0), basis.z = (s, 0, c)
+    return [c, 0, -s, x, 0, scale, 0, y, s, 0, c, z]
+
+
+def _can_batch(entity, exclude_tags):
+    tags = set(entity.get("tags") or [])
+    if tags & set(exclude_tags):
+        return False
+    asset = entity.get("asset") or ""
+    if asset.endswith("/gull.glb") or "/characters/" in asset:
+        return False
+    return True
+
+
+def _partition_entities(entities, threshold, exclude_tags):
+    groups = {}
+    for e in entities:
+        groups.setdefault(e["asset"], []).append(e)
+    individuals, batches = [], {}
+    for asset, ents in groups.items():
+        batchable = [e for e in ents if _can_batch(e, exclude_tags)]
+        rest = [e for e in ents if e not in batchable]
+        if len(batchable) >= threshold:
+            batches[asset] = batchable
+            individuals.extend(rest)
+        else:
+            individuals.extend(ents)
+    individuals.sort(key=lambda e: e.get("seq") or e["id"])
+    return individuals, batches
+
+
+def write_chunk_tscn(region_data, path, settings, script_prefix=RES_ROOT):
+    """Write one region's .tscn. region_data is a slice of world_data plus region/ops_hash/bounds."""
+    ext, subs, nodes = [], [], []
+    ext_ids, sub_ids = {}, {}
+
+    def ext_res(res_path, typ="PackedScene"):
+        key = (typ, res_path)
+        if key not in ext_ids:
+            ext_ids[key] = f"{len(ext_ids) + 1}_wb"
+            ext.append(f'[ext_resource type="{typ}" path="{res_path}" id="{ext_ids[key]}"]')
+        return ext_ids[key]
+
+    def sub_res(key, block):
+        if key not in sub_ids:
+            sub_ids[key] = f"wb_{len(sub_ids) + 1}"
+            subs.append(block.replace("@ID@", sub_ids[key]))
+        return sub_ids[key]
+
+    def mat(color):
+        return sub_res(("mat", color), f'[sub_resource type="StandardMaterial3D" id="@ID@"]\nalbedo_color = {_color(color)}')
+
+    rid = region_data["region"]
+    chunk_script = ext_res(script_prefix + "world_build_chunk.gd", "Script")
+    mm_script = ext_res(script_prefix + "world_build_multimesh.gd", "Script")
+    root = node_name(f"WB_{rid}")
+    nodes.append(
+        f'[node name="{root}" type="Node3D"]\n'
+        f'script = ExtResource("{chunk_script}")\n'
+        f'metadata/wb_region = {_gd_str(rid)}\n'
+        f'metadata/wb_ops_hash = {_gd_str(region_data.get("ops_hash") or "")}\n'
+        f'metadata/wb_head_seq = {int(region_data.get("head_seq") or 0)}'
+    )
+    for g in ("Zones", "Paths", "Entities", "MultiMeshes", "NPCSpawns"):
+        nodes.append(f'[node name="{g}" type="Node3D" parent="."]')
+
+    zone_vis = vis_for(settings, "zone")
+    for z in region_data["zones"]:
+        x0, z0, x1, z1 = z["rect"]
+        mesh = sub_res(("plane", round(x1 - x0, 4), round(z1 - z0, 4)),
+                       f'[sub_resource type="PlaneMesh" id="@ID@"]\nsize = Vector2({_f(x1 - x0)}, {_f(z1 - z0)})')
+        nodes.append(f'[node name="{z["node_name"]}" type="MeshInstance3D" parent="Zones"]\n'
+                     f'transform = {_xform(0, 1, (x0 + x1) / 2, 0.01 + 0.002 * z["order"], (z0 + z1) / 2)}\n'
+                     f'mesh = SubResource("{mesh}")\nmaterial_override = SubResource("{mat(z["color"])}")\n'
+                     f'{_vis_lines(zone_vis)}\nmetadata/wb_zone = {_gd_str(z["zone"])}')
+
+    path_vis = vis_for(settings, "path")
+    for p in region_data["paths"]:
+        pts = ", ".join(f"0, 0, 0, 0, 0, 0, {_f(q[0])}, 0.05, {_f(q[1])}" for q in p["points"])
+        tilts = ", ".join("0" for _ in p["points"])
+        curve = sub_res(("curve", p["id"]), f'[sub_resource type="Curve3D" id="@ID@"]\n_data = {{\n'
+                        f'"points": PackedVector3Array({pts}),\n"tilts": PackedFloat32Array({tilts})\n}}\n'
+                        f'point_count = {len(p["points"])}')
+        nodes.append(f'[node name="{p["node_name"]}" type="Path3D" parent="Paths"]\ncurve = SubResource("{curve}")\n'
+                     f'metadata/wb_kind = {_gd_str(p["kind"])}\nmetadata/wb_width = {_f(p["width"])}')
+        col = {"road": "#46464f", "street": "#55555f", "footpath": "#e1cda0", "bus": "#ffcc40"}.get(p["kind"], "#ff3d6b")
+        for i in range(len(p["points"]) - 1):
+            (ax, az), (bx, bz) = p["points"][i], p["points"][i + 1]
+            ln = math.hypot(bx - ax, bz - az)
+            mesh = sub_res(("seg", round(ln, 4), p["width"]), f'[sub_resource type="BoxMesh" id="@ID@"]\n'
+                           f'size = Vector3({_f(ln)}, 0.04, {_f(p["width"])})')
+            nodes.append(f'[node name="seg{i}" type="MeshInstance3D" parent="Paths/{p["node_name"]}"]\n'
+                         f'transform = {_xform(math.degrees(math.atan2(-(bz - az), bx - ax)), 1, (ax + bx) / 2, 0.03, (az + bz) / 2)}\n'
+                         f'mesh = SubResource("{mesh}")\nmaterial_override = SubResource("{mat(col)}")\n'
+                         f'{_vis_lines(path_vis)}')
+
+    individuals, batches = _partition_entities(
+        region_data["entities"], settings["threshold"], settings["exclude_tags"])
+
+    def emit_individual(e, par="Entities"):
+        vis = vis_for(settings, asset_class(e))
+        meta = (f'metadata/wb_id = {_gd_str(e["id"])}\nmetadata/wb_asset = {_gd_str(e["asset"])}\n'
+                f'metadata/wb_tags = {_gd_str(",".join(e["tags"]))}\n{_vis_meta(vis)}')
+        xf = _xform(e["rot_y"], e["scale"], e["pos"][0], e["pos"][1], e["pos"][2])
+        if e["res_path"]:
+            nodes.append(f'[node name="{e["node_name"]}" parent="{par}" instance=ExtResource("{ext_res(e["res_path"])}")]\n'
+                         f'transform = {xf}\n{meta}')
+        else:
+            w, d = e["footprint"]
+            h = e["height"]
+            if e["shape"] == "cylinder":
+                mesh = sub_res(("cyl", w, h), f'[sub_resource type="CylinderMesh" id="@ID@"]\n'
+                               f'top_radius = {_f(w / 2)}\nbottom_radius = {_f(w / 2)}\nheight = {_f(h)}')
+            else:
+                mesh = sub_res(("box", w, d, h), f'[sub_resource type="BoxMesh" id="@ID@"]\n'
+                               f'size = Vector3({_f(w)}, {_f(h)}, {_f(d)})')
+            nodes.append(f'[node name="{e["node_name"]}" type="Node3D" parent="{par}"]\ntransform = {xf}\n{meta}')
+            nodes.append(f'[node name="Mesh" type="MeshInstance3D" parent="{par}/{e["node_name"]}"]\n'
+                         f'transform = {_xform(0, 1, 0, h / 2, 0)}\nmesh = SubResource("{mesh}")\n'
+                         f'material_override = SubResource("{mat(e["color"])}")\n{_vis_lines(vis)}')
+
+    for e in individuals:
+        emit_individual(e)
+
+    mm_info = []
+    for asset, ents in sorted(batches.items(), key=lambda kv: kv[0]):
+        sample = ents[0]
+        vis = vis_for(settings, asset_class(sample))
+        xforms, buf = [], []
+        for e in ents:
+            y = e["pos"][1]
+            if not e["res_path"]:
+                y = e["pos"][1] + e["height"] * e["scale"] / 2.0
+            xforms.extend(_xform_floats(e["rot_y"], e["scale"], e["pos"][0], y, e["pos"][2]))
+            buf.extend(_multimesh_buffer_floats(e["rot_y"], e["scale"], e["pos"][0], y, e["pos"][2]))
+        packed_xforms = ", ".join(_f(v) for v in xforms)
+        packed_buf = ", ".join(_f(v) for v in buf)
+        mm_mesh_id = None
+        if not sample["res_path"]:
+            w, d, h = sample["footprint"][0], sample["footprint"][1], sample["height"]
+            if sample["shape"] == "cylinder":
+                mm_mesh_id = sub_res(("cyl", w, h), f'[sub_resource type="CylinderMesh" id="@ID@"]\n'
+                                     f'top_radius = {_f(w / 2)}\nbottom_radius = {_f(w / 2)}\nheight = {_f(h)}')
+            else:
+                mm_mesh_id = sub_res(("box", w, d, h), f'[sub_resource type="BoxMesh" id="@ID@"]\n'
+                                     f'size = Vector3({_f(w)}, {_f(h)}, {_f(d)})')
+        mm = sub_res(("mm", asset, len(ents)),
+                     f'[sub_resource type="MultiMesh" id="@ID@"]\ntransform_format = 1\n'
+                     + (f'mesh = SubResource("{mm_mesh_id}")\n' if mm_mesh_id else "")
+                     + f'instance_count = {len(ents)}\nbuffer = PackedFloat32Array({packed_buf})')
+        mm_name = node_name("mm_" + asset.replace("/", "_"))
+        body = (f'[node name="{mm_name}" type="MultiMeshInstance3D" parent="MultiMeshes"]\n'
+                f'script = ExtResource("{mm_script}")\n'
+                f'multimesh = SubResource("{mm}")\n'
+                f'instance_xforms = PackedFloat32Array({packed_xforms})\n')
+        if sample["res_path"]:
+            body += f'source_scene = ExtResource("{ext_res(sample["res_path"])}")\n'
+        else:
+            body += f'material_override = SubResource("{mat(sample["color"])}")\n'
+        body += (f'{_vis_lines(vis)}\nmetadata/wb_asset = {_gd_str(asset)}\n'
+                 f'metadata/wb_count = {len(ents)}\n{_vis_meta(vis)}')
+        nodes.append(body)
+        mm_info.append({"node": mm_name, "asset": asset, "count": len(ents),
+                        "entity_ids": [e["id"] for e in ents], "class": asset_class(sample)})
+
+    for n in region_data["npcs"]:
+        nodes.append(f'[node name="{n["node_name"]}" type="Marker3D" parent="NPCSpawns" groups=["wb_npc_spawn"]]\n'
+                     f'transform = {_xform(n["rot_y"], 1, n["pos"][0], n["pos"][1], n["pos"][2])}\n'
+                     f'metadata/wb_archetype = {_gd_str(n["archetype"])}\nmetadata/wb_count = {n["count"]}\n'
+                     f'metadata/wb_tags = {_gd_str(",".join(n["tags"]))}')
+
+    head = f"[gd_scene load_steps={len(ext) + len(subs) + 1} format=3]"
+    text = "\n\n".join([head] + ext + subs + nodes) + "\n"
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(text)
+    return {"ext_resources": len(ext), "sub_resources": len(subs), "nodes": len(nodes),
+            "multimeshes": mm_info, "instanced": len(individuals)}
+
+
+def _region_slice(data, snap, cfg, rid):
+    ents = [e for e in data["entities"] if e["region"] == rid]
+    zones = [z for z in data["zones"] if z["region"] == rid]
+    paths = [p for p in data["paths"] if p["region"] == rid]
+    npcs = [n for n in data["npcs"] if n["region"] == rid]
+    rsnap = snap["regions"].get(rid, {})
+    return {"region": rid, "entities": ents, "zones": zones, "paths": paths, "npcs": npcs,
+            "ops_hash": rsnap.get("head_hash") or "", "head_seq": rsnap.get("head_seq") or 0,
+            "bounds": list(rsnap.get("bounds") or cfg.bounds(rid))}
+
+
+def _copy_assets(cfg, data, pkg, res_prefix):
+    copied, missing = [], []
+    for a in sorted({e["asset"] for e in data["entities"] if e["res_path"]}):
+        src = cfg.asset_abspath(a)
+        if src and os.path.isfile(src) and res_prefix.startswith(RES_ROOT):
+            dst = os.path.join(pkg, res_prefix[len(RES_ROOT):], a)
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            shutil.copy2(src, dst)
+            copied.append(a)
+        else:
+            missing.append(a)
+    return copied, missing
+
+
+def _normalize_formats(formats):
+    """Accept old names (tscn/json/both) and new names (chunks/loader/combined/all)."""
+    if formats is None:
+        return {"chunks"}
+    if isinstance(formats, str):
+        formats = (formats,)
+    s = set(formats)
+    if "both" in s:
+        s.update({"combined", "loader"})
+        s.discard("both")
+    if "all" in s:
+        return {"chunks", "loader", "combined"}
+    if "tscn" in s:
+        s.add("combined")
+        s.discard("tscn")
+    if "json" in s:
+        s.add("loader")
+        s.discard("json")
+    return s or {"chunks"}
+
+
+def export(snap, cfg, out_dir, copy_assets=True, formats=None, with_loader=False,
+           multimesh_threshold=None, force_licenses=False):
+    """Export a snapshot. Default format is per-region chunks + sidecar manifests.
+
+    Raises OpRejected if a placed asset has unknown or disallowed licensing, unless force_licenses.
+    """
+    fmt = _normalize_formats(formats)
+    if with_loader:
+        fmt.add("loader")
+    settings = godot_settings(cfg)
+    if multimesh_threshold is not None:
+        settings["threshold"] = int(multimesh_threshold)
+    name = node_name(cfg.name)
+    pkg = os.path.join(out_dir, "world_build")
+    os.makedirs(pkg, exist_ok=True)
+    res_prefix = cfg.godot.get("asset_res_prefix", RES_ROOT + "assets/")
+    data = world_data(snap, cfg, res_prefix)
+
+    index = Lic.load_index(cfg)
+    lic_issues = Lic.check_entities(cfg, snap, index)
+    if lic_issues and not force_licenses:
+        raise OpRejected("export refused: " + "; ".join(i["message"] for i in lic_issues),
+                         problems=lic_issues)
+
+    written = []
+    chunks = []
+    if "chunks" in fmt:
+        os.makedirs(os.path.join(pkg, "chunks"), exist_ok=True)
+        for fn, text in (("world_build_chunk.gd", CHUNK_GD), ("world_build_multimesh.gd", MULTIMESH_GD)):
+            lp = os.path.join(pkg, fn)
+            with open(lp, "w", encoding="utf-8") as f:
+                f.write(text)
+            written.append(lp)
+        for rid in sorted(snap["regions"]):
+            sl = _region_slice(data, snap, cfg, rid)
+            tscn_path = os.path.join(pkg, "chunks", f"{rid}.tscn")
+            info = write_chunk_tscn(sl, tscn_path, settings)
+            assets, seen = [], set()
+            for e in sl["entities"]:
+                if e["asset"] in seen:
+                    continue
+                seen.add(e["asset"])
+                assets.append(Lic.record_for_export(e["asset"], index))
+            sidecar = {
+                "schema": "world_build/chunk_manifest/1",
+                "region": rid,
+                "bounds": sl["bounds"],
+                "ops_hash": sl["ops_hash"],
+                "head_seq": sl["head_seq"],
+                "counts": {"entities": len(sl["entities"]), "zones": len(sl["zones"]),
+                           "paths": len(sl["paths"]), "npcs": len(sl["npcs"]),
+                           "npc_total": sum(n["count"] for n in sl["npcs"]),
+                           "multimeshes": len(info["multimeshes"]),
+                           "instanced": info["instanced"]},
+                "multimeshes": info["multimeshes"],
+                "assets": assets,
+                "scene": f"res://world_build/chunks/{rid}.tscn",
+            }
+            man_path = os.path.join(pkg, "chunks", f"{rid}.manifest.json")
+            with open(man_path, "w", encoding="utf-8") as f:
+                json.dump(sidecar, f, indent=2)
+            written += [tscn_path, man_path]
+            chunks.append({"region": rid, "scene": f"world_build/chunks/{rid}.tscn",
+                           "manifest": f"world_build/chunks/{rid}.manifest.json",
+                           "ops_hash": sl["ops_hash"], "head_seq": sl["head_seq"],
+                           "bounds": sl["bounds"], "multimeshes": info["multimeshes"],
+                           "tscn": {k: info[k] for k in ("ext_resources", "sub_resources", "nodes")}})
+
+    if "loader" in fmt:
+        pth = os.path.join(pkg, f"{name}.world.json")
+        with open(pth, "w", encoding="utf-8") as f:
+            json.dump(data, f, indent=1)
+        lp = os.path.join(pkg, "world_build_loader.gd")
+        with open(lp, "w", encoding="utf-8") as f:
+            f.write(LOADER_GD.replace("__NAME__", name))
+        written += [pth, lp]
+
+    combined_info = {}
+    if "combined" in fmt:
+        pth = os.path.join(pkg, f"{name}.tscn")
+        combined_info = write_tscn(data, pth)
+        written.append(pth)
+
+    copied, missing = _copy_assets(cfg, data, pkg, res_prefix) if copy_assets else ([], [])
+
+    all_assets = {}
+    for e in data["entities"]:
+        if e["asset"] not in all_assets:
+            all_assets[e["asset"]] = Lic.record_for_export(e["asset"], index)
+
+    manifest = {
+        "schema": "world_build/export_manifest/2",
+        "world": cfg.name, "snapshot": snap.get("name"),
+        "heads": data["heads"],
+        "ops_hashes": {rid: snap["regions"][rid].get("head_hash") for rid in snap["regions"]},
+        "counts": {k: len(data[k]) for k in ("entities", "zones", "paths", "npcs")},
+        "npc_total": sum(n["count"] for n in data["npcs"]),
+        "format": sorted(fmt),
+        "multimesh_threshold": settings["threshold"],
+        "chunks": chunks,
+        "combined": combined_info or None,
+        "assets": list(all_assets.values()),
+        "assets_copied": copied, "assets_missing": missing,
+        "asset_res_prefix": res_prefix,
+        "license_issues": lic_issues,
+        "files": [os.path.relpath(w, out_dir) for w in written],
+    }
+    with open(os.path.join(pkg, "EXPORT_MANIFEST.json"), "w", encoding="utf-8") as f:
+        json.dump(manifest, f, indent=2)
+    return manifest
+
+
+_ = C

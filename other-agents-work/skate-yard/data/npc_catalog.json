@@ -1,0 +1,343 @@
+{
+  "catalog_version": "1.1",
+  "core": {
+    "tick_minutes": 10,
+    "urgency_exponent": 2.0,
+    "critical_threshold": 0.15,
+    "satisfied_threshold": 0.9,
+    "inertia": 0.05,
+    "hysteresis": 0.12,
+    "schedule_base": 0.55,
+    "schedule_conscientiousness": 0.35,
+    "idle_base": 0.05,
+    "travel_cost_per_minute": 0.1,
+    "effectiveness_cost": 1.0,
+    "max_plan_depth": 4,
+    "reconsider_ticks": 3,
+    "commit_critical_threshold": 0.05,
+    "company_bonus": 1.5
+  },
+  "needs": [
+    "energy",
+    "hunger",
+    "social",
+    "fun",
+    "duty",
+    "comfort"
+  ],
+  "trait_needs": {
+    "social": {
+      "extraversion": 1.0
+    },
+    "fun": {
+      "openness": 1.0
+    },
+    "duty": {
+      "conscientiousness": 1.0
+    },
+    "comfort": {
+      "neuroticism": 1.0
+    }
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "loiters",
+      "cost": 0.5,
+      "needs": {
+        "comfort": 0.05
+      },
+      "min_ticks": 1,
+      "max_ticks": 1,
+      "line_pool": "idle",
+      "gesture": null
+    },
+    {
+      "id": "sleep",
+      "label": "sleeps",
+      "affordance": "bed",
+      "at_home": true,
+      "cost": 1.0,
+      "needs": {
+        "energy": 0.12,
+        "comfort": 0.05
+      },
+      "min_ticks": 6,
+      "max_ticks": 60,
+      "commit": true,
+      "decay_mult": {
+        "energy": 0.0,
+        "hunger": 0.3,
+        "social": 0.2,
+        "fun": 0.2,
+        "duty": 0.2
+      },
+      "gesture": null
+    },
+    {
+      "id": "nap",
+      "label": "naps",
+      "affordance": "seat",
+      "cost": 1.5,
+      "needs": {
+        "energy": 0.15
+      },
+      "min_ticks": 2,
+      "max_ticks": 4,
+      "line_pool": "nap",
+      "decay_mult": {
+        "energy": 0.0
+      },
+      "gesture": "sit"
+    },
+    {
+      "id": "buy_food",
+      "label": "buys food",
+      "affordance": "food_counter",
+      "cost": 1.0,
+      "post": [
+        "has:food"
+      ],
+      "min_ticks": 1,
+      "max_ticks": 1,
+      "line_pool": "buy_food",
+      "gesture": "gesture"
+    },
+    {
+      "id": "cook",
+      "label": "cooks",
+      "affordance": "kitchen",
+      "at_home": true,
+      "cost": 1.5,
+      "post": [
+        "has:food"
+      ],
+      "min_ticks": 2,
+      "max_ticks": 2,
+      "gesture": null
+    },
+    {
+      "id": "grab_snack",
+      "label": "raids the cooler",
+      "affordance": "cooler",
+      "cost": 0.6,
+      "post": [
+        "has:food"
+      ],
+      "min_ticks": 1,
+      "max_ticks": 1,
+      "line_pool": "grab_snack",
+      "gesture": "gesture"
+    },
+    {
+      "id": "eat",
+      "label": "eats",
+      "pre": [
+        "has:food"
+      ],
+      "del": [
+        "has:food"
+      ],
+      "cost": 0.5,
+      "needs": {
+        "hunger": 1.2,
+        "comfort": 0.1
+      },
+      "min_ticks": 2,
+      "max_ticks": 4,
+      "line_pool": "eat",
+      "gesture": "sit"
+    },
+    {
+      "id": "work_shift",
+      "label": "works a shift",
+      "affordance": "work:{job}",
+      "cost": 1.0,
+      "needs": {
+        "duty": 0.5,
+        "social": 0.1,
+        "fun": 0.05
+      },
+      "min_ticks": 3,
+      "max_ticks": 36,
+      "line_pool": "work_shift",
+      "tags": [
+        "work"
+      ],
+      "gesture": "gesture"
+    },
+    {
+      "id": "chat",
+      "label": "chats",
+      "affordance": "hangout",
+      "cost": 1.0,
+      "needs": {
+        "social": 0.8,
+        "fun": 0.15
+      },
+      "min_ticks": 2,
+      "max_ticks": 6,
+      "line_pool": "chat",
+      "tags": [
+        "social"
+      ],
+      "gesture": "gesture"
+    },
+    {
+      "id": "perform",
+      "label": "performs an epic",
+      "affordance": "stage",
+      "cost": 1.2,
+      "needs": {
+        "fun": 0.7,
+        "social": 0.4
+      },
+      "min_ticks": 2,
+      "max_ticks": 6,
+      "line_pool": "perform",
+      "tags": [
+        "social"
+      ],
+      "gesture": "Dramatic Bow"
+    },
+    {
+      "id": "people_watch",
+      "label": "people-watches",
+      "affordance": "seat",
+      "cost": 0.8,
+      "needs": {
+        "fun": 0.3,
+        "comfort": 0.25
+      },
+      "min_ticks": 2,
+      "max_ticks": 6,
+      "line_pool": "people_watch",
+      "gesture": "watch"
+    },
+    {
+      "id": "play_games",
+      "label": "plays games",
+      "affordance": "games",
+      "cost": 1.0,
+      "needs": {
+        "fun": 0.9,
+        "energy": -0.05
+      },
+      "min_ticks": 2,
+      "max_ticks": 12,
+      "line_pool": "play_games",
+      "gesture": "gesture"
+    },
+    {
+      "id": "read",
+      "label": "reads",
+      "affordance": "books",
+      "cost": 0.9,
+      "needs": {
+        "fun": 0.4,
+        "comfort": 0.2,
+        "duty": 0.05
+      },
+      "min_ticks": 2,
+      "max_ticks": 9,
+      "line_pool": "read",
+      "gesture": "sit"
+    },
+    {
+      "id": "exercise",
+      "label": "goes for a run",
+      "affordance": "outdoors",
+      "cost": 1.2,
+      "needs": {
+        "fun": 0.4,
+        "comfort": 0.2,
+        "energy": -0.3
+      },
+      "min_ticks": 2,
+      "max_ticks": 6,
+      "line_pool": "exercise",
+      "gesture": null
+    },
+    {
+      "id": "tidy",
+      "label": "tidies up",
+      "affordance": "chores",
+      "cost": 1.0,
+      "needs": {
+        "duty": 0.3,
+        "comfort": 0.3
+      },
+      "min_ticks": 2,
+      "max_ticks": 4,
+      "line_pool": "tidy",
+      "gesture": "gesture"
+    },
+    {
+      "id": "shelter",
+      "label": "ducks inside",
+      "affordance": "shelter",
+      "cost": 0.7,
+      "needs": {
+        "comfort": 0.8
+      },
+      "min_ticks": 1,
+      "max_ticks": 3,
+      "line_pool": "shelter",
+      "gesture": null
+    },
+    {
+      "id": "take_break",
+      "label": "takes a break",
+      "affordance": "seat",
+      "cost": 0.8,
+      "needs": {
+        "comfort": 0.4,
+        "energy": 0.05,
+        "fun": 0.1
+      },
+      "min_ticks": 1,
+      "max_ticks": 6,
+      "line_pool": "take_break",
+      "gesture": "sit"
+    },
+    {
+      "id": "attend_meeting",
+      "label": "attends a meeting",
+      "affordance": "civic",
+      "cost": 1.0,
+      "needs": {
+        "duty": 0.4,
+        "social": 0.3
+      },
+      "min_ticks": 3,
+      "max_ticks": 12,
+      "line_pool": "attend_meeting",
+      "tags": [
+        "work"
+      ],
+      "schedule_only": true,
+      "gesture": "watch"
+    },
+    {
+      "id": "wait_for_bus",
+      "label": "waits for the bus",
+      "affordance": "bus",
+      "cost": 0.8,
+      "needs": {
+        "comfort": 0.05
+      },
+      "min_ticks": 1,
+      "max_ticks": 6,
+      "line_pool": "wait_for_bus",
+      "schedule_only": true,
+      "gesture": "watch"
+    }
+  ],
+  "forbidden_targets": [
+    "player",
+    "jules",
+    "the_player",
+    "player_pos",
+    "player_position"
+  ]
+}

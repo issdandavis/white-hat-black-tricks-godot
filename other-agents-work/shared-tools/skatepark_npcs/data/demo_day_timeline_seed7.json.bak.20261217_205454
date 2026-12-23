@@ -1,0 +1,3405 @@
+{
+  "final_state": {
+    "combo_count": 0,
+    "crowd": {
+      "by_activity": {
+        "chatting": 2,
+        "filming": 0,
+        "resting_boombox": 1,
+        "sitting_ledge": 2,
+        "skating": 1,
+        "snacking": 0,
+        "warming_up": 0,
+        "watching_bowl": 0
+      },
+      "by_zone": {
+        "boombox_curb": 3,
+        "bowl_lip": 1,
+        "flatground_warmup": 0,
+        "rail_bench_overlook": 2,
+        "ramp_deck": 0,
+        "snack_shade": 0
+      },
+      "density": 0.75,
+      "energy": 0.4,
+      "phase": "dusk",
+      "present": 6,
+      "present_ids": [
+        "marisol",
+        "theo_k",
+        "priya",
+        "gus",
+        "june",
+        "nico"
+      ]
+    },
+    "crowd_hype": 0.4,
+    "event_index": 23,
+    "last_land_t": null,
+    "npcs": {
+      "dev": {
+        "activity": null,
+        "busy_kind": null,
+        "busy_until": 0.0,
+        "busy_zone": null,
+        "cooldowns": {
+          "bail": 163.0,
+          "milestone": 142.0,
+          "pass": 151.0,
+          "trick": 138.5
+        },
+        "last_reaction_t": null,
+        "present": false,
+        "time_of_day_slot": null,
+        "zone": null
+      },
+      "gus": {
+        "activity": "resting_boombox",
+        "busy_kind": null,
+        "busy_until": 0.0,
+        "busy_zone": null,
+        "cooldowns": {
+          "bail": 203.0,
+          "milestone": 142.0,
+          "pass": 216.0,
+          "trick": 138.5
+        },
+        "last_reaction_t": null,
+        "present": true,
+        "time_of_day_slot": [
+          "boombox_curb",
+          "resting_boombox"
+        ],
+        "zone": "boombox_curb"
+      },
+      "june": {
+        "activity": "chatting",
+        "busy_kind": null,
+        "busy_until": 207.5,
+        "busy_zone": null,
+        "cooldowns": {
+          "bail": 203.0,
+          "milestone": 142.0,
+          "pass": 216.0,
+          "trick": 138.5
+        },
+        "last_reaction_t": null,
+        "present": true,
+        "time_of_day_slot": [
+          "boombox_curb",
+          "chatting"
+        ],
+        "zone": "boombox_curb"
+      },
+      "lena": {
+        "activity": null,
+        "busy_kind": null,
+        "busy_until": 0.0,
+        "busy_zone": null,
+        "cooldowns": {
+          "bail": 38.0,
+          "milestone": 79.5,
+          "pass": 11.0,
+          "trick": 76.0
+        },
+        "last_reaction_t": null,
+        "present": false,
+        "time_of_day_slot": null,
+        "zone": null
+      },
+      "marisol": {
+        "activity": "skating",
+        "busy_kind": null,
+        "busy_until": 0.0,
+        "busy_zone": null,
+        "cooldowns": {
+          "bail": 203.0,
+          "milestone": 142.0,
+          "pass": 151.0,
+          "trick": 191.5
+        },
+        "last_reaction_t": null,
+        "present": true,
+        "time_of_day_slot": [
+          "bowl_lip",
+          "skating"
+        ],
+        "zone": "bowl_lip"
+      },
+      "nico": {
+        "activity": "sitting_ledge",
+        "busy_kind": null,
+        "busy_until": 208.0,
+        "busy_zone": null,
+        "cooldowns": {
+          "bail": 203.0,
+          "milestone": 142.0,
+          "pass": 151.0,
+          "trick": 191.5
+        },
+        "last_reaction_t": null,
+        "present": true,
+        "time_of_day_slot": [
+          "rail_bench_overlook",
+          "sitting_ledge"
+        ],
+        "zone": "rail_bench_overlook"
+      },
+      "priya": {
+        "activity": "chatting",
+        "busy_kind": null,
+        "busy_until": 0.0,
+        "busy_zone": null,
+        "cooldowns": {
+          "bail": 203.0,
+          "milestone": 142.0,
+          "pass": 216.0,
+          "trick": 138.5
+        },
+        "last_reaction_t": null,
+        "present": true,
+        "time_of_day_slot": [
+          "boombox_curb",
+          "chatting"
+        ],
+        "zone": "boombox_curb"
+      },
+      "theo_k": {
+        "activity": "sitting_ledge",
+        "busy_kind": null,
+        "busy_until": 0.0,
+        "busy_zone": null,
+        "cooldowns": {
+          "bail": 203.0,
+          "milestone": 142.0,
+          "pass": 151.0,
+          "trick": 191.5
+        },
+        "last_reaction_t": null,
+        "present": true,
+        "time_of_day_slot": [
+          "rail_bench_overlook",
+          "sitting_ledge"
+        ],
+        "zone": "rail_bench_overlook"
+      }
+    },
+    "phase": "dusk",
+    "schema_version": "skatepark_npcs/1.0",
+    "seed": 7,
+    "time_s": 215.0
+  },
+  "schema_version": "skatepark_npcs/1.0",
+  "seed": 7,
+  "start_phase": "morning",
+  "timeline": [
+    {
+      "crowd": {
+        "by_activity": {
+          "chatting": 0,
+          "filming": 0,
+          "resting_boombox": 1,
+          "sitting_ledge": 0,
+          "skating": 0,
+          "snacking": 1,
+          "warming_up": 2,
+          "watching_bowl": 0
+        },
+        "by_zone": {
+          "boombox_curb": 1,
+          "bowl_lip": 0,
+          "flatground_warmup": 2,
+          "rail_bench_overlook": 0,
+          "ramp_deck": 0,
+          "snack_shade": 1
+        },
+        "density": 0.5,
+        "energy": 0.35,
+        "phase": "morning",
+        "present": 4,
+        "present_ids": [
+          "marisol",
+          "gus",
+          "dev",
+          "lena"
+        ]
+      },
+      "hangouts": {
+        "dev": {
+          "activity": "snacking",
+          "idle_clip_id": "UAL2_Consume",
+          "present": true,
+          "zone": "snack_shade"
+        },
+        "gus": {
+          "activity": "resting_boombox",
+          "idle_clip_id": "82_05",
+          "present": true,
+          "zone": "boombox_curb"
+        },
+        "june": {
+          "activity": null,
+          "idle_clip_id": null,
+          "present": false,
+          "zone": null
+        },
+        "lena": {
+          "activity": "warming_up",
+          "idle_clip_id": "111_32",
+          "present": true,
+          "zone": "flatground_warmup"
+        },
+        "marisol": {
+          "activity": "warming_up",
+          "idle_clip_id": "111_32",
+          "present": true,
+          "zone": "flatground_warmup"
+        },
+        "nico": {
+          "activity": null,
+          "idle_clip_id": null,
+          "present": false,
+          "zone": null
+        },
+        "priya": {
+          "activity": null,
+          "idle_clip_id": null,
+          "present": false,
+          "zone": null
+        },
+        "theo_k": {
+          "activity": null,
+          "idle_clip_id": null,
+          "present": false,
+          "zone": null
+        }
+      },
+      "kind": "session_start",
+      "phase": "morning",
+      "t": 0.0
+    },
+    {
+      "crowd": {
+        "by_activity": {
+          "chatting": 0,
+          "filming": 0,
+          "resting_boombox": 1,
+          "sitting_ledge": 0,
+          "skating": 0,
+          "snacking": 1,
+          "warming_up": 2,
+          "watching_bowl": 0
+        },
+        "by_zone": {
+          "boombox_curb": 1,
+          "bowl_lip": 0,
+          "flatground_warmup": 2,
+          "rail_bench_overlook": 0,
+          "ramp_deck": 0,
+          "snack_shade": 1
+        },
+        "density": 0.5,
+        "energy": 0.35,
+        "phase": "morning",
+        "present": 4,
+        "present_ids": [
+          "marisol",
+          "gus",
+          "dev",
+          "lena"
+        ]
+      },
+      "event": {
+        "player_id": "player",
+        "t": 10.0,
+        "type": "carve_line",
+        "zone": "flatground_warmup"
+      },
+      "event_index": 1,
+      "kind": "skate_event",
+      "phase": "morning",
+      "reactions": [
+        {
+          "animation_clip_id": "UAL2_Idle_FoldArms_Loop",
+          "audio_cue": "sfx_voice_murmur",
+          "bark_text": "Okay, style.",
+          "duration_s": 1.2,
+          "emotion_tag": "impressed",
+          "facing_target": "player",
+          "intensity": 0.4,
+          "npc_id": "marisol",
+          "reaction_type": "impressed_nod",
+          "sees_from_zone": "flatground_warmup",
+          "target_zone": "flatground_warmup"
+        },
+        {
+          "animation_clip_id": "UAL2_Idle_FoldArms_Loop",
+          "audio_cue": "sfx_voice_murmur",
+          "bark_text": "Smooth carve.",
+          "duration_s": 1.2,
+          "emotion_tag": "impressed",
+          "facing_target": "player",
+          "intensity": 0.4,
+          "npc_id": "gus",
+          "reaction_type": "impressed_nod",
+          "sees_from_zone": "boombox_curb",
+          "target_zone": "flatground_warmup"
+        },
+        {
+          "animation_clip_id": "UAL2_Idle_FoldArms_Loop",
+          "audio_cue": "sfx_voice_murmur",
+          "bark_text": "Okay, style.",
+          "duration_s": 1.2,
+          "emotion_tag": "impressed",
+          "facing_target": "player",
+          "intensity": 0.4,
+          "npc_id": "dev",
+          "reaction_type": "impressed_nod",
+          "sees_from_zone": "snack_shade",
+          "target_zone": "flatground_warmup"
+        },
+        {
+          "animation_clip_id": "UAL1_Idle_Loop",
+          "audio_cue": "",
+          "bark_text": "",
+          "duration_s": 0.8,
+          "emotion_tag": "curious",
+          "facing_target": "player",
+          "intensity": 0.25,
+          "npc_id": "lena",
+          "reaction_type": "head_turn",
+          "sees_from_zone": "flatground_warmup",
+          "target_zone": "flatground_warmup"
+        }
+      ],
+      "t": 10.0,
+      "throttled": []
+    },
+    {
+      "combo": 1,
+      "crowd": {
+        "by_activity": {
+          "chatting": 0,
+          "filming": 0,
+          "resting_boombox": 1,
+          "sitting_ledge": 0,
+          "skating": 0,
+          "snacking": 1,
+          "warming_up": 2,
+          "watching_bowl": 0
+        },
+        "by_zone": {
+          "boombox_curb": 1,
+          "bowl_lip": 0,
+          "flatground_warmup": 2,
+          "rail_bench_overlook": 0,
+          "ramp_deck": 0,
+          "snack_shade": 1
+        },
+        "density": 0.5,
+        "energy": 0.472,
+        "phase": "morning",
+        "present": 4,
+        "present_ids": [
+          "marisol",
+          "gus",
+          "dev",
+          "lena"
+        ]
+      },
+      "event": {
+        "air_height": 0.3,
+        "cleanliness": 0.7,
+        "player_id": "player",
+        "t": 20.0,
+        "trick": "ollie",
+        "type": "trick_landed",
+        "zone": "flatground_warmup"
+      },
+      "event_index": 2,
+      "kind": "skate_event",
+      "phase": "morning",
+      "reactions": [
+        {
+          "animation_clip_id": "UAL1_PickUp_Table",
+          "audio_cue": "sfx_board_tap",
+          "bark_text": "*tap tap tap*",
+          "combo": 1,
+          "duration_s": 1.8,
+          "emotion_tag": "approving",
+          "facing_target": "player",
+          "intensity": 0.556,
+          "npc_id": "marisol",
+          "reaction_type": "board_tap",
+          "sees_from_zone": "flatground_warmup",
+          "target_zone": "flatground_warmup"
+        },
+        {
+          "animation_clip_id": "UAL2_Yes",
+          "audio_cue": "",
+          "bark_text": "Clean line.",
+          "combo": 1,
+          "duration_s": 1.2,
+          "emotion_tag": "pleased",
+          "facing_target": "player",
+          "intensity": 0.432,
+          "npc_id": "gus",
+          "reaction_type": "nod",
+          "sees_from_zone": "boombox_curb",
+          "target_zone": "flatground_warmup"
+        },
+        {
+          "animation_clip_id": "UAL2_Yes",
+          "audio_cue": "",
+          "bark_text": "*nods*",
+          "combo": 1,
+          "duration_s": 1.2,
+          "emotion_tag": "pleased",
+          "facing_target": "player",
+          "intensity": 0.361,
+          "npc_id": "dev",
+          "reaction_type": "nod",
+          "sees_from_zone": "snack_shade",
+          "target_zone": "flatground_warmup"
+        },
+        {
+          "animation_clip_id": "UAL1_PickUp_Table",
+          "audio_cue": "sfx_board_tap",
+          "bark_text": "*tap tap tap*",
+          "combo": 1,
+          "duration_s": 1.8,
+          "emotion_tag": "approving",
+          "facing_target": "player",
+          "intensity": 0.468,
+          "npc_id": "lena",
+          "reaction_type": "board_tap",
+          "sees_from_zone": "flatground_warmup",
+          "target_zone": "flatground_warmup"
+        }
+      ],
+      "t": 20.0,
+      "throttled": []
+    },
+    {
+      "combo": 2,
+      "crowd": {
+        "by_activity": {
+          "chatting": 0,
+          "filming": 0,
+          "resting_boombox": 1,
+          "sitting_ledge": 0,
+          "skating": 0,
+          "snacking": 1,
+          "warming_up": 2,
+          "watching_bowl": 0
+        },
+        "by_zone": {
+          "boombox_curb": 1,
+          "bowl_lip": 0,
+          "flatground_warmup": 2,
+          "rail_bench_overlook": 0,
+          "ramp_deck": 0,
+          "snack_shade": 1
+        },
+        "density": 0.5,
+        "energy": 0.596,
+        "phase": "morning",
+        "present": 4,
+        "present_ids": [
+          "marisol",
+          "gus",
+          "dev",
+          "lena"
+        ]
+      },
+      "event": {
+        "air_height": 0.3,
+        "cleanliness": 0.7,
+        "player_id": "player",
+        "t": 21.0,
+        "trick": "ollie",
+        "type": "trick_landed",
+        "zone": "flatground_warmup"
+      },
+      "event_index": 3,
+      "kind": "skate_event",
+      "phase": "morning",
+      "reactions": [],
+      "t": 21.0,
+      "throttled": [
+        "marisol",
+        "gus",
+        "dev",
+        "lena"
+      ]
+    },
+    {
+      "board_flew": false,
+      "crowd": {
+        "by_activity": {
+          "chatting": 0,
+          "filming": 0,
+          "resting_boombox": 1,
+          "sitting_ledge": 0,
+          "skating": 0,
+          "snacking": 1,
+          "warming_up": 2,
+          "watching_bowl": 0
+        },
+        "by_zone": {
+          "boombox_curb": 1,
+          "bowl_lip": 0,
+          "flatground_warmup": 3,
+          "rail_bench_overlook": 0,
+          "ramp_deck": 0,
+          "snack_shade": 0
+        },
+        "density": 0.5,
+        "energy": 0.3,
+        "phase": "morning",
+        "present": 4,
+        "present_ids": [
+          "marisol",
+          "gus",
+          "dev",
+          "lena"
+        ]
+      },
+      "event": {
+        "board_flew": false,
+        "player_id": "player",
+        "severity": "minor",
+        "t": 35.0,
+        "type": "bail",
+        "zone": "flatground_warmup"
+      },
+      "event_index": 4,
+      "helper": "dev",
+      "kind": "skate_event",
+      "phase": "morning",
+      "reactions": [
+        {
+          "animation_clip_id": "UAL1_Hit_Chest",
+          "audio_cue": "sfx_crowd_ooh_soft",
+          "bark_text": "You good?",
+          "duration_s": 1.5,
+          "emotion_tag": "concerned",
+          "facing_target": "player",
+          "intensity": 0.32,
+          "npc_id": "marisol",
+          "reaction_type": "wince",
+          "sees_from_zone": "flatground_warmup",
+          "target_zone": "flatground_warmup"
+        },
+        {
+          "animation_clip_id": "UAL1_Hit_Chest",
+          "audio_cue": "sfx_crowd_ooh_soft",
+          "bark_text": "Ooh.",
+          "duration_s": 1.5,
+          "emotion_tag": "concerned",
+          "facing_target": "player",
+          "intensity": 0.336,
+          "npc_id": "gus",
+          "reaction_type": "wince",
+          "sees_from_zone": "boombox_curb",
+          "target_zone": "flatground_warmup"
+        },
+        {
+          "animation_clip_id": "UAL1_Hit_Chest",
+          "audio_cue": "sfx_crowd_ooh_soft",
+          "bark_text": "You good?",
+          "duration_s": 1.5,
+          "emotion_tag": "concerned",
+          "facing_target": "player",
+          "intensity": 0.392,
+          "npc_id": "dev",
+          "reaction_type": "wince",
+          "sees_from_zone": "snack_shade",
+          "target_zone": "flatground_warmup"
+        },
+        {
+          "animation_clip_id": "UAL1_Hit_Chest",
+          "audio_cue": "sfx_crowd_ooh_soft",
+          "bark_text": "You good?",
+          "duration_s": 1.5,
+          "emotion_tag": "concerned",
+          "facing_target": "player",
+          "intensity": 0.352,
+          "npc_id": "lena",
+          "reaction_type": "wince",
+          "sees_from_zone": "flatground_warmup",
+          "target_zone": "flatground_warmup"
+        },
+        {
+          "animation_clip_id": "18_08",
+          "audio_cue": "sfx_voice_concern",
+          "bark_text": "Hey, you okay? Need a hand?",
+          "duration_s": 3.5,
+          "emotion_tag": "caring",
+          "facing_target": "player",
+          "intensity": 0.6,
+          "moves_to_zone": "flatground_warmup",
+          "npc_id": "dev",
+          "reaction_type": "check_in",
+          "target_zone": "flatground_warmup"
+        },
+        {
+          "animation_clip_id": "141_16",
+          "audio_cue": "sfx_voice_encourage",
+          "bark_text": "You'll stick it next try!",
+          "duration_s": 2.0,
+          "emotion_tag": "supportive",
+          "facing_target": "player",
+          "intensity": 0.4,
+          "npc_id": "gus",
+          "reaction_type": "encourage",
+          "target_zone": "flatground_warmup"
+        }
+      ],
+      "retriever": null,
+      "return_cooldown_s": 4.0,
+      "severity": "minor",
+      "t": 35.0,
+      "throttled": []
+    },
+    {
+      "crowd": {
+        "by_activity": {
+          "chatting": 0,
+          "filming": 1,
+          "resting_boombox": 1,
+          "sitting_ledge": 0,
+          "skating": 4,
+          "snacking": 1,
+          "warming_up": 0,
+          "watching_bowl": 1
+        },
+        "by_zone": {
+          "boombox_curb": 1,
+          "bowl_lip": 1,
+          "flatground_warmup": 1,
+          "rail_bench_overlook": 2,
+          "ramp_deck": 2,
+          "snack_shade": 1
+        },
+        "density": 1.0,
+        "energy": 0.65,
+        "phase": "midday",
+        "present": 8,
+        "present_ids": [
+          "marisol",
+          "theo_k",
+          "priya",
+          "gus",
+          "june",
+          "dev",
+          "lena",
+          "nico"
+        ]
+      },
+      "event_index": 5,
+      "from_phase": "morning",
+      "hangouts": {
+        "dev": {
+          "activity": "snacking",
+          "idle_clip_id": "UAL2_Consume",
+          "present": true,
+          "zone": "snack_shade"
+        },
+        "gus": {
+          "activity": "resting_boombox",
+          "idle_clip_id": "82_05",
+          "present": true,
+          "zone": "boombox_curb"
+        },
+        "june": {
+          "activity": "skating",
+          "idle_clip_id": "134_06",
+          "present": true,
+          "zone": "ramp_deck"
+        },
+        "lena": {
+          "activity": "skating",
+          "idle_clip_id": "134_06",
+          "present": true,
+          "zone": "flatground_warmup"
+        },
+        "marisol": {
+          "activity": "skating",
+          "idle_clip_id": "134_06",
+          "present": true,
+          "zone": "bowl_lip"
+        },
+        "nico": {
+          "activity": "watching_bowl",
+          "idle_clip_id": "UAL2_Idle_FoldArms_Loop",
+          "present": true,
+          "zone": "ramp_deck"
+        },
+        "priya": {
+          "activity": "filming",
+          "idle_clip_id": "UAL2_Idle_TalkingPhone_Loop",
+          "present": true,
+          "zone": "rail_bench_overlook"
+        },
+        "theo_k": {
+          "activity": "skating",
+          "idle_clip_id": "134_06",
+          "present": true,
+          "zone": "rail_bench_overlook"
+        }
+      },
+      "kind": "time_of_day",
+      "moves": [
+        {
+          "from": {
+            "activity": "warming_up",
+            "present": true,
+            "zone": "flatground_warmup"
+          },
+          "npc_id": "marisol",
+          "to": {
+            "activity": "skating",
+            "present": true,
+            "zone": "bowl_lip"
+          }
+        },
+        {
+          "from": {
+            "activity": null,
+            "present": false,
+            "zone": null
+          },
+          "npc_id": "theo_k",
+          "to": {
+            "activity": "skating",
+            "present": true,
+            "zone": "rail_bench_overlook"
+          }
+        },
+        {
+          "from": {
+            "activity": null,
+            "present": false,
+            "zone": null
+          },
+          "npc_id": "priya",
+          "to": {
+            "activity": "filming",
+            "present": true,
+            "zone": "rail_bench_overlook"
+          }
+        },
+        {
+          "from": {
+            "activity": null,
+            "present": false,
+            "zone": null
+          },
+          "npc_id": "june",
+          "to": {
+            "activity": "skating",
+            "present": true,
+            "zone": "ramp_deck"
+          }
+        },
+        {
+          "from": {
+            "activity": "warming_up",
+            "present": true,
+            "zone": "flatground_warmup"
+          },
+          "npc_id": "lena",
+          "to": {
+            "activity": "skating",
+            "present": true,
+            "zone": "flatground_warmup"
+          }
+        },
+        {
+          "from": {
+            "activity": null,
+            "present": false,
+            "zone": null
+          },
+          "npc_id": "nico",
+          "to": {
+            "activity": "watching_bowl",
+            "present": true,
+            "zone": "ramp_deck"
+          }
+        }
+      ],
+      "phase": "midday",
+      "reactions": [
+        {
+          "activity": "skating",
+          "animation_clip_id": "UAL1_Walk_Loop",
+          "audio_cue": "",
+          "bark_text": "",
+          "duration_s": 4.0,
+          "emotion_tag": "relaxed",
+          "facing_target": "bowl_lip",
+          "idle_clip_id": "134_06",
+          "intensity": 0.3,
+          "npc_id": "marisol",
+          "reaction_type": "rotate_hangout",
+          "target_zone": "bowl_lip"
+        },
+        {
+          "activity": "skating",
+          "animation_clip_id": "UAL1_Walk_Loop",
+          "audio_cue": "",
+          "bark_text": "",
+          "duration_s": 4.0,
+          "emotion_tag": "relaxed",
+          "facing_target": "rail_bench_overlook",
+          "idle_clip_id": "134_06",
+          "intensity": 0.3,
+          "npc_id": "theo_k",
+          "reaction_type": "arrive_park",
+          "target_zone": "rail_bench_overlook"
+        },
+        {
+          "activity": "filming",
+          "animation_clip_id": "UAL1_Walk_Loop",
+          "audio_cue": "",
+          "bark_text": "",
+          "duration_s": 4.0,
+          "emotion_tag": "relaxed",
+          "facing_target": "rail_bench_overlook",
+          "idle_clip_id": "UAL2_Idle_TalkingPhone_Loop",
+          "intensity": 0.3,
+          "npc_id": "priya",
+          "reaction_type": "arrive_park",
+          "target_zone": "rail_bench_overlook"
+        },
+        {
+          "activity": "skating",
+          "animation_clip_id": "UAL1_Walk_Loop",
+          "audio_cue": "",
+          "bark_text": "",
+          "duration_s": 4.0,
+          "emotion_tag": "relaxed",
+          "facing_target": "ramp_deck",
+          "idle_clip_id": "134_06",
+          "intensity": 0.3,
+          "npc_id": "june",
+          "reaction_type": "arrive_park",
+          "target_zone": "ramp_deck"
+        },
+        {
+          "activity": "skating",
+          "animation_clip_id": "UAL1_Walk_Loop",
+          "audio_cue": "",
+          "bark_text": "",
+          "duration_s": 4.0,
+          "emotion_tag": "relaxed",
+          "facing_target": "flatground_warmup",
+          "idle_clip_id": "134_06",
+          "intensity": 0.3,
+          "npc_id": "lena",
+          "reaction_type": "rotate_hangout",
+          "target_zone": "flatground_warmup"
+        },
+        {
+          "activity": "watching_bowl",
+          "animation_clip_id": "UAL1_Walk_Loop",
+          "audio_cue": "",
+          "bark_text": "",
+          "duration_s": 4.0,
+          "emotion_tag": "relaxed",
+          "facing_target": "ramp_deck",
+          "idle_clip_id": "UAL2_Idle_FoldArms_Loop",
+          "intensity": 0.3,
+          "npc_id": "nico",
+          "reaction_type": "arrive_park",
+          "target_zone": "ramp_deck"
+        }
+      ],
+      "t": 60.0
+    },
+    {
+      "combo": 1,
+      "crowd": {
+        "by_activity": {
+          "chatting": 0,
+          "filming": 1,
+          "resting_boombox": 1,
+          "sitting_ledge": 0,
+          "skating": 4,
+          "snacking": 1,
+          "warming_up": 0,
+          "watching_bowl": 1
+        },
+        "by_zone": {
+          "boombox_curb": 1,
+          "bowl_lip": 1,
+          "flatground_warmup": 1,
+          "rail_bench_overlook": 2,
+          "ramp_deck": 2,
+          "snack_shade": 1
+        },
+        "density": 1.0,
+        "energy": 0.777,
+        "phase": "midday",
+        "present": 8,
+        "present_ids": [
+          "marisol",
+          "theo_k",
+          "priya",
+          "gus",
+          "june",
+          "dev",
+          "lena",
+          "nico"
+        ]
+      },
+      "event": {
+        "air_height": 0.6,
+        "cleanliness": 0.85,
+        "player_id": "player",
+        "t": 70.0,
+        "trick": "kickflip",
+        "type": "trick_landed",
+        "zone": "rail_bench_overlook"
+      },
+      "event_index": 6,
+      "kind": "skate_event",
+      "phase": "midday",
+      "reactions": [
+        {
+          "animation_clip_id": "UAL1_Interact",
+          "audio_cue": "sfx_clap",
+          "bark_text": "Nice!",
+          "combo": 1,
+          "duration_s": 1.8,
+          "emotion_tag": "approving",
+          "facing_target": "player",
+          "intensity": 0.568,
+          "npc_id": "marisol",
+          "reaction_type": "clap",
+          "sees_from_zone": "bowl_lip",
+          "target_zone": "rail_bench_overlook"
+        },
+        {
+          "animation_clip_id": "UAL1_PickUp_Table",
+          "audio_cue": "sfx_board_tap",
+          "bark_text": "*tap tap tap*",
+          "combo": 1,
+          "duration_s": 1.8,
+          "emotion_tag": "approving",
+          "facing_target": "player",
+          "intensity": 0.583,
+          "npc_id": "theo_k",
+          "reaction_type": "board_tap",
+          "sees_from_zone": "rail_bench_overlook",
+          "target_zone": "rail_bench_overlook"
+        },
+        {
+          "animation_clip_id": "UAL1_PickUp_Table",
+          "audio_cue": "sfx_board_tap",
+          "bark_text": "*tap tap*",
+          "combo": 1,
+          "duration_s": 1.8,
+          "emotion_tag": "approving",
+          "facing_target": "player",
+          "intensity": 0.617,
+          "npc_id": "priya",
+          "reaction_type": "board_tap",
+          "sees_from_zone": "rail_bench_overlook",
+          "target_zone": "rail_bench_overlook"
+        },
+        {
+          "animation_clip_id": "UAL1_Interact",
+          "audio_cue": "sfx_clap",
+          "bark_text": "Smooth.",
+          "combo": 1,
+          "duration_s": 1.8,
+          "emotion_tag": "approving",
+          "facing_target": "player",
+          "intensity": 0.541,
+          "npc_id": "gus",
+          "reaction_type": "clap",
+          "sees_from_zone": "boombox_curb",
+          "target_zone": "rail_bench_overlook"
+        },
+        {
+          "animation_clip_id": "UAL1_Interact",
+          "audio_cue": "sfx_clap",
+          "bark_text": "Nice!",
+          "combo": 1,
+          "duration_s": 1.8,
+          "emotion_tag": "approving",
+          "facing_target": "player",
+          "intensity": 0.582,
+          "npc_id": "june",
+          "reaction_type": "clap",
+          "sees_from_zone": "ramp_deck",
+          "target_zone": "rail_bench_overlook"
+        },
+        {
+          "animation_clip_id": "UAL1_PickUp_Table",
+          "audio_cue": "sfx_board_tap",
+          "bark_text": "*tap tap tap*",
+          "combo": 1,
+          "duration_s": 1.8,
+          "emotion_tag": "approving",
+          "facing_target": "player",
+          "intensity": 0.527,
+          "npc_id": "nico",
+          "reaction_type": "board_tap",
+          "sees_from_zone": "ramp_deck",
+          "target_zone": "rail_bench_overlook"
+        }
+      ],
+      "t": 70.0,
+      "throttled": []
+    },
+    {
+      "combo": 2,
+      "crowd": {
+        "by_activity": {
+          "chatting": 0,
+          "filming": 1,
+          "resting_boombox": 1,
+          "sitting_ledge": 0,
+          "skating": 4,
+          "snacking": 1,
+          "warming_up": 0,
+          "watching_bowl": 1
+        },
+        "by_zone": {
+          "boombox_curb": 1,
+          "bowl_lip": 1,
+          "flatground_warmup": 1,
+          "rail_bench_overlook": 2,
+          "ramp_deck": 2,
+          "snack_shade": 1
+        },
+        "density": 1.0,
+        "energy": 0.862,
+        "phase": "midday",
+        "present": 8,
+        "present_ids": [
+          "marisol",
+          "theo_k",
+          "priya",
+          "gus",
+          "june",
+          "dev",
+          "lena",
+          "nico"
+        ]
+      },
+      "event": {
+        "air_height": 0.4,
+        "cleanliness": 0.9,
+        "player_id": "player",
+        "t": 72.5,
+        "trick": "50-50 grind",
+        "type": "trick_landed",
+        "zone": "rail_bench_overlook"
+      },
+      "event_index": 7,
+      "kind": "skate_event",
+      "phase": "midday",
+      "reactions": [
+        {
+          "animation_clip_id": "UAL1_PickUp_Table",
+          "audio_cue": "sfx_board_tap",
+          "bark_text": "*tap tap*",
+          "combo": 2,
+          "duration_s": 1.8,
+          "emotion_tag": "approving",
+          "facing_target": "player",
+          "intensity": 0.599,
+          "npc_id": "marisol",
+          "reaction_type": "board_tap",
+          "sees_from_zone": "bowl_lip",
+          "target_zone": "rail_bench_overlook"
+        },
+        {
+          "animation_clip_id": "UAL1_Interact",
+          "audio_cue": "sfx_clap",
+          "bark_text": "Smooth.",
+          "combo": 2,
+          "duration_s": 1.8,
+          "emotion_tag": "approving",
+          "facing_target": "player",
+          "intensity": 0.614,
+          "npc_id": "theo_k",
+          "reaction_type": "clap",
+          "sees_from_zone": "rail_bench_overlook",
+          "target_zone": "rail_bench_overlook"
+        },
+        {
+          "animation_clip_id": "UAL1_PickUp_Table",
+          "audio_cue": "sfx_board_tap",
+          "bark_text": "*tap tap*",
+          "combo": 2,
+          "duration_s": 1.8,
+          "emotion_tag": "approving",
+          "facing_target": "player",
+          "intensity": 0.65,
+          "npc_id": "priya",
+          "reaction_type": "board_tap",
+          "sees_from_zone": "rail_bench_overlook",
+          "target_zone": "rail_bench_overlook"
+        },
+        {
+          "animation_clip_id": "UAL1_PickUp_Table",
+          "audio_cue": "sfx_board_tap",
+          "bark_text": "*board tap*",
+          "combo": 2,
+          "duration_s": 1.8,
+          "emotion_tag": "approving",
+          "facing_target": "player",
+          "intensity": 0.57,
+          "npc_id": "gus",
+          "reaction_type": "board_tap",
+          "sees_from_zone": "boombox_curb",
+          "target_zone": "rail_bench_overlook"
+        },
+        {
+          "animation_clip_id": "UAL1_Interact",
+          "audio_cue": "sfx_clap",
+          "bark_text": "Nice!",
+          "combo": 2,
+          "duration_s": 1.8,
+          "emotion_tag": "approving",
+          "facing_target": "player",
+          "intensity": 0.613,
+          "npc_id": "june",
+          "reaction_type": "clap",
+          "sees_from_zone": "ramp_deck",
+          "target_zone": "rail_bench_overlook"
+        },
+        {
+          "animation_clip_id": "UAL1_PickUp_Table",
+          "audio_cue": "sfx_board_tap",
+          "bark_text": "*tap tap*",
+          "combo": 2,
+          "duration_s": 1.8,
+          "emotion_tag": "approving",
+          "facing_target": "player",
+          "intensity": 0.556,
+          "npc_id": "nico",
+          "reaction_type": "board_tap",
+          "sees_from_zone": "ramp_deck",
+          "target_zone": "rail_bench_overlook"
+        }
+      ],
+      "t": 72.5,
+      "throttled": []
+    },
+    {
+      "combo": 3,
+      "crowd": {
+        "by_activity": {
+          "chatting": 0,
+          "filming": 1,
+          "resting_boombox": 1,
+          "sitting_ledge": 0,
+          "skating": 4,
+          "snacking": 1,
+          "warming_up": 0,
+          "watching_bowl": 1
+        },
+        "by_zone": {
+          "boombox_curb": 1,
+          "bowl_lip": 1,
+          "flatground_warmup": 1,
+          "rail_bench_overlook": 2,
+          "ramp_deck": 2,
+          "snack_shade": 1
+        },
+        "density": 1.0,
+        "energy": 0.98,
+        "phase": "midday",
+        "present": 8,
+        "present_ids": [
+          "marisol",
+          "theo_k",
+          "priya",
+          "gus",
+          "june",
+          "dev",
+          "lena",
+          "nico"
+        ]
+      },
+      "event": {
+        "air_height": 0.7,
+        "cleanliness": 0.9,
+        "player_id": "player",
+        "t": 75.0,
+        "trick": "heel flip",
+        "type": "trick_landed",
+        "zone": "rail_bench_overlook"
+      },
+      "event_index": 8,
+      "kind": "skate_event",
+      "phase": "midday",
+      "reactions": [
+        {
+          "animation_clip_id": "UAL1_Interact",
+          "audio_cue": "sfx_clap",
+          "bark_text": "Smooth.",
+          "combo": 3,
+          "duration_s": 1.8,
+          "emotion_tag": "approving",
+          "facing_target": "player",
+          "intensity": 0.668,
+          "npc_id": "marisol",
+          "reaction_type": "clap",
+          "sees_from_zone": "bowl_lip",
+          "target_zone": "rail_bench_overlook"
+        },
+        {
+          "animation_clip_id": "UAL1_PickUp_Table",
+          "audio_cue": "sfx_board_tap",
+          "bark_text": "*board tap*",
+          "combo": 3,
+          "duration_s": 1.8,
+          "emotion_tag": "approving",
+          "facing_target": "player",
+          "intensity": 0.685,
+          "npc_id": "theo_k",
+          "reaction_type": "board_tap",
+          "sees_from_zone": "rail_bench_overlook",
+          "target_zone": "rail_bench_overlook"
+        },
+        {
+          "animation_clip_id": "UAL2_Idle_TalkingPhone_Loop",
+          "audio_cue": "sfx_phone_shutter",
+          "bark_text": "Clipped it!",
+          "combo": 3,
+          "duration_s": 3.0,
+          "emotion_tag": "focused",
+          "facing_target": "player",
+          "intensity": 0.725,
+          "npc_id": "priya",
+          "reaction_type": "film_clip",
+          "sees_from_zone": "rail_bench_overlook",
+          "target_zone": "rail_bench_overlook"
+        },
+        {
+          "animation_clip_id": "UAL1_Interact",
+          "audio_cue": "sfx_clap",
+          "bark_text": "Smooth.",
+          "combo": 3,
+          "duration_s": 1.8,
+          "emotion_tag": "approving",
+          "facing_target": "player",
+          "intensity": 0.636,
+          "npc_id": "gus",
+          "reaction_type": "clap",
+          "sees_from_zone": "boombox_curb",
+          "target_zone": "rail_bench_overlook"
+        },
+        {
+          "animation_clip_id": "UAL1_Interact",
+          "audio_cue": "sfx_clap",
+          "bark_text": "Nice!",
+          "combo": 3,
+          "duration_s": 1.8,
+          "emotion_tag": "approving",
+          "facing_target": "player",
+          "intensity": 0.684,
+          "npc_id": "june",
+          "reaction_type": "clap",
+          "sees_from_zone": "ramp_deck",
+          "target_zone": "rail_bench_overlook"
+        },
+        {
+          "animation_clip_id": "UAL1_Interact",
+          "audio_cue": "sfx_clap",
+          "bark_text": "Nice!",
+          "combo": 3,
+          "duration_s": 1.8,
+          "emotion_tag": "approving",
+          "facing_target": "player",
+          "intensity": 0.62,
+          "npc_id": "nico",
+          "reaction_type": "clap",
+          "sees_from_zone": "ramp_deck",
+          "target_zone": "rail_bench_overlook"
+        }
+      ],
+      "t": 75.0,
+      "throttled": []
+    },
+    {
+      "combo": 3,
+      "crowd": {
+        "by_activity": {
+          "chatting": 0,
+          "filming": 1,
+          "resting_boombox": 1,
+          "sitting_ledge": 0,
+          "skating": 4,
+          "snacking": 1,
+          "warming_up": 0,
+          "watching_bowl": 1
+        },
+        "by_zone": {
+          "boombox_curb": 0,
+          "bowl_lip": 0,
+          "flatground_warmup": 1,
+          "rail_bench_overlook": 4,
+          "ramp_deck": 2,
+          "snack_shade": 1
+        },
+        "density": 1.0,
+        "energy": 1.0,
+        "phase": "midday",
+        "present": 8,
+        "present_ids": [
+          "marisol",
+          "theo_k",
+          "priya",
+          "gus",
+          "june",
+          "dev",
+          "lena",
+          "nico"
+        ]
+      },
+      "event": {
+        "combo": 3,
+        "player_id": "player",
+        "t": 75.5,
+        "trick": "rail line",
+        "type": "trick_combo_milestone",
+        "zone": "rail_bench_overlook"
+      },
+      "event_index": 9,
+      "gatherers": [
+        "gus",
+        "marisol"
+      ],
+      "kind": "skate_event",
+      "phase": "midday",
+      "reactions": [
+        {
+          "animation_clip_id": "UAL1_Jog_Fwd_Loop",
+          "audio_cue": "sfx_crowd_callout",
+          "bark_text": "Everybody to the rail & bench overlook!",
+          "combo": 3,
+          "duration_s": 4.0,
+          "emotion_tag": "excited",
+          "facing_target": "player",
+          "intensity": 1.0,
+          "npc_id": "marisol",
+          "park_wide": true,
+          "reaction_type": "gather",
+          "target_zone": "rail_bench_overlook"
+        },
+        {
+          "animation_clip_id": "UAL2_Idle_Rail_Call",
+          "audio_cue": "sfx_crowd_cheer_small",
+          "bark_text": "Keep it rolling!",
+          "combo": 3,
+          "duration_s": 3.0,
+          "emotion_tag": "stoked",
+          "facing_target": "player",
+          "intensity": 0.94,
+          "npc_id": "theo_k",
+          "park_wide": true,
+          "reaction_type": "park_callout",
+          "target_zone": "rail_bench_overlook"
+        },
+        {
+          "animation_clip_id": "UAL2_Idle_TalkingPhone_Loop",
+          "audio_cue": "sfx_phone_shutter",
+          "bark_text": "Clipped it!",
+          "combo": 3,
+          "duration_s": 3.0,
+          "emotion_tag": "focused",
+          "facing_target": "player",
+          "intensity": 0.965,
+          "npc_id": "priya",
+          "park_wide": true,
+          "reaction_type": "film_clip",
+          "target_zone": "rail_bench_overlook"
+        },
+        {
+          "animation_clip_id": "UAL1_Jog_Fwd_Loop",
+          "audio_cue": "sfx_crowd_callout",
+          "bark_text": "Yo, come see this!",
+          "combo": 3,
+          "duration_s": 4.0,
+          "emotion_tag": "excited",
+          "facing_target": "player",
+          "intensity": 0.99,
+          "npc_id": "gus",
+          "park_wide": true,
+          "reaction_type": "gather",
+          "target_zone": "rail_bench_overlook"
+        },
+        {
+          "animation_clip_id": "UAL2_Idle_Rail_Call",
+          "audio_cue": "sfx_crowd_cheer_small",
+          "bark_text": "Combo's building!",
+          "combo": 3,
+          "duration_s": 3.0,
+          "emotion_tag": "stoked",
+          "facing_target": "player",
+          "intensity": 1.0,
+          "npc_id": "june",
+          "park_wide": true,
+          "reaction_type": "park_callout",
+          "target_zone": "rail_bench_overlook"
+        },
+        {
+          "animation_clip_id": "UAL2_Idle_Rail_Call",
+          "audio_cue": "sfx_crowd_cheer_small",
+          "bark_text": "Three in a row!",
+          "combo": 3,
+          "duration_s": 3.0,
+          "emotion_tag": "stoked",
+          "facing_target": "rail_bench_overlook",
+          "intensity": 0.765,
+          "npc_id": "dev",
+          "park_wide": true,
+          "reaction_type": "park_callout",
+          "target_zone": "rail_bench_overlook"
+        },
+        {
+          "animation_clip_id": "UAL2_Idle_Rail_Call",
+          "audio_cue": "sfx_crowd_cheer_small",
+          "bark_text": "Three in a row!",
+          "combo": 3,
+          "duration_s": 3.0,
+          "emotion_tag": "stoked",
+          "facing_target": "rail_bench_overlook",
+          "intensity": 0.79,
+          "npc_id": "lena",
+          "park_wide": true,
+          "reaction_type": "park_callout",
+          "target_zone": "rail_bench_overlook"
+        },
+        {
+          "animation_clip_id": "UAL2_Idle_Rail_Call",
+          "audio_cue": "sfx_crowd_cheer_small",
+          "bark_text": "Three in a row!",
+          "combo": 3,
+          "duration_s": 3.0,
+          "emotion_tag": "stoked",
+          "facing_target": "player",
+          "intensity": 0.978,
+          "npc_id": "nico",
+          "park_wide": true,
+          "reaction_type": "park_callout",
+          "target_zone": "rail_bench_overlook"
+        }
+      ],
+      "t": 75.5,
+      "throttled": []
+    },
+    {
+      "crowd": {
+        "by_activity": {
+          "chatting": 0,
+          "filming": 1,
+          "resting_boombox": 1,
+          "sitting_ledge": 0,
+          "skating": 4,
+          "snacking": 1,
+          "warming_up": 0,
+          "watching_bowl": 1
+        },
+        "by_zone": {
+          "boombox_curb": 1,
+          "bowl_lip": 1,
+          "flatground_warmup": 1,
+          "rail_bench_overlook": 2,
+          "ramp_deck": 2,
+          "snack_shade": 1
+        },
+        "density": 1.0,
+        "energy": 0.65,
+        "phase": "midday",
+        "present": 8,
+        "present_ids": [
+          "marisol",
+          "theo_k",
+          "priya",
+          "gus",
+          "june",
+          "dev",
+          "lena",
+          "nico"
+        ]
+      },
+      "event": {
+        "player_id": "player",
+        "t": 90.0,
+        "type": "near_miss",
+        "zone": "boombox_curb"
+      },
+      "event_index": 10,
+      "kind": "skate_event",
+      "phase": "midday",
+      "reactions": [
+        {
+          "animation_clip_id": "127_13",
+          "audio_cue": "sfx_voice_heads_up",
+          "bark_text": "Whoa, heads up!",
+          "duration_s": 1.0,
+          "emotion_tag": "startled",
+          "facing_target": "player",
+          "intensity": 0.6,
+          "npc_id": "gus",
+          "reaction_type": "sidestep",
+          "sees_from_zone": "boombox_curb",
+          "target_zone": "boombox_curb"
+        }
+      ],
+      "t": 90.0,
+      "throttled": []
+    },
+    {
+      "board_flew": true,
+      "crowd": {
+        "by_activity": {
+          "chatting": 0,
+          "filming": 1,
+          "resting_boombox": 1,
+          "sitting_ledge": 0,
+          "skating": 4,
+          "snacking": 1,
+          "warming_up": 0,
+          "watching_bowl": 1
+        },
+        "by_zone": {
+          "boombox_curb": 1,
+          "bowl_lip": 2,
+          "flatground_warmup": 1,
+          "rail_bench_overlook": 2,
+          "ramp_deck": 1,
+          "snack_shade": 1
+        },
+        "density": 1.0,
+        "energy": 0.5,
+        "phase": "midday",
+        "present": 8,
+        "present_ids": [
+          "marisol",
+          "theo_k",
+          "priya",
+          "gus",
+          "june",
+          "dev",
+          "lena",
+          "nico"
+        ]
+      },
+      "event": {
+        "board_flew": true,
+        "player_id": "player",
+        "severity": "hard",
+        "t": 100.0,
+        "type": "bail",
+        "zone": "bowl_lip"
+      },
+      "event_index": 11,
+      "helper": "june",
+      "kind": "skate_event",
+      "phase": "midday",
+      "reactions": [
+        {
+          "animation_clip_id": "UAL2_Hit_Knockback",
+          "audio_cue": "sfx_crowd_ooh_loud",
+          "bark_text": "Yikes...",
+          "duration_s": 1.5,
+          "emotion_tag": "shocked",
+          "facing_target": "player",
+          "intensity": 0.6,
+          "npc_id": "marisol",
+          "reaction_type": "wince",
+          "sees_from_zone": "bowl_lip",
+          "target_zone": "bowl_lip"
+        },
+        {
+          "animation_clip_id": "UAL2_Hit_Knockback",
+          "audio_cue": "sfx_crowd_ooh_loud",
+          "bark_text": "Ohh, that hurt.",
+          "duration_s": 1.5,
+          "emotion_tag": "shocked",
+          "facing_target": "player",
+          "intensity": 0.57,
+          "npc_id": "theo_k",
+          "reaction_type": "wince",
+          "sees_from_zone": "rail_bench_overlook",
+          "target_zone": "bowl_lip"
+        },
+        {
+          "animation_clip_id": "UAL2_Hit_Knockback",
+          "audio_cue": "sfx_crowd_ooh_loud",
+          "bark_text": "Ohh, that hurt.",
+          "duration_s": 1.5,
+          "emotion_tag": "shocked",
+          "facing_target": "player",
+          "intensity": 0.6,
+          "npc_id": "priya",
+          "reaction_type": "wince",
+          "sees_from_zone": "rail_bench_overlook",
+          "target_zone": "bowl_lip"
+        },
+        {
+          "animation_clip_id": "UAL2_Hit_Knockback",
+          "audio_cue": "sfx_crowd_ooh_loud",
+          "bark_text": "OOOH!",
+          "duration_s": 1.5,
+          "emotion_tag": "shocked",
+          "facing_target": "player",
+          "intensity": 0.675,
+          "npc_id": "june",
+          "reaction_type": "wince",
+          "sees_from_zone": "ramp_deck",
+          "target_zone": "bowl_lip"
+        },
+        {
+          "animation_clip_id": "UAL2_Hit_Knockback",
+          "audio_cue": "sfx_crowd_ooh_loud",
+          "bark_text": "Yikes...",
+          "duration_s": 1.5,
+          "emotion_tag": "shocked",
+          "facing_target": "player",
+          "intensity": 0.63,
+          "npc_id": "nico",
+          "reaction_type": "wince",
+          "sees_from_zone": "ramp_deck",
+          "target_zone": "bowl_lip"
+        },
+        {
+          "animation_clip_id": "UAL1_Fixing_Kneeling",
+          "audio_cue": "sfx_voice_concern",
+          "bark_text": "Anything hurt?",
+          "duration_s": 5.0,
+          "emotion_tag": "caring",
+          "facing_target": "player",
+          "intensity": 0.85,
+          "moves_to_zone": "bowl_lip",
+          "npc_id": "june",
+          "reaction_type": "kneel_check_in",
+          "target_zone": "bowl_lip"
+        },
+        {
+          "animation_clip_id": "02_06",
+          "audio_cue": "sfx_board_pickup",
+          "bark_text": "Here's your board, champ.",
+          "duration_s": 4.0,
+          "emotion_tag": "helpful",
+          "facing_target": "board",
+          "intensity": 0.6,
+          "moves_to_zone": "bowl_lip",
+          "npc_id": "marisol",
+          "reaction_type": "retrieve_board",
+          "target_zone": "bowl_lip"
+        },
+        {
+          "animation_clip_id": "141_16",
+          "audio_cue": "sfx_voice_encourage",
+          "bark_text": "You'll stick it next try!",
+          "duration_s": 2.0,
+          "emotion_tag": "supportive",
+          "facing_target": "player",
+          "intensity": 0.55,
+          "npc_id": "nico",
+          "reaction_type": "encourage",
+          "target_zone": "bowl_lip"
+        }
+      ],
+      "retriever": "marisol",
+      "return_cooldown_s": 8.0,
+      "severity": "hard",
+      "t": 100.0,
+      "throttled": []
+    },
+    {
+      "crowd": {
+        "by_activity": {
+          "chatting": 0,
+          "filming": 1,
+          "resting_boombox": 1,
+          "sitting_ledge": 0,
+          "skating": 3,
+          "snacking": 0,
+          "warming_up": 0,
+          "watching_bowl": 2
+        },
+        "by_zone": {
+          "boombox_curb": 1,
+          "bowl_lip": 3,
+          "flatground_warmup": 0,
+          "rail_bench_overlook": 2,
+          "ramp_deck": 1,
+          "snack_shade": 0
+        },
+        "density": 0.875,
+        "energy": 0.85,
+        "phase": "golden_hour",
+        "present": 7,
+        "present_ids": [
+          "marisol",
+          "theo_k",
+          "priya",
+          "gus",
+          "june",
+          "dev",
+          "nico"
+        ]
+      },
+      "event_index": 12,
+      "from_phase": "midday",
+      "hangouts": {
+        "dev": {
+          "activity": "watching_bowl",
+          "idle_clip_id": "UAL2_Idle_FoldArms_Loop",
+          "present": true,
+          "zone": "rail_bench_overlook"
+        },
+        "gus": {
+          "activity": "resting_boombox",
+          "idle_clip_id": "82_05",
+          "present": true,
+          "zone": "boombox_curb"
+        },
+        "june": {
+          "activity": "skating",
+          "idle_clip_id": "134_06",
+          "present": true,
+          "zone": "ramp_deck"
+        },
+        "lena": {
+          "activity": null,
+          "idle_clip_id": null,
+          "present": false,
+          "zone": null
+        },
+        "marisol": {
+          "activity": "skating",
+          "idle_clip_id": "134_06",
+          "present": true,
+          "zone": "bowl_lip"
+        },
+        "nico": {
+          "activity": "watching_bowl",
+          "idle_clip_id": "UAL2_Idle_FoldArms_Loop",
+          "present": true,
+          "zone": "bowl_lip"
+        },
+        "priya": {
+          "activity": "filming",
+          "idle_clip_id": "UAL2_Idle_TalkingPhone_Loop",
+          "present": true,
+          "zone": "bowl_lip"
+        },
+        "theo_k": {
+          "activity": "skating",
+          "idle_clip_id": "134_06",
+          "present": true,
+          "zone": "rail_bench_overlook"
+        }
+      },
+      "kind": "time_of_day",
+      "moves": [
+        {
+          "from": {
+            "activity": "filming",
+            "present": true,
+            "zone": "rail_bench_overlook"
+          },
+          "npc_id": "priya",
+          "to": {
+            "activity": "filming",
+            "present": true,
+            "zone": "bowl_lip"
+          }
+        },
+        {
+          "from": {
+            "activity": "snacking",
+            "present": true,
+            "zone": "snack_shade"
+          },
+          "npc_id": "dev",
+          "to": {
+            "activity": "watching_bowl",
+            "present": true,
+            "zone": "rail_bench_overlook"
+          }
+        },
+        {
+          "from": {
+            "activity": "skating",
+            "present": true,
+            "zone": "flatground_warmup"
+          },
+          "npc_id": "lena",
+          "to": {
+            "activity": null,
+            "present": false,
+            "zone": null
+          }
+        },
+        {
+          "from": {
+            "activity": "watching_bowl",
+            "present": true,
+            "zone": "ramp_deck"
+          },
+          "npc_id": "nico",
+          "to": {
+            "activity": "watching_bowl",
+            "present": true,
+            "zone": "bowl_lip"
+          }
+        }
+      ],
+      "phase": "golden_hour",
+      "reactions": [
+        {
+          "activity": "filming",
+          "animation_clip_id": "UAL1_Walk_Loop",
+          "audio_cue": "",
+          "bark_text": "",
+          "duration_s": 4.0,
+          "emotion_tag": "relaxed",
+          "facing_target": "bowl_lip",
+          "idle_clip_id": "UAL2_Idle_TalkingPhone_Loop",
+          "intensity": 0.3,
+          "npc_id": "priya",
+          "reaction_type": "rotate_hangout",
+          "target_zone": "bowl_lip"
+        },
+        {
+          "activity": "watching_bowl",
+          "animation_clip_id": "UAL1_Walk_Loop",
+          "audio_cue": "",
+          "bark_text": "",
+          "duration_s": 4.0,
+          "emotion_tag": "relaxed",
+          "facing_target": "rail_bench_overlook",
+          "idle_clip_id": "UAL2_Idle_FoldArms_Loop",
+          "intensity": 0.3,
+          "npc_id": "dev",
+          "reaction_type": "rotate_hangout",
+          "target_zone": "rail_bench_overlook"
+        },
+        {
+          "animation_clip_id": "UAL1_Walk_Loop",
+          "audio_cue": "",
+          "bark_text": "",
+          "duration_s": 3.0,
+          "emotion_tag": "calm",
+          "facing_target": "exit",
+          "intensity": 0.2,
+          "npc_id": "lena",
+          "reaction_type": "leave_park",
+          "target_zone": "flatground_warmup"
+        },
+        {
+          "activity": "watching_bowl",
+          "animation_clip_id": "UAL1_Walk_Loop",
+          "audio_cue": "",
+          "bark_text": "",
+          "duration_s": 4.0,
+          "emotion_tag": "relaxed",
+          "facing_target": "bowl_lip",
+          "idle_clip_id": "UAL2_Idle_FoldArms_Loop",
+          "intensity": 0.3,
+          "npc_id": "nico",
+          "reaction_type": "rotate_hangout",
+          "target_zone": "bowl_lip"
+        }
+      ],
+      "t": 120.0
+    },
+    {
+      "combo": 1,
+      "crowd": {
+        "by_activity": {
+          "chatting": 0,
+          "filming": 1,
+          "resting_boombox": 1,
+          "sitting_ledge": 0,
+          "skating": 3,
+          "snacking": 0,
+          "warming_up": 0,
+          "watching_bowl": 2
+        },
+        "by_zone": {
+          "boombox_curb": 1,
+          "bowl_lip": 3,
+          "flatground_warmup": 0,
+          "rail_bench_overlook": 2,
+          "ramp_deck": 1,
+          "snack_shade": 0
+        },
+        "density": 0.875,
+        "energy": 0.988,
+        "phase": "golden_hour",
+        "present": 7,
+        "present_ids": [
+          "marisol",
+          "theo_k",
+          "priya",
+          "gus",
+          "june",
+          "dev",
+          "nico"
+        ]
+      },
+      "event": {
+        "air_height": 1.8,
+        "cleanliness": 0.95,
+        "player_id": "player",
+        "t": 130.0,
+        "trick": "frontside air",
+        "type": "trick_landed",
+        "zone": "bowl_lip"
+      },
+      "event_index": 13,
+      "kind": "skate_event",
+      "phase": "golden_hour",
+      "reactions": [
+        {
+          "animation_clip_id": "UAL2_Idle_Rail_Call",
+          "audio_cue": "sfx_crowd_cheer_big",
+          "bark_text": "That's the one!",
+          "combo": 1,
+          "duration_s": 2.5,
+          "emotion_tag": "stoked",
+          "facing_target": "player",
+          "intensity": 0.891,
+          "npc_id": "marisol",
+          "reaction_type": "cheer",
+          "sees_from_zone": "bowl_lip",
+          "target_zone": "bowl_lip"
+        },
+        {
+          "animation_clip_id": "UAL1_PickUp_Table",
+          "audio_cue": "sfx_board_tap",
+          "bark_text": "*tap tap*",
+          "combo": 1,
+          "duration_s": 1.8,
+          "emotion_tag": "approving",
+          "facing_target": "player",
+          "intensity": 0.631,
+          "npc_id": "theo_k",
+          "reaction_type": "board_tap",
+          "sees_from_zone": "rail_bench_overlook",
+          "target_zone": "bowl_lip"
+        },
+        {
+          "animation_clip_id": "UAL2_Idle_TalkingPhone_Loop",
+          "audio_cue": "sfx_phone_shutter",
+          "bark_text": "Got it on film!",
+          "combo": 1,
+          "duration_s": 3.0,
+          "emotion_tag": "focused",
+          "facing_target": "player",
+          "intensity": 0.802,
+          "npc_id": "priya",
+          "reaction_type": "film_clip",
+          "sees_from_zone": "bowl_lip",
+          "target_zone": "bowl_lip"
+        },
+        {
+          "animation_clip_id": "UAL2_Idle_Rail_Call",
+          "audio_cue": "sfx_crowd_cheer_big",
+          "bark_text": "HUGE air!",
+          "combo": 1,
+          "duration_s": 2.5,
+          "emotion_tag": "stoked",
+          "facing_target": "player",
+          "intensity": 0.756,
+          "npc_id": "june",
+          "reaction_type": "cheer",
+          "sees_from_zone": "ramp_deck",
+          "target_zone": "bowl_lip"
+        },
+        {
+          "animation_clip_id": "UAL1_PickUp_Table",
+          "audio_cue": "sfx_board_tap",
+          "bark_text": "*board tap*",
+          "combo": 1,
+          "duration_s": 1.8,
+          "emotion_tag": "approving",
+          "facing_target": "player",
+          "intensity": 0.596,
+          "npc_id": "dev",
+          "reaction_type": "board_tap",
+          "sees_from_zone": "rail_bench_overlook",
+          "target_zone": "bowl_lip"
+        },
+        {
+          "animation_clip_id": "UAL2_Idle_Rail_Call",
+          "audio_cue": "sfx_crowd_cheer_big",
+          "bark_text": "That's the one!",
+          "combo": 1,
+          "duration_s": 2.5,
+          "emotion_tag": "stoked",
+          "facing_target": "player",
+          "intensity": 0.824,
+          "npc_id": "nico",
+          "reaction_type": "cheer",
+          "sees_from_zone": "bowl_lip",
+          "target_zone": "bowl_lip"
+        }
+      ],
+      "t": 130.0,
+      "throttled": []
+    },
+    {
+      "combo": 2,
+      "crowd": {
+        "by_activity": {
+          "chatting": 0,
+          "filming": 1,
+          "resting_boombox": 1,
+          "sitting_ledge": 0,
+          "skating": 3,
+          "snacking": 0,
+          "warming_up": 0,
+          "watching_bowl": 2
+        },
+        "by_zone": {
+          "boombox_curb": 1,
+          "bowl_lip": 3,
+          "flatground_warmup": 0,
+          "rail_bench_overlook": 2,
+          "ramp_deck": 1,
+          "snack_shade": 0
+        },
+        "density": 0.875,
+        "energy": 1.0,
+        "phase": "golden_hour",
+        "present": 7,
+        "present_ids": [
+          "marisol",
+          "theo_k",
+          "priya",
+          "gus",
+          "june",
+          "dev",
+          "nico"
+        ]
+      },
+      "event": {
+        "air_height": 0.8,
+        "cleanliness": 0.9,
+        "player_id": "player",
+        "t": 133.0,
+        "trick": "tail slide",
+        "type": "trick_landed",
+        "zone": "bowl_lip"
+      },
+      "event_index": 14,
+      "kind": "skate_event",
+      "phase": "golden_hour",
+      "reactions": [
+        {
+          "animation_clip_id": "UAL2_Yes",
+          "audio_cue": "sfx_crowd_cheer_small",
+          "bark_text": "That was buttery!",
+          "combo": 2,
+          "duration_s": 2.5,
+          "emotion_tag": "stoked",
+          "facing_target": "player",
+          "intensity": 0.799,
+          "npc_id": "marisol",
+          "reaction_type": "cheer",
+          "sees_from_zone": "bowl_lip",
+          "target_zone": "bowl_lip"
+        },
+        {
+          "animation_clip_id": "UAL1_Interact",
+          "audio_cue": "sfx_clap",
+          "bark_text": "Nice!",
+          "combo": 2,
+          "duration_s": 1.8,
+          "emotion_tag": "approving",
+          "facing_target": "player",
+          "intensity": 0.573,
+          "npc_id": "theo_k",
+          "reaction_type": "clap",
+          "sees_from_zone": "rail_bench_overlook",
+          "target_zone": "bowl_lip"
+        },
+        {
+          "animation_clip_id": "UAL2_Yes",
+          "audio_cue": "sfx_crowd_cheer_small",
+          "bark_text": "Clean!",
+          "combo": 2,
+          "duration_s": 2.5,
+          "emotion_tag": "stoked",
+          "facing_target": "player",
+          "intensity": 0.721,
+          "npc_id": "priya",
+          "reaction_type": "cheer",
+          "sees_from_zone": "bowl_lip",
+          "target_zone": "bowl_lip"
+        },
+        {
+          "animation_clip_id": "UAL1_PickUp_Table",
+          "audio_cue": "sfx_board_tap",
+          "bark_text": "*board tap*",
+          "combo": 2,
+          "duration_s": 1.8,
+          "emotion_tag": "approving",
+          "facing_target": "player",
+          "intensity": 0.681,
+          "npc_id": "june",
+          "reaction_type": "board_tap",
+          "sees_from_zone": "ramp_deck",
+          "target_zone": "bowl_lip"
+        },
+        {
+          "animation_clip_id": "UAL1_Interact",
+          "audio_cue": "sfx_clap",
+          "bark_text": "Smooth.",
+          "combo": 2,
+          "duration_s": 1.8,
+          "emotion_tag": "approving",
+          "facing_target": "player",
+          "intensity": 0.542,
+          "npc_id": "dev",
+          "reaction_type": "clap",
+          "sees_from_zone": "rail_bench_overlook",
+          "target_zone": "bowl_lip"
+        },
+        {
+          "animation_clip_id": "UAL2_Yes",
+          "audio_cue": "sfx_crowd_cheer_small",
+          "bark_text": "That was buttery!",
+          "combo": 2,
+          "duration_s": 2.5,
+          "emotion_tag": "stoked",
+          "facing_target": "player",
+          "intensity": 0.741,
+          "npc_id": "nico",
+          "reaction_type": "cheer",
+          "sees_from_zone": "bowl_lip",
+          "target_zone": "bowl_lip"
+        }
+      ],
+      "t": 133.0,
+      "throttled": []
+    },
+    {
+      "combo": 3,
+      "crowd": {
+        "by_activity": {
+          "chatting": 0,
+          "filming": 1,
+          "resting_boombox": 1,
+          "sitting_ledge": 0,
+          "skating": 3,
+          "snacking": 0,
+          "warming_up": 0,
+          "watching_bowl": 2
+        },
+        "by_zone": {
+          "boombox_curb": 1,
+          "bowl_lip": 3,
+          "flatground_warmup": 0,
+          "rail_bench_overlook": 2,
+          "ramp_deck": 1,
+          "snack_shade": 0
+        },
+        "density": 0.875,
+        "energy": 1.0,
+        "phase": "golden_hour",
+        "present": 7,
+        "present_ids": [
+          "marisol",
+          "theo_k",
+          "priya",
+          "gus",
+          "june",
+          "dev",
+          "nico"
+        ]
+      },
+      "event": {
+        "air_height": 1.1,
+        "cleanliness": 0.92,
+        "player_id": "player",
+        "t": 136.0,
+        "trick": "lien to tail",
+        "type": "trick_landed",
+        "zone": "bowl_lip"
+      },
+      "event_index": 15,
+      "kind": "skate_event",
+      "phase": "golden_hour",
+      "reactions": [
+        {
+          "animation_clip_id": "UAL2_Idle_Rail_Call",
+          "audio_cue": "sfx_crowd_cheer_big",
+          "bark_text": "OHHH! HUGE!",
+          "combo": 3,
+          "duration_s": 2.5,
+          "emotion_tag": "stoked",
+          "facing_target": "player",
+          "intensity": 0.878,
+          "npc_id": "marisol",
+          "reaction_type": "cheer",
+          "sees_from_zone": "bowl_lip",
+          "target_zone": "bowl_lip"
+        },
+        {
+          "animation_clip_id": "UAL1_PickUp_Table",
+          "audio_cue": "sfx_board_tap",
+          "bark_text": "*tap tap*",
+          "combo": 3,
+          "duration_s": 1.8,
+          "emotion_tag": "approving",
+          "facing_target": "player",
+          "intensity": 0.626,
+          "npc_id": "theo_k",
+          "reaction_type": "board_tap",
+          "sees_from_zone": "rail_bench_overlook",
+          "target_zone": "bowl_lip"
+        },
+        {
+          "animation_clip_id": "UAL2_Idle_TalkingPhone_Loop",
+          "audio_cue": "sfx_phone_shutter",
+          "bark_text": "That's going in the edit!",
+          "combo": 3,
+          "duration_s": 3.0,
+          "emotion_tag": "focused",
+          "facing_target": "player",
+          "intensity": 0.792,
+          "npc_id": "priya",
+          "reaction_type": "film_clip",
+          "sees_from_zone": "bowl_lip",
+          "target_zone": "bowl_lip"
+        },
+        {
+          "animation_clip_id": "UAL2_Idle_Rail_Call",
+          "audio_cue": "sfx_crowd_cheer_big",
+          "bark_text": "HUGE air!",
+          "combo": 3,
+          "duration_s": 2.5,
+          "emotion_tag": "stoked",
+          "facing_target": "player",
+          "intensity": 0.747,
+          "npc_id": "june",
+          "reaction_type": "cheer",
+          "sees_from_zone": "ramp_deck",
+          "target_zone": "bowl_lip"
+        },
+        {
+          "animation_clip_id": "UAL1_PickUp_Table",
+          "audio_cue": "sfx_board_tap",
+          "bark_text": "*tap tap*",
+          "combo": 3,
+          "duration_s": 1.8,
+          "emotion_tag": "approving",
+          "facing_target": "player",
+          "intensity": 0.592,
+          "npc_id": "dev",
+          "reaction_type": "board_tap",
+          "sees_from_zone": "rail_bench_overlook",
+          "target_zone": "bowl_lip"
+        },
+        {
+          "animation_clip_id": "UAL2_Idle_Rail_Call",
+          "audio_cue": "sfx_crowd_cheer_big",
+          "bark_text": "HUGE air!",
+          "combo": 3,
+          "duration_s": 2.5,
+          "emotion_tag": "stoked",
+          "facing_target": "player",
+          "intensity": 0.813,
+          "npc_id": "nico",
+          "reaction_type": "cheer",
+          "sees_from_zone": "bowl_lip",
+          "target_zone": "bowl_lip"
+        }
+      ],
+      "t": 136.0,
+      "throttled": []
+    },
+    {
+      "combo": 5,
+      "crowd": {
+        "by_activity": {
+          "chatting": 0,
+          "filming": 1,
+          "resting_boombox": 1,
+          "sitting_ledge": 0,
+          "skating": 3,
+          "snacking": 0,
+          "warming_up": 0,
+          "watching_bowl": 2
+        },
+        "by_zone": {
+          "boombox_curb": 1,
+          "bowl_lip": 5,
+          "flatground_warmup": 0,
+          "rail_bench_overlook": 0,
+          "ramp_deck": 1,
+          "snack_shade": 0
+        },
+        "density": 0.875,
+        "energy": 1.0,
+        "phase": "golden_hour",
+        "present": 7,
+        "present_ids": [
+          "marisol",
+          "theo_k",
+          "priya",
+          "gus",
+          "june",
+          "dev",
+          "nico"
+        ]
+      },
+      "event": {
+        "combo": 5,
+        "player_id": "player",
+        "t": 138.0,
+        "trick": "bowl run",
+        "type": "trick_combo_milestone",
+        "zone": "bowl_lip"
+      },
+      "event_index": 16,
+      "gatherers": [
+        "dev",
+        "theo_k"
+      ],
+      "kind": "skate_event",
+      "phase": "golden_hour",
+      "reactions": [
+        {
+          "animation_clip_id": "UAL1_Dance_Loop",
+          "audio_cue": "sfx_crowd_roar",
+          "bark_text": "Unreal chain!",
+          "combo": 5,
+          "duration_s": 3.0,
+          "emotion_tag": "ecstatic",
+          "facing_target": "player",
+          "intensity": 1.0,
+          "npc_id": "marisol",
+          "park_wide": true,
+          "reaction_type": "park_callout",
+          "target_zone": "bowl_lip"
+        },
+        {
+          "animation_clip_id": "UAL1_Jog_Fwd_Loop",
+          "audio_cue": "sfx_crowd_callout",
+          "bark_text": "Everybody to the bowl lip!",
+          "combo": 5,
+          "duration_s": 4.0,
+          "emotion_tag": "excited",
+          "facing_target": "player",
+          "intensity": 1.0,
+          "npc_id": "theo_k",
+          "park_wide": true,
+          "reaction_type": "gather",
+          "target_zone": "bowl_lip"
+        },
+        {
+          "animation_clip_id": "UAL2_Idle_TalkingPhone_Loop",
+          "audio_cue": "sfx_phone_shutter",
+          "bark_text": "That's going in the edit!",
+          "combo": 5,
+          "duration_s": 3.0,
+          "emotion_tag": "focused",
+          "facing_target": "player",
+          "intensity": 1.0,
+          "npc_id": "priya",
+          "park_wide": true,
+          "reaction_type": "film_clip",
+          "target_zone": "bowl_lip"
+        },
+        {
+          "animation_clip_id": "UAL1_Dance_Loop",
+          "audio_cue": "sfx_crowd_roar",
+          "bark_text": "FIVE COMBO! Park's watching!",
+          "combo": 5,
+          "duration_s": 3.0,
+          "emotion_tag": "ecstatic",
+          "facing_target": "bowl_lip",
+          "intensity": 1.0,
+          "npc_id": "gus",
+          "park_wide": true,
+          "reaction_type": "park_callout",
+          "target_zone": "bowl_lip"
+        },
+        {
+          "animation_clip_id": "UAL1_Dance_Loop",
+          "audio_cue": "sfx_crowd_roar",
+          "bark_text": "Somebody get this on video!",
+          "combo": 5,
+          "duration_s": 3.0,
+          "emotion_tag": "ecstatic",
+          "facing_target": "player",
+          "intensity": 1.0,
+          "npc_id": "june",
+          "park_wide": true,
+          "reaction_type": "park_callout",
+          "target_zone": "bowl_lip"
+        },
+        {
+          "animation_clip_id": "UAL1_Jog_Fwd_Loop",
+          "audio_cue": "sfx_crowd_callout",
+          "bark_text": "Yo, come see this!",
+          "combo": 5,
+          "duration_s": 4.0,
+          "emotion_tag": "excited",
+          "facing_target": "player",
+          "intensity": 1.0,
+          "npc_id": "dev",
+          "park_wide": true,
+          "reaction_type": "gather",
+          "target_zone": "bowl_lip"
+        },
+        {
+          "animation_clip_id": "UAL1_Dance_Loop",
+          "audio_cue": "sfx_crowd_roar",
+          "bark_text": "Somebody get this on video!",
+          "combo": 5,
+          "duration_s": 3.0,
+          "emotion_tag": "ecstatic",
+          "facing_target": "player",
+          "intensity": 1.0,
+          "npc_id": "nico",
+          "park_wide": true,
+          "reaction_type": "park_callout",
+          "target_zone": "bowl_lip"
+        }
+      ],
+      "t": 138.0,
+      "throttled": []
+    },
+    {
+      "combo": 6,
+      "crowd": {
+        "by_activity": {
+          "chatting": 0,
+          "filming": 1,
+          "resting_boombox": 1,
+          "sitting_ledge": 0,
+          "skating": 3,
+          "snacking": 0,
+          "warming_up": 0,
+          "watching_bowl": 2
+        },
+        "by_zone": {
+          "boombox_curb": 1,
+          "bowl_lip": 5,
+          "flatground_warmup": 0,
+          "rail_bench_overlook": 0,
+          "ramp_deck": 1,
+          "snack_shade": 0
+        },
+        "density": 0.875,
+        "energy": 1.0,
+        "phase": "golden_hour",
+        "present": 7,
+        "present_ids": [
+          "marisol",
+          "theo_k",
+          "priya",
+          "gus",
+          "june",
+          "dev",
+          "nico"
+        ]
+      },
+      "event": {
+        "combo": 6,
+        "player_id": "player",
+        "t": 139.0,
+        "trick": "bowl run",
+        "type": "trick_combo_milestone",
+        "zone": "bowl_lip"
+      },
+      "event_index": 17,
+      "gatherers": [
+        "dev",
+        "theo_k"
+      ],
+      "kind": "skate_event",
+      "phase": "golden_hour",
+      "reactions": [],
+      "t": 139.0,
+      "throttled": [
+        "marisol",
+        "theo_k",
+        "priya",
+        "gus",
+        "june",
+        "dev",
+        "nico"
+      ]
+    },
+    {
+      "crowd": {
+        "by_activity": {
+          "chatting": 0,
+          "filming": 1,
+          "resting_boombox": 1,
+          "sitting_ledge": 0,
+          "skating": 3,
+          "snacking": 0,
+          "warming_up": 0,
+          "watching_bowl": 2
+        },
+        "by_zone": {
+          "boombox_curb": 1,
+          "bowl_lip": 3,
+          "flatground_warmup": 0,
+          "rail_bench_overlook": 2,
+          "ramp_deck": 1,
+          "snack_shade": 0
+        },
+        "density": 0.875,
+        "energy": 0.85,
+        "phase": "golden_hour",
+        "present": 7,
+        "present_ids": [
+          "marisol",
+          "theo_k",
+          "priya",
+          "gus",
+          "june",
+          "dev",
+          "nico"
+        ]
+      },
+      "event": {
+        "player_id": "player",
+        "t": 150.0,
+        "type": "carve_line",
+        "zone": "ramp_deck"
+      },
+      "event_index": 18,
+      "kind": "skate_event",
+      "phase": "golden_hour",
+      "reactions": [
+        {
+          "animation_clip_id": "UAL2_Idle_FoldArms_Loop",
+          "audio_cue": "sfx_voice_murmur",
+          "bark_text": "Okay, style.",
+          "duration_s": 1.2,
+          "emotion_tag": "impressed",
+          "facing_target": "player",
+          "intensity": 0.4,
+          "npc_id": "marisol",
+          "reaction_type": "impressed_nod",
+          "sees_from_zone": "bowl_lip",
+          "target_zone": "ramp_deck"
+        },
+        {
+          "animation_clip_id": "UAL2_Idle_FoldArms_Loop",
+          "audio_cue": "sfx_voice_murmur",
+          "bark_text": "Smooth carve.",
+          "duration_s": 1.2,
+          "emotion_tag": "impressed",
+          "facing_target": "player",
+          "intensity": 0.4,
+          "npc_id": "theo_k",
+          "reaction_type": "impressed_nod",
+          "sees_from_zone": "rail_bench_overlook",
+          "target_zone": "ramp_deck"
+        },
+        {
+          "animation_clip_id": "UAL2_Idle_FoldArms_Loop",
+          "audio_cue": "sfx_voice_murmur",
+          "bark_text": "Okay, style.",
+          "duration_s": 1.2,
+          "emotion_tag": "impressed",
+          "facing_target": "player",
+          "intensity": 0.4,
+          "npc_id": "priya",
+          "reaction_type": "impressed_nod",
+          "sees_from_zone": "bowl_lip",
+          "target_zone": "ramp_deck"
+        },
+        {
+          "animation_clip_id": "UAL2_Idle_FoldArms_Loop",
+          "audio_cue": "sfx_voice_murmur",
+          "bark_text": "Whoa.",
+          "duration_s": 1.2,
+          "emotion_tag": "impressed",
+          "facing_target": "player",
+          "intensity": 0.4,
+          "npc_id": "june",
+          "reaction_type": "impressed_nod",
+          "sees_from_zone": "ramp_deck",
+          "target_zone": "ramp_deck"
+        },
+        {
+          "animation_clip_id": "UAL2_Idle_FoldArms_Loop",
+          "audio_cue": "sfx_voice_murmur",
+          "bark_text": "Whoa.",
+          "duration_s": 1.2,
+          "emotion_tag": "impressed",
+          "facing_target": "player",
+          "intensity": 0.4,
+          "npc_id": "dev",
+          "reaction_type": "impressed_nod",
+          "sees_from_zone": "rail_bench_overlook",
+          "target_zone": "ramp_deck"
+        },
+        {
+          "animation_clip_id": "UAL2_Idle_FoldArms_Loop",
+          "audio_cue": "sfx_voice_murmur",
+          "bark_text": "Okay, style.",
+          "duration_s": 1.2,
+          "emotion_tag": "impressed",
+          "facing_target": "player",
+          "intensity": 0.4,
+          "npc_id": "nico",
+          "reaction_type": "impressed_nod",
+          "sees_from_zone": "bowl_lip",
+          "target_zone": "ramp_deck"
+        }
+      ],
+      "t": 150.0,
+      "throttled": []
+    },
+    {
+      "board_flew": false,
+      "crowd": {
+        "by_activity": {
+          "chatting": 0,
+          "filming": 1,
+          "resting_boombox": 1,
+          "sitting_ledge": 0,
+          "skating": 3,
+          "snacking": 0,
+          "warming_up": 0,
+          "watching_bowl": 2
+        },
+        "by_zone": {
+          "boombox_curb": 1,
+          "bowl_lip": 3,
+          "flatground_warmup": 0,
+          "rail_bench_overlook": 1,
+          "ramp_deck": 2,
+          "snack_shade": 0
+        },
+        "density": 0.875,
+        "energy": 0.7,
+        "phase": "golden_hour",
+        "present": 7,
+        "present_ids": [
+          "marisol",
+          "theo_k",
+          "priya",
+          "gus",
+          "june",
+          "dev",
+          "nico"
+        ]
+      },
+      "event": {
+        "board_flew": false,
+        "player_id": "player",
+        "severity": "hard",
+        "t": 160.0,
+        "type": "bail",
+        "zone": "ramp_deck"
+      },
+      "event_index": 19,
+      "helper": "dev",
+      "kind": "skate_event",
+      "phase": "golden_hour",
+      "reactions": [
+        {
+          "animation_clip_id": "UAL2_Hit_Knockback",
+          "audio_cue": "sfx_crowd_ooh_loud",
+          "bark_text": "Ohh, that hurt.",
+          "duration_s": 1.5,
+          "emotion_tag": "shocked",
+          "facing_target": "player",
+          "intensity": 0.6,
+          "npc_id": "marisol",
+          "reaction_type": "wince",
+          "sees_from_zone": "bowl_lip",
+          "target_zone": "ramp_deck"
+        },
+        {
+          "animation_clip_id": "UAL2_Hit_Knockback",
+          "audio_cue": "sfx_crowd_ooh_loud",
+          "bark_text": "OOOH!",
+          "duration_s": 1.5,
+          "emotion_tag": "shocked",
+          "facing_target": "player",
+          "intensity": 0.57,
+          "npc_id": "theo_k",
+          "reaction_type": "wince",
+          "sees_from_zone": "rail_bench_overlook",
+          "target_zone": "ramp_deck"
+        },
+        {
+          "animation_clip_id": "UAL2_Hit_Knockback",
+          "audio_cue": "sfx_crowd_ooh_loud",
+          "bark_text": "Ohh, that hurt.",
+          "duration_s": 1.5,
+          "emotion_tag": "shocked",
+          "facing_target": "player",
+          "intensity": 0.6,
+          "npc_id": "priya",
+          "reaction_type": "wince",
+          "sees_from_zone": "bowl_lip",
+          "target_zone": "ramp_deck"
+        },
+        {
+          "animation_clip_id": "UAL2_Hit_Knockback",
+          "audio_cue": "sfx_crowd_ooh_loud",
+          "bark_text": "Yikes...",
+          "duration_s": 1.5,
+          "emotion_tag": "shocked",
+          "facing_target": "player",
+          "intensity": 0.675,
+          "npc_id": "june",
+          "reaction_type": "wince",
+          "sees_from_zone": "ramp_deck",
+          "target_zone": "ramp_deck"
+        },
+        {
+          "animation_clip_id": "UAL2_Hit_Knockback",
+          "audio_cue": "sfx_crowd_ooh_loud",
+          "bark_text": "Yikes...",
+          "duration_s": 1.5,
+          "emotion_tag": "shocked",
+          "facing_target": "player",
+          "intensity": 0.735,
+          "npc_id": "dev",
+          "reaction_type": "wince",
+          "sees_from_zone": "rail_bench_overlook",
+          "target_zone": "ramp_deck"
+        },
+        {
+          "animation_clip_id": "UAL2_Hit_Knockback",
+          "audio_cue": "sfx_crowd_ooh_loud",
+          "bark_text": "Yikes...",
+          "duration_s": 1.5,
+          "emotion_tag": "shocked",
+          "facing_target": "player",
+          "intensity": 0.63,
+          "npc_id": "nico",
+          "reaction_type": "wince",
+          "sees_from_zone": "bowl_lip",
+          "target_zone": "ramp_deck"
+        },
+        {
+          "animation_clip_id": "UAL1_Fixing_Kneeling",
+          "audio_cue": "sfx_voice_concern",
+          "bark_text": "Don't move yet, you okay?",
+          "duration_s": 5.0,
+          "emotion_tag": "caring",
+          "facing_target": "player",
+          "intensity": 0.85,
+          "moves_to_zone": "ramp_deck",
+          "npc_id": "dev",
+          "reaction_type": "kneel_check_in",
+          "target_zone": "ramp_deck"
+        },
+        {
+          "animation_clip_id": "141_16",
+          "audio_cue": "sfx_voice_encourage",
+          "bark_text": "You'll stick it next try!",
+          "duration_s": 2.0,
+          "emotion_tag": "supportive",
+          "facing_target": "player",
+          "intensity": 0.55,
+          "npc_id": "june",
+          "reaction_type": "encourage",
+          "target_zone": "ramp_deck"
+        }
+      ],
+      "retriever": null,
+      "return_cooldown_s": 8.0,
+      "severity": "hard",
+      "t": 160.0,
+      "throttled": []
+    },
+    {
+      "crowd": {
+        "by_activity": {
+          "chatting": 2,
+          "filming": 0,
+          "resting_boombox": 1,
+          "sitting_ledge": 2,
+          "skating": 1,
+          "snacking": 0,
+          "warming_up": 0,
+          "watching_bowl": 0
+        },
+        "by_zone": {
+          "boombox_curb": 3,
+          "bowl_lip": 1,
+          "flatground_warmup": 0,
+          "rail_bench_overlook": 2,
+          "ramp_deck": 0,
+          "snack_shade": 0
+        },
+        "density": 0.75,
+        "energy": 0.45,
+        "phase": "dusk",
+        "present": 6,
+        "present_ids": [
+          "marisol",
+          "theo_k",
+          "priya",
+          "gus",
+          "june",
+          "nico"
+        ]
+      },
+      "event_index": 20,
+      "from_phase": "golden_hour",
+      "hangouts": {
+        "dev": {
+          "activity": null,
+          "idle_clip_id": null,
+          "present": false,
+          "zone": null
+        },
+        "gus": {
+          "activity": "resting_boombox",
+          "idle_clip_id": "82_05",
+          "present": true,
+          "zone": "boombox_curb"
+        },
+        "june": {
+          "activity": "chatting",
+          "idle_clip_id": "UAL1_Sitting_Talking_Loop",
+          "present": true,
+          "zone": "boombox_curb"
+        },
+        "lena": {
+          "activity": null,
+          "idle_clip_id": null,
+          "present": false,
+          "zone": null
+        },
+        "marisol": {
+          "activity": "skating",
+          "idle_clip_id": "134_06",
+          "present": true,
+          "zone": "bowl_lip"
+        },
+        "nico": {
+          "activity": "sitting_ledge",
+          "idle_clip_id": "UAL2_Idle_Rail_Loop",
+          "present": true,
+          "zone": "rail_bench_overlook"
+        },
+        "priya": {
+          "activity": "chatting",
+          "idle_clip_id": "UAL1_Sitting_Talking_Loop",
+          "present": true,
+          "zone": "boombox_curb"
+        },
+        "theo_k": {
+          "activity": "sitting_ledge",
+          "idle_clip_id": "UAL2_Idle_Rail_Loop",
+          "present": true,
+          "zone": "rail_bench_overlook"
+        }
+      },
+      "kind": "time_of_day",
+      "moves": [
+        {
+          "from": {
+            "activity": "skating",
+            "present": true,
+            "zone": "rail_bench_overlook"
+          },
+          "npc_id": "theo_k",
+          "to": {
+            "activity": "sitting_ledge",
+            "present": true,
+            "zone": "rail_bench_overlook"
+          }
+        },
+        {
+          "from": {
+            "activity": "filming",
+            "present": true,
+            "zone": "bowl_lip"
+          },
+          "npc_id": "priya",
+          "to": {
+            "activity": "chatting",
+            "present": true,
+            "zone": "boombox_curb"
+          }
+        },
+        {
+          "from": {
+            "activity": "skating",
+            "present": true,
+            "zone": "ramp_deck"
+          },
+          "npc_id": "june",
+          "to": {
+            "activity": "chatting",
+            "present": true,
+            "zone": "boombox_curb"
+          }
+        },
+        {
+          "from": {
+            "activity": "watching_bowl",
+            "present": true,
+            "zone": "rail_bench_overlook"
+          },
+          "npc_id": "dev",
+          "to": {
+            "activity": null,
+            "present": false,
+            "zone": null
+          }
+        },
+        {
+          "from": {
+            "activity": "watching_bowl",
+            "present": true,
+            "zone": "bowl_lip"
+          },
+          "npc_id": "nico",
+          "to": {
+            "activity": "sitting_ledge",
+            "present": true,
+            "zone": "rail_bench_overlook"
+          }
+        }
+      ],
+      "phase": "dusk",
+      "reactions": [
+        {
+          "activity": "sitting_ledge",
+          "animation_clip_id": "UAL1_Walk_Loop",
+          "audio_cue": "",
+          "bark_text": "",
+          "duration_s": 4.0,
+          "emotion_tag": "relaxed",
+          "facing_target": "rail_bench_overlook",
+          "idle_clip_id": "UAL2_Idle_Rail_Loop",
+          "intensity": 0.3,
+          "npc_id": "theo_k",
+          "reaction_type": "rotate_hangout",
+          "target_zone": "rail_bench_overlook"
+        },
+        {
+          "activity": "chatting",
+          "animation_clip_id": "UAL1_Walk_Loop",
+          "audio_cue": "",
+          "bark_text": "",
+          "duration_s": 4.0,
+          "emotion_tag": "relaxed",
+          "facing_target": "boombox_curb",
+          "idle_clip_id": "UAL1_Sitting_Talking_Loop",
+          "intensity": 0.3,
+          "npc_id": "priya",
+          "reaction_type": "rotate_hangout",
+          "target_zone": "boombox_curb"
+        },
+        {
+          "activity": "chatting",
+          "animation_clip_id": "UAL1_Walk_Loop",
+          "audio_cue": "",
+          "bark_text": "",
+          "duration_s": 4.0,
+          "emotion_tag": "relaxed",
+          "facing_target": "boombox_curb",
+          "idle_clip_id": "UAL1_Sitting_Talking_Loop",
+          "intensity": 0.3,
+          "npc_id": "june",
+          "reaction_type": "rotate_hangout",
+          "target_zone": "boombox_curb"
+        },
+        {
+          "animation_clip_id": "UAL1_Walk_Loop",
+          "audio_cue": "",
+          "bark_text": "",
+          "duration_s": 3.0,
+          "emotion_tag": "calm",
+          "facing_target": "exit",
+          "intensity": 0.2,
+          "npc_id": "dev",
+          "reaction_type": "leave_park",
+          "target_zone": "rail_bench_overlook"
+        },
+        {
+          "activity": "sitting_ledge",
+          "animation_clip_id": "UAL1_Walk_Loop",
+          "audio_cue": "",
+          "bark_text": "",
+          "duration_s": 4.0,
+          "emotion_tag": "relaxed",
+          "facing_target": "rail_bench_overlook",
+          "idle_clip_id": "UAL2_Idle_Rail_Loop",
+          "intensity": 0.3,
+          "npc_id": "nico",
+          "reaction_type": "rotate_hangout",
+          "target_zone": "rail_bench_overlook"
+        }
+      ],
+      "t": 180.0
+    },
+    {
+      "combo": 1,
+      "crowd": {
+        "by_activity": {
+          "chatting": 2,
+          "filming": 0,
+          "resting_boombox": 1,
+          "sitting_ledge": 2,
+          "skating": 1,
+          "snacking": 0,
+          "warming_up": 0,
+          "watching_bowl": 0
+        },
+        "by_zone": {
+          "boombox_curb": 3,
+          "bowl_lip": 1,
+          "flatground_warmup": 0,
+          "rail_bench_overlook": 2,
+          "ramp_deck": 0,
+          "snack_shade": 0
+        },
+        "density": 0.75,
+        "energy": 0.579,
+        "phase": "dusk",
+        "present": 6,
+        "present_ids": [
+          "marisol",
+          "theo_k",
+          "priya",
+          "gus",
+          "june",
+          "nico"
+        ]
+      },
+      "event": {
+        "air_height": 0.9,
+        "cleanliness": 0.8,
+        "player_id": "player",
+        "t": 190.0,
+        "trick": "rock and roll",
+        "type": "trick_landed",
+        "zone": "bowl_lip"
+      },
+      "event_index": 21,
+      "kind": "skate_event",
+      "phase": "dusk",
+      "reactions": [
+        {
+          "animation_clip_id": "UAL1_PickUp_Table",
+          "audio_cue": "sfx_board_tap",
+          "bark_text": "*board tap*",
+          "combo": 1,
+          "duration_s": 1.8,
+          "emotion_tag": "approving",
+          "facing_target": "player",
+          "intensity": 0.675,
+          "npc_id": "marisol",
+          "reaction_type": "board_tap",
+          "sees_from_zone": "bowl_lip",
+          "target_zone": "bowl_lip"
+        },
+        {
+          "animation_clip_id": "UAL1_Interact",
+          "audio_cue": "sfx_clap",
+          "bark_text": "Nice!",
+          "combo": 1,
+          "duration_s": 1.8,
+          "emotion_tag": "approving",
+          "facing_target": "player",
+          "intensity": 0.468,
+          "npc_id": "theo_k",
+          "reaction_type": "clap",
+          "sees_from_zone": "rail_bench_overlook",
+          "target_zone": "bowl_lip"
+        },
+        {
+          "animation_clip_id": "UAL1_Interact",
+          "audio_cue": "sfx_clap",
+          "bark_text": "Nice!",
+          "combo": 1,
+          "duration_s": 1.8,
+          "emotion_tag": "approving",
+          "facing_target": "player",
+          "intensity": 0.511,
+          "npc_id": "nico",
+          "reaction_type": "clap",
+          "sees_from_zone": "rail_bench_overlook",
+          "target_zone": "bowl_lip"
+        }
+      ],
+      "t": 190.0,
+      "throttled": []
+    },
+    {
+      "board_flew": true,
+      "crowd": {
+        "by_activity": {
+          "chatting": 2,
+          "filming": 0,
+          "resting_boombox": 1,
+          "sitting_ledge": 2,
+          "skating": 1,
+          "snacking": 0,
+          "warming_up": 0,
+          "watching_bowl": 0
+        },
+        "by_zone": {
+          "boombox_curb": 2,
+          "bowl_lip": 1,
+          "flatground_warmup": 0,
+          "rail_bench_overlook": 3,
+          "ramp_deck": 0,
+          "snack_shade": 0
+        },
+        "density": 0.75,
+        "energy": 0.4,
+        "phase": "dusk",
+        "present": 6,
+        "present_ids": [
+          "marisol",
+          "theo_k",
+          "priya",
+          "gus",
+          "june",
+          "nico"
+        ]
+      },
+      "event": {
+        "board_flew": true,
+        "player_id": "player",
+        "severity": "minor",
+        "t": 200.0,
+        "type": "bail",
+        "zone": "rail_bench_overlook"
+      },
+      "event_index": 22,
+      "helper": "june",
+      "kind": "skate_event",
+      "phase": "dusk",
+      "reactions": [
+        {
+          "animation_clip_id": "UAL1_Hit_Chest",
+          "audio_cue": "sfx_crowd_ooh_soft",
+          "bark_text": "Ooh.",
+          "duration_s": 1.5,
+          "emotion_tag": "concerned",
+          "facing_target": "player",
+          "intensity": 0.32,
+          "npc_id": "marisol",
+          "reaction_type": "wince",
+          "sees_from_zone": "bowl_lip",
+          "target_zone": "rail_bench_overlook"
+        },
+        {
+          "animation_clip_id": "UAL1_Hit_Chest",
+          "audio_cue": "sfx_crowd_ooh_soft",
+          "bark_text": "You good?",
+          "duration_s": 1.5,
+          "emotion_tag": "concerned",
+          "facing_target": "player",
+          "intensity": 0.304,
+          "npc_id": "theo_k",
+          "reaction_type": "wince",
+          "sees_from_zone": "rail_bench_overlook",
+          "target_zone": "rail_bench_overlook"
+        },
+        {
+          "animation_clip_id": "UAL1_Hit_Chest",
+          "audio_cue": "sfx_crowd_ooh_soft",
+          "bark_text": "Ah, close one.",
+          "duration_s": 1.5,
+          "emotion_tag": "concerned",
+          "facing_target": "player",
+          "intensity": 0.32,
+          "npc_id": "priya",
+          "reaction_type": "wince",
+          "sees_from_zone": "boombox_curb",
+          "target_zone": "rail_bench_overlook"
+        },
+        {
+          "animation_clip_id": "UAL1_Hit_Chest",
+          "audio_cue": "sfx_crowd_ooh_soft",
+          "bark_text": "You good?",
+          "duration_s": 1.5,
+          "emotion_tag": "concerned",
+          "facing_target": "player",
+          "intensity": 0.336,
+          "npc_id": "gus",
+          "reaction_type": "wince",
+          "sees_from_zone": "boombox_curb",
+          "target_zone": "rail_bench_overlook"
+        },
+        {
+          "animation_clip_id": "UAL1_Hit_Chest",
+          "audio_cue": "sfx_crowd_ooh_soft",
+          "bark_text": "Ah, close one.",
+          "duration_s": 1.5,
+          "emotion_tag": "concerned",
+          "facing_target": "player",
+          "intensity": 0.36,
+          "npc_id": "june",
+          "reaction_type": "wince",
+          "sees_from_zone": "boombox_curb",
+          "target_zone": "rail_bench_overlook"
+        },
+        {
+          "animation_clip_id": "UAL1_Hit_Chest",
+          "audio_cue": "sfx_crowd_ooh_soft",
+          "bark_text": "You good?",
+          "duration_s": 1.5,
+          "emotion_tag": "concerned",
+          "facing_target": "player",
+          "intensity": 0.336,
+          "npc_id": "nico",
+          "reaction_type": "wince",
+          "sees_from_zone": "rail_bench_overlook",
+          "target_zone": "rail_bench_overlook"
+        },
+        {
+          "animation_clip_id": "18_08",
+          "audio_cue": "sfx_voice_concern",
+          "bark_text": "Shake it off, you good?",
+          "duration_s": 3.5,
+          "emotion_tag": "caring",
+          "facing_target": "player",
+          "intensity": 0.6,
+          "moves_to_zone": "rail_bench_overlook",
+          "npc_id": "june",
+          "reaction_type": "check_in",
+          "target_zone": "rail_bench_overlook"
+        },
+        {
+          "animation_clip_id": "02_06",
+          "audio_cue": "sfx_board_pickup",
+          "bark_text": "Board's coming back!",
+          "duration_s": 4.0,
+          "emotion_tag": "helpful",
+          "facing_target": "board",
+          "intensity": 0.6,
+          "moves_to_zone": "rail_bench_overlook",
+          "npc_id": "nico",
+          "reaction_type": "retrieve_board",
+          "target_zone": "rail_bench_overlook"
+        },
+        {
+          "animation_clip_id": "141_16",
+          "audio_cue": "sfx_voice_encourage",
+          "bark_text": "Run it back!",
+          "duration_s": 2.0,
+          "emotion_tag": "supportive",
+          "facing_target": "player",
+          "intensity": 0.4,
+          "npc_id": "gus",
+          "reaction_type": "encourage",
+          "target_zone": "rail_bench_overlook"
+        }
+      ],
+      "retriever": "nico",
+      "return_cooldown_s": 4.0,
+      "severity": "minor",
+      "t": 200.0,
+      "throttled": []
+    },
+    {
+      "crowd": {
+        "by_activity": {
+          "chatting": 2,
+          "filming": 0,
+          "resting_boombox": 1,
+          "sitting_ledge": 2,
+          "skating": 1,
+          "snacking": 0,
+          "warming_up": 0,
+          "watching_bowl": 0
+        },
+        "by_zone": {
+          "boombox_curb": 3,
+          "bowl_lip": 1,
+          "flatground_warmup": 0,
+          "rail_bench_overlook": 2,
+          "ramp_deck": 0,
+          "snack_shade": 0
+        },
+        "density": 0.75,
+        "energy": 0.4,
+        "phase": "dusk",
+        "present": 6,
+        "present_ids": [
+          "marisol",
+          "theo_k",
+          "priya",
+          "gus",
+          "june",
+          "nico"
+        ]
+      },
+      "event": {
+        "player_id": "player",
+        "t": 215.0,
+        "type": "near_miss",
+        "zone": "boombox_curb"
+      },
+      "event_index": 23,
+      "kind": "skate_event",
+      "phase": "dusk",
+      "reactions": [
+        {
+          "animation_clip_id": "127_13",
+          "audio_cue": "sfx_voice_heads_up",
+          "bark_text": "Whoa, heads up!",
+          "duration_s": 1.0,
+          "emotion_tag": "startled",
+          "facing_target": "player",
+          "intensity": 0.6,
+          "npc_id": "priya",
+          "reaction_type": "sidestep",
+          "sees_from_zone": "boombox_curb",
+          "target_zone": "boombox_curb"
+        },
+        {
+          "animation_clip_id": "127_13",
+          "audio_cue": "sfx_voice_heads_up",
+          "bark_text": "Watch it!",
+          "duration_s": 1.0,
+          "emotion_tag": "startled",
+          "facing_target": "player",
+          "intensity": 0.6,
+          "npc_id": "gus",
+          "reaction_type": "sidestep",
+          "sees_from_zone": "boombox_curb",
+          "target_zone": "boombox_curb"
+        },
+        {
+          "animation_clip_id": "127_13",
+          "audio_cue": "sfx_voice_heads_up",
+          "bark_text": "Coming through!",
+          "duration_s": 1.0,
+          "emotion_tag": "startled",
+          "facing_target": "player",
+          "intensity": 0.6,
+          "npc_id": "june",
+          "reaction_type": "sidestep",
+          "sees_from_zone": "boombox_curb",
+          "target_zone": "boombox_curb"
+        }
+      ],
+      "t": 215.0,
+      "throttled": []
+    }
+  ]
+}

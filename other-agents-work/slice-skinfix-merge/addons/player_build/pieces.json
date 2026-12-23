@@ -1,0 +1,416 @@
+{
+ "schema": "player_build/pieces/1",
+ "license": "MIT (original, White Hat, Black Tricks team)",
+ "grid": {
+  "cell": 4.0,
+  "level": 4.0,
+  "thickness": 0.2,
+  "fine_step": 0.5,
+  "fine_rot_deg": 15.0,
+  "rot_deg": 90.0,
+  "prop_step": 0.5
+ },
+ "reach": {
+  "min": 2.5,
+  "max": 18.0
+ },
+ "structures": [
+  {
+   "id": "wall",
+   "label": "Wall",
+   "icon": "wall",
+   "wb_asset": "builtin:build_wall",
+   "snap": "edge",
+   "offset": [
+    0,
+    0,
+    -1.9
+   ],
+   "y_offset": 0.0,
+   "footprint": [
+    3.6,
+    0.2
+   ],
+   "height": 3.8,
+   "color": "#a9bccb",
+   "parts": [
+    {
+     "kind": "box",
+     "size": [
+      3.8,
+      3.8,
+      0.2
+     ],
+     "center": [
+      0.0,
+      1.9,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "floor",
+   "label": "Floor / Deck",
+   "icon": "floor",
+   "wb_asset": "builtin:build_floor",
+   "snap": "cell",
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "y_offset": -0.2,
+   "footprint": [
+    4.0,
+    4.0
+   ],
+   "height": 0.2,
+   "color": "#8f9aa6",
+   "parts": [
+    {
+     "kind": "box",
+     "size": [
+      4.0,
+      0.2,
+      4.0
+     ],
+     "center": [
+      0.0,
+      0.1,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ramp",
+   "label": "Ramp / Stairs",
+   "icon": "ramp",
+   "wb_asset": "builtin:build_ramp",
+   "snap": "cell",
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "y_offset": 0.0,
+   "footprint": [
+    3.6,
+    3.6
+   ],
+   "height": 3.8,
+   "color": "#b7a58c",
+   "parts": [
+    {
+     "kind": "wedge",
+     "size": [
+      3.6,
+      4.0,
+      4.0
+     ],
+     "center": [
+      0.0,
+      2.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "roof",
+   "label": "Roof / Canopy",
+   "icon": "roof",
+   "wb_asset": "builtin:build_roof",
+   "snap": "cell",
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "y_offset": -0.2,
+   "footprint": [
+    4.0,
+    4.0
+   ],
+   "height": 1.8,
+   "color": "#7d8fa3",
+   "parts": [
+    {
+     "kind": "gable",
+     "size": [
+      4.0,
+      1.8,
+      4.0
+     ],
+     "center": [
+      0.0,
+      0.9,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "platform",
+   "label": "Bridge / Platform",
+   "icon": "platform",
+   "wb_asset": "builtin:build_platform",
+   "snap": "cell",
+   "offset": [
+    0,
+    0,
+    -2.0
+   ],
+   "y_offset": -0.25,
+   "footprint": [
+    3.6,
+    8.0
+   ],
+   "height": 1.25,
+   "color": "#a08466",
+   "parts": [
+    {
+     "kind": "box",
+     "size": [
+      3.6,
+      0.25,
+      8.0
+     ],
+     "center": [
+      0.0,
+      0.125,
+      0.0
+     ]
+    },
+    {
+     "kind": "box",
+     "size": [
+      0.12,
+      1.0,
+      8.0
+     ],
+     "center": [
+      -1.74,
+      0.75,
+      0.0
+     ]
+    },
+    {
+     "kind": "box",
+     "size": [
+      0.12,
+      1.0,
+      8.0
+     ],
+     "center": [
+      1.74,
+      0.75,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doorway",
+   "label": "Doorway Wall",
+   "icon": "doorway",
+   "wb_asset": "builtin:build_doorway",
+   "snap": "edge",
+   "offset": [
+    0,
+    0,
+    -1.9
+   ],
+   "y_offset": 0.0,
+   "footprint": [
+    3.6,
+    0.2
+   ],
+   "height": 3.8,
+   "color": "#a9bccb",
+   "parts": [
+    {
+     "kind": "box",
+     "size": [
+      1.2,
+      3.8,
+      0.2
+     ],
+     "center": [
+      -1.3,
+      1.9,
+      0.0
+     ]
+    },
+    {
+     "kind": "box",
+     "size": [
+      1.2,
+      3.8,
+      0.2
+     ],
+     "center": [
+      1.3,
+      1.9,
+      0.0
+     ]
+    },
+    {
+     "kind": "box",
+     "size": [
+      1.4,
+      1.2,
+      0.2
+     ],
+     "center": [
+      0.0,
+      3.2,
+      0.0
+     ]
+    }
+   ]
+  }
+ ],
+ "props_preferred": [
+  "fir_a",
+  "alder",
+  "sodium_streetlamp",
+  "boulder_a",
+  "trailhead_sign",
+  "footbridge"
+ ],
+ "prop_builtin": {
+  "fir_a": "builtin:tree",
+  "fir_b": "builtin:tree",
+  "alder": "builtin:tree",
+  "sodium_streetlamp": "builtin:lamp",
+  "campus_banner_post": "builtin:lamp",
+  "ridge_lantern_cairn": "builtin:planter",
+  "fern_cluster": "builtin:planter",
+  "boulder_a": "builtin:crate",
+  "boulder_b": "builtin:crate",
+  "trailhead_sign": "builtin:ledge",
+  "footbridge": "builtin:ledge",
+  "wetland_boardwalk_reeds": "builtin:ledge",
+  "industrial_utility_shed": "builtin:shop",
+  "bench": "builtin:bench",
+  "crate": "builtin:crate"
+ },
+ "prop_overrides": {
+  "sodium_streetlamp": {
+   "footprint": [
+    0.5,
+    0.5
+   ]
+  },
+  "campus_banner_post": {
+   "footprint": [
+    0.8,
+    0.8
+   ]
+  },
+  "fern_cluster": {
+   "solid": false
+  },
+  "fir_a": {
+   "footprint": [
+    1.2,
+    1.2
+   ]
+  },
+  "fir_b": {
+   "footprint": [
+    1.0,
+    1.0
+   ]
+  },
+  "alder": {
+   "footprint": [
+    0.9,
+    0.9
+   ]
+  }
+ },
+ "props_fallback": [
+  {
+   "id": "fir_a",
+   "label": "PNW Fir",
+   "prim": "fir",
+   "footprint": [
+    1.2,
+    1.2
+   ],
+   "height": 9.0,
+   "color": "#2f5d3a",
+   "solid": true
+  },
+  {
+   "id": "alder",
+   "label": "Red Alder",
+   "prim": "alder",
+   "footprint": [
+    1.0,
+    1.0
+   ],
+   "height": 7.0,
+   "color": "#5d8a43",
+   "solid": true
+  },
+  {
+   "id": "sodium_streetlamp",
+   "label": "Sodium Streetlamp",
+   "prim": "lamp",
+   "footprint": [
+    0.5,
+    0.5
+   ],
+   "height": 6.0,
+   "color": "#5a6066",
+   "solid": true,
+   "light_anchor": [
+    0,
+    5.8,
+    1.4
+   ],
+   "light_color": "#FF9A3C"
+  },
+  {
+   "id": "boulder_a",
+   "label": "Mossy Boulder",
+   "prim": "boulder",
+   "footprint": [
+    2.0,
+    1.6
+   ],
+   "height": 1.1,
+   "color": "#6f7563",
+   "solid": true
+  },
+  {
+   "id": "bench",
+   "label": "Bench",
+   "prim": "bench",
+   "footprint": [
+    1.8,
+    0.6
+   ],
+   "height": 0.85,
+   "color": "#8a5a3c",
+   "solid": true
+  },
+  {
+   "id": "crate",
+   "label": "Crate",
+   "prim": "crate",
+   "footprint": [
+    1.0,
+    1.0
+   ],
+   "height": 1.0,
+   "color": "#b07d48",
+   "solid": true
+  }
+ ],
+ "prop_overrides_note": "Trees use their trunk footprint (branches are overhead), lamps/posts their pole; others use the measured AABB."
+}

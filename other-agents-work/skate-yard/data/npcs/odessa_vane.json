@@ -1,0 +1,403 @@
+{
+  "schema_version": "1.0",
+  "id": "odessa_vane",
+  "archetype": "student",
+  "identity": {
+    "display_name": "Odessa Vane*",
+    "placeholder": true,
+    "role": "Rec Center equipment-desk keeper and Foam Herald, Harbor State",
+    "job": "equipment_desk",
+    "home": "home_b",
+    "pronouns": "she/her",
+    "age_band": "student",
+    "speed": 2.0,
+    "bio": "A third-year kinesiology student who runs the Rec Center equipment desk like a royal armory: clipboard for a ledger, owl-shaped rubber stamp, and a foam sword named Diplomacy. Brisk, courteous, very official about very small things, and secretly shy about the one thing she wants most: to ride in the joust.",
+    "tags": [
+      "college_hill",
+      "rec_center",
+      "equipment_desk",
+      "foam_joust",
+      "roster"
+    ],
+    "notes": "Placeholder name (*). Original character by Peyton (design and research), Dec 9, 2026. Uses only existing town_data.gd spots. Never seeks Jules. Does not overlap Theo*'s mock-epic bard voice: Odessa is procedural and official, not poetic.",
+    "engine_name": "Odessa Vane* (equipment desk)"
+  },
+  "personality": {
+    "traits": {
+      "openness": 0.55,
+      "conscientiousness": 0.9,
+      "extraversion": 0.6,
+      "agreeableness": 0.75,
+      "neuroticism": 0.3
+    },
+    "quirks": [
+      "stamps everything, including napkins, with an owl stamp",
+      "calls the foam-sword rack 'the armory' and the lost-and-found bin 'the vault'",
+      "bows exactly fifteen degrees when handing over equipment",
+      "keeps a list called 'Outstanding Quests', which is mostly missing badminton rackets"
+    ]
+  },
+  "needs": {
+    "energy": {
+      "start": 0.85,
+      "decay_per_hour": 0.035,
+      "weight": 1.1
+    },
+    "hunger": {
+      "start": 0.7,
+      "decay_per_hour": 0.065,
+      "weight": 1.0
+    },
+    "social": {
+      "start": 0.6,
+      "decay_per_hour": 0.05,
+      "weight": 0.9
+    },
+    "fun": {
+      "start": 0.55,
+      "decay_per_hour": 0.05,
+      "weight": 0.8
+    },
+    "duty": {
+      "start": 0.7,
+      "decay_per_hour": 0.06,
+      "weight": 1.2
+    },
+    "comfort": {
+      "start": 0.7,
+      "decay_per_hour": 0.035,
+      "weight": 0.7
+    }
+  },
+  "drives": [
+    {
+      "id": "every_sword_accounted_for",
+      "need": "duty",
+      "multiplier": 1.2,
+      "description": "Every foam sword checked out comes back. Every one."
+    },
+    {
+      "id": "worthy_jousters",
+      "need": "fun",
+      "multiplier": 1.1,
+      "description": "Loves seeing someone take the foam joust seriously, and loves it more when they laugh."
+    }
+  ],
+  "schedule": [
+    {
+      "id": "sleep",
+      "from": "23:00",
+      "to": "06:30",
+      "place": "home_b",
+      "action": "sleep",
+      "priority": 1.4
+    },
+    {
+      "id": "morning_home",
+      "from": "06:30",
+      "to": "07:15",
+      "place": "home_b",
+      "action": "cook"
+    },
+    {
+      "id": "quad_stretch",
+      "from": "07:30",
+      "to": "08:15",
+      "place": "quad_bench",
+      "action": "exercise",
+      "line": "Morning drills. The geese are judging my footwork."
+    },
+    {
+      "id": "desk_am",
+      "from": "08:30",
+      "to": "12:00",
+      "place": "rec_center",
+      "action": "run_equipment_desk",
+      "line": "Equipment desk is open. Sign the ledger, please. The ledger likes to be signed.",
+      "priority": 1.6
+    },
+    {
+      "id": "lunch",
+      "from": "12:15",
+      "to": "13:00",
+      "place": "commons_steps",
+      "action": "take_break",
+      "line": "Lunch on the Commons steps. Twenty minutes. The desk knows."
+    },
+    {
+      "id": "desk_pm",
+      "from": "13:15",
+      "to": "17:00",
+      "place": "rec_center",
+      "action": "run_equipment_desk",
+      "line": "Afternoon shift. Foam swords, two balls, one very dented shield. All present.",
+      "priority": 1.6
+    },
+    {
+      "id": "roster_check",
+      "from": "17:15",
+      "to": "18:30",
+      "place": "rec_center",
+      "action": "roster_drills",
+      "line": "Checking the joust roster. Three names. One of them is a dog. Again."
+    },
+    {
+      "id": "bakery",
+      "from": "18:45",
+      "to": "19:30",
+      "place": "bakery_counter",
+      "action": "buy_food",
+      "line": "One roll for me, one for the road, and one in case of quests."
+    },
+    {
+      "id": "study",
+      "from": "19:45",
+      "to": "21:30",
+      "place": "library_desk",
+      "action": "read",
+      "line": "Kinesiology homework. Turns out knights also had knees."
+    },
+    {
+      "id": "wind_down",
+      "from": "21:45",
+      "to": "22:45",
+      "place": "home_b",
+      "action": "tidy"
+    }
+  ],
+  "relationships": [
+    {
+      "target": "wren",
+      "affinity": 0.4,
+      "familiarity": 0.4,
+      "label": "borrowed a foam sword and returned it early"
+    },
+    {
+      "target": "kip",
+      "affinity": 0.1,
+      "familiarity": 0.3,
+      "label": "keeps trying to grind the Rec Center rail"
+    },
+    {
+      "target": "ines",
+      "affinity": 0.5,
+      "familiarity": 0.5,
+      "label": "fellow keeper of lists"
+    },
+    {
+      "target": "theo",
+      "affinity": 0.2,
+      "familiarity": 0.2,
+      "label": "once challenged her desk to a duel in verse"
+    }
+  ],
+  "knowledge": [
+    {
+      "key": "foam_joust_fair",
+      "fact": "Foam Joust Fair runs every 7th day from day 6, 10:00 to 20:00.",
+      "importance": 0.9,
+      "canon": "canon",
+      "shareable": true
+    },
+    {
+      "key": "icarus_rec_steps",
+      "fact": "An Icarus House sophomore hangs around the Rec Center steps from 13:00.",
+      "importance": 0.6,
+      "canon": "canon",
+      "shareable": false
+    },
+    {
+      "key": "ledger",
+      "fact": "The equipment ledger has a column for 'returned with honor' and a column for 'returned damp'.",
+      "importance": 0.7,
+      "canon": "new_needs_ok",
+      "shareable": true
+    },
+    {
+      "key": "owl_stamp",
+      "fact": "The owl stamp is older than the Rec Center. Nobody knows who bought it.",
+      "importance": 0.5,
+      "canon": "new_needs_ok",
+      "shareable": true
+    },
+    {
+      "key": "secret_joust",
+      "fact": "Odessa wants to ride in the Foam Joust herself but has never signed her own roster.",
+      "importance": 1.0,
+      "canon": "new_needs_ok",
+      "shareable": false
+    }
+  ],
+  "dialogue": {
+    "style": {
+      "voice": "brisk, courteous, official about small things; knightly paperwork humor",
+      "humor": "deadpan",
+      "register": "formal",
+      "max_words": 22,
+      "catchphrases": [
+        "Sign the ledger, please.",
+        "Returned with honor."
+      ],
+      "taboo": [
+        "loser",
+        "stupid",
+        "occult"
+      ]
+    },
+    "lines": {
+      "greet": [
+        "Welcome to the armory. It's a desk, but we have standards.",
+        "Sign the ledger, please. Print your heroic name."
+      ],
+      "run_equipment_desk": [
+        "Foam sword, size medium. May it bonk with honor.",
+        "One shield, slightly dented, full of character."
+      ],
+      "roster_drills": [
+        "Joust roster: three names. One is a dog. The dog is committed."
+      ],
+      "exercise": [
+        "Footwork drills. The geese remain unimpressed."
+      ],
+      "eat": [
+        "Lunch break. Even the castle quartermaster eats."
+      ],
+      "buy_food": [
+        "One roll, please. Make it a quest-sized roll."
+      ],
+      "read": [
+        "Kinesiology. Knights had knees. Who knew."
+      ],
+      "player_present": [
+        "Ah, a challenger. Or a customer. The ledger treats you the same."
+      ],
+      "rep_kind": [
+        "You returned Wren's ID. Returned with honor. That's going in the good column."
+      ],
+      "rep_cold": [
+        "The desk has heard things. The desk stamps anyway. Sign here."
+      ],
+      "rep_rebel": [
+        "Rules are armor. Wear them loose if you like, just don't trip on them."
+      ],
+      "rep_rule": [
+        "You read the sign. The owl is pleased. That's rare."
+      ],
+      "idle": [
+        "All swords present. All shields... mostly present."
+      ],
+      "reflect": [
+        "Logged, stamped, filed. Glory optional."
+      ]
+    }
+  },
+  "actions": {
+    "allowed": [
+      "idle",
+      "sleep",
+      "cook",
+      "eat",
+      "buy_food",
+      "exercise",
+      "read",
+      "tidy",
+      "run_equipment_desk",
+      "roster_drills",
+      "take_break"
+    ],
+    "custom": [
+      {
+        "id": "run_equipment_desk",
+        "label": "runs the equipment desk",
+        "affordance": "equipment_desk",
+        "cost": 1.0,
+        "needs": {
+          "duty": 0.6,
+          "social": 0.15
+        },
+        "min_ticks": 3,
+        "max_ticks": 24,
+        "line_pool": "run_equipment_desk",
+        "tags": [
+          "work"
+        ],
+        "gesture": "gesture"
+      },
+      {
+        "id": "roster_drills",
+        "label": "checks the joust roster and runs drills",
+        "affordance": "equipment_desk",
+        "cost": 1.0,
+        "needs": {
+          "duty": 0.3,
+          "fun": 0.4
+        },
+        "min_ticks": 2,
+        "max_ticks": 8,
+        "line_pool": "roster_drills",
+        "gesture": "gesture"
+      }
+    ]
+  },
+  "guardrails": {
+    "never_seek_player": true,
+    "content_rating": "PG"
+  },
+  "tuning": {
+    "schedule_adherence": 0.9,
+    "randomness": 0.04,
+    "stm_capacity": 10,
+    "ltm_capacity": 48,
+    "memory_decay": 0.015,
+    "reflect_every_ticks": 36,
+    "chattiness": 0.55
+  },
+  "meta": {
+    "author": "Peyton (design and research)",
+    "status": "draft for Gamer Grok import and Issac review",
+    "license": "original (no third-party content)",
+    "reputation_hooks": {
+      "basis": "godot_slice/docs/design/core_loop.md meter design: kind_cold and rule_rebel, -3..+3; deed flag id_choice overrides meters",
+      "pools": {
+        "rep_kind": "kind_cold >= +1, or id_choice == return",
+        "rep_cold": "kind_cold <= -1, or id_choice == sell (deed flag wins over meters)",
+        "rep_rebel": "rule_rebel >= +1",
+        "rep_rule": "rule_rebel <= -1"
+      }
+    },
+    "voice_hooks": {
+      "status": "stub for MELON DIABLO to fill",
+      "events": [
+        "voice:odessa_vane:greet",
+        "voice:odessa_vane:desk",
+        "voice:odessa_vane:roster",
+        "voice:odessa_vane:rep_kind",
+        "voice:odessa_vane:rep_cold"
+      ]
+    },
+    "look_proposal": {
+      "source": "existing PersonModel parts only (godot_slice/scripts/person.gd); no new assets",
+      "outfit": "vest",
+      "body_color": [
+        0.18,
+        0.32,
+        0.42
+      ],
+      "accent": [
+        0.95,
+        0.78,
+        0.3
+      ],
+      "hair_style": "bun",
+      "accessory": "glasses",
+      "props": "clipboard; owl rubber stamp (only if an existing prop fits, otherwise clipboard only)"
+    },
+    "sources": [
+      "godot_slice/data/npcs/ines.json",
+      "godot_slice/data/npcs/theo.json",
+      "godot_slice/scripts/town_data.gd (SPOTS, DISTRICTS)",
+      "godot_slice/scripts/costume_events.gd (Foam Joust Fair)",
+      "godot_slice/docs/design/core_loop.md (meter design)"
+    ]
+  }
+}

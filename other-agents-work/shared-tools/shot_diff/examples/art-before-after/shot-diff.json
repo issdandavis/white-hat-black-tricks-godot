@@ -1,0 +1,289 @@
+{
+  "baseline": {
+    "path": "/workspace/shared-tools/shot_diff/examples/art_before",
+    "label": "art before",
+    "images": 8,
+    "non_images": 0
+  },
+  "candidate": {
+    "path": "/workspace/shared-tools/shot_diff/examples/art_after",
+    "label": "art after",
+    "images": 10,
+    "non_images": 0
+  },
+  "thresholds": {
+    "percent": 1.0,
+    "ssim": 0.95,
+    "tolerance": 8,
+    "combine": "any",
+    "resize_mismatched": true,
+    "fail_on_size_mismatch": false
+  },
+  "summary": {
+    "compared": 8,
+    "regressions": 8,
+    "ok": 0,
+    "unreadable": 0,
+    "size_mismatches": 0,
+    "missing_from_candidate": 0,
+    "missing_from_baseline": 2,
+    "ignored_non_images": 0,
+    "failed": true
+  },
+  "comparisons": [
+    {
+      "key": "06_shore_dr_sunset.png",
+      "baseline_path": "examples/art_before/06_shore_dr_sunset.png",
+      "candidate_path": "examples/art_after/06_shore_dr_sunset.png",
+      "baseline_size": [
+        1280,
+        720
+      ],
+      "candidate_size": [
+        1280,
+        720
+      ],
+      "size_mismatch": false,
+      "compared_size": [
+        1280,
+        720
+      ],
+      "diff_pct": 99.93315972222223,
+      "ssim": 0.9483414195674645,
+      "mean_abs": 23.465933159722223,
+      "changed_pixels": 920984,
+      "total_pixels": 921600,
+      "status": "regression",
+      "pixel_flag": true,
+      "ssim_flag": true,
+      "notes": [],
+      "heatmap": "diffs/06_shore_dr_sunset_heatmap.png",
+      "sidebyside": "pairs/06_shore_dr_sunset_sidebyside.png"
+    },
+    {
+      "key": "01_cafe_row_morning.png",
+      "baseline_path": "examples/art_before/01_cafe_row_morning.png",
+      "candidate_path": "examples/art_after/01_cafe_row_morning.png",
+      "baseline_size": [
+        1280,
+        720
+      ],
+      "candidate_size": [
+        1280,
+        720
+      ],
+      "size_mismatch": false,
+      "compared_size": [
+        1280,
+        720
+      ],
+      "diff_pct": 97.95160590277777,
+      "ssim": 0.9394401314895042,
+      "mean_abs": 19.964519675925924,
+      "changed_pixels": 902722,
+      "total_pixels": 921600,
+      "status": "regression",
+      "pixel_flag": true,
+      "ssim_flag": true,
+      "notes": [],
+      "heatmap": "diffs/01_cafe_row_morning_heatmap.png",
+      "sidebyside": "pairs/01_cafe_row_morning_sidebyside.png"
+    },
+    {
+      "key": "04_hill_stairs_scale.png",
+      "baseline_path": "examples/art_before/04_hill_stairs_scale.png",
+      "candidate_path": "examples/art_after/04_hill_stairs_scale.png",
+      "baseline_size": [
+        1280,
+        720
+      ],
+      "candidate_size": [
+        1280,
+        720
+      ],
+      "size_mismatch": false,
+      "compared_size": [
+        1280,
+        720
+      ],
+      "diff_pct": 97.16178385416667,
+      "ssim": 0.914984455978316,
+      "mean_abs": 20.25746997974537,
+      "changed_pixels": 895443,
+      "total_pixels": 921600,
+      "status": "regression",
+      "pixel_flag": true,
+      "ssim_flag": true,
+      "notes": [],
+      "heatmap": "diffs/04_hill_stairs_scale_heatmap.png",
+      "sidebyside": "pairs/04_hill_stairs_scale_sidebyside.png"
+    },
+    {
+      "key": "05_cast_scale_lineup.png",
+      "baseline_path": "examples/art_before/05_cast_scale_lineup.png",
+      "candidate_path": "examples/art_after/05_cast_scale_lineup.png",
+      "baseline_size": [
+        1280,
+        720
+      ],
+      "candidate_size": [
+        1280,
+        720
+      ],
+      "size_mismatch": false,
+      "compared_size": [
+        1280,
+        720
+      ],
+      "diff_pct": 97.05099826388889,
+      "ssim": 0.951780113369411,
+      "mean_abs": 15.60061451099537,
+      "changed_pixels": 894422,
+      "total_pixels": 921600,
+      "status": "regression",
+      "pixel_flag": true,
+      "ssim_flag": false,
+      "notes": [],
+      "heatmap": "diffs/05_cast_scale_lineup_heatmap.png",
+      "sidebyside": "pairs/05_cast_scale_lineup_sidebyside.png"
+    },
+    {
+      "key": "03_mill_square_afternoon.png",
+      "baseline_path": "examples/art_before/03_mill_square_afternoon.png",
+      "candidate_path": "examples/art_after/03_mill_square_afternoon.png",
+      "baseline_size": [
+        1280,
+        720
+      ],
+      "candidate_size": [
+        1280,
+        720
+      ],
+      "size_mismatch": false,
+      "compared_size": [
+        1280,
+        720
+      ],
+      "diff_pct": 94.86273871527777,
+      "ssim": 0.8325381459702544,
+      "mean_abs": 30.443186848958334,
+      "changed_pixels": 874255,
+      "total_pixels": 921600,
+      "status": "regression",
+      "pixel_flag": true,
+      "ssim_flag": true,
+      "notes": [],
+      "heatmap": "diffs/03_mill_square_afternoon_heatmap.png",
+      "sidebyside": "pairs/03_mill_square_afternoon_sidebyside.png"
+    },
+    {
+      "key": "07_downtown_night.png",
+      "baseline_path": "examples/art_before/07_downtown_night.png",
+      "candidate_path": "examples/art_after/07_downtown_night.png",
+      "baseline_size": [
+        1280,
+        720
+      ],
+      "candidate_size": [
+        1280,
+        720
+      ],
+      "size_mismatch": false,
+      "compared_size": [
+        1280,
+        720
+      ],
+      "diff_pct": 92.82313368055556,
+      "ssim": 0.9335904560335753,
+      "mean_abs": 19.263895399305557,
+      "changed_pixels": 855458,
+      "total_pixels": 921600,
+      "status": "regression",
+      "pixel_flag": true,
+      "ssim_flag": true,
+      "notes": [],
+      "heatmap": "diffs/07_downtown_night_heatmap.png",
+      "sidebyside": "pairs/07_downtown_night_sidebyside.png"
+    },
+    {
+      "key": "08_town_aerial_midday.png",
+      "baseline_path": "examples/art_before/08_town_aerial_midday.png",
+      "candidate_path": "examples/art_after/08_town_aerial_midday.png",
+      "baseline_size": [
+        1280,
+        720
+      ],
+      "candidate_size": [
+        1280,
+        720
+      ],
+      "size_mismatch": false,
+      "compared_size": [
+        1280,
+        720
+      ],
+      "diff_pct": 90.7392578125,
+      "ssim": 0.885634453799296,
+      "mean_abs": 25.569510995370372,
+      "changed_pixels": 836253,
+      "total_pixels": 921600,
+      "status": "regression",
+      "pixel_flag": true,
+      "ssim_flag": true,
+      "notes": [],
+      "heatmap": "diffs/08_town_aerial_midday_heatmap.png",
+      "sidebyside": "pairs/08_town_aerial_midday_sidebyside.png"
+    },
+    {
+      "key": "02_front_st_west_midday.png",
+      "baseline_path": "examples/art_before/02_front_st_west_midday.png",
+      "candidate_path": "examples/art_after/02_front_st_west_midday.png",
+      "baseline_size": [
+        1280,
+        720
+      ],
+      "candidate_size": [
+        1280,
+        720
+      ],
+      "size_mismatch": false,
+      "compared_size": [
+        1280,
+        720
+      ],
+      "diff_pct": 82.40342881944444,
+      "ssim": 0.911014078961525,
+      "mean_abs": 19.042686631944445,
+      "changed_pixels": 759430,
+      "total_pixels": 921600,
+      "status": "regression",
+      "pixel_flag": true,
+      "ssim_flag": true,
+      "notes": [],
+      "heatmap": "diffs/02_front_st_west_midday_heatmap.png",
+      "sidebyside": "pairs/02_front_st_west_midday_sidebyside.png"
+    }
+  ],
+  "missing_from_candidate": [],
+  "missing_from_baseline": [
+    {
+      "key": "09_golden_hour_front_st.png",
+      "path": "examples/art_after/09_golden_hour_front_st.png",
+      "rel": "09_golden_hour_front_st.png"
+    },
+    {
+      "key": "10_golden_hour_mill_st.png",
+      "path": "examples/art_after/10_golden_hour_mill_st.png",
+      "rel": "10_golden_hour_mill_st.png"
+    }
+  ],
+  "ignored_non_images": {
+    "baseline": [],
+    "candidate": []
+  },
+  "artifacts": {
+    "contact_sheet": "contact_sheet.png",
+    "contact_sheet_path": "/workspace/shared-tools/shot_diff/examples/art-before-after/contact_sheet.png",
+    "out_dir": "/workspace/shared-tools/shot_diff/examples/art-before-after"
+  }
+}
