@@ -1,0 +1,12 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+ERROR: Required Vulkan instance extension VK_KHR_xlib_surface not found.
+   at: _initialize_instance_extensions (drivers/vulkan/rendering_context_driver_vulkan.cpp:494)
+ERROR: Condition "err != OK" is true. Returning: err
+   at: initialize (drivers/vulkan/rendering_context_driver_vulkan.cpp:915)
+WARNING: Your video card drivers seem not to support the required Vulkan version, switching to OpenGL 3.
+     at: DisplayServerX11 (platform/linuxbsd/x11/display_server_x11.cpp:7124)
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+REPORT {"jules":{"applied":{"ml_fist":30,"ml_open_palm":30,"ml_phone":30,"ml_relaxed":30,"ml_typing":30,"ml_wave":30,"preset_gesture":30,"preset_grip":30,"preset_phone":30,"preset_relaxed":30,"preset_typing":30,"preset_wave":30,"rig_rest":30},"bones":55},"mara":{"applied":{"ml_fist":30,"ml_open_palm":30,"ml_phone":30,"ml_relaxed":30,"ml_typing":30,"ml_wave":30,"preset_gesture":30,"preset_grip":30,"preset_phone":30,"preset_relaxed":30,"preset_typing":30,"preset_wave":30,"rig_rest":30},"bones":55}}
