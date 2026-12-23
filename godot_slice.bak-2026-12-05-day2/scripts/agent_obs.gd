@@ -1,0 +1,280 @@
+class_name AgentObs
+extends RefCounted
+## Agent bridge: builds the observation dict and the catalog of things an AI player can go to,
+## interact with or talk to. Object ids are the game's own focus keys where one exists
+## ("beat:bed", "npc:Mara", "beat:academy:enter:lab"), so `interact {id}` maps straight onto [E].
+## Design: docs/design/agent_bridge.md
+
+const SCHEMA_VERSION := 1
+const NEAR_R := 15.0
+const NEAR_MAX := 24
+
+static func r3(v: Vector3) -> Array:
+	return [snappedf(v.x, 0.001), snappedf(v.y, 0.001), snappedf(v.z, 0.001)]
+
+static func d2(a: Vector3, b: Vector3) -> float:
+	return Vector2(a.x - b.x, a.z - b.z).length()
+
+static func in_room(p: Vector3) -> bool:
+	return p.x > 4000.0
+
+## Every object the bridge knows right now: {id, name, kind, pos, verbs, reach}.
+static func objects(main: Node) -> Array:
+	var out: Array = []
+	var w: WorldBuilder = main.world
+	var st: GameState = main.state
+	var d1: DayOne = main.day_one
+	var ac: Academy = main.academy
+	var add := func(id: String, name: String, kind: String, pos: Vector3, verbs: Array, reach := 1.0) -> void:
+		# smart objects: verbs also come from what the object offers (smart_objects.gd)
+		var offers := SmartObjects.offers_for(id)
+		var vv := verbs.duplicate()
+		for of in offers:
+			if not of["verb"] in vv:
+				vv.append(of["verb"])
+		out.append({"id": id, "name": name, "kind": kind, "pos": pos, "verbs": vv, "reach": reach, "offers": offers})
+	# home block
+	add.call("beat:bed", "your bed", "object", w.refs["bed"], ["go_to", "interact", "sleep"], 1.3)
+	add.call("pc", "your PC (CampusOS)", "object", w.refs["pc"], ["go_to", "interact"], 1.0)
+	add.call("couch", "the green couch", "object", w.refs["couch_seat"], ["go_to", "interact"], 1.0)
+	add.call("beat:radio", "the radio", "object", w.refs["radio"], ["go_to", "interact"], 0.9)
+	add.call("beat:stop", "Cafe Row bus stop timetable", "object", w.refs["bus_stop"], ["go_to", "interact"], 1.6)
+	if main.beats.dwelling_run(main.clock.minute) >= 0:
+		add.call("beat:bus", "the bus (doors open)", "vehicle", Vector3(-11.5, 0, -0.5), ["go_to", "interact"], 2.0)
+	add.call("beat:counter", "Mara's counter", "object", w.refs["cafe_counter_front"], ["go_to", "interact"], 1.0)
+	if st.flags.get("couch_choice", "") == "sit":
+		add.call("beat:landing_sit", "the landing couch", "object", w.refs["landing_seat"], ["go_to", "interact"], 0.8)
+	# FIRST DAY
+	if d1 and d1.active():
+		if d1.phone_prop.visible:
+			add.call("beat:day1:phone", "phone + student ID", "object", d1.phone_prop.global_position, ["go_to", "interact"], 0.9)
+		if d1.step_id() == "bus":
+			add.call("beat:day1:bus", "the 07:40 to College Hill", "vehicle", DayOne.BUS_STOP, ["go_to", "interact"], 2.0)
+		if d1.step_id() in ["roam", "home"] and not "latte" in d1.finds():
+			add.call("beat:day1:latte", "the latte bet (Mara's counter)", "object", w.refs["cafe_counter_front"], ["go_to", "interact"], 1.0)
+		if d1.guide.visible:
+			add.call("ione", "IONE · orientation guide", "person", d1.guide.position, ["go_to"], 3.5)
+		if d1.step_id() in ["roam", "home"] and not "lookout" in d1.finds():
+			add.call("find:lookout", "Cedar Ridge outskirts lookout", "place", Vector3(205.0, TownData.ground_y(205.0, -20.0), -20.0), ["go_to"], 2.0)
+	# unpacking
+	var up: Unpacking = main.unpack
+	if up:
+		for k in up.box_nodes:
+			if not up.remaining_in(k).is_empty() or (up.held != "" and up.item_def(up.held)[1] == k):
+				add.call("beat:unpack_box:" + k, "the '%s' box" % Unpacking.BOXES[k][0], "object", (up.box_nodes[k] as Node3D).global_position, ["go_to", "interact"], 0.8)
+		if up.held != "":
+			add.call("beat:unpack_place", "the gold outline for what you're holding", "object", up.slot_point(up.held), ["go_to", "interact"], 0.6)
+	# academy
+	if ac:
+		if ac.current == "":
+			for id in Academy.DOORS:
+				var dp: Vector3 = Academy.DOORS[id]["door"]
+				var open: bool = ac.door_open(id)
+				add.call("beat:academy:%s:%s" % ["enter" if open else "locked", id], str(Academy.DOORS[id]["title"]) + (" door" if open else " door (closed)"), "door", dp + Vector3(0, 0, 0.6), ["go_to", "interact"], 0.8)
+		else:
+			var info: Dictionary = ac.rooms[ac.current]
+			var o: Vector3 = info["origin"]
+			add.call("beat:academy:exit", "the way out", "door", o + Vector3(info["exit"].x, 0, info["exit"].z), ["go_to", "interact"], 0.8)
+			add.call("beat:academy:seat", "your seat (gold square)", "object", o + info["seats"][int(info["player_seat"])], ["go_to", "interact"], 0.5)
+			if ac.current == "dive":
+				for ri in info["rigs"].size():
+					add.call("beat:academy:rig" + ("" if ri == 0 else "#%d" % ri), "Rig %d" % (ri + 1), "object", o + info["rigs"][ri], ["go_to", "interact"], 0.6)
+				add.call("beat:academy:bram", "Bram", "person", o + info["prof"], ["go_to", "talk"], 1.4)
+	# people (they never follow Jules; the bridge never moves them)
+	for n in main.npcs:
+		if n.visible:
+			add.call("npc:" + n.npc_name, n.npc_name, "person", n.global_position, ["go_to", "talk"], 1.4)
+	for t in main.town_npcs:
+		if t.visible and not t.far:
+			add.call("town:" + t.npc_name, t.npc_name, "person", t.global_position, ["go_to", "talk"], 1.4)
+	if main.gulls:
+		for i in main.gulls.gulls.size():
+			var gn: Node3D = main.gulls.gulls[i]["node"]
+			if gn.visible:
+				add.call("gull:%d" % i, "a gull", "animal", gn.global_position, ["go_to"], 4.0)
+	return out
+
+## Named places for go_to: world + town spots (not hidden), academy doors, the two bus stops.
+static func places(main: Node) -> Array:
+	var out: Array = []
+	var seen := {}
+	for src in [main.world.spots, main.town.spots]:
+		for k in src:
+			var s: Dictionary = src[k]
+			if bool(s.get("hidden", false)) or seen.has(k):
+				continue
+			seen[k] = true
+			out.append({"id": "place:" + str(k), "name": str(k).replace("_", " "), "kind": "place", "pos": s["pos"], "verbs": ["go_to"], "reach": 1.2})
+	out.append({"id": "place:hill_stop", "name": "College Hill bus stop", "kind": "place", "pos": DayOne.HILL_STOP, "verbs": ["go_to"], "reach": 1.5})
+	out.append({"id": "place:cafe_row_stop", "name": "Cafe Row bus stop", "kind": "place", "pos": DayOne.BUS_STOP, "verbs": ["go_to"], "reach": 1.5})
+	out.append({"id": "place:cedar_ridge", "name": "Cedar Ridge outskirts", "kind": "place", "pos": Vector3(205.0, TownData.ground_y(205.0, -20.0), -20.0), "verbs": ["go_to"], "reach": 2.0})
+	return out
+
+static func find(main: Node, id: String) -> Dictionary:
+	for o in objects(main):
+		if o["id"] == id:
+			return o
+	if id.begins_with("place:"):
+		for o in places(main):
+			if o["id"] == id:
+				return o
+	return {}
+
+## The id the current FIRST DAY step points at (what the soft marker would show).
+static func objective_target(main: Node) -> String:
+	var tid := _objective_raw(main)
+	# inside a room but the target is outside (or in another room): the way out comes first
+	var ac: Academy = main.academy
+	if tid != "" and ac and ac.current != "" and not tid in ["beat:academy:seat", "beat:academy:rig", "beat:academy:exit"]:
+		return "beat:academy:exit"
+	return tid
+
+static func _objective_raw(main: Node) -> String:
+	var d1: DayOne = main.day_one
+	if d1 == null or not d1.active():
+		return ""
+	var ac: Academy = main.academy
+	match d1.step_id():
+		"unpack":
+			if main.unpack.held != "":
+				return "beat:unpack_place"
+			for k in main.unpack.box_nodes:
+				if not main.unpack.remaining_in(k).is_empty():
+					return "beat:unpack_box:" + k
+		"phone":
+			return "beat:day1:phone"
+		"bus":
+			return "beat:day1:bus"
+		"tour":
+			return "ione"
+		"class":
+			if ac.current == "lab":
+				return "beat:academy:seat"
+			if ac.current != "":
+				return "beat:academy:exit"
+			return "beat:academy:%s:lab" % ("enter" if ac.door_open("lab") else "locked")
+		"dive":
+			if ac.current == "dive":
+				return "beat:academy:rig"
+			if ac.current != "":
+				return "beat:academy:exit"
+			return "beat:academy:%s:dive" % ("enter" if ac.door_open("dive") else "locked")
+		"roam", "home":
+			if d1.step_id() == "home" or d1.finds().size() >= 3:
+				return "beat:bed"
+			var p: Vector3 = main.player.global_position
+			var best := ""
+			var bd := INF
+			for o in objects(main):
+				var id: String = o["id"]
+				if id == "beat:day1:latte" or id == "find:lookout" or id.begins_with("gull:"):
+					var dd := d2(p, o["pos"])
+					if dd < bd:
+						bd = dd
+						best = id
+			return best
+	return ""
+
+static func build(main: Node, events: Array, step: int) -> Dictionary:
+	var p: Vector3 = main.player.global_position
+	var pl = main.player
+	var clock: DayNight = main.clock
+	var st: GameState = main.state
+	var d1: DayOne = main.day_one
+	var ac: Academy = main.academy
+	var obs := {"schema_version": SCHEMA_VERSION, "step": step, "sim_s": snappedf(SimTime.ms / 1000.0, 0.001)}
+	obs["day"] = clock.day
+	obs["clock"] = clock.clock_text()
+	obs["minute"] = snappedf(clock.minute, 0.01)
+	obs["clock_on"] = not clock.paused
+	obs["area"] = main.district_at(p)
+	var place := ""
+	var pbest := 6.0
+	for o in places(main):
+		var dd := p.distance_to(o["pos"])
+		if dd < pbest:
+			pbest = dd
+			place = o["id"]
+	obs["place"] = place
+	var holding := ""
+	if main.unpack and main.unpack.held != "":
+		holding = str(main.unpack.item_def(main.unpack.held)[3])
+	obs["jules"] = {"pos": r3(p), "yaw": snappedf(pl.yaw, 0.001), "gait": pl.gait, "board": pl.board_state,
+		"seated": pl.seated, "holding": holding, "in_room": ac.current if ac else ""}
+	obs["needs"] = null      # not in the game yet (docs/design/core_loop.md, Phase 1)
+	obs["meters"] = {"kind_cold": int(st.flags.get("kind_cold", 0)), "rule_rebel": int(st.flags.get("rule_rebel", 0))}
+	obs["money"] = st.money
+	obs["credits"] = ac.credits() if ac else 0
+	obs["license"] = ac.license_name() if ac else ""
+	# objective
+	var objv := {"mission": "", "step": "", "step_index": -1, "title": "", "lines": [], "target_id": "", "target_pos": null, "target_dist": null, "finds": []}
+	if d1 and d1.active():
+		var hl: Array = d1.hud_lines()
+		objv["mission"] = "FIRST DAY"
+		objv["step"] = d1.step_id()
+		objv["step_index"] = d1.step()
+		objv["title"] = str(DayOne.STEPS[d1.step()]["title"])
+		objv["lines"] = hl
+		objv["finds"] = d1.finds().duplicate()
+		var tid := objective_target(main)
+		objv["target_id"] = tid
+		var to := find(main, tid)
+		if not to.is_empty():
+			objv["target_pos"] = r3(to["pos"])
+			objv["target_dist"] = snappedf(p.distance_to(to["pos"]), 0.01)
+	elif d1 and bool(st.flags.get("day1_done", false)):
+		objv["mission"] = "FIRST DAY"
+		objv["step"] = "done"
+		objv["title"] = "FIRST DAY complete"
+		objv["finds"] = d1.finds().duplicate()
+	obs["objective"] = objv
+	# focus (what [E] does right here)
+	main._update_focus()
+	obs["focus"] = {"id": main._focus, "hint": main.hud_hint.text} if main._focus != "" else null
+	# nearby
+	var near: Array = []
+	var f: Vector3 = pl.facing()
+	var f2 := Vector2(f.x, f.z)
+	for o in objects(main) + places(main):
+		var op: Vector3 = o["pos"]
+		if in_room(op) != in_room(p):
+			continue
+		var dist := p.distance_to(op)
+		if dist > NEAR_R:
+			continue
+		var dv := Vector2(op.x - p.x, op.z - p.z)
+		var bearing := rad_to_deg(f2.angle_to(dv)) if dv.length() > 0.01 else 0.0
+		near.append({"id": o["id"], "name": o["name"], "kind": o["kind"], "distance": snappedf(dist, 0.01),
+			"bearing_deg": snappedf(bearing, 0.1), "pos": r3(op), "verbs": o["verbs"], "offers": o.get("offers", [])})
+	near.sort_custom(func(a, b): return a["distance"] < b["distance"] or (a["distance"] == b["distance"] and a["id"] < b["id"]))
+	obs["nearby"] = near.slice(0, NEAR_MAX)
+	# dialogue + menu
+	var talk: String = main.hud_talk.text
+	if talk != "":
+		var i := talk.find(": ")
+		obs["dialogue"] = {"speaker": talk.substr(0, i) if i > 0 else "", "line": talk.substr(i + 2).trim_prefix("\"").trim_suffix("\"") if i > 0 else talk}
+	else:
+		obs["dialogue"] = null
+	var menu: ChoiceMenu = main.beats.menu
+	if menu.is_open:
+		var ch: Array = []
+		for k in menu.options.size():
+			ch.append({"index": k, "text": str(menu.options[k])})
+		obs["menu"] = {"title": menu.title_l.text, "choices": ch}
+	else:
+		obs["menu"] = null
+	obs["toast"] = main.hud_toast.text
+	obs["busy"] = main.beats.busy()
+	obs["in_dive"] = main.dive.active if main.dive else ""
+	obs["events"] = events
+	obs["done"] = bool(st.flags.get("day1_done", false))
+	var m: float = clock.minute
+	var nxt := -1
+	for r in main.beats.bus_runs:
+		if r >= m:
+			nxt = r
+			break
+	var gone: bool = main.beats.last_bus_gone(m)
+	obs["last_bus"] = {"gone": gone, "next_bus": ("%02d:%02d" % [nxt / 60, nxt % 60]) if nxt >= 0 and not gone else "06:10",
+		"minutes_to_last": snappedf(Beats.LAST_BUS + Beats.DWELL - m, 0.1) if not gone else 0.0, "last_bus": "23:45"}
+	return obs

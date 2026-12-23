@@ -1,0 +1,536 @@
+extends Node3D
+## embodied_body headless tests (MIT, original). Run through verify/run_verify.py (scratch project, never the game):
+##   godot --headless --fixed-fps 60 --path <scratch> res://embodied_tests/tests.tscn
+## Prints EMB_RESULT {"checks", "fail_count", "failures", "groups"} and quits 0 (all pass) / 1.
+
+var checks := 0
+var failures: Array = []
+var groups := {}
+var _group := ""
+var ground: StaticBody3D
+var _lane := 0
+
+
+func ok(cond: bool, what: String) -> void:
+	checks += 1
+	groups[_group] = int(groups.get(_group, 0)) + 1
+	if not cond:
+		failures.append("[%s] %s" % [_group, what])
+		print("FAIL ", _group, ": ", what)
+
+
+func eq(a, b, what: String) -> void:
+	ok(typeof(a) == typeof(b) and a == b, "%s (got %s want %s)" % [what, str(a), str(b)])
+
+
+func near(a: float, b: float, tol: float, what: String) -> void:
+	ok(absf(a - b) <= tol, "%s (got %.6f want %.6f)" % [what, a, b])
+
+
+func _ready() -> void:
+	ground = StaticBody3D.new()
+	var cs := CollisionShape3D.new()
+	var bs := BoxShape3D.new()
+	bs.size = Vector3(400, 1, 400)
+	cs.shape = bs
+	cs.position = Vector3(100, -0.5, 0)
+	ground.add_child(cs)
+	add_child(ground)
+	await get_tree().physics_frame
+	_group = "spec"; t_spec()
+	_group = "observation"; await t_observation()
+	_group = "action_clamp"; await t_action()
+	_group = "joint_limits"; await t_limits()
+	_group = "determinism"; await t_determinism()
+	_group = "reset"; await t_reset()
+	_group = "fell_signal"; await t_fell()
+	_group = "policy_parity"; t_policy_parity()
+	_group = "policy_runtime"; await t_policy_runtime()
+	_group = "trained_policies"; await t_trained()
+	_group = "agent_api"; await t_api()
+	_group = "train_server"; await t_server()
+	print("EMB_RESULT ", JSON.stringify({"checks": checks, "fail_count": failures.size(), "failures": failures, "groups": groups}))
+	get_tree().quit(0 if failures.is_empty() else 1)
+
+
+func new_body(pose := "stand", rng_seed := 0, manual := true) -> EmbodiedBody:
+	var b := EmbodiedBody.new()
+	b.build_on_ready = false
+	b.manual_step = manual
+	b.group = _lane % 30
+	b.position = Vector3(_lane * 4.0, 0, 0)
+	_lane += 1
+	add_child(b)
+	b.reset(pose, rng_seed)
+	return b
+
+
+func run_ticks(bodies: Array, n: int) -> void:
+	for i in n:
+		await get_tree().physics_frame
+		for b in bodies:
+			(b as EmbodiedBody).physics_tick(1.0 / Engine.physics_ticks_per_second)
+
+
+func free_body(b: EmbodiedBody) -> void:
+	remove_child(b)
+	b.free()
+
+
+# ---------------------------------------------------------------- spec
+func t_spec() -> void:
+	eq(EmbodiedBodySpec.PARTS.size(), 13, "13 rigid parts")
+	eq(EmbodiedBodySpec.JOINTS.size(), 12, "12 joints")
+	eq(EmbodiedBodySpec.dof_count(), 18, "18 motorised dofs")
+	eq(EmbodiedBodySpec.obs_dim(), 58, "observation size 2*18 + 22")
+	eq(EmbodiedBodySpec.obs_names().size(), 58, "one name per observation value")
+	near(EmbodiedBodySpec.total_mass(), 68.6, 0.01, "total mass")
+	var rest := EmbodiedBodySpec.forward_kinematics(PackedFloat32Array(), 0.0, Vector3.ZERO, 0.0)
+	var worst := 0.0
+	for i in rest.size():
+		worst = maxf(worst, ((rest[i] as Transform3D).origin - (EmbodiedBodySpec.PARTS[i]["pos"] as Vector3)).length())
+	ok(worst < 1e-4, "rest FK reproduces the part layout (%.6f)" % worst)
+	for d in EmbodiedBodySpec.dofs():
+		ok(d["lo"] < d["hi"] and d["tmax"] > 0.0 and d["kp"] > 0.0, "limits/gains sane for " + d["name"])
+	var q := EmbodiedBodySpec.pose_q("quadruped")
+	var dl := EmbodiedBodySpec.dofs()
+	var inside := true
+	for i in q.size():
+		inside = inside and q[i] >= dl[i]["lo"] and q[i] <= dl[i]["hi"]
+	ok(inside, "pose angles are clamped into limits")
+	for pose in EmbodiedBodySpec.POSES:
+		var xf := EmbodiedBodySpec.forward_kinematics(EmbodiedBodySpec.pose_q(pose), EmbodiedBodySpec.POSES[pose]["root_x"])
+		var low := INF
+		for i in xf.size():
+			low = minf(low, (xf[i] as Transform3D).origin.y - EmbodiedBodySpec.down_extent(EmbodiedBodySpec.PARTS[i], (xf[i] as Transform3D).basis))
+		near(low, 0.004, 1e-4, "pose %s rests just above the ground" % pose)
+
+
+# ---------------------------------------------------------------- observation
+func t_observation() -> void:
+	var b := new_body("quadruped", 3)
+	await run_ticks([b], 4)
+	var o := b.get_observation()
+	eq(o.size(), 58, "get_observation has 58 floats")
+	var finite := true
+	for v in o:
+		finite = finite and is_finite(v)
+	ok(finite, "all observation values are finite")
+	eq(b.get_extras().size(), EmbodiedBodySpec.EXTRA_NAMES.size(), "extras match EXTRA_NAMES")
+	var t := b.get_telemetry()
+	for k in ["joint_angles", "joint_velocities", "imu", "com", "contacts", "head_height", "energy_total", "observation"]:
+		ok(t.has(k), "telemetry has " + k)
+	eq((t["joint_angles"] as Dictionary).size(), 18, "18 named joint angles")
+	for c in ["foot_l", "foot_r", "hand_l", "hand_r", "knee_l", "knee_r", "trunk"]:
+		ok((t["contacts"] as Dictionary).has(c), "contact flag " + c)
+	near(Vector3(o[36], o[37], o[38]).length(), 1.0, 0.01, "IMU up vector is unit length")
+	var sb := new_body("stand", 1)
+	var so := sb.get_observation()
+	ok(so[36 + 1] > 0.98, "standing: torso up vector points up in the torso frame")
+	near(so[56], 1.65, 0.02, "standing head height ~1.65 m")
+	ok(so[49] > 0.5 and so[50] > 0.5 and so[55] < 0.5, "standing: both feet in contact, trunk not")
+	await run_ticks([b], 40)
+	var ex := b.get_extras()
+	ok(ex[10] >= 0.0 and ex[11] > 0.0, "energy is accounted (step %.3f, total %.3f)" % [ex[10], ex[11]])
+	free_body(b)
+	free_body(sb)
+
+
+# ---------------------------------------------------------------- action clamping
+func t_action() -> void:
+	var b := new_body("stand", 0)
+	var a := PackedFloat32Array()
+	a.resize(18)
+	a[0] = 5.0
+	a[1] = -7.0
+	a[2] = NAN
+	a[3] = 0.25
+	var used := b.apply_action(a)
+	eq(used.size(), 18, "returns 18 values")
+	eq([used[0], used[1], used[2]], [1.0, -1.0, 0.0], "clamps to -1..1 and NaN -> 0")
+	near(used[3], 0.25, 1e-6, "in-range value kept")
+	var lim := b.limits()
+	var tg := b.get_targets()
+	var mg := b.target_margin
+	near(tg[0], lim[1][0] - mg, 1e-6, "+1 maps to the upper limit minus the safety margin")
+	near(tg[1], lim[0][1] + mg, 1e-6, "-1 maps to the lower limit plus the safety margin")
+	var short := b.apply_action(PackedFloat32Array([0.5]))
+	eq(short.size(), 18, "short action padded")
+	eq(short[5], 0.0, "missing values are 0 (mid-range)")
+	b.apply_action(PackedFloat32Array([1.0]), "torque")
+	eq(b.action_mode, "torque", "torque mode selectable")
+	b.apply_action(PackedFloat32Array([1.0]), "bogus")
+	eq(b.action_mode, "target", "unknown mode falls back to target")
+	b.set_target_angles(PackedFloat32Array([99.0]))
+	near(b.get_targets()[0], lim[1][0] - mg, 1e-6, "angle targets clamped inside the joint range")
+	var q0 := PackedFloat32Array([0.1, -0.05])
+	b.set_target_angles(q0)
+	near(b.get_targets()[0], 0.1, 1e-5, "set_target_angles reproduces an in-range angle exactly")
+	free_body(b)
+
+
+# ---------------------------------------------------------------- joint limits
+func t_limits() -> void:
+	# engine joints carry mirrored limits (Godot measures the opposite sign)
+	var b := new_body("supine", 0)
+	var knee: HingeJoint3D = b.joints[8] as HingeJoint3D
+	ok(knee != null, "1-dof joints are HingeJoint3D")
+	near(knee.get_param(HingeJoint3D.PARAM_LIMIT_LOWER), -2.4, 1e-5, "knee hinge lower = -upper")
+	near(knee.get_param(HingeJoint3D.PARAM_LIMIT_UPPER), 0.0, 1e-5, "knee hinge upper = -lower")
+	ok(b.joints[0] is Generic6DOFJoint3D, "2-3 dof joints are Generic6DOFJoint3D")
+	# drive every dof to each extreme with full motor effort; the measured angle must stay near the range
+	var lim := b.limits()
+	var worst := 0.0
+	var worst_name := ""
+	for side in [-1.0, 1.0]:
+		var bodies: Array = []
+		for k in 3:
+			bodies.append(new_body(["supine", "stand", "quadruped"][k], k))
+		var a := PackedFloat32Array()
+		a.resize(18)
+		a.fill(side)
+		for bb in bodies:
+			(bb as EmbodiedBody).apply_action(a, "target")
+		for i in 90:
+			await run_ticks(bodies, 1)
+			for bb in bodies:
+				var o := (bb as EmbodiedBody).get_observation()
+				for d in 18:
+					var v := maxf(o[d] - lim[1][d], lim[0][d] - o[d])
+					if v > worst:
+						worst = v
+						worst_name = (bb as EmbodiedBody).dof_names()[d]
+		var tb: Array = []
+		for k in 2:
+			tb.append(new_body(["supine", "quadruped"][k], 10 + k))
+		for bb in tb:
+			(bb as EmbodiedBody).apply_action(a, "torque")
+		for i in 60:
+			await run_ticks(tb, 1)
+			for bb in tb:
+				var o2 := (bb as EmbodiedBody).get_observation()
+				for d in 18:
+					var v2 := maxf(o2[d] - lim[1][d], lim[0][d] - o2[d])
+					if v2 > worst:
+						worst = v2
+						worst_name = (bb as EmbodiedBody).dof_names()[d] + " (torque)"
+		for bb in bodies + tb:
+			free_body(bb)
+	ok(worst < 0.25, "joints stay within limits +0.25 rad under full effort (worst %.3f at %s)" % [worst, worst_name])
+	# a target inside the range is reached (motor actually drives the joint)
+	var q := EmbodiedBodySpec.pose_q("supine")
+	q[14] = 1.2   # knee_l
+	q[8] = -1.0   # elbow_l
+	b.set_target_angles(q)
+	await run_ticks([b], 60)
+	var o3 := b.get_observation()
+	near(o3[14], 1.2, 0.15, "knee reaches its target")
+	near(o3[8], -1.0, 0.15, "elbow reaches its target")
+	free_body(b)
+
+
+# ---------------------------------------------------------------- determinism
+func _trajectory(pose: String, rng_seed: int, n: int) -> PackedFloat32Array:
+	# a fresh, identical physics world per run: GodotPhysics results depend on what else is in the space
+	var vp := SubViewport.new()
+	vp.own_world_3d = true
+	vp.size = Vector2i(8, 8)
+	vp.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	add_child(vp)
+	var g := StaticBody3D.new()
+	var gcs := CollisionShape3D.new()
+	var gbs := BoxShape3D.new()
+	gbs.size = Vector3(40, 1, 40)
+	gcs.shape = gbs
+	gcs.position = Vector3(0, -0.5, 0)
+	g.add_child(gcs)
+	vp.add_child(g)
+	var b := EmbodiedBody.new()
+	b.build_on_ready = false
+	b.manual_step = true
+	vp.add_child(b)
+	b.reset(pose, rng_seed, 0.05)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 99
+	var out := PackedFloat32Array()
+	for k in n:
+		if k % 2 == 0:
+			var a := PackedFloat32Array()
+			for d in 18:
+				a.append(rng.randf_range(-1.0, 1.0))
+			b.apply_action(a)
+		await run_ticks([b], 1)
+	out.append_array(b.get_observation())
+	out.append_array(b.get_extras())
+	remove_child(vp)
+	vp.free()
+	return out
+
+
+func t_determinism() -> void:
+	var lane := _lane
+	var a := await _trajectory("quadruped", 7, 120)
+	_lane = lane          # same lane = same world position and collision group
+	var b := await _trajectory("quadruped", 7, 120)
+	_lane = lane
+	var c := await _trajectory("quadruped", 8, 120)
+	var dmax := 0.0
+	var dc := 0.0
+	for i in a.size():
+		dmax = maxf(dmax, absf(a[i] - b[i]))
+		dc = maxf(dc, absf(a[i] - c[i]))
+	ok(dmax == 0.0, "same seed + same actions -> identical trajectory (max diff %s)" % str(dmax))
+	ok(dc > 1e-3, "different seed -> different trajectory (%s)" % str(dc))
+
+
+# ---------------------------------------------------------------- reset
+func t_reset() -> void:
+	var b := new_body("stand", 0)
+	var kids := b.get_child_count()
+	var a := PackedFloat32Array()
+	a.resize(18)
+	a.fill(0.8)
+	b.apply_action(a)
+	await run_ticks([b], 60)
+	ok(b.tick == 60 and b.energy_total > 0.0, "ticks and energy accumulate")
+	var got := [""]
+	b.was_reset.connect(func(_bb, p): got[0] = p)
+	b.reset("prone", 4)
+	eq(got[0], "prone", "was_reset signal carries the pose")
+	eq(b.tick, 0, "tick back to 0")
+	eq(b.energy_total, 0.0, "energy back to 0")
+	eq(b.get_child_count(), kids, "rebuild does not leak parts or joints")
+	eq(b.parts.size(), 13, "13 parts after reset")
+	var o := b.get_observation()
+	ok(b.get_extras()[8] < -0.95, "prone: chest faces down (chest_up %.2f)" % b.get_extras()[8])
+	var q := EmbodiedBodySpec.pose_q("prone")
+	var err := 0.0
+	for i in 18:
+		err = maxf(err, absf(o[i] - q[i]))
+	ok(err < 1e-3, "joint angles equal the pose right after reset (%.5f)" % err)
+	eq(b.reset("not_a_pose"), "stand", "unknown pose falls back to stand")
+	free_body(b)
+
+
+# ---------------------------------------------------------------- fell
+func t_fell() -> void:
+	var b := new_body("stand", 0)
+	var fell := [0]
+	b.fell.connect(func(_bb): fell[0] += 1)
+	ok(b.upright, "standing body starts upright")
+	var a := PackedFloat32Array()
+	a.resize(18)
+	b.apply_action(a, "torque")        # limp: no motor effort
+	for i in 300:
+		await run_ticks([b], 1)
+		if fell[0] > 0:
+			break
+	eq(fell[0], 1, "a limp standing body emits fell once")
+	ok(b.fallen and not b.upright, "fallen flag set")
+	free_body(b)
+
+
+# ---------------------------------------------------------------- policy parity with Python
+func t_policy_parity() -> void:
+	var f := FileAccess.open("res://embodied_tests/fixtures/policy_parity.json", FileAccess.READ)
+	ok(f != null, "parity fixture present (written by embodied_trainer/make_parity_fixture.py)")
+	if f == null:
+		return
+	var d: Dictionary = JSON.parse_string(f.get_as_text())
+	var p := EmbodiedPolicy.from_data(d["policy"])
+	ok(p.ok(), "fixture policy loads: " + p.error)
+	eq(p.obs_dim, 58, "fixture obs_dim")
+	var worst := 0.0
+	for c in d["cases"]:
+		var a := p.act(PackedFloat32Array(c["obs"]), float(c["t"]))
+		var e: Array = c["expected"]
+		for j in e.size():
+			worst = maxf(worst, absf(a[j] - float(e[j])))
+	ok(worst < 1e-6, "GDScript MLP+CPG forward pass matches numpy (max diff %s, float32 output)" % str(worst))
+	var bad := EmbodiedPolicy.from_data({"format": "nope"})
+	ok(not bad.ok(), "wrong format rejected")
+	var d2: Dictionary = (d["policy"] as Dictionary).duplicate(true)
+	(d2["obs_mean"] as Array).pop_back()
+	ok(not EmbodiedPolicy.from_data(d2).ok(), "size mismatch rejected")
+	eq(p.act(PackedFloat32Array([1.0, 2.0]), 0.0).size(), 18, "wrong obs size -> zero action of the right size")
+
+
+func t_policy_runtime() -> void:
+	var f := FileAccess.open("res://embodied_tests/fixtures/policy_parity.json", FileAccess.READ)
+	var d: Dictionary = JSON.parse_string(f.get_as_text())
+	var b := new_body("quadruped", 2)
+	b.set_policy(EmbodiedPolicy.from_data(d["policy"]))
+	ok(b.policy_enabled, "set_policy enables the built-in policy")
+	var a0 := b.get_action()
+	await run_ticks([b], 6)
+	var a1 := b.get_action()
+	ok(a0 != a1, "the policy sets new actions during physics_tick")
+	eq(b.control_step, 3, "policy runs every action_repeat ticks (6 ticks -> 3 steps)")
+	near(b.control_time(), 6.0 / 60.0, 1e-9, "policy time = control steps * repeat / physics rate")
+	b.policy_enabled = false
+	var a2 := b.get_action()
+	await run_ticks([b], 4)
+	ok(a2 == b.get_action(), "disabled policy leaves the action alone")
+	free_body(b)
+
+
+func t_trained() -> void:
+	var dir := "res://addons/embodied_body/policies"
+	var api := EmbodiedBodyApi.new()
+	var n := api.load_policies(dir)
+	ok(n >= 2, "at least the roll and crawl policies ship with the addon (%d)" % n)
+	for k in ["roll", "crawl"]:
+		ok(api.policies.has(k), "policy '%s' loads" % k)
+	if api.policies.has("crawl"):
+		# the crawler is a lurching scramble that sometimes flips (reported flip rate ~50-70 % over 6-10 s),
+		# so check it over several seeds: mean forward progress, and that it is not always flipping
+		var bs: Array = []
+		var z0: Array = []
+		for k in 4:
+			var b := new_body("quadruped", 21 + k)
+			b.get_observation()
+			z0.append(b.get_extras()[2])
+			b.set_policy(api.policies["crawl"])
+			bs.append(b)
+		await run_ticks(bs, 300)
+		var dz := 0.0
+		var front_down := 0
+		for k in 4:
+			var b: EmbodiedBody = bs[k]
+			b.get_observation()
+			var x := b.get_extras()
+			dz += (x[2] - float(z0[k])) / 4.0
+			if x[8] < 0.3:
+				front_down += 1
+			free_body(b)
+		ok(dz > 0.5, "trained crawl moves the body forward under GDScript control (mean %.2f m in 5 s over 4 seeds)" % dz)
+		ok(front_down >= 1, "at least one of 4 crawlers is still front-down after 5 s (%d/4)" % front_down)
+	if api.policies.has("roll"):
+		var r := new_body("supine", 22)
+		r.set_policy(api.policies["roll"])
+		await run_ticks([r], 240)
+		r.get_observation()
+		ok(r.get_extras()[8] < -0.5, "trained roll turns the body face-down (chest_up %.2f)" % r.get_extras()[8])
+		free_body(r)
+
+
+# ---------------------------------------------------------------- agent API through IdeApiServer
+func t_api() -> void:
+	var world := Node3D.new()
+	add_child(world)
+	var ide := IngameIde.new()
+	add_child(ide)
+	await get_tree().process_frame
+	var desk := ide.make_desk_station(world, Transform3D(Basis.IDENTITY, Vector3(-20, 0, 0)))
+	var api := IdeApiServer.new()
+	add_child(api)
+	ide.api = api
+	api.presence = ide.presence
+	api.start(ide.core, {"port": 0, "session_path": "user://embodied_test/api_session.json"})
+	var bapi := EmbodiedBodyApi.new()
+	bapi.load_policies("res://addons/embodied_body/policies")
+	var spawned := {}
+	bapi.spawner = func(cid: String) -> EmbodiedBody:
+		var nb := new_body("stand", 0)
+		spawned[cid] = nb
+		return nb
+	api.extensions.append(bapi)
+	var r: Dictionary = api.dispatch("body_observe", {}, "a")
+	eq(r.get("error", ""), "no_session", "body call without a session fails")
+	r = api.dispatch("spawn_character", {"name": "Rook"}, "a")
+	var s1 := str(r["session"])
+	var c1 := str(r["character"])
+	r = api.dispatch("body_observe", {"session": s1}, "a")
+	ok(r.get("ok", false) and (r["observation"] as Array).size() == 58, "spawned agent observes its own body")
+	eq(r.get("character", ""), c1, "telemetry names the session's character")
+	eq((r["dof_names"] as Array).size(), 18, "dof names exposed")
+	r = api.dispatch("body_act", {"session": s1, "action": [0.5]}, "a")
+	eq(r.get("error", ""), "bad_action", "wrong action length refused")
+	r = api.dispatch("body_act", {"session": s1, "action": ["x", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, "a")
+	eq(r.get("error", ""), "bad_action", "non-numeric action refused")
+	var act: Array = []
+	act.resize(18)
+	act.fill(0.0)
+	act[0] = 3.0
+	r = api.dispatch("body_act", {"session": s1, "action": act, "mode": "target"}, "a")
+	ok(r.get("ok", false) and float(r["applied"][0]) == 1.0, "body_act clamps and applies")
+	r = api.dispatch("body_act", {"session": s1, "action": act, "mode": "fly"}, "a")
+	eq(r.get("error", ""), "bad_mode", "unknown mode refused")
+	r = api.dispatch("body_reset", {"session": s1, "pose": "quadruped"}, "a")
+	ok(r.get("ok", false) and r["pose"] == "quadruped", "body_reset to a pose")
+	r = api.dispatch("body_reset", {"session": s1, "pose": "handstand"}, "a")
+	eq(r.get("error", ""), "bad_pose", "unknown pose refused")
+	r = api.dispatch("body_set_policy", {"session": s1, "enabled": true, "policy": "moonwalk"}, "a")
+	eq(r.get("error", ""), "unknown_policy", "unknown policy refused")
+	if bapi.policies.has("crawl"):
+		r = api.dispatch("body_set_policy", {"session": s1, "enabled": true, "policy": "crawl"}, "a")
+		ok(r.get("ok", false) and (spawned[c1] as EmbodiedBody).policy_enabled, "built-in crawl policy switched on")
+		r = api.dispatch("body_set_policy", {"session": s1, "enabled": false}, "a")
+		ok(r.get("ok", false) and not (spawned[c1] as EmbodiedBody).policy_enabled, "and off again")
+	r = api.dispatch("body_list_policies", {"session": s1}, "a")
+	ok(r.get("ok", false) and r["policies"] is Array, "policies listed")
+	# a second agent gets its own body and cannot reach the first one
+	r = api.dispatch("spawn_character", {"name": "Mara"}, "b")
+	var s2 := str(r["session"])
+	var c2 := str(r["character"])
+	act[0] = 1.0
+	api.dispatch("body_act", {"session": s1, "action": act}, "a")   # A's last action (the crawl policy acted meanwhile)
+	act[0] = -1.0
+	api.dispatch("body_act", {"session": s2, "action": act}, "b")
+	ok(spawned.has(c1) and spawned.has(c2) and spawned[c1] != spawned[c2], "each agent character has its own body")
+	near((spawned[c1] as EmbodiedBody).get_action()[0], 1.0, 1e-6, "agent B's act did not touch agent A's body")
+	near((spawned[c2] as EmbodiedBody).get_action()[0], -1.0, 1e-6, "agent B moved its own body")
+	# seated characters cannot move their body (they are in the chair); sensing still works
+	r = api.dispatch("sit", {"session": s1, "station": desk.station_id}, "a")
+	ok(r.get("ok", false), "agent A sits at the PC")
+	r = api.dispatch("body_act", {"session": s1, "action": act}, "a")
+	eq(r.get("error", ""), "seated", "moving while seated is refused")
+	r = api.dispatch("body_observe", {"session": s1}, "a")
+	ok(r.get("ok", false), "observing while seated is allowed")
+	api.dispatch("stand", {"session": s1}, "a")
+	r = api.dispatch("body_act", {"session": s1, "action": act}, "a")
+	ok(r.get("ok", false), "after standing up the body moves again")
+	r = api.dispatch("get_state", {"session": s1}, "a")
+	eq(r.get("error", ""), "not_seated", "IDE methods still need a seat (extension did not bypass presence)")
+	var nobody := EmbodiedBodyApi.new()
+	api.extensions[0] = nobody
+	r = api.dispatch("body_observe", {"session": s1}, "a")
+	eq(r.get("error", ""), "no_body", "character without a body -> no_body")
+	api.stop()
+	for k in spawned:
+		free_body(spawned[k])
+	ide.queue_free()
+	world.queue_free()
+	await get_tree().process_frame
+
+
+# ---------------------------------------------------------------- train server protocol (in-process)
+func t_server() -> void:
+	var arena := EmbodiedArena.new()
+	arena.position = Vector3(0, 0, 60)
+	add_child(arena)
+	arena.setup(3, 4.0, 60.0)
+	arena.reset_all("quadruped", [1, 2, 3])
+	var srv := EmbodiedTrainServer.new()
+	add_child(srv)
+	srv.set_physics_process(false)      # driven by hand here; the live Python tests cover the socket loop
+	srv.arena = arena
+	var h := srv._handle("hello", {})
+	ok(h["ok"] and h["obs_dim"] == 58 and h["act_dim"] == 18 and h["bodies"] == 3, "hello reports dims")
+	eq(h["engine"], str(ProjectSettings.get_setting("physics/3d/physics_engine", "DEFAULT")), "hello reports the physics engine setting")
+	var r := srv._handle("reset", {"pose": "supine", "seeds": [5, 6, 7]})
+	var obs := Marshalls.base64_to_raw(str(r["obs_b64"])).to_float32_array()
+	eq(obs.size(), 3 * 58, "reset returns 3 x 58 observation floats")
+	var ex := Marshalls.base64_to_raw(str(r["extras_b64"])).to_float32_array()
+	eq(ex.size(), 3 * EmbodiedBodySpec.EXTRA_NAMES.size(), "and the extras")
+	eq(srv._handle("configure", {"props": {"armature": 0.3}})["ok"], true, "configure whitelisted property")
+	eq(srv._handle("configure", {"props": {"position": 1}}).get("error", ""), "bad_property", "configure refuses others")
+	eq(srv._handle("nope", {}).get("error", ""), "unknown_cmd", "unknown command")
+	var f := FileAccess.open("res://embodied_tests/fixtures/policy_parity.json", FileAccess.READ)
+	var d: Dictionary = JSON.parse_string(f.get_as_text())
+	var o2 := PackedFloat32Array(d["cases"][0]["obs"])
+	var pf := srv._handle("policy_forward", {"policy": d["policy"], "obs": Array(o2), "t": [d["cases"][0]["t"]]})
+	near(float(pf["actions"][0]), float(d["cases"][0]["expected"][0]), 1e-6, "policy_forward uses the GDScript runtime")
+	srv.queue_free()
+	arena.queue_free()
+	await get_tree().process_frame

@@ -1,0 +1,251 @@
+# 04 · The Last-Bus Essay: Interviews and the Hearing
+
+**Status:** first draft for Issac to review. Nothing here is in the build.
+**Tone:** Fable-style comedy for the interviews (pompous dean, deadpan driver, Mara). The hearing carries the darker thread from `docs/research/darkness_tone_guide.md`: **names versus erasure** (Theme A) and **the same skill that makes you good can make you wrong** (Theme C). The dark beat gets one quiet moment, with no joke on top. Then life comes back.
+**Design doc sections:** "The last-bus essay", Composition ("grades how well evidence supports the claim… a revision can raise the mark"), and the core principle "Hanging out was already part of the education."
+**Engine hooks it maps to (read-only reference):** `beats.gd` `workshop_start()` / `workshop_done()` (evidence words: count, clipboard, sensor, cafe row, closers, rider, manual, broken), `_ride_tick()` (`heard_bus_detail`, `rode_last_bus`), `terminal.gd` `lab` / `submit` / `transit`, `labs/last_bus_lab.py` (CHECKS `dean_avg`, `faulty_rows`, `corrected_avg_by_stop`, `busiest_stop`), and `campus_os/transit.py` (the sync-ping clue).
+
+## Open canon questions and conflicts (read first)
+
+1. **No hearing scene exists yet.** The build grades the essay as a text draft in the workshop. This file adds a hearing scene. Its flag and location are **[NEW, needs Issac OK]**. Suggested location: a council room at Civic Hall. Ines\*'s line "Town council tonight. Bus schedule's on the agenda. Again." already exists in `town_roster.gd`, so the setup is in the build.
+2. **The dean and the professor have no names** in any doc. They stay `DEAN` and `PROFESSOR` here. Naming them is Issac's call.
+3. **When it happens.** The design doc puts the essay in Fall ("Fall afternoons stay open"). The slice is set in Summer, with an online "Summer Writing Workshop". The ridership CSV covers Sept 1–28, 2026. Lines here avoid naming a season.
+4. **Departure time.** The build, tone bible and Gus\* say 23:45. The CSV's `depart` column says 23:50. Lines here use 23:45.
+5. **Evidence numbers come from the real lab data** (`labs/data/last_bus_ridership.csv`, computed Dec 4):
+   - Dean's average: **0.71** riders per stop.
+   - **20** sensor failures, **all at Cafe Row**. A broken sensor logs 0.
+   - Corrected average at Cafe Row: **4.04**. That's about 5–6 riders on Tue–Sat (cafe nights) and under 1 on Sun/Mon.
+   - **Harbor End: 0.0 every night.** Laundry Corner 1.5. Library Loop and Dorm Gate 0.5. Union Steps 0.64.
+
+   If the data is regenerated, these lines need new numbers.
+6. **New flags** (all [NEW]): `interviewed_driver`, `interviewed_dean`, `quoted_mara` (asked her permission), `lab_passed` (read from the CampusOS receipt), `ran_transit` (used the unlocked tool), `named_riders` (see section E, the Theme C temptation), `essay_position` (`keep` / `change` / `replace`), `essay_revised`.
+7. **[C09 pending] Villains.** The transit tool's sync-ping clue points at a later mystery. The hearing only notices it. **It doesn't name who's behind it.**
+8. **[C17 pending] Mara.** Her interview has Take A (Coach) and Take B (Keeper) lines where her personality matters.
+
+## Speaker tags
+`DEAN`, `PROFESSOR` (the hearing; asks the question), `GUS*` (bus driver), `MARA`, `JULES`, `CHAIR` (council chair, one-liners), `OTTILIE*` (retired; counts buses from her porch; an optional public commenter).
+
+---
+
+## A. Interview: the Dean (optional; office hours, admin hall)
+
+Comedy first: he's persuasive, smooth, and not a cartoon. The darkness guide says to let smart characters be persuasive about bad ideas.
+
+| id | speaker | line |
+|---|---|---|
+| eb_d1 | DEAN | "Ah, a student journalist! Or essayist. Either way, a future alumnus. Future *donor*. Sit." |
+| eb_d2 | DEAN | "You've seen the new sign? Harbor State *University*. Gold leaf. You can see it from the ferry." |
+| eb_d3 | JULES | "I'm here about the last bus." |
+| eb_d4 | DEAN | "Ah. The ghost bus." *(chuckles)* "It runs empty, Jules. The sensors say under one rider per stop. Point seven one. I have a chart." |
+| eb_d5 | DEAN | *(the chart is framed)* |
+| eb_d6 | JULES | "You framed the chart." |
+| eb_d7 | DEAN | "Numbers are the closest thing we have to the gods. They don't lie, and they don't ask for raises." |
+| eb_d8 | DEAN | "That bus costs what a lab assistant costs. Would you rather have a bus nobody rides, or a lab assistant who helps *you*?" |
+| eb_d9 | JULES *(choice)* | 1. "Who checks the sensors?" 2. "Who rides it, though?" 3. "Fair point." 4. *(leave)* |
+
+| choice | reply |
+|---|---|
+| Who checks the sensors? | DEAN: "Facilities. I assume. One assumes facilities." *(beat)* "Is that a gotcha? I love a gotcha. Very university." → `interviewed_dean`, gives the evidence word "sensor" |
+| Who rides it? | DEAN: "According to the data? Nobody. According to anecdote? Everybody has a cousin." *(smiles)* "We don't run a college on cousins." → `interviewed_dean` |
+| Fair point | DEAN: "A pragmatist! Put that on your résumé." → `interviewed_dean`. This sets no evidence. It's a trap answer, but the player can still argue Change later. |
+
+## B. Interview: Gus\*, the bus driver (at the depot office 19:00–20:00, or on the bus)
+
+| id | speaker | line |
+|---|---|---|
+| eb_g1 | GUS* | "Harbor loop. Sit anywhere." *(build)* |
+| eb_g2 | JULES | "Can I ask you about the last run?" |
+| eb_g3 | GUS* | "You can ask. I drive while you ask. I'm not stopping. Stopping's how you get behind." |
+| eb_g4 | GUS* | "Counter by the door's been dead since spring. Beeps when you get on, then writes down nothing. Like a polite ghost." |
+| eb_g5 | GUS* | "So I keep a clipboard. Tally marks. Every stop, every run. Twenty-two years. Nobody's ever asked to see it." |
+| eb_g6 | JULES | "Can I see it?" |
+| eb_g7 | GUS* | *(long beat, then hands it back over his shoulder without looking)* "...Huh. Look at that. Somebody asked." |
+| eb_g8 | GUS* | "Cafe Row's the busy one. Five, six a night when the cafe's open. The closers, the dish guy, nurses off the clinic." |
+| eb_g9 | GUS* | "Harbor End? Nobody. Not since they moved the clinic. I wave at the empty shelter. It doesn't wave back." |
+| eb_g10 | JULES | "You know them? The riders?" |
+| eb_g11 | GUS* | "I know their *stops*. Their names are their business." *(beat)* "Some of 'em I know anyway. You drive a road long enough, the road tells you." |
+| eb_g12 | GUS* | "People call me Charon. Ferryman, takes you across, you know. I don't mind. Charon only had one route too." *(beat)* "Charon didn't have a dean, though." |
+
+Sets `interviewed_driver`, gives the evidence words "clipboard", "manual", "Cafe Row", and the stop-level detail (Harbor End is empty). **[NEW: "since they moved the clinic" is invented to explain the empty Harbor End stop. Needs Issac OK.]**
+
+## C. Interview: Mara (at the counter during a slow hour, or on the last bus; her routine)
+
+If Jules has already ridden with her, she already gave the core detail on the bus (`heard_bus_detail`). This scene adds **consent to be quoted** (`quoted_mara`).
+
+| id | speaker | line |
+|---|---|---|
+| eb_m1 | JULES | "Can I quote you? For the essay." |
+| eb_m2 | MARA [C17] | Take A: "Finally, my big break. Spell it M-A-R-A. Capital everything." / Take B: "...If it helps. Yes." |
+| eb_m3 | MARA | "Here's the quote: the counter says nobody's on the bus because nobody's counting us." |
+| eb_m4 | JULES | "Can I use the others? The dish guy, the nurses?" |
+| eb_m5 | MARA | "Ask *them*. Don't put people in an essay just because they're on a bus." |
+| eb_m6 | MARA [C17] | Take A: "I'll ask Ravi tonight. If he says yes, he'll want a better name in it. He'll say 'Lord Ravi.' Don't do it." / Take B: "I'll ask Ravi. He'll probably say yes. He likes being asked." |
+
+Sets `quoted_mara`. **[NEW: the dish guy's name "Ravi\*" is a placeholder.]** This is the consent token from the design doc's ethics spine: no key, no entry. The same rule applies to quotes.
+
+---
+
+## D. The Hearing (Civic Hall council room; lingerable before it starts)
+
+### D1. Before it starts (ambient, optional)
+- CHAIR: "Item four. The last bus. Again. Please keep comments under three minutes, or under two if you're Ottilie."
+- OTTILIE*: "I count the buses from my porch. Tell the dean I said so." *(build line)*
+- DEAN *(to the room)*: "Friends! Neighbors! Future alumni!"
+- GUS* *(back row, arms crossed, clipboard on his knee)*: *(no line; he came on his day off)*
+- MARA *(only if it's her day off, per her schedule)*: *(she sits two rows back; nod only)*
+
+### D2. Jules presents (the player's draft is summarized by `essay_position`)
+- CHAIR: "The student. Go ahead. Breathe. Nobody bites. Ottilie bites, but rarely."
+
+Jules's opening line depends on the position:
+| position | Jules opens |
+|---|---|
+| keep | "I'm here to argue the last bus stays. Not because I like buses. Because the count is wrong." |
+| change | "I'm here to argue the last bus changes: shorter loop, same time. The data says where people actually ride." |
+| replace | "I'm here to argue we replace the last bus with something that fits the people who use it." |
+
+### D3. The question (always asked; the professor stands up in the second row)
+
+| id | speaker | line |
+|---|---|---|
+| eb_h1 | PROFESSOR | "One question, Mr. ...Jules. Just one." |
+| eb_h2 | PROFESSOR | "Who did your count leave out?" |
+
+*(Quiet beat: room tone only, about 2 seconds. Hold on Jules. No music.)*
+
+### D4. Jules's answer, keyed to the evidence actually found
+Check in priority order. Use **all** that apply, up to 3, then go to D5. This is the design doc rule: "the interview he actually did or the data gap he actually found, not a generic speech."
+
+| evidence flag | Jules says |
+|---|---|
+| `lab_passed` | "The headline number is point seven one riders a stop. But twenty of those rows are a broken sensor logging zero. All twenty at Cafe Row." |
+| `lab_passed` | "When you swap in the driver's hand count for the broken nights, Cafe Row averages over four. Five or six on nights the cafe's open." |
+| `interviewed_driver` | "The driver's kept a clipboard tally for twenty-two years. I'm the first person who asked to see it." |
+| `heard_bus_detail` or `rode_last_bus` | "I rode it. The counter beeps and records nothing. The people on that bus are real, and the machine says they're not there." |
+| `quoted_mara` | "Mara, who closes the cafe, said it better: 'The counter says nobody's on the bus because nobody's counting us.' She said I could quote her." |
+| `interviewed_driver` or `lab_passed` (change only) | "Harbor End had zero riders every night for a month. That stop really is empty. Cut it, not the bus." |
+| `interviewed_dean` | "The dean's chart is accurate. It's accurately measuring a broken sensor." |
+| **none of the above** | "...The people who, um. Ride it? Probably?" *(This is the opinion-only path. See D6, the weak outcome.)* |
+
+**The answer the professor is really waiting for** (plays after the evidence lines if Jules has at least one evidence flag):
+- JULES: "It left out the closers. The dish guy. Two nurses off the clinic shift. People who work until the sign turns off." *(beat)* "A count that can't see people doesn't mean they're not there. It means they're not counted."
+
+### D5. The professor responds (a quiet beat, then normal life)
+| condition | line |
+|---|---|
+| 2 or more evidence flags | PROFESSOR: *(sits back down)* "Good. You found them by name, not by number." *(beat)* "That's the whole job." |
+| exactly 1 evidence flag | PROFESSOR: "That's one source. It's a real one. Find a second, and nobody in this room can wave it away." |
+| `named_riders` is true (see E) | PROFESSOR: *(quiet)* "And did the nurses say you could put their shift times in front of a council?" *(beat)* "Revise it." |
+
+Then life comes back:
+- OTTILIE*: "I could've told you all this from my porch!"
+- CHAIR: "You *did*, Ottilie. Every month. Item five: the gulls."
+
+### D6. The Dean's rebuttal (one line, based on the position)
+| position | DEAN |
+|---|---|
+| keep, with evidence | "Well. Four riders. That's still a very expensive four." *(he's not wrong, and that's what makes him hard to beat)* |
+| change, with evidence | "A shorter loop. Hm. Cheaper. ...I could live with cheaper." *(he likes it; it's the easiest to pass)* |
+| replace, with evidence | "A shuttle? Who drives it? Who insures it? Who *pays* for it?" |
+| any, no evidence | "So: feelings. Lovely. I also have feelings. Mine are on a chart." |
+
+Jules's reply options (one choice, then the vote):
+1. Keep: "Then put the four on your chart. They're more expensive to lose." *(requires `lab_passed` or `interviewed_driver`)*
+2. Change: "Cut Harbor End, keep Cafe Row. You save a stop, and nobody gets stranded." *(requires Harbor End evidence)*
+3. Replace: "A closer's shuttle from Cafe Row at 23:45, booked through the cafe. Same people, smaller van." *(stronger with `quoted_mara`; weak with nothing)*
+4. "...I need to revise." → goes straight to E2.
+
+### D7. Outcome and grade (Composition grades evidence vs. claim, not word count)
+| outcome | conditions | result text |
+|---|---|---|
+| **Strong** | 2 or more evidence flags, the position matches its evidence, `named_riders` is false | CHAIR: "Motion to keep the last bus pending a sensor repair. ...Carried." / Toast: `Essay: STRONG. Your claim stands on evidence you found yourself. The bus runs.` |
+| **Partial** | 1 evidence flag, or a mismatch (for example Replace with no consent) | CHAIR: "Tabled until next month. Bring the clipboard." / Toast: `Essay: PROMISING. One real source. You can revise.` |
+| **Weak** | no evidence | CHAIR: "Thank you for your... energy." / Toast: `Essay: OPINION ONLY. What would change the dean's mind? (Tip: some evidence only shows up if you ride the last bus.)` |
+
+**Variants for when the bus survives**
+- Keep and win: Gus\* passes Jules on the way out and taps the clipboard against his hat brim. No line.
+- Change and win: a week later, at the Harbor End stop, a hand-lettered sign reads "STOP RETIRED. Thanks for waiting, nobody." (a Gus\* joke)
+- Replace and win: a small van, "CLOSER CARRIAGE", idles at Cafe Row at 23:45. MARA [C17]: Take A: "It has a *name*? I love it. I hate it. I love it." / Take B: *(she pats the van's door like a horse)* "Good carriage."
+
+---
+
+## E. The Theme C temptation: naming the riders (punch-down; optional; runs before the hearing)
+
+Darkness guide Theme C: the same skill that made him good made him wrong. Once `ran_transit` is set, the tool can show **which stop and which nights** riders boarded. Jules realizes he could line those up with the clinic's shift times and publish "who rides." It would make the essay airtight. It's also bystander profiling, which the design doc counts as punching down.
+
+**Prompt** (at the PC, after the transit summary)
+> The logs plus the clinic's posted shift times would show exactly when each nurse rides home. That would make the essay bulletproof.
+
+1. `Put it in. Evidence is evidence.` → `named_riders = true`
+2. `Keep it to stops and nights. Ask people before naming them.` → nothing is set. Good.
+3. `Ask Mara what she thinks.` → plays E1 at her next counter shift (no seeking; it waits for her routine).
+
+**Jules's inner voice** (darkness guide hook 4, the rationalization prompt; plays under choice 1 before it confirms)
+- JULES (inner): "They're public shift times. It's public bus data. You're not hacking anything. You're just... connecting it."
+- JULES (inner): "It's for *them*. It saves their bus."
+*(The player can still confirm. The game doesn't block it. It just lets the argument be convincing.)*
+
+### E1. Ask Mara (the witness; no music)
+| speaker | line |
+|---|---|
+| JULES | "If I line up the bus logs with the clinic shifts, I can show exactly who rides. Is that... okay?" |
+| MARA | *(stops wiping the counter)* "Exactly who?" |
+| JULES | "Not names. Just... times. Stops. You could figure out the names." |
+| MARA | "So, names." |
+| MARA | "Those two nurses don't want the dean knowing when they're alone at a bus stop at midnight, Jules." |
+| *(beat, room tone only)* | |
+| MARA [C17] | Take A: "Count us. Don't *track* us. There's a difference, and you know it, because you're smart." / Take B: "You're good at finding people. Be careful who you find them for." |
+→ Then normal life: Benji\* drops a tray in the back. MARA: "...That's fine! Everything's fine!"
+
+### E2. Revision (the design doc promises a chance to revise)
+If the outcome was Partial or Weak, or `named_riders` is true, the next workshop opens with:
+- PROFESSOR (as a written note on the draft): "Who did your count leave out? You found them. Now find a way to show them that doesn't put them on display."
+- After revising: `named_riders = false`, `essay_revised = true`. Re-run D7 with the new evidence. Mara's E1 lines are remembered either way. Public cruelty and private kindness don't cancel.
+
+---
+
+## F. A hook for later (no villain named; [C09 pending])
+If `ran_transit` is set, the tool also surfaces the build's existing clue: on every dropout night, `registrar.harbor.campus` sent a "sync-ping" at 23:41 alongside a Wi-Fi name, `FreeCafeWifi_TotallyLegit`.
+- JULES *(at the hearing's end, to himself as the room empties)*: "Every broken night, something at the registrar pinged right before the bus loaded." *(beat)* "Not today's problem."
+- *(Gus\*'s bus goes by outside the window. Lights sweep the room. Cut.)*
+
+**Writer's note (darkness guide Theme A; reference only, not in-game text):** the core idea of this hearing is that a system which turns people into numbers makes them easy to erase, and the answer is to count them by name. If Issac wants one of his own lines as a library or hearing-room Easter egg, the guide points to STP line 1044 in `docs/lore/source_notes/six_tongues_protocol_book_one.txt`. Copy it exactly from the file. Don't reword it.
+
+---
+
+## G. Optional addition from file 07 (Izack campaign mining): hearing and interview bits `[NEW, needs Issac OK]`
+Appended only. Hook refs are to `07_izack_campaign_mining.md`. These stay neutral on C09 (no villain named) and don't touch Mara.
+
+**H15: the skeptical question (an alternate opener for the professor, before D3)**
+- PROFESSOR: "Many have claimed the bus runs empty. And many have claimed it doesn't." *(echoes Marta's "Many have claimed royal lineage," p141)*
+- PROFESSOR: "What makes your story different?" *(then `D3`: "Who did your count leave out?")*
+
+**H11: the quiet names beat (after D5, if Jules named riders only with consent)**
+- *(room tone only; no music)*
+- PROFESSOR: "You wrote a list of names, with permission." *(beat)* "Most counts forget that part."
+- *(Then life: Ottilie\* coughs. The chair calls the gulls.)*
+
+**H6: office-hours catchphrase**
+- PROFESSOR: *(after the hearing)* "You've told me what you found. What would you like to do next?"
+
+---
+
+## H. Optional addition from file 08 (*Six Tongues* mining): office hours, a lecture, a ledger `[NEW, needs Issac OK]`
+Appended only. Hook refs T1, T2, T4, T10 are to `08_six_tongues_mining.md`. The lore bible's "Izack Thorne" is **decided to be the same Izack as Issac's campaign** (t205u), so the unnamed PROFESSOR above can be him. **No Mara personality lines (C17 untouched), no villain (C09 untouched).** Sample lines only; the beats can be cut freely.
+
+**T1: office hours with Professor Izack Thorne (the PROFESSOR, named)**
+- IZACK: "Door's open. It's always open. The hinge is the only thing in this building that needs calibrating, and I've given up."
+- IZACK: "Don't tell me what the program does. Tell me what it's *for*."
+- IZACK *(after Jules shares the count)*: "Everything in your count is something that *happened*. Where's the thing that stopped?"
+- *Quiet beat:* five mismatched mugs on the shelf, one with no name on it. IZACK: "That one's waiting for somebody."
+
+**T2: guest lecture, "The Seventh Silence" (flyer, then a back-row seat; leads into "who did your count leave out?")**
+- FLYER: "GUEST LECTURE · The Part of the System Nobody Logs · Free tea · Chairs are not load-bearing"
+- IZACK *(lecture)*: "Your database knows who rode. It has no column for who stopped riding. That's not a bug. That's a hole shaped like a person."
+
+**T4: the driver's name ledger (interview with Gus\*)**
+- GUS\*: "App says forty-one riders. Notebook says who."
+- *Examine notebook (quiet beat, no joke on top):* A coffee-ringed notebook, names in three different pens. Some have little ticks beside them. Some stop.
+
+**T10: the dean's shelf (examine)**
+- *Examine book:* *On the Governance of Thresholds*, third edition. A margin note in a precise hand: "A boundary is a decision made visible. Ask who made it."

@@ -1,0 +1,125 @@
+{
+ "started": "2026-12-17 07:15:07 PST",
+ "steps": {
+  "import": {
+   "rc": 0
+  },
+  "tests": {
+   "rc": 0,
+   "seconds": 1.7,
+   "result": {
+    "checks": 142,
+    "fail_count": 0,
+    "failures": [],
+    "groups": {
+     "action_clamp": 11,
+     "agent_api": 23,
+     "determinism": 2,
+     "engine_profile": 6,
+     "fell_signal": 3,
+     "joint_limits": 8,
+     "observation": 24,
+     "policy_parity": 7,
+     "policy_runtime": 5,
+     "reset": 9,
+     "spec": 30,
+     "train_server": 8,
+     "trained_policies": 6
+    }
+   },
+   "error_lines": []
+  },
+  "screenshots": {
+   "rc": 0,
+   "seconds": 38.6,
+   "info": {
+    "crawl": {
+     "fallen": false,
+     "forward_m": 7.8012547492981,
+     "frames": [
+      "/workspace/embodied-body-check/out/shots/crawl_000.png",
+      "/workspace/embodied-body-check/out/shots/crawl_001.png",
+      "/workspace/embodied-body-check/out/shots/crawl_002.png",
+      "/workspace/embodied-body-check/out/shots/crawl_003.png",
+      "/workspace/embodied-body-check/out/shots/crawl_004.png",
+      "/workspace/embodied-body-check/out/shots/crawl_005.png",
+      "/workspace/embodied-body-check/out/shots/crawl_006.png",
+      "/workspace/embodied-body-check/out/shots/crawl_007.png",
+      "/workspace/embodied-body-check/out/shots/crawl_008.png",
+      "/workspace/embodied-body-check/out/shots/crawl_009.png",
+      "/workspace/embodied-body-check/out/shots/crawl_010.png",
+      "/workspace/embodied-body-check/out/shots/crawl_011.png",
+      "/workspace/embodied-body-check/out/shots/crawl_012.png",
+      "/workspace/embodied-body-check/out/shots/crawl_013.png",
+      "/workspace/embodied-body-check/out/shots/crawl_014.png",
+      "/workspace/embodied-body-check/out/shots/crawl_015.png",
+      "/workspace/embodied-body-check/out/shots/crawl_016.png",
+      "/workspace/embodied-body-check/out/shots/crawl_017.png",
+      "/workspace/embodied-body-check/out/shots/crawl_018.png",
+      "/workspace/embodied-body-check/out/shots/crawl_019.png",
+      "/workspace/embodied-body-check/out/shots/crawl_020.png",
+      "/workspace/embodied-body-check/out/shots/crawl_021.png",
+      "/workspace/embodied-body-check/out/shots/crawl_022.png",
+      "/workspace/embodied-body-check/out/shots/crawl_023.png",
+      "/workspace/embodied-body-check/out/shots/crawl_024.png",
+      "/workspace/embodied-body-check/out/shots/crawl_025.png",
+      "/workspace/embodied-body-check/out/shots/crawl_026.png",
+      "/workspace/embodied-body-check/out/shots/crawl_027.png",
+      "/workspace/embodied-body-check/out/shots/crawl_028.png",
+      "/workspace/embodied-body-check/out/shots/crawl_029.png"
+     ],
+     "moved_m": 7.81296253204346,
+     "policy_loaded": true,
+     "seconds": 6.0
+    },
+    "roll": {
+     "fallen": false,
+     "forward_m": -0.503580689430237,
+     "frames": [
+      "/workspace/embodied-body-check/out/shots/roll_000.png",
+      "/workspace/embodied-body-check/out/shots/roll_001.png",
+      "/workspace/embodied-body-check/out/shots/roll_002.png",
+      "/workspace/embodied-body-check/out/shots/roll_003.png",
+      "/workspace/embodied-body-check/out/shots/roll_004.png",
+      "/workspace/embodied-body-check/out/shots/roll_005.png",
+      "/workspace/embodied-body-check/out/shots/roll_006.png",
+      "/workspace/embodied-body-check/out/shots/roll_007.png",
+      "/workspace/embodied-body-check/out/shots/roll_008.png",
+      "/workspace/embodied-body-check/out/shots/roll_009.png",
+      "/workspace/embodied-body-check/out/shots/roll_010.png",
+      "/workspace/embodied-body-check/out/shots/roll_011.png",
+      "/workspace/embodied-body-check/out/shots/roll_012.png",
+      "/workspace/embodied-body-check/out/shots/roll_013.png",
+      "/workspace/embodied-body-check/out/shots/roll_014.png",
+      "/workspace/embodied-body-check/out/shots/roll_015.png",
+      "/workspace/embodied-body-check/out/shots/roll_016.png",
+      "/workspace/embodied-body-check/out/shots/roll_017.png",
+      "/workspace/embodied-body-check/out/shots/roll_018.png",
+      "/workspace/embodied-body-check/out/shots/roll_019.png",
+      "/workspace/embodied-body-check/out/shots/roll_020.png",
+      "/workspace/embodied-body-check/out/shots/roll_021.png",
+      "/workspace/embodied-body-check/out/shots/roll_022.png",
+      "/workspace/embodied-body-check/out/shots/roll_023.png",
+      "/workspace/embodied-body-check/out/shots/roll_024.png",
+      "/workspace/embodied-body-check/out/shots/roll_025.png",
+      "/workspace/embodied-body-check/out/shots/roll_026.png",
+      "/workspace/embodied-body-check/out/shots/roll_027.png",
+      "/workspace/embodied-body-check/out/shots/roll_028.png",
+      "/workspace/embodied-body-check/out/shots/roll_029.png"
+     ],
+     "moved_m": 0.598010361194611,
+     "policy_loaded": true,
+     "seconds": 6.0
+    }
+   },
+   "sheets": [
+    "/workspace/college-hacker-game/tools/embodied_body_godot/verify/shots/crawl_sheet.png",
+    "/workspace/college-hacker-game/tools/embodied_body_godot/verify/shots/roll_sheet.png",
+    "/workspace/college-hacker-game/tools/embodied_body_godot/verify/shots/crawl.gif"
+   ]
+  }
+ },
+ "engine": "Jolt Physics",
+ "godot_slice_unchanged": true,
+ "ok": true
+}

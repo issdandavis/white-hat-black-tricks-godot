@@ -1,0 +1,240 @@
+# 02 · Mara at the Cafe Counter (Familiar tier, lunch, last bus)
+
+**Status:** first draft for Issac to review. Nothing here is in the build.
+**Tone:** Fable-style banter (TEAM_BOARD). Mara is the warm, bossy center of the block. Jokes land on the smug, never on the tired. PG-13.
+**Design doc beats:** 2 (first lab and the coffee regular: be decent, dismissive or pushy with service staff), the Habits tiers, lunch after workshop (fixed-clock rule), and the last-bus ride on her schedule.
+**Engine hooks it maps to (read-only reference):** `beats.gd` `_open_counter()`, `_counter_choice()`, `_mara_chat()`, `_offer_lunch()`, `_lunch_tick()`, `_ride_tick()`. State it reads: `state.tier("Mara")` (Scripted / Familiar / Adaptive), `r["usual"]`, `r["rapport"]`, `state.withdrawn("Mara", t)`, `latte_bet`, `railing`, `heard_bus_detail`, `workshops`, `free_drink`. CampusOS `habits.py` uses tones `kind / teasing / curt / cruel` plus `pushy`. This draft tags lines with those names.
+
+## Open canon questions and conflicts (read first)
+
+1. **Where does Mara work?** The design doc says three different things:
+   - "Student Union coffee counter" (Habits section; the Arrival chapter and CampusOS `habits.py` agree)
+   - "Mara's cafe" on the laundromat block (MVP scope; the build's **Cafe Row** agrees)
+   - "the diner" (Time and pacing)
+
+   This draft says **"the cafe"** and **"the counter"** and never names the building, so it fits either. Issac needs to pick one.
+2. **Mara's hours.** They don't match anywhere:
+   - Design doc: Tue–Sat, including close.
+   - CampusOS: 13:00–21:00, with the last bus at 21:20–21:50.
+   - Godot build: opens 06:30, stays on until 23:15, every day.
+   - The last bus is **23:45** in the build and the tone bible, but the ridership CSV says **23:50**.
+
+   Lines here assume Tue–Sat, she closes, and the last bus is 23:45. Gus\*'s line "Last bus leaves Cafe Row 23:45" already matches that.
+3. **Familiar-tier memory.** Per the design doc, she remembers his name, his usual order and his tone. Nothing here gives her knowledge she couldn't get at the counter. Anything she knows about the railing, she saw through the cafe window or heard from regulars, and her lines say so.
+4. **Running gags** (each **[NEW, needs Issac OK]**):
+   - She calls the espresso machine **"Hephaestus"**.
+   - The mystery muffin is **"the Oracle Muffin"**.
+   - A tip jar labeled **"TIPS → LAST BUS FUND"** already exists as a prop in `block_extras.gd`, and she references it.
+5. **A new barista, "Benji\*".** He's a placeholder **[NEW]**. He exists so the service-staff morality seed can target someone with less power than Mara.
+6. **[C17 pending] Mara's personality.** Issac hasn't decided yet (`story_canon_conflicts.md` C17). Personality-dependent lines are tagged **[C17]**. The tables use **Take A, "Coach"** (bossy, quick, teasing). **Section H** has **Take B, "Keeper"** (quiet and observant; she moves the bread before anyone asks, per the lore bible's MWM suggestion). Morality outcomes and flags are the same in both takes.
+7. **[C09 pending] Villains.** The "smug customer" is a generic rich-kid type. He is **not** Cassian or anyone from the Harbor Charter, and no named villain is locked in here.
+8. **Darkness guide.** Mara can be the "witness" (darkness guide hook 6) in later confession scenes. Nothing here sets that up yet beyond the last-bus quiet. When it happens: no music, no reward pop-up, and no joke on top.
+
+## Speaker tags
+`MARA`, `JULES`, `BENJI*` (new barista, nervous), `CUSTOMER (smug)` (a generic donor's kid, unnamed; **[C09 pending]**, not tied to any named villain or crew), `RAFA*` (Cafe Row regular, from `town_roster.gd`).
+
+---
+
+## A. Greetings by tier
+
+| tier / state | id | line |
+|---|---|---|
+| Scripted, first visit | mc_g_s1 [C17] | "Welcome to the cafe. Menu's on the board, opinions are free." |
+| Scripted, 2nd visit | mc_g_s2 | "You again. Okay. I've seen you. That's step one." |
+| Scripted, after the couch sit | mc_g_s3 | "Couch sitter! What can I get you?" |
+| Familiar | mc_g_f1 | "Jules! The usual?" *(build)* |
+| Familiar | mc_g_f2 [C17] | "There he is. Hephaestus is warmed up. He's been asking about you. He hasn't, he's a machine." |
+| Familiar | mc_g_f3 | "Look who survived the stairs. Usual?" |
+| Familiar, morning | mc_g_f4 [C17] | "Morning, Jules. You look like a man who lost a fight with an alarm clock." |
+| Familiar, after a 'kind' streak (3 or more) | mc_g_f5 [C17] | "My favorite customer. Don't tell Rafa." / RAFA* *(from a table)*: "I heard that." |
+| Familiar, after a 'curt' streak | mc_g_f6 | "Jules. Usual." *(flat; no joke. The player should notice.)* |
+| Familiar, after he paid the bet | mc_g_f7 [C17] | "A man who pays his couch debts. My favorite kind of man. Low bar, but you cleared it." |
+| Withdrawn (boundary) | mc_g_w1 | "Not today. ...I'm still working, just not for you." *(build)* |
+| Withdrawn | mc_g_w2 | "Benji can take your order." *(she turns to the machine)* |
+| Caution (after a withdrawal) | mc_g_c1 | "Hey. ...What can I get you." *(polite, no banter, no usual)* |
+
+## B. Order lines (after `_counter_choice`)
+
+| item | line(s), one picked at random |
+|---|---|
+| latte | "One latte. Hephaestus forges it with love and steam." / "Latte. Classic. Like a sword. A warm, foamy sword." |
+| tea | "Tea. A man of patience. Or a man out of money." / "Tea. Very wise. Very Athena of you." |
+| Oracle Muffin | "The Oracle Muffin. Nobody chooses it. *It* chooses *you*." / "Today's prophecy is... blueberry. Probably. The Oracle is vague." / "Could be banana. Could be zucchini. The Oracle doesn't do refunds." |
+| usual (Familiar) | "Your usual. I didn't even have to ask. That's what Familiar means, Jules. I *know* things." |
+| repeat order, same shift | "Again? Caffeine's not a personality." *(build)* / "Second one? Okay, but if you start vibrating, you're sitting outside." |
+| free drink (`free_drink` after the punch-up) | "This one's on the house. People saw the railing thing. Good people." |
+| short on money | "You're $N short. Tab's not a thing yet." *(build)* / "Put it on your tab? Cute. We don't have tabs. We have *me*." |
+
+## C. Small talk (`_mara_chat`, one per shift, picked by priority)
+
+1. `railing == "punch_up"`: "That thing with the bag on the railing? I saw it from the window. Good people noticed." / "Pip came in after. Ordered a hot chocolate and told the whole line you were a knight. I'm paraphrasing. He said 'kind of a knight.'"
+2. `railing == "walk_away"`: "Saw you walk past the railing thing." *(beat)* "It's fine. Not everybody's a knight every day." *(she doesn't push it. Only once.)*
+3. `heard_bus_detail`: "Told you. We ride it. Count us." *(build)*
+4. `workshops > 0`: "How's the essay? Workshop lets out at eleven sharp, so... lunch?" *(build)*
+5. Default pool (no repeats until it runs out):
+   - "Lunch is at noon. Workshop people always make it. Eleven sharp, every time." *(build)*
+   - "Rafa's been 'almost done' with that crossword since Tuesday. Tuesday of *last* year."
+   - "The dean came in once. Ordered a 'deconstructed latte.' I gave him the milk and the beans separately. He tipped a mint."
+   - "See the jar? 'Last Bus Fund.' Joke started as a joke. Now it's forty dollars and a bus token from 1994."
+   - "If Hephaestus makes the clanky noise, don't make eye contact. He's sensitive."
+   - "Half this block is people who were 'just passing through.' I was passing through. That was five years ago."
+
+---
+
+## D. Service-staff morality seed (design doc beat 2)
+
+**Trigger:** first or second visit, during a rush. Benji\* (new, nervous) gets an order wrong. The player gets one choice. CampusOS tone mapping is in brackets.
+
+Setup:
+- BENJI*: "One oat-milk-half-caf-extra-hot-no-foam-wait-yes-foam... oh no."
+- BENJI*: *(sets down the wrong drink)* "I am so sorry. That's... that's a tea. I don't know how that happened. I've never made tea."
+
+Prompt: `Benji handed you the wrong drink. The line's watching.`
+
+1. **Decent** `[kind]`: "No worries. Honestly, tea's probably better for me."
+2. **Dismissive** `[curt]`: *(take it without looking up)* "Whatever. Fine."
+3. **Pushy** `[cruel]` / `pushy`: "Are you serious? Get a manager. Get *her*."
+4. *(Familiar only)* **Teasing** `[teasing]`: "Benji. My guy. This tea is a *mystery*. I'm into it."
+
+| choice | reaction lines | effect |
+|---|---|---|
+| Decent | BENJI*: "Oh, thank the gods." / MARA *(passing)*: "See, Benji? Not everyone's a dragon." / MARA *(to Jules, quieter)*: "Thanks. First week's a coliseum." | Mara rapport +1. Service staff faction: `up`, `private`. Benji\* remembers. Later: "The tea guy! Hi tea guy!" |
+| Dismissive | BENJI*: "...Right. Sorry." / MARA *(notices, says nothing, and wipes the counter a little harder)* | No rapport change. The tone vector gets marked `curt`. Three curt marks bring the flat greeting `mc_g_f6`. |
+| Pushy | MARA *(steps between them, calm)*: "He's new. You'll get your drink. You won't get to talk to him like that." / MARA: "Next customer." *(If he keeps pushing, play `mc_g_w1`, and the boundary goes to withdrawn for 1 in-game day.)* | Mara rapport −2. Boundary goes to `caution`. Service staff faction: `down`, `public`. Benji\*: "...He's scary." |
+| Teasing (Familiar) | BENJI*: *(laughs, relieved)* "It's... it's Earl Grey. I think. It might be Earl Something." / MARA: "Earl Somebody. Perfect. Drink it, Jules, it's an honor." | Mara rapport +1 (shared joke). |
+
+**Second seed: the smug customer** (any tier, after the first seed has resolved; it punches up)
+- CUSTOMER (smug): *(snaps fingers)* "Hi, yes, sweetheart, I asked for *seven* pumps of vanilla. This is clearly six."
+- CUSTOMER (smug): "Do you know who my father donated a sign to?"
+
+Prompt: `Someone's snapping at Mara.`
+1. **Punch up (words, no fight)** `[kind]`: "Counting pumps is a lot of math for someone who can't count to 'please.'"
+2. **Stay out of it**: *(sip your drink)*
+3. **Laugh along with him** `[cruel]`: "Ha. Seven pumps, Mara. Come on."
+
+| choice | reaction |
+|---|---|
+| Punch up | CUSTOMER: "Excuse me?" / RAFA* *(from his crossword)*: "Ohhh." / MARA *(deadpan, sliding the cup over)*: "Seven pumps. On the house. Have a *blessed* day." *(after he storms off, quietly to Jules)* "You didn't have to do that." *(beat)* "...Do it again sometime." Effect: Mara rapport +1, service staff `up`, `public`. |
+| Stay out | MARA handles it alone: "Seven pumps. Enjoy." *(after)* "Some days the dragons come in pairs." Effect: none. |
+| Laugh along | MARA *(after he leaves, not looking at Jules)*: "Huh." *(beat)* "Okay." Effect: rapport −2, boundary goes to `caution`, service staff `down`, `public`. |
+
+**What Mara will never do** (Habits guardrail, kept from the design doc): leave the counter to find Jules, walk him home, or turn up at his place. If Jules is pushy after she says she's busy:
+- JULES *(pushy option)*: "Come on, you can take five. Come hang out."
+- MARA: "I'm on shift. I'm on shift until close. That's the answer." *(if he asks again, she withdraws: `mc_g_w1`)*
+- There's no "follow her off shift" option. **Don't add one.**
+
+---
+
+## E. Lunch after workshop (`_lunch_tick`, lingerable)
+
+**Offer** (`_offer_lunch`): `Mara's on lunch at the window table.` → `Sit and have lunch with Mara` / `Just say hi`
+
+**Opening**
+- If `workshop_day == today`: MARA: "Workshop out at eleven sharp, right? See? Fixed clock. You still made lunch." *(build)*
+- Otherwise: MARA: "Sit. The essay can wait ten minutes." *(build schedule line)*
+
+**Lunch pool** (one line every 6–20 seconds, no repeats; the build already has the first two)
+- MARA: "Half this block is people who were 'just passing through.'"
+- MARA: "The dean wants a four-year sign. I want a bus at midnight. We'll see who wins."
+- MARA: "You eat like a raccoon. A polite raccoon. But a raccoon."
+- JULES: "I'm efficient."
+- MARA: "You have mustard on your *elbow*, Jules."
+- MARA: "What are you writing about, anyway? ...The bus? *My* bus?" *(if the essay has started)* "Good. Somebody should."
+- MARA: "If you need a quote, here's one: 'Closers are people too.' Put my name on it. Spell it right."
+- MARA [C17]: "My grandpa drove a bus here. Back when this was a community college with a gravel lot." *(quiet beat)* "He said you can tell what a town thinks of you by whether the last bus waits." **[NEW: Mara's grandpa, needs Issac OK]**
+- JULES: *(Nobody's rushing you. Stay as long as you like.)* *(build hint line)*
+
+**Familiar-only lunch lines**
+- MARA: "You know you're the only customer who's ever asked how *my* day was?" *(only if `kind` count ≥ 3)* "...It was fine. Thanks for asking."
+- MARA: "Benji asked if you were my brother. I said no, he's just a regular who won't leave." *(beat)* "Compliment."
+
+**End of her lunch** (her schedule, not the player's): MARA: "Back on bar! Stay as long as you want, the table's yours." *(build)* / ALT: "Duty calls. Hephaestus gets lonely. Table's yours, raccoon."
+
+---
+
+## F. The last bus ride (her routine; Jules is only there because he showed up)
+
+**At the stop, 23:15–23:45** (Mara is there only on her shift days; no line points her at Jules)
+- MARA: "Closers ride the last bus. Every night. Count us." *(build)*
+- MARA *(Familiar, seeing Jules at the stop)*: "Look at you. A night creature."
+- MARA *(Familiar, if the essay has started)*: "Field research? On *my* bus? Bring snacks next time, investigator."
+- MARA *(Scripted)*: "Last bus. Gus doesn't wait, so don't make him."
+
+**On the bus** (build pool kept, with additions inserted; one line every 6–15 seconds; `heard_bus_detail` is set after line F2)
+| id | speaker | line |
+|---|---|---|
+| F1 | MARA | "Every night. Me, the dish guy, two nurses off the clinic shift." *(build)* |
+| F2 | MARA | "See the rider counter by the door? Dead for weeks. Beeps, then nothing." *(build; sets `heard_bus_detail`)* |
+| F2a | JULES | "So it counts zero." |
+| F2b | MARA | "It counts zero *with confidence*. Like the dean." |
+| F3 | MARA | "Driver keeps a clipboard tally. Nobody ever asks for it." *(build)* |
+| F4 | MARA | "So when the dean says 'empty'... he means 'not counted.'" *(build)* |
+| F5 | MARA | "...You can just ride. I like the quiet part." *(build)* |
+| F6 | MARA | *(window reflection, town lights sliding by)* "This is my favorite part of the day. Nobody needs anything from me for eleven minutes." |
+| F7 | JULES | "Want me to stop talking?" |
+| F8 | MARA | "You weren't talking." *(beat)* "Keep doing that." |
+| F9 | *(silence; then she points)* | "Old video store. Get off there if you ever forget your stop. Everybody does." |
+
+**If Jules gets off before her stop:** MARA: "Night, Jules. Don't be late tomorrow, Hephaestus notices." *(she stays on; she does not get off with him)*
+
+**If Jules rides past his stop and stays on the loop:** MARA: "Your stop was back there." / JULES: "I know." / MARA: *(small smile, looks back out the window)* *(no more lines; the ride stays lingerable until the depot)*
+
+---
+
+## G. Reputation and Habits reactions (Familiar or higher, at the counter)
+
+| condition | line |
+|---|---|
+| `railing == "pile_on"` and the boundary has expired (caution) | "I saw the railing thing through the window." *(beat)* "I'll make your coffee. I'm not going to pretend I didn't see it." |
+| Punched up in public, and kind at the counter | "People keep telling me stories about you. Weirdly, all good ones. Are you paying them?" |
+| Kind at the counter, cruel on the quad | "You're sweet in here. I hear you're different out there." *(design doc: public cruelty and private kindness don't cancel)* |
+| Paid off the latte bet | "Debt settled. You may now sit on my end of the couch. Figuratively. The couch is not mine." |
+| Rode the last bus three or more times | "Gus asked if you're 'the new regular.' That's basically knighthood on that bus." |
+
+---
+
+## H. [C17 pending] Mara, Take B ("Keeper") alternates
+
+If Issac picks the quieter Mara, swap these in. Same triggers, same flags. Lines not listed here work in both takes.
+
+| replaces | Take B line |
+|---|---|
+| mc_g_s1 | "Hi. Take your time. The board's honest, mostly." |
+| mc_g_f2 | "Jules." *(already reaching for his cup)* |
+| mc_g_f4 | *(slides a glass of water over before he orders)* "Morning. Drink that first." |
+| mc_g_f5 | "You're easy to make coffee for. That's rare." |
+| mc_g_f7 | "Debt's paid. I like people who remember." |
+| Oracle Muffin | "Today's muffin is a surprise. To me too. June baked it." |
+| Decent reaction to Benji | *(she squeezes Benji's shoulder on her way past, then says to Jules)* "Thank you." *(nothing more)* |
+| Pushy reaction | *(she steps in front of Benji)* "He's new. You can wait, or you can go." |
+| Smug customer, punch-up | *(she hands over the cup without a word; once he's gone, she slides Jules a cookie)* "For the road." |
+| Lunch "You eat like a raccoon..." | *(she tears her sandwich in half and puts half on his side without comment)* |
+| F2b "It counts zero with confidence" | "It counts zero. Nobody checks it." *(beat)* "Nobody checks us either." |
+| F6 | *(she says nothing for a long while, then)* "This is the only part of the day nobody needs anything from me." |
+
+---
+
+## I. Optional addition from file 07 (Izack campaign mining): regulars and menu bits `[NEW, needs Issac OK]`
+Appended only. Mara is deliberately left out so **C17 stays untouched**. These lines are Rafa\*, Benji\* and menu text. Hook refs are to `07_izack_campaign_mining.md`.
+
+**Rafa\* (crossword), table banter (hook H8, petty titles)**
+- RAFA\*: "Seven across: 'Self-appointed ruler, five letters.' ...Hm. Tanner."
+- RAFA\*: "I'd call myself Petty Lord of the Corner Table, but the title is taken. By me. Since Tuesday."
+
+**Benji\* (nervous barista), a bit about loving the menu board (hook H17, over-planner)**
+- BENJI\*: "I made a checklist for today. One: don't drop anything. Two: ...Okay, that's the whole list."
+- BENJI\*: "Do you have a plan for the day? I always ask, because I never do."
+
+**Menu board joke (hook H5, stubborn equipment, applied to food)**
+- "OAT MILK: does not wish to be steamed. Wishes to be understood. (Ask us.)"
+
+---
+
+## J. Optional addition from file 08 (*Six Tongues* mining): the mug on the hook `[NEW, needs Issac OK]`
+Appended only. Hook ref T9 is to `08_six_tongues_mining.md`. Nobody died: someone **retired** and the paperwork never noticed (Theme A, gently). **No Mara personality lines (C17 untouched)**, no villain (C09 untouched).
+
+**Union kitchen corkboard (examine; one quiet beat, no joke on top)**
+- *Examine photo frame:* A "Staff of the Month" frame with the nameplate peeled off.
+- *Examine hook:* A mug marked "ELLIE\*" hangs alone on a hook. The roster below it has no line for her leaving.
+- DOT\* *(if Jules asks)*: "Nobody wrote it down. So I wrote it on the whiteboard. It's still there."
+- Optional follow-up *(if Jules adds a line to the whiteboard)*: *Toast:* `Noted. Some things should be.`

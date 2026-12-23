@@ -1,0 +1,237 @@
+--- /workspace/college-hacker-game/godot_slice/scripts/player.gd	2026-12-11 12:09:42.787530718 -0800
++++ /workspace/college-hacker-game/studio/handoff/gamer-grok/skin_mesh_movement_fix/files/scripts/player.gd	2026-12-11 12:44:46.002163134 -0800
+@@ -106,6 +106,19 @@
+ var _air_shot := false
+ var log_moves: Array = []      # tests: ["sprint"], ["skid"], ["turn", deg], ...
+ var cam_damp := true           # camera follow with damping + look-ahead (spec §8)
++# --- Dec 11 movement pass (Graphy 2, studio/handoff/gamer-grok/skin_mesh_movement_fix/) ---
++var loco_v2 := not ("--old-loco" in OS.get_cmdline_user_args())   # LocoFeel speeds/turns + smooth camera
++var foot_speed := 0.0          # v2: ground speed along the facing (m/s)
++var _turn_from := 0.0
++var _turn_to := 0.0
++var _turn_len := 0.0
++var _turn_age := 0.0
++var _ahead_s := 0.0            # v2: smoothed camera look-ahead (m)
++var _cam_h_s := 1.4            # v2: smoothed pivot height
++var log_loco := false          # tests: print one line per physics tick
++const CAM_V2 := {              # on-foot follow camera: low, behind-the-back (ref: "Memories of School Days" remake shot)
++	"walk": [3.8, 1.38, 58.0, 0.25], "jog": [4.1, 1.4, 61.0, 0.55], "sprint": [4.5, 1.4, 65.0, 0.9], "talk": [3.0, 1.55, 50.0, 0.0]}
++const PITCH_V2 := -0.12        # default look pitch (rad): camera ~1.8 m up, horizon a little above centre
+ var _cam_pos := Vector3.ZERO
+ var _cam_init := false
+ 
+@@ -114,6 +127,7 @@
+ var climbing := false
+ 
+ func _ready() -> void:
++	log_loco = OS.get_environment("LOCO_LOG") != ""
+ 	collision_mask = 1 | Vehicle.LAYER     # Dec 11: Jules bumps into traffic cars (cars sit on their own layer)
+ 	var cs := CollisionShape3D.new()
+ 	var cap := CapsuleShape3D.new()
+@@ -123,6 +137,13 @@
+ 	cs.position.y = 0.9
+ 	add_child(cs)
+ 	floor_snap_length = 0.4
++	if loco_v2:
++		# Dec 11: no camera/character judder on 75-165 Hz screens. Physics interpolation is switched on for the
++		# player's own subtree only (Jules, his camera); the rest of the game keeps today's behaviour.
++		get_tree().physics_interpolation = true
++		get_tree().root.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
++		physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_ON
++		pitch = PITCH_V2
+ 	floor_max_angle = deg_to_rad(50)
+ 	model = PersonModel.create({"hero": "jules"})   # v6: detailed 3D Jules when allowed (HeroModel)
+ 	# v6: grounded default look (ART_PUNCH_LIST #2, JULES_OUTFIT_SHEET): charcoal hoodie, grey tee,
+@@ -239,10 +260,22 @@
+ 		pitch = clampf(pitch - event.relative.y * 0.004, -1.2, 0.25)
+ 		_cam_idle = 0.0
+ 
++var _last_phys_pos := Vector3.INF
+ func _physics_process(delta: float) -> void:
++	if loco_v2:
++		# Dec 11: something teleported Jules outside the physics tick (cutscenes, demos, save load, sit/stand):
++		# drop the interpolation history so he doesn't smear across the gap for a frame
++		if _last_phys_pos != Vector3.INF and global_position.distance_to(_last_phys_pos) > 2.5:
++			reset_physics_interpolation()
++			_cam_init = false
++		_last_phys_pos = global_position
+ 	var ax := Input.get_axis("cam_left", "cam_right")
+-	yaw -= ax * 2.2 * delta
+ 	var py := Input.get_axis("cam_down", "cam_up")
++	if loco_v2:
++		var lk := LocoFeel.look_input("cam_left", "cam_right", "cam_down", "cam_up")
++		ax = lk.x
++		py = lk.y
++	yaw -= ax * 2.2 * delta
+ 	pitch = clampf(pitch + py * 1.5 * delta, -1.2, 0.25)
+ 	_cam_idle = 0.0 if absf(ax) + absf(py) > 0.05 else _cam_idle + delta
+ 	trick_timer -= delta
+@@ -287,7 +320,23 @@
+ 		L = 2.4
+ 		fov = 74.0
+ 	var ahead := 0.0
+-	if board_state != "ride" and not low_cam and not seated:
++	if loco_v2 and board_state != "ride" and not low_cam and not seated:
++		# Dec 11: 3.8 m / fov 58 low follow at a walk; values ease between gaits instead of stepping
++		var hs2 := Vector2(velocity.x, velocity.z).length()
++		var key := "talk" if model.talking else ("sprint" if hs2 > JOG + 0.4 else ("jog" if hs2 > WALK + 0.4 else "walk"))
++		var cv: Array = CAM_V2[key]
++		L = cv[0]; fov = cv[2]
++		_cam_h_s = lerpf(_cam_h_s, cv[1], 1.0 - exp(-4.0 * delta))
++		h = _cam_h_s
++		_ahead_s = lerpf(_ahead_s, cv[3] if hs2 > 0.2 else 0.0, 1.0 - exp(-3.0 * delta))
++		ahead = _ahead_s
++		# gentle recentre behind Jules while sprinting with the camera untouched (spec §5)
++		# only when the stick points roughly camera-forward: recentring under a sideways stick turns the input
++		# with the camera and Jules runs in circles
++		var mi := LocoFeel.move_input("move_left", "move_right", "move_forward", "move_back")
++		if key == "sprint" and _cam_idle > 0.8 and not frozen and mi.y < -0.3 and absf(mi.x) < 0.5 * absf(mi.y):
++			yaw = lerp_angle(yaw, model.rotation.y + PI, 1.2 * delta)
++	elif board_state != "ride" and not low_cam and not seated:
+ 		# v10 camera spec §8 (on foot): length / height / fov / look-ahead by gait
+ 		var hs := Vector2(velocity.x, velocity.z).length()
+ 		if hs > JOG + 0.4:
+@@ -380,6 +429,9 @@
+ 	forced_gait = g
+ 	gait = g if g != "" else "walk"
+ func _foot_tick(delta: float) -> void:
++	if loco_v2:
++		_foot_tick_v2(delta)
++		return
+ 	if not is_on_floor():
+ 		velocity.y -= gravity * delta * (FALL_MUL if velocity.y < 0.0 else 1.0)
+ 	var dir := Vector3.ZERO
+@@ -482,6 +534,124 @@
+ 	if board_state == "ground" and loose_board and not frozen and Input.is_action_just_pressed("interact") and global_position.distance_to(loose_board.global_position) < 2.2:
+ 		pick_up_board()
+ 
++## Dec 11 movement pass (Graphy 2). Same gaits/clips/one-shots as v10, but:
++## - analog stick: radial deadzone 0.18, under half tilt = slower walk (LocoFeel.target_speed)
++## - speed lives on the facing (no sideways drift while the body turns = no foot skate), front-loaded accel,
++##   planted stop; facing eases toward the input (turn_toward) instead of a constant-rate clamp
++## - turn-in-place only for >= 90 deg flicks at rest; yaw is eased by code (no end snap), lock 0.30 s
++## - hard reversal (>= 135 deg) while moving: brake, then pivot_180 at a near-stop
++func _foot_tick_v2(delta: float) -> void:
++	if not is_on_floor():
++		velocity.y -= gravity * delta * (FALL_MUL if velocity.y < 0.0 else 1.0)
++	_gait_input(delta)
++	var inp := Vector2.ZERO
++	if not frozen:
++		inp = LocoFeel.move_input("move_left", "move_right", "move_forward", "move_back")
++		if Input.is_action_just_pressed("jump"):
++			if not try_parkour(Vector2(velocity.x, velocity.z).length()) and is_on_floor():
++				velocity.y = JUMP
++				_air_shot = model.one_shot("jump", 1.0, 0.30, 0.75, false, 0.0, 0.1)
++	var dir := Basis(Vector3.UP, yaw) * Vector3(inp.x, 0, inp.y)
++	var mag := minf(inp.length(), 1.0)
++	if not is_on_floor() and velocity.y < 0.0 and mag > 0.3 and not frozen:
++		_try_ledge_grab()
++	var want_yaw := atan2(dir.x, dir.z) if mag > 0.05 else model.rotation.y
++	var diff := wrapf(want_yaw - model.rotation.y, -PI, PI)
++	var spd_t := LocoFeel.target_speed(mag, gait, WALK, JOG, SPRINT * (sprint_mul if gait == "sprint" else 1.0))
++	var hs0 := foot_speed
++	# --- turn in place (at rest, >= 90 deg flick) ---
++	if turn_t > 0.0:
++		_turn_age += delta
++		var u := clampf(_turn_age / _turn_len, 0.0, 1.0)
++		model.rotation.y = _turn_from + (_turn_to - _turn_from) * (u * u * (3.0 - 2.0 * u))
++		if u >= 1.0 or (_turn_age >= 0.30 and mag > 0.5 and absf(wrapf(want_yaw - model.rotation.y, -PI, PI)) < 0.6):
++			if u < 1.0:
++				log_moves.append(["turn_release", int(rad_to_deg(wrapf(_turn_to - model.rotation.y, -PI, PI)))])
++			log_moves.append(["turn_done", rad_to_deg(wrapf(model.rotation.y - _turn_from, -PI, PI)), 0.0])
++			turn_t = 0.0
++			model.stop_shot()
++		else:
++			spd_t = 0.0 if _turn_age < 0.30 else spd_t * 0.4
++	elif mag > 0.5 and hs0 < 0.25 and is_on_floor() and skid_t <= 0.0 and absf(rad_to_deg(diff)) >= 90.0:
++		var deg := rad_to_deg(diff)
++		var clip := "pivot_180" if absf(deg) > 135.0 else ("turn_l90" if deg > 0.0 else "turn_r90")
++		_turn_len = 0.62 if clip == "pivot_180" else 0.45
++		var sc := clampf((1.6 if clip == "pivot_180" else 1.2) / _turn_len, 1.5, 3.2)
++		if model.one_shot(clip, sc, 0.0, -1.0, false, 0.0, 0.1):
++			turn_t = _turn_len
++			_turn_age = 0.0
++			_turn_from = model.rotation.y
++			_turn_to = model.rotation.y + diff
++			log_moves.append(["turn", int(deg)])
++			spd_t = 0.0
++	# --- hard reversal while moving: brake hard; the turn-in-place above takes over at a near-stop ---
++	var reversing := turn_t <= 0.0 and mag > 0.5 and hs0 > 1.0 and absf(rad_to_deg(diff)) >= 135.0
++	if reversing:
++		spd_t = 0.0
++	# --- speed ---
++	var accel: float = {"walk": WALK_ACCEL, "jog": JOG_ACCEL, "sprint": SPRINT_ACCEL}[gait]
++	if gait == "sprint" and hs0 < JOG:
++		accel = JOG_ACCEL
++	var decel := 14.0 if reversing else 11.0
++	if skid_t > 0.0:
++		skid_t -= delta
++		spd_t = 0.0
++		decel = SKID_DECEL
++		if hs0 < 0.4 or skid_t <= 0.0:
++			skid_t = 0.0
++			model.stop_shot()
++	elif hs0 > 4.5 and mag < 0.1 and is_on_floor():
++		model.one_shot("run_stop", 1.3, 0.0, 0.9, false, 0.0, 0.1)
++		skid_t = 0.7                           # Peyton §8: keep the comedy skid, cap it at 0.7 s
++		decel = SKID_DECEL
++		spd_t = 0.0
++		log_moves.append(["skid"])
++	if not is_on_floor():
++		accel *= 0.35
++		decel *= 0.35
++	foot_speed = LocoFeel.approach_speed(foot_speed, spd_t, accel, decel, delta)
++	# --- facing: eases toward the input; speed travels along it (no crab-walking while turning) ---
++	if turn_t <= 0.0 and mag > 0.05 and not reversing:
++		var rate_deg: float = TURN_RATE.get(gait if gait != "walk" or foot_speed < WALK + 0.4 else "jog", 720.0)
++		if foot_speed < 0.6:
++			rate_deg = 900.0
++		model.rotation.y = LocoFeel.turn_toward(model.rotation.y, want_yaw, rate_deg, delta)
++	var fwd := Vector3(sin(model.rotation.y), 0, cos(model.rotation.y))
++	velocity.x = fwd.x * foot_speed
++	velocity.z = fwd.z * foot_speed
++	var was_air := not is_on_floor()
++	move_and_slide()
++	# walls: keep foot_speed honest when sliding along / into something
++	var real := Vector2(velocity.x, velocity.z).length()
++	if is_on_wall() and real < foot_speed:
++		foot_speed = real
++	if was_air and is_on_floor() and _air_shot:
++		_air_shot = false
++		model.one_shot("jump", 1.2, 0.9, 1.3, false, 0.0, 0.05)
++	elif _air_shot and model.shot == "" and not is_on_floor():
++		model.one_shot("jump", 0.0001, 0.6, 0.75, false, 0.0, 0.0)
++		model.hold_shot()
++	var moving := foot_speed > 0.2
++	if moving and turn_t <= 0.0 and skid_t <= 0.0 and model.shot == "walk_stop":
++		model.stop_shot()
++	if is_on_floor() and skid_t <= 0.0 and turn_t <= 0.0 and model.shot == "":
++		if moving and not _was_moving and mag > 0.5:
++			model.one_shot("walk_start", 1.0, 0.9, 1.5, false, 0.0, 0.15)
++		elif not moving and _was_moving and hs0 > 0.6 and hs0 < JOG:
++			model.one_shot("walk_stop", 1.3, 0.0, 0.65, false, 0.0, 0.15)
++	if model.shot == "walk_start" and (not moving or foot_speed > WALK + 0.4):
++		model.stop_shot()
++	_was_moving = moving
++	model.rotation.x = 0.0
++	model.position.y = 0.0
++	model.sitting = seated
++	model.gait_hint = gait
++	model.animate(delta, foot_speed)
++	if log_loco:
++		print("LOCO t=%.3f spd=%.3f tgt=%.2f gait=%s yaw=%.1f shot=%s" % [Time.get_ticks_msec() / 1000.0, foot_speed, spd_t, gait, rad_to_deg(model.rotation.y), model.shot])
++	if board_state == "ground" and loose_board and not frozen and Input.is_action_just_pressed("interact") and global_position.distance_to(loose_board.global_position) < 2.2:
++		pick_up_board()
++
+ ## Vault low things while running, otherwise climb onto a highlighted edge in front.
+ func try_parkour(hspeed: float) -> bool:
+ 	if route == null:
+@@ -522,6 +692,8 @@
+ 	if _move_tween:
+ 		_move_tween.kill()
+ 	_move_tween = create_tween()
++	if loco_v2:
++		_move_tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)   # Dec 11: moves on physics ticks (interpolated)
+ 	for p in points:
+ 		_move_tween.tween_property(self, "global_position", p, total / points.size())
+ 	_move_tween.tween_callback(func(): climbing = false)

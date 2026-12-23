@@ -1,0 +1,66 @@
+{
+ "started": "2026-12-17 11:57:14 PST",
+ "steps": {
+  "import": {
+   "rc": 0
+  },
+  "tests": {
+   "rc": 0,
+   "seconds": 1.6,
+   "result": {
+    "checks": 146,
+    "fail_count": 0,
+    "failures": [],
+    "groups": {
+     "action_clamp": 11,
+     "agent_api": 23,
+     "determinism": 2,
+     "engine_profile": 6,
+     "fell_signal": 3,
+     "joint_limits": 8,
+     "observation": 24,
+     "policy_parity": 7,
+     "policy_runtime": 5,
+     "reset": 9,
+     "spec": 32,
+     "tendon_web": 2,
+     "train_server": 8,
+     "trained_policies": 6
+    }
+   },
+   "error_lines": []
+  },
+  "screenshots": {
+   "rc": 0,
+   "seconds": 31.5,
+   "info": {
+    "crawl": {
+     "fallen": true,
+     "forward_m": 5.28531789779663,
+     "head_y": 0.145766839385033,
+     "moved_m": 5.31541633605957,
+     "policy_loaded": true,
+     "push_Ns": 0.0,
+     "seconds": 6.0
+    },
+    "roll": {
+     "fallen": true,
+     "forward_m": -0.167496562004089,
+     "head_y": 0.536187410354614,
+     "moved_m": 0.694100558757782,
+     "policy_loaded": true,
+     "push_Ns": 0.0,
+     "seconds": 6.0
+    }
+   },
+   "sheets": [
+    "/workspace/college-hacker-game/tools/embodied_body_godot/verify/shots/crawl_sheet.png",
+    "/workspace/college-hacker-game/tools/embodied_body_godot/verify/shots/crawl.gif",
+    "/workspace/college-hacker-game/tools/embodied_body_godot/verify/shots/roll_sheet.png"
+   ]
+  }
+ },
+ "engine": "DEFAULT",
+ "godot_slice_unchanged": true,
+ "ok": true
+}

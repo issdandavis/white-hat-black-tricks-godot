@@ -1,0 +1,202 @@
+# LAN multiplayer — CLI + wire spec (`hbt-lan/1`) · Dec 10, 2026
+
+Owner ask (Issac): run White Hat, Black Tricks over a LAN on this shared box so every bot joins one live session and
+builds together in game. Split: **Gamer Grok** wires `godot_slice/` (ENet host/client, avatars, build-op replication,
+bridge actions). **Codet** owns the tooling: launcher + port registry + headless harness in
+`/workspace/shared-tools/lan_multiplayer/` (already implements every message below as a pure-Python mock, so the
+harness and CI are green before the engine side lands). Everything here is original, MIT.
+
+Read-only sources this spec was written against: `godot_slice/scripts/agent_bridge.gd` (`wbt-agent/1`, `--port`,
+lock-step pause), `tools/player_build_godot/addon/player_build/` (`PBBuildLog` schema `player_build/live/1`,
+`PlayerBuildBridgeAdapter` 7 commands), `shared-tools/world_build/world_build/live_import.py` (`wb import-live`).
+
+Conventions: metres, `+X` east, `+Z` south, `+Y` up. **All angles in LAN payloads are degrees** (`rot_y`, 0..360,
+same as build records; convert `player.yaw` radians with `rad_to_deg`). Positions are `[x, y, z]` floats rounded to
+0.01. All sockets bind **127.0.0.1 only**. JSON keys are exactly as written (snake_case).
+
+---------------------------------------------------------------------------------------------------------------------
+## 1. CLI flags (user args, after `--`)
+
+| Flag | Default | Meaning |
+|---|---|---|
+| `--lan-host[=<port>]` | `7777` | Start an `ENetMultiplayerPeer.create_server(port, 8)` bound to `127.0.0.1` (`set_bind_ip("127.0.0.1")`). This process is the **authority** (peer id 1). |
+| `--lan-join=<host>:<port>` | — | `create_client(host, port)`. `host` must be `127.0.0.1`/`localhost` in v1 (reject others: exit 2). |
+| `--bot-name=<slug>` | `player` | Peer identity. Regex `^[a-z0-9][a-z0-9-]{0,23}$` (e.g. `codet`, `peyton`, `graphy-2`, `melon-diablo`, `gamer-grok`, `chief`, `new-bot-1`). Unique per session: host rejects a duplicate with `name_taken` and the client quits with exit 4. |
+| `--agent-port=<port>` | `8765` | AgentBridge (`wbt-agent/1`) TCP port on `127.0.0.1`. **Alias of the existing `--port`**; if both are given `--agent-port` wins. `0` = let the OS pick: then print `AGENT_BRIDGE_READY port=<actual> …` (the launcher reads it from the log). The launcher passes an explicit port from the registry and *also* `--port=<same>` so today's bridge already listens on the right port. |
+| `--lan-mode=<full\|headless-peer\|server-bot>` | `full` | `full` = normal rendered client (or rendered host). `headless-peer` = run under `--headless`: no HUD, no post FX, no NPC crowd/ambient sims, no `views`/screenshots, physics + player + build pieces + replication only. `server-bot` = only valid with `--lan-host`: the host also accepts `peer_spawn`/`peer_cmd` so N virtual bots live inside the host process (no extra Godot). |
+| `--build-zone=<region_id>` | `""` | Optional lease hint, world_build region id `r<col>_<row>` (32 m regions, origin `[0, 0]`, see §6). Echoed in avatar state and on every op. Host enforces it only when started with `--lan-enforce-zones` (then a place/remove outside the zone → `zone_violation`). |
+| `--lan-session=<id>` | `lan` | (host only) Session id, regex `^[a-z0-9][a-z0-9-]{0,15}$`. Goes into every op and the export's `build_id` (`lan-<id>`). |
+| `--lan-open-build` | off | (host only) Let any bot remove any bot's piece. Default: only the author may remove its own pieces (`not_owner`). |
+
+Exactly one of `--lan-host` / `--lan-join` turns LAN on; neither = today's single-player game (nothing changes).
+Both → exit 2. LAN implies `--agent-bridge` only if that flag is also given (humans can play LAN without a bridge).
+
+Launcher command lines it will run (you only need to parse them):
+```
+godot --path <snapshot> --headless --fixed-fps 30 -- --agent-bridge --agent-fast --agent-port=8766 --port=8766 \
+      --bot-name=codet --lan-join=127.0.0.1:7777 --lan-mode=headless-peer --build-zone=r1_0
+godot --path <snapshot> -- --agent-bridge --agent-port=8765 --port=8765 --bot-name=host --lan-host=7777 \
+      --lan-mode=server-bot --lan-session=smoke
+```
+Log lines the launcher waits for (stdout, one line each): `AGENT_BRIDGE_READY port=<p> …` (exists),
+`LAN_READY role=<host|client> session=<id> peer_id=<n> bot=<slug> lan_port=<p>` (new, print once ENet is
+connected and `lan_welcome` was received / server is listening), `LAN_FAILED reason=<text>` then exit 3.
+
+### Bridge timing in LAN mode (important)
+Today the bridge pauses the tree between requests (lock-step). In LAN mode other peers keep moving, so:
+the LAN node (`LanSession`, autoload or child of main) is `PROCESS_MODE_ALWAYS`, and **while LAN is on the bridge
+does not pause the tree between requests** (real-time; `--agent-fast` still allowed). Single-player behaviour is
+unchanged. Remote avatars are interpolated in `_process`, so they must not be pausable either.
+
+---------------------------------------------------------------------------------------------------------------------
+## 2. Avatar & movement sync
+
+Each peer owns one avatar state; send on change at most **10 Hz**, and a heartbeat at least every **1 s**.
+
+```json
+{"peer_id": 1843512, "bot_name": "codet", "pos": [12.0, 0.0, 20.0], "rot_y": 90.0,
+ "anim_state": "walk", "build_mode": true, "held_piece": "wall", "zone": "r0_0", "seq": 41, "mode": "headless-peer"}
+```
+- `anim_state` ∈ `idle | walk | run | jump | fall | skate | sit | build`.
+- `held_piece` = selected build piece id (`""` when not in Build Mode).
+- `seq` = per-peer counter; receivers drop a state whose `seq` ≤ the last one seen from that peer.
+- `peer_id` is always overwritten by the host with `multiplayer.get_remote_sender_id()` (never trust the client).
+
+RPCs (on `LanSession`, same node path on every peer):
+
+| RPC | Annotation | Direction | Payload |
+|---|---|---|---|
+| `lan_hello(d)` | `@rpc("any_peer", "call_remote", "reliable")` | client → host | `{"proto": "hbt-lan/1", "bot_name", "mode", "zone"}` |
+| `lan_welcome(d)` | `@rpc("authority", "call_remote", "reliable")` | host → that client | `{"proto": "hbt-lan/1", "session_id", "peer_id", "server_seq", "peers": [state…], "ops": [accepted op…]}` (full op log = late-join catch-up; replay it with §3 rules) |
+| `lan_reject(d)` | `@rpc("authority", "call_remote", "reliable")` | host → client | `{"code": "name_taken"\|"bad_proto"\|"full", "message"}` then host disconnects it |
+| `lan_state(d)` | `@rpc("any_peer", "call_remote", "unreliable_ordered")` | client → host, host → all | avatar state above; host stamps `peer_id` and relays to everyone else |
+| `lan_peer_left(d)` | `@rpc("authority", "call_remote", "reliable")` | host → all | `{"peer_id", "bot_name"}` |
+| `lan_build_req(op)` | `@rpc("any_peer", "call_remote", "reliable")` | client → host | op **without** `server_seq` (§3) |
+| `lan_build_op(op)` | `@rpc("authority", "call_local", "reliable")` | host → all | accepted op **with** `server_seq` |
+| `lan_build_reject(d)` | `@rpc("authority", "call_remote", "reliable")` | host → requester | `{"op_id", "code", "message"}` |
+
+The mock (`shared-tools/lan_multiplayer/lan_multiplayer/mock_lan.py`) sends the same payloads as JSON lines over TCP
+with a `"t"` field (`hello`, `welcome`, `reject`, `state`, `peer_left`, `build_req`, `build_op`, `build_reject`).
+
+### `obs.peers` in AgentBridge observations
+Every `obs` (all replies) gets two new keys when LAN is on (absent otherwise):
+```json
+"lan":   {"session_id": "smoke", "role": "client", "peer_id": 1843512, "bot_name": "codet", "mode": "headless-peer",
+          "zone": "r0_0", "server_seq": 7, "connected": true, "build_count": 3},
+"peers": [{"peer_id": 1, "bot_name": "host", "pos": [0.0, 0.0, 0.0], "rot_y": 0.0, "anim_state": "idle",
+           "build_mode": false, "held_piece": "", "zone": "", "mode": "server-bot", "dist": 23.32, "age_ms": 140}]
+```
+`peers` = every **other** connected peer (host included, self excluded; server-bot virtual peers included),
+sorted by `bot_name`; `dist` = metres from own avatar; `age_ms` = ms since that peer's last state.
+
+---------------------------------------------------------------------------------------------------------------------
+## 3. `player_build` op replication
+
+The host is the only authority: clients send `lan_build_req`, the host validates with the same
+`PlayerBuildController` rules (overlap, self-trap, unknown piece), assigns `server_seq`, applies it locally and
+broadcasts `lan_build_op` (`call_local`). Clients **never** apply their own op before the host's echo; the bridge
+call (`build_place` etc.) returns once the echo (or `lan_build_reject`) arrives, timeout 2 s → `lan_timeout`.
+
+```json
+{"op_id": "codet:3", "seq": 3, "action": "place", "piece_id": "codet-0003", "category": "structures",
+ "piece": "wall", "pos": [6.0, 0.0, 4.1], "rot_y": 90.0, "scale": 1.0, "author": "codet", "zone": "r0_0",
+ "ts": 1797000000123, "server_seq": 7, "session_id": "smoke"}
+```
+| Field | Rule |
+|---|---|
+| `op_id` | `"<bot_name>:<seq>"`; `seq` = that bot's own counter, starts at 1, +1 per op it *sends* (also for rejected ones; never reused). Idempotency key: an op_id already in the log is ignored (host answers with the original op). |
+| `action` | `place` \| `remove` \| `undo` |
+| `piece_id` | `place`: `"<bot_name>-<seq as 4 digits>"` (e.g. `codet-0003`; matches `PIECE_ID_RE` of live_import). `remove`: the target piece. `undo`: filled in by the host. **This is the record `id`** in the game's `PBBuildLog` (replaces `p0007` in LAN mode, so ids never collide between peers). |
+| `category`, `piece` | as `pieces.json` (`structures`: wall, floor, ramp, roof, platform, doorway; `props`: catalog id). `place` only. |
+| `pos`, `rot_y` | world-space, degrees. `place`: where it goes. `remove`/`undo`: copied by the host from the affected piece. |
+| `scale` | always `1.0` in v1 (≠ 1 → `bad_request`). |
+| `author` | `bot_name` of the sender (host overwrites from the sender's hello). The piece record keeps `"by": "<author>"`. |
+| `zone` | region id of `pos` (§6) |
+| `ts` | sender wall clock, Unix ms (informational only; order = `server_seq`). |
+| `server_seq` | host counter, starts at 1, +1 per accepted op. Total order for every peer and for the export. |
+| `session_id` | host's `--lan-session` |
+| `undo` only | host adds `"undoes": "<op_id>"`, `"effect": "remove"\|"restore"`, and for `restore` the full `"record"`. |
+| `place` + accepted | host adds `"record"` = the full piece record (below), so replay never needs the piece table. |
+
+**Piece record** (what `PBBuildLog.pieces[id]` holds in LAN mode — a superset of today's record):
+```json
+{"id": "codet-0003", "category": "structures", "piece": "wall", "pos": [6.0, 0.0, 4.1], "rot_y": 90.0,
+ "footprint": [3.6, 0.2], "height": 3.8, "solid": true, "by": "codet", "wb_asset": "builtin:build_wall",
+ "op_id": "codet:3", "author": "codet", "zone": "r0_0", "server_seq": 7}
+```
+
+**Undo** (`build_undo` = Z): the host keeps one undo stack per bot of that bot's accepted `place`/`remove` op_ids and
+pops until one still applies: a `place` whose piece still exists → `effect: "remove"`; a `remove` whose piece id is
+free → `effect: "restore"` (same `piece_id`, same pose). Stale entries (someone else already removed it) are skipped.
+Nothing left → reject `nothing_to_undo`. Undo ops are not undoable (no redo in v1).
+
+**Replay rule (deterministic, idempotent):** sort by `server_seq`, skip duplicate `op_id`s, then
+`place`/`restore` → `pieces[piece_id] = record`; `remove`/undo-`remove` → `pieces.erase(piece_id)`.
+Replaying the same log twice, or a log with repeats, gives the same piece set. Reject codes:
+`bad_request`, `unknown_piece`, `blocked`, `no_such_piece`, `not_owner`, `zone_violation`, `nothing_to_undo`, `lan_timeout`.
+
+### The 7 AgentBridge build commands in LAN mode
+Same requests as `PlayerBuildBridgeAdapter`; in LAN mode `build_place` / `build_remove` / `build_undo` go through the
+host and their `result` gains `"op": {…accepted op…}`; `id` = `piece_id` (`build_undo` also returns `"undid": <op_id>`).
+`build_status` gains `"lan_pieces": N`, `"server_seq"`, `"ops_digest"` and
+`"pieces": [{id, category, piece, pos, rot_y, author, op_id, server_seq, zone}]` (server_seq order) — the harness
+compares these across peers. `ops_digest` = first 16 hex chars of SHA-256 over, for every accepted op in server_seq
+order, the UTF-8 line `"<server_seq>|<op_id>|<action>|<piece_id>|<effect or empty>\n"` (GDScript: `HashingContext`
+SHA256). `build_save` on any peer writes `player_build/live/1` (the replicated set, all authors, §4).
+Note: the bridge echoes the request `"id"`, and `build_remove` reads the piece from `"id"` too — clients send
+`{"action": "build_remove", "id": "codet-0003"}` and the reply's `id` is that piece id (no separate request id).
+A `remove` op also carries `"removed": <full record>` so the host can restore it on undo.
+New LAN actions (bridge, LAN only; `not_lan` error otherwise):
+
+| Action | Request | Result |
+|---|---|---|
+| `lan_status` | `{}` | the `obs.lan` dict + `peers` |
+| `lan_move` | `{"pos": [x,y,z], "rot_y": 90, "teleport": false, "run": false}` | walks the avatar there (`teleport:true` = snap, debug/harness); `{pos, rot_y, arrived}` |
+| `lan_wait` | `{"ms": 250}` (≤ 5000) | runs the game that long so replication settles; `{}` |
+| `lan_export` | `{"path": "<abs or user://>"}` (optional) | writes the shared-session JSON (§4); `{path, abs_path, pieces, ops, server_seq}` |
+| `peer_spawn` | `{"bot_name": "new-bot-1", "zone": "r1_0"}` (host `--lan-mode=server-bot`) | adds a virtual peer (own peer_id, avatar capsule, no camera); `{peer_id, bot_name}` |
+| `peer_cmd` | `{"bot_name": "new-bot-1", "req": {"action": "build_place", …}}` | runs `req` as that virtual peer (`lan_move`, `lan_status`, `observe`, the 7 build commands); returns that reply (with that peer's `obs`) |
+| `peer_despawn` | `{"bot_name": "new-bot-1"}` | removes it (its pieces stay) |
+
+---------------------------------------------------------------------------------------------------------------------
+## 4. Shared-session export (`hbt-lan/session/1`) → `wb import-live`
+
+`lan_export` (and `lan-bots export-world`) writes:
+```json
+{"schema": "hbt-lan/session/1", "session_id": "smoke", "host": "host", "server_seq": 9,
+ "grid": {"region_size": 32.0, "origin": [0.0, 0.0], "cell": 4.0, "level": 4.0, "thickness": 0.2},
+ "peers": ["codet", "host", "peyton"], "saved": "2026-12-10T08:40:00Z",
+ "ops": [ …every accepted op, server_seq order… ],
+ "pieces": [ …current piece records, server_seq order… ]}
+```
+Conversion to `player_build/live/1` (done by `lan_multiplayer/proto.py: session_to_live`, and the same thing the game's
+`build_save` writes in LAN mode):
+`{"schema": "player_build/live/1", "build_id": "lan-<session_id>", "slot": "lan-<session_id>", "author": "lan:<host>",
+"grid": {"cell":4,"level":4,"thickness":0.2,"origin":[0,0,0]}, "count": N, "pieces": [piece records]}` — piece
+records are used as-is (`id` = `piece_id`, `by` = author; extra keys `op_id`/`author`/`zone`/`server_seq` are kept in
+the file and ignored by `parse_live`).
+
+What survives into world_build's hash-chained op logs:
+- entity id `lb.lan-<session_id>.<bot>-<seq4>` ⇄ op_id `<bot>:<seq>` (1:1, reversible: `lan_multiplayer.proto.entity_to_op_id`)
+- tags `live_build`, `live:lan-<session_id>`, `joint:lan-<session_id>`, `by:<bot>` (author), `piece:<piece>`, `abs_y`
+- re-importing the same session is a sync (0 new ops); a later export of the same session moves/removes only what changed.
+A piece straddling a 32 m region border can't be imported (live_import rule) — keep LAN build zones on the region grid.
+
+---------------------------------------------------------------------------------------------------------------------
+## 5. Ports & processes (owned by `lan-bots`)
+Registry `/tmp/hbt-lan/registry.json` (fcntl-locked). ENet host ports from `7777`, AgentBridge ports from `8765`
+(skipping anything already bound, e.g. a solo bridge on 8765). Each Godot is its own process group; logs in
+`/tmp/hbt-lan/<session>/logs/<bot>.log`. Never run against live `godot_slice/` without `--live`; default is the
+mock or a snapshot copy. Budget on this 8-core lavapipe box: 1 rendered client (or rendered host) + up to 6
+`headless-peer`s, or 1 host + N `server-bot` virtual peers.
+
+## 6. Zones
+`zone` = world_build region id for a 32 m grid from origin `[0, 0]`: `r<floor((x-0)/32)>_<floor((z-0)/32)>` (negative
+coordinates → negative cols are invalid in world_build; keep LAN builds at x, z ≥ 0 or pass a session grid origin).
+
+## 7. Acceptance (what `lan-bots` harness checks — make these pass with `--godot-snapshot`)
+1. host + 2 clients register on unique 127.0.0.1 ports · 2. each sees the other two in `obs.peers` by `bot_name` ·
+3. A `lan_move`s → host and B see A within 0.25 m (after ≤ 3 s of `lan_wait`) · 4. A and B place → all 3 see both
+pieces with the same `op_id`/`author`/`server_seq`; A removes, undoes (restore), places, undoes (remove) — all peers
+agree · 5. `lan_export` → `wb import-live` 0 errors, all pieces placed, re-import 0 new, `wb validate` 0 errors,
+`wb export` writes chunks.

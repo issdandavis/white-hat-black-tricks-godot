@@ -1,0 +1,190 @@
+# 03 · The Bag on the Railing (cafe steps)
+
+**Status:** first draft for Issac to review. Nothing here is in the build.
+**Tone:** Fable-style. The bully is a pompous self-crowned "lord" who gets deflated, the crowd is a Greek chorus, and the fight is slapstick. The morality is still real: punch up, and it costs something to punch down. PG-13. No grim injuries.
+**Design doc beat:** 3 (public humiliation in progress: stop the senior, walk past, or pile on), plus the faction table in Morality and reputation.
+**Engine hooks it maps to (read-only reference):** `beats.gd` `_railing_tick()`, `_start_fight()`, `_fight_tick()` (`senior_hp = 3`, wind-up 0.6 s, a knockback), `_resolve_railing(i)`, with the menu `["Stand up to him (punch-up)", "Walk past", "Pile on (tug the strap higher)"]`. Flags: `railing` (`"punch_up"` / `"walk_away"` / `"pile_on"`), `standing_first_years`, `standing_seniors`, `free_drink`, Mara `rapport` and `boundary_until`. The window is 16:00–22:30, and walking more than 20 m away counts as walking away.
+
+## Open canon questions and conflicts (read first)
+
+1. **Names.** The build uses **Tanner\* (senior)** and **Pip\* (first-year)**. Both are placeholders, and this draft keeps them. Tanner's self-title, **"Lord of the Steps"**, is **[NEW, needs Issac OK]**.
+2. **Bag or hands.** The design doc says "bag (or hands)". The build and this draft use only the bag, which keeps it slapstick under the new tone. Beat 8 ("the one who ties people up") is where restraining people gets dealt with.
+3. **Faction names.** The build tracks `standing_first_years` and `standing_seniors`. The design doc's factions are "First-years and vulnerable students" and "Prestige cliques". This draft treats "seniors" here as the prestige-clique hangers-on. Is a "Seniors" faction canon, or should it map to Prestige cliques or the Harbor Charter?
+4. **Mara witnessing it.** The build has Mara see it "through the window". That only works if the railing is on *her* cafe's steps. See open question 1 in file 02 about where she works.
+5. **[C09 pending] Villains.** Tanner\* is the railing senior from the build, not a named campaign villain. Peyton's C09 proposal would merge him with Cassian/the Harbor Charter, but Issac hasn't decided. Nothing here locks that in.
+6. **A non-violent punch-up** (talking him down) isn't in the design doc. I left it out and kept the three canon resolutions. There's an optional idea at the bottom marked [NEW].
+
+## Speaker tags
+`TANNER*` (senior; loud, pleased with himself), `PIP*` (first-year; the bag's owner, earnest, holds a lot of snacks), `CROWD` (generic onlookers, the chorus), `MARA` (only through the window or later at the counter), `JULES`.
+
+---
+
+## A. Approach (`_railing_tick`, within 9 m)
+
+**First sighting** (plays once; build line first)
+| id | speaker | line |
+|---|---|---|
+| br_a1 | TANNER* | "Jump for it, freshman! Higher!" *(build)* |
+| br_a2 | TANNER* | "Behold! The Lord of the Steps has claimed tribute!" *(bag swings from the railing, tied off with its own strap)* |
+| br_a3 | PIP* | "C'mon, my laptop's in there..." *(build)* |
+| br_a4 | PIP* | "And my lunch. And my *notes*. And a library book that's due *today*." |
+
+**Loop barks while Jules is near and hasn't decided** (every 9 seconds, no repeats)
+- TANNER*: "Jump, little squire! Jump like your GPA depends on it!"
+- TANNER*: "The tribute stays on the railing until I'm entertained. I'm hard to entertain."
+- PIP*: *(jumps, misses)* "I was so close. I was *so* close."
+- PIP*: "Please. It's got a sandwich. It's a *good* sandwich."
+- CROWD: "Oof."
+- CROWD: "Somebody should do something." / "Yeah, somebody." *(nobody moves; Greek-chorus energy)*
+- CROWD: "Is this a performance art thing?"
+- TANNER* *(spotting Jules)*: "You! New guy! Want to see a first-year do a triple jump?"
+
+**Prompt** (build text, plus an optional ALT)
+> A senior tied a first-year's bag to the cafe railing. People are watching.
+
+**ALT (NEW):** `The self-crowned Lord of the Steps has taken a first-year's bag hostage on the railing. The crowd is watching to see what you do.`
+
+1. `Stand up to him (punch-up)`
+2. `Walk past`
+3. `Pile on (tug the strap higher)`
+
+---
+
+## B. Resolution 1: Punch up (fight; `senior_hp = 3`)
+
+**Start** (`_start_fight`)
+- JULES: "Give the kid his bag."
+- TANNER*: "Oh, you wanna be a hero? On the cafe steps?" *(build)*
+- TANNER* ALT: "A challenger approaches! Fine. I accept your duel, peasant."
+- JULES: "It's not a duel. It's a guy and a bag."
+
+Toast (build): `PUNCH-UP: [F] punch (get close) · move or jump to dodge his swing`
+
+**Fight barks**
+| moment | speaker | lines (pick one) |
+|---|---|---|
+| Tanner winds up | TANNER* | "Hnnngh—" *(build)* / "Behold my mighty—" / "Feel the wrath of—" |
+| Tanner lands a hit | TANNER* | "Sit DOWN, hero." *(build)* / "That's how we do it on the steps!" |
+| Tanner misses | TANNER* | "Whoa— missed!" *(build)* / "The railing moved! The RAILING moved!" |
+| Jules lands hit 1 | TANNER* | "Ow! Okay! That was a warning punch, right? Right?" |
+| Jules lands hit 1 | CROWD | "OHHH." |
+| Jules lands hit 2 | TANNER* | "Not the jacket! It's *suede*!" |
+| Jules lands hit 2 | PIP* | "Careful! My bag's right there! ...Also go get him!" |
+| Jules gets knocked back | CROWD | "He's down! ...He's up! He's fine!" |
+| Jules gets knocked back | JULES | "I meant to do that." |
+| Jules lands hit 3 (down) | TANNER* | "Okay! OKAY! It's just a bag!" *(build)* |
+| Jules lands hit 3 (down) | TANNER* ALT | "I yield! The Lord of the Steps yields! I'm abdicating!" |
+
+**Aftermath** (`_resolve_railing(0)`)
+| id | speaker | line |
+|---|---|---|
+| br_pu1 | JULES | *(unties the strap and hands it over)* "One bag. Sandwich intact. Mostly." |
+| br_pu2 | PIP* | "You got it down! Thank you. I owe you one." *(build)* |
+| br_pu3 | PIP* | "That was like... a knight thing. You're like a knight. A tired knight." |
+| br_pu4 | JULES | "Return your library book." |
+| br_pu5 | PIP* | "Yes sir. Sir Jules. Okay, I'll stop." |
+| br_pu6 | TANNER* *(limping off; `_railing_leave_t`)* | "This isn't over! ...It's mostly over. My ride's here." |
+| br_pu7 | CROWD | "Did that just happen?" / "Somebody tell the Herald." / "I *said* somebody should do something." |
+| br_pu8 | MARA *(through the window; she taps the glass and gives a thumbs up, and doesn't leave the counter)* | *(no line; a gesture only)* |
+
+Toast (build): `Punch-up: you stood up to the senior. First-years +1 · Seniors -1 · Mara saw it (next drink's free).`
+**ALT toast (NEW):** `You dethroned the Lord of the Steps. First-years +1 · Seniors −1 · Mara saw it through the window (next drink's on the house).`
+
+**Ongoing effects and reactions** (after the punch-up)
+- Pip\* becomes a regular on the cafe steps from 14:00 to 17:00 (the build already does this: `pip_regular`). His barks:
+  - "Sir Jules! I returned the book! Only two days late!"
+  - "I saved you half my sandwich. Kidding. I ate it. But I thought about saving it."
+  - "Tanner says hi. He doesn't. He walks the long way now."
+- First-years (generic): "That's the guy from the railing." / "He's nice. Scary nice." / "Is it true you beat a senior with one hand? Pip says one hand."
+- Seniors and clique (generic): "Watch it, railing guy." / "Tanner says you sucker-punched him. Tanner also says he can bench three hundred."
+- Mara: the next drink is free (`free_drink`). See file 02, section C, line 1.
+- Theo\*: see file 01, section D.
+
+---
+
+## C. Resolution 2: Walk away (`_resolve_railing(1)`, also fires if Jules walks more than 20 m away)
+
+| id | speaker | line |
+|---|---|---|
+| br_wa1 | PIP* | "...Thanks for nothing." *(build)* |
+| br_wa2 | TANNER* | "Smart man! Knows a lord when he sees one!" |
+| br_wa3 | CROWD | "Huh." / "Guess nobody's doing anything." |
+
+Toast (build): `You walked past. Pip* will remember.`
+**ALT toast (NEW):** `You walked past. The bag stays on the railing. Pip will remember. So will the railing.`
+
+**Ongoing effects and reactions**
+- Pip\* barks (no menu, just passing):
+  - "Oh. Hi." *(looks away)*
+  - "Got my bag back eventually. A janitor did it. With scissors."
+  - *(much later, if Jules punches up anywhere else)* "...Heard you helped someone. Cool. Cool cool cool."
+- Mara (only once): see file 02, section C, line 2.
+- No faction change in the build. **Suggestion:** a small hit to First-years trust ("fewer witnesses"), per the design doc: "a worse name when you need one."
+
+---
+
+## D. Resolution 3: Pile on (`_resolve_railing(2)`)
+
+| id | speaker | line |
+|---|---|---|
+| br_po1 | JULES | *(tugs the strap higher)* |
+| br_po2 | TANNER* | "Ha! You're alright, new kid." *(build)* |
+| br_po3 | TANNER* | "A worthy squire! Welcome to the court of the steps!" |
+| br_po4 | PIP* | *(very quietly)* "...Wow. Okay." |
+| br_po5 | CROWD | "Yikes." / "That's cold." / "Is that the guy from the laundromat?" |
+| br_po6 | MARA *(through the window; she sees it, stops, turns her back to the glass)* | *(no line)* |
+
+Toast (build): `You piled on. Seniors +1 · First-years -1 · Mara saw it through the window (she's done with you for a day).`
+
+**Ongoing effects and reactions**
+- Mara: withdrawn for 1 in-game day (`mc_g_w1`), then caution. See file 02, section G.
+- Tanner\* becomes friendly in a way that should feel bad:
+  - "My squire! Got another freshman at four. You in?"
+  - "We should hang out. I've got a whole list of railings."
+- First-years: "Don't. That's Tanner's guy." / *(they stop talking when he walks by)*
+- Pip\* (avoids Jules, keeps his bag in front of him): no line. Just a held look, then he leaves.
+- Design doc rule: prestige cliques invite him into their crueler version ("Invitation into the cruel version of the clique"). Hook line, said by a clique senior: "Tanner says you're fun. Mixer Friday. Bring a freshman." **[NEW hook, C09 pending: the crew's name is left blank until Issac settles the villains.]**
+
+**Redemption beat** (optional, NEW). If Jules later buys Pip\* a drink at the counter, or helps him in beat 4 (the locked lab):
+- PIP*: "...Why are you being nice now?"
+- JULES: "Because I wasn't before."
+- PIP*: *(beat)* "...Okay. That's fair. I'm still a little mad."
+- JULES: "That's fair too."
+*(This restores Pip's barks to neutral. It doesn't erase the pile-on in the faction ledger: public cruelty and private kindness don't cancel.)*
+
+**Quiet beat (darkness guide: "consequences, not costumes").** The first time Jules walks past the empty railing after piling on, play no music, just the cafe hum, and show a frayed strap end still knotted to the bar. No line, no toast. Normal barks resume after about 5 seconds. Redemption takes actions over time, not one button: this beat keeps playing until the redemption beat above has happened.
+
+---
+
+## E. Optional idea (NEW, not canon): "Talk him down"
+A fourth option, gated behind the Composition track or a Familiar-tier Mara: `Out-talk him (Composition)`.
+- JULES: "Lord of the Steps. That's a great title. Who gave it to you?"
+- TANNER*: "I... gave it to me."
+- JULES: "So it's self-published."
+- CROWD: "OHHHH."
+- TANNER*: *(unties the bag himself, mortified)* "Whatever, it's not even a good bag."
+It counts as a punch-up for factions but gives no Athletic habit, and it fits a player who'd rather win with words. Issac's call.
+
+---
+
+## F. Optional addition from file 07 (Izack campaign mining): petty titles `[NEW, needs Issac OK]`
+Appended only. Hook ref: H8 (petty titles), from `07_izack_campaign_mining.md`. In the campaign Izack is made "Petty King of Avalon" (p395); here a bully's self-crowned title is the joke. It touches **no villain** and doesn't touch C09.
+
+**Extra Tanner\* bark (approach loop)**
+- TANNER\*: "Bow, freshman! By decree of absolutely nobody, I'm a Petty King!"
+- CROWD: "Petty is right."
+
+**Extra line after the punch-up**
+- CROWD: "The Petty King of the Steps got dethroned!" / PIP\*: "He's the Petty... *Former* King." / TANNER\* *(limping off)*: "I'm in exile! It's a political thing!"
+
+**Optional Habits title unlocked by the punch-up (UI text)**
+- `Title earned: Dethroner of Petty Kings`
+
+---
+
+## G. Optional addition from file 08 (*Six Tongues* mining): the denied petition `[NEW, needs Issac OK]`
+Appended only. Hook ref T8 is to `08_six_tongues_mining.md`. A **shape** of "a good kid the system failed" (Theme B) with **no villain**: nobody is blamed, and Tanner\* and the railing scene are untouched. **C09 untouched.**
+
+**Cafe-steps bulletin board (examine; quiet, no joke on top)**
+- *Examine petition:* A petition in careful block capitals. The idea is good: it asks for a fix to a real campus problem. The stamp across it says DENIED: TONE. Somebody has added "(it was fine)" in pencil.
+- *Optional second look after the player picks "walk away" or "punch up":* A new line in the same pencil: "(still fine)".

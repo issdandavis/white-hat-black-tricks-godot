@@ -1,0 +1,99 @@
+{
+ "started": "2026-12-17 11:58:01 PST",
+ "steps": {
+  "import": {
+   "rc": 0
+  },
+  "tests": {
+   "rc": 0,
+   "seconds": 2.4,
+   "result": {
+    "checks": 227,
+    "fail_count": 0,
+    "failures": [],
+    "groups": {
+     "action_clamp": 11,
+     "agent_api": 23,
+     "determinism": 2,
+     "engine_profile": 6,
+     "fell_signal": 3,
+     "joint_limits": 8,
+     "observation": 24,
+     "policy_parity": 7,
+     "policy_runtime": 5,
+     "reset": 9,
+     "spec": 34,
+     "tendon_web": 81,
+     "train_server": 8,
+     "trained_policies": 6
+    }
+   },
+   "error_lines": []
+  },
+  "screenshots": {
+   "rc": 0,
+   "seconds": 78.9,
+   "info": {
+    "crawl": {
+     "fallen": false,
+     "forward_m": 1.53662109375,
+     "head_y": 0.110453352332115,
+     "moved_m": 1.53976535797119,
+     "policy_loaded": true,
+     "push_Ns": 0.0,
+     "seconds": 6.0
+    },
+    "roll": {
+     "fallen": false,
+     "forward_m": -0.167470335960388,
+     "head_y": 0.111322060227394,
+     "moved_m": 1.13396656513214,
+     "policy_loaded": true,
+     "push_Ns": 0.0,
+     "seconds": 6.0
+    },
+    "stand": {
+     "fallen": false,
+     "forward_m": -0.0049264938570559,
+     "head_y": 1.64737868309021,
+     "moved_m": 0.111248522996902,
+     "policy_loaded": true,
+     "push_Ns": 12.0,
+     "seconds": 6.0
+    },
+    "still": {
+     "fallen": false,
+     "forward_m": -0.00652902573347092,
+     "head_y": 1.64752113819122,
+     "moved_m": 0.109799921512604,
+     "policy_loaded": false,
+     "push_Ns": 12.0,
+     "seconds": 6.0
+    },
+    "walk": {
+     "fallen": false,
+     "forward_m": 0.0114103527739644,
+     "head_y": 1.64686226844788,
+     "moved_m": 0.021655298769474,
+     "policy_loaded": false,
+     "push_Ns": 0.0,
+     "seconds": 6.0
+    }
+   },
+   "sheets": [
+    "/workspace/college-hacker-game/tools/embodied_body_godot/verify/shots/crawl_sheet.png",
+    "/workspace/college-hacker-game/tools/embodied_body_godot/verify/shots/crawl.gif",
+    "/workspace/college-hacker-game/tools/embodied_body_godot/verify/shots/roll_sheet.png",
+    "/workspace/college-hacker-game/tools/embodied_body_godot/verify/shots/stand_sheet.png",
+    "/workspace/college-hacker-game/tools/embodied_body_godot/verify/shots/stand.gif",
+    "/workspace/college-hacker-game/tools/embodied_body_godot/verify/shots/still_sheet.png",
+    "/workspace/college-hacker-game/tools/embodied_body_godot/verify/shots/still.gif",
+    "/workspace/college-hacker-game/tools/embodied_body_godot/verify/shots/walk_sheet.png",
+    "/workspace/college-hacker-game/tools/embodied_body_godot/verify/shots/walk.gif"
+   ]
+  }
+ },
+ "engine": "Jolt Physics",
+ "godot_slice_unchanged": true,
+ "ok": true
+}

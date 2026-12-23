@@ -1,0 +1,251 @@
+{
+  "packs": {
+    "recovery_getup": {
+      "num_clips": 8,
+      "frames": 1478,
+      "seconds": 49.3,
+      "verify_pack_errors": [],
+      "nan_count": 0,
+      "limit_violations": 0,
+      "fraction_at_joint_limit": 0.0309,
+      "mean_per_dof_std_rad": 0.3166,
+      "dof_names_match": true,
+      "license": "Public / Free for research and commercial projects (CMU Graphics Lab; cgspeed BVH conversion unrestricted)",
+      "dispersion": {
+        "goal": "getup",
+        "flat_area": 1.0,
+        "warped_surface_area": 2.1002,
+        "excess_area": 1.1002,
+        "weighted_flux": 2.89442,
+        "curvature_integral": 12.720262,
+        "valleys_local": 4,
+        "valleys_nonlocal": 2,
+        "top_ridge_seeds": [
+          "104_13",
+          "90_16",
+          "111_21"
+        ]
+      }
+    },
+    "parkour_agility": {
+      "num_clips": 8,
+      "frames": 1051,
+      "seconds": 35.0,
+      "verify_pack_errors": [],
+      "nan_count": 0,
+      "limit_violations": 0,
+      "fraction_at_joint_limit": 0.0212,
+      "mean_per_dof_std_rad": 0.2436,
+      "dof_names_match": true,
+      "license": "Public / Free for research and commercial projects (CMU Graphics Lab; cgspeed BVH conversion unrestricted)",
+      "dispersion": {
+        "goal": "custom",
+        "flat_area": 1.0,
+        "warped_surface_area": 1.560965,
+        "excess_area": 0.560965,
+        "weighted_flux": 1.887457,
+        "curvature_integral": 9.723871,
+        "valleys_local": 4,
+        "valleys_nonlocal": 2,
+        "top_ridge_seeds": [
+          "127_25",
+          "128_09",
+          "127_23"
+        ]
+      }
+    },
+    "stealth_crouch": {
+      "num_clips": 9,
+      "frames": 2169,
+      "seconds": 72.3,
+      "verify_pack_errors": [],
+      "nan_count": 0,
+      "limit_violations": 0,
+      "fraction_at_joint_limit": 0.0064,
+      "mean_per_dof_std_rad": 0.1519,
+      "dof_names_match": true,
+      "license": "Mixed per clip: Public / Free for research and commercial projects (CMU Graphics Lab; cgspeed BVH conversion unrestricted) + CC-BY-4.0 (Creative Commons Attribution 4.0 International)",
+      "dispersion": {
+        "goal": "custom",
+        "flat_area": 1.0,
+        "warped_surface_area": 1.74115,
+        "excess_area": 0.74115,
+        "weighted_flux": 2.179613,
+        "curvature_integral": 10.814072,
+        "valleys_local": 4,
+        "valleys_nonlocal": 2,
+        "top_ridge_seeds": [
+          "136_13",
+          "136_09",
+          "139_14"
+        ]
+      }
+    },
+    "campus_social": {
+      "num_clips": 13,
+      "frames": 2575,
+      "seconds": 85.8,
+      "verify_pack_errors": [],
+      "nan_count": 0,
+      "limit_violations": 0,
+      "fraction_at_joint_limit": 0.0198,
+      "mean_per_dof_std_rad": 0.1646,
+      "dof_names_match": true,
+      "license": "Mixed per clip: Public / Free for research and commercial projects (CMU Graphics Lab; cgspeed BVH conversion unrestricted) + CC-BY-4.0 (Creative Commons Attribution 4.0 International)",
+      "dispersion": {
+        "goal": "vr_interact",
+        "flat_area": 1.0,
+        "warped_surface_area": 2.094688,
+        "excess_area": 1.094688,
+        "weighted_flux": 2.916233,
+        "curvature_integral": 12.152447,
+        "valleys_local": 4,
+        "valleys_nonlocal": 2,
+        "top_ridge_seeds": [
+          "111_32",
+          "82_05",
+          "143_18"
+        ]
+      }
+    },
+    "universal_game_anims": {
+      "num_clips": 84,
+      "frames": 4117,
+      "seconds": 137.2,
+      "verify_pack_errors": [],
+      "nan_count": 0,
+      "limit_violations": 0,
+      "fraction_at_joint_limit": 0.0482,
+      "mean_per_dof_std_rad": 0.1465,
+      "dof_names_match": true,
+      "license": "CC0-1.0 (Creative Commons Zero v1.0 Universal)",
+      "dispersion": {
+        "goal": "walk",
+        "flat_area": 1.0,
+        "warped_surface_area": 14.262153,
+        "excess_area": 13.262153,
+        "weighted_flux": 66.832254,
+        "curvature_integral": 95.796651,
+        "valleys_local": 3,
+        "valleys_nonlocal": 1,
+        "top_ridge_seeds": [
+          "UAL2_Melee_Hook",
+          "UAL2_Melee_Hook_Rec",
+          "UAL2_Sword_Regular_A"
+        ]
+      }
+    }
+  },
+  "combined": {
+    "walk": {
+      "goal": "walk",
+      "flat_area": 1.0,
+      "warped_surface_area": 24.368589,
+      "excess_area": 23.368589,
+      "weighted_flux": 192.366206,
+      "curvature_integral": 161.250148,
+      "valleys_local": 3,
+      "valleys_nonlocal": 1,
+      "top_ridge_seeds": [
+        "09_01",
+        "127_13",
+        "127_25"
+      ]
+    },
+    "stand": {
+      "goal": "stand",
+      "flat_area": 1.0,
+      "warped_surface_area": 29.58163,
+      "excess_area": 28.58163,
+      "weighted_flux": 312.057305,
+      "curvature_integral": 209.295157,
+      "valleys_local": 3,
+      "valleys_nonlocal": 1,
+      "top_ridge_seeds": [
+        "13_07",
+        "18_08",
+        "79_96"
+      ]
+    },
+    "crawl": {
+      "goal": "crawl",
+      "flat_area": 1.0,
+      "warped_surface_area": 19.03275,
+      "excess_area": 18.03275,
+      "weighted_flux": 117.127309,
+      "curvature_integral": 113.193316,
+      "valleys_local": 2,
+      "valleys_nonlocal": 2,
+      "top_ridge_seeds": [
+        "111_06",
+        "UAL1_Swim_Idle_Loop",
+        "82_05"
+      ]
+    },
+    "getup": {
+      "goal": "getup",
+      "flat_area": 1.0,
+      "warped_surface_area": 17.674466,
+      "excess_area": 16.674466,
+      "weighted_flux": 113.272036,
+      "curvature_integral": 104.416827,
+      "valleys_local": 2,
+      "valleys_nonlocal": 2,
+      "top_ridge_seeds": [
+        "UAL2_NinjaJump_Start",
+        "UAL2_Slide_Exit",
+        "UAL1_Roll"
+      ]
+    },
+    "combat_ufc": {
+      "goal": "combat_ufc",
+      "flat_area": 1.0,
+      "warped_surface_area": 22.553256,
+      "excess_area": 21.553256,
+      "weighted_flux": 170.156506,
+      "curvature_integral": 130.496698,
+      "valleys_local": 2,
+      "valleys_nonlocal": 1,
+      "top_ridge_seeds": [
+        "UAL2_Sword_Regular_B",
+        "UAL2_Melee_Hook",
+        "UAL2_ClimbUp_1m"
+      ]
+    },
+    "tactical_fps": {
+      "goal": "tactical_fps",
+      "flat_area": 1.0,
+      "warped_surface_area": 22.7658,
+      "excess_area": 21.7658,
+      "weighted_flux": 165.370786,
+      "curvature_integral": 141.702497,
+      "valleys_local": 2,
+      "valleys_nonlocal": 1,
+      "top_ridge_seeds": [
+        "128_09",
+        "127_29",
+        "127_23"
+      ]
+    },
+    "vr_interact": {
+      "goal": "vr_interact",
+      "flat_area": 1.0,
+      "warped_surface_area": 22.156971,
+      "excess_area": 21.156971,
+      "weighted_flux": 172.816072,
+      "curvature_integral": 131.99958,
+      "valleys_local": 2,
+      "valleys_nonlocal": 1,
+      "top_ridge_seeds": [
+        "111_32",
+        "UAL1_Pistol_Reload",
+        "UAL1_Pistol_Shoot"
+      ]
+    }
+  },
+  "combined_bank": {
+    "packs": 9,
+    "clips": 146
+  },
+  "errors": []
+}

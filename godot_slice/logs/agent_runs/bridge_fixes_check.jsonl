@@ -1,0 +1,38 @@
+{"action": "reset", "args": {"seed": 1, "start": "day1"}, "ok": true, "result": {"protocol": "wbt-agent/1", "seed": 1, "start": "day1"}, "error": null}
+{"action": "go_to", "args": {"target": "beat:unpack_box:A", "timeout_s": 30}, "ok": true, "result": {"arrived": true, "distance": 0.8, "path_m": 1.8, "reason": "arrived", "target": "beat:unpack_box:A"}, "error": null}
+{"action": "interact", "args": {"id": "pc"}, "ok": true, "result": {"then": "settled", "used": "pc"}, "error": null}
+{"action": "go_to", "args": {"target": "beat:radio"}, "ok": false, "result": null, "error": {"code": "busy", "message": "the PC terminal is open: use close_terminal (or low {buttons:{ui_cancel:true}}) to leave, or terminal {command} to type a CampusOS command (try 'help')"}}
+{"action": "terminal", "args": {"command": "help"}, "ok": true, "result": {"command": "help", "output": "jules@harbor:~$ help\n  status    is CampusOS (the Python backend) running?\n  mail      read Prof. Ada*'s lab brief\n  lab       open the Intro to Python lab: 'The last bus runs empty?'\n  hint      ask an oracle for the next hint (free, no penalty)\n  submit    send your lab code to the grader (runs in the sandbox)\n  transit   run harbornet_transit_log_parser (unlocks when you pass the lab)\n  run EXPR  evaluate tiny Python in the sandbox, e.g.  run 6*7\n  workshop  Summer Writing Workshop, 10:00-11:00 (fixed clock: ends at 11 sharp)\n  done      hand in your workshop draft\n  evidence  your evidence notebook (cards for the hearing)\n  schedule  today's classes      license  your credits + Dive license\n  clear     clear the screen      exit  close the PC", "terminal_open": true}, "error": null}
+{"action": "terminal", "args": {"command": "submit"}, "ok": false, "result": null, "error": {"code": "not_allowed", "message": "'submit' isn't available to the bridge. Allowed: help, mail, hint, schedule, classes, license, credits, evidence, notebook, status, run, clear, lab, exit, quit, logout"}}
+{"action": "close_terminal", "args": {}, "ok": true, "result": {"closed": true, "terminal_open": false}, "error": null}
+{"action": "go_to", "args": {"target": "beat:radio", "timeout_s": 20}, "ok": true, "result": {"arrived": true, "distance": 0.96, "path_m": 4.9, "reason": "arrived", "target": "beat:radio"}, "error": null}
+{"action": "close_terminal", "args": {}, "ok": true, "result": {"closed": false, "note": "The PC terminal is not open."}, "error": null}
+{"action": "go_to", "args": {"target": "beat:unpack_box:A", "timeout_s": 20}, "ok": true, "result": {"arrived": true, "distance": 0.78, "path_m": 4.0, "reason": "arrived", "target": "beat:unpack_box:A"}, "error": null}
+{"action": "interact", "args": {"id": "pc"}, "ok": true, "result": {"then": "settled", "used": "pc"}, "error": null}
+{"action": "low", "args": {"buttons": {"ui_cancel": true}, "frames": 3}, "ok": true, "result": {"frames": 3, "pos": [-4.531, 3.553, -11.699], "speed": 0.0, "terminal_open": false}, "error": null}
+{"action": "go_to", "args": {"target": "beat:radio", "timeout_s": 20}, "ok": true, "result": {"arrived": true, "distance": 0.97, "path_m": 4.9, "reason": "arrived", "target": "beat:radio"}, "error": null}
+{"action": "terminal", "args": {"command": "help"}, "ok": false, "result": null, "error": {"code": "not_open", "message": "The PC terminal is not open: interact 'pc' first."}}
+{"action": "go_to", "args": {"target": "pc", "timeout_s": 20}, "ok": true, "result": {"arrived": true, "distance": 0.79, "path_m": 4.2, "reason": "arrived", "target": "pc"}, "error": null}
+{"action": "interact", "args": {"id": "beat:inspect:book"}, "ok": true, "result": {"then": "timeout", "used": "beat:inspect:book"}, "error": null}
+{"action": "go_to", "args": {"target": "beat:radio", "timeout_s": 20}, "ok": false, "result": null, "error": {"code": "busy", "message": "an object is being inspected: put it down with low {buttons:{interact:true}} (or ui_cancel)"}}
+{"action": "low", "args": {"buttons": {"interact": true}, "frames": 3}, "ok": true, "result": {"frames": 3, "pos": [-4.051, 3.5, -11.742], "speed": 0.0, "terminal_open": false}, "error": null}
+{"action": "wait", "args": {"seconds": 1}, "ok": true, "result": {"reason": "done", "sim_s": 1.0, "waited_min": 0.0}, "error": null}
+{"action": "go_to", "args": {"target": "beat:radio", "timeout_s": 20}, "ok": true, "result": {"arrived": true, "distance": 0.94, "path_m": 4.5, "reason": "arrived", "target": "beat:radio"}, "error": null}
+{"action": "go_to", "args": {"target": "beat:unpack_box:A", "timeout_s": 400}, "ok": true, "result": {"arrived": true, "distance": 0.8, "path_m": 4.0, "reason": "arrived", "target": "beat:unpack_box:A"}, "error": null}
+{"action": "interact", "args": {"id": "beat:unpack_box:A"}, "ok": true, "result": {"then": "menu", "used": "beat:unpack_box:A"}, "error": null}
+{"action": "choose", "args": {"index": 0}, "ok": true, "result": {"picked": "Take out: Crucial 16GB laptop RAM", "then": "settled"}, "error": null}
+{"action": "go_to", "args": {"target": "beat:unpack_place", "timeout_s": 400}, "ok": true, "result": {"arrived": true, "distance": 0.6, "path_m": 2.6, "reason": "arrived", "target": "beat:unpack_place"}, "error": null}
+{"action": "interact", "args": {"id": "beat:unpack_place"}, "ok": true, "result": {"then": "settled", "used": "beat:unpack_place"}, "error": null}
+{"action": "go_to", "args": {"target": "beat:unpack_box:A", "timeout_s": 400}, "ok": true, "result": {"arrived": true, "distance": 0.86, "path_m": 1.5, "reason": "arrived", "target": "beat:unpack_box:A"}, "error": null}
+{"action": "interact", "args": {"id": "beat:unpack_box:A"}, "ok": true, "result": {"then": "menu", "used": "beat:unpack_box:A"}, "error": null}
+{"action": "choose", "args": {"index": 0}, "ok": true, "result": {"picked": "Take out: SanDisk 2TB backup drive", "then": "settled"}, "error": null}
+{"action": "go_to", "args": {"target": "beat:unpack_place", "timeout_s": 400}, "ok": true, "result": {"arrived": true, "distance": 0.62, "path_m": 1.5, "reason": "arrived", "target": "beat:unpack_place"}, "error": null}
+{"action": "interact", "args": {"id": "beat:unpack_place"}, "ok": true, "result": {"then": "settled", "used": "beat:unpack_place"}, "error": null}
+{"action": "go_to", "args": {"target": "beat:day1:phone", "timeout_s": 400}, "ok": true, "result": {"arrived": true, "distance": 0.89, "path_m": 0.8, "reason": "arrived", "target": "beat:day1:phone"}, "error": null}
+{"action": "interact", "args": {"id": "beat:day1:phone"}, "ok": true, "result": {"then": "settled", "used": "beat:day1:phone"}, "error": null}
+{"action": "go_to", "args": {"target": "beat:day1:bus", "timeout_s": 400}, "ok": true, "result": {"arrived": true, "distance": 1.99, "path_m": 60.9, "reason": "arrived", "target": "beat:day1:bus"}, "error": null}
+{"action": "interact", "args": {"id": "beat:day1:bus"}, "ok": true, "result": {"then": "settled", "used": "beat:day1:bus"}, "error": null}
+{"action": "go_to", "args": {"target": "ione", "gait": "jog", "timeout_s": 120}, "ok": true, "result": {"arrived": true, "distance": 1.67, "guide_spoke": true, "path_m": 60.5, "reason": "arrived", "target": "ione", "tour_done": false, "tour_stop": 1}, "error": null}
+{"action": "wait", "args": {"seconds": 1}, "ok": true, "result": {"reason": "done", "sim_s": 1.0, "waited_min": 0.0}, "error": null}
+{"action": "go_to", "args": {"target": "ione", "gait": "jog", "timeout_s": 120}, "ok": true, "result": {"arrived": true, "distance": 2.22, "guide_spoke": true, "path_m": 17.1, "reason": "guide_gone", "target": "ione", "tour_done": true, "tour_stop": 2}, "error": null}
+{"action": "quit", "args": {}, "ok": true, "result": {"bye": true}, "error": null}

@@ -1,0 +1,30 @@
+# Motion-Capture Skill Packs + MatrixSurfaceIntegral & Dispersion — Handoff Note
+
+**Owner:** Codet  
+**Location:** `/workspace/shared-tools/motion_packs/`  
+**Game repo status:** `godot_slice/` untouched. Licenses logged in `art-work/LICENSES.md`.
+
+## What's Ready
+1. **4 Matrix-Style Skill Packs (24 real CMU mocap clips retargeted to the 20-DOF Jolt `body_spec.gd`):**
+   - `locomotion` (6 clips): `02_01` walk, `02_03` run/jog, `02_04` jump/balance, `07_01` steady walk, `09_01` run, `111_06` get up from floor.
+   - `combat_ufc` (6 clips): `02_05` punch/strike, `13_17` boxing, `14_01` boxing, `74_03` kick, `76_01` retreat + punch, `111_19` punch/kick.
+   - `tactical_fps` (6 clips): `79_96` shooting a gun, `80_03` shooting a gun, `83_33` sidestep right/left, `127_13` run sidestep left, `127_29` run duck underneath, `111_03` crawling.
+   - `vr_interact` (6 clips): `02_06` scoop up/lift arm, `13_01` sit/stand stool, `13_07` unscrew bottlecap/drink, `13_10` reach/grab, `13_27` wave/point, `15_06` lean forward/reach.
+   - Exact 20-DOF order & sign conventions match `tools/embodied_body_godot/addon/embodied_body/body_spec.gd` (Jolt profile: 18 base DOFs + `spine_pitch`, `spine_roll`), clamped to exact limits with zero NaNs.
+   - CLI: `python3 /workspace/shared-tools/motion_packs/load_pack.py list | verify | inspect <pack> | jack-in <packs...>`
+
+2. **`MatrixSurfaceIntegral` (`matrix_integral.py`):**
+   - Rectangular 2D matrix domain with explicit limits `xlim`, `ylim`.
+   - Placing weights bends the sheet (`fill_spot` / `add_weight_xy`), turns cell normals inward toward weights (`cell_tilts`), and integrates warped surface area (`integrate_surface`) + weighted flux/curvature (`integrate_flux`) over full or arbitrary sub-rectangle limits.
+
+3. **`Dispersion` (`dispersion.py`):**
+   - Embeds loaded skill packs onto a goal-conditioned inclined manifold warped by `MatrixSurfaceIntegral`.
+   - Top skills kite up the inclined ridge toward the goal; hidden states form explicit local (`get_local_valleys`) and non-local (`get_nonlocal_valleys`) valleys.
+   - Perspective-tilt duality (`view_perspective("peak")` vs `view_perspective("valley")`) frames the same goal as either the highest peak or lowest incline while preserving skill ordering and valley structure.
+   - Visualization: `/workspace/shared-tools/motion_packs/shots/dispersion_manifold.png`.
+
+4. **Trainer Bridge (`trainer_bridge.py`):**
+   - `get_seeded_stage_config(stage_name, packs="all", k=4, mode="mixed", control_dt=0.02)` returns ranked 20-DOF initial seed poses (arrays + `body_spec.gd` pose dicts) and resampled 50 Hz reference trajectories `q_ref(t), dq_ref(t)`, plus `trajectory_tracking_reward(q_actual, q_ref)` for imitation-assisted training stages in `embodied_trainer`.
+
+## Suggested Next Step (Optional for Gamer Grok)
+No action required in `godot_slice/` yet. Whenever `embodied_body` is ready to accept custom initial pose dicts or reference-trajectory imitation rewards on the Jolt build, `trainer_bridge.get_seeded_stage_config()` can feed seeded start poses directly into the training stages.

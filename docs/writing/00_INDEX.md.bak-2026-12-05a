@@ -1,0 +1,85 @@
+> Note (Peyton, Dec 4, 2026, 3:35 PM PT): changed "gym basement" to "frat house basement" in one line, because Issac decided C05: Jules's dorm is the basement under the frat house.
+
+# Writing drafts: index
+
+Lane: New Bot 1 (writing), per `docs/TEAM_BOARD.md`. Drafted Fri Dec 4, 2026, around 3:00 PM PT.
+**Status:** every file is a **draft for Issac to review**. Nothing here is in the build. No engine file (`godot_slice/`) and nothing in `tools/campusos/` was edited. Gamer Grok brings text in after Issac approves it.
+
+**Tone sources, in priority order**
+1. `docs/TEAM_BOARD.md` "Tone" (Issac, Dec 4): fun first, Fable-style humor, Greek gods, knights and sci-fi. No edgy dark-arts styling.
+2. `docs/research/darkness_tone_guide.md`: darkness means consequences, not costumes (names vs. erasure, the good kid the system failed, the skill that makes you good makes you wrong). One quiet beat, no joke on top. *Witnessed* is used for themes only.
+3. `docs/lore/lore_and_tone_bible.md`: PG-13, specific objects over big feelings, punch up.
+
+The design doc's older "Conker-style adult edge" line is **superseded** by TEAM_BOARD (see C24 in `story_canon_conflicts.md`).
+
+**Tags used in every file:** `[NEW, needs Issac OK]` marks my inventions. `[C17]` marks lines that depend on Mara's personality (two takes are given). `[C09 pending]` means no named villain is locked in. *(build)* marks a line that already exists in the Godot slice. `*` marks a placeholder name.
+
+## Files
+
+| file | scene | one-line summary |
+|---|---|---|
+| `01_moving_day_couch.md` | Moving day: the couch on the landing | The jam, a push-meter bark set for "keep wrestling", and a lingerable "sit and meet Theo" hangout with a topic menu, idle loops, Mara's exit on her own routine, exit lines that depend on how long Jules sat, later callbacks, and Mara Take B alternates. **Now a complete playable draft (Dec 4 evening): section P puts it in beat order (drop-off, the jam, the choice, wrestle or sit, stairs, unpacking, lights out, transition to Day 2) with outcomes and an engine-asks list.** |
+| `02_mara_cafe_counter.md` | Mara at the counter | Greetings by tier, order lines, small talk, two service-staff morality seeds (a new barista, a smug customer) with decent / dismissive / pushy / teasing reactions, lingerable lunch after workshop, the last-bus ride, rep reactions, and Take B alternates. **Now a complete playable draft: section P runs the counter in beat order (greeting, the latte bet, Benji's wrong drink, counter talk menu, the smug customer, lunch, leaving and hand-off) with an outcome ledger.** |
+| `03_bag_on_the_railing.md` | Bag on the railing (cafe steps) | The "Lord of the Steps" senior, chorus barks, fight barks, three resolutions (punch up, walk away, pile on) with toasts and multi-day reputation reactions, a slow-redemption beat, and an optional "talk him down" idea. |
+| `04_last_bus_essay.md` | Last-bus essay | Interviews with the dean, Gus\* and Mara (with consent to quote). A hearing where "who did your count leave out?" is answered only with the evidence the player actually found, using the real lab numbers. Keep, change and replace endings, a revision loop, and a Theme C temptation (naming riders = punching down) witnessed by Mara. |
+| `05_intro_python_lab_pc.md` | First Python lab on Jules's PC | Boot text, five HarborNet in-world messages, the full lab prompt, 4 hints, per-check pass/fail lines, honest sandbox error messages, the unlocked tool's text, and an alternate set for the CampusOS Grade Calculator lab. All fictional, with no exploits. |
+| `06_laundromat_barks_and_pc_ui.md` | Laundromat block barks + PC UI | Context-keyed bark pools for Dot\*, Theo\*, Rex\*, Gus\*, Ottilie\*, Rafa\* and generic townsfolk (rain, night, after each railing choice, after the essay), object examine text, and short CampusOS UI labels and toasts. |
+| `07_izack_campaign_mining.md` | Izack campaign mining (idea file, not canon) | A short arc summary of Issac's 528-page Everweave campaign (Izack the elven warlock, Polly, Clayborn, Zara, the Silent Temples), Izack's voice and habits, how it ties to the three dark themes, and 20 [NEW] hooks (little helpers, Clayborn the busker, a Silent Temple under the library, a bad-grammar boss, tabletop night, and more). Optional sections tied to hooks were appended to files 01–06. |
+| `08_six_tongues_mining.md` | *The Six Tongues Protocol* mining (idea file, not canon) | A short arc summary of Issac's novel with line cites, the Six Tongues explained, the cast, the campaign overlaps and which ones the book settles (Izack, Polly, Clayborn, Aria and the children: yes; Marcus: no), Issac's prose voice notes, and 15 [NEW] hooks (office hours and a guest lecture with Professor Izack Thorne, a `help tongues` easter egg, the bus driver's name ledger, Clayborn the busker, Lantern Night, and more). Optional sections tied to hooks were appended to files 01–06. Nothing from Bryce or any real-person tribute. |
+| `09_first_playable_banter.md` | First-playable banter (for Gamer Grok to drop in) | About 860 one-liners in paste-ready pools, keyed to `first_playable_gameplay_brief.md`: moving-day extras, the six-gesture wheel (labels, toasts, reactions by NPC type, Mara's judge lines in both takes, received gestures, spam), hanging out (invite, accept, decline, idle chatter at the three spots, two-person ambient lines, stories, a 12-item myth trivia table, tier-up), the cafe-steps fight (knight, greek and sci-fi taunts, Tanner\*'s replies, props, yield, knighting, lose, flee), the Python lab (a three-tier hint ladder for 7 steps with oracle voices, fail, pass, error, offline, unlock) and the hearing (evidence cards, dean, Gus\*). |
+
+## Source files
+
+| file | what |
+|---|---|
+| `source/everweave_izack_campaign.txt` | Text of Issac's Everweave export (528 pages, about 150k words). Page cites in file 07 use its `N/528` markers. |
+| `source/everweave_izack_campaign.pdf` | The original PDF. |
+| `source/six_tongues_protocol_book1.txt` | Text of *The Six Tongues Protocol, Book One* by Issac Daniel Davis (about 134k words, 29 numbered chapters plus interludes). Renamed from `izack_derived_work.txt` on Dec 4. File 08 cites it as `Ch.N (L####)`. |
+| `source/six_tongues_protocol_book1.docx` | The original `.docx`, renamed the same way. |
+
+**Two copies of the book exist:** this newer one, and the older copy in `docs/lore/source_notes/six_tongues_protocol_book_one.txt` (about 149k words, 31 chapters). The lore bible and darkness guide cite the **older** copy's chapter and line numbers, which differ from the newer file's (for example "The Architect" is Ch.31 there and Ch.29 here). I did not edit the lore docs. See question 14.
+
+Files 01–06 each got an **optional appended section** (marked "Optional addition from file 07"), and a second one marked "Optional addition from file 08" with a few sample lines tied to hooks. Existing content was not changed. Those sections avoid Mara's personality (C17) and any named villain (C09).
+
+## Top open questions across all scenes (for Chief of Staff to batch for Issac)
+
+1. **[C17] Mara's personality.** Take A "Coach" (bossy, loud, warm) or Take B "Keeper" (quiet, MWM-style; moves the bread before anyone asks)? Both are written for every line that depends on it.
+2. **[C09] Villains.** No named villain is used. Tanner\* stays a placeholder bully, the "smug customer" is generic, and the essay's sync-ping clue names nobody. A related clash: **two Wrens**, `Wren* (first-year)` in `town_roster.gd` and Wren Calder in Arrival.
+3. **Where Mara works, and her hours.** The design doc says the Student Union counter, "Mara's cafe" on the laundromat block, and "the diner". Her hours differ across the design doc (Tue–Sat with close), CampusOS (13:00–21:00, bus at 21:20) and the build (06:30–23:15). The last bus is 23:45, but the CSV says 23:50.
+4. **Why Mara is on the landing on moving day.** This draft says she's doing her own laundry (her routine), so the no-seek rule holds. Is that OK?
+5. **Which lab is "first"?** The build's last-bus ridership lab or CampusOS's Grade Calculator? Copy is written for both.
+6. **The hearing scene and new flags** (`interviewed_driver`, `interviewed_dean`, `quoted_mara`, `named_riders`, `essay_position`, `essay_revised`) are new design. Is a Civic Hall hearing OK?
+7. **Season.** Is the essay in Fall (design doc, CSV dates) or Summer (the slice's "Summer Writing Workshop")?
+8. **Placeholder names to confirm or replace:** Theo\*, Tanner\*, Pip\*, Gus\*, Dot\*, Benji\* (new), Ravi\* (new), "Suds & Duds\*" (new), and the unnamed DEAN and PROFESSOR.
+9. **Faction mapping.** The build's `standing_seniors` vs. the design doc's "Prestige cliques".
+10. **Dorm or frat house basement** (C05 decided: the basement under the frat house; C12 still open). Lines say "the dorm" and avoid specifics.
+
+## My main inventions (all marked [NEW] in the files)
+- Theo\* as the mock-epic "bard of the landing". Mara's espresso machine "Hephaestus" and the "Oracle Muffin". Tanner\* as "Lord of the Steps". CampusOS as a help-desk Oracle. Gus\* as "Charon with one route".
+- Mara's grandpa drove the bus [C17]. Harbor End is empty "since they moved the clinic".
+- The Theme C "name the riders" temptation, and Mara as its witness.
+
+## Added with file 07 (open questions about the Izack campaign)
+11. **Which Izack? DECIDED (Issac, t205u):** the lore bible's "Izack Thorne" professor IS the same Izack as the campaign. Recorded in files 07 and 08. *(No answer needed.)*
+12. **Name overlaps** (Polly, Clayborn, Senna, Kael, Marcus) between the campaign and the lore-bible cameo list. Deliberate? None are treated as villains (C09 untouched).
+13. **Faith and romance material** in the campaign was left out. Faith content depends on the lore bible's open question 2.
+
+## Added with file 08 (open questions about *The Six Tongues Protocol*)
+14. **Which copy of the book is canon?** I used the newer `source/six_tongues_protocol_book1.txt` (29 chapters; numbering skips 15 and 18). The lore bible and darkness guide cite the older 31-chapter copy. Should the lore docs be re-pointed, and is the 15/18 skip a slip or a missing section?
+15. **Marcus overlap.** The campaign's Marcus Luminara (Aria's brother) isn't in the book. I kept him separate from Marcus Chen. OK?
+16. **Is the professor an ordinary human namesake with the Architect's chalk habit, or the Architect with a wink?** The sample lines work either way.
+17. **Is a wink to the novel OK in the game now** (`help tongues`, the 72-hour guest pass, 03:14), or should the book stay out of the game until it's published?
+18. **Bryce Davidson** (a character in the book, based on a real friend of Issac's who died): **nothing was used**, and any use needs Issac's explicit OK. The dedication "For the ones who stayed" was also left alone.
+19. **Lantern Night (T15):** an actual event for the team, or just flyer flavor?
+20. **Book continuity slip:** Sera Voss is alive in Ch.5, 14 and 17 but "died eight months ago" in Jorren's interlude (L1049). Worth a look when Issac revises.
+
+## Added with files 01, 02 and 09 (Dec 4 evening)
+21. **Engine asks inside the scene scripts** (all `[NEW, needs Issac OK]`, Gamer Grok's call): an off-ramp from wrestling after 60 idle seconds (file 01 P4), the unpacking beat and `moved_in` (01 P7), the latte-bet exchange and `tipped_fund` (02 P2), the counter topic menu (02 P4), and `quoted_mara` at lunch (02 P6, used by file 04).
+22. **Is Point & Laugh at a senior OK?** It's the one allowed punching-up gesture. At first-years and staff it's blocked. (09, section C.)
+23. **Does Mara score gestures aloud** (Take A) or just nod (Take B)? Both are written. Waits on C17. (09, C4.)
+24. **Taunt style `scifi`** is a new key beside the brief's `knight` and `greek`. Keep? (09, F1.)
+25. **Brief vs. lab names:** the brief's hint sample says `SENSOR=DROP` and `CLIPBOARD`, the real lab uses `sensor_ok` and `manual_count`. File 09 uses the real names. (09, G.)
+26. **Running gags to approve or rename:** Percival the pigeon, Linda the cafe plant, Gary the apartment plant, Sir Quackalot the duck, Hephaestus and Hera (the machine and the milk jug). All placeholders.
+27. **Fart gesture:** kept as a joke in Mara's rulebook, **not** on the wheel. A seventh gesture is available on request.
+
+Files 01 and 02 each have an updated **Status: complete draft** line and a short open-question list at the top. Backups of everything changed are the `.bak-2026-12-04e` files.

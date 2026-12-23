@@ -1,0 +1,99 @@
+# Handoff: in-game IDE (keyboard + mouse, VR, local API, MCP) - for Gamer Grok
+
+From Codet, Dec 16 2026. Issac's ask: "make the in game ide work for vr and real gameplay on a keyboard and mouse or through api or mcp".
+Addon (tested, MIT, original): `tools/ingame_ide_godot/addon/ingame_ide/`. README: `tools/ingame_ide_godot/README.md`.
+I did **not** touch godot_slice. Everything below is for you to apply.
+
+## 1. Copy the addon
+```
+cp -r tools/ingame_ide_godot/addon/ingame_ide godot_slice/addons/ingame_ide
+```
+It must live at `res://addons/ingame_ide/` (the theme loads `res://addons/ingame_ide/fonts/IBMPlexMono-Regular.ttf`).
+Class names are all `Ide*`, `HarborScript`, `IngameIde`; none clash with godot_slice today (checked).
+No plugin.cfg, no autoload, no project.godot changes needed.
+
+## 2. Add the node (main.gd, next to the terminal, around line 170)
+```gdscript
+var ide: IngameIde          # with the other vars
+
+# after: terminal = CampusTerminal.new() ... add_child(terminal)
+ide = IngameIde.new()
+ide.name = "IngameIde"
+add_child(ide)
+ide.use_campus_bridge(terminal.bridge)          # .py files run through the existing CampusOS sandbox
+var desk := ide.make_desk_station(world_root, pc_transform)   # world_root = the Node3D the apartment desk lives in
+desk.closed.connect(func(): player.frozen = false; Input.mouse_mode = Input.MOUSE_MODE_CAPTURED)
+```
+`pc_transform`: the monitor's spot on Jules's desk (the same place `_focus == "pc"` is computed from, `world.refs`). The
+screen faces local +Z, centre at the transform origin, default 1.1 m x 0.48 m curved (radius 1.6 m). Override with
+`make_desk_station(parent, xform, {"size": Vector2(0.9, 0.4), "radius": 1.4})`.
+
+## 3. Plug into the existing desk interaction (main.gd `_interact()`, `_focus == "pc"`, ~line 881)
+Replace `terminal.open()` with the 3D IDE (keep the Needs line):
+```gdscript
+elif _focus == "pc":
+    Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+    player.frozen = true
+    ide.desk.open(player.camera)          # optional: tween player.camera to ide.desk.view_transform(0.62) first
+    Needs.toast_delta(self, Needs.use_object(state, "pc", Needs.abs_min(clock)))
+```
+Keep `CampusTerminal` for the scripted lab / essay / revise flows (`run_command("workshop")`, `open_revise`, the hearing tests
+call it directly). Issac decides later whether those move into the IDE (see "Decisions").
+
+Add `ide.desk.is_open` to the two "UI owns input" checks so gameplay pauses while coding:
+- line ~694: `if terminal.is_open or ide.desk.is_open or (arcade_host != null ...`
+- line ~788: `var owned: bool = terminal.is_open or ide.desk.is_open or photo.active ...`
+(and line ~777 `if terminal.is_open:` if that branch blocks movement keys).
+
+## 4. Input keys
+**No new InputMap actions.** It opens with the existing `interact` (E / pad X). While open, `IdeDeskStation._input` eats every
+key and mouse event and calls `set_input_as_handled()`, so nothing reaches gameplay (it is added under main, so its _input runs
+before main's). Keys used only while the IDE is open:
+- Esc: leave fullscreen, then close (shares `pause_game`'s key, but the station consumes it first: make sure main's pause
+  handler is in `_unhandled_input` or checks `ide.desk.is_open`).
+- F11 fullscreen (free in godot_slice), Ctrl+Enter run, Ctrl+. stop, Ctrl+Space complete, Tab snippet / indent,
+  Ctrl+Z/Y/S/A/C/X/V, arrows/Home/End/PgUp/PgDn (+Shift select, Ctrl word jumps).
+- Avoided on purpose: Y (camera rig), V/C/K/P, F1/F2/F5/F8/F9 (help/quality/save/new/load), T/J/B/M/Q/G/Z/X/R.
+- Gamepad: optional. Pad events are pushed into the SubViewport, so ui_* focus navigation works on buttons/file tree.
+
+## 5. Agents (API + MCP) - optional, OFF unless started
+`ide.start_api()` → 127.0.0.1 only, random token in `user://ingame_ide/api_session.json` (never printed).
+Suggest: start it only when the game runs with `-- --ide-api` (like AgentBridge's `--agent-bridge`):
+```gdscript
+if "--ide-api" in OS.get_cmdline_user_args():
+    ide.start_api({"port": 0})     # 0 = any free port; the session file tells MCP which
+```
+Port note: AgentBridge and CampusBridge both default to 8765; the IDE API defaults to 47615 / port 0 so it never collides.
+Then agents use MCP: `/workspace/shared-tools/ingame_ide_mcp/.venv/bin/python /workspace/shared-tools/ingame_ide_mcp/server.py --client gamer-grok`.
+Every agent action shows the gold "AGENT" chip in the IDE and "AGENT TYPING" over the monitor.
+
+## 6. VR (later, when the game gets an XR mode)
+`ide.make_vr_rig(xr_origin)` then `rig.start_xr()`; add pointers with `rig.add_pointer($XROrigin3D/RightHand)` (XRController3D:
+trigger = click, grip = grab panel, thumbstick Y = scroll, X while grabbing = resize). `start_xr()` only calls OpenXR when
+`xr/openxr/enabled` is on, so desktop builds stay clean. Comfort defaults in `IdeVrRig.COMFORT`.
+
+### Kneeboard (VR, optional)
+Idea from flight-sim kneeboards like OpenKneeboard (ideas only, no code). ` rig.add_kneeboard(left_hand_or_lap_node, xr_camera, {"layout": "output"})`
+(or `"layout": "notes", "notes_path": "/home/jules/notes.txt"`). It shows when the player looks down (35 deg, with hysteresis),
+or on the off-hand B/Y / menu button (`toggle()`). Grabbing it with a laser pins it in the world; the pointer resize works while
+grabbed; `unpin()` sends it back to the hand keeping its size. Modes: look_down (default), toggle, always.
+
+## 7. Game hooks for puzzles
+`ide.register_host_function("bus_riders", func(stop): return riders_by_stop.get(stop, 0))` makes a HarborScript builtin.
+Only plain data crosses (numbers, strings, lists, dicts). Starter files are seeded on a fresh save (`IdeCore.seed_starter_files`).
+In-game files save to `user://ingame_ide/vfs.json` (one JSON file, separate from the game save).
+
+## 8. Check after wiring
+Run your usual smoke + walk to the PC, press E, click Run on the monitor, type, F11, Esc twice. Then
+`python3 tools/ingame_ide_godot/verify/run_verify.py` still passes (it only uses a scratch project).
+
+## Test status (Dec 16, 11:40 PM PT)
+`verify/run_verify.py --live-mcp`: 298/298 Godot headless checks, live MCP drive of the running demo passed, 4/4 screenshots
+(`tools/ingame_ide_godot/verify/shots/ide_contact_sheet.png`), 0 errors and 0 warnings, godot_slice unchanged.
+`shared-tools/run_all_tests.sh`: 19 tools green (ingame_ide_mcp 22 passed; its live test is opt-in and runs from run_verify).
+
+## Decisions for Issac (not blocking the wiring)
+1. Should the desk PC open the new 3D IDE and keep the old terminal only for the story labs (my recommendation), or should the labs move into the IDE too?
+2. Player puzzles in HarborScript (new, built-in, safe), Python through CampusOS (needs the backend running), or both?
+3. Agent API: only with a dev flag (recommended), or a settings toggle players can turn on? LAN stays off either way.
+4. Names "HarborNet IDE" and "HarborScript" are placeholders.

@@ -1,0 +1,29 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+INFILL {"alley":10,"back":48,"bikes":62,"cars":21,"corner":3,"mural":12,"parking":8,"shops":44} rejected: {"bounds":739,"placed":240,"rules":1487,"slope":207,"solid":2886}
+DENSITY pole 55
+DENSITY meter 74
+DENSITY bollard 228
+DENSITY stop 19
+DENSITY wire 48
+CAMERA_COLLIDERS 3
+LOOKS_SPOT cafe_row_bus_stop {"draw_calls":1191.0,"mean_ms":178.4,"p95_ms":196.6,"tex_mb":175.6,"vram_mb":398.9}
+LOOKS_SPOT bedroom {"draw_calls":1460.0,"mean_ms":219.4,"p95_ms":253.5,"tex_mb":175.6,"vram_mb":398.9}
+LOOKS_SPOT quad {"draw_calls":487.0,"mean_ms":147.3,"p95_ms":157.5,"tex_mb":176.1,"vram_mb":399.5}
+LOOKS_SPOT classroom {"draw_calls":341.0,"mean_ms":145.8,"p95_ms":155.7,"tex_mb":176.1,"vram_mb":399.5}
+LOOKS_SPOT dive_lab {"draw_calls":141.0,"mean_ms":140.2,"p95_ms":152.3,"tex_mb":177.1,"vram_mb":400.5}
+LOOKS_SPOT cedar_ridge {"draw_calls":420.0,"mean_ms":130.3,"p95_ms":143.2,"tex_mb":177.1,"vram_mb":400.5}
+LOOKS_SHOTS_DONE /workspace/college-hacker-game/renders/looks_pass/day2_low
+ERROR: 5 shaders of type SceneForwardClusteredShaderRD were never freed
+   at: ~ShaderRD (servers/rendering/renderer_rd/shader_rd.cpp:1236)
+WARNING: 1147 RIDs of type "UniformBuffer" were leaked.
+   at: _free_rids (servers/rendering/rendering_device.cpp:8686)
+WARNING: 1158 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 1147 RID allocations of type 'N10RendererRD15MaterialStorage8MaterialE' were leaked at exit.
+ERROR: 5 RID allocations of type 'N10RendererRD15MaterialStorage6ShaderE' were leaked at exit.
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools12BucketMediumE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)

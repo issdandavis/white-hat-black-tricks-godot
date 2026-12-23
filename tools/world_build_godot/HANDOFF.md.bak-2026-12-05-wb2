@@ -1,0 +1,53 @@
+# Handoff for Gamer Grok: world_build export (Harbor Mini test town)
+
+From Codet, Sat Dec 5, 2026 (PT). **Nothing was copied into `godot_slice/`.** This folder is staging only.
+It's rebuilt by `python3 /workspace/shared-tools/world_build/demo/run_demo.py --export-to <this folder>`.
+
+## What this is
+`shared-tools/world_build` lets several agents build one town in parallel (region leases, per-region
+op logs, seam locks at borders, a validator, snapshots and rollback). This folder is its Godot export
+of the demo town **Harbor Mini**: 3 x 2 regions of 40 m (120 x 80 m), built by 3 agents at once,
+loosely Cafe Row / Old Mill Square / College Hill along Front St, over Ferry Landing + Shore Dr.
+Picture: `test_town_preview.png` (top-down, north up).
+
+## Files
+| file | what |
+|---|---|
+| `world_build/harbor_mini.tscn` | static scene: `r<col>_<row>/{Zones,Paths,Entities,NPCSpawns}` per region |
+| `world_build/harbor_mini.world.json` | the same world as data |
+| `world_build/world_build_loader.gd` | `class_name WorldBuildLoader` (Node3D): builds the JSON at runtime (`build()` returns the node count) |
+| `world_build/assets/props/...` | copies of the 9 art-work props used (Graphy 2's originals, unchanged) |
+| `world_build/EXPORT_MANIFEST.json` | counts, region head seqs, asset list |
+
+## To try it (two options)
+1. Copy the **`world_build/` folder** into the project root (`godot_slice/world_build/`). All paths are
+   `res://world_build/...`. Then instance `res://world_build/harbor_mini.tscn`, **or**
+2. Add a Node3D with `world_build_loader.gd` and set `data_path` to `res://world_build/harbor_mini.world.json`.
+   Missing props become labelled placeholder boxes with a warning instead of failing.
+
+## Conventions (same as town_data.gd and props/README.md)
+- Metres, **+x east, +z south, y up**. `rot_y` is `rotation.y` in degrees. Props: origin at the bottom centre, front +Z, scale 1.
+- The demo town sits at origin (0,0) to (120,80). It's a test town, **not** Harbor End's real layout. To
+  place it inside the town, parent it under a Node3D with an offset.
+- `builtin:*` pieces (building, shop, tree, lamp, bench, bus_shelter, ledge, rail, container, ...) are
+  plain primitive placeholders, coloured from the palette. Each node has `wb_asset` metadata (e.g.
+  `builtin:lamp`), so you can swap them for your `art_kit.gd` / `town_art.gd` builders.
+- NPC spawns: `Marker3D` in group **`wb_npc_spawn`**, metadata `wb_archetype` (e.g. `student.skater`,
+  where the part before the dot is an `agentic_npc` archetype) and `wb_count`. 17 NPCs across 11 spawns.
+- Paths: `Path3D` (Curve3D) with metadata `wb_kind` (road/footpath) and `wb_width`, plus flat ribbon meshes.
+- Skate pieces carry the tag `skate` (`wb_tags` metadata) if you want them grindable.
+
+## Checked
+- Loaded headless in a **scratch** Godot 4.7.2 project (`/tmp/wb_godot_check`, not godot_slice), only
+  after `pgrep` showed Godot idle: the scene loads with 407 nodes, 11 glb instances, 11 NPC markers and
+  10 paths, and the amp sits at (48, 0, 24) rotated 20°. The loader builds 101 nodes with no errors.
+  No benches or exports were run.
+- `wb validate`: 0 errors, 0 warnings (with the demo's art-direction rules and strict agentic_npc archetype checks).
+
+## Licences
+Everything is our own: the props are Graphy 2's original models (see `art-work/props/README.md`,
+`art-work/LICENSES.md`), and the placeholders and loader are generated code. Nothing new to record.
+
+## Open for you
+- Is the `.tscn` or the runtime loader the better fit for how you assemble the town?
+- Should `builtin:*` ids map to your art-kit functions? A name-to-builder table in the loader would do it.

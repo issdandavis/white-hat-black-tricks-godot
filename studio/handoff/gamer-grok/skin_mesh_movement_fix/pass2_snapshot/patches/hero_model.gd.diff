@@ -1,0 +1,186 @@
+--- /workspace/college-hacker-game/godot_slice/scripts/hero_model.gd	2026-12-10 01:44:17.488880610 -0800
++++ /workspace/slice-skinfix-merge/scripts/hero_model.gd	2026-12-11 13:07:16.883529885 -0800
+@@ -39,7 +39,8 @@
+ var _far := false
+ var _talk_t := 0.0
+ var _bones := {}
+-var hold_expression := ""      # photo mode: keep this face (e.g. "laugh") until cleared
++var hold_expression := ""
++var loco_last := ""      # photo mode: keep this face (e.g. "laugh") until cleared
+ var clip_speeds := {}          # loop -> m/s at speed_scale 1 (this character)
+ var clip_turns := {}           # root-motion clip -> measured turn in degrees
+ var _shot_end := 0.0
+@@ -53,6 +54,13 @@
+ var _fidget_at := 11.0
+ var _rng := RandomNumberGenerator.new()
+ var log_clips: Array = []       # tests: one-shots and loops that started
++const TREE_SHOTS := ["walk_start", "walk_stop", "run_stop", "turn_l90", "turn_r90", "pivot_180"]   # pass 2: in the blend tree
++var _shot_tree := false
++var _shot_t := 0.0
++var _shot_len := 0.0
++var _shot_scale := 1.0
++var loco_blend: LocoBlend       # Dec 11 movement pass: stride-matched, phase-synced loop blend (null = old cross-fades)
++var _src := "ap"                # which mixer posed the body last: "ap" (AnimationPlayer) | "tree" (LocoBlend)
+ var skate_clips: SkateClipPlayer  # Dec 9 skate hooks: baked skate clips (empty until skate_clips.json exists)
+ # v11 Step B: meter posture + wear toggles (Jules only; see meter_pose.gd, CORE_LOOP_VISUAL_NOTES §1.2)
+ var meter_pose: MeterPose
+@@ -110,6 +118,14 @@
+ 	_ap.root_motion_track = NodePath(String(_ap.get_node(_ap.root_node).get_path_to(_skel)) + ":Root")
+ 	_load_speeds()
+ 	_cache_grips()
++	# Dec 11 (Graphy 2): loops through LocoBlend unless run with -- --old-loco
++	if not ("--old-loco" in OS.get_cmdline_user_args()):
++		var spd := {}
++		for c in clip_speeds:
++			spd[c] = _loop_clip_speed(c)
++		loco_blend = LocoBlend.new()
++		if not loco_blend.setup(_ap, _skel, hero, spd, _ap.root_motion_track):
++			loco_blend = null
+ 	if hero == "jules":
+ 		skate_clips = SkateClipPlayer.new()
+ 		skate_clips.setup(_ap, hero)
+@@ -235,6 +251,8 @@
+ 				m.emission_enabled = true
+ 				m.emission = Color("#FF3D6B")
+ 				m.emission_energy_multiplier = 0.15
++	# Dec 11 skin/mesh pass (Graphy 2): realistic skin shader, weave cloth, soft brows/lashes/hair cards
++	HeroSkin.upgrade(_glb, hero, PbrLib.pick_quality())
+ 
+ func _play(clip: String, blend := 0.2) -> void:
+ 	if clip != _clip:
+@@ -316,6 +334,29 @@
+ 		return false
+ 	var nm := "%s_%s" % [hero, base]
+ 	var an := _ap.get_animation(nm)
++	if loco_blend and base in TREE_SHOTS and not ("--old-shots" in OS.get_cmdline_user_args()):
++		# pass 2: one-shot inside the blend tree, over the phase-locked loops
++		var end := an.length if to < 0.0 else minf(to, an.length)
++		shot = base
++		_shot_tree = true
++		_shot_t = 0.0
++		_shot_len = maxf(end - from, 0.05)
++		_shot_scale = scale
++		_shot_root = root
++		_shot_hold = false
++		_shot_yaw_mul = 1.0
++		if yaw_to_deg != 0.0:
++			var cy := clip_yaw_deg(base, from, end)
++			if absf(cy) > 5.0:
++				_shot_yaw_mul = yaw_to_deg / cy
++		if _src != "tree":
++			loco_blend.fade_from(maxf(blend, 0.08))
++			_src = "tree"
++		loco_blend.fire(nm, from, end, scale, maxf(blend, 0.06), 0.18)
++		_clip = nm
++		log_clips.append(base)
++		return true
++	_shot_tree = false
+ 	shot = base
+ 	_shot_end = (an.length if to < 0.0 else minf(to, an.length)) - (0.04 if an.loop_mode != Animation.LOOP_NONE else 0.0)
+ 	_shot_root = root
+@@ -324,13 +365,26 @@
+ 	if yaw_to_deg != 0.0 and clip_turns.get(base, 0.0) != 0.0:
+ 		_shot_yaw_mul = yaw_to_deg / float(clip_turns[base])
+ 	_clip = nm
+-	_ap.play(nm, blend)
++	if _src == "tree":
++		_to_ap(blend)
++		_ap.play(nm, 0.0)
++	else:
++		_ap.play(nm, blend)
+ 	_ap.seek(from, true)
+ 	_ap.speed_scale = scale
+ 	log_clips.append(base)
+ 	return true
+ 
++## Dec 11: switch the body from the LocoBlend tree back to the AnimationPlayer with a short pose fade.
++func _to_ap(fade := 0.15) -> void:
++	if _src == "tree" and loco_blend:
++		loco_blend.fade_from(maxf(fade, 0.08))
++	_src = "ap"
++
+ func stop_shot() -> void:
++	if _shot_tree and loco_blend:
++		loco_blend.shot_out()
++	_shot_tree = false
+ 	shot = ""
+ 	_shot_hold = false
+ 
+@@ -428,9 +482,21 @@
+ 	root_yaw = 0.0
+ 	if sitting:
+ 		stop_shot()
++		_to_ap(0.25)
+ 		_play("%s_idle_relaxed" % hero)
+ 		_ap.speed_scale = 0.5
+ 		_ap.advance(delta)
++	elif shot != "" and _shot_tree:
++		# pass 2: the tree plays the one-shot over the loops (loops keep phase + speed underneath)
++		loco_blend.tick(delta, speed, gait_hint)
++		_shot_t += delta * _shot_scale
++		if _shot_root:
++			root_pos = loco_blend.tree.get_root_motion_position()
++			root_yaw = loco_blend.tree.get_root_motion_rotation().get_euler().z * _shot_yaw_mul
++		if _shot_t >= _shot_len - 0.001 and not _shot_hold:
++			loco_blend.shot_out()
++			_shot_tree = false
++			shot = ""
+ 	elif shot != "":
+ 		_shot_tick(delta)
+ 	else:
+@@ -448,14 +514,30 @@
+ 				one_shot("fidget_yawn", 1.0, 0.0, -1.0, false, 0.0, 0.3)
+ 		else:
+ 			_idle_t = 0.0
+-		if shot == "":
++		if shot == "" and loco_blend and (base in LOOPS or base == "idle_relaxed"):
++			# Dec 11: stride-matched blend of every loop at once (phase-locked), no per-band cross-fades
++			if base != loco_last and base in LOOPS:
++				log_clips.append(base)
++			loco_last = base
++			if _src != "tree":
++				loco_blend.fade_from(0.2)
++				_src = "tree"
++			_clip = "<loco_tree>"
++			loco_blend.tick(delta, speed, gait_hint)
++		elif shot == "":
+ 			if not ("%s_%s" % [hero, base]) in [_clip] and base in LOOPS:
+ 				log_clips.append(base)
++			if _src == "tree":
++				_to_ap(0.2)
++				_ap.play("%s_%s" % [hero, base], 0.0)
++				_clip = "%s_%s" % [hero, base]
+ 			_play("%s_%s" % [hero, base])
+ 			_ap.speed_scale = clampf(scale, 0.5, 1.6) if base in LOOPS else 1.0
+ 			_ap.advance(delta)
+ 		else:
+ 			_shot_tick(delta)
++	if loco_blend:
++		loco_blend.apply_fade(delta)
+ 	# poses the mocap doesn't have
+ 	if sitting:
+ 		_pivot.position.y = -0.47
+@@ -576,6 +658,7 @@
+ 		_clip = skate_clips.anim_name()
+ 		skate_clips.tick(delta)
+ 	else:
++		_src = "ap"      # board mount: the skate clip takes over directly
+ 		_play("%s_skate_push" % hero, 0.15)
+ 		var an := _ap.get_animation(_clip)
+ 		_ap.speed_scale = 1.0
+@@ -701,3 +784,15 @@
+ 	var am := ArrayMesh.new()
+ 	am.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, pm.get_mesh_arrays())
+ 	return am
++
++## pass 2: how far (degrees, about the Root bone's local Z like get_root_motion_rotation) a clip turns between two times
++func clip_yaw_deg(base: String, from: float, to: float) -> float:
++	var an := _ap.get_animation("%s_%s" % [hero, base])
++	if an == null:
++		return 0.0
++	for t in an.get_track_count():
++		if an.track_get_type(t) == Animation.TYPE_ROTATION_3D and String(an.track_get_path(t)).ends_with(":Root"):
++			var a := an.rotation_track_interpolate(t, from)
++			var b := an.rotation_track_interpolate(t, to)
++			return rad_to_deg((a.inverse() * b).get_euler().z)
++	return float(clip_turns.get(base, 0.0))

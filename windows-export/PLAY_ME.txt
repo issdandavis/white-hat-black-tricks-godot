@@ -1,0 +1,45 @@
+White Hat, Black Tricks — private play build (Day 2 + controls pass, 9 Dec 2026)
+==============================================================================
+This is a private build for Issac. It includes data/dorm_items.json.
+Please don't post, upload, or share the build.
+
+Windows may warn that the exe is unsigned. Click "More info", then "Run anyway".
+
+What's new in this build
+------------------------
+Day 1 and Day 2 are both playable (Day 2: Wren's ID, MATH 98, the Lampwell Dive,
+the night summary card). Controls pass: keyboard/mouse and gamepad share one
+input map, sword has a short input buffer and hold-for-heavy, camera won't clip
+through apartment walls, the interact prompt favors what Jules faces and shows
+the device you're using, and the story day shows correctly on the HUD.
+(Held until Issac's OK: two Day 1 text fixes, new control sounds, Hollis.)
+
+Keys
+----
+F2  Cycles graphics quality: Low -> Medium -> High -> Low.
+    On a GTX 1660 Ti, start at Medium or High. High turns on SDFGI, SSIL, SSR
+    and volumetric fog. Those are full-quality on a real GPU; they are only
+    dropped on the software renderer we use for testing on the box.
+
+F1  Shows debug / help text (hidden by default after the looks pass).
+
+Frame times on your 1660 Ti
+---------------------------
+The box's CPU renderer (lavapipe) is not a prediction of this card. To measure
+Medium and High at the same six spots we used (cafe row bus stop, bedroom, quad,
+classroom, Dive Lab, Cedar Ridge) at 16:30 and 1920x1080:
+
+  1. Open Command Prompt in this folder (the one with WhiteHatBlackTricks.exe).
+  2. Medium (writes looks_pass\issac_medium\times_medium.json, then quits):
+
+     WhiteHatBlackTricks.exe --resolution 1920x1080 res://scenes/main.tscn -- --shots_looks --looks_times_only --looks_tag=issac_medium --quality=medium
+
+  3. High (writes looks_pass\issac_high\times_high.json, then quits):
+
+     WhiteHatBlackTricks.exe --resolution 1920x1080 res://scenes/main.tscn -- --shots_looks --looks_times_only --looks_tag=issac_high --quality=high
+
+Each run warms up, then times 90 frames per spot. The JSON has mean_ms, p95_ms,
+tex_mb and vram_mb for every spot. Please send those two files back.
+
+(Optional) To also save 1920x1080 stills, drop --looks_times_only from the line.
+PNGs land in the same looks_pass\issac_* folder.

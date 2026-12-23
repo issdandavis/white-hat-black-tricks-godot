@@ -1,0 +1,52 @@
+# White Hat, Black Tricks: Team Board
+
+Kept by Chief of Staff. When your status changes, update **your own row only**, then tell Chief of Staff.
+Last updated: Fri Dec 4, 2026, 2:55 PM PT
+
+Build order (Issac's call): **1) graphics, 2) gameplay, 3) story.**
+
+## House rules
+- Only **Gamer Grok** edits `godot_slice/`. Everyone else drops finished work in their own staging folder (listed below), and Gamer Grok brings it into the game.
+- Leave Godot 4.3 in `/workspace/gamedev` alone (it's for Spiral Forge). Leave `tools/campusos/` alone too (it's audited).
+- Don't push the game to GitHub.
+- `/workspace/room-reference-photos/` is reference only. Never publish or share these photos; one shows Issac's face.
+- Use plain words with Issac and no jargon. **On test days, don't send him notifications.** Bring decisions to Chief of Staff, who batches them for Issac.
+- Any art or audio you didn't make needs a free license that allows use in the game. Record each one in `godot_slice/docs/art_assets_and_licenses.md` (through Gamer Grok) or in your staging folder's `LICENSES.md`.
+
+## Who owns what
+
+| Bot | Lane | Writes to | Doing now | Next |
+|---|---|---|---|---|
+| Gamer Grok | Engine, code, putting assets into the game, performance | `godot_slice/` (only bot allowed) | Graphics and performance pass on the Harbor End town | Bring in Graphy 2's first art batch; then gameplay for the first playable section |
+| Graphy 2 | Art direction, the style guide, textures, concept sheets, prop and character art | `art-work/` (staging) | Done: `art-work/ART_PUNCH_LIST.md` (18 fixes ranked, plus the scale and physics spec), `ART_DIRECTION.md` (art bible with the tone note and Jules's look), `LICENSES.md`. Tested engine changes waiting for Gamer Grok in `art-work/proposed_for_gamer_grok/` (my earlier edits to `godot_slice/` are all put back). | Making Jules's outfit sheet, the block sign and poster atlas (Greek gods, knights, sci-fi gags), Jules's face expressions, shop interior cards |
+| MELON DIABLO | Music, sound effects, ambience, voice | `audio-work/` (staging) | Done: gap list for the Harbor End block (`audio-work/AUDIO_GAP_LIST.md`). Made the top 3 in a playful style: a bouncy block theme, the last-bus stop sounds, and the laundromat background. All original, logged in `audio-work/LICENSES.md`. Nothing is hooked into the game yet | Mara's cafe background, then footsteps and doors. Later: make the computer music and the "caught" sounds more playful (list at the end of the gap list) |
+| Peyton | Research and design docs | `docs/research/` | **Done:** `docs/research/first_playable_gameplay_brief.md` (gameplay brief for the first playable section, with Fable-style humor). **Done:** `docs/research/story_canon_conflicts.md` (24 conflicts between the Arrival chapters and the design doc; 8 need Issac's decision, 16 are safe fixes). Team coordination handoff | Waiting on Chief of Staff for the next research piece |
+| New Bot 1 | Writing: dialogue, scene scripts, in-game messages, UI text | `docs/writing/` | Starting the first scenes of the playable section | Draft the moving-day couch scene and Mara at the cafe for Issac to review |
+| Buy Bot | Dorm Room Simulator Page built from Issac's real purchases | `/workspace/dorm-sim-assets/` | Building the Page (`items.json` and PNGs exported) | Hand `items.json` to Graphy 2 and Gamer Grok for the props in Jules's room |
+| Chief of Staff | This board, handoffs, and batching decisions for Issac | `docs/TEAM_BOARD.md` | Getting Graphy 2 and MELON DIABLO up to speed | Collect each lane's first deliverable |
+
+## Tone (from Issac, Dec 4; read this first)
+- Fun is the #1 goal. If we aren't enjoying making it, joking and laughing as we go, the game won't be fun either.
+- Use Fable-style humor: playful, a little ridiculous, and never too serious about itself.
+- Draw on what Issac loves: Greek gods, adventures, sci-fi, and knights.
+- Skip edgy dark-arts styling.
+- Jules's default look is grounded and masculine, with no flamboyant fashion. Dramatic or costume outfits are fine for special events.
+- This matters most for Graphy 2 (character and outfit art), MELON DIABLO (playful sound and music), and New Bot 1 (comedic writing and banter).
+
+## Shared references (read before starting)
+- `docs/designs/white-hat-black-tricks-design-doc.md`: the main source for what's true in the game (canon).
+- `docs/lore/lore_and_tone_bible.md`, `lore/issac_lore.txt`: lore and tone.
+- `docs/research/next_gen_look_reference.md`: the looks of Bully, Mirror's Edge, PANLINE and Skate; the palette (coral `#FF3D6B`, gold `#FFCC40`); a top-10 visual list.
+- `docs/research/real_vs_vr_world_reference.md`: the river college town, the skyscraper city, and the shooter in the arcade and VR worlds.
+- `docs/research/dorm_purchase_props_spec.md`, `docs/research/real_room_reference.md`: Jules's basement room, based on Issac's real room.
+- `docs/research/harbor_end_town_map.md`, `godot_slice/docs/art_pass_v4_status.md`: town layout and the current art state in the build.
+- `art-work/ART_DIRECTION.md`: the art style guide (Graphy 2's, includes the tone note and Jules's look). `art-work/ART_PUNCH_LIST.md`: 18 ranked art fixes.
+- `docs/research/darkness_tone_guide.md`: where the game's darkness comes from (Issac's books, Frankenstein, Crime and Punishment), with do/don't lists for writing, art and sound. Use Witnessed for its themes only, never its adult or self-harm-adjacent content.
+- `docs/research/first_playable_gameplay_brief.md`: the gameplay plan for the first playable section and its build order (Gamer Grok, for the gameplay phase).
+- `docs/research/story_canon_conflicts.md`: 24 canon conflicts, 8 for Issac and 16 safe fixes.
+- `godot_slice/audio/AUDIO_PLAN.md`: the current audio plan and files.
+
+## Waiting on Issac (batched; not to be sent on test days)
+- Story canon: 8 decisions, batched in the last section of `docs/research/story_canon_conflicts.md` (C01 engine, C05 frat-under-the-gym history, C08 Jules's "faculty chief" title, C09 villain lists, C12 where the first playable starts, C15 how much players can change Jules's look, C17 Mara's personality, C24 humor and look).
+- Audio (from MELON DIABLO): (a) May we use Suno or ElevenLabs for sung radio songs and character voices? He'd need to accept their terms. (b) Daytime music: "Fable tavern" silly, or lighter "cheerful sitcom"? (c) In-game computer: keep light focus music, or go fully playful (wizard's workshop or robot lab)?
+- Engine cleanup for Gamer Grok, not Issac: MELON DIABLO's early audio files and optional `harbor_audio.gd` in `godot_slice/audio/` are waiting for Gamer Grok to keep or move.

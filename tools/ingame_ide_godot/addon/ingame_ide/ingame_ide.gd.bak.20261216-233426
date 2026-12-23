@@ -1,0 +1,60 @@
+class_name IngameIde
+extends Node
+## One node to drop into the game (MIT, original): owns the IdeCore, ticks it, saves the in-game files under
+## user://, and builds the front-ends that all drive the same core:
+##   ide.make_desk_station(parent, transform)   keyboard + mouse on a desk monitor (+ fullscreen)
+##   ide.make_vr_rig(parent)                    OpenXR panels + laser pointers (flat fallback without a headset)
+##   ide.start_api()                            local JSON API on 127.0.0.1 (token in user://), for agents / MCP
+## Optional: ide.use_campus_bridge(bridge) lets .py files run through the game's existing CampusOS sandbox.
+
+var core := IdeCore.new()
+var api: IdeApiServer
+var desk: IdeDeskStation
+var vr: IdeVrRig
+var save_path := "user://ingame_ide/vfs.json"
+var persist := true
+
+
+func _ready() -> void:
+	core.vfs.save_path = save_path
+	core.persist = persist
+	if persist:
+		core.vfs.load_from_disk()
+	core.seed_starter_files()
+	if core.active_path == "" and core.vfs.exists("/home/jules/hello.harbor"):
+		core.execute("open_file", {"path": "/home/jules/hello.harbor"})
+
+
+func _process(delta: float) -> void:
+	core.tick(delta)
+
+
+func use_campus_bridge(bridge: Object) -> void:
+	core.register_adapter(IdeCampusAdapter.new(bridge))
+
+
+## Register a game function HarborScript code may call, e.g. register_host_function("bus_riders", func(stop): ...).
+## Only plain data (numbers, strings, lists, dicts) crosses the boundary.
+func register_host_function(fn_name: String, fn: Callable) -> void:
+	core.host_functions[fn_name] = fn
+
+
+func make_desk_station(parent: Node3D, xform := Transform3D.IDENTITY, opts := {}) -> IdeDeskStation:
+	desk = IdeDeskStation.new().setup(core, opts)
+	parent.add_child(desk)
+	desk.transform = xform
+	return desk
+
+
+func make_vr_rig(parent: Node3D, opts := {}) -> IdeVrRig:
+	vr = IdeVrRig.new().setup(core, opts)
+	parent.add_child(vr)
+	return vr
+
+
+func start_api(opts := {}) -> Dictionary:
+	if api == null:
+		api = IdeApiServer.new()
+		api.name = "IdeApi"
+		add_child(api)
+	return api.start(core, opts)

@@ -1,0 +1,343 @@
+{
+ "_notes": "Measured Dec 5 2026 by s19_anim_extra.py (MEASURE for walk/run). speed_mps = how fast the game must move the body for zero foot sliding at AnimationPlayer speed_scale 1.0; at other speeds use speed_scale = speed / speed_mps. walk/run are the shipped clips (CMU 82_11 / 09_01). root_motion clips carry travel+turn on the Root bone (turn is about the Root bone's local Z in Godot). gus (Dec 11 pass 2, Graphy 2): Jules's clips retargeted onto Gus's rig, speeds scaled by pelvis height 0.968 (LocoBlend re-measures strides from the tracks anyway).",
+ "jules": {
+  "loops": {
+   "jog": {
+    "cadence_spm": 163.6,
+    "cycle_s": 0.733,
+    "speed_mps": 3.329,
+    "stride_2steps_m": 2.442
+   },
+   "run": {
+    "cadence_spm": 156.5,
+    "cycle_s": 0.767,
+    "speed_mps": 3.77,
+    "stride_2steps_m": 2.89
+   },
+   "sprint": {
+    "cadence_spm": 180.0,
+    "cycle_s": 0.667,
+    "speed_mps": 4.126,
+    "stride_2steps_m": 2.751
+   },
+   "walk": {
+    "cadence_spm": 90.0,
+    "cycle_s": 1.333,
+    "speed_mps": 0.851,
+    "stride_2steps_m": 1.135
+   },
+   "walk_brisk": {
+    "cadence_spm": 112.5,
+    "cycle_s": 1.067,
+    "speed_mps": 1.48,
+    "stride_2steps_m": 1.579
+   }
+  },
+  "root_motion": {
+   "pivot_180": {
+    "end_speed_mps": 0.12,
+    "secs": 3.17,
+    "start_speed_mps": 0.05,
+    "travel_m": 0.075,
+    "turn_deg": -174.1
+   },
+   "run_stop": {
+    "end_speed_mps": 0.32,
+    "secs": 2.73,
+    "start_speed_mps": 4.72,
+    "travel_m": 3.358,
+    "turn_deg": -10.3
+   },
+   "turn_l90": {
+    "end_speed_mps": 0.05,
+    "secs": 1.87,
+    "start_speed_mps": 0.11,
+    "travel_m": 0.198,
+    "turn_deg": 90.1
+   },
+   "turn_r90": {
+    "end_speed_mps": 0.08,
+    "secs": 1.7,
+    "start_speed_mps": 0.05,
+    "travel_m": 0.088,
+    "turn_deg": -80.7
+   },
+   "vault": {
+    "end_speed_mps": 3.34,
+    "secs": 1.73,
+    "start_speed_mps": 3.66,
+    "travel_m": 4.259,
+    "turn_deg": 14.7
+   },
+   "walk_start": {
+    "end_speed_mps": 1.0,
+    "secs": 2.27,
+    "start_speed_mps": 0.14,
+    "travel_m": 1.125,
+    "turn_deg": -0.8
+   },
+   "walk_stop": {
+    "end_speed_mps": 0.06,
+    "secs": 1.33,
+    "start_speed_mps": 0.98,
+    "travel_m": 0.506,
+    "turn_deg": -1.6
+   }
+  }
+ },
+ "mara": {
+  "loops": {
+   "jog": {
+    "cadence_spm": 163.6,
+    "cycle_s": 0.733,
+    "speed_mps": 2.889,
+    "stride_2steps_m": 2.118
+   },
+   "run": {
+    "cadence_spm": 156.5,
+    "cycle_s": 0.767,
+    "speed_mps": 3.271,
+    "stride_2steps_m": 2.508
+   },
+   "sprint": {
+    "cadence_spm": 180.0,
+    "cycle_s": 0.667,
+    "speed_mps": 3.58,
+    "stride_2steps_m": 2.387
+   },
+   "walk": {
+    "cadence_spm": 90.0,
+    "cycle_s": 1.333,
+    "speed_mps": 0.738,
+    "stride_2steps_m": 0.985
+   },
+   "walk_brisk": {
+    "cadence_spm": 112.5,
+    "cycle_s": 1.067,
+    "speed_mps": 1.284,
+    "stride_2steps_m": 1.37
+   }
+  },
+  "root_motion": {
+   "pivot_180": {
+    "end_speed_mps": 0.11,
+    "secs": 3.17,
+    "start_speed_mps": 0.04,
+    "travel_m": 0.065,
+    "turn_deg": -174.1
+   },
+   "run_stop": {
+    "end_speed_mps": 0.28,
+    "secs": 2.73,
+    "start_speed_mps": 4.09,
+    "travel_m": 2.914,
+    "turn_deg": -10.3
+   },
+   "turn_l90": {
+    "end_speed_mps": 0.05,
+    "secs": 1.87,
+    "start_speed_mps": 0.09,
+    "travel_m": 0.172,
+    "turn_deg": 90.1
+   },
+   "turn_r90": {
+    "end_speed_mps": 0.07,
+    "secs": 1.7,
+    "start_speed_mps": 0.04,
+    "travel_m": 0.076,
+    "turn_deg": -80.7
+   },
+   "vault": {
+    "end_speed_mps": 2.9,
+    "secs": 1.73,
+    "start_speed_mps": 3.18,
+    "travel_m": 3.695,
+    "turn_deg": 14.7
+   },
+   "walk_start": {
+    "end_speed_mps": 0.86,
+    "secs": 2.27,
+    "start_speed_mps": 0.12,
+    "travel_m": 0.976,
+    "turn_deg": -0.8
+   },
+   "walk_stop": {
+    "end_speed_mps": 0.05,
+    "secs": 1.33,
+    "start_speed_mps": 0.85,
+    "travel_m": 0.439,
+    "turn_deg": -1.6
+   }
+  }
+ },
+ "theo": {
+  "loops": {
+   "jog": {
+    "cadence_spm": 163.6,
+    "cycle_s": 0.733,
+    "speed_mps": 3.419,
+    "stride_2steps_m": 2.507
+   },
+   "run": {
+    "cadence_spm": 156.5,
+    "cycle_s": 0.767,
+    "speed_mps": 3.872,
+    "stride_2steps_m": 2.968
+   },
+   "sprint": {
+    "cadence_spm": 180.0,
+    "cycle_s": 0.667,
+    "speed_mps": 4.237,
+    "stride_2steps_m": 2.825
+   },
+   "walk": {
+    "cadence_spm": 90.0,
+    "cycle_s": 1.333,
+    "speed_mps": 0.874,
+    "stride_2steps_m": 1.165
+   },
+   "walk_brisk": {
+    "cadence_spm": 112.5,
+    "cycle_s": 1.067,
+    "speed_mps": 1.52,
+    "stride_2steps_m": 1.621
+   }
+  },
+  "root_motion": {
+   "pivot_180": {
+    "end_speed_mps": 0.13,
+    "secs": 3.17,
+    "start_speed_mps": 0.05,
+    "travel_m": 0.077,
+    "turn_deg": -174.1
+   },
+   "run_stop": {
+    "end_speed_mps": 0.33,
+    "secs": 2.73,
+    "start_speed_mps": 4.84,
+    "travel_m": 3.449,
+    "turn_deg": -10.3
+   },
+   "turn_l90": {
+    "end_speed_mps": 0.06,
+    "secs": 1.87,
+    "start_speed_mps": 0.11,
+    "travel_m": 0.203,
+    "turn_deg": 90.1
+   },
+   "turn_r90": {
+    "end_speed_mps": 0.08,
+    "secs": 1.7,
+    "start_speed_mps": 0.05,
+    "travel_m": 0.09,
+    "turn_deg": -80.7
+   },
+   "vault": {
+    "end_speed_mps": 3.43,
+    "secs": 1.73,
+    "start_speed_mps": 3.76,
+    "travel_m": 4.374,
+    "turn_deg": 14.7
+   },
+   "walk_start": {
+    "end_speed_mps": 1.02,
+    "secs": 2.27,
+    "start_speed_mps": 0.14,
+    "travel_m": 1.156,
+    "turn_deg": -0.8
+   },
+   "walk_stop": {
+    "end_speed_mps": 0.06,
+    "secs": 1.33,
+    "start_speed_mps": 1.01,
+    "travel_m": 0.519,
+    "turn_deg": -1.6
+   }
+  }
+ },
+ "gus": {
+  "loops": {
+   "jog": {
+    "cadence_spm": 163.6,
+    "cycle_s": 0.733,
+    "speed_mps": 3.224,
+    "stride_2steps_m": 2.365
+   },
+   "run": {
+    "cadence_spm": 156.5,
+    "cycle_s": 0.767,
+    "speed_mps": 3.651,
+    "stride_2steps_m": 2.799
+   },
+   "sprint": {
+    "cadence_spm": 180.0,
+    "cycle_s": 0.667,
+    "speed_mps": 3.995,
+    "stride_2steps_m": 2.664
+   },
+   "walk": {
+    "cadence_spm": 90.0,
+    "cycle_s": 1.333,
+    "speed_mps": 0.824,
+    "stride_2steps_m": 1.099
+   },
+   "walk_brisk": {
+    "cadence_spm": 112.5,
+    "cycle_s": 1.067,
+    "speed_mps": 1.433,
+    "stride_2steps_m": 1.529
+   }
+  },
+  "root_motion": {
+   "pivot_180": {
+    "end_speed_mps": 0.12,
+    "secs": 3.17,
+    "start_speed_mps": 0.05,
+    "travel_m": 0.073,
+    "turn_deg": -174.1
+   },
+   "run_stop": {
+    "end_speed_mps": 0.32,
+    "secs": 2.73,
+    "start_speed_mps": 4.72,
+    "travel_m": 3.252,
+    "turn_deg": -10.3
+   },
+   "turn_l90": {
+    "end_speed_mps": 0.05,
+    "secs": 1.87,
+    "start_speed_mps": 0.11,
+    "travel_m": 0.192,
+    "turn_deg": 90.1
+   },
+   "turn_r90": {
+    "end_speed_mps": 0.08,
+    "secs": 1.7,
+    "start_speed_mps": 0.05,
+    "travel_m": 0.085,
+    "turn_deg": -80.7
+   },
+   "vault": {
+    "end_speed_mps": 3.34,
+    "secs": 1.73,
+    "start_speed_mps": 3.66,
+    "travel_m": 4.124,
+    "turn_deg": 14.7
+   },
+   "walk_start": {
+    "end_speed_mps": 1.0,
+    "secs": 2.27,
+    "start_speed_mps": 0.14,
+    "travel_m": 1.089,
+    "turn_deg": -0.8
+   },
+   "walk_stop": {
+    "end_speed_mps": 0.06,
+    "secs": 1.33,
+    "start_speed_mps": 0.98,
+    "travel_m": 0.49,
+    "turn_deg": -1.6
+   }
+  }
+ }
+}

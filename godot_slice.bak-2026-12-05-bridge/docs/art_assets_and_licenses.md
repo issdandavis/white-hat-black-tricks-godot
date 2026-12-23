@@ -1,0 +1,139 @@
+# Art assets and licenses (Harbor End slice)
+
+Short version: **all the art in the game is made by our own code.** No models, textures or
+sounds were downloaded, and nothing is copied from Bully, PANLINE or Mirror's Edge. Those
+games were only used as references for mood and layout (see `../../docs/research/`).
+
+| What | Where it comes from | License |
+|---|---|---|
+| Buildings, storefronts, awnings, windows, roofs, water tanks, vents, antennas | `scripts/town_art.gd` + `scripts/art_kit.gd` (procedural meshes built when the game starts) | Ours (project code) |
+| Cafe Row hero dressing, Mill Square plaza, Harbor State gate, quad, fountain | `scripts/town_art.gd` (`hero_*` functions) | Ours |
+| Trees, benches, planters, lamp posts, bus shelters, curbs, crosswalks | `scripts/town_art.gd`, `scripts/town_builder.gd` | Ours |
+| Original Cafe Row block (laundromat, apartment, cafe) | `scripts/world_builder.gd` | Ours |
+| Characters (faceted low-poly rig) | `scripts/person.gd` (meshes from `ArtKit`) | Ours |
+| Sky, fog, lighting, day/night grade | `scripts/day_night.gd` (Godot's built-in procedural sky) | Ours, using engine features |
+| Town map picture | `tools/town_map.py` (drawn by our script) | Ours |
+| Sounds and the radio loop | `tools/make_audio.py` (synthesised) | Ours |
+| Text on signs | Godot's built-in default font | Ships with Godot (open-source font, see Godot's `COPYRIGHT.txt`) |
+| v5 surface textures (brick, siding, plaster, concrete, ribbed metal, asphalt with cracks, slab sidewalk, grass) and their bump/roughness maps | `scripts/tex_gen.gd` (generated in code at startup from noise + our own patterns) | Ours |
+| v5 decals (oil stains, manholes, grime, puddles, shop light pools, a made-up graffiti tag) | `scripts/tex_gen.gd`, placed by `scripts/look_pass.gd` | Ours |
+| v5 murals, posters (all made-up text), parked cars, bikes, dumpsters, fences, infill shops | `scripts/town_infill.gd` | Ours |
+| v5 surface shader and sky shader (clouds, stars) | `shaders/town_surface.gdshader`, `shaders/town_sky.gdshader` | Ours |
+| v5 characters (outfits, hair, faces, backpack) | `scripts/person.gd` | Ours |
+| Game engine | Godot 4.7.2 (4.3 is also kept installed) | MIT |
+
+Shop and place names are all made up (Cafe Row Coffee, Harbor Coin Laundry, Night Owl Diner,
+Harbor State College, KettleCloud DC-1, and so on).
+
+**Adding outside assets later:** use CC0 only (for example Kenney.nl or Poly Haven), and add a
+row to this table with the source URL and license before committing the file.
+
+## v6 art direction pass (Dec 4, 2026)
+
+| What | Where it comes from | License |
+|---|---|---|
+| Palette, time-of-day lighting moods, storybook colour grade (3D lookup table built in code) | `scripts/art_direction.gd` | Ours (project code) |
+| Painterly cumulus sky (lit tops, shaded bellies, golden rims, horizon haze) | `shaders/town_sky.gdshader` (rewritten) | Ours |
+| Weathering patches and sun-bleach in the shared surface shader | `shaders/town_surface.gdshader` (procedural noise, no textures) | Ours |
+| Harbour water (procedural ripples, shallow/deep tint) | `shaders/town_water.gdshader` | Ours |
+| Real-scale street trees (new canopy meshes) | `scripts/town_art.gd` `tree_mesh()` | Ours |
+| Joke posters (all made-up text) | `scripts/town_infill.gd` `POSTERS` | Ours |
+| Scale audit tool | `tools/scale_audit.py` | Ours |
+
+Fable, Bully, Mirror's Edge, PANLINE, Skate, The Sims and Project Zomboid were used only as written mood
+references. No assets, names, logos or map shapes were taken from them. No outside files were added in this pass.
+
+## v6 F1: 3D Jules + Mara and the painted posters (Dec 4, 2026)
+
+All of these were made by Graphy 2 in `art-work/` and copied in as finished files only.
+**No MPFB add-on code (GPL-3, `art-work/vendor/`) is in godot_slice or in any export** — it was a
+build tool; only its CC0 data output (body mesh, rig, face units) is baked into the .glb files.
+
+| What | Where it is | Where it comes from | License |
+|---|---|---|---|
+| 3D Jules v3 (body, face shapes, rig, clothes, cap, backpack, eyes, brows, hair cards, textures inside the glb) | `assets/characters/jules/jules.glb` | Graphy 2 (`art-work/characters/3d/jules.glb`), built on the MakeHuman / MPFB 2 base mesh + rig + expression units, which are **CC0**. Shaping, clothes, textures and shape mixes are ours | CC0 base + ours |
+| Jules hair flow map, face SSS map | `assets/characters/jules/jules_hair_cards_flow.png`, `jules_face_sss.png` | Graphy 2, made in code | Ours |
+| 3D Mara v1 (cafe worker; Graphy 2's 6:46 PM PT build, copied 7:15 PM PT) and her maps. Her optional skateboard and skate clip aren't used, and `mara_skateboard.glb` isn't shipped | `assets/characters/mara/mara.glb`, `mara_hair_cards_flow.png`, `mara_face_sss.png` | Graphy 2, same CC0 MakeHuman base + ours | CC0 base + ours |
+| Skateboards for the 3D models | `assets/characters/*/..._skateboard.glb` (kept for cutscenes; the game uses its own board) | Graphy 2, our own model, no brand | Ours |
+| Body animation clips inside both glbs (`*_idle`, `*_idle_relaxed`, `*_walk`, `*_run`, `*_skate_push`) | inside the glbs | **CMU Graphics Lab Motion Capture Database** (mocap.cs.cmu.edu), cgspeed BVH conversion, retargeted by Graphy 2. No restrictions; CMU asks for the credit line below (it is in `CREDITS.txt`, which ships in both exports) | Free use, credit requested |
+| Face driver (expressions, blinks, lip flap, eye look) | `scripts/jules_face.gd` | Graphy 2 (`art-work/proposed_for_gamer_grok/characters_3d/jules_face.gd`), unchanged | Ours (project code) |
+| HeroModel (puts the glbs behind the PersonModel API, poses, LOD twin, fallback) | `scripts/hero_model.gd` | Gamer Grok | Ours |
+| 8 painted posters/signs: Zeus mural, Hermes Express + Harbor Transit ads, Joust Night, Atlas Fitness, cafe chalkboard, cafe quest board, Rocket Ride | `assets/posters/*.png`, placed by `scripts/poster_pass.gd` | Graphy 2, drawn in code with Python + Pillow (`art-work/src/posters_*.py`); fonts logged in `art-work/LICENSES.md` | Ours |
+
+CMU credit line: "The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217."
+
+Not copied: the three "quiet" pieces (name log, write-up, carved bird). They belong in an inspect view or on a desk, never on the street (posters README rule 1); they wait for that feature.
+
+## v6 step 4: audio from MELON DIABLO (Dec 4, 2026)
+
+Full per-file sources are in `audio-work/LICENSES.md` (MELON DIABLO keeps it). What's in godot_slice now:
+
+| What | Where | Where it comes from | License |
+|---|---|---|---|
+| Block theme `harbor_end_jaunt.ogg` | `audio/music/` | MELON DIABLO, made in code (`audio-work/tools/make_block_theme.py`) | Ours |
+| Laundromat + cafe interiors | `audio/ambience/amb_laundromat_interior.ogg`, `amb_cafe_interior.ogg` | MELON DIABLO, made in code | Ours |
+| Bus idle loop, arrive, depart | `audio/sfx/bus/` | MELON DIABLO, made in code | Ours |
+| Gesture wheel + gesture + NPC reaction sounds | `audio/sfx/gestures/` | MELON DIABLO, made in code (some layered with Kenney CC0 sounds, see audio-work/LICENSES.md) | Ours / CC0 (Kenney) |
+| Fight sounds (whiffs, light/heavy punches, "oof") | `audio/sfx/fight/` | Kenney **Impact Sounds** (kenney.nl, CC0 1.0) layered with MELON DIABLO's own cartoon sounds | CC0 + ours |
+| First audio pass: `music/campus_day, night_town, campusos_tension, stinger_*`, `sfx/ui_*`, `ambience/amb_campus_quad_day, amb_campusos_room, amb_harbor_waterfront` | `audio/music`, `audio/sfx`, `audio/ambience` | MELON DIABLO, synthesized in code, no samples | Ours |
+
+Kenney credit (not required for CC0, kept to be polite): "Impact Sounds and RPG Audio by Kenney (kenney.nl), CC0."
+| Python lab sounds (artifact acquired, pass, funny fail, oracle hint, offline) | `audio/sfx/lab/` | MELON DIABLO, made in code | Ours |
+| Fight extras (duel start, taunt flourish, yield kneel, baguette knighting, pigeons) | `audio/sfx/fight/` | Kenney Impact Sounds (CC0) layered with MELON DIABLO's own sounds; see audio-work/LICENSES.md | CC0 + ours |
+
+## v7 step 1: props and the mountain backdrop from Graphy 2 (Dec 4, 2026)
+
+| What | Where | Where it comes from | License |
+|---|---|---|---|
+| 11 cafe props (tray, cup and saucer, to-go cup, milk pitcher, sugar jar, napkin holder, stir sticks, tip jar, bar towel, wipe cloths, menu card) | `assets/props/cafe/*.glb`, placed by `scripts/prop_pass.gd` on Mara's counter and the window table | Graphy 2, built from scratch in Blender (`art-work/props/README.md`), textures made in code. No maker logos, no photos | Ours |
+| Dorm props: 13 purchase items + 2 shipping boxes, the case side panel, the 240 mm AIO, the price tag, the RAM kit | `assets/props/dorm/*.glb` (19 files), placed by `scripts/unpacking.gd` | Graphy 2, same as above. Sizes come from maker pages (facts); estimates are labelled in `art-work/props/README.md` | Ours |
+| Gold "planned" outline shader | `shaders/ghost_outline.gdshader` | Graphy 2, own short fresnel shader, no third-party code | Ours |
+| Tower slot transforms | `data/rig_slots.json` (the glb carries the same `slot_*` markers) | Graphy 2 | Ours |
+| 3 painted mountain layers + 3 rim-light masks (4096x512) | `assets/backdrops/*.png`, built by `PropPass.backdrop` (not on low quality or web) | Graphy 2, our own procedural art, no photo | Ours |
+| Dorm purchase data (id, name, status, price, order number) | `data/dorm_items.json` | Trimmed copy of `/workspace/dorm-sim-assets/items.json` (Buy Bot's list of Issac's real planned and bought parts). Statuses and prices only; no product photos or maker images are copied | Private data: keep exports to Issac only |
+| Evidence cards | `data/evidence.json` | Gamer Grok, story text | Ours |
+| Box open / pick up / place sounds | `audio/sfx/unpack/*.ogg` | Kenney **RPG Audio** (cloth, leather-handle and book-place clips, trimmed), CC0 1.0 | CC0 |
+| Gavel | `audio/sfx/hearing/gavel.ogg` | Kenney **Impact Sounds** (a heavy wood impact, trimmed), CC0 1.0 | CC0 |
+| Tiny thunderclap, hologram pop, toupee boing, wrong-card note, "bus saved" fanfare | `audio/sfx/hearing/*.ogg` | Gamer Grok, synthesized from noise and sine waves with numpy (`/workspace/gamer_grok_tools`, not shipped) | Ours |
+| Couch creaks + "Hercules' 13th Labor" brass sting | `audio/sfx/moving_day/*.ogg` | MELON DIABLO (Kenney RPG Audio creaks, CC0, plus their own tuba grunt and sting) | CC0 + ours |
+
+**Quiet props (v9, Dec 5):** now copied, see the v9 table below. They sit on Jules's desk (a quiet spot, away from the unpacking jokes) and open in the inspect view.
+
+## v7 follow-ups from Graphy 2 (Dec 4, 2026, evening)
+
+| What | Where | Where it comes from | License |
+|---|---|---|---|
+| 3D Theo* v1 (body, face shapes, rig, clothes, hair cards, textures inside the glb), flow map, face SSS map, and three loose textures (eye, brows, brow strands) that the glb forgot to link | `assets/characters/theo/` | Graphy 2 (`art-work/characters/3d/theo.glb`), same MakeHuman / MPFB 2 base mesh + rig (CC0) as Jules and Mara; CMU mocap clips inside. **Design waits on Peyton's review, so it is off by default** (`--theo3d`) | Ours + CC0 base |
+| 9 hobby props (2 guitar cases, practice amp "STORMFRONT", work caps stack, knight figurine, 3 model-kit boxes, the built Starhawk) | `assets/props/hobby/*.glb`, placed by `scripts/unpacking.gd` (`_build_hobby`) | Graphy 2, built from scratch in Blender, textures made in code, brand names are our own | Ours |
+| 4 shop-window interior paintings (laundromat, cafe, arcade, noodle bar) | `assets/interiors/interior_*_1024x512.png`, hung by `scripts/interior_cards.gd` | Graphy 2, painted in code, no photo | Ours |
+| Interior card shader (unshaded, edge falloff, parallax, flicker) | `shaders/interior_card.gdshader` | Graphy 2, own shader | Ours |
+| Updated mountain layers (banding fix) | `assets/backdrops/*.png` | Graphy 2, replaces the earlier copies | Ours |
+
+
+## v9 (Dec 5, 2026, early morning PT): shooting feel, Cedar Ridge Outskirts, Graphy 2's Dec 5 handoff
+
+| What | Where | Where it comes from | License |
+|---|---|---|---|
+| Skyforge Drone Range, drones, shield knights, hit markers, recoil, aim assist | `scripts/dive.gd` | Gamer Grok, all procedural (boxes, spheres, labels). Feel numbers come from our own research notes (`docs/research/shooting_and_outdoor_research.md`); no names, maps, art or UI text from any shooter | Ours |
+| Cedar Ridge Outskirts: roads, signposts, windmill, pond, cairn, waystone, instanced forest, deer, birds, travellers, mist, fireflies | `scripts/outskirts.gd` | Gamer Grok, all procedural. Inspired in general terms by open-countryside games (see research doc); nothing copied | Ours |
+| Theo* glb, Dec 5 fix (eye and brow textures embedded, reshaped face) | `assets/characters/theo/theo.glb` (replaces the v7 copy; the three loose stopgap textures were removed) | Graphy 2, same base as before (MakeHuman / MPFB 2, CC0; CMU mocap) | Ours + CC0 base |
+| Carved bird + Name Log notebook (desk versions) and their inspect versions (closed, open) | `assets/props/quiet/*.glb`, placed and opened by `scripts/inspect_view.gd` | Graphy 2, built from scratch in Blender, own procedural textures; the Name Log page is Graphy 2's own poster art | Ours |
+| Route-colour materials (coral rail, gold ledge, gold door + coral frame, gold stair nosing, coral and gold strips, calm stair slab, soft sign neon) and their 3 PNGs | `assets/materials/route/` (used on the laundromat stair, rails and the 3A door) | Graphy 2 (`art-work/proposed_for_gamer_grok/materials/route/`), own textures | Ours |
+| 6 Old Mill Square interior cards (library, SPINS, diner, bakery, video/vape, the Lyric) + the 4 Cafe Row cards re-rendered in amber | `assets/interiors/interior_*_1024x512.png` | Graphy 2, painted in code, no photo | Ours |
+
+| Jules, Mara, Theo glbs, Dec 5 second batch (lash alpha 0.22, darker brows, Mara's new fringe) + updated face SSS / flow maps | `assets/characters/{jules,mara,theo}/` | Graphy 2, same base as before (MakeHuman / MPFB 2, CC0; CMU mocap) | Ours + CC0 base |
+| Event outfits for Jules: Zeus on a budget, foam knight, sci-fi suit (skinned to Jules's rig) + their json | `assets/characters/jules/costumes/`, used by `scripts/costume_events.gd` | Graphy 2, procedural shapes and generated textures, no third-party assets | Ours |
+| `JulesCostume` helper script | `scripts/jules_costume.gd` | Graphy 2 (`art-work/characters/3d/costumes/jules_costume.gd`), copied unchanged | Ours |
+| Gull (rig + idle/flap/glide/hop clips) | `assets/props/gull/gull.glb`, driven by `scripts/gulls.gd` | Graphy 2, built in Blender from scratch | Ours |
+| Work caps stack, Dec 5 fix | `assets/props/hobby/work_caps_stack.glb` (replaces the earlier copy) | Graphy 2 | Ours |
+
+No new outside (third-party) assets in v9. Everything new is our own or Graphy 2's original work.
+
+## v10 (Dec 5, 2026)
+| What | Where | Source | License |
+|---|---|---|---|
+| 13 new body clips per character (walk_brisk, jog, sprint, walk_start, walk_stop, run_stop, turn_l90, turn_r90, pivot_180, vault, jump, fidget_yawn, laugh, talk_explain, talk_angry, grip_r, grip_l; zeus_raise / zeus_hold on Jules) inside the re-imported glbs, plus `clip_speeds.json` | `assets/characters/{jules,mara,theo}/*.glb`, `assets/characters/clip_speeds.json` | Graphy 2's movement pass (`art-work/proposed_for_gamer_grok/movement_animation/`), retargeted from the **CMU Graphics Lab Motion Capture Database** (credit line already in `CREDITS.txt`); grips and zeus poses keyed by Graphy 2 | Free use, CMU credit requested (shipped) |
+| Moving Day cutscene stills: panels 1 (wide arrival), 6 (couch jam), 8 (landing hold), 2208x1242 clean masters, and the couch-toad + Jules-shock inserts | `assets/cutscenes/moving_day/*.png`, played by `scripts/cutscene_player.gd` from `data/cutscenes/moving_day.json` | Graphy 2 (`art-work/cutscenes/moving_day_test/`): our Blender blockout with our 3D Jules / Mara / Theo, our backdrops and interior cards, procedural paint-over in code. Clean panels only (no baked fonts); the lettering is live game text in Godot's default font | Ours |
+| Day 1 welcome bunting, banner, signposts, beacon, chalkboard | built in code (`scripts/day_one.gd`) | ours | Ours |
+
+No new outside (third-party) assets in v10.

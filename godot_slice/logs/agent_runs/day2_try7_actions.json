@@ -1,0 +1,483 @@
+[
+ {
+  "seed": 1,
+  "start": "day2",
+  "action": "reset"
+ },
+ {
+  "target": "beat:academy:enter:lecture",
+  "gait": "jog",
+  "timeout_s": 400,
+  "action": "go_to"
+ },
+ {
+  "id": "beat:academy:enter:lecture",
+  "action": "interact"
+ },
+ {
+  "target": "beat:academy:seat",
+  "gait": "jog",
+  "timeout_s": 400,
+  "action": "go_to"
+ },
+ {
+  "id": "beat:academy:seat",
+  "action": "interact"
+ },
+ {
+  "index": 0,
+  "action": "choose"
+ },
+ {
+  "index": 2,
+  "action": "choose"
+ },
+ {
+  "target": "beat:academy:exit",
+  "gait": "jog",
+  "timeout_s": 400,
+  "action": "go_to"
+ },
+ {
+  "id": "beat:academy:exit",
+  "action": "interact"
+ },
+ {
+  "target": "beat:day2:id",
+  "gait": "jog",
+  "timeout_s": 400,
+  "action": "go_to"
+ },
+ {
+  "id": "beat:day2:id",
+  "action": "interact"
+ },
+ {
+  "index": 0,
+  "action": "choose"
+ },
+ {
+  "target": "beat:day2:return_wren",
+  "gait": "jog",
+  "timeout_s": 400,
+  "action": "go_to"
+ },
+ {
+  "id": "beat:day2:return_wren",
+  "action": "interact"
+ },
+ {
+  "minutes": 15,
+  "skip": true,
+  "action": "wait"
+ },
+ {
+  "minutes": 15,
+  "skip": true,
+  "action": "wait"
+ },
+ {
+  "minutes": 15,
+  "skip": true,
+  "action": "wait"
+ },
+ {
+  "minutes": 15,
+  "skip": true,
+  "action": "wait"
+ },
+ {
+  "minutes": 15,
+  "skip": true,
+  "action": "wait"
+ },
+ {
+  "minutes": 15,
+  "skip": true,
+  "action": "wait"
+ },
+ {
+  "minutes": 15,
+  "skip": true,
+  "action": "wait"
+ },
+ {
+  "minutes": 15,
+  "skip": true,
+  "action": "wait"
+ },
+ {
+  "minutes": 15,
+  "skip": true,
+  "action": "wait"
+ },
+ {
+  "minutes": 15,
+  "skip": true,
+  "action": "wait"
+ },
+ {
+  "minutes": 15,
+  "skip": true,
+  "action": "wait"
+ },
+ {
+  "minutes": 15,
+  "skip": true,
+  "action": "wait"
+ },
+ {
+  "minutes": 15,
+  "skip": true,
+  "action": "wait"
+ },
+ {
+  "minutes": 15,
+  "skip": true,
+  "action": "wait"
+ },
+ {
+  "minutes": 15,
+  "skip": true,
+  "action": "wait"
+ },
+ {
+  "minutes": 15,
+  "skip": true,
+  "action": "wait"
+ },
+ {
+  "minutes": 15,
+  "skip": true,
+  "action": "wait"
+ },
+ {
+  "minutes": 15,
+  "skip": true,
+  "action": "wait"
+ },
+ {
+  "minutes": 15,
+  "skip": true,
+  "action": "wait"
+ },
+ {
+  "target": "beat:academy:enter:dive",
+  "gait": "jog",
+  "timeout_s": 400,
+  "action": "go_to"
+ },
+ {
+  "id": "beat:academy:enter:dive",
+  "action": "interact"
+ },
+ {
+  "target": "beat:academy:rig",
+  "gait": "jog",
+  "timeout_s": 400,
+  "action": "go_to"
+ },
+ {
+  "id": "beat:academy:rig",
+  "action": "interact"
+ },
+ {
+  "index": 1,
+  "action": "choose"
+ },
+ {
+  "seconds": 0.5,
+  "action": "wait"
+ },
+ {
+  "seconds": 0.5,
+  "action": "wait"
+ },
+ {
+  "seconds": 0.5,
+  "action": "wait"
+ },
+ {
+  "seconds": 0.5,
+  "action": "wait"
+ },
+ {
+  "target": "lampwell:next",
+  "action": "go_to"
+ },
+ {
+  "target": "wickrunner_2",
+  "hits": 3,
+  "action": "attack"
+ },
+ {
+  "target": "wickrunner_1",
+  "hits": 3,
+  "action": "attack"
+ },
+ {
+  "target": "wickrunner_3",
+  "hits": 3,
+  "action": "attack"
+ },
+ {
+  "target": "lampwell:next",
+  "action": "go_to"
+ },
+ {
+  "target": "wickrunner_7",
+  "hits": 3,
+  "action": "attack"
+ },
+ {
+  "target": "plinth_guard_5",
+  "hits": 3,
+  "action": "attack"
+ },
+ {
+  "target": "wickrunner_6",
+  "hits": 3,
+  "action": "attack"
+ },
+ {
+  "at_tell_left": 0.1,
+  "within_s": 3.0,
+  "action": "parry"
+ },
+ {
+  "target": "plinth_guard_5",
+  "hits": 3,
+  "action": "attack"
+ },
+ {
+  "at_tell_left": 0.1,
+  "within_s": 1.0,
+  "action": "parry"
+ },
+ {
+  "target": "plinth_guard_5",
+  "hits": 3,
+  "action": "attack"
+ },
+ {
+  "at_tell_left": 0.1,
+  "within_s": 1.0,
+  "action": "parry"
+ },
+ {
+  "at_tell_left": 0.1,
+  "within_s": 3.0,
+  "action": "parry"
+ },
+ {
+  "target": "plinth_guard_4",
+  "hits": 3,
+  "action": "attack"
+ },
+ {
+  "target": "plinth_guard_4",
+  "hits": 3,
+  "action": "attack"
+ },
+ {
+  "at_tell_left": 0.1,
+  "within_s": 1.0,
+  "action": "parry"
+ },
+ {
+  "target": "plinth_guard_4",
+  "hits": 3,
+  "action": "attack"
+ },
+ {
+  "at_tell_left": 0.1,
+  "within_s": 1.0,
+  "action": "parry"
+ },
+ {
+  "at_tell_left": 0.1,
+  "within_s": 1.0,
+  "action": "parry"
+ },
+ {
+  "target": "plinth_guard_4",
+  "hits": 3,
+  "action": "attack"
+ },
+ {
+  "at_tell_left": 0.1,
+  "within_s": 1.0,
+  "action": "parry"
+ },
+ {
+  "target": "plinth_guard_4",
+  "hits": 3,
+  "action": "attack"
+ },
+ {
+  "at_tell_left": 0.1,
+  "within_s": 3.0,
+  "action": "parry"
+ },
+ {
+  "target": "plinth_guard_5",
+  "hits": 3,
+  "action": "attack"
+ },
+ {
+  "at_tell_left": 0.1,
+  "within_s": 1.0,
+  "action": "parry"
+ },
+ {
+  "target": "plinth_guard_5",
+  "hits": 3,
+  "action": "attack"
+ },
+ {
+  "target": "lampwell:next",
+  "action": "go_to"
+ },
+ {
+  "target": "banner_kite_10",
+  "hits": 3,
+  "action": "attack"
+ },
+ {
+  "target": "banner_kite_8",
+  "hits": 3,
+  "action": "attack"
+ },
+ {
+  "at_tell_left": 0.1,
+  "within_s": 1.0,
+  "action": "parry"
+ },
+ {
+  "target": "banner_kite_9",
+  "hits": 3,
+  "action": "attack"
+ },
+ {
+  "target": "lampwell:next",
+  "action": "go_to"
+ },
+ {
+  "target": "seneschal_11",
+  "hits": 3,
+  "action": "attack"
+ },
+ {
+  "at_tell_left": 0.1,
+  "within_s": 3.0,
+  "action": "parry"
+ },
+ {
+  "at_tell_left": 0.1,
+  "within_s": 1.0,
+  "action": "parry"
+ },
+ {
+  "target": "seneschal_11",
+  "hits": 3,
+  "action": "attack"
+ },
+ {
+  "target": "seneschal_11",
+  "hits": 3,
+  "action": "attack"
+ },
+ {
+  "at_tell_left": 0.1,
+  "within_s": 3.0,
+  "action": "parry"
+ },
+ {
+  "target": "wickrunner_14",
+  "hits": 3,
+  "action": "attack"
+ },
+ {
+  "at_tell_left": 0.1,
+  "within_s": 3.0,
+  "action": "parry"
+ },
+ {
+  "target": "seneschal_11",
+  "hits": 3,
+  "action": "attack"
+ },
+ {
+  "target": "wickrunner_13",
+  "hits": 3,
+  "action": "attack"
+ },
+ {
+  "target": "wickrunner_13",
+  "hits": 3,
+  "action": "attack"
+ },
+ {
+  "target": "seneschal_11",
+  "hits": 3,
+  "action": "attack"
+ },
+ {
+  "at_tell_left": 0.1,
+  "within_s": 3.0,
+  "action": "parry"
+ },
+ {
+  "at_tell_left": 0.1,
+  "within_s": 1.0,
+  "action": "parry"
+ },
+ {
+  "target": "seneschal_11",
+  "hits": 3,
+  "action": "attack"
+ },
+ {
+  "target": "seneschal_11",
+  "hits": 3,
+  "action": "attack"
+ },
+ {
+  "id": "logout",
+  "action": "interact"
+ },
+ {
+  "target": "beat:academy:exit",
+  "gait": "jog",
+  "timeout_s": 400,
+  "action": "go_to"
+ },
+ {
+  "id": "beat:academy:exit",
+  "action": "interact"
+ },
+ {
+  "target": "beat:bed",
+  "gait": "sprint",
+  "timeout_s": 500,
+  "action": "go_to"
+ },
+ {
+  "minutes": 60,
+  "skip": true,
+  "action": "wait"
+ },
+ {
+  "minutes": 60,
+  "skip": true,
+  "action": "wait"
+ },
+ {
+  "minutes": 0.900000000000091,
+  "skip": true,
+  "action": "wait"
+ },
+ {
+  "action": "sleep"
+ }
+]

@@ -1,0 +1,302 @@
+[
+ {
+  "seed": 1,
+  "start": "day1",
+  "action": "reset"
+ },
+ {
+  "target": "beat:unpack_box:A",
+  "gait": "jog",
+  "timeout_s": 400,
+  "action": "go_to"
+ },
+ {
+  "id": "beat:unpack_box:A",
+  "action": "interact"
+ },
+ {
+  "index": 0,
+  "action": "choose"
+ },
+ {
+  "target": "beat:unpack_place",
+  "gait": "jog",
+  "timeout_s": 400,
+  "action": "go_to"
+ },
+ {
+  "id": "beat:unpack_place",
+  "action": "interact"
+ },
+ {
+  "target": "beat:unpack_box:A",
+  "gait": "jog",
+  "timeout_s": 400,
+  "action": "go_to"
+ },
+ {
+  "id": "beat:unpack_box:A",
+  "action": "interact"
+ },
+ {
+  "index": 0,
+  "action": "choose"
+ },
+ {
+  "target": "beat:unpack_place",
+  "gait": "jog",
+  "timeout_s": 400,
+  "action": "go_to"
+ },
+ {
+  "id": "beat:unpack_place",
+  "action": "interact"
+ },
+ {
+  "target": "beat:day1:phone",
+  "gait": "jog",
+  "timeout_s": 400,
+  "action": "go_to"
+ },
+ {
+  "id": "beat:day1:phone",
+  "action": "interact"
+ },
+ {
+  "target": "beat:day1:bus",
+  "gait": "jog",
+  "timeout_s": 400,
+  "action": "go_to"
+ },
+ {
+  "id": "beat:day1:bus",
+  "action": "interact"
+ },
+ {
+  "target": "ione",
+  "gait": "jog",
+  "action": "go_to"
+ },
+ {
+  "seconds": 8,
+  "action": "wait"
+ },
+ {
+  "target": "ione",
+  "gait": "jog",
+  "action": "go_to"
+ },
+ {
+  "seconds": 8,
+  "action": "wait"
+ },
+ {
+  "target": "beat:academy:enter:lab",
+  "gait": "jog",
+  "timeout_s": 400,
+  "action": "go_to"
+ },
+ {
+  "id": "beat:academy:enter:lab",
+  "action": "interact"
+ },
+ {
+  "target": "beat:academy:seat",
+  "gait": "jog",
+  "timeout_s": 400,
+  "action": "go_to"
+ },
+ {
+  "id": "beat:academy:seat",
+  "action": "interact"
+ },
+ {
+  "index": 0,
+  "action": "choose"
+ },
+ {
+  "index": 0,
+  "action": "choose"
+ },
+ {
+  "index": 0,
+  "action": "choose"
+ },
+ {
+  "target": "beat:academy:exit",
+  "gait": "jog",
+  "timeout_s": 400,
+  "action": "go_to"
+ },
+ {
+  "id": "beat:academy:exit",
+  "action": "interact"
+ },
+ {
+  "target": "beat:academy:enter:dive",
+  "gait": "jog",
+  "timeout_s": 400,
+  "action": "go_to"
+ },
+ {
+  "id": "beat:academy:enter:dive",
+  "action": "interact"
+ },
+ {
+  "target": "beat:academy:rig",
+  "gait": "jog",
+  "timeout_s": 400,
+  "action": "go_to"
+ },
+ {
+  "id": "beat:academy:rig",
+  "action": "interact"
+ },
+ {
+  "index": 0,
+  "action": "choose"
+ },
+ {
+  "minutes": 5,
+  "action": "wait"
+ },
+ {
+  "target": "beat:academy:exit",
+  "gait": "jog",
+  "timeout_s": 400,
+  "action": "go_to"
+ },
+ {
+  "id": "beat:academy:exit",
+  "action": "interact"
+ },
+ {
+  "target": "beat:day1:latte",
+  "gait": "jog",
+  "timeout_s": 400,
+  "action": "go_to"
+ },
+ {
+  "id": "beat:day1:latte",
+  "action": "interact"
+ },
+ {
+  "target": "gull:4",
+  "gait": "jog",
+  "timeout_s": 300,
+  "action": "go_to"
+ },
+ {
+  "seconds": 4,
+  "action": "wait"
+ },
+ {
+  "target": "gull:4",
+  "gait": "jog",
+  "timeout_s": 300,
+  "action": "go_to"
+ },
+ {
+  "seconds": 4,
+  "action": "wait"
+ },
+ {
+  "target": "gull:4",
+  "gait": "jog",
+  "timeout_s": 300,
+  "action": "go_to"
+ },
+ {
+  "seconds": 4,
+  "action": "wait"
+ },
+ {
+  "target": "gull:5",
+  "gait": "jog",
+  "timeout_s": 300,
+  "action": "go_to"
+ },
+ {
+  "seconds": 4,
+  "action": "wait"
+ },
+ {
+  "target": "gull:5",
+  "gait": "jog",
+  "timeout_s": 300,
+  "action": "go_to"
+ },
+ {
+  "seconds": 4,
+  "action": "wait"
+ },
+ {
+  "target": "gull:5",
+  "gait": "jog",
+  "timeout_s": 300,
+  "action": "go_to"
+ },
+ {
+  "seconds": 4,
+  "action": "wait"
+ },
+ {
+  "target": "gull:4",
+  "gait": "jog",
+  "timeout_s": 300,
+  "action": "go_to"
+ },
+ {
+  "seconds": 4,
+  "action": "wait"
+ },
+ {
+  "target": "gull:4",
+  "gait": "jog",
+  "timeout_s": 300,
+  "action": "go_to"
+ },
+ {
+  "seconds": 4,
+  "action": "wait"
+ },
+ {
+  "target": "gull:4",
+  "gait": "jog",
+  "timeout_s": 300,
+  "action": "go_to"
+ },
+ {
+  "seconds": 4,
+  "action": "wait"
+ },
+ {
+  "target": "find:lookout",
+  "gait": "sprint",
+  "timeout_s": 400,
+  "action": "go_to"
+ },
+ {
+  "seconds": 2,
+  "action": "wait"
+ },
+ {
+  "target": "beat:bed",
+  "gait": "sprint",
+  "timeout_s": 400,
+  "action": "go_to"
+ },
+ {
+  "minutes": 60,
+  "skip": true,
+  "action": "wait"
+ },
+ {
+  "minutes": 29.99000000000001,
+  "skip": true,
+  "action": "wait"
+ },
+ {
+  "action": "sleep"
+ }
+]
