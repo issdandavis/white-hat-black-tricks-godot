@@ -1,0 +1,35 @@
+ULNi8r5eEos done 144 s
+Fpyw12T30dU done 192 s
+MyyEYfTEG7Y done 333 s
+aMkby7_EXjo done 860 s
+L_BRwwSXGsw done 484 s
+Traceback (most recent call last):
+  File "/workspace/youtube_refs/_tools/transcribe.py", line 14, in <module>
+    segs, info = m.transcribe(os.path.join(d, aud[0]), language="en", beam_size=1, vad_filter=True)
+                 ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/youtube_refs/.venv-whisper/lib/python3.13/site-packages/faster_whisper/transcribe.py", line 876, in transcribe
+    audio = decode_audio(audio, sampling_rate=sampling_rate)
+  File "/workspace/youtube_refs/.venv-whisper/lib/python3.13/site-packages/faster_whisper/audio.py", line 46, in decode_audio
+    with av.open(input_file, mode="r", metadata_errors="ignore") as container:
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "av/container/core.pyx", line 420, in av.container.core.open
+  File "av/container/core.pyx", line 266, in av.container.core.Container.__cinit__
+  File "av/container/core.pyx", line 286, in av.container.core.Container.err_check
+  File "av/error.pyx", line 326, in av.error.err_check
+av.error.InvalidDataError: [Errno 1094995529] Invalid data found when processing input: '/workspace/youtube_refs/X_gGtWdyttI/audio.m4a'
+z9uPrUTlNTk done already
+Traceback (most recent call last):
+  File "/workspace/youtube_refs/_tools/transcribe.py", line 14, in <module>
+    segs, info = m.transcribe(os.path.join(d, aud[0]), language="en", beam_size=1, vad_filter=True)
+                 ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/youtube_refs/.venv-whisper/lib/python3.13/site-packages/faster_whisper/transcribe.py", line 876, in transcribe
+    audio = decode_audio(audio, sampling_rate=sampling_rate)
+  File "/workspace/youtube_refs/.venv-whisper/lib/python3.13/site-packages/faster_whisper/audio.py", line 46, in decode_audio
+    with av.open(input_file, mode="r", metadata_errors="ignore") as container:
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "av/container/core.pyx", line 420, in av.container.core.open
+  File "av/container/core.pyx", line 266, in av.container.core.Container.__cinit__
+  File "av/container/core.pyx", line 286, in av.container.core.Container.err_check
+  File "av/error.pyx", line 326, in av.error.err_check
+av.error.InvalidDataError: [Errno 1094995529] Invalid data found when processing input: '/workspace/youtube_refs/zm-RT9m31Tw/audio.m4a'
+PIPELINEDONE
