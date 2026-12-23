@@ -918,6 +918,8 @@ func _on_choice(i: int) -> void:
 			_gus_choice(i)
 		"loop":
 			main.free_loop.on_choice(i)
+		"gig":
+			main.daily_gigs.on_choice(i)
 
 ## What can Jules do right here? Returns [key, hint] or [] (main falls back to PC/NPC talk).
 func focus() -> Array:
@@ -927,6 +929,10 @@ func focus() -> Array:
 		var itf: Array = main.interiors.focus(p)
 		if not itf.is_empty():
 			return itf
+	if main.get("daily_gigs") and main.daily_gigs:     # Dec 22: today's gig (goes first at Mara's counter)
+		var ggf: Array = main.daily_gigs.focus(p)
+		if not ggf.is_empty():
+			return ggf
 	if main.get("free_loop") and main.free_loop:
 		var lpf: Array = main.free_loop.focus(p)
 		if not lpf.is_empty():
@@ -988,6 +994,9 @@ func interact(key: String) -> void:
 		return
 	if key.begins_with("gadget:"):
 		main.gadgets.interact(key)
+		return
+	if key.begins_with("gig:"):
+		main.daily_gigs.interact(key)
 		return
 	if key.begins_with("loop:"):
 		main.free_loop.interact(key)

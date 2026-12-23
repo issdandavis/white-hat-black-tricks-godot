@@ -1,0 +1,35 @@
+{
+  "id": "fry_guard",
+  "title": "FRY GUARD",
+  "version": 1,
+  "seed_default": 1,
+  "tick_hz": 60,
+  "view": "view.tscn",
+  "mechanic": "fry_guard",
+  "actions": {"left": ["move_left", "cam_left"], "right": ["move_right", "cam_right"], "stomp": ["dive_attack", "jump"]},
+  "prompts": {
+    "keys": "TURN [A / D or arrows]   STOMP [Space / F / click]",
+    "pad": "TURN [left stick]   STOMP [A / X]",
+    "touch": "tap LEFT · RIGHT to turn   STOMP to shoo"
+  },
+  "sounds": {
+    "stomp": "res://audio/sfx/sfx_push_thump.ogg",
+    "shoo": "res://audio/sfx/fight/pigeons_scatter.ogg",
+    "miss": "res://audio/sfx/fight/whiff_1.ogg",
+    "fry": "res://audio/sfx/ui_check_fail.ogg",
+    "pigeon": "res://audio/sfx/hearing/toupee_boing.ogg",
+    "bus": "res://audio/bus_chime.wav"
+  },
+  "tunables": {
+    "spawn_s": "seconds between gulls, one value per 15 s step", "hop_s": "seconds between hops behind your back, one value per step",
+    "fair_gap_s": "two gulls never step up to the tray closer together than this", "grab_min_s": "a gull next to the tray waits at least this long",
+    "stomp_reach": "how many hops away a stomp still works", "captain_chance": "share of gulls that are the Captain (one at a time)",
+    "pigeon_min_s": "shortest wait for the next pigeon", "pigeon_max_s": "longest wait", "fries": "fries in the tray", "par": "score for tier S"
+  },
+  "inputs": {"left": "button (press edge = look left)", "right": "button (press edge = look right)", "stomp": "button (press edge = stomp)"},
+  "obs_schema": {"look": "-1 left | 1 right", "gulls": "[{side, dist (hops), kind gull|captain, hits, frozen, hop_in s}]", "pigeon": "{x, dir, side, dist, cross} or {}",
+    "fries": "int", "score": "int", "streak": "int", "mult": "1|2|3", "stage": "1..5", "time_left": "s to the bus", "stomp_cd": "s", "ended": "'' | bus | fries"},
+  "score": {"one_hop": 50, "two_hops": 20, "fry_left": 100, "pigeon": -30, "streak": "x2 after 5, x3 after 12 shoos without losing a fry",
+    "tier": "score / par: S >= 1.0, A >= 0.75, B >= 0.5, C >= 0.25, else D; out of fries caps at C"},
+  "targets": {"perfect_keeps_3_fries": ">= 0.90", "random_out_before_45_s": "> 0.50"}
+}

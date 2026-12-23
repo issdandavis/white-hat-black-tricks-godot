@@ -1,0 +1,56 @@
+{
+  "_note": "Dec 22: every word in the Pixel Arcade (scripts/interiors/arcade_interior.gd). x = metres from the middle of the room, left to right along the back wall. A machine with a game works; the others carry a note.",
+  "machines": [
+    {"x": -4.93, "color": "#C2334D", "name": "TAX SIM '86", "note": "OUT OF ORDER\nNobody ever reached level 2.\nWe don't know if there is one.", "look": "(Level 1 is a drawer of receipts. The drawer is stuck.)"},
+    {"x": -3.69, "color": "#2C7FB8", "name": "FRY GUARD", "game": "fry_guard"},
+    {"x": -2.385, "color": "#F07F22", "name": "ROCKET", "big": true, "note": "OUT OF ORDER\nIt launched.\nWe are all very proud.", "look": "(There's a scorch mark on the ceiling. And a tiny flag.)"},
+    {"x": -1.08, "color": "#4648B0", "name": "PARRY PULSE", "game": "parry_pulse"},
+    {"x": 0.27, "color": "#FF7FB8", "name": "THE CLAW", "claw": true},
+    {"x": 1.62, "color": "#7A4EC4", "name": "NEON JOUST", "note": "MOVED\nto the Dive Lab, up the hill.\nBring your own knees.", "look": "(Somebody wrote 'I miss you' on the coin slot.)"},
+    {"x": 2.86, "color": "#1F8C72", "name": "LAUNDRY DAY 2", "note": "OUT OF ORDER\nStill waiting for\nLaundry Day 1 to dry.", "look": "(The screen is fogged up. From the inside.)"}
+  ],
+  "claw": [
+    "(The crab looks back. It has won before.)",
+    "(Three pigs, a whale, and THE crab. The crab is on top. The crab is always on top.)",
+    "(A sticker: 'The crab is not for sale. The crab is for winning.')"
+  ],
+  "regular": {
+    "name": "BENNO*",
+    "lines": ["I've been at this claw since Tuesday. We have an understanding.", "It let me hold the crab once. For a second.", "Don't look it in the eye. That's how it starts."],
+    "look": {"outfit": "jacket", "body_color": "#3F6B57", "accent": "#F2C14E", "hair_style": "buzz", "hair": "#2A2220", "bottom": "pants", "pants": "#39404E", "shoes": "#E9E4DA", "skin": "#C98E6B", "hat": true}
+  },
+  "keeper": {
+    "npc": "marlow_quince",
+    "name": "MARLOW*",
+    "new_score": "New high score. The machine says J, U, L. I'll need the whole name.",
+    "chalked": "Jules, upstairs from the laundry. {score} points of {game}. Noted.",
+    "away_sign": "BACK AT {time}\nthe wall is on the honour system",
+    "self_chalked": "(You chalk it up yourself. Whole name. It looks good up there.)"
+  },
+  "wall": {
+    "title": "THE LYCEUM WALL",
+    "under": "whole names only",
+    "names": [
+      "Anika, who beat Rafa on a Tuesday",
+      "Rafa, who asked for a rematch on Wednesday",
+      "Kip, second place by 250 points. He counted.",
+      "Somebody's grandmother. She left no number."
+    ],
+    "jules": "Jules, upstairs from the laundry\n{game}  {score}"
+  },
+  "signs": {
+    "neon": "PLAYER ONE",
+    "exit": "EXIT · Front St",
+    "tokens": "TOKENS\nleft pocket, please",
+    "change": "CHANGE\ndollars in, quarters out\nthat is the whole deal"
+  },
+  "prompts": {
+    "play": "[E] {game} · $1{best}",
+    "best": " · best {score}",
+    "note": "[E] read the note on {game}",
+    "claw": "[E] look at the crab",
+    "talk": "[E] talk to {name}",
+    "chalk": "[E] give {name} your whole name",
+    "chalk_self": "[E] chalk your name on the wall"
+  }
+}
