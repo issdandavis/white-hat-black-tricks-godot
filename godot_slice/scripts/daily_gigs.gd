@@ -538,7 +538,7 @@ func _build() -> void:
 	# the same card as the loop's (it's never up at the same time)
 	card = PanelContainer.new()
 	card.name = "GigCard"
-	card.position = main.free_loop.panel.position
+	card.position = main.free_loop.panel.position + Vector2(0, 58)     # below the phone message, which is up at the same time
 	card.add_theme_stylebox_override("panel", main.free_loop.panel.get_theme_stylebox("panel"))
 	var v := VBoxContainer.new()
 	card.add_child(v)
@@ -607,7 +607,6 @@ func _build_panel(w: WorldBuilder) -> void:
 	n.position = _at(site["panel_at"])
 	n.rotation_degrees.y = float(site["turn"])
 	_props.add_child(n)
-	var white := Color(1, 1, 1)
 	w.box(n, Vector3(1.4, 1.75, 0.1), Vector3(0, 1.22, 0), Color(0.15, 0.15, 0.2), false)
 	for x in [-0.6, 0.6]:
 		w.box(n, Vector3(0.08, 0.4, 0.08), Vector3(x, 0.2, 0), Color(0.25, 0.25, 0.3), false)
@@ -615,7 +614,7 @@ func _build_panel(w: WorldBuilder) -> void:
 	w.box(n, Vector3(1.0, 0.26, 0.02), Vector3(0, 1.9, 0.06), Color(0.05, 0.2, 0.15), false, 0.4)
 	w.make_sign(n, "NO " + _symptom(), Vector3(0, 1.9, 0.08), Color(1.0, 0.45, 0.35), 16)
 	w.box(n, Vector3(1.1, 0.2, 0.02), Vector3(0, 0.5, 0.06), Color(1.0, 0.95, 0.6), false)
-	w.make_sign(n, "FAT = %s   THIN = %s" % [site["fat"], site["thin"]], Vector3(0, 0.5, 0.08), Color(0.1, 0.1, 0.15), 8, 0.0, white)
+	w.make_sign(n, "FAT = %s   THIN = %s" % [site["fat"], site["thin"]], Vector3(0, 0.5, 0.08), Color(0.1, 0.1, 0.15), 9, 0.0, Color(1.0, 0.95, 0.6))
 	for r in 3:
 		var y := 1.55 - r * 0.35
 		var lit := r != int(job["loose"]) / 2
