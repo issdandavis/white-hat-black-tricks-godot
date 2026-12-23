@@ -1,0 +1,7 @@
+E=dict(spine_total=55, neck=20, head_nod=15, shoulder_flex=-30, shoulder_abd=8, elbow=60, hip_flex=120, hip_abd=40, knee=130, ankle=20, pelvis_tilt=25)
+V=[('E rec-90',E,-90),('E rec+90',E,90),
+ ('E neck60 head30 rec-90',dict(E, neck=60, head_nod=30),-90),
+ ('E neck-40 head-20 rec+90',dict(E, neck=-40, head_nod=-20),90),
+ ('G spine90 neck70 head30 hip140 knee150 rec-90',dict(E, spine_total=90, neck=70, head_nod=30, hip_flex=140, knee=150, shoulder_flex=20, elbow=110),-90),
+ ('G spine90 neck-60 head-30 hip140 rec+90',dict(E, spine_total=90, neck=-60, head_nod=-30, hip_flex=140, knee=150, shoulder_flex=20, elbow=110),90),
+]

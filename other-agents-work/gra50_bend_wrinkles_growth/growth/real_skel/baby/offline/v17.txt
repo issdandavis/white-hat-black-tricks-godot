@@ -1,0 +1,9 @@
+E=dict(spine_total=55, neck=20, head_nod=15, shoulder_flex=-30, shoulder_abd=8, elbow=60, hip_flex=120, hip_abd=40, knee=130, ankle=20, pelvis_tilt=25)
+K=dict(E, spine_total=90, neck=95, head_nod=30, hip_flex=150, knee=150, hip_abd=25, shoulder_flex=70, elbow=140, shoulder_abd=5)
+V=[('K knee0',dict(K, knee=0),-90),
+ ('K knee60',dict(K, knee=60),-90),
+ ('K knee100',dict(K, knee=100),-90),
+ ('K knee-60',dict(K, knee=-60),-90),
+ ('K hip90 knee120',dict(K, hip_flex=90, knee=120),-90),
+ ('K hip110 knee100',dict(K, hip_flex=110, knee=100),-90),
+]

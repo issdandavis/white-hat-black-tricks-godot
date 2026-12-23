@@ -1,0 +1,8 @@
+K=dict(spine_total=90, neck=95, head_nod=30, shoulder_flex=70, shoulder_abd=5, elbow=140, hip_flex=150, hip_abd=25, knee=55, ankle=20, pelvis_tilt=25)
+V=[('K current',K,-90),
+ ('K abd-20',dict(K, shoulder_abd=-20),-90),
+ ('K abd-35',dict(K, shoulder_abd=-35),-90),
+ ('K abd-35 sh50 elb150',dict(K, shoulder_abd=-35, shoulder_flex=50, elbow=150),-90),
+ ('K abd-45 sh40 elb160',dict(K, shoulder_abd=-45, shoulder_flex=40, elbow=160),-90),
+ ('K abd-30 sh90 elb120',dict(K, shoulder_abd=-30, shoulder_flex=90, elbow=120),-90),
+]

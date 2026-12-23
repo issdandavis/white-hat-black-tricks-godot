@@ -1,0 +1,9 @@
+Z=dict(spine_total=0, neck=0, head_nod=0, shoulder_flex=0, shoulder_abd=0, elbow=0, hip_flex=0, hip_abd=0, knee=0, ankle=0, pelvis_tilt=0)
+C=dict(Z, hip_flex=90, knee=90, shoulder_flex=90)
+V=[('crawl base',C,90),
+ ('crawl knee110 hip100',dict(C, knee=110, hip_flex=100),90),
+ ('crawl knee120 hip110 spine15',dict(C, knee=120, hip_flex=110, spine_total=15),90),
+ ('crawl knee100 sh100 elb15 neck-30 head-20',dict(C, knee=100, shoulder_flex=100, elbow=15, neck=-30, head_nod=-20),90),
+ ('crawl knee110 sh95 spine10 neck-35 head-25 ankle-30',dict(C, knee=110, shoulder_flex=95, spine_total=10, neck=-35, head_nod=-25, ankle=-30),90),
+ ('crawl knee120 hip100 sh90 elb0 neck-40 head-20 spine20',dict(C, knee=120, hip_flex=100, neck=-40, head_nod=-20, spine_total=20),90),
+]
