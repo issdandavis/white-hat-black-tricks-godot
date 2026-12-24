@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Usage: choicescript serve|quicktest|randomtest|compile [args]   (operates on tools/choicescript/web/mygame)
+#   choicescript --game DIR <cmd>  : temporarily use DIR (containing scenes/) as the game via a symlinked workspace
+CS=/workspace/gamedev/tools/choicescript
+cd "$CS" || exit 1
+case "$1" in
+  serve) shift; exec node serve.js "$@";;
+  quicktest) shift; exec node quicktest.js "$@";;
+  randomtest) shift; exec node randomtest.js "$@";;
+  compile) shift; exec node compile.js "${1:-/workspace/gamedev/builds/choicescript/output.html}" "${@:2}";;
+  --version|version) echo "ChoiceScript $(git -C "$CS" describe --always --tags 2>/dev/null) ($(git -C "$CS" log -1 --format='%h %cs')) on node $(node -v)";;
+  *) echo "usage: choicescript serve|quicktest|randomtest|compile [out.html]|--version"; exit 1;;
+esac

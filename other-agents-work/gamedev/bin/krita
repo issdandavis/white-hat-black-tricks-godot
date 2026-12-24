@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Extracted AppImage (no FUSE needed). Settings kept in tools/krita/config so they survive box updates.
+export XDG_CONFIG_HOME=/workspace/gamedev/tools/krita/config
+mkdir -p "$XDG_CONFIG_HOME"
+exec /workspace/gamedev/tools/krita/squashfs-root/AppRun "$@"

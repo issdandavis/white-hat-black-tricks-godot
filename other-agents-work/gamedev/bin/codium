@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# VSCodium portable mode: tools/vscodium/data holds user-data + extensions
+exec /workspace/gamedev/tools/vscodium/bin/codium --no-sandbox "$@"

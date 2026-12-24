@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Pixelorama v1.2.4 (self-contained: ._sc_ next to binary keeps settings in the tool dir)
+BIN=/workspace/gamedev/tools/pixelorama/Pixelorama-Linux-64bit/Pixelorama.x86_64
+if [ "$1" = "--version" ]; then echo "Pixelorama v1.2.4 (Godot engine $("$BIN" --headless --version 2>/dev/null | tail -1))"; exit; fi
+exec "$BIN" "$@"

@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Godot 4.3-stable (self-contained: ._sc_ next to binary; data in tools/godot43/editor_data)
+# Use this to open Spiral Forge without upgrading its project files from 4.3.
+BIN=/workspace/gamedev/tools/godot43/Godot_v4.3-stable_linux.x86_64
+extra=()
+skip=0
+for a in "$@"; do case "$a" in --headless|--version|-h|--help|--rendering-driver|--rendering-method|--export-*|--doctor|--dump-*) skip=1;; esac; done
+if [ $skip = 0 ] && ! { command -v vulkaninfo >/dev/null && vulkaninfo --summary >/dev/null 2>&1; }; then
+  extra=(--rendering-driver opengl3)   # no Vulkan on this box -> OpenGL 3 / GL Compatibility
+fi
+exec "$BIN" "${extra[@]}" "$@"

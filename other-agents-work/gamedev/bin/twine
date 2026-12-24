@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Twine 2 portable. Prefs/story formats -> tools/twine/data ; story library ~/Twine -> projects/twine-library (symlink made by setup.sh)
+[ -e "$HOME/Twine" ] || ln -s /workspace/gamedev/projects/twine-library "$HOME/Twine"
+if [ "$1" = "--version" ]; then python3 -c 'import json,struct;f=open("/workspace/gamedev/tools/twine/resources/app.asar","rb");d=f.read(16);h=json.loads(f.read(struct.unpack("<I",d[12:16])[0]));e=h["files"]["package.json"];f.seek(8+struct.unpack("<I",d[4:8])[0]+int(e["offset"]));p=json.loads(f.read(e["size"]));print(p["productName"] if "productName" in p else p["name"],p["version"])'; exit; fi
+exec /workspace/gamedev/tools/twine/twine --no-sandbox --user-data-dir=/workspace/gamedev/tools/twine/data "$@"

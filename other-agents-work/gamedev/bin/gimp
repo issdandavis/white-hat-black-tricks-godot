@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Extracted AppImage (no FUSE needed). Settings kept in tools/gimp/config so they survive box updates.
+export XDG_CONFIG_HOME=/workspace/gamedev/tools/gimp/config
+mkdir -p "$XDG_CONFIG_HOME"
+exec /workspace/gamedev/tools/gimp/squashfs-root/AppRun "$@"
