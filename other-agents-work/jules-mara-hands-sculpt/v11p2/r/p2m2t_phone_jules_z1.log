@@ -1,0 +1,20 @@
+00:00.411  blend            | Read blend: "/workspace/jules-mara-hands-sculpt/v11p2/jules_p2m2.blend"
+22:52:54 | INFO: Data are loaded, start creating Blender stuff
+22:52:54 | INFO: glTF import finished in 0.28s
+/workspace/jules-mara-hands-sculpt/v11p2/phone_place_twist.py:33: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new('m'); m.use_nodes = True
+/workspace/jules-mara-hands-sculpt/v11p2/phone_place_twist.py:108: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w = bpy.data.worlds.new('w'); w.use_nodes = True
+00:01.260  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+00:26.769  render           | Saved: 'r/p2m2t_phone_jules_z1_fingerside.png'
+01:06.153  render           | Saved: 'r/p2m2t_phone_jules_z1_fingerlow.png'
+02:00.482  render           | Saved: 'r/p2m2t_phone_jules_z1_screen.png'
+02:52.756  render           | Saved: 'r/p2m2t_phone_jules_z1_under.png'
+PHONEPLACE {"center": [-0.1695, -0.3552, 1.2972], "n": [-0.0, 0.0, 1.0], "up": [-1.0, -0.0, 0.0], "palm": [-0.0, 0.0, 1.0], "thumb_tip": [-0.2143, -0.3621, 1.2894], "thumb_tip_above_screen": -0.0118, "fing_max_above_back": -0.002, "palm_surf": 0.0184, "thumb_tip_lateral": -0.0069, "thumb_tip_along_up": 0.0448}
+RENDERED r/p2m2t_phone_jules_z1_fingerside.png
+RENDERED r/p2m2t_phone_jules_z1_fingerlow.png
+RENDERED r/p2m2t_phone_jules_z1_screen.png
+RENDERED r/p2m2t_phone_jules_z1_under.png
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+
+Blender quit

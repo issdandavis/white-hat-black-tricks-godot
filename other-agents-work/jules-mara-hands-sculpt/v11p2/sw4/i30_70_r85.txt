@@ -1,0 +1,99 @@
+00:00.343  blend            | Read blend: "/workspace/jules-mara-hands-sculpt/v11p2/jules_p2m2.blend"
+20:51:39 | INFO: Data are loaded, start creating Blender stuff
+20:51:40 | INFO: glTF import finished in 0.25s
+/workspace/jules-mara-hands-sculpt/v11p2/phone_spread.py:30: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new('m'); m.use_nodes = True
+PHONE local mm: x=across width (+-36), up=along length (+-75), n=height; back plane n=-4.0, screen n=4.0
+index ( 35.0 -14.6 -28.0) ( 46.6  11.6 -25.6) ( 50.3  29.2  -7.2) ( 39.7  18.2  13.6)
+middle (  6.2 -15.3 -32.7) (  2.8  21.7 -29.6) (  0.2  47.6 -14.1) ( -0.7  77.7  -9.7)
+ring (-15.4 -22.0 -33.4) (-35.4   4.1 -34.1) (-49.4  21.5 -17.9) (-43.1   5.2   3.4)
+pinky (-35.9 -32.7 -28.0) (-53.2 -16.6 -25.4) (-61.9  -8.4 -13.0) (-55.0 -15.8   0.9)
+thumb ( 33.2 -87.4 -29.2) ( 44.2 -58.1 -15.3) ( 50.1 -18.2 -12.2) ( 44.8  21.9  -9.3)
+finger skin inside footprint: n max 18.2; count above back 134
+index skin n range -36.2..20.0  x range 25.4..60.6  inside footprint n max 18.2
+middle skin n range -40.1..-1.2  x range -9.8..19.4  inside footprint n max -1.2
+ring skin n range -41.3..9.5  x range -57.0..-10.9  inside footprint n max 0.6
+pinky skin n range -35.9..7.3  x range -68.7..-34.5  inside footprint n max -15.9
+palm skin n max 5.1  n 95pct -1.6
+index top-of-skin n by up bin -80:. -70:. -60:. -50:. -40:. -30:-31 -20:-12 -10:-11 0:-9 10:20 20:20 30:7 40:. 50:. 60:. 70:. 80:.
+middle top-of-skin n by up bin -80:. -70:. -60:. -50:. -40:. -30:. -20:-9 -10:-10 0:-13 10:-15 20:-10 30:-4 40:-1 50:-1 60:-1 70:-2 80:.
+ring top-of-skin n by up bin -80:. -70:. -60:. -50:. -40:. -30:-15 -20:-14 -10:1 0:9 10:10 20:-5 30:. 40:. 50:. 60:. 70:. 80:.
+pinky top-of-skin n by up bin -80:. -70:. -60:. -50:-24 -40:-12 -30:1 -20:6 -10:-2 0:. 10:. 20:. 30:. 40:. 50:. 60:. 70:. 80:.
+thumb top-of-skin n by up bin -80:1 -70:-1 -60:-2 -50:-2 -40:-2 -30:-1 -20:-1 -10:0 0:1 10:-1 20:. 30:. 40:. 50:. 60:. 70:. 80:.
+palm verts n>back-4:
+   [-35.1 -64.5  -2.6] ['hand_r']
+   [-25.4 -51.8  -3.6] ['hand_r']
+   [ 28.5 -54.3  -4.1] ['hand_r']
+   [-27.8 -85.5   0.5] ['hand_r']
+   [-27.8 -85.5   0.5] ['hand_r']
+   [ 21.  -58.6  -2.4] ['hand_r']
+   [ 16.3 -76.7   2.7] ['hand_r']
+   [  9.9 -79.8  -3.7] ['hand_r']
+   [-20.1 -77.7   1.2] ['hand_r']
+   [-22.4 -64.6  -1.4] ['hand_r']
+   [ -16.5 -108.6   -4.3] ['hand_r']
+   [-33.3 -74.1  -1. ] ['hand_r']
+   [  20.2 -105.5   -3.1] ['hand_r']
+   [ -16.8 -101.3   -0. ] ['hand_r']
+   [-17.4 -91.5   2.6] ['hand_r']
+   [-17.4 -91.5   2.6] ['hand_r']
+   [  15.  -103.9   -1.2] ['hand_r']
+   [ 12.9 -94.7  -0.5] ['hand_r']
+   [ 12.9 -94.7  -0.5] ['hand_r']
+   [ 22.1 -97.7   5.1] ['hand_r', 'thumb_01_r']
+   [-11.5 -93.8  -0.2] ['hand_r']
+   [ -10.4 -107.1   -4. ] ['hand_r']
+   [ 11.3 -87.5  -2. ] ['hand_r']
+   [ 16.3 -91.5   3.4] ['thumb_01_r', 'hand_r']
+   [-21.3 -71.2   0. ] ['hand_r']
+   [-26.7 -75.9   0.2] ['hand_r']
+   [-18.8 -84.6   2.1] ['hand_r']
+   [-27.6 -71.1  -0.4] ['hand_r']
+   [-34.2 -69.3  -1.7] ['hand_r']
+   [-28.8 -64.6  -2. ] ['hand_r']
+   [-30.9 -51.2  -4.1] ['hand_r']
+   [-11.5 -93.8  -0.2] ['hand_r']
+   [ 16.3 -91.5   3.4] ['thumb_01_r', 'hand_r']
+   [-35.7 -57.6  -3.7] ['hand_r']
+   [-30.2 -58.2  -2.8] ['hand_r']
+   [-23.9 -58.2  -2.2] ['hand_r']
+   [ -16.7 -104.9   -2.2] ['hand_r']
+   [ 19.  -63.9  -1.7] ['hand_r', 'thumb_01_r']
+   [-30.5 -79.8  -0.1] ['hand_r']
+   [-22.6 -88.5   1.6] ['hand_r']
+   [-32.3 -80.1  -3.2] ['hand_r']
+   [-30.2 -87.9  -1.6] ['hand_r']
+   [-24.6 -99.5  -3.7] ['hand_r']
+   [-24.7 -95.8  -1.6] ['hand_r']
+   [ -10.  -103.8   -2.9] ['hand_r']
+   [-25.  -90.9  -0.5] ['hand_r']
+   [  10.3 -100.8   -4. ] ['hand_r']
+   [  11.2 -105.4   -4. ] ['hand_r']
+   [ 24.8 -56.6  -3.5] ['hand_r']
+   [ 18.4 -67.8   0.7] ['hand_r']
+   [ 17.6 -59.8  -3.5] ['hand_r']
+   [-25.4 -82.8   1.3] ['hand_r']
+   [-30.2 -87.9  -1.6] ['hand_r']
+   [-22.6 -88.5   1.6] ['hand_r']
+   [  9.2 -96.3  -4. ] ['hand_r']
+   [ 15.  -69.3  -1.6] ['hand_r']
+   [ 13.2 -78.5  -0.2] ['hand_r']
+   [-13.8 -79.1  -1. ] ['hand_r']
+   [-12.5 -86.1  -0.8] ['hand_r']
+   [ 14.6 -85.7   1.8] ['hand_r']
+   [ 17.6 -82.6   4.7] ['thumb_01_r', 'hand_r']
+   [  9.2 -96.3  -4. ] ['hand_r']
+   [  21.2 -101.5    1.2] ['thumb_01_r', 'hand_r']
+   [ 11.9 -70.4  -4.2] ['hand_r']
+   [-15.6 -71.1  -2.3] ['hand_r']
+   [-16.7 -64.6  -3.3] ['hand_r']
+   [-17.1 -96.4   1.4] ['hand_r']
+   [-11.1 -98.7  -1.4] ['hand_r']
+   [ 14.  -99.3  -1. ] ['hand_r']
+   [ 17.6 -96.2   3. ] ['thumb_01_r', 'hand_r']
+   [  18.7 -100.9    2.6] ['hand_r']
+   [-18.5 -57.6  -3.7] ['hand_r']
+palm in footprint n max 0.704612750520741 count 379
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+
+Blender quit

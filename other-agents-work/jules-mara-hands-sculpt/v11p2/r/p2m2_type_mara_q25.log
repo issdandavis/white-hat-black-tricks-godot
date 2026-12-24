@@ -1,0 +1,19 @@
+00:00.350  blend            | Read blend: "/workspace/jules-mara-hands-sculpt/v11p2/mara_p2m2.blend"
+23:23:41 | INFO: Data are loaded, start creating Blender stuff
+23:23:42 | INFO: glTF import finished in 0.23s
+/workspace/jules-mara-hands-sculpt/v11p2/pose_preview_v11s.py:79: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new('m'); m.use_nodes = True
+/workspace/jules-mara-hands-sculpt/v11p2/pose_preview_v11s.py:190: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w = bpy.data.worlds.new('w'); w.use_nodes = True
+00:01.416  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+00:46.959  render           | Saved: 'r/p2m2_type_mara_q25_close_side.png'
+01:47.001  render           | Saved: 'r/p2m2_type_mara_q25_close_top.png'
+02:48.790  render           | Saved: 'r/p2m2_type_mara_q25_over.png'
+LOWEST {"l": [[0.112, -0.533, 0.787], [0.088, -0.54, 0.787], [0.13, -0.499, 0.787], [0.114, -0.533, 0.787], [0.112, -0.536, 0.787], [0.11, -0.533, 0.787]], "r": [[-0.112, -0.533, 0.787], [-0.088, -0.54, 0.787], [-0.112, -0.536, 0.787], [-0.114, -0.533, 0.787], [-0.114, -0.535, 0.787], [-0.13, -0.499, 0.787]]}
+TIPS {"l": {"index": [0.054, -0.529, 0.793], "middle": [0.089, -0.545, 0.787], "ring": [0.113, -0.534, 0.791], "pinky": [0.13, -0.499, 0.793], "thumb": [0.08, -0.496, 0.794], "wrist": [0.085, -0.388, 0.836], "fwd": [0.0, -0.99, -0.14], "palm": [-0.16, 0.14, -0.98]}, "r": {"index": [-0.054, -0.529, 0.793], "middle": [-0.089, -0.545, 0.787], "ring": [-0.113, -0.534, 0.791], "pinky": [-0.13, -0.499, 0.793], "thumb": [-0.08, -0.496, 0.794], "wrist": [-0.085, -0.388, 0.836], "fwd": [0.0, -0.99, -0.14], "palm": [0.16, 0.14, -0.98]}}
+RENDERED r/p2m2_type_mara_q25_close_side.png
+RENDERED r/p2m2_type_mara_q25_close_top.png
+RENDERED r/p2m2_type_mara_q25_over.png
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+
+Blender quit
