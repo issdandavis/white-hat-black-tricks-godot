@@ -1,0 +1,18 @@
+00:00.394  blend            | Read blend: "/workspace/jules-mara-hands-sculpt/mara_sculpt_v8.blend"
+05:05:39 | INFO: Data are loaded, start creating Blender stuff
+05:05:39 | INFO: glTF import finished in 0.24s
+/workspace/jules-mara-hands-sculpt/scripts/phone_place.py:27: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new('m'); m.use_nodes = True
+/workspace/jules-mara-hands-sculpt/scripts/phone_place.py:102: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w = bpy.data.worlds.new('w'); w.use_nodes = True
+00:01.146  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+01:39.497  render           | Saved: 'preview/v8/phone_c1_side.png'
+03:38.511  render           | Saved: 'preview/v8/phone_c1_edge.png'
+05:39.234  render           | Saved: 'preview/v8/phone_c1_back.png'
+PHONEPLACE {"center": [-0.1382, -0.2074, 1.2089], "n": [-0.09, 0.819, 0.566], "up": [0.15, -0.551, 0.821], "palm": [-0.09, 0.819, 0.566], "thumb_tip": [-0.193, -0.2166, 1.2431], "thumb_tip_above_screen": 0.0127, "fing_max_above_back": 0.0052, "palm_surf": 0.0263, "thumb_tip_lateral": 0.0579, "thumb_tip_along_up": 0.0248}
+RENDERED preview/v8/phone_c1_side.png
+RENDERED preview/v8/phone_c1_edge.png
+RENDERED preview/v8/phone_c1_back.png
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+
+Blender quit
