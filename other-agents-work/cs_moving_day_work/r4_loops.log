@@ -1,0 +1,35 @@
+WROTE /workspace/college-hacker-game/art-work/cutscenes/moving_day_test/loops/md25_breath_up.png (np.int64(723), np.int64(359), np.int64(899), np.int64(523))
+WROTE /workspace/college-hacker-game/art-work/cutscenes/moving_day_test/loops/md25_blink_closed.png (np.int64(974), np.int64(446), np.int64(576), np.int64(138))
+WROTE /workspace/college-hacker-game/art-work/cutscenes/last_bus_stop/loops/lb17_breath_up.png (np.int64(468), np.int64(448), np.int64(1187), np.int64(424))
+WROTE /workspace/college-hacker-game/art-work/cutscenes/last_bus_stop/loops/lb17_blink_closed.png (np.int64(239), np.int64(302), np.int64(1934), np.int64(414))
+WROTE /workspace/college-hacker-game/art-work/cutscenes/last_bus_stop/loops/lb19_blink_open.png (np.int64(1401), np.int64(394), np.int64(288), np.int64(341))
+WROTE /workspace/college-hacker-game/art-work/cutscenes/last_bus_stop/loops/lb19_blink_half.png (np.int64(174), np.int64(53), np.int64(2034), np.int64(702))
+WROTE /workspace/college-hacker-game/art-work/cutscenes/moving_day_test/loops/md02_strap_shift.png (0, 0, 2208, 1242)
+Traceback (most recent call last):
+  File "/workspace/college-hacker-game/art-work/src/cutscenes/md_loops.py", line 75, in <module>
+    main()
+    ~~~~^^
+  File "/workspace/college-hacker-game/art-work/src/cutscenes/md_loops.py", line 71, in main
+    json.dump(dict(note="overlay frames are RGBA PNGs the size of the changed box; place each at (x, y) in the 2208x1242 master space, scaled with the panel", loops=loops), open(f"{A}/{folder}/loops/loops.json", "w"), indent=1)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/json/__init__.py", line 179, in dump
+    for chunk in iterable:
+                 ^^^^^^^^
+  File "/usr/lib/python3.13/json/encoder.py", line 433, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/usr/lib/python3.13/json/encoder.py", line 407, in _iterencode_dict
+    yield from chunks
+  File "/usr/lib/python3.13/json/encoder.py", line 407, in _iterencode_dict
+    yield from chunks
+  File "/usr/lib/python3.13/json/encoder.py", line 407, in _iterencode_dict
+    yield from chunks
+  File "/usr/lib/python3.13/json/encoder.py", line 326, in _iterencode_list
+    yield from chunks
+  File "/usr/lib/python3.13/json/encoder.py", line 407, in _iterencode_dict
+    yield from chunks
+  File "/usr/lib/python3.13/json/encoder.py", line 440, in _iterencode
+    o = _default(o)
+  File "/usr/lib/python3.13/json/encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+                    f'is not JSON serializable')
+TypeError: Object of type int64 is not JSON serializable

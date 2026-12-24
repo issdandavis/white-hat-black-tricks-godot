@@ -1,0 +1,84 @@
+/workspace/college-hacker-game/art-work/src/cutscenes/md_render.py:453: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  glass = bpy.data.materials.new("busglass"); glass.use_nodes = True
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+15:06:28 | INFO: Data are loaded, start creating Blender stuff
+15:06:28 | INFO: Blender create Mesh node Mara_Apron
+15:06:28 | INFO: Blender create Mesh node Torus.002
+15:06:28 | INFO: Blender create Mesh node Torus.001
+15:06:28 | INFO: Blender create Mesh node Mara_ApronPocket
+15:06:28 | INFO: Blender create Mesh node astrap.001
+15:06:28 | INFO: Blender create Mesh node astrap
+15:06:28 | INFO: Blender create Mesh node Cube.002
+15:06:28 | INFO: Blender create Mesh node Cube.001
+15:06:28 | INFO: Blender create Mesh node base.008
+15:06:28 | INFO: Blender create Mesh node base
+15:06:28 | INFO: Blender create Mesh node Mara_Brow_L
+15:06:28 | INFO: Blender create Mesh node Mara_Brow_R
+15:06:28 | INFO: Blender create Mesh node Mara_BrowStrands_L
+15:06:28 | INFO: Blender create Mesh node Mara_BrowStrands_R
+15:06:28 | INFO: Blender create Mesh node Sphere.004
+15:06:28 | INFO: Blender create Mesh node Sphere.005
+15:06:28 | INFO: Blender create Mesh node Sphere.006
+15:06:28 | INFO: Blender create Mesh node Sphere
+15:06:28 | INFO: Blender create Mesh node Sphere.002
+15:06:28 | INFO: Blender create Mesh node base.007
+15:06:28 | INFO: Blender create Mesh node Sphere.007
+15:06:28 | INFO: Blender create Mesh node Mara_HairCards
+15:06:29 | INFO: Blender create Mesh node Torus
+15:06:29 | INFO: Blender create Mesh node base.002
+15:06:29 | INFO: Blender create Mesh node base.001
+15:06:29 | INFO: Blender create Mesh node base.005
+15:06:29 | INFO: Blender create Mesh node Mara_Shoes
+15:06:29 | INFO: Blender create Mesh node sole.002
+15:06:29 | INFO: Blender create Mesh node sole.003
+15:06:29 | INFO: Blender create Mesh node base.004
+15:06:29 | INFO: glTF import finished in 1.52s
+15:06:30 | INFO: Data are loaded, start creating Blender stuff
+15:06:30 | INFO: Blender create Mesh node Cube.001
+15:06:30 | INFO: Blender create Mesh node Cube.002
+15:06:30 | INFO: Blender create Mesh node base
+15:06:31 | INFO: Blender create Mesh node Jules_Brow_L
+15:06:31 | INFO: Blender create Mesh node Jules_Brow_R
+15:06:31 | INFO: Blender create Mesh node Jules_BrowStrands_L.001
+15:06:31 | INFO: Blender create Mesh node Jules_BrowStrands_R.001
+15:06:31 | INFO: Blender create Mesh node base.008
+15:06:31 | INFO: Blender create Mesh node Jules_CapBrim
+15:06:31 | INFO: Blender create Mesh node Sphere.004
+15:06:31 | INFO: Blender create Mesh node Cylinder.001
+15:06:31 | INFO: Blender create Mesh node Cylinder
+15:06:31 | INFO: Blender create Mesh node Sphere
+15:06:31 | INFO: Blender create Mesh node Sphere.002
+15:06:31 | INFO: Blender create Mesh node base.007
+15:06:31 | INFO: Blender create Mesh node Jules_HairCards.001
+15:06:31 | INFO: Blender create Mesh node base.004
+15:06:31 | INFO: Blender create Mesh node Torus
+15:06:31 | INFO: Blender create Mesh node base.005
+15:06:32 | INFO: Blender create Mesh node base.002
+15:06:32 | INFO: Blender create Mesh node base.001
+15:06:32 | INFO: Blender create Mesh node Jules_Shoes.001
+15:06:32 | INFO: Blender create Mesh node sole.002
+15:06:32 | INFO: Blender create Mesh node sole.003
+15:06:32 | INFO: Blender create Mesh node strap.001
+15:06:32 | INFO: Blender create Mesh node strap
+15:06:32 | INFO: Blender create Mesh node Torus.001
+15:06:32 | INFO: Blender create Mesh node Cube.003
+15:06:33 | INFO: glTF import finished in 3.23s
+09:09.977  render           | Saved: '/workspace/cs_moving_day_work/passes/lb4j_depth.exr'
+09:10.048  render           | Saved: '/workspace/cs_moving_day_work/passes/lb4j_alpha.exr'
+09:10.155  render           | Saved: '/workspace/cs_moving_day_work/passes/lb4j_albedo.exr'
+09:10.255  render           | Saved: '/workspace/cs_moving_day_work/passes/lb4j_index.exr'
+09:10.354  render           | Saved: '/workspace/cs_moving_day_work/passes/lb4j_normal.exr'
+09:10.461  render           | Saved: '/workspace/cs_moving_day_work/passes/lb4j_ddir.exr'
+09:10.533  render           | Saved: '/workspace/cs_moving_day_work/passes/lb4j_dind.exr'
+09:10.582  render           | Saved: '/workspace/cs_moving_day_work/passes/lb4j_image.exr'
+HEADPOS Mara_Rig (-0.96, -1.99, 1.94)
+HEADPOS Jules_Rig (0.02, -3.46, 2.06)
+META {'w': 2208, 'h': 1242, 'horizon_row': 614.328731417656, 'lens': 62.0, 'roll': 0, 'sun_xy': [-13427.146682739258, -1764.8503203392029], 'sun_in_front': False}
+rendered lb4j
+WROTE passes lb4j {'image': (1242, 2208, 4), 'alpha': (1242, 2208, 4), 'depth': (1242, 2208, 4), 'normal': (1242, 2208, 4), 'index': (1242, 2208, 4), 'albedo': (1242, 2208, 4), 'ddir': (1242, 2208, 4), 'dind': (1242, 2208, 4)}
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+
+Blender quit
