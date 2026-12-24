@@ -1,0 +1,57 @@
+00:00.351  blend            | Read blend: "/workspace/jules-mara-hands-sculpt/v11p2/jules_p2ans.blend"
+FILE jules_p2ans.blend
+edges by face count Counter({2: 51385, 1: 2398})
+index folds 11
+    fold (167, 546, 34370, ['index_02_r', 'index_02_r'])
+    fold (130, 630, 28810, ['index_03_r', 'index_03_r'])
+    fold (106, 651, 34055, ['index_03_r', 'index_03_r'])
+    fold (103, 660, 34028, ['index_03_r', 'index_03_r'])
+    fold (176, 2046, 34369, ['index_02_r', 'index_02_r'])
+    fold (105, 2407, 28787, ['index_03_r', 'index_03_r'])
+    fold (116, 28786, 28787, ['index_03_r', 'index_03_r'])
+    fold (113, 28789, 28790, ['index_03_r', 'index_03_r'])
+   close pairs by other-face group: {('index', 'same'): 189, ('index', 'perp'): 2, ('hand_r', 'same'): 1, ('index', 'opp'): 6}
+     ex ('index', 'same') (379, 34047, 0.56, (np.float64(-0.539), np.float64(-0.391), np.float64(1.023)))
+     ex ('index', 'perp') (631, 28786, 0.43, (np.float64(-0.551), np.float64(-0.385), np.float64(1.014)))
+     ex ('hand_r', 'same') (26125, 25761, 0.58, (np.float64(-0.528), np.float64(-0.328), np.float64(1.072)))
+     ex ('index', 'opp') (34366, 34369, 0.41, (np.float64(-0.535), np.float64(-0.368), np.float64(1.044)))
+middle folds 0
+   close pairs by other-face group: {('middle', 'same'): 174, ('index', 'same'): 1, ('ring', 'same'): 3, ('ring', 'perp'): 1, ('middle', 'perp'): 4}
+     ex ('middle', 'same') (719, 28618, 0.45, (np.float64(-0.569), np.float64(-0.337), np.float64(1.003)))
+     ex ('index', 'same') (2811, 34960, 0.52, (np.float64(-0.542), np.float64(-0.323), np.float64(1.051)))
+     ex ('ring', 'same') (2871, 27429, 0.59, (np.float64(-0.562), np.float64(-0.302), np.float64(1.036)))
+     ex ('ring', 'perp') (27429, 26710, 0.57, (np.float64(-0.561), np.float64(-0.301), np.float64(1.036)))
+     ex ('middle', 'perp') (28558, 28582, 0.5, (np.float64(-0.579), np.float64(-0.363), np.float64(0.985)))
+ring folds 12
+    fold (179, 1076, 32780, ['ring_02_r', 'ring_02_r'])
+    fold (108, 1326, 32030, ['ring_03_r', 'ring_03_r'])
+    fold (123, 1326, 1327, ['ring_03_r', 'ring_03_r'])
+    fold (121, 2864, 26644, ['pinky_01_r', 'pinky_01_r'])
+    fold (107, 2890, 26650, ['pinky_01_r', 'pinky_01_r'])
+    fold (122, 26646, 27417, ['pinky_01_r', 'pinky_01_r'])
+    fold (116, 31814, 31815, ['ring_03_r', 'ring_03_r'])
+    fold (111, 31860, 31861, ['ring_03_r', 'ring_03_r'])
+   close pairs by other-face group: {('ring', 'same'): 218, ('ring', 'perp'): 4, ('ring', 'opp'): 13, ('pinky', 'same'): 34, ('pinky', 'opp'): 1, ('pinky', 'perp'): 2}
+     ex ('ring', 'same') (1076, 32737, 0.58, (np.float64(-0.586), np.float64(-0.307), np.float64(1.001)))
+     ex ('ring', 'perp') (1127, 31861, 0.34, (np.float64(-0.59), np.float64(-0.334), np.float64(0.971)))
+     ex ('ring', 'opp') (1326, 31846, 0.4, (np.float64(-0.589), np.float64(-0.334), np.float64(0.972)))
+     ex ('pinky', 'same') (2864, 27412, 0.5, (np.float64(-0.566), np.float64(-0.277), np.float64(1.028)))
+     ex ('pinky', 'opp') (2891, 26646, 0.53, (np.float64(-0.569), np.float64(-0.278), np.float64(1.03)))
+     ex ('pinky', 'perp') (27338, 31599, 0.35, (np.float64(-0.57), np.float64(-0.278), np.float64(1.031)))
+pinky folds 10
+    fold (114, 1767, 30707, ['pinky_03_r', 'pinky_03_r'])
+    fold (161, 1774, 28090, ['pinky_03_r', 'pinky_03_r'])
+    fold (121, 2864, 26644, ['pinky_01_r', 'pinky_01_r'])
+    fold (107, 2890, 26650, ['pinky_01_r', 'pinky_01_r'])
+    fold (122, 26646, 27417, ['pinky_01_r', 'pinky_01_r'])
+    fold (120, 28087, 30676, ['pinky_03_r', 'pinky_03_r'])
+    fold (162, 28092, 30687, ['pinky_03_r', 'pinky_03_r'])
+    fold (118, 28096, 28097, ['pinky_03_r', 'pinky_03_r'])
+   close pairs by other-face group: {('pinky', 'same'): 320, ('pinky', 'perp'): 53, ('ring', 'perp'): 8, ('pinky', 'opp'): 15}
+     ex ('pinky', 'same') (1469, 31653, 0.55, (np.float64(-0.572), np.float64(-0.285), np.float64(1.011)))
+     ex ('pinky', 'perp') (1470, 26650, 0.42, (np.float64(-0.569), np.float64(-0.278), np.float64(1.029)))
+     ex ('ring', 'perp') (1471, 26647, 0.35, (np.float64(-0.568), np.float64(-0.278), np.float64(1.029)))
+     ex ('pinky', 'opp') (1777, 2641, 0.34, (np.float64(-0.585), np.float64(-0.293), np.float64(0.984)))
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+
+Blender quit

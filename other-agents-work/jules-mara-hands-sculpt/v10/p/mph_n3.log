@@ -1,0 +1,20 @@
+00:00.336  blend            | Read blend: "/workspace/jules-mara-hands-sculpt/v10/mara_v10dns.blend"
+09:32:18 | INFO: Data are loaded, start creating Blender stuff
+09:32:18 | INFO: glTF import finished in 0.23s
+/workspace/jules-mara-hands-sculpt/scripts/phone_place.py:27: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new('m'); m.use_nodes = True
+/workspace/jules-mara-hands-sculpt/scripts/phone_place.py:102: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w = bpy.data.worlds.new('w'); w.use_nodes = True
+00:01.005  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+00:49.121  render           | Saved: 'p/mph_n3_side.png'
+01:48.912  render           | Saved: 'p/mph_n3_screen.png'
+02:49.419  render           | Saved: 'p/mph_n3_under.png'
+03:26.165  render           | Saved: 'p/mph_n3_thumbside.png'
+PHONEPLACE {"center": [-0.1455, -0.2789, 1.1665], "n": [0.0, 0.0, 1.0], "up": [0.0, -1.0, 0.0], "palm": [0.0, 0.0, 1.0], "thumb_tip": [-0.2015, -0.3005, 1.1668], "thumb_tip_above_screen": -0.0037, "fing_max_above_back": 0.0016, "palm_surf": 0.0171, "thumb_tip_lateral": 0.0561, "thumb_tip_along_up": 0.0215}
+RENDERED p/mph_n3_side.png
+RENDERED p/mph_n3_screen.png
+RENDERED p/mph_n3_under.png
+RENDERED p/mph_n3_thumbside.png
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+
+Blender quit

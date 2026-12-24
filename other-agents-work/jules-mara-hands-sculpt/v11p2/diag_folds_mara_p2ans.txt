@@ -1,0 +1,63 @@
+00:00.317  blend            | Read blend: "/workspace/jules-mara-hands-sculpt/v11p2/mara_p2ans.blend"
+FILE mara_p2ans.blend
+edges by face count Counter({2: 51998, 1: 2504})
+index folds 6
+    fold (109, 688, 689, ['index_03_r', 'index_03_r'])
+    fold (158, 2104, 34813, ['index_02_r', 'index_02_r'])
+    fold (105, 2465, 29231, ['index_03_r', 'index_03_r'])
+    fold (103, 29233, 29234, ['index_03_r', 'index_03_r'])
+    fold (134, 30313, 30314, ['index_02_r', 'index_02_r'])
+    fold (127, 30314, 30315, ['index_02_r', 'index_02_r'])
+   close pairs by other-face group: {('index', 'same'): 338, ('index', 'perp'): 33, ('hand_r', 'same'): 1, ('middle', 'same'): 1}
+     ex ('index', 'same') (407, 28018, 0.54, (np.float64(-0.467), np.float64(-0.251), np.float64(0.948)))
+     ex ('index', 'perp') (706, 2457, 0.54, (np.float64(-0.474), np.float64(-0.298), np.float64(0.915)))
+     ex ('hand_r', 'same') (26569, 26205, 0.54, (np.float64(-0.454), np.float64(-0.255), np.float64(0.964)))
+     ex ('middle', 'same') (27160, 27151, 0.6, (np.float64(-0.469), np.float64(-0.247), np.float64(0.946)))
+middle folds 7
+    fold (103, 2545, 28991, ['middle_03_r', 'middle_03_r'])
+    fold (146, 27159, 34290, ['middle_01_r', 'middle_01_r'])
+    fold (167, 27681, 29871, ['ring_01_r', 'ring_01_r'])
+    fold (101, 28439, 28440, ['middle_01_r', 'middle_01_r'])
+    fold (131, 28985, 28986, ['middle_03_r', 'middle_03_r'])
+    fold (123, 28993, 28994, ['middle_03_r', 'middle_03_r'])
+    fold (178, 29870, 29871, ['ring_01_r', 'ring_01_r'])
+   close pairs by other-face group: {('middle', 'same'): 364, ('index', 'same'): 2, ('middle', 'perp'): 22, ('ring', 'same'): 6, ('ring', 'perp'): 3}
+     ex ('middle', 'same') (775, 29086, 0.49, (np.float64(-0.485), np.float64(-0.238), np.float64(0.931)))
+     ex ('index', 'same') (2869, 35404, 0.53, (np.float64(-0.466), np.float64(-0.249), np.float64(0.947)))
+     ex ('middle', 'perp') (2901, 27110, 0.59, (np.float64(-0.479), np.float64(-0.233), np.float64(0.936)))
+     ex ('ring', 'same') (2929, 27873, 0.52, (np.float64(-0.483), np.float64(-0.23), np.float64(0.936)))
+     ex ('ring', 'perp') (2929, 27108, 0.58, (np.float64(-0.483), np.float64(-0.23), np.float64(0.936)))
+ring folds 20
+    fold (173, 1134, 33224, ['ring_02_r', 'ring_02_r'])
+    fold (110, 1181, 33083, ['ring_03_r', 'ring_03_r'])
+    fold (113, 1453, 32267, ['ring_03_r', 'ring_03_r'])
+    fold (107, 1462, 32240, ['ring_03_r', 'ring_03_r'])
+    fold (111, 1463, 28761, ['ring_03_r', 'ring_03_r'])
+    fold (132, 2922, 27088, ['pinky_01_r', 'pinky_01_r'])
+    fold (177, 2922, 27860, ['pinky_01_r', 'pinky_01_r'])
+    fold (109, 2948, 27094, ['pinky_01_r', 'pinky_01_r'])
+   close pairs by other-face group: {('ring', 'same'): 420, ('ring', 'perp'): 22, ('middle', 'perp'): 6, ('pinky', 'same'): 39, ('pinky', 'perp'): 7, ('middle', 'same'): 3, ('pinky', 'opp'): 4, ('ring', 'opp'): 10}
+     ex ('ring', 'same') (1134, 33181, 0.45, (np.float64(-0.502), np.float64(-0.232), np.float64(0.906)))
+     ex ('ring', 'perp') (1219, 32973, 0.59, (np.float64(-0.503), np.float64(-0.254), np.float64(0.892)))
+     ex ('middle', 'perp') (2252, 27157, 0.46, (np.float64(-0.485), np.float64(-0.231), np.float64(0.938)))
+     ex ('pinky', 'same') (2922, 32079, 0.24, (np.float64(-0.485), np.float64(-0.21), np.float64(0.931)))
+     ex ('pinky', 'perp') (2948, 27778, 0.23, (np.float64(-0.488), np.float64(-0.21), np.float64(0.932)))
+     ex ('middle', 'same') (27111, 3495, 0.48, (np.float64(-0.479), np.float64(-0.232), np.float64(0.937)))
+pinky folds 15
+    fold (156, 1832, 28534, ['pinky_03_r', 'pinky_03_r'])
+    fold (152, 2695, 28541, ['pinky_03_r', 'pinky_03_r'])
+    fold (165, 2698, 28532, ['pinky_03_r', 'pinky_03_r'])
+    fold (132, 2922, 27088, ['pinky_01_r', 'pinky_01_r'])
+    fold (177, 2922, 27860, ['pinky_01_r', 'pinky_01_r'])
+    fold (109, 2948, 27094, ['pinky_01_r', 'pinky_01_r'])
+    fold (104, 3518, 27807, ['pinky_01_r', 'pinky_01_r'])
+    fold (129, 27090, 27861, ['pinky_01_r', 'pinky_01_r'])
+   close pairs by other-face group: {('pinky', 'same'): 661, ('pinky', 'perp'): 114, ('ring', 'perp'): 10, ('ring', 'same'): 5, ('pinky', 'opp'): 14}
+     ex ('pinky', 'same') (1516, 2922, 0.59, (np.float64(-0.484), np.float64(-0.209), np.float64(0.93)))
+     ex ('pinky', 'perp') (1516, 27088, 0.57, (np.float64(-0.484), np.float64(-0.209), np.float64(0.93)))
+     ex ('ring', 'perp') (1516, 3519, 0.57, (np.float64(-0.484), np.float64(-0.209), np.float64(0.93)))
+     ex ('ring', 'same') (1529, 27091, 0.25, (np.float64(-0.487), np.float64(-0.211), np.float64(0.931)))
+     ex ('pinky', 'opp') (27860, 32079, 0.09, (np.float64(-0.486), np.float64(-0.21), np.float64(0.931)))
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+
+Blender quit

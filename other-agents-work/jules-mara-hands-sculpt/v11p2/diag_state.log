@@ -1,0 +1,310 @@
+00:00.679  blend            | Read blend: "/workspace/jules-mara-hands-sculpt/v11p2/mara_p2ans.blend"
+/workspace/jules-mara-hands-sculpt/v11p2/diag_state.py:39: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if m and m.use_nodes:
+00:01.836  blend            | Read blend: "/workspace/jules-mara-hands-sculpt/v11p2/mara_p2d.blend"
+===== mara_p2ans.blend body Mara_Body verts 19013
+ shape keys: ['Basis', 'exp_smirk', 'exp_laugh', 'exp_shock', 'exp_deadpan', 'exp_worried', 'blink_L', 'blink_R', 'viseme_PP', 'viseme_FF', 'viseme_TH', 'viseme_DD', 'viseme_kk', 'viseme_CH', 'viseme_SS', 'viseme_nn', 'viseme_RR', 'viseme_aa', 'viseme_E', 'viseme_I', 'viseme_O', 'viseme_U', 'fx_brow_inner_up', 'fx_brow_down_L', 'fx_brow_down_R', 'fx_brow_up_L', 'fx_brow_up_R', 'fx_eye_wide_L', 'fx_eye_wide_R', 'fx_squint_L', 'fx_squint_R', 'fx_jaw_open', 'fx_smile', 'fx_smile_L', 'fx_smile_R', 'fx_frown', 'fx_pucker', 'fx_press', 'fx_sneer'] values [1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] use_relative True
+ custom normals: False autosmooth? None
+ modifiers: [('ARMATURE', 'Armature', None, True)]
+ mats: ['Mara_Skin_GLB', 'Mara_Face_GLB']
+ objs: ['Icosphere', 'Mara_Apron', 'Mara_ApronBow_L', 'Mara_ApronBow_R', 'Mara_ApronPocket', 'Mara_ApronStrap_L', 'Mara_ApronStrap_R', 'Mara_ApronTail_L', 'Mara_ApronTail_R', 'Mara_ApronTies', 'Mara_Body', 'Mara_BrowStrands_L', 'Mara_BrowStrands_R', 'Mara_Brow_L', 'Mara_Brow_R', 'Mara_Button_1', 'Mara_Button_2', 'Mara_Button_3', 'Mara_Eye_L', 'Mara_Eye_R', 'Mara_Hair', 'Mara_HairBun', 'Mara_HairCards', 'Mara_HairTie', 'Mara_Lashes', 'Mara_Mouth', 'Mara_Pants', 'Mara_Shoes', 'Mara_Sole_L', 'Mara_Sole_R', 'Mara_Top', 'mara_Nail_index_l', 'mara_Nail_index_r', 'mara_Nail_middle_l', 'mara_Nail_middle_r', 'mara_Nail_pinky_l', 'mara_Nail_pinky_r', 'mara_Nail_ring_l', 'mara_Nail_ring_r', 'mara_Nail_thumb_l', 'mara_Nail_thumb_r']
+ hidden render: []
+ mesh verts vs basis max diff mm 0.0
+ evaluated verts 19013 vs mesh max diff mm 338.3282
+   key exp_smirk differs from basis max mm 18.926 n 14301
+   key exp_laugh differs from basis max mm 27.124 n 14943
+   key exp_shock differs from basis max mm 35.589 n 14863
+   key exp_deadpan differs from basis max mm 9.642 n 14305
+   key exp_worried differs from basis max mm 9.642 n 14477
+   key blink_L differs from basis max mm 10.991 n 13254
+   key blink_R differs from basis max mm 10.991 n 13254
+   key viseme_PP differs from basis max mm 9.642 n 13843
+   key viseme_FF differs from basis max mm 9.642 n 14395
+   key viseme_TH differs from basis max mm 10.917 n 14385
+   key viseme_DD differs from basis max mm 13.256 n 14385
+   key viseme_kk differs from basis max mm 14.951 n 14385
+   key viseme_CH differs from basis max mm 17.718 n 14439
+   key viseme_SS differs from basis max mm 9.642 n 14371
+   key viseme_nn differs from basis max mm 9.642 n 14385
+   key viseme_RR differs from basis max mm 14.096 n 14439
+   key viseme_aa differs from basis max mm 31.402 n 14377
+   key viseme_E differs from basis max mm 17.937 n 14385
+   key viseme_I differs from basis max mm 11.696 n 14429
+   key viseme_O differs from basis max mm 25.279 n 14439
+   key viseme_U differs from basis max mm 24.943 n 14439
+   key fx_brow_inner_up differs from basis max mm 9.642 n 13219
+   key fx_brow_down_L differs from basis max mm 9.642 n 13193
+   key fx_brow_down_R differs from basis max mm 9.642 n 13193
+   key fx_brow_up_L differs from basis max mm 9.642 n 13191
+   key fx_brow_up_R differs from basis max mm 9.642 n 13193
+   key fx_eye_wide_L differs from basis max mm 9.642 n 13275
+   key fx_eye_wide_R differs from basis max mm 9.642 n 13275
+   key fx_squint_L differs from basis max mm 9.642 n 13304
+   key fx_squint_R differs from basis max mm 9.642 n 13304
+   key fx_jaw_open differs from basis max mm 41.87 n 14377
+   key fx_smile differs from basis max mm 13.81 n 13877
+   key fx_smile_L differs from basis max mm 13.81 n 13527
+   key fx_smile_R differs from basis max mm 13.81 n 13527
+   key fx_frown differs from basis max mm 9.642 n 13770
+   key fx_pucker differs from basis max mm 17.608 n 13954
+   key fx_press differs from basis max mm 9.642 n 13843
+   key fx_sneer differs from basis max mm 9.642 n 13499
+ mat nodes Mara_Skin_GLB ['BSDF_PRINCIPLED', 'NORMAL_MAP', 'OUTPUT_MATERIAL', 'TEX_IMAGE']
+ mat nodes Mara_Face_GLB ['BSDF_PRINCIPLED', 'NORMAL_MAP', 'OUTPUT_MATERIAL', 'TEX_IMAGE']
+===== mara_p2d.blend body Mara_Body verts 19013
+ shape keys: ['Basis', 'exp_smirk', 'exp_laugh', 'exp_shock', 'exp_deadpan', 'exp_worried', 'blink_L', 'blink_R', 'viseme_PP', 'viseme_FF', 'viseme_TH', 'viseme_DD', 'viseme_kk', 'viseme_CH', 'viseme_SS', 'viseme_nn', 'viseme_RR', 'viseme_aa', 'viseme_E', 'viseme_I', 'viseme_O', 'viseme_U', 'fx_brow_inner_up', 'fx_brow_down_L', 'fx_brow_down_R', 'fx_brow_up_L', 'fx_brow_up_R', 'fx_eye_wide_L', 'fx_eye_wide_R', 'fx_squint_L', 'fx_squint_R', 'fx_jaw_open', 'fx_smile', 'fx_smile_L', 'fx_smile_R', 'fx_frown', 'fx_pucker', 'fx_press', 'fx_sneer'] values [1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] use_relative True
+ custom normals: False autosmooth? None
+ modifiers: [('ARMATURE', 'Armature', None, True)]
+ mats: ['Mara_Skin_GLB', 'Mara_Face_GLB']
+ objs: ['Icosphere', 'Mara_Apron', 'Mara_ApronBow_L', 'Mara_ApronBow_R', 'Mara_ApronPocket', 'Mara_ApronStrap_L', 'Mara_ApronStrap_R', 'Mara_ApronTail_L', 'Mara_ApronTail_R', 'Mara_ApronTies', 'Mara_Body', 'Mara_BrowStrands_L', 'Mara_BrowStrands_R', 'Mara_Brow_L', 'Mara_Brow_R', 'Mara_Button_1', 'Mara_Button_2', 'Mara_Button_3', 'Mara_Eye_L', 'Mara_Eye_R', 'Mara_Hair', 'Mara_HairBun', 'Mara_HairCards', 'Mara_HairTie', 'Mara_Lashes', 'Mara_Mouth', 'Mara_Pants', 'Mara_Shoes', 'Mara_Sole_L', 'Mara_Sole_R', 'Mara_Top', 'mara_Nail_index_l', 'mara_Nail_index_r', 'mara_Nail_middle_l', 'mara_Nail_middle_r', 'mara_Nail_pinky_l', 'mara_Nail_pinky_r', 'mara_Nail_ring_l', 'mara_Nail_ring_r', 'mara_Nail_thumb_l', 'mara_Nail_thumb_r']
+ hidden render: []
+ mesh verts vs basis max diff mm 0.0
+ evaluated verts 19013 vs mesh max diff mm 338.331
+   key exp_smirk differs from basis max mm 18.926 n 14301
+   key exp_laugh differs from basis max mm 27.124 n 14943
+   key exp_shock differs from basis max mm 35.589 n 14863
+   key exp_deadpan differs from basis max mm 9.642 n 14305
+   key exp_worried differs from basis max mm 9.642 n 14477
+   key blink_L differs from basis max mm 10.991 n 13254
+   key blink_R differs from basis max mm 10.991 n 13254
+   key viseme_PP differs from basis max mm 9.642 n 13843
+   key viseme_FF differs from basis max mm 9.642 n 14395
+   key viseme_TH differs from basis max mm 10.917 n 14385
+   key viseme_DD differs from basis max mm 13.256 n 14385
+   key viseme_kk differs from basis max mm 14.951 n 14385
+   key viseme_CH differs from basis max mm 17.718 n 14439
+   key viseme_SS differs from basis max mm 9.642 n 14371
+   key viseme_nn differs from basis max mm 9.642 n 14385
+   key viseme_RR differs from basis max mm 14.096 n 14439
+   key viseme_aa differs from basis max mm 31.402 n 14377
+   key viseme_E differs from basis max mm 17.937 n 14385
+   key viseme_I differs from basis max mm 11.696 n 14429
+   key viseme_O differs from basis max mm 25.279 n 14439
+   key viseme_U differs from basis max mm 24.943 n 14439
+   key fx_brow_inner_up differs from basis max mm 9.642 n 13219
+   key fx_brow_down_L differs from basis max mm 9.642 n 13193
+   key fx_brow_down_R differs from basis max mm 9.642 n 13193
+   key fx_brow_up_L differs from basis max mm 9.642 n 13191
+   key fx_brow_up_R differs from basis max mm 9.642 n 13193
+   key fx_eye_wide_L differs from basis max mm 9.642 n 13275
+   key fx_eye_wide_R differs from basis max mm 9.642 n 13275
+   key fx_squint_L differs from basis max mm 9.642 n 13304
+   key fx_squint_R differs from basis max mm 9.642 n 13304
+   key fx_jaw_open differs from basis max mm 41.87 n 14377
+   key fx_smile differs from basis max mm 13.81 n 13877
+   key fx_smile_L differs from basis max mm 13.81 n 13527
+   key fx_smile_R differs from basis max mm 13.81 n 13527
+   key fx_frown differs from basis max mm 9.642 n 13770
+   key fx_pucker differs from basis max mm 17.608 n 13954
+   key fx_press differs from basis max mm 9.642 n 13843
+   key fx_sneer differs from basis max mm 9.642 n 13499
+ vs first file: moved verts00:02.871  blend            | Read blend: "/workspace/jules-mara-hands-sculpt/v11p2/mara_p2e.blend"
+00:03.861  blend            | Read blend: "/workspace/jules-mara-hands-sculpt/v11p2/mara_p2f.blend"
+ 7384 max mm 2.175 mean of moved mm 0.596
+ mat nodes Mara_Skin_GLB ['BSDF_PRINCIPLED', 'NORMAL_MAP', 'OUTPUT_MATERIAL', 'TEX_IMAGE']
+ mat nodes Mara_Face_GLB ['BSDF_PRINCIPLED', 'NORMAL_MAP', 'OUTPUT_MATERIAL', 'TEX_IMAGE']
+===== mara_p2e.blend body Mara_Body verts 19013
+ shape keys: ['Basis', 'exp_smirk', 'exp_laugh', 'exp_shock', 'exp_deadpan', 'exp_worried', 'blink_L', 'blink_R', 'viseme_PP', 'viseme_FF', 'viseme_TH', 'viseme_DD', 'viseme_kk', 'viseme_CH', 'viseme_SS', 'viseme_nn', 'viseme_RR', 'viseme_aa', 'viseme_E', 'viseme_I', 'viseme_O', 'viseme_U', 'fx_brow_inner_up', 'fx_brow_down_L', 'fx_brow_down_R', 'fx_brow_up_L', 'fx_brow_up_R', 'fx_eye_wide_L', 'fx_eye_wide_R', 'fx_squint_L', 'fx_squint_R', 'fx_jaw_open', 'fx_smile', 'fx_smile_L', 'fx_smile_R', 'fx_frown', 'fx_pucker', 'fx_press', 'fx_sneer'] values [1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] use_relative True
+ custom normals: False autosmooth? None
+ modifiers: [('ARMATURE', 'Armature', None, True)]
+ mats: ['Mara_Skin_GLB', 'Mara_Face_GLB']
+ objs: ['Icosphere', 'Mara_Apron', 'Mara_ApronBow_L', 'Mara_ApronBow_R', 'Mara_ApronPocket', 'Mara_ApronStrap_L', 'Mara_ApronStrap_R', 'Mara_ApronTail_L', 'Mara_ApronTail_R', 'Mara_ApronTies', 'Mara_Body', 'Mara_BrowStrands_L', 'Mara_BrowStrands_R', 'Mara_Brow_L', 'Mara_Brow_R', 'Mara_Button_1', 'Mara_Button_2', 'Mara_Button_3', 'Mara_Eye_L', 'Mara_Eye_R', 'Mara_Hair', 'Mara_HairBun', 'Mara_HairCards', 'Mara_HairTie', 'Mara_Lashes', 'Mara_Mouth', 'Mara_Pants', 'Mara_Shoes', 'Mara_Sole_L', 'Mara_Sole_R', 'Mara_Top', 'mara_Nail_index_l', 'mara_Nail_index_r', 'mara_Nail_middle_l', 'mara_Nail_middle_r', 'mara_Nail_pinky_l', 'mara_Nail_pinky_r', 'mara_Nail_ring_l', 'mara_Nail_ring_r', 'mara_Nail_thumb_l', 'mara_Nail_thumb_r']
+ hidden render: []
+ mesh verts vs basis max diff mm 0.0
+ evaluated verts 19013 vs mesh max diff mm 338.331
+   key exp_smirk differs from basis max mm 18.926 n 14301
+   key exp_laugh differs from basis max mm 27.124 n 14943
+   key exp_shock differs from basis max mm 35.589 n 14863
+   key exp_deadpan differs from basis max mm 9.642 n 14305
+   key exp_worried differs from basis max mm 9.642 n 14477
+   key blink_L differs from basis max mm 10.991 n 13254
+   key blink_R differs from basis max mm 10.991 n 13254
+   key viseme_PP differs from basis max mm 9.642 n 13843
+   key viseme_FF differs from basis max mm 9.642 n 14395
+   key viseme_TH differs from basis max mm 10.917 n 14385
+   key viseme_DD differs from basis max mm 13.256 n 14385
+   key viseme_kk differs from basis max mm 14.951 n 14385
+   key viseme_CH differs from basis max mm 17.718 n 14439
+   key viseme_SS differs from basis max mm 9.642 n 14371
+   key viseme_nn differs from basis max mm 9.642 n 14385
+   key viseme_RR differs from basis max mm 14.096 n 14439
+   key viseme_aa differs from basis max mm 31.402 n 14377
+   key viseme_E differs from basis max mm 17.937 n 14385
+   key viseme_I differs from basis max mm 11.696 n 14429
+   key viseme_O differs from basis max mm 25.279 n 14439
+   key viseme_U differs from basis max mm 24.943 n 14439
+   key fx_brow_inner_up differs from basis max mm 9.642 n 13219
+   key fx_brow_down_L differs from basis max mm 9.642 n 13193
+   key fx_brow_down_R differs from basis max mm 9.642 n 13193
+   key fx_brow_up_L differs from basis max mm 9.642 n 13191
+   key fx_brow_up_R differs from basis max mm 9.642 n 13193
+   key fx_eye_wide_L differs from basis max mm 9.642 n 13275
+   key fx_eye_wide_R differs from basis max mm 9.642 n 13275
+   key fx_squint_L differs from basis max mm 9.642 n 13304
+   key fx_squint_R differs from basis max mm 9.642 n 13304
+   key fx_jaw_open differs from basis max mm 41.87 n 14377
+   key fx_smile differs from basis max mm 13.81 n 13877
+   key fx_smile_L differs from basis max mm 13.81 n 13527
+   key fx_smile_R differs from basis max mm 13.81 n 13527
+   key fx_frown differs from basis max mm 9.642 n 13770
+   key fx_pucker differs from basis max mm 17.608 n 13954
+   key fx_press differs from basis max mm 9.642 n 13843
+   key fx_sneer differs from basis max mm 9.642 n 13499
+ vs first file: moved verts 9291 max mm 3.543 mean of moved mm 0.769
+ mat nodes Mara_Skin_GLB ['BSDF_PRINCIPLED', 'NORMAL_MAP', 'OUTPUT_MATERIAL', 'TEX_IMAGE']
+ mat nodes Mara_Face_GLB ['BSDF_PRINCIPLED', 'NORMAL_MAP', 'OUTPUT_MATERIAL', 'TEX_IMAGE']
+===== mara_p2f.blend body Mara_Body verts 19013
+ shape keys: ['Basis', 'exp_smirk', 'exp_laugh', 'exp_shock', 'exp_deadpan', 'exp_worried', 'blink_L', 'blink_R', 'viseme_PP', 'viseme_FF', 'viseme_TH', 'viseme_DD', 'viseme_kk', 'viseme_CH', 'viseme_SS', 'viseme_nn', 'viseme_RR', 'viseme_aa', 'viseme_E', 'viseme_I', 'viseme_O', 'viseme_U', 'fx_brow_inner_up', 'fx_brow_down_L', 'fx_brow_down_R', 'fx_brow_up_L', 'fx_brow_up_R', 'fx_eye_wide_L', 'fx_eye_wide_R', 'fx_squint_L', 'fx_squint_R', 'fx_jaw_open', 'fx_smile', 'fx_smile_L', 'fx_smile_R', 'fx_frown', 'fx_pucker', 'fx_press', 'fx_sneer'] values [1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] use_relative True
+ custom normals: False autosmooth? None
+ modifiers: [('ARMATURE', 'Armature', None, True)]
+ mats: ['Mara_Skin_GLB', 'Mara_Face_GLB']
+ objs: ['Icosphere', 'Mara_Apron', 'Mara_ApronBow_L', 'Mara_ApronBow_R', 'Mara_ApronPocket', 'Mara_ApronStrap_L', 'Mara_ApronStrap_R', 'Mara_ApronTail_L', 'Mara_ApronTail_R', 'Mara_ApronTies', 'Mara_Body', 'Mara_BrowStrands_L', 'Mara_BrowStrands_R', 'Mara_Brow_L', 'Mara_Brow_R', 'Mara_Button_1', 'Mara_Button_2', 'Mara_Button_3', 'Mara_Eye_L', 'Mara_Eye_R', 'Mara_Hair', 'Mara_HairBun', 'Mara_HairCards', 'Mara_HairTie', 'Mara_Lashes', 'Mara_Mouth', 'Mara_Pants', 'Mara_Shoes', 'Mara_Sole_L', 'Mara_Sole_R', 'Mara_Top', 'mara_Nail_index_l', 'mara_Nail_index_r', 'mara_Nail_middle_l', 'mara_Nail_middle_r', 'mara_Nail_pinky_l', 'mara_Nail_pinky_r', 'mara_Nail_ring_l', 'mara_Nail_ring_r', 'mara_Nail_thumb_l', 'mara_Nail_thumb_r']
+ hidden render: []
+ mesh verts vs basis max diff mm 0.0
+ evaluated verts 19013 vs mesh max diff mm 338.9392
+   key exp_smirk differs from basis max mm 18.926 n 14301
+   key exp_laugh differs from basis max mm 27.124 n 14943
+   key exp_shock differs from basis max mm 35.589 n 14863
+   key exp_deadpan differs from basis max mm 9.642 n 14305
+   key exp_worried differs from basis max mm 9.642 n 14477
+   key blink_L differs from basis max mm 10.991 n 13254
+   key blink_R differs from basis max mm 10.991 n 13254
+   key viseme_PP differs from basis max mm 9.642 n 13843
+   key viseme_FF differs from basis max mm 9.642 n 14395
+   key viseme_TH differs from basis max mm 10.917 n 14385
+   key viseme_DD differs from basis max mm 13.256 n 14385
+   key viseme_kk differs from basis max mm 14.951 n 14385
+   key viseme_CH differs from basis max mm 17.718 n 14439
+   key viseme_SS differs from basis max mm 9.642 n 14371
+   key viseme_nn differs from basis max mm 9.642 n 14385
+   key viseme_RR differs from basis max mm 14.096 n 14439
+   key viseme_aa differs from basis max mm 31.402 n 14377
+   key viseme_E differs from basis max mm 17.937 n 14385
+   key viseme_I differs from basis max mm 11.696 n 14429
+   key viseme_O differs from basis max mm 25.279 n 14439
+   key viseme_U differs from basis max mm 24.943 n 14439
+   key fx_brow_inner_up differs from basis max mm 9.642 n 13219
+   key fx_brow_down_L differs from basis max mm 9.642 n 13193
+   key fx_brow_down_R differs from basis max mm 9.642 n 13193
+   key fx_brow_up_L differs from basis max mm 9.642 n 13191
+   key fx_brow_up_R differs from basis max mm 9.642 n 13193
+   key fx_eye_wide_L differs from basis max mm 9.642 n 13275
+   key fx_eye_wide_R differs from basis max mm 9.642 n 13275
+   key fx_squint_L differs from basis max mm 9.642 n 13304
+   key fx_squint_R differs from basis max mm 9.642 n 13304
+   key fx_jaw_open differs from basis max mm 41.87 n 14377
+   key fx_smile differs from basis max mm 13.81 n 13877
+   key fx_smile_L differs from basis max mm 13.81 n 1352700:06.839  blend            | Read blend: "/workspace/jules-mara-hands-sculpt/v11p2/mara_p2g.blend"
+00:09.307  blend            | Read blend: "/workspace/jules-mara-hands-sculpt/v11p2/mara_p2g2.blend"
+
+   key fx_smile_R differs from basis max mm 13.81 n 13527
+   key fx_frown differs from basis max mm 9.642 n 13770
+   key fx_pucker differs from basis max mm 17.608 n 13954
+   key fx_press differs from basis max mm 9.642 n 13843
+   key fx_sneer differs from basis max mm 9.642 n 13499
+ vs first file: moved verts 9298 max mm 36.287 mean of moved mm 1.105
+ mat nodes Mara_Skin_GLB ['BSDF_PRINCIPLED', 'NORMAL_MAP', 'OUTPUT_MATERIAL', 'TEX_IMAGE']
+ mat nodes Mara_Face_GLB ['BSDF_PRINCIPLED', 'NORMAL_MAP', 'OUTPUT_MATERIAL', 'TEX_IMAGE']
+===== mara_p2g.blend body Mara_Body verts 19013
+ shape keys: ['Basis', 'exp_smirk', 'exp_laugh', 'exp_shock', 'exp_deadpan', 'exp_worried', 'blink_L', 'blink_R', 'viseme_PP', 'viseme_FF', 'viseme_TH', 'viseme_DD', 'viseme_kk', 'viseme_CH', 'viseme_SS', 'viseme_nn', 'viseme_RR', 'viseme_aa', 'viseme_E', 'viseme_I', 'viseme_O', 'viseme_U', 'fx_brow_inner_up', 'fx_brow_down_L', 'fx_brow_down_R', 'fx_brow_up_L', 'fx_brow_up_R', 'fx_eye_wide_L', 'fx_eye_wide_R', 'fx_squint_L', 'fx_squint_R', 'fx_jaw_open', 'fx_smile', 'fx_smile_L', 'fx_smile_R', 'fx_frown', 'fx_pucker', 'fx_press', 'fx_sneer'] values [1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] use_relative True
+ custom normals: False autosmooth? None
+ modifiers: [('ARMATURE', 'Armature', None, True)]
+ mats: ['Mara_Skin_GLB', 'Mara_Face_GLB']
+ objs: ['Icosphere', 'Mara_Apron', 'Mara_ApronBow_L', 'Mara_ApronBow_R', 'Mara_ApronPocket', 'Mara_ApronStrap_L', 'Mara_ApronStrap_R', 'Mara_ApronTail_L', 'Mara_ApronTail_R', 'Mara_ApronTies', 'Mara_Body', 'Mara_BrowStrands_L', 'Mara_BrowStrands_R', 'Mara_Brow_L', 'Mara_Brow_R', 'Mara_Button_1', 'Mara_Button_2', 'Mara_Button_3', 'Mara_Eye_L', 'Mara_Eye_R', 'Mara_Hair', 'Mara_HairBun', 'Mara_HairCards', 'Mara_HairTie', 'Mara_Lashes', 'Mara_Mouth', 'Mara_Pants', 'Mara_Shoes', 'Mara_Sole_L', 'Mara_Sole_R', 'Mara_Top', 'mara_Nail_index_l', 'mara_Nail_index_r', 'mara_Nail_middle_l', 'mara_Nail_middle_r', 'mara_Nail_pinky_l', 'mara_Nail_pinky_r', 'mara_Nail_ring_l', 'mara_Nail_ring_r', 'mara_Nail_thumb_l', 'mara_Nail_thumb_r']
+ hidden render: []
+ mesh verts vs basis max diff mm 0.0
+ evaluated verts 19013 vs mesh max diff mm 338.331
+   key exp_smirk differs from basis max mm 18.926 n 14301
+   key exp_laugh differs from basis max mm 27.124 n 14943
+   key exp_shock differs from basis max mm 35.589 n 14863
+   key exp_deadpan differs from basis max mm 9.642 n 14305
+   key exp_worried differs from basis max mm 9.642 n 14477
+   key blink_L differs from basis max mm 10.991 n 13254
+   key blink_R differs from basis max mm 10.991 n 13254
+   key viseme_PP differs from basis max mm 9.642 n 13843
+   key viseme_FF differs from basis max mm 9.642 n 14395
+   key viseme_TH differs from basis max mm 10.917 n 14385
+   key viseme_DD differs from basis max mm 13.256 n 14385
+   key viseme_kk differs from basis max mm 14.951 n 14385
+   key viseme_CH differs from basis max mm 17.718 n 14439
+   key viseme_SS differs from basis max mm 9.642 n 14371
+   key viseme_nn differs from basis max mm 9.642 n 14385
+   key viseme_RR differs from basis max mm 14.096 n 14439
+   key viseme_aa differs from basis max mm 31.402 n 14377
+   key viseme_E differs from basis max mm 17.937 n 14385
+   key viseme_I differs from basis max mm 11.696 n 14429
+   key viseme_O differs from basis max mm 25.279 n 14439
+   key viseme_U differs from basis max mm 24.943 n 14439
+   key fx_brow_inner_up differs from basis max mm 9.642 n 13219
+   key fx_brow_down_L differs from basis max mm 9.642 n 13193
+   key fx_brow_down_R differs from basis max mm 9.642 n 13193
+   key fx_brow_up_L differs from basis max mm 9.642 n 13191
+   key fx_brow_up_R differs from basis max mm 9.642 n 13193
+   key fx_eye_wide_L differs from basis max mm 9.642 n 13275
+   key fx_eye_wide_R differs from basis max mm 9.642 n 13275
+   key fx_squint_L differs from basis max mm 9.642 n 13304
+   key fx_squint_R differs from basis max mm 9.642 n 13304
+   key fx_jaw_open differs from basis max mm 41.87 n 14377
+   key fx_smile differs from basis max mm 13.81 n 13877
+   key fx_smile_L differs from basis max mm 13.81 n 13527
+   key fx_smile_R differs from basis max mm 13.81 n 13527
+   key fx_frown differs from basis max mm 9.642 n 13770
+   key fx_pucker differs from basis max mm 17.608 n 13954
+   key fx_press differs from basis max mm 9.642 n 13843
+   key fx_sneer differs from basis max mm 9.642 n 13499
+ vs first file: moved verts 9293 max mm 3.563 mean of moved mm 0.801
+ mat nodes Mara_Skin_GLB ['BSDF_PRINCIPLED', 'NORMAL_MAP', 'OUTPUT_MATERIAL', 'TEX_IMAGE']
+ mat nodes Mara_Face_GLB ['BSDF_PRINCIPLED', 'NORMAL_MAP', 'OUTPUT_MATERIAL', 'TEX_IMAGE']
+===== mara_p2g2.blend body Mara_Body verts 19013
+ shape keys: ['Basis', 'exp_smirk', 'exp_laugh', 'exp_shock', 'exp_deadpan', 'exp_worried', 'blink_L', 'blink_R', 'viseme_PP', 'viseme_FF', 'viseme_TH', 'viseme_DD', 'viseme_kk', 'viseme_CH', 'viseme_SS', 'viseme_nn', 'viseme_RR', 'viseme_aa', 'viseme_E', 'viseme_I', 'viseme_O', 'viseme_U', 'fx_brow_inner_up', 'fx_brow_down_L', 'fx_brow_down_R', 'fx_brow_up_L', 'fx_brow_up_R', 'fx_eye_wide_L', 'fx_eye_wide_R', 'fx_squint_L', 'fx_squint_R', 'fx_jaw_open', 'fx_smile', 'fx_smile_L', 'fx_smile_R', 'fx_frown', 'fx_pucker', 'fx_press', 'fx_sneer'] values [1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] use_relative True
+ custom normals: False autosmooth? None
+ modifiers: [('ARMATURE', 'Armature', None, True)]
+ mats: ['Mara_Skin_GLB', 'Mara_Face_GLB']
+ objs: ['Icosphere', 'Mara_Apron', 'Mara_ApronBow_L', 'Mara_ApronBow_R', 'Mara_ApronPocket', 'Mara_ApronStrap_L', 'Mara_ApronStrap_R', 'Mara_ApronTail_L', 'Mara_ApronTail_R', 'Mara_ApronTies', 'Mara_Body', 'Mara_BrowStrands_L', 'Mara_BrowStrands_R', 'Mara_Brow_L', 'Mara_Brow_R', 'Mara_Button_1', 'Mara_Button_2', 'Mara_Button_3', 'Mara_Eye_L', 'Mara_Eye_R', 'Mara_Hair', 'Mara_HairBun', 'Mara_HairCards', 'Mara_HairTie', 'Mara_Lashes', 'Mara_Mouth', 'Mara_Pants', 'Mara_Shoes', 'Mara_Sole_L', 'Mara_Sole_R', 'Mara_Top', 'mara_Nail_index_l', 'mara_Nail_index_r', 'mara_Nail_middle_l', 'mara_Nail_middle_r', 'mara_Nail_pinky_l', 'mara_Nail_pinky_r', 'mara_Nail_ring_l', 'mara_Nail_ring_r', 'mara_Nail_thumb_l', 'mara_Nail_thumb_r']
+ hidden render: []
+ mesh verts vs basis max diff mm 0.0
+ evaluated verts 19013 vs mesh max diff mm 338.331
+   key exp_smirk differs from basis max mm 18.926 n 14301
+   key exp_laugh differs from basis max mm 27.124 n 14943
+   key exp_shock differs from basis max mm 35.589 n 14863
+   key exp_deadpan differs from basis max mm 9.642 n 14305
+   key exp_worried differs from basis max mm 9.642 n 14477
+   key blink_L differs from basis max mm 10.991 n 13254
+   key blink_R differs from basis max mm 10.991 n 13254
+   key viseme_PP differs from basis max mm 9.642 n 13843
+   key viseme_FF differs from basis max mm 9.642 n 14395
+   key viseme_TH differs from basis max mm 10.917 n 14385
+   key viseme_DD differs from basis max mm 13.256 n 14385
+   key viseme_kk differs from basis max mm 14.951 n 14385
+   key viseme_CH differs from basis max mm 17.718 n 14439
+   key viseme_SS differs from basis max mm 9.642 n 14371
+   key viseme_nn differs from basis max mm 9.642 n 14385
+   key viseme_RR differs from basis max mm 14.096 n 14439
+   key viseme_aa differs from basis max mm 31.402 n 14377
+   key viseme_E differs from basis max mm 17.937 n 14385
+   key viseme_I differs from basis max mm 11.696 n 14429
+   key viseme_O differs from basis max mm 25.279 n 14439
+   key viseme_U differs from basis max mm 24.943 n 14439
+   key fx_brow_inner_up differs from basis max mm 9.642 n 13219
+   key fx_brow_down_L differs from basis max mm 9.642 n 13193
+   key fx_brow_down_R differs from basis max mm 9.642 n 13193
+   key fx_brow_up_L differs from basis max mm 9.642 n 13191
+   key fx_brow_up_R differs from basis max mm 9.642 n 13193
+   key fx_eye_wide_L differs from basis max mm 9.642 n 13275
+   key fx_eye_wide_R differs from basis max mm 9.642 n 13275
+   key fx_squint_L differs from basis max mm 9.642 n 13304
+   key fx_squint_R differs from basis max mm 9.642 n 13304
+   key fx_jaw_open differs from basis max mm 41.87 n 14377
+   key fx_smile differs from basis max mm 13.81 n 13877
+   key fx_smile_L differs from basis max mm 13.81 n 13527
+   key fx_smile_R differs from basis max mm 13.81 n 13527
+   key fx_frown differs from basis max mm 9.642 n 13770
+   key fx_pucker differs from basis max mm 17.608 n 13954
+   key fx_press differs from basis max mm 9.642 n 13843
+   key fx_sneer differs from basis max mm 9.642 n 13499
+ vs first file: moved verts 9309 max mm 5.158 mean of moved mm 1.371
+ mat nodes Mara_Skin_GLB ['BSDF_PRINCIPLED', 'NORMAL_MAP', 'OUTPUT_MATERIAL', 'TEX_IMAGE']
+ mat nodes Mara_Face_GLB ['BSDF_PRINCIPLED', 'NORMAL_MAP', 'OUTPUT_MATERIAL', 'TEX_IMAGE']
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+
+Blender quit
