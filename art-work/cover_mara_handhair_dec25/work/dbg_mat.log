@@ -1,0 +1,49 @@
+00:00.365  blend            | Read blend: "/workspace/college-hacker-game/art-work/cover_mara_handhair_dec25/work/dbg.blend"
+00:02.212  render           | Saved: '/workspace/college-hacker-game/art-work/cover_mara_handhair_dec25/work/dbg_emit_front.png'
+mods [('sub', 'SUBSURF')] mats 1
+attrs [('.select_vert', 'POINT', 'BOOLEAN'), ('position', 'POINT', 'FLOAT_VECTOR'), ('.corner_vert', 'CORNER', 'INT'), ('.corner_edge', 'CORNER', 'INT'), ('.select_poly', 'FACE', 'BOOLEAN'), ('sharp_face', 'FACE', 'BOOLEAN'), ('.edge_verts', 'EDGE', 'INT32_2D'), ('.select_edge', 'EDGE', 'BOOLEAN')]
+uv [] vcols []
+node BSDF_PRINCIPLED Principled BSDF
+node OUTPUT_MATERIAL Material Output
+link Principled BSDF BSDF -> Material Output Surface
+   Base Color (0.016, 0.009, 0.006, 1.0)
+   Metallic 0.0
+   Roughness 0.6000000238418579
+   IOR 1.5
+   Alpha 1.0
+   Thin Wall False
+   Normal (0.0, 0.0, 0.0)
+   Weight 0.0
+   Diffuse Roughness 0.0
+   Subsurface Weight 0.0
+   Subsurface Radius (1.0, 0.2, 0.1)
+   Subsurface Scale 0.004999999888241291
+   Subsurface IOR 1.399999976158142
+   Subsurface Anisotropy 0.0
+   Specular IOR Level 0.3499999940395355
+   Specular Tint (1.0, 1.0, 1.0, 1.0)
+   Anisotropic 0.0
+   Anisotropic Rotation 0.0
+   Tangent (0.0, 0.0, 0.0)
+   Transmission Weight 0.0
+   Transmission Dispersion Scale 0.0
+   Transmission Dispersion Abbe Number 20.0
+   Coat Weight 0.0
+   Coat Roughness 0.029999999329447746
+   Coat IOR 1.5
+   Coat Tint (1.0, 1.0, 1.0, 1.0)
+   Coat Normal (0.0, 0.0, 0.0)
+   Sheen Weight 0.0
+   Sheen Roughness 0.5
+   Sheen Tint (1.0, 1.0, 1.0, 1.0)
+   Emission Color (1.0, 1.0, 1.0, 1.0)
+   Emission Strength 0.0
+   Thin Film Thickness 0.0
+   Thin Film IOR 1.3300000429153442
+mat idx Counter({0: 12960})
+eval polys 51840 eval mats ['Hand_HairCap']
+top vert [-5.26238982e-05 -4.57593650e-02  1.66241038e+00]
+rendered /workspace/college-hacker-game/art-work/cover_mara_handhair_dec25/work/dbg_emit_front.png
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+
+Blender quit

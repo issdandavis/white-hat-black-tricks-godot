@@ -1,6 +1,6 @@
 # Reference branch: White Hat, Black Tricks game reference material
 
-Created Fri Dec 25, 2026 (PT) from main at 45609b355. This branch is main plus the game reference material listed below. main itself was not changed.
+Created Fri Dec 25, 2026 (PT) from main at 45609b355. Snapshot taken about 6:04 PM PT; the cover and engine-quality folders were still being worked on, so later files in them are not here. This branch is main plus the game reference material listed below. main itself was not changed.
 
 ## Added on this branch
 
@@ -8,7 +8,7 @@ Created Fri Dec 25, 2026 (PT) from main at 45609b355. This branch is main plus t
 |---|---|
 | art-work/cover_art_dec25/ | Dec 25 cover work: reference/issac_cover_target_dec25.webp (the night-harbor cover target), renders/, models/ (Jules and Mara source GLBs used for the cover), scripts/, work/ (diagnostic renders, logs, texture dumps) |
 | art-work/cover_mara_handhair_dec25/ | Dec 25 Mara hand/hair cover work in progress: model copy, scripts, profile log |
-| art-work/engine_quality_dec25/ | Dec 25 engine-quality outputs: sss_and_albedo_sheet.png, before.log, import.log, vk_probe.log, plus godot_copy_outputs/ (the files the engine-quality pass added or changed inside its copy of the game: tools/eq_render.gd and the Jules/Mara face SSS lift textures) |
+| art-work/engine_quality_dec25/ | Dec 25 engine-quality outputs: sss_and_albedo_sheet.png, renders/ (the before_ Jules and Mara face and medium shots), before.log, import.log, vk_probe.log, plus godot_copy_outputs/ (the files the engine-quality pass added or changed inside its copy of the game: tools/eq_render.gd and the Jules/Mara face SSS lift textures) |
 | refs/whbt_character_quality_dec25.md, refs/whbt_quality_dec25/ | Character render quality findings, the cover target copy, and texture sheets |
 | refs/repo_sort_dec24/groups.md, yt.md | Dec 24 repo inventory summaries, including the YouTube reference breakdown |
 | cover_quality_research/, cover_quality_research_dec25/ | Dec 25 character/cover quality research: findings, reports, crops, texture sheets, helper scripts |
