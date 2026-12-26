@@ -1,0 +1,81 @@
+17:32:40 | INFO: Data are loaded, start creating Blender stuff
+17:32:40 | INFO: Blender create Mesh node Mara_Apron
+17:32:40 | INFO: Blender create Mesh node Torus.002
+17:32:40 | INFO: Blender create Mesh node Torus.001
+17:32:40 | INFO: Blender create Mesh node Mara_ApronPocket
+17:32:40 | INFO: Blender create Mesh node astrap.001
+17:32:40 | INFO: Blender create Mesh node astrap
+17:32:40 | INFO: Blender create Mesh node Cube.002
+17:32:40 | INFO: Blender create Mesh node Cube.001
+17:32:40 | INFO: Blender create Mesh node base.008
+17:32:40 | INFO: Blender create Mesh node base
+17:32:41 | INFO: Blender create Mesh node Mara_Brow_L
+17:32:41 | INFO: Blender create Mesh node Mara_Brow_R
+17:32:41 | INFO: Blender create Mesh node Mara_BrowStrands_L
+17:32:41 | INFO: Blender create Mesh node Mara_BrowStrands_R
+17:32:41 | INFO: Blender create Mesh node Sphere.004
+17:32:41 | INFO: Blender create Mesh node Sphere.005
+17:32:41 | INFO: Blender create Mesh node Sphere.006
+17:32:41 | INFO: Blender create Mesh node Sphere
+17:32:41 | INFO: Blender create Mesh node Sphere.002
+17:32:41 | INFO: Blender create Mesh node base.007
+17:32:41 | INFO: Blender create Mesh node Sphere.007
+17:32:41 | INFO: Blender create Mesh node Mara_HairCards
+17:32:41 | INFO: Blender create Mesh node Torus
+17:32:41 | INFO: Blender create Mesh node base.002
+17:32:41 | INFO: Blender create Mesh node base.001
+17:32:41 | INFO: Blender create Mesh node mara_Nail_index_l
+17:32:41 | INFO: Blender create Mesh node mara_Nail_index_r
+17:32:41 | INFO: Blender create Mesh node mara_Nail_middle_l
+17:32:41 | INFO: Blender create Mesh node mara_Nail_middle_r
+17:32:41 | INFO: Blender create Mesh node mara_Nail_pinky_l
+17:32:41 | INFO: Blender create Mesh node mara_Nail_pinky_r
+17:32:41 | INFO: Blender create Mesh node mara_Nail_ring_l
+17:32:41 | INFO: Blender create Mesh node mara_Nail_ring_r
+17:32:41 | INFO: Blender create Mesh node mara_Nail_thumb_l
+17:32:41 | INFO: Blender create Mesh node mara_Nail_thumb_r
+17:32:41 | INFO: Blender create Mesh node base.005
+17:32:41 | INFO: Blender create Mesh node Mara_Shoes
+17:32:41 | INFO: Blender create Mesh node sole.002
+17:32:41 | INFO: Blender create Mesh node sole.003
+17:32:41 | INFO: Blender create Mesh node base.004
+17:32:41 | INFO: glTF import finished in 0.86s
+Traceback (most recent call last):
+  File "/workspace/college-hacker-game/art-work/cover_art_dec25/scripts/matdump.py", line 21, in <module>
+    print('transparent', sc.cycles.film_transparent)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CyclesRenderSettings' object has no attribute 'film_transparent'. Did you mean: 'film_transparent_glass'?
+scalp strands 9000
+hairline x range -0.06 0.06 n 45
+bangs 2600
+bun strands 3500
+flyaways 260
+obj mats ['Cover_Hair_Strand_Mara'] slots [('DATA', 'Cover_Hair_Strand_Mara')]
+mods []
+OUTPUT_MATERIAL Material Output
+    Displacement <bpy_float[3], NodeSocketVector.default_value>
+    Thickness 0.0
+BSDF_HAIR_PRINCIPLED Principled Hair BSDF
+    Color <bpy_float[4], NodeSocketColor.default_value>
+    Melanin 0.949999988079071
+    Melanin Redness 0.3499999940395355
+    Tint <bpy_float[4], NodeSocketColor.default_value>
+    Absorption Coefficient <bpy_float[3], NodeSocketVector.default_value>
+    Aspect Ratio 0.8500000238418579
+    Roughness 0.27000001072883606
+    Radial Roughness 0.4000000059604645
+    Coat 0.05000000074505806
+    IOR 1.5499999523162842
+    Offset 0.03490658476948738
+    Random Color 0.11999999731779099
+    Random Roughness 0.10000000149011612
+    Random 0.0
+    Weight 0.0
+    Reflection 1.0
+    Transmission 1.0
+    Secondary Reflection 1.0
+link Principled Hair BSDF BSDF -> Material Output Surface
+curve shape RIBBONS
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+
+Blender quit

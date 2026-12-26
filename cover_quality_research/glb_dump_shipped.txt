@@ -1,0 +1,197 @@
+===== godot_slice/assets/characters/jules/jules.glb
+asset {'generator': 'Khronos glTF Blender I/O v5.3.43', 'version': '2.0'} extensionsUsed ['KHR_materials_clearcoat', 'KHR_materials_specular', 'KHR_materials_sheen'] extensionsRequired None
+-- images
+0 jules_body_normal image/png bv 19
+1 jules_body_albedo image/png bv 20
+2 jules_body_rough image/png bv 21
+3 jules_face_normal image/png bv 104
+4 jules_face_albedo image/png bv 105
+5 jules_face_rough image/png bv 106
+6 jules_brow_rgba image/png bv 189
+7 jules_brow_strand_rgba image/png bv 278
+8 jules_cap_normal image/png bv 439
+9 jules_cap_albedo image/png bv 440
+10 jules_eye_albedo image/png bv 469
+11 jules_hair_normal image/png bv 482
+12 jules_hair_albedo image/png bv 483
+13 jules_hair_cards_normal image/png bv 490
+14 jules_hair_cards_rgba image/png bv 491
+15 jules_hoodie_normal image/png bv 574
+16 jules_hoodie_albedo image/png bv 575
+17 jules_jeans_normal image/png bv 588
+18 jules_jeans_albedo image/png bv 589
+19 jules_mouth_albedo image/png bv 676
+20 jules_shoes_normal image/png bv 759
+21 jules_shoes_albedo image/png bv 760
+-- textures
+0 {'sampler': 0, 'source': 0}
+1 {'sampler': 0, 'source': 1}
+2 {'sampler': 0, 'source': 2}
+3 {'sampler': 0, 'source': 3}
+4 {'sampler': 0, 'source': 4}
+5 {'sampler': 0, 'source': 5}
+6 {'sampler': 0, 'source': 6}
+7 {'sampler': 0, 'source': 7}
+8 {'sampler': 0, 'source': 8}
+9 {'sampler': 0, 'source': 9}
+10 {'sampler': 0, 'source': 10}
+11 {'sampler': 0, 'source': 11}
+12 {'sampler': 0, 'source': 12}
+13 {'sampler': 0, 'source': 13}
+14 {'sampler': 0, 'source': 14}
+15 {'sampler': 0, 'source': 15}
+16 {'sampler': 0, 'source': 16}
+17 {'sampler': 0, 'source': 17}
+18 {'sampler': 0, 'source': 18}
+19 {'sampler': 0, 'source': 19}
+20 {'sampler': 0, 'source': 20}
+21 {'sampler': 0, 'source': 21}
+-- materials
+Jules_Backpack base None [0.016807375475764275, 0.019382361322641373, 0.024157632142305374, 1] mr None rough 0.6000000238418579 metal 0 {'doubleSided': True, 'extensions': {'KHR_materials_sheen': {'sheenColorFactor': [0.6000000238418579, 0.6000000238418579, 0.6499999761581421], 'sheenRoughnessFactor': 0.5}}}
+Jules_Skin_GLB base {'index': 1} None mr {'index': 2} rough None metal 0 {'doubleSided': True, 'normalTexture': {'index': 0, 'scale': 2.0}}
+Jules_Face_GLB base {'index': 4} None mr {'index': 5} rough None metal 0 {'doubleSided': True, 'normalTexture': {'index': 3, 'scale': 1.5}}
+Jules_Brows base {'index': 6} [1, 1, 1, 0.85] mr None rough 0.6000000238418579 metal 0 {'alphaMode': 'BLEND', 'doubleSided': True}
+Jules_BrowStrands base {'index': 7} None mr None rough 0.699999988079071 metal 0 {'alphaMode': 'MASK', 'doubleSided': True, 'extensions': {'KHR_materials_specular': {'specularFactor': 0.23999999463558197}}, 'alphaCutoff': 0.22}
+Jules_Cap_GLB base {'index': 9} None mr None rough 0.800000011920929 metal 0 {'doubleSided': True, 'normalTexture': {'index': 8}}
+Jules_Cap base None [0.019382361322641373, 0.03189603239297867, 0.06847816705703735, 1] mr None rough 0.800000011920929 metal 0 {'doubleSided': True, 'extensions': {'KHR_materials_sheen': {'sheenColorFactor': [0.6000000238418579, 0.6000000238418579, 0.6499999761581421], 'sheenRoughnessFactor': 0.5}}}
+Jules_Drawstring base None [0.2541520893573761, 0.26635560393333435, 0.2961382567882538, 1] mr None rough 0.800000011920929 metal 0 {'doubleSided': True}
+Jules_Eye base {'index': 10} None mr None rough 0.07999999821186066 metal 0 {'doubleSided': True, 'extensions': {'KHR_materials_clearcoat': {'clearcoatFactor': 1, 'clearcoatRoughnessFactor': 0}, 'KHR_materials_specular': {'specularColorFactor': [1.2000000476837158, 1.2000000476837158, 1.2000000476837158]}}}
+Jules_Hair_GLB base {'index': 12} None mr None rough 0.8500000238418579 metal 0 {'doubleSided': True, 'extensions': {'KHR_materials_specular': {'specularFactor': 0.1599999964237213}}, 'normalTexture': {'index': 11}}
+Jules_HairCards base {'index': 14} None mr None rough 0.699999988079071 metal 0 {'alphaMode': 'MASK', 'doubleSided': True, 'extensions': {'KHR_materials_specular': {'specularFactor': 0.20000000298023224, 'specularColorFactor': [0.8999999761581421, 0.75, 0.6499999761581421]}}, 'normalTexture': {'index': 13, 'scale': 0.25}, 'alphaCutoff': 0.42}
+Jules_Hoodie_GLB base {'index': 16} None mr None rough 0.9200000166893005 metal 0 {'doubleSided': True, 'normalTexture': {'index': 15}}
+Jules_Hoodie base None [0.0423114113509655, 0.04666508734226227, 0.05780543014407158, 1] mr None rough 0.9200000166893005 metal 0 {'doubleSided': True, 'extensions': {'KHR_materials_sheen': {'sheenColorFactor': [0.6000000238418579, 0.6000000238418579, 0.6499999761581421], 'sheenRoughnessFactor': 0.5}}}
+Jules_Jeans_GLB base {'index': 18} None mr None rough 0.8500000238418579 metal 0 {'doubleSided': True, 'normalTexture': {'index': 17}}
+Jules_Lashes base None [0.01032982300966978, 0.006048833020031452, 0.0043914420530200005, 0.22] mr None rough 0.6000000238418579 metal 0 {'alphaMode': 'BLEND', 'doubleSided': True}
+Jules_Mouth_GLB base {'index': 19} None mr None rough 0.25 metal 0 {'doubleSided': True}
+Jules_Shoes_GLB base {'index': 21} None mr None rough 0.5 metal 0 {'doubleSided': True, 'normalTexture': {'index': 20}}
+Jules_Sole.001 base None [0.800000011920929, 0.7799999713897705, 0.7300000190734863, 1] mr None rough 0.6000000238418579 metal 0 {'doubleSided': True}
+Jules_Tee base None [0.6938717365264893, 0.68668532371521, 0.6514056324958801, 1] mr None rough 0.8999999761581421 metal 0 {'doubleSided': True, 'extensions': {'KHR_materials_sheen': {'sheenColorFactor': [0.6000000238418579, 0.6000000238418579, 0.6499999761581421], 'sheenRoughnessFactor': 0.5}}}
+Jules_ZipPull_Coral base None [1, 0.04666508734226227, 0.14702726900577545, 1] mr None rough 0.3499999940395355 metal 0 {'doubleSided': True, 'extensions': {'KHR_materials_clearcoat': {'clearcoatFactor': 0.30000001192092896}}}
+-- meshes
+Cube.001 tris 1728 [(0, 1728, ['JOINTS_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', 'WEIGHTS_0'], 4, None)]
+Cube.002 tris 300 [(0, 300, ['JOINTS_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', 'WEIGHTS_0'], 4, None)]
+base tris 15880 [(1, 7792, ['JOINTS_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', 'WEIGHTS_0'], 4, ['POSITION']), (2, 8088, ['JOINTS_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', 'WEIGHTS_0'], 4, ['POSITION'])]
+Jules_Brow_L tris 144 [(3, 144, ['JOINTS_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', 'WEIGHTS_0'], 4, ['POSITION'])]
+Jules_Brow_R tris 144 [(3, 144, ['JOINTS_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', 'WEIGHTS_0'], 4, ['POSITION'])]
+Jules_BrowStrands_L.001 tris 300 [(4, 300, ['JOINTS_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', 'WEIGHTS_0'], 4, ['POSITION'])]
+Jules_BrowStrands_R.001 tris 300 [(4, 300, ['JOINTS_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', 'WEIGHTS_0'], 4, ['POSITION'])]
+base.008 tris 1116 [(5, 1116, ['JOINTS_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', 'WEIGHTS_0'], 4, None)]
+Jules_CapBrim tris 2784 [(6, 2784, ['JOINTS_0', 'NORMAL', 'POSITION', 'WEIGHTS_0'], 4, None)]
+Sphere.004 tris 960 [(6, 960, ['JOINTS_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', 'WEIGHTS_0'], 4, None)]
+Cylinder.001 tris 28 [(7, 28, ['JOINTS_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', 'WEIGHTS_0'], 4, None)]
+Cylinder tris 28 [(7, 28, ['JOINTS_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', 'WEIGHTS_0'], 4, None)]
+Sphere tris 1840 [(8, 1840, ['JOINTS_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', 'WEIGHTS_0'], 4, None)]
+Sphere.002 tris 1840 [(8, 1840, ['JOINTS_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', 'WEIGHTS_0'], 4, None)]
+base.007 tris 880 [(9, 880, ['JOINTS_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', 'WEIGHTS_0'], 4, None)]
+Jules_HairCards.001 tris 1682 [(10, 1682, ['JOINTS_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', 'WEIGHTS_0'], 4, ['POSITION'])]
+base.004 tris 10680 [(11, 10680, ['JOINTS_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', 'WEIGHTS_0'], 4, None)]
+Torus tris 648 [(12, 648, ['JOINTS_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', 'WEIGHTS_0'], 4, None)]
+base.005 tris 5316 [(13, 5316, ['JOINTS_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', 'WEIGHTS_0'], 4, None)]
+base.002 tris 368 [(14, 368, ['JOINTS_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', 'WEIGHTS_0'], 4, ['POSITION'])]
+base.001 tris 640 [(15, 640, ['JOINTS_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', 'WEIGHTS_0'], 4, ['POSITION'])]
+Jules_Shoes.001 tris 9328 [(16, 9328, ['JOINTS_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', 'WEIGHTS_0'], 4, None)]
+sole.002 tris 988 [(17, 988, ['JOINTS_0', 'NORMAL', 'POSITION', 'WEIGHTS_0'], 4, None)]
+sole.003 tris 988 [(17, 988, ['JOINTS_0', 'NORMAL', 'POSITION', 'WEIGHTS_0'], 4, None)]
+strap.001 tris 940 [(0, 940, ['JOINTS_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', 'WEIGHTS_0'], 4, None)]
+strap tris 940 [(0, 940, ['JOINTS_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', 'WEIGHTS_0'], 4, None)]
+Torus.001 tris 168 [(18, 168, ['JOINTS_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', 'WEIGHTS_0'], 4, None)]
+Cube.003 tris 108 [(19, 108, ['JOINTS_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', 'WEIGHTS_0'], 4, None)]
+-- nodes hidden/extras
+===== godot_slice/assets/characters/mara/mara.glb
+asset {'generator': 'Khronos glTF Blender I/O v5.3.43', 'version': '2.0'} extensionsUsed ['KHR_materials_clearcoat', 'KHR_materials_specular', 'KHR_materials_sheen'] extensionsRequired None
+-- images
+0 mara_apron_normal image/png bv 6
+1 mara_apron_albedo image/png bv 7
+2 mara_body_normal image/png bv 60
+3 mara_body_albedo image/png bv 61
+4 mara_body_rough image/png bv 62
+5 mara_face_normal image/png bv 145
+6 mara_face_albedo image/png bv 146
+7 mara_face_rough image/png bv 147
+8 mara_brow_rgba image/png bv 230
+9 mara_brow_strand_rgba image/png bv 319
+10 mara_eye_albedo image/png bv 501
+11 mara_hair_normal image/png bv 514
+12 mara_hair_albedo image/png bv 515
+13 mara_hair_cards_rgba image/png bv 528
+14 mara_mouth_albedo image/png bv 697
+15 mara_pants_normal image/png bv 780
+16 mara_pants_albedo image/png bv 781
+17 mara_shoes_normal image/png bv 788
+18 mara_shoes_albedo image/png bv 789
+19 mara_top_normal image/png bv 806
+20 mara_top_albedo image/png bv 807
+-- textures
+0 {'sampler': 0, 'source': 0}
+1 {'sampler': 0, 'source': 1}
+2 {'sampler': 0, 'source': 2}
+3 {'sampler': 0, 'source': 3}
+4 {'sampler': 0, 'source': 4}
+5 {'sampler': 0, 'source': 5}
+6 {'sampler': 0, 'source': 6}
+7 {'sampler': 0, 'source': 7}
+8 {'sampler': 0, 'source': 8}
+9 {'sampler': 0, 'source': 9}
+10 {'sampler': 0, 'source': 10}
+11 {'sampler': 0, 'source': 11}
+12 {'sampler': 0, 'source': 12}
+13 {'sampler': 0, 'source': 13}
+14 {'sampler': 0, 'source': 14}
+15 {'sampler': 0, 'source': 15}
+16 {'sampler': 0, 'source': 16}
+17 {'sampler': 0, 'source': 17}
+18 {'sampler': 0, 'source': 18}
+19 {'sampler': 0, 'source': 19}
+20 {'sampler': 0, 'source': 20}
+-- materials
+Mara_Apron_GLB base {'index': 1} None mr None rough 0.8799999952316284 metal 0 {'doubleSided': True, 'normalTexture': {'index': 0}}
+Mara_ApronTies base None [0.04666508734226227, 0.04666508734226227, 0.024157632142305374, 1] mr None rough 0.8500000238418579 metal 0 {'doubleSided': True}
+Mara_Apron base None [0.07036009430885315, 0.07036009430885315, 0.03433980792760849, 1] mr None rough 0.8799999952316284 metal 0 {'doubleSided': True, 'extensions': {'KHR_materials_sheen': {'sheenColorFactor': [0.6000000238418579, 0.6000000238418579, 0.6499999761581421], 'sheenRoughnessFactor': 0.5}}}
+Mara_Skin_GLB base {'index': 3} None mr {'index': 4} rough None metal 0 {'doubleSided': True, 'normalTexture': {'index': 2, 'scale': 2.0}}
+Mara_Face_GLB base {'index': 6} None mr {'index': 7} rough None metal 0 {'doubleSided': True, 'normalTexture': {'index': 5, 'scale': 1.5}}
+Mara_Brows base {'index': 8} [1, 1, 1, 0.85] mr None rough 0.6000000238418579 metal 0 {'alphaMode': 'BLEND', 'doubleSided': True}
+Mara_BrowStrands base {'index': 9} None mr None rough 0.699999988079071 metal 0 {'alphaMode': 'MASK', 'doubleSided': True, 'extensions': {'KHR_materials_specular': {'specularFactor': 0.23999999463558197}}, 'alphaCutoff': 0.22}
+Mara_Button base None [0.0423114113509655, 0.023153366521000862, 0.01599629409611225, 1] mr None rough 0.4000000059604645 metal 0 {'doubleSided': True}
+Mara_Eye base {'index': 10} None mr None rough 0.07999999821186066 metal 0 {'doubleSided': True, 'extensions': {'KHR_materials_clearcoat': {'clearcoatFactor': 1, 'clearcoatRoughnessFactor': 0}, 'KHR_materials_specular': {'specularColorFactor': [1.2000000476837158, 1.2000000476837158, 1.2000000476837158]}}}
+Mara_Hair_GLB base {'index': 12} None mr None rough 0.8500000238418579 metal 0 {'doubleSided': True, 'extensions': {'KHR_materials_specular': {'specularFactor': 0.1599999964237213}}, 'normalTexture': {'index': 11}}
+Mara_Hair base None [0.03200000151991844, 0.009999999776482582, 0.008999999612569809, 1] mr None rough 0.8500000238418579 metal 0 {'doubleSided': True, 'extensions': {'KHR_materials_specular': {'specularFactor': 0.1599999964237213}}}
+Mara_HairCards base {'index': 13} None mr None rough 0.6000000238418579 metal 0 {'alphaMode': 'MASK', 'doubleSided': True, 'extensions': {'KHR_materials_specular': {'specularFactor': 0.20000000298023224}}, 'alphaCutoff': 0.42}
+Mara_HairTie_Magenta base None [0.3915724754333496, 0.03189603239297867, 0.14995978772640228, 1] mr None rough 0.5 metal 0 {'doubleSided': True}
+Mara_Lashes base None [0.012983032502233982, 0.006995410192757845, 0.005181516520678997, 0.22] mr None rough 0.6000000238418579 metal 0 {'alphaMode': 'BLEND', 'doubleSided': True}
+Mara_Mouth_GLB base {'index': 14} None mr None rough 0.25 metal 0 {'doubleSided': True}
+Mara_Pants_GLB base {'index': 16} None mr None rough 0.8500000238418579 metal 0 {'doubleSided': True, 'normalTexture': {'index': 15}}
+Mara_Shoes_GLB base {'index': 18} None mr None rough 0.5 metal 0 {'doubleSided': True, 'normalTexture': {'index': 17}}
+Mara_Sole base None [0.800000011920929, 0.7799999713897705, 0.7300000190734863, 1] mr None rough 0.6000000238418579 metal 0 {'doubleSided': True}
+Mara_Top_GLB base {'index': 20} None mr None rough 0.8999999761581421 metal 0 {'doubleSided': True, 'normalTexture': {'index': 19}}
+-- meshes
+Mara_Apron tris 2848 [(0, 2848, ['JOINTS_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', 'WEIGHTS_0'], 4, None)]
+Torus.002 tris 192 [(1, 192, ['JOINTS_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', 'WEIGHTS_0'], 4, None)]
+Torus.001 tris 192 [(1, 192, ['JOINTS_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', 'WEIGHTS_0'], 4, None)]
+Mara_ApronPocket tris 640 [(2, 640, ['JOINTS_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', 'WEIGHTS_0'], 4, None)]
+astrap.001 tris 940 [(1, 940, ['JOINTS_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', 'WEIGHTS_0'], 4, None)]
+astrap tris 940 [(1, 940, ['JOINTS_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', 'WEIGHTS_0'], 4, None)]
+Cube.002 tris 12 [(1, 12, ['JOINTS_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', 'WEIGHTS_0'], 4, None)]
+Cube.001 tris 12 [(1, 12, ['JOINTS_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', 'WEIGHTS_0'], 4, None)]
+base.008 tris 52 [(1, 52, ['JOINTS_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', 'WEIGHTS_0'], 4, None)]
+base tris 16324 [(3, 8236, ['JOINTS_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', 'WEIGHTS_0'], 4, ['POSITION']), (4, 8088, ['JOINTS_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', 'WEIGHTS_0'], 4, ['POSITION'])]
+Mara_Brow_L tris 144 [(5, 144, ['JOINTS_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', 'WEIGHTS_0'], 4, ['POSITION'])]
+Mara_Brow_R tris 144 [(5, 144, ['JOINTS_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', 'WEIGHTS_0'], 4, ['POSITION'])]
+Mara_BrowStrands_L tris 260 [(6, 260, ['JOINTS_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', 'WEIGHTS_0'], 4, ['POSITION'])]
+Mara_BrowStrands_R tris 260 [(6, 260, ['JOINTS_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', 'WEIGHTS_0'], 4, ['POSITION'])]
+Sphere.004 tris 120 [(7, 120, ['JOINTS_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', 'WEIGHTS_0'], 4, None)]
+Sphere.005 tris 120 [(7, 120, ['JOINTS_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', 'WEIGHTS_0'], 4, None)]
+Sphere.006 tris 120 [(7, 120, ['JOINTS_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', 'WEIGHTS_0'], 4, None)]
+Sphere tris 1840 [(8, 1840, ['JOINTS_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', 'WEIGHTS_0'], 4, None)]
+Sphere.002 tris 1840 [(8, 1840, ['JOINTS_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', 'WEIGHTS_0'], 4, None)]
+base.007 tris 1188 [(9, 1188, ['JOINTS_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', 'WEIGHTS_0'], 4, None)]
+Sphere.007 tris 840 [(10, 840, ['JOINTS_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', 'WEIGHTS_0'], 4, None)]
+Mara_HairCards tris 11230 [(11, 11230, ['JOINTS_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', 'WEIGHTS_0'], 4, ['POSITION'])]
+Torus tris 384 [(12, 384, ['JOINTS_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', 'WEIGHTS_0'], 4, None)]
+base.002 tris 368 [(13, 368, ['JOINTS_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', 'WEIGHTS_0'], 4, ['POSITION'])]
+base.001 tris 640 [(14, 640, ['JOINTS_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', 'WEIGHTS_0'], 4, ['POSITION'])]
+base.005 tris 5572 [(15, 5572, ['JOINTS_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', 'WEIGHTS_0'], 4, None)]
+Mara_Shoes tris 9328 [(16, 9328, ['JOINTS_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', 'WEIGHTS_0'], 4, None)]
+sole.002 tris 988 [(17, 988, ['JOINTS_0', 'NORMAL', 'POSITION', 'WEIGHTS_0'], 4, None)]
+sole.003 tris 988 [(17, 988, ['JOINTS_0', 'NORMAL', 'POSITION', 'WEIGHTS_0'], 4, None)]
+base.004 tris 9244 [(18, 9244, ['JOINTS_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', 'WEIGHTS_0'], 4, None)]
+-- nodes hidden/extras
